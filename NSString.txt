@@ -1,0 +1,67 @@
+4536. -[NSString URLEncodedString]  (Address: 0x22e498)
+伪c代码:
+id __cdecl -[NSString URLEncodedString](NSString *self, SEL a2)
+{
+  return -[NSString URLEncodedStringWithCFStringEncoding:](self, "URLEncodedStringWithCFStringEncoding:", 134217984);
+}
+
+------------------------------
+
+4557. -[NSString URLEncodedStringWithCFStringEncoding:]  (Address: 0x22f7dc)
+伪c代码:
+id __cdecl -[NSString URLEncodedStringWithCFStringEncoding:](NSString *self, SEL a2, unsigned int a3)
+{
+  id v4; // r0
+  const __CFString *v5; // r0
+  __CFString *v6; // r0
+
+  v4 = MEMORY[0x6217B4](self, "mutableCopy");
+  v5 = (const __CFString *)objc_msgSend(v4, "autorelease");
+  v6 = (__CFString *)CFURLCreateStringByAddingPercentEscapes(0, v5, 0, CFSTR("\uFFFC=,!$&'()*+;@?\n\"<>#\t :/"), a3);
+  return MEMORY[0x6217B8](v6, "autorelease");
+}
+
+------------------------------
+
+8582. -[NSString JSONValue]  (Address: 0x352edc)
+伪c代码:
+id __cdecl -[NSString JSONValue](NSString *self, SEL a2)
+{
+  SBJsonParser *v3; // r4
+  id v4; // r5
+  NSArray *v5; // r0
+
+  v3 = MEMORY[0x622500](&OBJC_CLASS___SBJsonParser, "new");
+  v4 = -[SBJsonParser objectWithString:](v3, "objectWithString:", self);
+  if ( !v4 )
+  {
+    v5 = -[SBJsonBase errorTrace](v3, "errorTrace");
+    NSLog(&cfstr_JsonvalueFaile.isa, v5);
+  }
+  MEMORY[0x622504](v3, "release");
+  return v4;
+}
+
+------------------------------
+
+8583. -[NSString JSONFragmentValue]  (Address: 0x352f44)
+伪c代码:
+id __cdecl -[NSString JSONFragmentValue](NSString *self, SEL a2)
+{
+  SBJsonParser *v3; // r4
+  id v4; // r5
+  NSArray *v5; // r0
+
+  v3 = MEMORY[0x622500](&OBJC_CLASS___SBJsonParser, "new");
+  v4 = -[SBJsonParser fragmentWithString:](v3, "fragmentWithString:", self);
+  if ( !v4 )
+  {
+    v5 = -[SBJsonBase errorTrace](v3, "errorTrace");
+    NSLog(&cfstr_Jsonfragmentva.isa, v5);
+  }
+  MEMORY[0x622504](v3, "release");
+  return v4;
+}
+
+------------------------------
+

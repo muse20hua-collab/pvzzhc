@@ -1,0 +1,260 @@
+5130. -[GADRequest setBirthdayWithMonth:day:year:]  (Address: 0x2460c0)
+伪c代码:
+void __cdecl -[GADRequest setBirthdayWithMonth:day:year:](GADRequest *self, SEL a2, int a3, int a4, int a5)
+{
+  ;
+}
+
+------------------------------
+
+5131. -[GADRequest setLocationWithLatitude:longitude:accuracy:]  (Address: 0x2460c4)
+伪c代码:
+void __cdecl -[GADRequest setLocationWithLatitude:longitude:accuracy:](
+        GADRequest *self,
+        SEL a2,
+        float a3,
+        float a4,
+        float a5)
+{
+  ;
+}
+
+------------------------------
+
+5132. -[GADRequest setLocationWithDescription:]  (Address: 0x2460c8)
+伪c代码:
+void __cdecl -[GADRequest setLocationWithDescription:](GADRequest *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+5133. -[GADRequest addKeyword:]  (Address: 0x2460cc)
+伪c代码:
+void __cdecl -[GADRequest addKeyword:](GADRequest *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+5134. -[GADRequest setAdditionalParameters:]  (Address: 0x2460d0)
+伪c代码:
+void __cdecl -[GADRequest setAdditionalParameters:](GADRequest *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+5135. -[GADRequest registerAdNetworkExtras:]  (Address: 0x2460d4)
+伪c代码:
+void __cdecl -[GADRequest registerAdNetworkExtras:](GADRequest *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+5136. -[GADRequest adNetworkExtrasFor:]  (Address: 0x2460d8)
+伪c代码:
+id __cdecl -[GADRequest adNetworkExtrasFor:](GADRequest *self, SEL a2, Class a3)
+{
+  return 0;
+}
+
+------------------------------
+
+5137. -[GADRequest removeAdNetworkExtrasFor:]  (Address: 0x2460dc)
+伪c代码:
+void __cdecl -[GADRequest removeAdNetworkExtrasFor:](GADRequest *self, SEL a2, Class a3)
+{
+  ;
+}
+
+------------------------------
+
+5138. -[GADRequest setMediationExtras:]  (Address: 0x2460e0)
+伪c代码:
+void __cdecl -[GADRequest setMediationExtras:](GADRequest *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+5139. +[GADRequest request]  (Address: 0x2460e4)
+伪c代码:
+id __cdecl +[GADRequest request](id a1, SEL a2)
+{
+  GADRequestPrivate *v2; // r0
+  GADRequestPrivate *v3; // r0
+
+  v2 = +[GADRequest alloc](&OBJC_CLASS___GADRequestPrivate, "alloc");
+  v3 = -[GADRequestPrivate init](v2, "init");
+  return MEMORY[0x621B00](v3, "autorelease");
+}
+
+------------------------------
+
+5140. +[GADRequest alloc]  (Address: 0x246128)
+伪c代码:
+id __cdecl +[GADRequest alloc](id a1, SEL a2)
+{
+  return +[GADRequest allocWithZone:](&OBJC_CLASS___GADRequestPrivate, "allocWithZone:", 0);
+}
+
+------------------------------
+
+5141. +[GADRequest allocWithZone:]  (Address: 0x24614c)
+伪c代码:
+id __cdecl +[GADRequest allocWithZone:](id a1, SEL a2, _NSZone *a3)
+{
+  objc_class *v4; // r0
+
+  v4 = (objc_class *)MEMORY[0x621B04](&OBJC_CLASS___GADRequestPrivate, "class");
+  return NSAllocateObject(v4, 0, a3);
+}
+
+------------------------------
+
+5142. -[GADRequest copyWithZone:]  (Address: 0x246178)
+伪c代码:
+id __cdecl -[GADRequest copyWithZone:](GADRequest *self, SEL a2, _NSZone *a3)
+{
+  GADRequestPrivate *v4; // r0
+
+  v4 = +[GADRequest alloc](&OBJC_CLASS___GADRequestPrivate, "alloc", a3);
+  return -[GADRequestPrivate initWithRequest:](v4, "initWithRequest:", self);
+}
+
+------------------------------
+
+5143. +[GADRequest sdkVersion]  (Address: 0x2461b0)
+伪c代码:
+id __cdecl +[GADRequest sdkVersion](id a1, SEL a2)
+{
+  id result; // r0
+  NSString *v3; // r0
+
+  result = (id)+[GADRequest sdkVersion].sdkVersion;
+  if ( !+[GADRequest sdkVersion].sdkVersion )
+  {
+    v3 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+    result = MEMORY[0x62187C](v3, "initWithFormat:", CFSTR("afma-sdk-i-v%d.%d.%d"), 6, 0, 3);
+    +[GADRequest sdkVersion].sdkVersion = (int)result;
+  }
+  return result;
+}
+
+------------------------------
+
+5144. -[GADRequest additionalParameters]  (Address: 0x24620c)
+伪c代码:
+NSDictionary *__cdecl -[GADRequest additionalParameters](GADRequest *self, SEL a2)
+{
+  return self->additionalParameters;
+}
+
+------------------------------
+
+5145. -[GADRequest testDevices]  (Address: 0x24621c)
+伪c代码:
+NSArray *__cdecl -[GADRequest testDevices](GADRequest *self, SEL a2)
+{
+  return self->testDevices;
+}
+
+------------------------------
+
+5146. -[GADRequest setTestDevices:]  (Address: 0x24622c)
+伪c代码:
+void __cdecl -[GADRequest setTestDevices:](GADRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 0);
+}
+
+------------------------------
+
+5147. -[GADRequest isTesting]  (Address: 0x246250)
+伪c代码:
+char __cdecl -[GADRequest isTesting](GADRequest *self, SEL a2)
+{
+  return self->testing;
+}
+
+------------------------------
+
+5148. -[GADRequest setTesting:]  (Address: 0x246260)
+伪c代码:
+void __cdecl -[GADRequest setTesting:](GADRequest *self, SEL a2, char a3)
+{
+  self->testing = a3;
+}
+
+------------------------------
+
+5149. -[GADRequest gender]  (Address: 0x246270)
+伪c代码:
+int __cdecl -[GADRequest gender](GADRequest *self, SEL a2)
+{
+  return self->gender;
+}
+
+------------------------------
+
+5150. -[GADRequest setGender:]  (Address: 0x246280)
+伪c代码:
+void __cdecl -[GADRequest setGender:](GADRequest *self, SEL a2, int a3)
+{
+  self->gender = a3;
+}
+
+------------------------------
+
+5151. -[GADRequest birthday]  (Address: 0x246290)
+伪c代码:
+NSDate *__cdecl -[GADRequest birthday](GADRequest *self, SEL a2)
+{
+  return self->birthday;
+}
+
+------------------------------
+
+5152. -[GADRequest setBirthday:]  (Address: 0x2462a0)
+伪c代码:
+void __cdecl -[GADRequest setBirthday:](GADRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 20, a3, 0, 0);
+}
+
+------------------------------
+
+5153. -[GADRequest keywords]  (Address: 0x2462c4)
+伪c代码:
+NSMutableArray *__cdecl -[GADRequest keywords](GADRequest *self, SEL a2)
+{
+  return self->keywords;
+}
+
+------------------------------
+
+5154. -[GADRequest setKeywords:]  (Address: 0x2462d4)
+伪c代码:
+void __cdecl -[GADRequest setKeywords:](GADRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 24, a3, 0, 0);
+}
+
+------------------------------
+
+5155. -[GADRequest mediationExtras]  (Address: 0x2462f8)
+伪c代码:
+NSDictionary *__cdecl -[GADRequest mediationExtras](GADRequest *self, SEL a2)
+{
+  return self->mediationExtras;
+}
+
+------------------------------
+

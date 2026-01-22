@@ -1,0 +1,75 @@
+
+9784. __ZN4Sexy13PIEmitterBaseC2ERKS0_  (Address: 0x3d96f8)
+伪c代码:
+void __fastcall Sexy::PIEmitterBase::PIEmitterBase(_DWORD *a1, int *a2)
+{
+  unsigned int v2; // r5
+  _DWORD *v3; // r0
+  __int64 i; // r0
+  int v5; // r2
+  int v6; // r3
+  int v7; // r12
+  int v8; // lr
+  int v9; // r4
+  int v10; // r2
+  int v11; // r3
+  int v12; // r12
+  int v13; // lr
+  int v14; // r4
+  int v15; // r1
+  int v16; // [sp+4h] [bp-A4h]
+  int v17; // [sp+8h] [bp-A0h]
+  _DWORD *v20; // [sp+14h] [bp-94h]
+
+  v16 = a2[1];
+  v17 = *a2;
+  *a1 = 0;
+  a1[1] = 0;
+  a1[2] = 0;
+  v20 = 0;
+  v2 = (v16 - v17) >> 5;
+  if ( v2 )
+  {
+    if ( v2 >= 0x8000000 )
+      std::__throw_bad_alloc();
+    v3 = (_DWORD *)operator new(v16 - v17);
+    *a1 = v3;
+    a1[1] = v3;
+    a1[2] = &v3[8 * v2];
+    v20 = v3;
+  }
+  for ( i = *(_QWORD *)a2; HIDWORD(i) != (_DWORD)i; v20 += 8 )
+  {
+    if ( v20 )
+    {
+      v5 = *(_DWORD *)i;
+      v6 = *(_DWORD *)(i + 4);
+      v7 = *(_DWORD *)(i + 8);
+      v8 = *(_DWORD *)(i + 12);
+      v9 = *(_DWORD *)(i + 16);
+      v20[5] = *(_DWORD *)(i + 20);
+      v20[4] = v9;
+      *v20 = v5;
+      v20[1] = v6;
+      v20[2] = v7;
+      v20[3] = v8;
+      v10 = *(_DWORD *)(i + 24);
+      v20[7] = *(_DWORD *)(i + 28);
+      v20[6] = v10;
+    }
+    LODWORD(i) = i + 32;
+  }
+  a1[1] = v20;
+  v11 = a2[4];
+  v12 = a2[5];
+  v13 = a2[6];
+  v14 = a2[7];
+  v15 = a2[8];
+  a1[3] = a2[3];
+  a1[4] = v11;
+  a1[5] = v12;
+  a1[6] = v13;
+  a1[7] = v14;
+  a1[8] = v15;
+}
+

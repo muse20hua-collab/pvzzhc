@@ -1,0 +1,53 @@
+
+10113. __ZN4Sexy24iPhoneOSGL20RenderEffect15ParamCollection13GetParamNamedERKSsb  (Address: 0x3f7a34)
+伪c代码:
+char *__fastcall Sexy::iPhoneOSGL20RenderEffect::ParamCollection::GetParamNamed(
+        Sexy::iPhoneOSGL20RenderEffect::ParamCollection *this,
+        const std::string *a2,
+        int a3)
+{
+  char *v3; // r4
+  _DWORD *v4; // r5
+  char *v5; // r8
+  _DWORD *v6; // r10
+  char *result; // r0
+  _Rb_tree_node_base **v8; // r0
+  __int64 v12; // [sp+10h] [bp-A0h] BYREF
+  int v13; // [sp+18h] [bp-98h]
+  void **v14; // [sp+1Ch] [bp-94h]
+
+  v3 = (char *)this + 4;
+  v4 = (_DWORD *)((char *)this + 8);
+  v5 = (char *)this + 4;
+  while ( 1 )
+  {
+    v6 = (_DWORD *)*v4;
+    if ( !*v4 )
+      break;
+    if ( (int)std::string::compare((std::string *)(v6 + 4), a2) >= 0 )
+    {
+      v5 = (char *)v6;
+      v4 = v6 + 2;
+    }
+    else
+    {
+      v4 = v6 + 3;
+    }
+  }
+  if ( v5 != v3 && (int)std::string::compare(a2, (const std::string *)(v5 + 16)) >= 0 && v5 != v3 )
+    return v5 + 20;
+  result = 0;
+  if ( a3 )
+  {
+    v8 = std::map<std::string,Sexy::iPhoneOSGL20RenderEffect::ParamData>::operator[](this, a2);
+    v14 = (void **)&v12;
+    v12 = 0;
+    v13 = 0;
+    std::vector<float>::operator=((int)v8, &v12);
+    if ( *v14 )
+      operator delete(*v14);
+    return (char *)Sexy::iPhoneOSGL20RenderEffect::ParamCollection::GetParamNamed(this, a2, 0);
+  }
+  return result;
+}
+

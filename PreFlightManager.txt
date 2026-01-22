@@ -1,0 +1,101 @@
+
+7382. __ZN4Sexy16PreFlightManager19DisablePreflightingEv  (Address: 0x2e55e8)
+伪c代码:
+int __fastcall Sexy::PreFlightManager::DisablePreflighting(int this)
+{
+  *(_BYTE *)(this + 12) = 0;
+  *(_DWORD *)(this + 4) = *(_DWORD *)this;
+  return this;
+}
+
+
+7383. __ZN4Sexy16PreFlightManager4DrawEPNS_8GraphicsE  (Address: 0x2e55fc)
+伪c代码:
+Sexy::Image ***__fastcall Sexy::PreFlightManager::Draw(Sexy::Image ***this, Sexy::Graphics *a2)
+{
+  Sexy::Image **v2; // r4
+  Sexy::Image **v3; // r2
+  Sexy::Image ****v5; // r6
+  Sexy::Image *v6; // r1
+  _DWORD v7[10]; // [sp+8h] [bp-28h] BYREF
+
+  v2 = *this;
+  v3 = this[1];
+  if ( *this != v3 )
+  {
+    v5 = (Sexy::Image ****)this;
+    do
+    {
+      v6 = *v2;
+      if ( *v2 )
+      {
+        v7[0] = 0;
+        v7[1] = 0;
+        v7[2] = 1;
+        v7[3] = 1;
+        Sexy::Graphics::DrawImage((int)a2, v6, 0, 0, v7);
+        v3 = (Sexy::Image **)v5[1];
+      }
+      ++v2;
+    }
+    while ( v2 != v3 );
+    this = *v5;
+    v5[1] = *v5;
+  }
+  return this;
+}
+
+
+7384. __ZN4Sexy16PreFlightManager14AddToImageListEPNS_5ImageE  (Address: 0x2e5688)
+伪c代码:
+int __fastcall Sexy::PreFlightManager::AddToImageList(int this, Sexy::Image *a2)
+{
+  __int64 v2; // r4
+  int v3; // r2
+
+  if ( *(_BYTE *)(this + 12) )
+  {
+    v2 = *(_QWORD *)(this + 4);
+    if ( (_DWORD)v2 == HIDWORD(v2) )
+    {
+      return std::vector<Sexy::Image *>::_M_insert_aux(this, (void *)v2);
+    }
+    else
+    {
+      v3 = 0;
+      if ( (_DWORD)v2 )
+      {
+        *(_DWORD *)v2 = a2;
+        v3 = *(_DWORD *)(this + 4);
+      }
+      *(_DWORD *)(this + 4) = v3 + 4;
+    }
+  }
+  return this;
+}
+
+
+7385. __ZN4Sexy16PreFlightManagerD1Ev  (Address: 0x2e56e0)
+伪c代码:
+void __fastcall Sexy::PreFlightManager::~PreFlightManager(Sexy::PreFlightManager *this)
+{
+  void *v1; // r1
+
+  v1 = *(void **)this;
+  *((_DWORD *)this + 1) = *(_DWORD *)this;
+  if ( v1 )
+    operator delete(v1);
+}
+
+
+7386. __ZN4Sexy16PreFlightManagerC1Ev  (Address: 0x2e5704)
+伪c代码:
+int __fastcall Sexy::PreFlightManager::PreFlightManager(int this)
+{
+  *(_BYTE *)(this + 12) = 0;
+  *(_DWORD *)this = 0;
+  *(_DWORD *)(this + 4) = 0;
+  *(_DWORD *)(this + 8) = 0;
+  return this;
+}
+

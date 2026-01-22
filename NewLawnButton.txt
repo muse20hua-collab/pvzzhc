@@ -1,0 +1,296 @@
+
+2034. __ZN13NewLawnButton4DrawEPN4Sexy8GraphicsE  (Address: 0xd8234)
+伪c代码:
+int __fastcall NewLawnButton::Draw(int this, Sexy::Graphics *a2)
+{
+  int v2; // r5
+  int v4; // r0
+  bool v5; // zf
+  int v6; // r6
+  unsigned __int8 v7; // r8
+  int v8; // r0
+  int v9; // r1
+  int v10; // r10
+  int v11; // r10
+  int v12; // r10
+  int v13; // r11
+  int v14; // r6
+  int v15; // r6
+  int v16; // r0
+  int v17; // r2
+  Sexy::Font *v18; // r1
+  const Sexy::Color *v19; // r1
+  int v20; // r1
+  Sexy::Graphics *v21; // r0
+  int v22; // r2
+  int v23; // r3
+  int v24; // r6
+  int v25; // r0
+  int v26; // r3
+  int v27; // r2
+  int v28; // r0
+  Sexy::Font *v29; // r1
+  int v30; // [sp+8h] [bp-20h]
+  int v31; // [sp+Ch] [bp-1Ch]
+
+  if ( !*(_BYTE *)(this + 253) )
+  {
+    v2 = this;
+    v4 = *(unsigned __int8 *)(this + 80);
+    v5 = v4 == 0;
+    if ( v4 )
+      v5 = *(_BYTE *)(v2 + 81) == 0;
+    v6 = (!v5 || *(_BYTE *)(v2 + 336)) && *(_BYTE *)(v2 + 78) == 0;
+    v7 = *(_BYTE *)(v2 + 252);
+    *(_BYTE *)(v2 + 336) = 0;
+    v8 = *(_DWORD *)(v2 + 164);
+    v31 = *(_DWORD *)(v2 + 300) + *(_DWORD *)(v2 + 308);
+    v30 = *(_DWORD *)(v2 + 304) + *(_DWORD *)(v2 + 312);
+    if ( v8 )
+    {
+      v9 = *(_DWORD *)(v2 + 160);
+      if ( v9 == 1 )
+      {
+        v11 = *(_DWORD *)(v2 + 48);
+        v31 = v11 + v31 - (*(int (__fastcall **)(int, int))(*(_DWORD *)v8 + 36))(v8, v2 + 156);
+      }
+      else if ( !v9 )
+      {
+        v10 = *(_DWORD *)(v2 + 48);
+        v31 += (v10 - (*(int (__fastcall **)(int, int))(*(_DWORD *)v8 + 36))(v8, v2 + 156)) / 2;
+      }
+      v12 = *(_DWORD *)(v2 + 52);
+      v13 = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(v2 + 164) + 12))(*(_DWORD *)(v2 + 164));
+      v30 += (v12 + v13 + (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(v2 + 164) + 12))(*(_DWORD *)(v2 + 164)) / -6 - 1)
+           / 2;
+    }
+    Sexy::Graphics::SetColorizeImages(a2, 1);
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)(*(_DWORD *)(v2 + 84) + 80));
+    if ( v7 == v6 )
+    {
+      if ( *(_BYTE *)(v2 + 78)
+        && (v14 = v2 + 236,
+            (*(int (__fastcall **)(int, _DWORD, int))(*(_DWORD *)v2 + 352))(v2, *(_DWORD *)(v2 + 184), v2 + 236)) )
+      {
+        v16 = *(_DWORD *)v2;
+        v17 = *(_DWORD *)(v2 + 184);
+      }
+      else
+      {
+        if ( *(double *)(v2 + 264) <= 0.0
+          || (v14 = v2 + 204,
+              !(*(int (__fastcall **)(int, _DWORD, int))(*(_DWORD *)v2 + 352))(v2, *(_DWORD *)(v2 + 176), v2 + 204)) )
+        {
+          if ( !*(_WORD *)(v2 + 80) )
+          {
+            v15 = v2;
+            goto LABEL_22;
+          }
+          v15 = v2;
+          if ( !(*(int (__fastcall **)(int, _DWORD, int))(*(_DWORD *)v2 + 352))(v2, *(_DWORD *)(v2 + 176), v2 + 204) )
+          {
+LABEL_22:
+            if ( (*(int (__fastcall **)(int, _DWORD, int))(*(_DWORD *)v2 + 352))(v15, *(_DWORD *)(v2 + 168), v2 + 188) )
+              (*(void (__fastcall **)(int, Sexy::Graphics *, _DWORD, int, _DWORD, _DWORD))(*(_DWORD *)v2 + 356))(
+                v15,
+                a2,
+                *(_DWORD *)(v2 + 168),
+                v2 + 188,
+                *(_DWORD *)(v2 + 328),
+                *(_DWORD *)(v2 + 332));
+            goto LABEL_32;
+          }
+          (*(void (__fastcall **)(int, Sexy::Graphics *, _DWORD, int, _DWORD, _DWORD))(*(_DWORD *)v2 + 356))(
+            v2,
+            a2,
+            *(_DWORD *)(v2 + 176),
+            v2 + 204,
+            *(_DWORD *)(v2 + 328),
+            *(_DWORD *)(v2 + 332));
+LABEL_32:
+          Sexy::Graphics::SetColorizeImages(a2, 0);
+          if ( *(_BYTE *)(v2 + 81) )
+          {
+            v18 = *(Sexy::Font **)(v2 + 316);
+            if ( !v18 )
+              v18 = *(Sexy::Font **)(v2 + 164);
+            Sexy::Graphics::SetFont(a2, v18);
+            v19 = (const Sexy::Color *)(*(_DWORD *)(v2 + 84) + 16);
+          }
+          else
+          {
+            Sexy::Graphics::SetFont(a2, *(Sexy::Font **)(v2 + 164));
+            v19 = *(const Sexy::Color **)(v2 + 84);
+          }
+          Sexy::Graphics::SetColor(a2, v19);
+          v20 = v2 + 156;
+          v21 = a2;
+          v22 = v31;
+          v23 = v30;
+          return Sexy::Graphics::DrawString(v21, v20, v22, v23);
+        }
+        if ( (*(int (__fastcall **)(int, _DWORD, int))(*(_DWORD *)v2 + 352))(v2, *(_DWORD *)(v2 + 168), v2 + 188)
+          && *(double *)(v2 + 264) < 1.0 )
+        {
+          (*(void (__fastcall **)(int, Sexy::Graphics *, _DWORD, int, _DWORD, _DWORD))(*(_DWORD *)v2 + 356))(
+            v2,
+            a2,
+            *(_DWORD *)(v2 + 168),
+            v2 + 188,
+            *(_DWORD *)(v2 + 328),
+            *(_DWORD *)(v2 + 332));
+        }
+        *((_DWORD *)a2 + 22) = (int)(*(double *)(v2 + 264) * 255.0);
+        v16 = *(_DWORD *)v2;
+        v17 = *(_DWORD *)(v2 + 176);
+      }
+      (*(void (__fastcall **)(int, Sexy::Graphics *, int, int, _DWORD, _DWORD))(v16 + 356))(
+        v2,
+        a2,
+        v17,
+        v14,
+        *(_DWORD *)(v2 + 328),
+        *(_DWORD *)(v2 + 332));
+      goto LABEL_32;
+    }
+    v24 = v2 + 220;
+    v25 = (*(int (__fastcall **)(int, _DWORD, int))(*(_DWORD *)v2 + 352))(v2, *(_DWORD *)(v2 + 180), v2 + 220);
+    v26 = *(_DWORD *)v2;
+    if ( v25 )
+    {
+      v27 = *(_DWORD *)(v2 + 180);
+    }
+    else
+    {
+      v24 = v2 + 204;
+      v28 = (*(int (__fastcall **)(int, _DWORD, int))(v26 + 352))(v2, *(_DWORD *)(v2 + 176), v2 + 204);
+      v26 = *(_DWORD *)v2;
+      if ( !v28 )
+      {
+        if ( (*(int (__fastcall **)(int, _DWORD, int))(v26 + 352))(v2, *(_DWORD *)(v2 + 168), v2 + 188) )
+          (*(void (__fastcall **)(int, Sexy::Graphics *, _DWORD, int, int, int))(*(_DWORD *)v2 + 356))(
+            v2,
+            a2,
+            *(_DWORD *)(v2 + 168),
+            v2 + 188,
+            *(_DWORD *)(v2 + 300) + *(_DWORD *)(v2 + 328),
+            *(_DWORD *)(v2 + 304) + *(_DWORD *)(v2 + 332));
+        goto LABEL_45;
+      }
+      v27 = *(_DWORD *)(v2 + 176);
+    }
+    (*(void (__fastcall **)(int, Sexy::Graphics *, int, int, int, int))(v26 + 356))(
+      v2,
+      a2,
+      v27,
+      v24,
+      *(_DWORD *)(v2 + 300) + *(_DWORD *)(v2 + 328),
+      *(_DWORD *)(v2 + 304) + *(_DWORD *)(v2 + 332));
+LABEL_45:
+    Sexy::Graphics::SetColorizeImages(a2, 0);
+    v29 = *(Sexy::Font **)(v2 + 316);
+    if ( !v29 )
+      v29 = *(Sexy::Font **)(v2 + 164);
+    Sexy::Graphics::SetFont(a2, v29);
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)(*(_DWORD *)(v2 + 84) + 16));
+    v22 = *(_DWORD *)(v2 + 320) + v31;
+    v21 = a2;
+    v23 = *(_DWORD *)(v2 + 324) + v30;
+    v20 = v2 + 156;
+    return Sexy::Graphics::DrawString(v21, v20, v22, v23);
+  }
+  return this;
+}
+
+
+2035. __ZN13NewLawnButton14IsPointVisibleEii  (Address: 0xd8710)
+伪c代码:
+int __fastcall NewLawnButton::IsPointVisible(NewLawnButton *this, int a2, int a3)
+{
+  int32x2_t v3; // d0
+  int32x2_t v4; // d1
+  __int32 v6[4]; // [sp+0h] [bp-10h] BYREF
+
+  if ( !*((_BYTE *)this + 337) )
+    return Sexy::Widget::IsPointVisible(this, a2, a3);
+  v3.i32[0] = a2;
+  v4.i32[0] = a3;
+  v6[0] = vcvt_f32_s32(v3).u32[0];
+  v6[1] = vcvt_f32_s32(v4).u32[0];
+  return TodIsPointInPolygon((__int32 *)this + 85, 4, v6) != 0;
+}
+
+
+2038. __ZN13NewLawnButtonC1EPN4Sexy5ImageEiPNS0_14ButtonListenerE  (Address: 0xd88b4)
+伪c代码:
+void __fastcall NewLawnButton::NewLawnButton(NewLawnButton *this, Sexy::Image *a2, int a3, Sexy::ButtonListener *a4)
+{
+  Sexy::DialogButton::DialogButton(this, a2, a3, a4);
+  *(_DWORD *)this = off_53F108;
+  *((_DWORD *)this + 79) = 0;
+  *((_DWORD *)this + 80) = 0;
+  *((_DWORD *)this + 81) = 0;
+  *((_DWORD *)this + 82) = 0;
+  *((_DWORD *)this + 83) = 0;
+  *((_BYTE *)this + 337) = 0;
+  *((_BYTE *)this + 336) = 0;
+  *((_DWORD *)this + 85) = 0;
+  *((_DWORD *)this + 86) = 0;
+  *((_DWORD *)this + 87) = 0;
+  *((_DWORD *)this + 88) = 0;
+  *((_DWORD *)this + 89) = 0;
+  *((_DWORD *)this + 90) = 0;
+  *((_DWORD *)this + 91) = 0;
+  *((_DWORD *)this + 92) = 0;
+  Sexy::Widget::SetColor(this, 5, (const Sexy::Color *)&Sexy::Color::White);
+}
+
+
+2041. __ZN13NewLawnButton8SetLabelERKSbIwSt11char_traitsIwESaIwEE  (Address: 0xd8d40)
+伪c代码:
+void __fastcall NewLawnButton::SetLabel(int a1, int a2)
+{
+  _BYTE v3[8]; // [sp+8h] [bp-98h] BYREF
+
+  TodStringTranslate((int)v3, a2);
+  std::wstring::operator=(a1 + 156, v3);
+  std::wstring::~wstring(v3);
+}
+
+
+2047. __ZN13NewLawnButton9MouseDownEiiii  (Address: 0xd9ab0)
+伪c代码:
+int __fastcall NewLawnButton::MouseDown(NewLawnButton *this, int a2, int a3, int a4, int a5)
+{
+  *((_BYTE *)this + 336) = 1;
+  return Sexy::ButtonWidget::MouseDown(this, a2, a3, a4, a5);
+}
+
+
+2048. __ZN13NewLawnButton9MouseDownEiii  (Address: 0xd9ad8)
+伪c代码:
+int __fastcall NewLawnButton::MouseDown(NewLawnButton *this, int a2, int a3, int a4)
+{
+  *((_BYTE *)this + 336) = 1;
+  return Sexy::Widget::MouseDown(this, a2, a3, a4);
+}
+
+
+2051. __ZN13NewLawnButtonD0Ev  (Address: 0xd9b44)
+伪c代码:
+void __fastcall NewLawnButton::~NewLawnButton(NewLawnButton *this)
+{
+  *(_DWORD *)this = off_5461B8;
+  Sexy::ButtonWidget::~ButtonWidget(this);
+  operator delete(this);
+}
+
+
+2052. __ZN13NewLawnButtonD1Ev  (Address: 0xd9b74)
+伪c代码:
+void __fastcall NewLawnButton::~NewLawnButton(NewLawnButton *this)
+{
+  *(_DWORD *)this = off_5461B8;
+  Sexy::ButtonWidget::~ButtonWidget(this);
+}
+

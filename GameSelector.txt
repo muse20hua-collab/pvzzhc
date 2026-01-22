@@ -1,0 +1,4231 @@
+
+2087. __ZN12GameSelectorC2EP7LawnApp  (Address: 0xde39c)
+伪c代码:
+void __fastcall GameSelector::GameSelector(GameSelector *this, LawnApp *a2)
+{
+  int32x2_t v2; // d0
+  int32x2_t v3; // d1
+  __int64 v5; // r8
+  Sexy::MainMenuStyle *v6; // r4
+  int32x2_t v7; // d0
+  int32x2_t v8; // d1
+  Reanimation *v9; // r1
+  int v10; // r0
+  int32x2_t v11; // d0
+  Reanimation *v12; // r4
+  _BYTE *v13; // r0
+  Sexy::AchievementsWidget *v14; // r4
+  Sexy::ScrollWidget *v15; // r4
+  void *v16; // r4
+  Sexy::ScrollWidget *v17; // r4
+  Sexy::ButtonListener *v18; // r4
+  int v19; // r0
+  _DWORD *v20; // r12
+  int v21; // r3
+  Reanimation *v22; // r4
+  Reanimation *v23; // r0
+  char *v24; // [sp+14h] [bp-13Ch]
+  Sexy::ButtonListener *v25; // [sp+18h] [bp-138h]
+  _BYTE v27[8]; // [sp+20h] [bp-130h] BYREF
+  _BYTE v28[8]; // [sp+28h] [bp-128h] BYREF
+  _BYTE v29[8]; // [sp+30h] [bp-120h] BYREF
+  _BYTE v30[8]; // [sp+38h] [bp-118h] BYREF
+  _BYTE v31[8]; // [sp+40h] [bp-110h] BYREF
+  _BYTE v32[8]; // [sp+48h] [bp-108h] BYREF
+  _BYTE v33[8]; // [sp+50h] [bp-100h] BYREF
+  _BYTE v34[8]; // [sp+58h] [bp-F8h] BYREF
+  _BYTE v35[8]; // [sp+60h] [bp-F0h] BYREF
+  _BYTE v36[8]; // [sp+68h] [bp-E8h] BYREF
+  _BYTE v37[8]; // [sp+70h] [bp-E0h] BYREF
+  _BYTE v38[8]; // [sp+78h] [bp-D8h] BYREF
+  _BYTE v39[8]; // [sp+80h] [bp-D0h] BYREF
+  _BYTE v40[8]; // [sp+88h] [bp-C8h] BYREF
+  _BYTE v41[8]; // [sp+90h] [bp-C0h] BYREF
+  _BYTE v42[8]; // [sp+98h] [bp-B8h] BYREF
+  Sexy::Widget *v43; // [sp+A0h] [bp-B0h]
+  char *v44; // [sp+A4h] [bp-ACh]
+  Sexy::MainMenuStyle *v45; // [sp+A8h] [bp-A8h]
+  Sexy::AchievementsWidget *v46; // [sp+ACh] [bp-A4h]
+  Sexy::ScrollWidget *v47; // [sp+B0h] [bp-A0h]
+  void *v48; // [sp+B4h] [bp-9Ch]
+  Sexy::ScrollWidget *v49; // [sp+B8h] [bp-98h]
+  Sexy::Widget *v50; // [sp+BCh] [bp-94h]
+
+  v43 = this;
+  Sexy::Widget::Widget(this);
+  *(_DWORD *)this = off_53F298;
+  *((_DWORD *)this + 38) = &off_53F418;
+  HIDWORD(v5) = &off_53F448;
+  v25 = (GameSelector *)((char *)this + 152);
+  LODWORD(v5) = &off_53F43C;
+  *(_QWORD *)((char *)this + 156) = v5;
+  *((_DWORD *)this + 41) = &off_53F454;
+  v24 = (char *)this + 164;
+  v44 = (char *)this + 336;
+  std::wstring::basic_string((char *)this + 336);
+  *((_DWORD *)this + 74) = Sexy::gSexyAppBase;
+  v45 = (Sexy::MainMenuStyle *)operator new(0x6Cu);
+  v6 = v45;
+  Sexy::MainMenuStyle::MainMenuStyle(v45);
+  *((_DWORD *)this + 122) = 0;
+  *((_DWORD *)this + 44) = v6;
+  *((_DWORD *)this + 45) = 0;
+  *((_DWORD *)this + 46) = -1;
+  *((_DWORD *)this + 47) = 0;
+  *((_DWORD *)this + 48) = 0;
+  GameSelector::InitComponents(this);
+  *(float *)v2.i32 = Sexy::REANIM_FOREGROUND_TOMB_MWTP_X;
+  v7 = (int32x2_t)vcvt_f32_s32(v2);
+  *(float *)v3.i32 = Sexy::REANIM_FOREGROUND_TOMB_Y;
+  v8 = (int32x2_t)vcvt_f32_s32(v3);
+  v9 = (Reanimation *)LawnApp::AddReanimation(*((_DWORD *)this + 74), v7.i32[0], v8.i32[0], 0, 119, 1);
+  *((_DWORD *)this + 42) = LawnApp::ReanimationGetID(*((LawnApp **)this + 74), v9);
+  v10 = *((_DWORD *)this + 74);
+  *(float *)v7.i32 = Sexy::REANIM_FOREGROUND_TOMB_QUICKPLAY_X;
+  v11 = (int32x2_t)vcvt_f32_s32(v7);
+  v8.i32[0] = -2 * *(_DWORD *)(v10 + 112);
+  v12 = (Reanimation *)LawnApp::AddReanimation(v10, v11.i32[0], vcvt_f32_s32(v8).u32[0], 0, 119, 1);
+  *((_DWORD *)this + 43) = LawnApp::ReanimationGetID(*((LawnApp **)this + 74), v12);
+  Reanimation::PlayReanim(v12, ReanimTrackId_anim_slide_to_more_ways_to_play, 3, 0, -30.0);
+  *((_DWORD *)v12 + 1) = 1065353216;
+  GameSelector::SetScene(this, 0, 0);
+  *((_DWORD *)this + 111) = 1;
+  *((_BYTE *)this + 448) = 0;
+  *((_BYTE *)this + 449) = 0;
+  *((_BYTE *)this + 494) = 0;
+  *((_BYTE *)this + 440) = 0;
+  *((_DWORD *)this + 120) = 0;
+  LawnApp::UnloadInGameResources(*((LawnApp **)this + 74));
+  LawnApp::loadMenuResources(*((LawnApp **)this + 74));
+  std::allocator<wchar_t>::allocator(v28);
+  std::wstring::basic_string(v27, &unk_4DC1C0, v28);
+  *((_DWORD *)this + 76) = MakeNewButton(
+                             112,
+                             v25,
+                             (int)v27,
+                             0,
+                             Sexy::IMAGE_SELECTORSCREEN_STORE,
+                             Sexy::IMAGE_SELECTORSCREEN_STOREHIGHLIGHT,
+                             Sexy::IMAGE_SELECTORSCREEN_STOREHIGHLIGHT);
+  std::wstring::~wstring(v27);
+  std::allocator<wchar_t>::~allocator(v28);
+  (*(void (__fastcall **)(_DWORD, int, int, _DWORD, _DWORD))(**((_DWORD **)this + 76) + 184))(
+    *((_DWORD *)this + 76),
+    Sexy::GameSelector_StoreButton_X + Sexy::MAIN_MENU_ORIGIN_X,
+    Sexy::GameSelector_StoreButton_Y,
+    *(_DWORD *)(Sexy::IMAGE_SELECTORSCREEN_STORE + 20),
+    *(_DWORD *)(Sexy::IMAGE_SELECTORSCREEN_STORE + 24));
+  std::allocator<wchar_t>::allocator(v30);
+  std::wstring::basic_string(v29, &unk_4DC1C0, v30);
+  *((_DWORD *)this + 77) = MakeNewButton(
+                             114,
+                             v25,
+                             (int)v29,
+                             0,
+                             Sexy::IMAGE_SELECTORSCREEN_ALMANAC,
+                             Sexy::IMAGE_SELECTORSCREEN_ALMANACHIGHLIGHT,
+                             Sexy::IMAGE_SELECTORSCREEN_ALMANACHIGHLIGHT);
+  std::wstring::~wstring(v29);
+  std::allocator<wchar_t>::~allocator(v30);
+  (*(void (__fastcall **)(_DWORD, int, int, _DWORD, _DWORD))(**((_DWORD **)this + 77) + 184))(
+    *((_DWORD *)this + 77),
+    Sexy::GameSelector_AlmanacButton_X + Sexy::MAIN_MENU_ORIGIN_X,
+    Sexy::GameSelector_AlmanacButton_Y,
+    *(_DWORD *)(Sexy::IMAGE_SELECTORSCREEN_ALMANAC + 20),
+    *(_DWORD *)(Sexy::IMAGE_SELECTORSCREEN_ALMANAC + 24));
+  if ( PopCapSinaWeibo::IsAuthValid((PopCapSinaWeibo *)0x15) )
+  {
+    std::allocator<wchar_t>::allocator(v32);
+    std::wstring::basic_string(v31, &unk_4DC1C0, v32);
+    *((_DWORD *)this + 80) = MakeNewButton(
+                               115,
+                               v25,
+                               (int)v31,
+                               0,
+                               Sexy::IMAGE_WEIBO_LINK,
+                               Sexy::IMAGE_WEIBO_LINK,
+                               Sexy::IMAGE_WEIBO_LINK);
+    std::wstring::~wstring(v31);
+    v13 = v32;
+  }
+  else
+  {
+    std::allocator<wchar_t>::allocator(v34);
+    std::wstring::basic_string(v33, &unk_4DC1C0, v34);
+    *((_DWORD *)this + 80) = MakeNewButton(
+                               115,
+                               v25,
+                               (int)v33,
+                               0,
+                               Sexy::IMAGE_WEIBO_LOGIN,
+                               Sexy::IMAGE_WEIBO_LOGIN,
+                               Sexy::IMAGE_WEIBO_LOGIN);
+    std::wstring::~wstring(v33);
+    v13 = v34;
+  }
+  std::allocator<wchar_t>::~allocator(v13);
+  (*(void (__fastcall **)(_DWORD, int, int, int, int))(**((_DWORD **)this + 80) + 184))(
+    *((_DWORD *)this + 80),
+    Sexy::GameSelector_WeiboLinkButton_X + Sexy::MAIN_MENU_ORIGIN_X,
+    Sexy::GameSelector_WeiboLinkButton_Y,
+    *(_DWORD *)(Sexy::IMAGE_WEIBO_LINK + 20) + 2,
+    *(_DWORD *)(Sexy::IMAGE_WEIBO_LINK + 24) + 2);
+  std::allocator<wchar_t>::allocator(v36);
+  std::wstring::basic_string(v35, &unk_4DC1C0, v36);
+  *((_DWORD *)this + 78) = MakeNewButton(
+                             116,
+                             v25,
+                             (int)v35,
+                             0,
+                             Sexy::IMAGE_REANIM_SELECTORSCREEN_MOREGAMES_BUTTON,
+                             Sexy::IMAGE_REANIM_SELECTORSCREEN_MOREGAMES_HIGHLIGHT,
+                             Sexy::IMAGE_REANIM_SELECTORSCREEN_MOREGAMES_HIGHLIGHT);
+  std::wstring::~wstring(v35);
+  std::allocator<wchar_t>::~allocator(v36);
+  (*(void (__fastcall **)(_DWORD, int, int, _DWORD, _DWORD))(**((_DWORD **)this + 78) + 184))(
+    *((_DWORD *)this + 78),
+    Sexy::GameSelector_MoreGamesButtonOffset_X + Sexy::MAIN_MENU_ORIGIN_X,
+    Sexy::GameSelector_MoreGamesButtonOffset_Y,
+    *(_DWORD *)(Sexy::IMAGE_REANIM_SELECTORSCREEN_MOREGAMES_BUTTON + 20),
+    *(_DWORD *)(Sexy::IMAGE_REANIM_SELECTORSCREEN_MOREGAMES_BUTTON + 24));
+  *(_DWORD *)(*((_DWORD *)this + 78) + 300) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 78) + 304) = 0;
+  std::allocator<wchar_t>::allocator(v38);
+  std::wstring::basic_string(v37, &unk_4DC1C0, v38);
+  *((_DWORD *)this + 79) = MakeNewButton(
+                             117,
+                             v25,
+                             (int)v37,
+                             0,
+                             Sexy::IMAGE_SELECTORSCREEN_MOREGAMESB_BACKBUTTON,
+                             Sexy::IMAGE_SELECTORSCREEN_MOREGAMESB_BACKHIGHLIGHT,
+                             Sexy::IMAGE_SELECTORSCREEN_MOREGAMESB_BACKHIGHLIGHT);
+  std::wstring::~wstring(v37);
+  std::allocator<wchar_t>::~allocator(v38);
+  (*(void (__fastcall **)(_DWORD, int, int, _DWORD, int))(**((_DWORD **)this + 79) + 184))(
+    *((_DWORD *)this + 79),
+    Sexy::MAIN_MENU_ORIGIN_X - 197,
+    69,
+    *(_DWORD *)(Sexy::IMAGE_SELECTORSCREEN_MOREGAMESB_BACKBUTTON + 20),
+    *(_DWORD *)(Sexy::IMAGE_SELECTORSCREEN_MOREGAMESB_BACKBUTTON + 24) + 20);
+  *(_BYTE *)(*((_DWORD *)this + 79) + 76) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 79) + 78) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 79) + 300) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 79) + 304) = 0;
+  std::allocator<wchar_t>::allocator(v40);
+  std::wstring::basic_string(v39, &unk_4DC1C0, v40);
+  *((_DWORD *)this + 81) = MakeNewButton(
+                             118,
+                             v25,
+                             (int)v39,
+                             0,
+                             Sexy::IMAGE_SELECTORSCREEN_MOREGAMESB_MOREBUTTON,
+                             Sexy::IMAGE_SELECTORSCREEN_MOREGAMESB_MOREHIGHLIGHT,
+                             Sexy::IMAGE_SELECTORSCREEN_MOREGAMESB_MOREHIGHLIGHT);
+  std::wstring::~wstring(v39);
+  std::allocator<wchar_t>::~allocator(v40);
+  (*(void (__fastcall **)(_DWORD, int, int, _DWORD, _DWORD))(**((_DWORD **)this + 81) + 184))(
+    *((_DWORD *)this + 81),
+    85,
+    520,
+    *(_DWORD *)(Sexy::IMAGE_SELECTORSCREEN_MOREGAMESB_MOREBUTTON + 20),
+    *(_DWORD *)(Sexy::IMAGE_SELECTORSCREEN_MOREGAMESB_MOREBUTTON + 24));
+  *(_DWORD *)(*((_DWORD *)this + 81) + 300) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 81) + 304) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 81) + 76) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 81) + 78) = 0;
+  v46 = (Sexy::AchievementsWidget *)operator new(0xC4u);
+  v14 = v46;
+  Sexy::AchievementsWidget::AchievementsWidget(v46, *((LawnApp **)this + 74));
+  *((_DWORD *)this + 85) = v14;
+  v47 = (Sexy::ScrollWidget *)operator new(0x15Cu);
+  v15 = v47;
+  Sexy::ScrollWidget::ScrollWidget(v47);
+  *((_DWORD *)this + 86) = v15;
+  Sexy::ScrollWidget::EnableBounce(v15, 0);
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 86) + 184))(
+    *((_DWORD *)this + 86),
+    Sexy::ACHIEVEMENTS_ORIGIN_X);
+  (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 86) + 16))(
+    *((_DWORD *)this + 86),
+    *((_DWORD *)this + 85));
+  v48 = (void *)operator new(0xCCu);
+  v16 = v48;
+  Sexy::QuickPlayWidget::QuickPlayWidget(v48, *((_DWORD *)this + 74), v24);
+  *((_DWORD *)this + 87) = v16;
+  v49 = (Sexy::ScrollWidget *)operator new(0x15Cu);
+  v17 = v49;
+  Sexy::ScrollWidget::ScrollWidget(v49);
+  *((_DWORD *)this + 88) = v17;
+  Sexy::ScrollWidget::SetScrollMode(v17, 1);
+  Sexy::QuickPlayWidget::SizeToFit(*((Sexy::QuickPlayWidget **)this + 87), 0);
+  (*(void (__fastcall **)(_DWORD, int, int, int, int))(**((_DWORD **)this + 88) + 184))(
+    *((_DWORD *)this + 88),
+    Sexy::QUICKPLAY_ORIGIN_X,
+    Sexy::QUICK_PLAY_SCROLL_WIDGET_Y,
+    Sexy::Global_Screen_Width,
+    Sexy::QUICK_PLAY_SCROLL_WIDGET_EXTRA_HEIGHT + *(_DWORD *)(*((_DWORD *)this + 87) + 52));
+  (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 88) + 16))(
+    *((_DWORD *)this + 88),
+    *((_DWORD *)this + 87));
+  Sexy::ScrollWidget::EnableIndicators(*((Sexy::ScrollWidget **)this + 88), (Sexy::Image *)Sexy::IMAGE_SCROLL_INDICATOR);
+  *((_BYTE *)this + 500) = 0;
+  *((_DWORD *)this + 124) = 0;
+  *((_BYTE *)this + 476) = 0;
+  v18 = (Sexy::ButtonListener *)*((_DWORD *)this + 74);
+  std::allocator<wchar_t>::allocator(v42);
+  std::wstring::basic_string(v41, "[", v42);
+  *((_DWORD *)this + 82) = MakeButton(65, v18, (int)v41);
+  std::wstring::~wstring(v41);
+  std::allocator<wchar_t>::~allocator(v42);
+  v19 = (*(int (__fastcall **)(int, int))(*(_DWORD *)Sexy::FONT_DWARVENTODCRAFT15 + 36))(
+          Sexy::FONT_DWARVENTODCRAFT15,
+          *((_DWORD *)this + 82) + 156);
+  v20 = (_DWORD *)*((_DWORD *)this + 82);
+  v21 = v19 + 2 * *(_DWORD *)(Sexy::IMAGE_BUTTON_LEFT + 20);
+  if ( v21 < v20[12] )
+    v21 = v20[12];
+  (*(void (__fastcall **)(_DWORD, int, int, int, _DWORD))(*v20 + 184))(
+    *((_DWORD *)this + 82),
+    2,
+    *(_DWORD *)(*((_DWORD *)this + 74) + 112) - 2 - v20[13],
+    v21,
+    v20[13]);
+  Sexy::WidgetContainer::AddWidget(this, *((Sexy::Widget **)this + 76));
+  Sexy::WidgetContainer::AddWidget(this, *((Sexy::Widget **)this + 77));
+  Sexy::WidgetContainer::AddWidget(this, *((Sexy::Widget **)this + 78));
+  Sexy::WidgetContainer::AddWidget(this, *((Sexy::Widget **)this + 88));
+  v50 = (Sexy::Widget *)operator new(0x98u);
+  Sexy::PvZMoreGamesOverlayWidget::PvZMoreGamesOverlayWidget(v50);
+  Sexy::WidgetContainer::AddWidget(this, v50);
+  Sexy::WidgetContainer::AddWidget(this, *((Sexy::Widget **)this + 79));
+  Sexy::WidgetContainer::AddWidget(this, *((Sexy::Widget **)this + 81));
+  Sexy::WidgetContainer::AddWidget(this, *((Sexy::Widget **)this + 86));
+  Sexy::WidgetContainer::AddWidget(this, *((Sexy::Widget **)this + 80));
+  Music::MakeSureMusicIsPlaying(*(_DWORD *)(*((_DWORD *)this + 74) + 1952), 7);
+  *((_BYTE *)this + 356) = 0;
+  *((_BYTE *)this + 450) = 0;
+  *((_DWORD *)this + 90) = 0;
+  *((_BYTE *)this + 357) = 0;
+  v11.i32[0] = Sexy::GameSelector_WoodSignReanim_Offset_X + Sexy::MAIN_MENU_ORIGIN_X;
+  v22 = (Reanimation *)LawnApp::AddReanimation(*((_DWORD *)this + 74), vcvt_f32_s32(v11).u32[0], 0, &loc_61A80, 118, 0);
+  *((_DWORD *)this + 91) = LawnApp::ReanimationGetID(*((LawnApp **)this + 74), v22);
+  Reanimation::AssignRenderGroupToPrefix(v22, (const char *)ReanimTrackId_woodsign5, -1);
+  *((_DWORD *)this + 108) = 50;
+  *((_DWORD *)this + 109) = 1;
+  GameSelector::SyncProfile(this, 0);
+  v23 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+  Reanimation::PlayReanim(v23, ReanimTrackId_anim_drop, 3, 0, 30.0);
+  *((_DWORD *)this + 109) = 3;
+  *((_BYTE *)this + 476) = 1;
+  *((_DWORD *)this + 121) = 0;
+  *((_DWORD *)this + 113) = 0;
+  *((_DWORD *)this + 114) = 0;
+  *((_DWORD *)this + 115) = 0;
+  *((_DWORD *)this + 116) = 0;
+  *((_DWORD *)this + 117) = 0;
+  *((_DWORD *)this + 118) = 0;
+  *((_BYTE *)this + 492) = 1;
+  *((_BYTE *)this + 493) = 0;
+}
+
+
+2088. __ZN12GameSelector9MouseDownEiii  (Address: 0xdf650)
+伪c代码:
+int __fastcall GameSelector::MouseDown(int this, int a2, int a3, int a4)
+{
+  int v4; // r4
+
+  if ( Sexy::GameSelector_CheatAchievementsMouseDown_Bottom < a3 )
+  {
+    v4 = this;
+    (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)(this + 296) + 216))(*(_DWORD *)(this + 296), Sexy::SOUND_TAP);
+    return (*(int (__fastcall **)(int, int))(*(_DWORD *)v4 + 360))(v4, 120);
+  }
+  return this;
+}
+
+
+2089. __ZN12GameSelector16ToggleGameButtonEi  (Address: 0xdf6ac)
+伪c代码:
+_DWORD *__fastcall GameSelector::ToggleGameButton(GameSelector *this, int a2)
+{
+  _DWORD *result; // r0
+  bool v3; // zf
+  int v4; // r2
+
+  result = (_DWORD *)*((_DWORD *)this + a2 + 49);
+  if ( result )
+  {
+    v3 = a2 == 18;
+    v4 = result[42];
+    if ( a2 != 18 )
+      v3 = a2 == 21;
+    result[42] = result[45];
+    result[44] = v4;
+    result[45] = v4;
+    if ( v3 )
+      return (_DWORD *)(*(int (__fastcall **)(_DWORD *, int))(*result + 176))(result, 1);
+  }
+  return result;
+}
+
+
+2090. __ZN12GameSelector12InTransitionEv  (Address: 0xdf6f8)
+伪c代码:
+bool __fastcall GameSelector::InTransition(GameSelector *this)
+{
+  int v1; // r1
+  int v2; // r2
+  int v3; // r0
+
+  v1 = *((_DWORD *)this + 45);
+  v2 = 0;
+  if ( v1 != -1 )
+  {
+    v3 = *((_DWORD *)this + 46);
+    v2 = 0;
+    if ( v3 != -1 )
+      return v1 != v3;
+  }
+  return v2;
+}
+
+
+2091. __ZN12GameSelector22ToggleQuickPlayButtonsEii  (Address: 0xdf72c)
+伪c代码:
+int __fastcall GameSelector::ToggleQuickPlayButtons(GameSelector *this, int a2, int a3)
+{
+  int v4; // r0
+  int v5; // r12
+  int v6; // r1
+  int v7; // r3
+  char *v8; // lr
+  int v9; // r1
+  int v10; // r0
+  int v11; // r8
+  int v12; // r9
+  bool v13; // zf
+  int v14; // r0
+  char *v15; // r1
+  int v16; // r5
+  bool v17; // zf
+
+  v4 = 13;
+  v5 = a3;
+  switch ( a2 )
+  {
+    case 2:
+    case 5:
+    case 7:
+      goto LABEL_4;
+    case 6:
+      v5 = 20;
+      v4 = 13;
+      a3 = 19;
+      goto LABEL_4;
+    case 8:
+      v5 = 17;
+      v4 = 18;
+      a3 = 13;
+LABEL_4:
+      v6 = v4 + 1;
+      v7 = 40 * v4 + 16;
+      if ( (unsigned int)(v4 + 1) <= 0x16 )
+        v6 = 22;
+      v8 = (char *)this + 4 * v4 + 196;
+      v9 = v4 - v6;
+      v10 = v4 - 2;
+      v11 = 0;
+      do
+      {
+        v12 = *(_DWORD *)&v8[-4 * v11];
+        v13 = v12 == 0;
+        if ( v12 )
+          v13 = v10 == v11;
+        if ( !v13 )
+        {
+          *(_BYTE *)(v12 + 78) = 1;
+          *(_BYTE *)(*(_DWORD *)&v8[-4 * v11] + 76) = 0;
+          *(_DWORD *)(*(_DWORD *)&v8[-4 * v11] + 168) = *(_DWORD *)(**((_DWORD **)this + 44) + v7 - 4);
+          *(_DWORD *)(*(_DWORD *)&v8[-4 * v11] + 180) = *(_DWORD *)(**((_DWORD **)this + 44) + v7);
+        }
+        --v11;
+        v7 += 40;
+      }
+      while ( v9 != v11 );
+      if ( a3 != -1 && v5 != -1 && a3 <= v5 )
+      {
+        v14 = 40 * a3 + 16;
+        v15 = (char *)this + 196;
+        do
+        {
+          v16 = *(_DWORD *)&v15[4 * a3];
+          v17 = v16 == 0;
+          if ( v16 )
+            v17 = a3 == 2;
+          if ( !v17 )
+          {
+            *(_BYTE *)(v16 + 78) = 0;
+            *(_BYTE *)(*(_DWORD *)&v15[4 * a3] + 76) = 1;
+            *(_BYTE *)(*(_DWORD *)&v15[4 * a3] + 80) = 0;
+            *(_DWORD *)(*(_DWORD *)&v15[4 * a3] + 168) = *(_DWORD *)(**((_DWORD **)this + 44) + v14 - 4);
+            *(_DWORD *)(*(_DWORD *)&v15[4 * a3] + 180) = *(_DWORD *)(**((_DWORD **)this + 44) + v14);
+          }
+          ++a3;
+          v14 += 40;
+        }
+        while ( a3 <= v5 );
+      }
+      break;
+    default:
+      break;
+  }
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 67) + 176))(*((_DWORD *)this + 67), 1);
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 70) + 176))(*((_DWORD *)this + 70), 1);
+  (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 68) + 176))(*((_DWORD *)this + 68), 0);
+  (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 69) + 176))(*((_DWORD *)this + 69), 0);
+  return (*(int (__fastcall **)(_DWORD, bool))(**((_DWORD **)this + 61) + 152))(*((_DWORD *)this + 61), a2 == 2);
+}
+
+
+2120. __ZN12GameSelector14DoShopTutorialEv  (Address: 0xdfd70)
+伪c代码:
+int __fastcall GameSelector::DoShopTutorial(GameSelector *this)
+{
+  int v1; // r3
+  int v2; // r1
+  StoreScreen *v4; // r5
+  int v5; // r1
+
+  v1 = 0;
+  v2 = *(_DWORD *)(*((_DWORD *)this + 74) + 1936);
+  if ( v2 )
+  {
+    v1 = 0;
+    if ( *(_DWORD *)(v2 + 15172) != 3 )
+    {
+      v4 = (StoreScreen *)LawnApp::ShowStoreScreen(*((_DWORD *)this + 74), (char *)this + 156, 0);
+      if ( (int)PlayerInfo::GetLevel(*(PlayerInfo **)(*((_DWORD *)this + 74) + 1936), 0) > 25
+        || *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 15172) == 2 )
+      {
+        v5 = 305;
+      }
+      else
+      {
+        v5 = 301;
+      }
+      StoreScreen::SetupForIntro(v4, v5, 0);
+      StoreScreen::SetTutorialState(v4, 0);
+      return 1;
+    }
+  }
+  return v1;
+}
+
+
+2121. __ZN12GameSelector18DisableScrollTimerEv  (Address: 0xdfe18)
+伪c代码:
+Win32Emulation *__fastcall GameSelector::DisableScrollTimer(GameSelector *this)
+{
+  Win32Emulation *result; // r0
+
+  result = (Win32Emulation *)*((_DWORD *)this + 85);
+  if ( result )
+    return Sexy::AchievementsWidget::SetScrollAchievementTimer(result, 0);
+  return result;
+}
+
+
+2122. __ZN12GameSelector9LostFocusEv  (Address: 0xdfe38)
+伪c代码:
+int __fastcall GameSelector::LostFocus(GameSelector *this)
+{
+  return Sexy::Widget::LostFocus(this);
+}
+
+
+2123. __ZN12GameSelector8GotFocusEv  (Address: 0xdfe48)
+伪c代码:
+int __fastcall GameSelector::GotFocus(GameSelector *this)
+{
+  return Sexy::Widget::GotFocus(this);
+}
+
+
+2124. __ZN12GameSelector15DrawScrollTimerEPN4Sexy8GraphicsE  (Address: 0xdfe58)
+伪c代码:
+void __fastcall GameSelector::DrawScrollTimer(GameSelector *this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  int32x2_t v3; // d1
+  uint32x2_t v4; // d2
+  float32x2_t v5; // d8
+  float32x2_t v6; // d9
+  int v7; // r0
+  bool v8; // zf
+  int v9; // r0
+  float v10; // r0
+  signed __int32 v11; // r0
+  float v12; // r0
+  int v13; // r2
+  int v14; // r0
+  int v15; // r1
+  int32x2_t v16; // d1
+  int32x2_t v17; // d0
+  float v18; // r0
+  int v19; // r6
+  void *v20; // r5
+  int v21; // r4
+  unsigned int TickCount; // r0
+  float32x2_t v23; // d0
+  int32x2_t v24; // d1
+  float32x2_t v25; // d1
+  float32x2_t v26; // d2
+  float32x2_t v27; // d0
+  float32x2_t v28; // d0
+  unsigned __int32 v29; // r0
+  unsigned __int32 v30; // r1
+  float32x2_t v31; // d0
+  float32x2_t v32; // d1
+  float32x2_t v33; // d2
+  float32x2_t v34; // d0
+  float32x2_t v35; // d0
+  unsigned __int32 v36; // r1
+  float32x2_t v37; // d0
+  float32x2_t v38; // d2
+  float32x2_t v39; // d1
+  float32x2_t v40; // d0
+  _DWORD *v41; // r1
+  int v42; // r3
+  int v43; // lr
+  int v44; // r4
+  int v45; // [sp+Ch] [bp-CCh]
+  float32_t v48; // [sp+18h] [bp-C0h] BYREF
+  float32_t v49; // [sp+1Ch] [bp-BCh]
+  _BYTE v50[8]; // [sp+28h] [bp-B0h] BYREF
+  _BYTE v51[8]; // [sp+30h] [bp-A8h] BYREF
+  _BYTE v52[8]; // [sp+38h] [bp-A0h] BYREF
+  _BYTE v53[8]; // [sp+40h] [bp-98h] BYREF
+
+  v45 = *(_DWORD *)(*((_DWORD *)this + 74) + 1936);
+  if ( v45 )
+  {
+    v7 = *((_DWORD *)this + 85);
+    v8 = v7 == 0;
+    if ( v7 )
+      v8 = *(_DWORD *)(v7 + 168) == 0;
+    if ( !v8 && *(_BYTE *)(v45 + 14978) )
+    {
+      std::wstring::basic_string(v50);
+      v9 = *(_DWORD *)(*((_DWORD *)this + 85) + 168);
+      if ( v9 == 4 )
+      {
+        v5.i32[0] = 1120403456;
+        v3.i32[0] = *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 15192);
+        v2.f32[0] = vcvt_f32_s32(v3).f32[0] / 1000.0;
+        v12 = floorf(vmul_f32(v2, v5).f32[0]);
+        Sexy::StrFormat(v52, "%", COERCE_UNSIGNED_INT64((float)(v12 / 100.0)));
+        std::wstring::operator=(v50, v52);
+        std::wstring::~wstring(v52);
+        v13 = 0;
+        v14 = *((_DWORD *)this + 85);
+        v15 = *(_DWORD *)(v14 + 172);
+        if ( v15 >= 1 )
+        {
+          if ( v15 >= 255 )
+            v15 = 255;
+          v13 = v15;
+        }
+        *(_DWORD *)(v14 + 192) = v13;
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)(*((_DWORD *)this + 85) + 180));
+      }
+      else if ( v9 == 3 )
+      {
+        v5.i32[0] = 1120403456;
+        v3.i32[0] = *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 15192);
+        v2.f32[0] = vcvt_f32_s32(v3).f32[0] / 1000.0;
+        v10 = floorf(vmul_f32(v2, v5).f32[0]);
+        Sexy::StrFormat(v51, "%", COERCE_UNSIGNED_INT64((float)(v10 / 100.0)));
+        std::wstring::operator=(v50, v51);
+        std::wstring::~wstring(v51);
+        v11 = TodAnimateCurve(0, 100, *(_DWORD *)(*((_DWORD *)this + 85) + 172) % 100, 255, 0.0, 11) + 64;
+        if ( v11 >= 255 )
+          v11 = 255;
+        *(_DWORD *)(*((_DWORD *)this + 85) + 192) = v11;
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)(*((_DWORD *)this + 85) + 180));
+      }
+      else
+      {
+        v5.i32[0] = 1120403456;
+        v3.i32[0] = Win32Emulation::GetTickCount((Win32Emulation *)0xC) - *(_DWORD *)(*((_DWORD *)this + 85) + 164);
+        v16 = (int32x2_t)vcvt_f32_u32((uint32x2_t)v3);
+        v2.f32[0] = *(float *)v16.i32 / 1000.0;
+        v17 = (int32x2_t)vmul_f32(v2, v5);
+        v18 = floorf(*(float *)v17.i32);
+        Sexy::StrFormat(v53, "%", COERCE_UNSIGNED_INT64((float)(v18 / 100.0)));
+        std::wstring::operator=(v50, v53);
+        std::wstring::~wstring(v53);
+        Sexy::Color::Color((Sexy::Color *)&v48, 8421376, *(_DWORD *)(*((_DWORD *)this + 85) + 172));
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)&v48);
+        v19 = Sexy::HOLE_IMG_HEIGHT;
+        v20 = Sexy::CHINA_IMG_HEIGHT;
+        v21 = *(_DWORD *)(*((_DWORD *)this + 85) + 44);
+        TickCount = Win32Emulation::GetTickCount((Win32Emulation *)0x13);
+        v17.i32[0] = (v21 + (v21 >> 31)) ^ (v21 >> 31);
+        v23 = vcvt_f32_s32(v17);
+        v16.i32[0] = 138 * v19 - (_DWORD)v20;
+        v24 = (int32x2_t)vcvt_f32_s32(v16);
+        v23.f32[0] = v23.f32[0] / *(float *)v24.i32;
+        v24.i32[0] = *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 15192);
+        v4.i32[0] = TickCount - *(_DWORD *)(*((_DWORD *)this + 85) + 164);
+        v25 = vcvt_f32_s32(v24);
+        v26 = vcvt_f32_u32(v4);
+        v27 = vmul_f32(v25, v23);
+        if ( v27.f32[0] >= v26.f32[0] || v25.f32[0] == -1.0 )
+        {
+          v35 = vsub_f32(v27, v26);
+          v26.i32[0] = -1023410176;
+          v29 = 0;
+          v36 = 0;
+          v37 = vabs_f32(v35);
+          v37.f32[0] = v37.f32[0] / 2000.0;
+          v25.f32[0] = v48;
+          v38 = vmul_f32(v37, v26);
+          v39 = vadd_f32(vcvt_f32_s32((int32x2_t)v25), v38);
+          if ( v39.f32[0] > 0.0 )
+          {
+            v36 = vcvt_s32_f32(v39).u32[0];
+            if ( v39.f32[0] >= 255.0 )
+              v36 = 255;
+          }
+          v39.i32[0] = 1124073472;
+          v48 = *(float *)&v36;
+          v38.f32[0] = v49;
+          v40 = vadd_f32(vcvt_f32_s32((int32x2_t)v38), vmul_f32(v37, v39));
+          if ( v40.f32[0] > 0.0 )
+          {
+            v29 = vcvt_s32_f32(v40).u32[0];
+            if ( v40.f32[0] >= 255.0 )
+              v29 = 255;
+          }
+        }
+        else
+        {
+          v28 = vsub_f32(v26, v27);
+          v26.f32[0] = v48;
+          v29 = 0;
+          v30 = 0;
+          v31 = vabs_f32(v28);
+          v31.f32[0] = v31.f32[0] / 2000.0;
+          v25.i32[0] = 1124073472;
+          v32 = vmul_f32(v31, v25);
+          v33 = vadd_f32(vcvt_f32_s32((int32x2_t)v26), v32);
+          if ( v33.f32[0] > 0.0 )
+          {
+            v30 = vcvt_s32_f32(v33).u32[0];
+            if ( v33.f32[0] >= 255.0 )
+              v30 = 255;
+          }
+          v33.i32[0] = -1023410176;
+          v48 = *(float *)&v30;
+          v32.f32[0] = v49;
+          v34 = vadd_f32(vcvt_f32_s32((int32x2_t)v32), vmul_f32(v31, v33));
+          if ( v34.f32[0] > 0.0 )
+          {
+            v29 = vcvt_s32_f32(v34).u32[0];
+            if ( v34.f32[0] >= 255.0 )
+              v29 = 255;
+          }
+        }
+        v49 = *(float *)&v29;
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)&v48);
+      }
+      Sexy::Graphics::SetFont(a2, (Sexy::Font *)Sexy::FONT_DWARVENTODCRAFT18);
+      v41 = (_DWORD *)*((_DWORD *)this + 85);
+      v42 = *((_DWORD *)a2 + 20);
+      v43 = *((_DWORD *)a2 + 21);
+      v44 = *((_DWORD *)a2 + 22);
+      v41[45] = *((_DWORD *)a2 + 19);
+      v41[46] = v42;
+      v41[47] = v43;
+      v41[48] = v44;
+      v5.i32[0] = *((_DWORD *)a2 + 2);
+      v6.i32[0] = *((_DWORD *)a2 + 3);
+      *((_DWORD *)a2 + 2) = 0;
+      *((_DWORD *)a2 + 3) = 0;
+      Sexy::Graphics::DrawString(a2, v50, 4, *(_DWORD *)(*((_DWORD *)this + 74) + 112) - 10);
+      *((_DWORD *)a2 + 2) = vcvt_f32_s32(vcvt_s32_f32(v6)).u32[0];
+      *((_DWORD *)a2 + 3) = vcvt_f32_s32(vcvt_s32_f32(v5)).u32[0];
+      std::wstring::~wstring(v50);
+    }
+  }
+}
+
+
+2125. __ZN12GameSelector24DrawCoinBankGameSelectorEPN4Sexy8GraphicsE  (Address: 0xe05e0)
+伪c代码:
+void __fastcall GameSelector::DrawCoinBankGameSelector(GameSelector *this, Sexy::Graphics *a2)
+{
+  int v2; // r0
+  bool v3; // zf
+  int v4; // r3
+  int v5; // r6
+  int v6; // r2
+  int v7; // r5
+  unsigned __int32 v8; // r0
+  int v9; // r5
+  int Coins; // r0
+  int v11; // r10
+  int v12; // r0
+  int v13; // [sp+Ch] [bp-B4h]
+  _BYTE v16[8]; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v17[16]; // [sp+20h] [bp-A0h] BYREF
+
+  v13 = *((_DWORD *)this + 74);
+  if ( *(_DWORD *)(v13 + 1936) && !*((_DWORD *)this + 113) )
+  {
+    v2 = *((_DWORD *)this + 87);
+    v3 = v2 == 0;
+    if ( v2 )
+      v3 = *(_DWORD *)(v2 + 192) == 0;
+    if ( !v3 )
+    {
+      v4 = *(_DWORD *)(Sexy::IMAGE_COINBANK + 24);
+      v5 = Sexy::QUICKPLAY_ORIGIN_X + 6;
+      v6 = *((_DWORD *)this + 124);
+      v7 = *(_DWORD *)(v13 + 112) - v4;
+      if ( *((_BYTE *)this + 500) )
+        v8 = TodAnimateCurve(15, 0, v6, 0, *(float *)&v4, 4);
+      else
+        v8 = TodAnimateCurve(15, 0, v6, v4, 0.0, 4);
+      v9 = v8 + v7;
+      Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_COINBANK, v5, v9);
+      Sexy::Color::Color((Sexy::Color *)v17, 180, 255, 90);
+      Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v17);
+      Sexy::Graphics::SetFont(a2, (Sexy::Font *)Sexy::FONT_CONTINUUMBOLD14);
+      Coins = PlayerInfo::GetCoins(*(PlayerInfo **)(*((_DWORD *)this + 74) + 1936), 1, 0);
+      LawnApp::GetMoneyString((LawnApp *)v16, Coins);
+      v11 = Sexy::GameSelector_CoinBankStringOffset;
+      v12 = (*(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)Sexy::FONT_CONTINUUMBOLD14 + 36))(
+              Sexy::FONT_CONTINUUMBOLD14,
+              v16);
+      Sexy::Graphics::DrawString(a2, v16, v11 + v5 - v12, dword_591E94 + v9);
+      std::wstring::~wstring(v16);
+    }
+  }
+}
+
+
+2126. __ZN12GameSelector14InitComponentsEv  (Address: 0xe088c)
+伪c代码:
+int __fastcall GameSelector::InitComponents(GameSelector *this)
+{
+  Sexy::ButtonListener *v1; // r4
+  int v3; // r8
+  char *v4; // r11
+  int *v5; // r1
+  Sexy::Widget *NewButton; // r0
+  char *v7; // r11
+  int result; // r0
+
+  v1 = (GameSelector *)((char *)this + 152);
+  v3 = 0;
+  do
+  {
+    while ( 1 )
+    {
+      v4 = (char *)this + 4 * v3;
+      v5 = (int *)(**((_DWORD **)this + 44) + 40 * v3);
+      NewButton = MakeNewButton(*v5, v1, (int)(v5 + 1), v5[2], v5[3], v5[4], v5[5]);
+      *((_DWORD *)v4 + 49) = NewButton;
+      v7 = v4 + 196;
+      (*(void (__fastcall **)(Sexy::Widget *, _DWORD, _DWORD, _DWORD, _DWORD))(*(_DWORD *)NewButton + 184))(
+        NewButton,
+        *(_DWORD *)(**((_DWORD **)this + 44) + 40 * v3 + 24),
+        *(_DWORD *)(**((_DWORD **)this + 44) + 40 * v3 + 28),
+        *(_DWORD *)(**((_DWORD **)this + 44) + 40 * v3 + 32),
+        *(_DWORD *)(**((_DWORD **)this + 44) + 40 * v3 + 36));
+      *(_BYTE *)(*(_DWORD *)v7 + 76) = 1;
+      if ( v3 != 4 )
+        break;
+      v3 = 5;
+    }
+    ++v3;
+    *(_DWORD *)(*(_DWORD *)v7 + 300) = 0;
+    *(_DWORD *)(*(_DWORD *)v7 + 304) = 0;
+    *(_DWORD *)(*(_DWORD *)v7 + 328) = 1;
+    result = *(_DWORD *)v7;
+    *(_DWORD *)(*(_DWORD *)v7 + 332) = 1;
+  }
+  while ( v3 != 25 );
+  return result;
+}
+
+
+2127. __ZN12GameSelector8SetSceneEN4Sexy9MenuSceneEb  (Address: 0xe0958)
+伪c代码:
+unsigned __int32 __fastcall GameSelector::SetScene(_DWORD *a1, int a2)
+{
+  float32x2_t v2; // d0
+  int32x2_t v3; // d1
+  int v4; // r2
+  bool v7; // zf
+  unsigned __int32 result; // r0
+  Reanimation *v9; // r6
+  int v10; // r0
+  float v11; // r2
+  bool v12; // zf
+  int v13; // r1
+  bool v14; // zf
+  int v15; // r0
+
+  v4 = a1[45];
+  v7 = v4 == -1;
+  if ( v4 == -1 )
+    v7 = a1[46] == -1;
+  if ( v7 )
+  {
+    result = 0;
+    a1[46] = a2;
+    a1[47] = 0;
+    goto LABEL_28;
+  }
+  v9 = (Reanimation *)LawnApp::ReanimationTryToGet(a1[74], a1[42]);
+  LawnApp::ReanimationTryToGet(a1[74], a1[43]);
+  if ( a2 == 4 )
+  {
+    v10 = a1[45];
+    if ( (unsigned int)(v10 + 1) > 1 || !v9 )
+      goto LABEL_21;
+    Reanimation::PlayReanim(v9, ReanimTrackId_anim_slide_to_more_ways_to_play, 3, 0, 30.0);
+    *((_DWORD *)v9 + 1) = 1065353216;
+    goto LABEL_20;
+  }
+  if ( a2 == 2 )
+  {
+    v10 = a1[45];
+    v12 = v10 == 4;
+    if ( v10 != 4 )
+      v12 = v9 == 0;
+    if ( v12 )
+      goto LABEL_21;
+    v11 = 30.0;
+    goto LABEL_12;
+  }
+  if ( a2 )
+  {
+LABEL_20:
+    v10 = a1[45];
+    goto LABEL_21;
+  }
+  v10 = a1[45];
+  if ( v10 == 2 )
+  {
+    if ( v9 )
+    {
+      v11 = -30.0;
+LABEL_12:
+      Reanimation::PlayReanim(v9, ReanimTrackId_anim_slide_to_more_ways_to_play, 3, 0, v11);
+      goto LABEL_20;
+    }
+    goto LABEL_20;
+  }
+LABEL_21:
+  if ( v10 != -1 )
+  {
+    v13 = a1[46];
+    v14 = v13 == -1;
+    if ( v13 != -1 )
+      v14 = v10 == v13;
+    if ( !v14 )
+    {
+      a1[45] = v13;
+      v15 = a1[44];
+      a1[47] = *(_DWORD *)(v15 + 104);
+      a1[48] = *(_DWORD *)(v15 + 104);
+    }
+  }
+  a1[46] = a2;
+  result = *(_DWORD *)(a1[44] + 104);
+  a1[47] = result;
+  if ( v9 )
+  {
+    v3.i32[0] = 100 * *((_DWORD *)v9 + 7);
+    v2.f32[0] = vcvt_f32_s32(v3).f32[0] / 30.0;
+    result = vcvt_s32_f32(v2).u32[0];
+    a1[47] = result;
+  }
+LABEL_28:
+  a1[48] = result;
+  return result;
+}
+
+
+2128. __ZN12GameSelector18SetupQuickPlayAreaEii  (Address: 0xe0b00)
+伪c代码:
+_DWORD *__fastcall GameSelector::SetupQuickPlayArea(GameSelector *this, int a2, int a3)
+{
+  LawnApp *v4; // r2
+  int v7; // r3
+  int v8; // r2
+  _DWORD *v9; // r3
+  int v10; // t1
+  _DWORD *result; // r0
+  bool v12; // zf
+  int v13; // r1
+
+  v4 = (LawnApp *)*((_DWORD *)this + 74);
+  v7 = *((_DWORD *)v4 + 484);
+  if ( v7 )
+  {
+    switch ( a2 )
+    {
+      case 2:
+        if ( *(_DWORD *)(v7 + 15456) )
+        {
+          LawnApp::IsChineseLevel(v4);
+          *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 15460) = 0;
+          goto LABEL_11;
+        }
+        break;
+      case 5:
+        v8 = 15464;
+        goto LABEL_4;
+      case 6:
+        v8 = 15456;
+        goto LABEL_4;
+      case 7:
+        v8 = 15468;
+        goto LABEL_4;
+      case 8:
+        v8 = 15460;
+LABEL_4:
+        v10 = *(_DWORD *)(v7 + v8);
+        v9 = (_DWORD *)(v7 + v8);
+        if ( v10 )
+        {
+          *v9 = 0;
+LABEL_11:
+          LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 74));
+        }
+        break;
+      default:
+        break;
+    }
+  }
+  GameSelector::SetScene(this, 4);
+  *((_BYTE *)this + 500) = 1;
+  *((_DWORD *)this + 124) = 15;
+  GameSelector::ToggleQuickPlayButtons(this, a2, a3);
+  *((_DWORD *)this + 83) = a3;
+  result = (_DWORD *)*((_DWORD *)this + a3 + 49);
+  if ( result )
+  {
+    v12 = a3 == 18;
+    v13 = result[42];
+    if ( a3 != 18 )
+      v12 = a3 == 21;
+    result[42] = result[45];
+    result[44] = v13;
+    result[45] = v13;
+    if ( v12 )
+      return (_DWORD *)(*(int (__fastcall **)(_DWORD *, int))(*result + 176))(result, 1);
+  }
+  return result;
+}
+
+
+2129. __ZThn164_N12GameSelector22QuickPlayStageSelectedEii  (Address: 0xe0c3c)
+伪c代码:
+int __fastcall `non-virtual thunk to'GameSelector::QuickPlayStageSelected(GameSelector *this, int a2, int a3)
+{
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 33) + 216))(*((_DWORD *)this + 33), Sexy::SOUND_TAP);
+  LawnApp::KillGameSelector(*((LawnApp **)this + 33));
+  return LawnApp::PreNewGame(*((_DWORD *)this + 33), a2, 1);
+}
+
+
+2130. __ZN12GameSelector22QuickPlayStageSelectedEii  (Address: 0xe0c88)
+伪c代码:
+int __fastcall GameSelector::QuickPlayStageSelected(GameSelector *this, int a2, int a3)
+{
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 216))(*((_DWORD *)this + 74), Sexy::SOUND_TAP);
+  LawnApp::KillGameSelector(*((LawnApp **)this + 74));
+  return LawnApp::PreNewGame(*((_DWORD *)this + 74), a2, 1);
+}
+
+
+2131. __ZThn160_N12GameSelector15BackFromAlmanacEv  (Address: 0xe0cd4)
+伪c代码:
+int __fastcall `non-virtual thunk to'GameSelector::BackFromAlmanac(GameSelector *this)
+{
+  return GameSelector::BackFromAlmanac((GameSelector *)((char *)this - 160));
+}
+
+
+2132. __ZN12GameSelector15BackFromAlmanacEv  (Address: 0xe0ce8)
+伪c代码:
+void __fastcall GameSelector::BackFromAlmanac(GameSelector *this)
+{
+  int v1; // r1
+  _BYTE v3[8]; // [sp+8h] [bp-A0h] BYREF
+  _BYTE v4[8]; // [sp+10h] [bp-98h] BYREF
+
+  Music::MakeSureMusicIsPlaying(*(_DWORD *)(*((_DWORD *)this + 74) + 1952), 7);
+  std::allocator<char>::allocator(v4, v1);
+  std::string::string(v3, "DelayLoad_Pool_Night", v4);
+  TodDeleteResources((const std::string *)v3);
+  std::string::~string((std::string *)v3);
+  std::allocator<char>::~allocator(v4);
+  Sexy::SexyAppBase::CleanSharedImages(*((Sexy::SexyAppBase **)this + 74));
+  LawnApp::UnloadInGameResources(*((LawnApp **)this + 74));
+  LawnApp::loadMenuResources(*((LawnApp **)this + 74));
+}
+
+
+2133. __ZN12GameSelector9LowerSignEv  (Address: 0xe0e7c)
+伪c代码:
+int __fastcall GameSelector::LowerSign(GameSelector *this)
+{
+  Reanimation *v2; // r0
+  int result; // r0
+
+  v2 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+  Reanimation::PlayReanim(v2, ReanimTrackId_anim_drop, 3, 0, 30.0);
+  *((_DWORD *)this + 109) = 3;
+  result = 1;
+  *((_BYTE *)this + 476) = 1;
+  return result;
+}
+
+
+2134. __ZN12GameSelector19UpdateSceneTransferEv  (Address: 0xe0ed8)
+伪c代码:
+int __fastcall GameSelector::UpdateSceneTransfer(int this)
+{
+  __int64 v1; // r4
+  int v2; // r6
+  bool v3; // zf
+  int v4; // r2
+  unsigned __int32 v5; // r5
+  unsigned __int32 v6; // r0
+  int v7; // r5
+  int v8; // r5
+  bool v9; // zf
+  Reanimation *v10; // r0
+
+  v1 = *(_QWORD *)(this + 180);
+  v2 = this;
+  if ( (_DWORD)v1 == -1 )
+  {
+    (*(void (__fastcall **)(int, int, int))(*(_DWORD *)this + 192))(
+      this,
+      -*(_DWORD *)(*(_DWORD *)(this + 176) + 4 * HIDWORD(v1) + 32),
+      -*(_DWORD *)(*(_DWORD *)(this + 176) + 4 * HIDWORD(v1) + 56));
+    this = *(_DWORD *)(v2 + 184);
+    *(_DWORD *)(v2 + 180) = this;
+    *(_DWORD *)(v2 + 184) = -1;
+    *(_DWORD *)(v2 + 188) = 0;
+  }
+  else
+  {
+    v3 = HIDWORD(v1) == -1;
+    if ( HIDWORD(v1) != -1 )
+      v3 = (_DWORD)v1 == HIDWORD(v1);
+    if ( !v3 )
+    {
+      v4 = *(_DWORD *)(this + 188);
+      if ( v4 < 1 )
+      {
+        *(_DWORD *)(this + 180) = HIDWORD(v1);
+        *(_DWORD *)(this + 184) = -1;
+        *(_DWORD *)(this + 188) = 0;
+        v7 = *(_DWORD *)(this + 176) + 4 * HIDWORD(v1);
+        this = *(_DWORD *)(v7 + 32);
+        *(_DWORD *)(v2 + 40) = -this;
+        v8 = *(_DWORD *)(v7 + 56);
+        *(_DWORD *)(v2 + 44) = -v8;
+        if ( this == Sexy::MAIN_MENU_ORIGIN_X )
+        {
+          v9 = v8 == 0;
+          if ( !v8 )
+            v9 = *(_DWORD *)(v2 + 436) == 1;
+          if ( v9 )
+          {
+            v10 = (Reanimation *)LawnApp::ReanimationGet(*(_DWORD *)(v2 + 296), *(_DWORD *)(v2 + 364));
+            Reanimation::PlayReanim(v10, ReanimTrackId_anim_drop, 3, 0, 30.0);
+            *(_DWORD *)(v2 + 436) = 3;
+            this = 1;
+            *(_BYTE *)(v2 + 476) = 1;
+          }
+        }
+      }
+      else
+      {
+        v5 = TodAnimateCurve(
+               *(_DWORD *)(this + 192),
+               0,
+               v4,
+               *(_DWORD *)(*(_DWORD *)(this + 176) + 32 + 4 * v1),
+               *(float *)(*(_DWORD *)(this + 176) + 32 + 4 * HIDWORD(v1)),
+               5);
+        v6 = TodAnimateCurve(
+               *(_DWORD *)(v2 + 192),
+               0,
+               *(_DWORD *)(v2 + 188),
+               *(_DWORD *)(*(_DWORD *)(v2 + 176) + 56 + 4 * *(_DWORD *)(v2 + 180)),
+               *(float *)(*(_DWORD *)(v2 + 176) + 56 + 4 * *(_DWORD *)(v2 + 184)),
+               5);
+        this = (*(int (__fastcall **)(int, unsigned __int32, unsigned __int32))(*(_DWORD *)v2 + 192))(v2, -v5, -v6);
+        --*(_DWORD *)(v2 + 188);
+      }
+    }
+  }
+  return this;
+}
+
+
+2135. __ZThn152_N12GameSelector11ButtonPressEii  (Address: 0xe1074)
+伪c代码:
+int __fastcall `non-virtual thunk to'GameSelector::ButtonPress(GameSelector *this, int a2, int a3)
+{
+  return GameSelector::ButtonPress((GameSelector *)((char *)this - 152), a2, a3);
+}
+
+
+2136. __ZN12GameSelector11ButtonPressEii  (Address: 0xe1088)
+伪c代码:
+Reanimation *__fastcall GameSelector::ButtonPress(Reanimation *this, int a2, int a3)
+{
+  Reanimation *v4; // r5
+  int *v5; // r1
+  int v6; // r1
+  Reanimation *v7; // r5
+  int *v8; // r0
+  int *v9; // r1
+  Image *v10; // r2
+  const char *v11; // r1
+
+  if ( !*((_DWORD *)this + 113) )
+  {
+    v4 = this;
+    if ( (unsigned int)(a2 - 100) > 1 )
+    {
+      v6 = *((_DWORD *)this + 10);
+      this = (Reanimation *)Sexy::MORE_GAMES_ORIGIN_X;
+      if ( v6 + Sexy::MORE_GAMES_ORIGIN_X )
+      {
+        v5 = &Sexy::SOUND_TAP;
+      }
+      else
+      {
+        if ( a2 != 117 )
+          return this;
+        v5 = &Sexy::SOUND_TAP;
+      }
+    }
+    else
+    {
+      v5 = &Sexy::SOUND_GRAVEBUTTON;
+    }
+    (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)v4 + 74) + 216))(*((_DWORD *)v4 + 74), *v5);
+    this = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)v4 + 74), *((_DWORD *)v4 + 91));
+    if ( this )
+    {
+      v7 = this;
+      if ( a2 == 24 )
+      {
+        Reanimation::SetImageOverride(
+          this,
+          (const char *)ReanimTrackId_woodsign6_low,
+          (Image *)Sexy::IMAGE_REANIM_WOODSIGN6_HIGHLIGHT);
+        v10 = (Image *)Sexy::IMAGE_REANIM_WOODSIGN6_HIGHLIGHT;
+        v11 = (const char *)ReanimTrackId_woodsign6_high;
+      }
+      else
+      {
+        if ( a2 == 23 )
+        {
+          v8 = &Sexy::IMAGE_REANIM_WOODSIGN5_HIGHLIGHT;
+          v9 = &ReanimTrackId_woodsign5;
+        }
+        else
+        {
+          if ( a2 != 10 )
+            return this;
+          v8 = &Sexy::IMAGE_REANIM_WOODSIGN4_HIGHLIGHT;
+          v9 = &ReanimTrackId_woodsign4;
+        }
+        v10 = (Image *)*v8;
+        v11 = (const char *)*v9;
+      }
+      return (Reanimation *)Reanimation::SetImageOverride(v7, v11, v10);
+    }
+  }
+  return this;
+}
+
+
+2137. __ZN12GameSelector23PopulateQuickPlayWidgetEv  (Address: 0xe11cc)
+伪c代码:
+int __fastcall GameSelector::PopulateQuickPlayWidget(GameSelector *this)
+{
+  _DWORD *v1; // r1
+  int v3; // r0
+  int v4; // r1
+  int v5; // r1
+  _DWORD *v6; // r0
+  _DWORD *v7; // r10
+  int v8; // r1
+  int v9; // r1
+  int v10; // r1
+  int v11; // r1
+  int v12; // r1
+  int v13; // r1
+  int v14; // r1
+  int v15; // r1
+  int v16; // r0
+  _DWORD *v17; // r0
+  _DWORD *v18; // r8
+  int v19; // r1
+  int v20; // r1
+  int v21; // r1
+  int v22; // r1
+  int v23; // r1
+  int v24; // r1
+  int v25; // r1
+  int v26; // r1
+  int v27; // r0
+  int v28; // r5
+  int v29; // r6
+  _DWORD *v30; // r0
+  _DWORD *v31; // r11
+  int v32; // r1
+  int v33; // r1
+  int v34; // r1
+  int v35; // r1
+  int v36; // r1
+  int v37; // r1
+  int v38; // r1
+  int v39; // r1
+  int v40; // r0
+  int v41; // r8
+  int v42; // r10
+  int v43; // r5
+  bool v44; // zf
+  int v45; // r8
+  int v46; // r10
+  _DWORD *StoreItemPack; // r0
+  int v48; // r1
+  _DWORD *v49; // r6
+  int v50; // r5
+  bool v51; // zf
+  int v52; // r1
+  int v53; // r1
+  int v54; // r1
+  int v55; // r1
+  int v56; // r1
+  int v57; // r1
+  int v58; // r1
+  int v59; // r1
+  int v60; // r0
+
+  v1 = (_DWORD *)*((_DWORD *)this + 87);
+  v1[41] = v1[40];
+  v1[48] = 0;
+  switch ( *((_DWORD *)this + 83) )
+  {
+    case 2:
+      if ( !std::string::compare((std::string *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 36), "Gwertzman") )
+      {
+        v46 = -20;
+        v45 = 38;
+        Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 126);
+      }
+      else
+      {
+        v45 = 38;
+        v46 = -20;
+      }
+      while ( 1 )
+      {
+        StoreItemPack = (_DWORD *)GetStoreItemPack(v45);
+        v49 = StoreItemPack;
+        v50 = *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + v46 + 1028);
+        v51 = v50 == 0;
+        if ( v50 )
+        {
+          v48 = *StoreItemPack;
+          v51 = *StoreItemPack == -1;
+        }
+        if ( v51 )
+        {
+          v60 = *((_DWORD *)this + 87);
+          v59 = -1;
+        }
+        else
+        {
+          if ( v48 )
+            Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v48);
+          v52 = v49[1];
+          if ( v52 )
+            Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v52);
+          v53 = v49[2];
+          if ( v53 )
+            Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v53);
+          v54 = v49[3];
+          if ( v54 )
+            Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v54);
+          v55 = v49[4];
+          if ( v55 )
+            Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v55);
+          v56 = v49[5];
+          if ( v56 )
+            Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v56);
+          v57 = v49[6];
+          if ( v57 )
+            Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v57);
+          v58 = v49[7];
+          if ( v58 )
+            Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v58);
+          v59 = v49[8];
+          if ( !v59 )
+            goto LABEL_111;
+          v60 = *((_DWORD *)this + 87);
+        }
+        Sexy::QuickPlayWidget::AddLevel(v60, v59);
+LABEL_111:
+        ++v45;
+        v46 += 4;
+        if ( !v46 )
+        {
+          *(_DWORD *)(*((_DWORD *)this + 87) + 192) = 1;
+          v5 = Sexy::GameSelector_SelectorButtonExtraHeight;
+          goto LABEL_113;
+        }
+      }
+    case 0xD:
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 72);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 74);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 77);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 79);
+      v3 = *((_DWORD *)this + 87);
+      v4 = 81;
+      goto LABEL_3;
+    case 0xE:
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 82);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 84);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 87);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 89);
+      v3 = *((_DWORD *)this + 87);
+      v4 = 91;
+      goto LABEL_3;
+    case 0xF:
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 92);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 94);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 97);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 99);
+      v3 = *((_DWORD *)this + 87);
+      v4 = 101;
+      goto LABEL_3;
+    case 0x10:
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 102);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 104);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 107);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 109);
+      v3 = *((_DWORD *)this + 87);
+      v4 = 111;
+      goto LABEL_3;
+    case 0x11:
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 112);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 114);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 117);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 119);
+      v3 = *((_DWORD *)this + 87);
+      v4 = 116;
+LABEL_3:
+      Sexy::QuickPlayWidget::AddLevel(v3, v4);
+      v5 = 0;
+      goto LABEL_113;
+    case 0x12:
+      v28 = 245;
+      v29 = 31;
+      break;
+    case 0x13:
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 60);
+      v6 = (_DWORD *)GetStoreItemPack(33);
+      v7 = v6;
+      if ( *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 988) )
+      {
+        if ( *v6 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), *v6);
+        v8 = v7[1];
+        if ( v8 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v8);
+        v9 = v7[2];
+        if ( v9 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v9);
+        v10 = v7[3];
+        if ( v10 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v10);
+        v11 = v7[4];
+        if ( v11 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v11);
+        v12 = v7[5];
+        if ( v12 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v12);
+        v13 = v7[6];
+        if ( v13 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v13);
+        v14 = v7[7];
+        if ( v14 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v14);
+        v15 = v7[8];
+        if ( !v15 )
+        {
+LABEL_32:
+          v5 = Sexy::GameSelector_SelectorButtonExtraHeight;
+          *(_DWORD *)(*((_DWORD *)this + 87) + 192) = 2;
+          goto LABEL_113;
+        }
+        v16 = *((_DWORD *)this + 87);
+      }
+      else
+      {
+        v16 = *((_DWORD *)this + 87);
+        v15 = -1;
+      }
+      Sexy::QuickPlayWidget::AddLevel(v16, v15);
+      goto LABEL_32;
+    case 0x14:
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 50);
+      v17 = (_DWORD *)GetStoreItemPack(34);
+      v18 = v17;
+      if ( *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 992) )
+      {
+        if ( *v17 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), *v17);
+        v19 = v18[1];
+        if ( v19 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v19);
+        v20 = v18[2];
+        if ( v20 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v20);
+        v21 = v18[3];
+        if ( v21 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v21);
+        v22 = v18[4];
+        if ( v22 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v22);
+        v23 = v18[5];
+        if ( v23 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v23);
+        v24 = v18[6];
+        if ( v24 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v24);
+        v25 = v18[7];
+        if ( v25 )
+          Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v25);
+        v26 = v18[8];
+        if ( !v26 )
+        {
+LABEL_54:
+          v5 = Sexy::GameSelector_SelectorButtonExtraHeight;
+          *(_DWORD *)(*((_DWORD *)this + 87) + 192) = 3;
+          goto LABEL_113;
+        }
+        v27 = *((_DWORD *)this + 87);
+      }
+      else
+      {
+        v27 = *((_DWORD *)this + 87);
+        v26 = -1;
+      }
+      Sexy::QuickPlayWidget::AddLevel(v27, v26);
+      goto LABEL_54;
+    case 0x15:
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 1);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 2);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 3);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 4);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 5);
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 13);
+      if ( *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 1228) )
+      {
+        Sexy::QuickPlayWidget::SetUnlockChallengeIndex(*((_DWORD *)this + 87), 0, 1);
+        *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 1228) = 0;
+      }
+      v5 = Sexy::GameSelector_SelectorButtonExtraHeight;
+      *(_DWORD *)(*((_DWORD *)this + 87) + 192) = 4;
+      goto LABEL_113;
+    default:
+      v5 = 0;
+      goto LABEL_113;
+  }
+  do
+  {
+    v30 = (_DWORD *)GetStoreItemPack(v29);
+    v31 = v30;
+    if ( !*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 4 * v28) )
+    {
+      v40 = *((_DWORD *)this + 87);
+      v39 = -1;
+      goto LABEL_76;
+    }
+    if ( *v30 )
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), *v30);
+    v32 = v31[1];
+    if ( v32 )
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v32);
+    v33 = v31[2];
+    if ( v33 )
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v33);
+    v34 = v31[3];
+    if ( v34 )
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v34);
+    v35 = v31[4];
+    if ( v35 )
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v35);
+    v36 = v31[5];
+    if ( v36 )
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v36);
+    v37 = v31[6];
+    if ( v37 )
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v37);
+    v38 = v31[7];
+    if ( v38 )
+      Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), v38);
+    v39 = v31[8];
+    if ( v39 )
+    {
+      v40 = *((_DWORD *)this + 87);
+LABEL_76:
+      Sexy::QuickPlayWidget::AddLevel(v40, v39);
+    }
+    ++v28;
+    ++v29;
+  }
+  while ( v28 != 247 );
+  if ( *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 1216) )
+  {
+    Sexy::QuickPlayWidget::SetUnlockChallengeIndex(*((_DWORD *)this + 87), 1, 0);
+    *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 1216) = 0;
+  }
+  v41 = Sexy::GameSelector_SelectorButtonExtraHeight;
+  GetStoreItemPack(31);
+  v42 = *(_DWORD *)(*((_DWORD *)this + 74) + 1936);
+  v43 = *(_DWORD *)(v42 + 980);
+  v44 = v43 == 0;
+  if ( v43 )
+    v44 = *(_DWORD *)(v42 + 52) == 0;
+  if ( !v44 )
+  {
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 17);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 29);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 24);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 45);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 31);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 16);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 19);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 20);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 21);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 22);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 26);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 27);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 28);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 30);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 32);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 33);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 34);
+    Sexy::QuickPlayWidget::AddLevel(*((_DWORD *)this + 87), 35);
+  }
+  v5 = v41;
+  *(_DWORD *)(*((_DWORD *)this + 87) + 192) = 1;
+LABEL_113:
+  Sexy::QuickPlayWidget::SizeToFit(*((Sexy::QuickPlayWidget **)this + 87), v5);
+  Sexy::ScrollWidget::ScrollToMin(*((Sexy::ScrollWidget **)this + 88), 0);
+  *(_BYTE *)(*((_DWORD *)this + 87) + 184) = 0;
+  return (*(int (__fastcall **)(_DWORD, int, int, _DWORD, int))(**((_DWORD **)this + 88) + 184))(
+           *((_DWORD *)this + 88),
+           Sexy::QUICKPLAY_ORIGIN_X,
+           Sexy::QUICK_PLAY_SCROLL_WIDGET_Y,
+           *(_DWORD *)(*((_DWORD *)this + 74) + 108),
+           *(_DWORD *)(*((_DWORD *)this + 87) + 52) + 5);
+}
+
+
+2138. __ZN12GameSelector15MoveToQuickplayEb  (Address: 0xe20b0)
+伪c代码:
+_DWORD *__fastcall GameSelector::MoveToQuickplay(GameSelector *this, int a2)
+{
+  _DWORD *v3; // r0
+  int v4; // r1
+  int v5; // r2
+  int v6; // r1
+  _DWORD *v7; // r1
+  int v8; // t1
+  _DWORD *result; // r0
+  int v10; // r0
+
+  if ( a2 )
+    *((_DWORD *)this + 120) = 180;
+  v3 = (_DWORD *)*((_DWORD *)this + 87);
+  v3[41] = v3[40];
+  v3[48] = 0;
+  Sexy::QuickPlayWidget::SizeToFit(*((Sexy::QuickPlayWidget **)this + 87), 0);
+  (*(void (__fastcall **)(GameSelector *, int, _DWORD))(*(_DWORD *)this + 192))(this, -Sexy::QUICKPLAY_ORIGIN_X, 0);
+  *((_BYTE *)this + 500) = 1;
+  *((_DWORD *)this + 124) = 1;
+  if ( LawnApp::IsQuickPlayMode(*((LawnApp **)this + 74)) )
+  {
+    v4 = 8;
+    v5 = 13;
+    return GameSelector::SetupQuickPlayArea(this, v4, v5);
+  }
+  if ( !LawnApp::IsChineseLevel(*((LawnApp **)this + 74)) )
+  {
+    if ( LawnApp::IsSurvivalMode(*((LawnApp **)this + 74)) )
+    {
+      v4 = 7;
+      v5 = 21;
+    }
+    else
+    {
+      v10 = *(_DWORD *)(*((_DWORD *)this + 74) + 1888);
+      if ( (unsigned int)(v10 - 60) > 9 )
+      {
+        if ( (unsigned int)(v10 - 50) > 9 )
+        {
+          v4 = 5;
+          v5 = 18;
+        }
+        else
+        {
+          v4 = 6;
+          v5 = 20;
+        }
+      }
+      else
+      {
+        v4 = 6;
+        v5 = 19;
+      }
+    }
+    return GameSelector::SetupQuickPlayArea(this, v4, v5);
+  }
+  v6 = *(_DWORD *)(*((_DWORD *)this + 74) + 1936);
+  if ( v6 )
+  {
+    v8 = *(_DWORD *)(v6 + 15176);
+    v7 = (_DWORD *)(v6 + 15176);
+    if ( (unsigned int)(v8 - 1) <= 1 )
+    {
+      *v7 = 3;
+      LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 74));
+    }
+  }
+  GameSelector::SetScene(this, 3);
+  *((_BYTE *)this + 500) = 1;
+  *((_DWORD *)this + 124) = 15;
+  result = (_DWORD *)GameSelector::ToggleQuickPlayButtons(this, 2, 2);
+  *((_DWORD *)this + 83) = 2;
+  return result;
+}
+
+
+2139. __ZN12GameSelector16ClickedAdventureEv  (Address: 0xe2220)
+伪c代码:
+int __fastcall GameSelector::ClickedAdventure(GameSelector *this)
+{
+  int v2; // r5
+  int v3; // r0
+  int IsIceDemo; // r0
+  int v5; // r3
+  int v6; // r1
+  int v7; // r2
+  int v8; // r0
+  LawnApp *v9; // r0
+  int v10; // r1
+  StoreScreen *v11; // r0
+  int v12; // r1
+  int result; // r0
+  LawnApp *v14; // r0
+  PlayerInfo *v15; // r0
+  int v16; // r6
+  int Level; // r3
+  int v18; // r0
+  StoreScreen *v19; // r8
+
+  v2 = 49;
+  Music::StopAllMusic(*(Music **)(*((_DWORD *)this + 74) + 1952));
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 76) + 176))(*((_DWORD *)this + 76), 1);
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 77) + 176))(*((_DWORD *)this + 77), 1);
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 80) + 176))(*((_DWORD *)this + 80), 1);
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 78) + 176))(*((_DWORD *)this + 78), 1);
+  do
+  {
+    v3 = *((_DWORD *)this + v2++);
+    (*(void (__fastcall **)(int, int))(*(_DWORD *)v3 + 176))(v3, 1);
+  }
+  while ( v2 != 74 );
+  IsIceDemo = LawnApp::IsIceDemo(*((LawnApp **)this + 74));
+  v5 = *((_DWORD *)this + 74);
+  if ( IsIceDemo )
+  {
+    v6 = 42;
+    v7 = 0;
+LABEL_27:
+    v8 = v5;
+    return LawnApp::PreNewGame(v8, v6, v7);
+  }
+  if ( LawnApp::IsFirstTimeAdventureMode(*((LawnApp **)this + 74))
+    && *((_DWORD *)this + 111) == 1
+    && !LawnApp::SaveFileExists(*((LawnApp **)this + 74)) )
+  {
+    v8 = *((_DWORD *)this + 74);
+    v6 = 71;
+    v7 = 0;
+    return LawnApp::PreNewGame(v8, v6, v7);
+  }
+  v9 = (LawnApp *)*((_DWORD *)this + 74);
+  v10 = *((_DWORD *)v9 + 484);
+  if ( *(_DWORD *)(v10 + 1240) && *((_DWORD *)this + 111) == 35 )
+  {
+    v11 = (StoreScreen *)LawnApp::ShowStoreScreen(v9, (char *)this + 156, 0);
+    v12 = 601;
+LABEL_12:
+    result = StoreScreen::SetupForIntro(v11, v12, 0);
+    *((_BYTE *)this + 494) = 1;
+    return result;
+  }
+  if ( *(_DWORD *)(v10 + 15180) && *((_DWORD *)this + 111) == 25 )
+  {
+    v11 = (StoreScreen *)LawnApp::ShowStoreScreen(v9, (char *)this + 156, 0);
+    v12 = 2100;
+    goto LABEL_12;
+  }
+  if ( !*(_BYTE *)(v10 + 15159)
+    && !LawnApp::HasFinishedAdventure(v9)
+    && PlayerInfo::GetLevel(*(PlayerInfo **)(*((_DWORD *)this + 74) + 1936), 0) == 45 )
+  {
+    v14 = (LawnApp *)*((_DWORD *)this + 74);
+    if ( !*(_DWORD *)(*((_DWORD *)v14 + 484) + 1260) )
+    {
+      LawnApp::WriteCurrentUserConfig(v14);
+      LawnApp::PreNewGame(*((_DWORD *)this + 74), 43, 0);
+      return ZenGarden::SetupForZenTutorial(*(ZenGarden **)(*((_DWORD *)this + 74) + 1920), 0);
+    }
+  }
+  v5 = *((_DWORD *)this + 74);
+  v15 = *(PlayerInfo **)(v5 + 1936);
+  if ( (unsigned int)(*((_DWORD *)v15 + 3793) - 1) > 1 )
+  {
+    v6 = 0;
+    v7 = 1;
+    goto LABEL_27;
+  }
+  v16 = 305;
+  Level = PlayerInfo::GetLevel(v15, 1);
+  v18 = *((_DWORD *)this + 74);
+  if ( Level <= 25 )
+  {
+    v16 = 305;
+    if ( *(_DWORD *)(*(_DWORD *)(v18 + 1936) + 15172) != 2 )
+      v16 = 301;
+  }
+  v19 = (StoreScreen *)LawnApp::ShowStoreScreen(v18, (char *)this + 156, 0);
+  StoreScreen::SetupForIntro(v19, v16, 0);
+  result = StoreScreen::SetTutorialState(v19, 0);
+  *((_BYTE *)this + 494) = 1;
+  return result;
+}
+
+
+2140. __ZThn152_N12GameSelector13ButtonDepressEi  (Address: 0xe2498)
+伪c代码:
+int __fastcall `non-virtual thunk to'GameSelector::ButtonDepress(GameSelector *this, int a2)
+{
+  return GameSelector::ButtonDepress((GameSelector *)((char *)this - 152), a2);
+}
+
+
+2141. __ZN12GameSelector13ButtonDepressEi  (Address: 0xe24ac)
+伪c代码:
+void __fastcall GameSelector::ButtonDepress(GameSelector *this, int a2)
+{
+  int v2; // r0
+  int v3; // r1
+  bool v4; // zf
+  int v5; // r0
+  int v6; // r1
+  int v7; // r1
+  int v8; // r1
+  Reanimation *v9; // r0
+  int v10; // r1
+  _DWORD *v11; // r1
+  int v12; // r2
+  int v13; // t1
+  int v14; // r0
+  int v15; // r1
+  int v16; // r2
+  int v17; // r1
+  _DWORD *v18; // r4
+  int v19; // r1
+  int v20; // r2
+  int v21; // r3
+  int v22; // r0
+  int v23; // r1
+  Reanimation *v24; // r0
+  int v25; // r1
+  _DWORD *v26; // r0
+  bool v27; // zf
+  int v28; // r2
+  _DWORD *v29; // r0
+  int v30; // r1
+  bool v31; // zf
+  PlayerInfo *v32; // r0
+  int v33; // r0
+  int v34; // r0
+  int v35; // r0
+  PlayerInfo *v36; // r1
+  StoreScreen *v37; // r4
+  Reanimation *v38; // r0
+  int v39; // r4
+  int v40; // r0
+  int v41; // r2
+  int v42; // r0
+  int v43; // r0
+  Win32Emulation *v44; // r0
+  _BYTE v47[8]; // [sp+20h] [bp-B0h] BYREF
+  _BYTE v48[8]; // [sp+28h] [bp-A8h] BYREF
+  _DWORD v49[4]; // [sp+30h] [bp-A0h] BYREF
+
+  if ( !*((_BYTE *)this + 492) && *(_DWORD *)(*((_DWORD *)this + 74) + 1936) && !*((_DWORD *)this + 113) )
+  {
+    v2 = *((_DWORD *)this + 45);
+    if ( v2 == -1 )
+      goto LABEL_99;
+    v3 = *((_DWORD *)this + 46);
+    v4 = v3 == -1;
+    if ( v3 != -1 )
+      v4 = v2 == v3;
+    if ( v4 )
+    {
+LABEL_99:
+      ReanimatorEnsureDefinitionLoaded(119, 1);
+      switch ( a2 )
+      {
+        case 0:
+          GameSelector::ClickedAdventure(this);
+          return;
+        case 1:
+          LawnApp::DoNewOptions(*((LawnApp **)this + 74), 1);
+          return;
+        case 2:
+          v5 = *((_DWORD *)this + 74);
+          v10 = *(_DWORD *)(v5 + 1936);
+          if ( !v10 )
+            goto LABEL_14;
+          v13 = *(_DWORD *)(v10 + 15176);
+          v11 = (_DWORD *)(v10 + 15176);
+          v12 = v13;
+          if ( !v13 )
+            goto LABEL_14;
+          if ( (unsigned int)(v12 - 1) <= 1 )
+          {
+            *v11 = 3;
+            LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 74));
+          }
+          GameSelector::SetScene(this, 3);
+          *((_BYTE *)this + 500) = 1;
+          *((_DWORD *)this + 124) = 15;
+          GameSelector::ToggleQuickPlayButtons(this, 2, 2);
+          *((_DWORD *)this + 83) = 2;
+          goto LABEL_74;
+        case 3:
+          v5 = *((_DWORD *)this + 74);
+          v6 = *(_DWORD *)(v5 + 1936);
+          if ( !v6 )
+            goto LABEL_14;
+          v7 = *(_DWORD *)(v6 + 15172);
+          if ( v7 == 3 )
+          {
+            v9 = (Reanimation *)LawnApp::ReanimationGet(v5, *((_DWORD *)this + 91));
+            Reanimation::PlayReanim(v9, ReanimTrackId_anim_drop, 3, 0, -30.0);
+            *((_DWORD *)this + 109) = 2;
+            *((_BYTE *)this + 476) = 0;
+            GameSelector::SetScene(this, 2);
+            goto LABEL_74;
+          }
+          if ( !v7 )
+            goto LABEL_14;
+LABEL_65:
+          GameSelector::DoShopTutorial(this);
+          return;
+        case 4:
+          v17 = *((_DWORD *)this + 10);
+          if ( v17 + Sexy::MAIN_MENU_ORIGIN_X )
+            return;
+          std::allocator<char>::allocator(v48, v17);
+          std::string::string(v47, "Selector_Achievements_Hole", v48);
+          TodLoadResources((const std::string *)v47, 1);
+          std::string::~string((std::string *)v47);
+          std::allocator<char>::~allocator(v48);
+          Sexy::ScrollWidget::ScrollToMin(*((Sexy::ScrollWidget **)this + 86), 0);
+          v18 = (_DWORD *)*((_DWORD *)this + 85);
+          if ( v18 )
+          {
+            Sexy::Color::Color((Sexy::Color *)v49, 65280);
+            v19 = v49[1];
+            v20 = v49[2];
+            v21 = v49[3];
+            v18[45] = v49[0];
+            v18[46] = v19;
+            v18[47] = v20;
+            v18[48] = v21;
+          }
+          v22 = Sexy::GameSelector_AchievementsButtonSlide_Y;
+          v23 = Sexy::ACHIEVEMENTS_ORIGIN_X;
+          *((_DWORD *)this + 113) = 75;
+          *((_DWORD *)this + 117) = -v23;
+          *((_DWORD *)this + 118) = v22;
+          *((_DWORD *)this + 115) = *((_DWORD *)this + 10);
+          *((_DWORD *)this + 116) = *((_DWORD *)this + 11);
+          goto LABEL_74;
+        case 5:
+          v14 = *(_DWORD *)(*((_DWORD *)this + 74) + 1936);
+          if ( v14 && *(_DWORD *)(v14 + 15172) != 3 )
+            goto LABEL_65;
+          v15 = 5;
+          v16 = 18;
+          goto LABEL_25;
+        case 6:
+          v34 = *(_DWORD *)(*((_DWORD *)this + 74) + 1936);
+          if ( v34 && *(_DWORD *)(v34 + 15172) != 3 )
+            goto LABEL_65;
+          goto LABEL_67;
+        case 7:
+          if ( *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 52) )
+            GameSelector::SetupQuickPlayArea(this, 7, 21);
+          return;
+        case 8:
+          if ( !*((_BYTE *)this + 356) )
+          {
+            v15 = 8;
+            v16 = 13;
+LABEL_25:
+            GameSelector::SetupQuickPlayArea(this, v15, v16);
+            goto LABEL_74;
+          }
+          v5 = *((_DWORD *)this + 74);
+LABEL_14:
+          v8 = 50;
+          goto LABEL_96;
+        case 9:
+          *(_DWORD *)(*((_DWORD *)this + 74) + 1888) = -1;
+          GameSelector::SetScene(this, 2);
+          *((_BYTE *)this + 500) = 1;
+          *((_DWORD *)this + 124) = 15;
+          return;
+        case 10:
+          if ( *((_DWORD *)this + 10) + Sexy::MAIN_MENU_ORIGIN_X )
+            return;
+          LawnApp::DoUserDialog(*((LawnApp **)this + 74));
+          v24 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+          if ( v24 )
+            Reanimation::SetImageOverride(
+              v24,
+              (const char *)ReanimTrackId_woodsign4,
+              (Image *)Sexy::IMAGE_REANIM_WOODSIGN4);
+          goto LABEL_74;
+        case 11:
+        case 12:
+          GameSelector::SetScene(this, 0);
+          return;
+        case 13:
+        case 14:
+        case 15:
+        case 16:
+        case 17:
+          v25 = *((_DWORD *)this + 83);
+          if ( v25 != a2 )
+          {
+            v26 = (_DWORD *)*((_DWORD *)this + v25 + 49);
+            if ( v26 )
+            {
+              v27 = v25 == 18;
+              v28 = v26[42];
+              if ( v25 != 18 )
+                v27 = v25 == 21;
+              v26[42] = v26[45];
+              v26[44] = v28;
+              v26[45] = v28;
+              if ( v27 )
+                (*(void (__fastcall **)(_DWORD *, int))(*v26 + 176))(v26, 1);
+            }
+            v29 = (_DWORD *)*((_DWORD *)this + a2 + 49);
+            if ( v29 )
+            {
+              v30 = v29[42];
+              v29[42] = v29[45];
+              v29[44] = v30;
+              v29[45] = v30;
+              v31 = a2 == 18;
+              if ( a2 != 18 )
+                v31 = a2 == 21;
+              if ( v31 )
+                (*(void (__fastcall **)(_DWORD *, int))(*v29 + 176))(v29, 1);
+            }
+            *((_DWORD *)this + 83) = a2;
+            *((_BYTE *)this + 500) = 1;
+            *((_DWORD *)this + 124) = 15;
+          }
+          goto LABEL_74;
+        case 19:
+          if ( *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1836) + 348) + 172) )
+            return;
+LABEL_67:
+          v15 = 6;
+          v16 = 19;
+          goto LABEL_25;
+        case 20:
+          if ( *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1836) + 348) + 172) )
+            return;
+          v15 = 6;
+          v16 = 20;
+          goto LABEL_25;
+        case 22:
+          if ( LawnApp::CanShowZenGarden(*((LawnApp **)this + 74)) || *((_BYTE *)this + 450) )
+          {
+            LawnApp::KillGameSelector(*((LawnApp **)this + 74));
+            LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 74));
+            LawnApp::PreNewGame(*((_DWORD *)this + 74), 43, 0);
+            v32 = *(PlayerInfo **)(*((_DWORD *)this + 74) + 1936);
+            if ( !*((_BYTE *)v32 + 15159)
+              && ((int)PlayerInfo::GetLevel(v32, 0) > 44 || LawnApp::HasFinishedAdventure(*((LawnApp **)this + 74))) )
+            {
+              v33 = *((_DWORD *)this + 74);
+              if ( !*(_DWORD *)(*(_DWORD *)(v33 + 1936) + 1260) )
+                ZenGarden::SetupForZenTutorial(*(ZenGarden **)(v33 + 1920), 1);
+            }
+LABEL_74:
+            switch ( a2 )
+            {
+              case 'e':
+              case 'o':
+                LawnApp::ConfirmQuit(*((LawnApp **)this + 74));
+                break;
+              case 'l':
+                *((_BYTE *)this + 500) = 1;
+                *((_DWORD *)this + 124) = 15;
+                v42 = Sexy::MAIN_MENU_ORIGIN_X;
+                *((_DWORD *)this + 113) = 75;
+                *((_DWORD *)this + 117) = -v42;
+                *((_DWORD *)this + 118) = 0;
+                *((_DWORD *)this + 115) = *((_DWORD *)this + 10);
+                *((_DWORD *)this + 116) = *((_DWORD *)this + 11);
+                break;
+              case 'p':
+                if ( !LawnApp::CanShowStore(*((LawnApp **)this + 74)) && !*((_BYTE *)this + 450) )
+                {
+                  v5 = *((_DWORD *)this + 74);
+                  v8 = 50;
+                  goto LABEL_96;
+                }
+                *((_BYTE *)this + 494) = 0;
+                v35 = LawnApp::ShowStoreScreen(*((_DWORD *)this + 74), (char *)this + 156, 1);
+                v36 = *(PlayerInfo **)(*((_DWORD *)this + 74) + 1936);
+                if ( v36 )
+                {
+                  if ( (unsigned int)(*((_DWORD *)v36 + 3793) - 1) <= 1 )
+                  {
+                    v37 = (StoreScreen *)v35;
+                    PlayerInfo::GetLevel(v36, 0);
+                    StoreScreen::SetupForIntro(v37, 305, 0);
+                    StoreScreen::SetTutorialState(v37, 0);
+                  }
+                }
+                break;
+              case 'r':
+                LawnApp::DoAlmanacDialog(*((_DWORD *)this + 74), -1, -1, (char *)this + 160, 1);
+                break;
+              case 's':
+                if ( PopCapSinaWeibo::IsAuthValid((PopCapSinaWeibo *)(a2 - 101)) )
+                {
+                  LawnApp::LawnMessageBox(*((_DWORD *)this + 74), 75);
+                  *(_BYTE *)(*((_DWORD *)this + 74) + 2144) = 1;
+                  PopCapSinaWeibo::LogIn((PopCapSinaWeibo *)1);
+                }
+                else
+                {
+                  if ( !LawnApp::IsNetworkOk(*((LawnApp **)this + 74)) )
+                  {
+                    v5 = *((_DWORD *)this + 74);
+                    v8 = 77;
+                    goto LABEL_96;
+                  }
+                  PopCapSinaWeibo::LogIn((PopCapSinaWeibo *)0xFFFFFFFF);
+                }
+                break;
+              case 't':
+                *(_BYTE *)(*((_DWORD *)this + 78) + 76) = 0;
+                *(_BYTE *)(*((_DWORD *)this + 78) + 78) = 1;
+                v38 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+                Reanimation::PlayReanim(v38, ReanimTrackId_anim_drop, 3, 0, -30.0);
+                *((_DWORD *)this + 109) = 2;
+                *((_BYTE *)this + 476) = 0;
+                v39 = *(_DWORD *)(*((_DWORD *)this + 74) + 1936);
+                if ( v39 )
+                {
+                  *(_DWORD *)(v39 + 15068) = time(0);
+                  LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 74));
+                }
+                v40 = Sexy::MORE_GAMES_ORIGIN_X;
+                *((_DWORD *)this + 113) = 75;
+                *((_DWORD *)this + 117) = -v40;
+                *((_DWORD *)this + 118) = 0;
+                *((_DWORD *)this + 115) = *((_DWORD *)this + 10);
+                *((_DWORD *)this + 116) = *((_DWORD *)this + 11);
+                (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 53) + 176))(*((_DWORD *)this + 53), 1);
+                break;
+              case 'u':
+                *(_BYTE *)(*((_DWORD *)this + 78) + 76) = 1;
+                *(_BYTE *)(*((_DWORD *)this + 78) + 78) = 0;
+                v41 = Sexy::MAIN_MENU_ORIGIN_X;
+                *((_DWORD *)this + 113) = 75;
+                *((_DWORD *)this + 117) = -v41;
+                *((_DWORD *)this + 118) = 0;
+                *((_DWORD *)this + 115) = *((_DWORD *)this + 10);
+                *((_DWORD *)this + 116) = *((_DWORD *)this + 11);
+                (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 53) + 176))(*((_DWORD *)this + 53));
+                HideWebView();
+                break;
+              case 'x':
+                v43 = Sexy::MAIN_MENU_ORIGIN_X;
+                *((_DWORD *)this + 113) = 75;
+                *((_DWORD *)this + 117) = -v43;
+                *((_DWORD *)this + 118) = 0;
+                *((_DWORD *)this + 115) = *((_DWORD *)this + 10);
+                *((_DWORD *)this + 116) = *((_DWORD *)this + 11);
+                v44 = (Win32Emulation *)*((_DWORD *)this + 85);
+                if ( v44 )
+                  Sexy::AchievementsWidget::SetScrollAchievementTimer(v44, 0);
+                *((_BYTE *)this + 493) = 1;
+                break;
+              default:
+                return;
+            }
+          }
+          else
+          {
+            v5 = *((_DWORD *)this + 74);
+            v8 = 62;
+LABEL_96:
+            LawnApp::LawnMessageBox(v5, v8);
+          }
+          break;
+        case 23:
+          if ( *((_DWORD *)this + 10) + Sexy::MAIN_MENU_ORIGIN_X )
+            return;
+          LawnApp::DoReachabilityDialog(*((LawnApp **)this + 74), 5);
+          goto LABEL_74;
+        case 24:
+          if ( *((_DWORD *)this + 10) + Sexy::MAIN_MENU_ORIGIN_X )
+            return;
+          LawnApp::KillGameSelector(*((LawnApp **)this + 74));
+          LawnApp::ShowLeaderboardScreen(*((LawnApp **)this + 74));
+          goto LABEL_74;
+        default:
+          goto LABEL_74;
+      }
+    }
+  }
+}
+
+
+2142. __ZThn152_N12GameSelector16ButtonMouseEnterEi  (Address: 0xe3338)
+伪c代码:
+int __fastcall `non-virtual thunk to'GameSelector::ButtonMouseEnter(int this, int a2)
+{
+  int v2; // r2
+  int v3; // r3
+  bool v4; // zf
+  int v5; // r2
+  bool v6; // zf
+
+  if ( (!*(_BYTE *)(this + 204) || a2 != 8) && (*(_DWORD *)(this - 112) + Sexy::MORE_GAMES_ORIGIN_X || a2 == 117) )
+  {
+    this = *(_DWORD *)(this + 144);
+    v2 = *(_DWORD *)(this + 1936);
+    if ( !v2 )
+      return LawnApp::PlayFoley(this, 10);
+    v3 = *(_DWORD *)(v2 + 15172);
+    v4 = v3 == 0;
+    if ( !v3 )
+      v4 = a2 == 3;
+    if ( !v4 )
+    {
+      v5 = *(_DWORD *)(v2 + 15176);
+      v6 = v5 == 0;
+      if ( !v5 )
+        v6 = a2 == 2;
+      if ( !v6 )
+        return LawnApp::PlayFoley(this, 10);
+    }
+  }
+  return this;
+}
+
+
+2143. __ZN12GameSelector16ButtonMouseEnterEi  (Address: 0xe33c0)
+伪c代码:
+int __fastcall GameSelector::ButtonMouseEnter(int this, int a2)
+{
+  int v2; // r2
+  int v3; // r3
+  bool v4; // zf
+  int v5; // r2
+  bool v6; // zf
+
+  if ( (!*(_BYTE *)(this + 356) || a2 != 8) && (*(_DWORD *)(this + 40) + Sexy::MORE_GAMES_ORIGIN_X || a2 == 117) )
+  {
+    this = *(_DWORD *)(this + 296);
+    v2 = *(_DWORD *)(this + 1936);
+    if ( !v2 )
+      return LawnApp::PlayFoley(this, 10);
+    v3 = *(_DWORD *)(v2 + 15172);
+    v4 = v3 == 0;
+    if ( !v3 )
+      v4 = a2 == 3;
+    if ( !v4 )
+    {
+      v5 = *(_DWORD *)(v2 + 15176);
+      v6 = v5 == 0;
+      if ( !v5 )
+        v6 = a2 == 2;
+      if ( !v6 )
+        return LawnApp::PlayFoley(this, 10);
+    }
+  }
+  return this;
+}
+
+
+2144. __ZN12GameSelector7KeyDownEN4Sexy7KeyCodeE  (Address: 0xe3444)
+伪c代码:
+int __fastcall GameSelector::KeyDown(int a1)
+{
+  int result; // r0
+  int v3; // r4
+  int v4; // r4
+  int v5; // r0
+  _DWORD *v6; // r2
+  int CanDoPinataMode; // r0
+  int v8; // r4
+  int CanDoDanceMode; // r0
+  int CanDoDaisyMode; // r0
+  void (__fastcall *v11)(_DWORD, int); // r3
+  int v12; // r2
+
+  if ( TypingCheck::Check(*(_DWORD *)(*(_DWORD *)(a1 + 296) + 2012)) )
+    return LawnApp::PlayFoley(*(_DWORD *)(a1 + 296), 9);
+  if ( TypingCheck::Check(*(_DWORD *)(*(_DWORD *)(a1 + 296) + 2016))
+    || TypingCheck::Check(*(_DWORD *)(*(_DWORD *)(a1 + 296) + 2020)) )
+  {
+    LawnApp::PlayFoley(*(_DWORD *)(a1 + 296), 77);
+    v3 = *(_DWORD *)(a1 + 296);
+    result = *(_BYTE *)(v3 + 2052) == 0;
+    *(_BYTE *)(v3 + 2052) = result;
+    return result;
+  }
+  if ( TypingCheck::Check(*(_DWORD *)(*(_DWORD *)(a1 + 296) + 2024))
+    || TypingCheck::Check(*(_DWORD *)(*(_DWORD *)(a1 + 296) + 2028)) )
+  {
+    LawnApp::PlayFoley(*(_DWORD *)(a1 + 296), 15);
+    v4 = *(_DWORD *)(a1 + 296);
+    result = *(_BYTE *)(v4 + 2053) == 0;
+    *(_BYTE *)(v4 + 2053) = result;
+    return result;
+  }
+  v5 = TypingCheck::Check(*(_DWORD *)(*(_DWORD *)(a1 + 296) + 2032));
+  v6 = *(_DWORD **)(a1 + 296);
+  if ( v5 )
+  {
+    result = (*(int (__fastcall **)(_DWORD, int))(*v6 + 216))(*(_DWORD *)(a1 + 296), Sexy::SOUND_BOING);
+    *(_BYTE *)(*(_DWORD *)(a1 + 296) + 2054) = *(_BYTE *)(*(_DWORD *)(a1 + 296) + 2054) == 0;
+    return result;
+  }
+  if ( TypingCheck::Check(v6[509]) )
+  {
+    CanDoPinataMode = LawnApp::CanDoPinataMode(*(LawnApp **)(a1 + 296));
+    v8 = *(_DWORD *)(a1 + 296);
+    if ( CanDoPinataMode )
+    {
+      result = LawnApp::PlayFoley(*(_DWORD *)(a1 + 296), 64);
+      *(_BYTE *)(*(_DWORD *)(a1 + 296) + 2055) = *(_BYTE *)(*(_DWORD *)(a1 + 296) + 2055) == 0;
+      return result;
+    }
+    return (*(int (__fastcall **)(int, int))(*(_DWORD *)v8 + 216))(v8, Sexy::SOUND_BUZZER);
+  }
+  if ( TypingCheck::Check(*(_DWORD *)(*(_DWORD *)(a1 + 296) + 2040)) )
+  {
+    CanDoDanceMode = LawnApp::CanDoDanceMode(*(LawnApp **)(a1 + 296));
+    v8 = *(_DWORD *)(a1 + 296);
+    if ( !CanDoDanceMode )
+      return (*(int (__fastcall **)(int, int))(*(_DWORD *)v8 + 216))(v8, Sexy::SOUND_BUZZER);
+    result = LawnApp::PlayFoley(*(_DWORD *)(a1 + 296), 99);
+    *(_BYTE *)(*(_DWORD *)(a1 + 296) + 2056) = *(_BYTE *)(*(_DWORD *)(a1 + 296) + 2056) == 0;
+  }
+  else
+  {
+    result = TypingCheck::Check(*(_DWORD *)(*(_DWORD *)(a1 + 296) + 2044));
+    if ( result )
+    {
+      CanDoDaisyMode = LawnApp::CanDoDaisyMode(*(LawnApp **)(a1 + 296));
+      v11 = *(void (__fastcall **)(_DWORD, int))(**(_DWORD **)(a1 + 296) + 216);
+      if ( CanDoDaisyMode )
+      {
+        v11(*(_DWORD *)(a1 + 296), Sexy::SOUND_LOADINGBAR_FLOWER);
+        v12 = *(_DWORD *)(a1 + 296);
+        result = *(_BYTE *)(v12 + 2057) == 0;
+        *(_BYTE *)(v12 + 2057) = result;
+      }
+      else
+      {
+        return ((int (__fastcall *)(_DWORD, int))v11)(*(_DWORD *)(a1 + 296), Sexy::SOUND_BUZZER);
+      }
+    }
+  }
+  return result;
+}
+
+
+2145. __ZN12GameSelector14UpdateWoodSignEv  (Address: 0xe36dc)
+伪c代码:
+int __fastcall GameSelector::UpdateWoodSign(GameSelector *this)
+{
+  int v2; // r0
+  int v3; // r1
+  Reanimation *v4; // r5
+  LawnApp *v5; // r0
+  int v6; // r1
+  Reanimation *v7; // r0
+  int result; // r0
+  int v9; // r0
+  Reanimation *v10; // r0
+  int v11; // r0
+  bool v12; // zf
+  int v13; // r0
+  bool v14; // zf
+  bool v15; // zf
+
+  v2 = LawnApp::ReanimationTryToGet(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+  v3 = *((_DWORD *)this + 109);
+  v4 = (Reanimation *)v2;
+  if ( v3 == 3 )
+  {
+    if ( *(int *)(v2 + 92) < 1 )
+      goto LABEL_17;
+    v9 = 0;
+    goto LABEL_16;
+  }
+  if ( v3 == 2 )
+  {
+    if ( *(int *)(v2 + 92) < 1 )
+      goto LABEL_17;
+    v9 = 1;
+LABEL_16:
+    *((_DWORD *)this + 109) = v9;
+    goto LABEL_17;
+  }
+  if ( !v3 && *(int *)(v2 + 92) >= 1 )
+  {
+    v5 = (LawnApp *)*((_DWORD *)this + 74);
+    v6 = *((_DWORD *)v5 + 484);
+    if ( v6
+      || (LawnApp::DoCreateUserDialog(v5),
+          v7 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 74), *((_DWORD *)this + 91)),
+          Reanimation::PlayReanim(v7, ReanimTrackId_anim_drop, 3, 0, -30.0),
+          *((_DWORD *)this + 109) = 2,
+          *((_BYTE *)this + 476) = 0,
+          v5 = (LawnApp *)*((_DWORD *)this + 74),
+          (v6 = *((_DWORD *)v5 + 484)) != 0) )
+    {
+      if ( *(_DWORD *)(v6 + 1236) )
+      {
+        *(_DWORD *)(v6 + 1236) = 0;
+        LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 74));
+        LawnApp::LawnMessageBox(*((_DWORD *)this + 74), 50);
+        v5 = (LawnApp *)*((_DWORD *)this + 74);
+        v6 = *((_DWORD *)v5 + 484);
+      }
+      if ( v6 && LawnApp::CheckAchievementsAppStart(v5) )
+      {
+        LawnApp::ShowAwardScreen(*((_DWORD *)this + 74));
+        return LawnApp::KillGameSelector(*((LawnApp **)this + 74));
+      }
+    }
+  }
+LABEL_17:
+  if ( *((_BYTE *)this + 440)
+    && !(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 296))(*((_DWORD *)this + 74), 30) )
+  {
+    *((_BYTE *)this + 440) = 0;
+    v10 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+    Reanimation::PlayReanim(v10, ReanimTrackId_anim_drop, 3, 0, 30.0);
+    *((_DWORD *)this + 109) = 3;
+    *((_BYTE *)this + 476) = 1;
+  }
+  result = *((unsigned __int8 *)this + 476);
+  if ( *((_BYTE *)this + 476) )
+  {
+    (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 216))(*((_DWORD *)this + 74), Sexy::SOUND_ROLL_IN);
+    result = 0;
+    *((_BYTE *)this + 476) = 0;
+  }
+  if ( v4 )
+  {
+    Reanimation::Update((int)v4, 1);
+    v11 = *((_DWORD *)this + 59);
+    v12 = *(_BYTE *)(v11 + 80) == 0;
+    if ( !*(_BYTE *)(v11 + 80) )
+      v12 = *(_BYTE *)(v11 + 81) == 0;
+    if ( v12 )
+      Reanimation::SetImageOverride(v4, (const char *)ReanimTrackId_woodsign4, (Image *)Sexy::IMAGE_REANIM_WOODSIGN4);
+    v13 = *((_DWORD *)this + 72);
+    v14 = *(_BYTE *)(v13 + 80) == 0;
+    if ( !*(_BYTE *)(v13 + 80) )
+      v14 = *(_BYTE *)(v13 + 81) == 0;
+    if ( v14 )
+      Reanimation::SetImageOverride(v4, (const char *)ReanimTrackId_woodsign5, (Image *)Sexy::IMAGE_REANIM_WOODSIGN5);
+    result = *((_DWORD *)this + 73);
+    v15 = *(_BYTE *)(result + 80) == 0;
+    if ( !*(_BYTE *)(result + 80) )
+    {
+      result = *(unsigned __int8 *)(result + 81);
+      v15 = result == 0;
+    }
+    if ( v15 )
+    {
+      Reanimation::SetImageOverride(
+        v4,
+        (const char *)ReanimTrackId_woodsign6_low,
+        (Image *)Sexy::IMAGE_REANIM_WOODSIGN6);
+      return Reanimation::SetImageOverride(
+               v4,
+               (const char *)ReanimTrackId_woodsign6_high,
+               (Image *)Sexy::IMAGE_REANIM_WOODSIGN6);
+    }
+  }
+  return result;
+}
+
+
+2146. __ZN12GameSelector6UpdateEv  (Address: 0xe3a04)
+伪c代码:
+void __fastcall GameSelector::Update(GameSelector *this)
+{
+  int v2; // r0
+  int v3; // r1
+  bool v4; // zf
+  int v5; // r0
+  int v6; // r1
+  int v7; // r2
+  bool v8; // zf
+  LawnApp *v9; // r0
+  int v10; // r1
+  int v11; // r2
+  unsigned __int32 v12; // r6
+  unsigned __int32 v13; // r0
+  int v14; // r0
+  int v15; // r1
+  Reanimation *v16; // r0
+  int v17; // r0
+  int v18; // r2
+  int v19; // r4
+  unsigned __int32 v20; // r0
+  int v21; // r0
+  int v22; // r0
+  int v23; // r1
+  bool v24; // zf
+  int v25; // r0
+  bool v26; // zf
+  int v27; // r1
+  bool v28; // zf
+  int v29; // r0
+  int v30; // r1
+  int v31; // r1
+  ZenGarden *v32; // r0
+  int v33; // r0
+  int v34; // r0
+  int v35; // r1
+  int v36; // r0
+  int v37; // r1
+  Reanimation *v38; // r0
+  int v39; // r0
+  int v40; // r3
+  PlayerInfo *v41; // r2
+  int v42; // r0
+  int v43; // r4
+  void (__fastcall *v44)(int, int, int, _BYTE *, _BYTE *, _BYTE *, int); // r5
+  Reanimation *v45; // r0
+  int v46; // r0
+  int v47; // r0
+  int v48; // r0
+  unsigned int v49; // r1
+  unsigned int v50; // r0
+  int v51; // r0
+  bool v52; // zf
+  Reanimation *v53; // [sp+18h] [bp-D8h]
+  _BYTE v55[8]; // [sp+20h] [bp-D0h] BYREF
+  _BYTE v56[8]; // [sp+28h] [bp-C8h] BYREF
+  _BYTE v57[8]; // [sp+30h] [bp-C0h] BYREF
+  _BYTE v58[8]; // [sp+38h] [bp-B8h] BYREF
+  _BYTE v59[8]; // [sp+40h] [bp-B0h] BYREF
+  _BYTE v60[8]; // [sp+48h] [bp-A8h] BYREF
+  _BYTE v61[8]; // [sp+50h] [bp-A0h] BYREF
+  _BYTE v62[8]; // [sp+58h] [bp-98h] BYREF
+
+  Sexy::Widget::Update(this);
+  ++*((_DWORD *)this + 122);
+  GameSelector::UpdateSceneTransfer((int)this);
+  v53 = (Reanimation *)LawnApp::ReanimationTryToGet(*((_DWORD *)this + 74), *((_DWORD *)this + 42));
+  if ( v53 )
+  {
+    v2 = *((_DWORD *)this + 45);
+    if ( v2 != -1 )
+    {
+      v3 = *((_DWORD *)this + 46);
+      v4 = v3 == -1;
+      if ( v3 != -1 )
+        v4 = v2 == v3;
+      if ( !v4 )
+        goto LABEL_8;
+    }
+    if ( !*((_DWORD *)v53 + 4) )
+LABEL_8:
+      Reanimation::Update((int)v53, 1);
+  }
+  v5 = LawnApp::ReanimationTryToGet(*((_DWORD *)this + 74), *((_DWORD *)this + 43));
+  if ( v5 )
+  {
+    v6 = *((_DWORD *)this + 45);
+    if ( v6 != -1 )
+    {
+      v7 = *((_DWORD *)this + 46);
+      v8 = v7 == -1;
+      if ( v7 != -1 )
+        v8 = v6 == v7;
+      if ( !v8 )
+        goto LABEL_16;
+    }
+    if ( !*(_DWORD *)(v5 + 16) )
+LABEL_16:
+      Reanimation::Update(v5, 1);
+  }
+  GameSelector::UpdateWoodSign(this);
+  v9 = (LawnApp *)*((_DWORD *)this + 74);
+  v10 = *((_DWORD *)v9 + 526);
+  if ( v10 && !*(_BYTE *)(v10 + 76) )
+  {
+    LawnApp::KillRateView(v9);
+    v9 = (LawnApp *)*((_DWORD *)this + 74);
+  }
+  if ( !(*(int (__fastcall **)(LawnApp *, int))(*(_DWORD *)v9 + 296))(v9, 4)
+    && !(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 296))(*((_DWORD *)this + 74), 3) )
+  {
+    (*(void (__fastcall **)(GameSelector *))(*(_DWORD *)this + 68))(this);
+    v11 = *((_DWORD *)this + 113);
+    if ( v11 >= 1 )
+    {
+      v12 = TodAnimateCurve(75, 0, v11, *((_DWORD *)this + 115), *((float *)this + 117), 4);
+      v13 = TodAnimateCurve(75, 0, *((_DWORD *)this + 113), *((_DWORD *)this + 116), *((float *)this + 118), 4);
+      (*(void (__fastcall **)(GameSelector *, unsigned __int32, unsigned __int32))(*(_DWORD *)this + 192))(
+        this,
+        v12,
+        v13);
+      v14 = *((_DWORD *)this + 113) - 1;
+      *((_DWORD *)this + 113) = v14;
+      if ( !v14 )
+      {
+        v15 = *((_DWORD *)this + 10);
+        if ( v15 + Sexy::MAIN_MENU_ORIGIN_X || *((_DWORD *)this + 11) || *((_DWORD *)this + 109) != 1 )
+        {
+          if ( !(v15 + Sexy::MORE_GAMES_ORIGIN_X) && !*((_DWORD *)this + 11) )
+          {
+            ShowWebView(
+              Sexy::MORE_GAMES_WEBVIEW_X,
+              Sexy::MORE_GAMES_WEBVIEW_Y,
+              Sexy::MORE_GAMES_WEBVIEW_WIDTH,
+              Sexy::MORE_GAMES_WEBVIEW_HEIGHT,
+              "http://mobilecanvas.popcap.com.cn/moregame/PVZ/CHS/iPad/iOS_Free.php");
+            v17 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 74) + 100))(*((_DWORD *)this + 74)) - 1;
+            switch ( v17 )
+            {
+              case 0:
+              case 1:
+                v17 = 1;
+                break;
+              case 2:
+                v17 = 2;
+                break;
+              case 3:
+                v17 = 4;
+                break;
+              default:
+                break;
+            }
+            UpdateAdUIOrientation(v17);
+          }
+        }
+        else
+        {
+          v16 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+          Reanimation::PlayReanim(v16, ReanimTrackId_anim_drop, 3, 0, 30.0);
+          *((_DWORD *)this + 109) = 3;
+          *((_BYTE *)this + 476) = 1;
+        }
+      }
+    }
+    v18 = *((_DWORD *)this + 124);
+    if ( v18 >= 1 )
+    {
+      v19 = Sexy::QUICK_PLAY_SCROLL_WIDGET_EXTRA_DIST;
+      v20 = *((_BYTE *)this + 500)
+          ? TodAnimateCurve(
+              15,
+              0,
+              v18,
+              Sexy::QUICK_PLAY_SCROLL_WIDGET_Y,
+              COERCE_FLOAT(-(*(_DWORD *)(*((_DWORD *)this + 88) + 52) + Sexy::QUICK_PLAY_SCROLL_WIDGET_EXTRA_DIST)),
+              4)
+          : TodAnimateCurve(
+              15,
+              0,
+              v18,
+              -(*(_DWORD *)(*((_DWORD *)this + 88) + 52) + Sexy::QUICK_PLAY_SCROLL_WIDGET_EXTRA_DIST),
+              *(float *)&Sexy::QUICK_PLAY_SCROLL_WIDGET_Y,
+              4);
+      (*(void (__fastcall **)(_DWORD, _DWORD, unsigned __int32))(**((_DWORD **)this + 88) + 192))(
+        *((_DWORD *)this + 88),
+        *(_DWORD *)(*((_DWORD *)this + 88) + 40),
+        Sexy::QUICKPLAY_SCROLL_Y + v20);
+      v21 = *((_DWORD *)this + 124) - 1;
+      *((_DWORD *)this + 124) = v21;
+      if ( !v21 )
+      {
+        v22 = *((_DWORD *)this + 45);
+        if ( v22 == -1 )
+          goto LABEL_129;
+        v23 = *((_DWORD *)this + 46);
+        v24 = v23 == -1;
+        if ( v23 != -1 )
+          v24 = v22 == v23;
+        if ( v24 )
+        {
+LABEL_129:
+          if ( *((_BYTE *)this + 500)
+            && (!*((_DWORD *)this + 113) || !(*((_DWORD *)this + 117) + Sexy::QUICKPLAY_ORIGIN_X)) )
+          {
+            GameSelector::PopulateQuickPlayWidget(this);
+            Sexy::ScrollWidget::ScrollToMin(*((Sexy::ScrollWidget **)this + 88), 0);
+            *((_BYTE *)this + 500) = 0;
+            *((_DWORD *)this + 124) = 15;
+            (*(void (__fastcall **)(_DWORD, _DWORD, int))(**((_DWORD **)this + 88) + 192))(
+              *((_DWORD *)this + 88),
+              *(_DWORD *)(*((_DWORD *)this + 88) + 40),
+              -(*(_DWORD *)(*((_DWORD *)this + 88) + 52) + v19));
+          }
+        }
+        else
+        {
+          *((_DWORD *)this + 124) = 1;
+        }
+      }
+    }
+    v25 = *((_DWORD *)this + 45);
+    v26 = v25 == 3;
+    if ( v25 != 3 )
+      v26 = v25 == 2;
+    if ( !v26 )
+      goto LABEL_58;
+    v27 = *((_DWORD *)this + 46);
+    v28 = v27 == -1;
+    if ( v27 != -1 )
+      v28 = v25 == v27;
+    if ( v28 )
+      v29 = *((_DWORD *)this + 114) - 1;
+    else
+LABEL_58:
+      v29 = *((_DWORD *)this + 114) + 1;
+    v30 = 0;
+    if ( v29 >= 1 )
+    {
+      if ( v29 >= 15 )
+        v29 = 15;
+      v30 = v29;
+    }
+    *((_DWORD *)this + 114) = v30;
+    v31 = *((_DWORD *)this + 74);
+    v32 = *(ZenGarden **)(v31 + 1920);
+    if ( v32 )
+    {
+      ZenGarden::UpdatePlantNeeds(v32);
+      v31 = *((_DWORD *)this + 74);
+    }
+    v33 = LawnApp::ParticleTryToGet(v31, *((_DWORD *)this + 90));
+    if ( v33 )
+      TodParticleSystem::Update(v33);
+    v34 = LawnApp::ReanimationGet(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+    v35 = *((_DWORD *)this + 109);
+    if ( v35 == 3 )
+    {
+      if ( *(int *)(v34 + 92) >= 1 )
+      {
+        *((_DWORD *)this + 109) = 0;
+        *((_BYTE *)this + 492) = 0;
+      }
+    }
+    else
+    {
+      if ( v35 != 2 )
+      {
+        if ( v35 || *(int *)(v34 + 92) < 1 )
+          goto LABEL_97;
+        v36 = *((_DWORD *)this + 74);
+        v37 = *(_DWORD *)(v36 + 1936);
+        if ( !v37 )
+        {
+          *((_BYTE *)this + 440) = 1;
+          LawnApp::DoCreateUserDialog((LawnApp *)v36);
+          v38 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+          Reanimation::PlayReanim(v38, ReanimTrackId_anim_drop, 3, 0, -30.0);
+          *((_DWORD *)this + 109) = 2;
+          *((_BYTE *)this + 476) = 0;
+          v36 = *((_DWORD *)this + 74);
+          v37 = *(_DWORD *)(v36 + 1936);
+          if ( !v37 )
+            goto LABEL_82;
+        }
+        if ( *(_DWORD *)(v37 + 1236) )
+        {
+          *(_DWORD *)(v37 + 1236) = 0;
+          LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 74));
+          LawnApp::LawnMessageBox(*((_DWORD *)this + 74), 50);
+          v36 = *((_DWORD *)this + 74);
+          v37 = *(_DWORD *)(v36 + 1936);
+        }
+        if ( !v37 )
+          goto LABEL_82;
+        v39 = LawnApp::CheckAchievementsAppStart((LawnApp *)v36);
+        v40 = *((_DWORD *)this + 74);
+        if ( v39 )
+        {
+          LawnApp::ShowAwardScreen(*((_DWORD *)this + 74));
+          LawnApp::KillGameSelector(*((LawnApp **)this + 74));
+          return;
+        }
+        v41 = *(PlayerInfo **)(v40 + 1936);
+        if ( *((_BYTE *)v41 + 15158) )
+        {
+          *((_BYTE *)v41 + 15158) = 0;
+          LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 74));
+          LawnApp::LawnMessageBox(*((_DWORD *)this + 74), 50);
+          v40 = *((_DWORD *)this + 74);
+          v41 = *(PlayerInfo **)(v40 + 1936);
+        }
+        if ( v41 )
+        {
+          if ( *((_BYTE *)v41 + 15074) )
+          {
+            *((_BYTE *)v41 + 15074) = 0;
+            LawnApp::CheckToCompensateForIAP(*((LawnApp **)this + 74));
+            v36 = *((_DWORD *)this + 74);
+            v41 = *(PlayerInfo **)(v36 + 1936);
+            v40 = v36;
+            if ( !v41 )
+            {
+LABEL_82:
+              if ( *(_BYTE *)(v36 + 2133) )
+              {
+                if ( !(*(int (__fastcall **)(int))(*(_DWORD *)v36 + 324))(v36) )
+                {
+                  v42 = *((_DWORD *)this + 74);
+                  if ( !*(_DWORD *)(v42 + 2104) )
+                  {
+                    *(_BYTE *)(v42 + 2133) = 0;
+                    if ( (unsigned int)((*(int (__fastcall **)(_DWORD))(**(_DWORD **)(Sexy::gSexyAppBase + 40) + 16))(*(_DWORD *)(Sexy::gSexyAppBase + 40))
+                                      - 1) <= 1 )
+                      (*(void (__fastcall **)(GameSelector *, int))(*(_DWORD *)this + 360))(this, 116);
+                  }
+                }
+              }
+              goto LABEL_97;
+            }
+          }
+          if ( !*((_BYTE *)v41 + 15472) )
+          {
+            v36 = v40;
+            if ( !*(_DWORD *)(v40 + 2104) )
+            {
+              PlayerInfo::AddGoldCoins(v41, 50);
+              *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 15472) = 1;
+              PlayerInfo::SaveDetails(*(PlayerInfo **)(*((_DWORD *)this + 74) + 1936));
+              v43 = *((_DWORD *)this + 74);
+              v44 = *(void (__fastcall **)(int, int, int, _BYTE *, _BYTE *, _BYTE *, int))(*(_DWORD *)v43 + 292);
+              std::allocator<wchar_t>::allocator(v56);
+              std::wstring::basic_string(v55, "[", v56);
+              std::allocator<wchar_t>::allocator(v58);
+              std::wstring::basic_string(v57, "[", v58);
+              std::allocator<wchar_t>::allocator(v60);
+              std::wstring::basic_string(v59, "[", v60);
+              v44(v43, 73, 1, v55, v57, v59, 3);
+              std::wstring::~wstring(v59);
+              std::allocator<wchar_t>::~allocator(v60);
+              std::wstring::~wstring(v57);
+              std::allocator<wchar_t>::~allocator(v58);
+              std::wstring::~wstring(v55);
+              std::allocator<wchar_t>::~allocator(v56);
+              goto LABEL_97;
+            }
+            goto LABEL_82;
+          }
+        }
+        v36 = v40;
+        goto LABEL_82;
+      }
+      if ( *(int *)(v34 + 92) >= 1 )
+        *((_DWORD *)this + 109) = 1;
+    }
+LABEL_97:
+    if ( *((_BYTE *)this + 440)
+      && !(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 296))(*((_DWORD *)this + 74), 30) )
+    {
+      *((_BYTE *)this + 440) = 0;
+      v45 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+      Reanimation::PlayReanim(v45, ReanimTrackId_anim_drop, 3, 0, 30.0);
+      *((_DWORD *)this + 109) = 3;
+      *((_BYTE *)this + 476) = 1;
+    }
+    if ( *((_BYTE *)this + 476) )
+    {
+      (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 216))(
+        *((_DWORD *)this + 74),
+        Sexy::SOUND_ROLL_IN);
+      *((_BYTE *)this + 476) = 0;
+    }
+    v46 = *(_DWORD *)(*((_DWORD *)this + 74) + 1936);
+    if ( v46 )
+    {
+      if ( !*(_DWORD *)(v46 + 15172) )
+      {
+        *(_DWORD *)(*((_DWORD *)this + 54) + 168) = Sexy::IMAGE_REANIM_BUTTON_MINIGAMES;
+LABEL_108:
+        v47 = *((_DWORD *)this + 121) + 3;
+        if ( v47 < 0 )
+          v47 = 0;
+        if ( v47 >= 508 )
+          v47 = 0;
+        *((_DWORD *)this + 121) = v47;
+        Sexy::AchievementsWidget::CheckIfFoundChina(*((Sexy::AchievementsWidget **)this + 85));
+        Sexy::AchievementsWidget::UpdateScrollAchievement(*((Sexy::AchievementsWidget **)this + 85));
+        v48 = *((_DWORD *)this + 120);
+        if ( v48 >= 1 )
+          *((_DWORD *)this + 120) = v48 - 1;
+        v49 = (unsigned int)this;
+        if ( !*((_DWORD *)this + 11) )
+        {
+          v50 = *((_DWORD *)this + 122);
+          v49 = v50 / 0x1F4;
+          if ( !(v50 % 0x1F4) )
+          {
+            if ( Sexy::IsGameCenterAchievementsLoaded(0) )
+              LawnApp::SyncGameCenterAchievements(*((LawnApp **)this + 74));
+          }
+        }
+        if ( *((_BYTE *)this + 493) && *((int *)this + 113) <= 0 )
+        {
+          v51 = *((_DWORD *)this + 45);
+          if ( v51 == -1 )
+            goto LABEL_130;
+          v49 = *((_DWORD *)this + 46);
+          v52 = v49 == -1;
+          if ( v49 != -1 )
+            v52 = v51 == v49;
+          if ( v52 )
+          {
+LABEL_130:
+            if ( !*((_DWORD *)this + 11) )
+            {
+              std::allocator<char>::allocator(v62, v49);
+              std::string::string(v61, "Selector_Achievements_Hole", v62);
+              TodDeleteResources((const std::string *)v61);
+              std::string::~string((std::string *)v61);
+              std::allocator<char>::~allocator(v62);
+              Sexy::SexyAppBase::CleanSharedImages(*((Sexy::SexyAppBase **)this + 74));
+              *((_BYTE *)this + 493) = 0;
+            }
+          }
+        }
+        return;
+      }
+      if ( (unsigned int)(*(_DWORD *)(v46 + 15172) - 1) <= 1 )
+      {
+        *(_DWORD *)(*((_DWORD *)this + 54) + 168) = Sexy::IMAGE_REANIM_BUTTON_MINIGAMES_GLOW;
+        *(_DWORD *)(*((_DWORD *)this + 54) + 176) = Sexy::IMAGE_REANIM_BUTTON_MINIGAMES_GLOW;
+        *(_DWORD *)(*((_DWORD *)this + 54) + 180) = Sexy::IMAGE_REANIM_BUTTON_MINIGAMES_GLOW;
+        goto LABEL_108;
+      }
+    }
+    *(_DWORD *)(*((_DWORD *)this + 54) + 168) = Sexy::IMAGE_REANIM_BUTTON_MINIGAMES;
+    *(_DWORD *)(*((_DWORD *)this + 54) + 176) = Sexy::IMAGE_REANIM_BUTTON_MINIGAMES_LIT;
+    *(_DWORD *)(*((_DWORD *)this + 54) + 180) = Sexy::IMAGE_REANIM_BUTTON_MINIGAMES_LIT;
+    goto LABEL_108;
+  }
+}
+
+
+2147. __ZN12GameSelector16DrawMainMenuAreaEPN4Sexy8GraphicsE  (Address: 0xe4958)
+伪c代码:
+int __fastcall GameSelector::DrawMainMenuArea(GameSelector *this, Sexy::Graphics *a2)
+{
+  int v4; // r10
+  int v5; // r6
+  int *v6; // r5
+  Sexy::Image *v7; // r1
+  int *v8; // r10
+
+  Sexy::Graphics::SetLinearBlend(a2, 1);
+  v4 = Sexy::MAIN_MENU_ORIGIN_X;
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_CH_BG2_A, Sexy::MAIN_MENU_ORIGIN_X, 0);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_CH_BG2_B, v4, *(_DWORD *)(Sexy::IMAGE_CH_BG2_A + 24));
+  v5 = *(_DWORD *)(Sexy::IMAGE_CH_BG2_A + 20) + v4;
+  if ( Sexy::IMAGE_BG3_A && Sexy::IMAGE_BG3_B )
+  {
+    Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_BG3_A, v5, 0);
+    Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_BG3_B, v5, *(_DWORD *)(Sexy::IMAGE_BG3_A + 24));
+    v5 += *(_DWORD *)(Sexy::IMAGE_BG3_A + 20);
+  }
+  if ( *((_DWORD *)this + 45) == 3
+    && (v6 = &Sexy::IMAGE_CH_BG4_A, (v7 = (Sexy::Image *)Sexy::IMAGE_CH_BG4_A) != 0)
+    && (v8 = &Sexy::IMAGE_CH_BG4_B, Sexy::IMAGE_CH_BG4_B)
+    || (v6 = &Sexy::IMAGE_BG4_A, (v7 = (Sexy::Image *)Sexy::IMAGE_BG4_A) != 0)
+    && (v8 = &Sexy::IMAGE_BG4_B, Sexy::IMAGE_BG4_B) )
+  {
+    Sexy::Graphics::DrawImage(a2, v7, v5, 0);
+    Sexy::Graphics::DrawImage(a2, (Sexy::Image *)*v8, v5, *(_DWORD *)(*v6 + 24));
+  }
+  return Sexy::Graphics::DrawImage(
+           a2,
+           (Sexy::Image *)Sexy::IMAGE_REANIM_SELECTORSCREEN_MOREGAMES_BUTTON,
+           Sexy::GameSelector_MoreGamesButtonOffset_X + Sexy::MAIN_MENU_ORIGIN_X,
+           Sexy::GameSelector_MoreGamesButtonOffset_Y);
+}
+
+
+2148. __ZN12GameSelector4DrawEPN4Sexy8GraphicsE  (Address: 0xe4b18)
+伪c代码:
+void __fastcall GameSelector::Draw(GameSelector *this, Sexy::Graphics *a2)
+{
+  int32x2_t v2; // d0
+  float32x2_t v3; // d1
+  int32x2_t v4; // d2
+  float v5; // s25
+  float v6; // s26
+  float v7; // s29
+  float v8; // s30
+  int v9; // r6
+  Reanimation *v10; // r0
+  int v11; // r2
+  int v12; // r3
+  Reanimation *v13; // r5
+  int v14; // r0
+  int v15; // r4
+  int v16; // r0
+  int TrackIndex; // r4
+  int v18; // r6
+  __int64 v19; // r2
+  int v20; // r5
+  float32x2_t v21; // d0
+  __int32 v22; // r0
+  float32x2_t v23; // d0
+  float v33[2]; // [sp+10h] [bp-130h] BYREF
+  float32_t v34; // [sp+18h] [bp-128h]
+  float v35; // [sp+1Ch] [bp-124h]
+  unsigned __int32 v36; // [sp+24h] [bp-11Ch]
+  float v37; // [sp+28h] [bp-118h]
+  float v38[10]; // [sp+38h] [bp-108h] BYREF
+  _BYTE v39[8]; // [sp+60h] [bp-E0h] BYREF
+  _BYTE v40[8]; // [sp+68h] [bp-D8h] BYREF
+  _BYTE v41[8]; // [sp+70h] [bp-D0h] BYREF
+  float v42[10]; // [sp+78h] [bp-C8h] BYREF
+  _DWORD v43[4]; // [sp+A0h] [bp-A0h] BYREF
+
+  if ( !(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 296))(*((_DWORD *)this + 74), 4)
+    && !(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 296))(*((_DWORD *)this + 74), 3) )
+  {
+    Sexy::Graphics::SetClipRect(
+      a2,
+      *(_DWORD *)(*((_DWORD *)this + 44) + 16),
+      *(_DWORD *)(*((_DWORD *)this + 44) + 20),
+      *(_DWORD *)(*((_DWORD *)this + 44) + 24),
+      *(_DWORD *)(*((_DWORD *)this + 44) + 28));
+    Sexy::Graphics::SetLinearBlend(a2, 1);
+    if ( Sexy::IMAGE_CH_BG1_A && Sexy::IMAGE_CH_BG1_B )
+    {
+      v9 = Sexy::MORE_GAMES_ORIGIN_X;
+      Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_CH_BG1_A, Sexy::MORE_GAMES_ORIGIN_X, 0);
+      Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_CH_BG1_B, v9, *(_DWORD *)(Sexy::IMAGE_CH_BG1_A + 24));
+    }
+    GameSelector::DrawMainMenuArea(this, a2);
+    v10 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+    v13 = v10;
+    if ( v10 )
+      Reanimation::Draw(v10, a2, v11, v12);
+    v14 = *(_DWORD *)(*((_DWORD *)this + 74) + 1936);
+    if ( v14 && !std::string::empty((std::string *)(v14 + 36)) && (unsigned int)(*((_DWORD *)this + 109) - 1) >= 2 )
+    {
+      TodStringTranslate((int)v40, (const __int32 *)"[");
+      v15 = std::wstring::c_str(v40);
+      Sexy::StringToWString((Sexy *)v41, (const std::string *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 36));
+      v16 = std::wstring::c_str(v41);
+      Sexy::StrFormat(v39, v15, v16);
+      std::wstring::~wstring(v41);
+      std::wstring::~wstring(v40);
+      TrackIndex = Reanimation::FindTrackIndex(v13, (const char *)ReanimTrackId_woodsign1);
+      Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)v38);
+      Reanimation::GetAttachmentOverlayMatrix(v13, TrackIndex, (Sexy::SexyTransform2D *)v38);
+      v18 = (*(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)Sexy::FONT_BRIANNETOD16 + 36))(
+              Sexy::FONT_BRIANNETOD16,
+              v39);
+      Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)v33);
+      v3.i32[0] = 0.5;
+      v2.i32[0] = v18;
+      v19 = *((_QWORD *)this + 5);
+      v20 = Sexy::FONT_BRIANNETOD16;
+      v21 = (float32x2_t)vcvt_s32_f32(vmul_f32(vcvt_f32_s32(v2), v3));
+      v22 = v21.i32[0];
+      v21.f32[0] = v34;
+      v3.i32[0] = v19 - v22 + Sexy::GameSelector_WelcomeStringOffset;
+      v4.i32[0] = dword_591E1C + HIDWORD(v19) + 6;
+      v23 = vadd_f32(v21, vcvt_f32_s32((int32x2_t)v3));
+      v34 = v23.f32[0];
+      v23.i32[0] = v36;
+      v36 = vadd_f32(v23, vcvt_f32_s32(v4)).u32[0];
+      Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)v42);
+      __asm { VMRS            R0, FPSCR }
+      _R0 = _R0 & 0xFFC8FFFF | 0x30000;
+      __asm { VMSR            FPSCR, R0 }
+      v42[0] = (float)((float)(v33[0] * v38[0]) + (float)(v35 * v38[1])) + (float)(v37 * v38[2]);
+      v42[1] = v5;
+      v42[2] = v6;
+      v42[3] = (float)((float)(v33[0] * v38[3]) + (float)(v35 * v38[4])) + (float)(v37 * v38[5]);
+      v42[4] = v7;
+      v42[5] = v8;
+      v42[6] = (float)((float)(v33[0] * v38[6]) + (float)(v35 * v38[7])) + (float)(v37 * v38[8]);
+      v42[7] = v5;
+      v42[8] = v6;
+      __asm { VMRS            R0, FPSCR }
+      _R0 &= 0xFFC8FFFF;
+      __asm { VMSR            FPSCR, R0 }
+      Sexy::Color::Color((Sexy::Color *)v43, 255, 245, 200);
+      TodDrawStringMatrix((int)a2, v20, (int)v42, (int)v39, v43);
+      std::wstring::~wstring(v39);
+    }
+    if ( (unsigned int)(*((_DWORD *)this + 83) - 19) <= 1 )
+    {
+      if ( Sexy::IMAGE_PUZZLE_PATCH )
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Sexy::Image *)Sexy::IMAGE_PUZZLE_PATCH,
+          Sexy::MainMenuStyle_Puzzle_Patch_Position,
+          dword_592634);
+    }
+    Sexy::Widget::DeferOverlay(this, 0);
+  }
+}
+
+
+2149. __ZN12GameSelector16DrawMWTPTrophiesEPN4Sexy8GraphicsE  (Address: 0xe50c4)
+伪c代码:
+void __fastcall GameSelector::DrawMWTPTrophies(GameSelector *this, Sexy::Graphics *a2)
+{
+  int NumTrophies; // r8
+  int v3; // r10
+  int v4; // r11
+  int v5; // r0
+  int v6; // r4
+  int v7; // r0
+  int v8; // r5
+  int v9; // r1
+  int v10; // r3
+  int v11; // r0
+  bool v12; // zf
+  unsigned __int32 v13; // r0
+  int v14; // r0
+  bool v15; // zf
+  int v16; // r6
+  int v17; // r8
+  int v18; // r1
+  int v19; // r10
+  int Width; // [sp+28h] [bp-C0h]
+  int v21; // [sp+2Ch] [bp-BCh]
+  int Height; // [sp+30h] [bp-B8h]
+  int v23; // [sp+34h] [bp-B4h]
+  _BYTE v26[8]; // [sp+40h] [bp-A8h] BYREF
+  int v27[4]; // [sp+48h] [bp-A0h] BYREF
+
+  if ( (unsigned int)(*((_DWORD *)this + 45) - 2) <= 1 )
+  {
+    v21 = Sexy::QUICKPLAY_ORIGIN_X;
+    Width = Sexy::Image::GetWidth((Sexy::Image *)Sexy::IMAGE_TROPHY);
+    v23 = *(_DWORD *)(*((_DWORD *)this + 74) + 112);
+    Height = Sexy::Image::GetHeight((Sexy::Image *)Sexy::IMAGE_TROPHY);
+    LawnApp::GetMaxTrophies(*((LawnApp **)this + 74), 1);
+    LawnApp::GetMaxTrophies(*((LawnApp **)this + 74), 2);
+    LawnApp::GetMaxTrophies(*((LawnApp **)this + 74), 4);
+    LawnApp::GetMaxTrophies(*((LawnApp **)this + 74), 3);
+    NumTrophies = LawnApp::GetNumTrophies(*((LawnApp **)this + 74), 1);
+    v3 = LawnApp::GetNumTrophies(*((LawnApp **)this + 74), 2);
+    v4 = LawnApp::GetNumTrophies(*((LawnApp **)this + 74), 4);
+    v5 = LawnApp::GetNumTrophies(*((LawnApp **)this + 74), 3);
+    Sexy::StrFormat(v26, "%", v3 + NumTrophies + v4 + v5);
+    v6 = Sexy::FONT_DWARVENTODCRAFT18;
+    v7 = Sexy::Image::GetHeight((Sexy::Image *)Sexy::IMAGE_TROPHY);
+    v8 = v21 - Width - 5;
+    v9 = *((_DWORD *)this + 45);
+    v10 = v7 + 2;
+    if ( v9 == 3 )
+    {
+      v14 = *((_DWORD *)this + 46);
+      v15 = v14 == -1;
+      if ( v14 != -1 )
+        v15 = v14 == 3;
+      if ( !v15 )
+        goto LABEL_14;
+    }
+    else
+    {
+      if ( v9 != 2 )
+        goto LABEL_14;
+      v11 = *((_DWORD *)this + 46);
+      v12 = v11 == -1;
+      if ( v11 != -1 )
+        v12 = v11 == 2;
+      if ( !v12 )
+      {
+LABEL_14:
+        v13 = TodAnimateCurve(0, 15, *((_DWORD *)this + 114), 0, *(float *)&v10, 4);
+        goto LABEL_15;
+      }
+    }
+    v13 = TodAnimateCurve(15, 0, *((_DWORD *)this + 114), v10, 0.0, 4);
+LABEL_15:
+    v16 = v23 - 2 - Height + v13;
+    Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_TROPHY, v8, v16);
+    v17 = Sexy::Image::GetHeight((Sexy::Image *)Sexy::IMAGE_TROPHY);
+    v19 = Sexy::InvertAndScale((Sexy *)2, v18);
+    Sexy::Color::Color((Sexy::Color *)v27, 224, 187, 98);
+    TodDrawString((int)a2, (int)v26, v8, v17 + v16 - v19, v6, v27[0], v27[1], v27[2], v27[3], 1);
+    std::wstring::~wstring(v26);
+  }
+}
+
+
+2150. __ZN12GameSelector25DrawQuickplayAreaTrophiesEPN4Sexy8GraphicsE  (Address: 0xe54c4)
+伪c代码:
+void __fastcall GameSelector::DrawQuickplayAreaTrophies(GameSelector *this, Sexy::Graphics *a2)
+{
+  int v2; // r8
+  int Height; // r10
+  int NumTrophies; // r0
+  int v5; // r5
+  int v6; // r6
+  int v7; // r0
+  int v8; // r8
+  int v9; // r2
+  unsigned __int32 v10; // r0
+  int v11; // r4
+  int v12; // r6
+  int Width; // [sp+1Ch] [bp-BCh]
+  int v14; // [sp+20h] [bp-B8h]
+  int v15; // [sp+24h] [bp-B4h]
+  _BYTE v18[8]; // [sp+30h] [bp-A8h] BYREF
+  int v19[4]; // [sp+38h] [bp-A0h] BYREF
+
+  if ( *(_DWORD *)(*((_DWORD *)this + 87) + 192) )
+  {
+    v14 = Sexy::QUICKPLAY_ORIGIN_X;
+    v15 = *(_DWORD *)(*((_DWORD *)this + 74) + 108);
+    Width = Sexy::Image::GetWidth((Sexy::Image *)Sexy::IMAGE_TROPHY);
+    v2 = *(_DWORD *)(*((_DWORD *)this + 74) + 112);
+    Height = Sexy::Image::GetHeight((Sexy::Image *)Sexy::IMAGE_TROPHY);
+    LawnApp::GetMaxTrophies(*((LawnApp **)this + 74), *(_DWORD *)(*((_DWORD *)this + 87) + 192));
+    NumTrophies = LawnApp::GetNumTrophies(*((LawnApp **)this + 74), *(_DWORD *)(*((_DWORD *)this + 87) + 192));
+    Sexy::StrFormat(v18, "%", NumTrophies);
+    v5 = Sexy::FONT_DWARVENTODCRAFT18;
+    v6 = Sexy::Image::GetWidth((Sexy::Image *)Sexy::IMAGE_TROPHY);
+    v7 = (*(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)v5 + 36))(v5, v18);
+    v8 = v2 - 2 - Height;
+    v9 = *((_DWORD *)this + 124);
+    if ( *((_BYTE *)this + 500) )
+      v10 = TodAnimateCurve(15, 0, v9, 0, COERCE_FLOAT(v6 + v7 + 5), 4);
+    else
+      v10 = TodAnimateCurve(15, 0, v9, v6 + v7 + 5, 0.0, 4);
+    v11 = v15 + v14 - 5 - Width + v10;
+    Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_TROPHY, v11, v8);
+    v12 = *(_DWORD *)(*((_DWORD *)this + 74) + 112);
+    Sexy::Color::Color((Sexy::Color *)v19, 224, 187, 98);
+    TodDrawString((int)a2, (int)v18, v11, v12 - 5, v5, v19[0], v19[1], v19[2], v19[3], 1);
+    std::wstring::~wstring(v18);
+  }
+}
+
+
+2151. __ZN12GameSelector11DrawOverlayEPN4Sexy8GraphicsE  (Address: 0xe57ac)
+伪c代码:
+void __fastcall GameSelector::DrawOverlay(GameSelector *this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  int32x2_t v3; // d1
+  float32x2_t v4; // d8
+  float32x2_t v5; // d9
+  float32x2_t v6; // d10
+  _DWORD *v9; // r0
+  int v10; // r8
+  int v11; // r11
+  int v12; // r6
+  int v13; // r10
+  Sexy::Image *v14; // r1
+  _DWORD *v15; // r0
+  int v16; // r6
+  int v17; // r1
+  bool v18; // zf
+  int v19; // r1
+  bool v20; // zf
+  int v21; // r8
+  int v22; // r1
+  int v23; // r0
+  int v24; // r1
+  int v25; // r10
+  int v26; // r11
+  int v27; // r0
+  int v28; // r8
+  int v29; // r1
+  int v30; // r0
+  int v31; // r1
+  int v32; // r10
+  int v33; // r11
+  int v34; // r0
+  int v35; // r6
+  int v36; // r1
+  int v37; // r0
+  int v38; // r1
+  int v39; // r8
+  int v40; // r10
+  int v41; // r0
+  int v42; // r0
+  int v43; // r1
+  LawnApp *v44; // r0
+  int IsIceDemo; // r0
+  bool v46; // zf
+  int v47; // r6
+  int v48; // r8
+  int *v49; // r0
+  int v50; // r1
+  int v51; // r0
+  float32x2_t v52; // d11
+  float32x2_t v53; // d3
+  float32x2_t v54; // d8
+  int32x2_t v55; // d0
+  int32x2_t v56; // d1
+  int32x2_t v57; // d0
+  int32x2_t v58; // d1
+  Reanimation *v59; // r0
+  int v60; // r2
+  int v61; // r3
+  Reanimation *v62; // r0
+  int v63; // r2
+  int v64; // r3
+  unsigned __int32 v65; // r0
+  _BYTE v66[16]; // [sp+8h] [bp-B8h] BYREF
+  _BYTE v67[16]; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v68[16]; // [sp+28h] [bp-98h] BYREF
+  _BYTE v69[16]; // [sp+38h] [bp-88h] BYREF
+  _BYTE v70[16]; // [sp+48h] [bp-78h] BYREF
+  _BYTE v71[16]; // [sp+58h] [bp-68h] BYREF
+  _BYTE v72[16]; // [sp+68h] [bp-58h] BYREF
+  _BYTE v73[72]; // [sp+78h] [bp-48h] BYREF
+
+  if ( !(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 296))(*((_DWORD *)this + 74), 4)
+    && !(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 296))(*((_DWORD *)this + 74), 3)
+    && !*(_DWORD *)(*((_DWORD *)this + 74) + 2104) )
+  {
+    Sexy::Graphics::SetLinearBlend(a2, 1);
+    v9 = (_DWORD *)*((_DWORD *)this + 53);
+    if ( v9 )
+    {
+      v10 = v9[10];
+      v11 = v9[11];
+      v12 = Sexy::GameSelector_MenuAchievementsButtonOffset_Y;
+      v13 = Sexy::IMAGE_REANIM_BUTTON_ACHIEVEMENTS;
+      v18 = (*(int (__fastcall **)(_DWORD *))(*v9 + 364))(v9) == 0;
+      v14 = (Sexy::Image *)Sexy::IMAGE_REANIM_BUTTON_ACHIEVEMENTS_LIT;
+      if ( v18 )
+        v14 = (Sexy::Image *)v13;
+      Sexy::Graphics::DrawImage(a2, v14, v10, v12 + v11);
+    }
+    v15 = *(_DWORD **)(*((_DWORD *)this + 74) + 1936);
+    if ( v15 )
+    {
+      v16 = *((_DWORD *)this + 121);
+      if ( v16 > 253 )
+        v16 = 508 - v16;
+      if ( (unsigned int)(v15[3794] - 1) <= 1 )
+      {
+        v17 = *((_DWORD *)this + 51);
+        v18 = *(_BYTE *)(v17 + 80) == 0;
+        if ( !*(_BYTE *)(v17 + 80) )
+          v18 = *(_BYTE *)(v17 + 81) == 0;
+        if ( v18 )
+        {
+          Sexy::Graphics::SetDrawMode(a2, 1);
+          Sexy::Graphics::SetColorizeImages(a2, 1);
+          Sexy::Color::Color((Sexy::Color *)v66, 255, 255, 255, v16);
+          Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v66);
+          Sexy::Graphics::DrawImage(
+            a2,
+            (Sexy::Image *)Sexy::IMAGE_CH_REANIM_BUTTON_CHINESE_GLOW,
+            Sexy::GameSelector_CH_MenuChineseGameButtonOffset + *(_DWORD *)(*((_DWORD *)this + 51) + 40),
+            dword_591E34 + *(_DWORD *)(*((_DWORD *)this + 51) + 44));
+          v15 = *(_DWORD **)(*((_DWORD *)this + 74) + 1936);
+        }
+      }
+      if ( (unsigned int)(v15[3793] - 1) < 2 || v15[3866] == 1 || v15[3865] == 1 || v15[3867] == 1 || v15[3864] == 1 )
+      {
+        v19 = *((_DWORD *)this + 52);
+        v20 = *(_BYTE *)(v19 + 80) == 0;
+        if ( !*(_BYTE *)(v19 + 80) )
+          v20 = *(_BYTE *)(v19 + 81) == 0;
+        if ( v20 )
+        {
+          Sexy::Graphics::SetDrawMode(a2, 1);
+          Sexy::Graphics::SetColorizeImages(a2, 1);
+          Sexy::Color::Color((Sexy::Color *)v67, 255, 255, 255, v16);
+          Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v67);
+          Sexy::Graphics::DrawImage(
+            a2,
+            (Sexy::Image *)Sexy::IMAGE_CH_REANIM_BUTTON_MOREWAYSTOPLAY_GLOW,
+            Sexy::GameSelector_CH_MenuMoreWaysButtonOffset + *(_DWORD *)(*((_DWORD *)this + 52) + 40),
+            dword_591E2C + *(_DWORD *)(*((_DWORD *)this + 52) + 44));
+          v15 = *(_DWORD **)(*((_DWORD *)this + 74) + 1936);
+        }
+      }
+      if ( v15[3865] == 1 && !*(_BYTE *)(*((_DWORD *)this + 57) + 80) )
+      {
+        Sexy::Graphics::SetDrawMode(a2, 1);
+        Sexy::Graphics::SetColorizeImages(a2, 1);
+        Sexy::Color::Color((Sexy::Color *)v68, 255, 255, 255, v16);
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v68);
+        v21 = *(_DWORD *)(*((_DWORD *)this + 57) + 40);
+        v23 = Sexy::InvertAndScale(0, v22);
+        v24 = *((_DWORD *)this + 57);
+        v25 = v23;
+        v26 = *(_DWORD *)(v24 + 44);
+        v27 = Sexy::InvertAndScale(0, v24);
+        Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_REANIM_BUTTON_QUICKPLAY_GLOW, v25 + v21, v27 + v26);
+        v15 = *(_DWORD **)(*((_DWORD *)this + 74) + 1936);
+      }
+      if ( v15[3864] == 1 && !*(_BYTE *)(*((_DWORD *)this + 55) + 80) )
+      {
+        Sexy::Graphics::SetDrawMode(a2, 1);
+        Sexy::Graphics::SetColorizeImages(a2, 1);
+        Sexy::Color::Color((Sexy::Color *)v69, 255, 255, 255, v16);
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v69);
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Sexy::Image *)Sexy::IMAGE_REANIM_BUTTON_PUZZLE_GLOW,
+          *(_DWORD *)(*((_DWORD *)this + 55) + 40),
+          *(_DWORD *)(*((_DWORD *)this + 55) + 44));
+        v15 = *(_DWORD **)(*((_DWORD *)this + 74) + 1936);
+      }
+      if ( v15[3866] == 1 && !*(_BYTE *)(*((_DWORD *)this + 54) + 80) )
+      {
+        Sexy::Graphics::SetDrawMode(a2, 1);
+        Sexy::Graphics::SetColorizeImages(a2, 1);
+        Sexy::Color::Color((Sexy::Color *)v70, 255, 255, 255, v16);
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v70);
+        v28 = *(_DWORD *)(*((_DWORD *)this + 54) + 40);
+        v30 = Sexy::InvertAndScale(0, v29);
+        v31 = *((_DWORD *)this + 54);
+        v32 = v30;
+        v33 = *(_DWORD *)(v31 + 44);
+        v34 = Sexy::InvertAndScale(0, v31);
+        Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_REANIM_BUTTON_MINIGAMES_GLOW, v32 + v28, v34 + v33);
+        v15 = *(_DWORD **)(*((_DWORD *)this + 74) + 1936);
+      }
+      if ( v15[3867] == 1 && !*(_BYTE *)(*((_DWORD *)this + 56) + 80) )
+      {
+        Sexy::Graphics::SetDrawMode(a2, 1);
+        Sexy::Graphics::SetColorizeImages(a2, 1);
+        Sexy::Color::Color((Sexy::Color *)v71, 255, 255, 255, v16);
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v71);
+        v35 = *(_DWORD *)(*((_DWORD *)this + 56) + 40);
+        v37 = Sexy::InvertAndScale(0, v36);
+        v38 = *((_DWORD *)this + 56);
+        v39 = v37;
+        v40 = *(_DWORD *)(v38 + 44);
+        v41 = Sexy::InvertAndScale(0, v38);
+        Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_REANIM_BUTTON_SURVIVAL_GLOW, v39 + v35, v41 + v40);
+      }
+      Sexy::Graphics::SetDrawMode(a2, 0);
+      Sexy::Graphics::SetColorizeImages(a2, 0);
+      v42 = *((_DWORD *)this + 74);
+      v43 = *(_DWORD *)(v42 + 1936);
+      if ( v43 && *(_DWORD *)(v43 + 15068) < *(_DWORD *)(*(_DWORD *)(v42 + 1932) + 36) )
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Sexy::Image *)Sexy::IMAGE_REANIM_SELECTORSCREEN_MOREGAMES_UPDATED,
+          *(_DWORD *)(*((_DWORD *)this + 78) + 40),
+          Sexy::GameSelector_MoreGamesButtonOverlayOffset_Y + *(_DWORD *)(*((_DWORD *)this + 78) + 44));
+    }
+    Sexy::Graphics::DrawImage(
+      a2,
+      (Sexy::Image *)Sexy::IMAGE_REANIM_SELECTORSCREEN_LEAVES,
+      Sexy::MAIN_MENU_ORIGIN_X - Sexy::GameSelector_LeavesOffset,
+      dword_591E44);
+    v44 = (LawnApp *)*((_DWORD *)this + 74);
+    if ( *((_DWORD *)v44 + 484) )
+    {
+      IsIceDemo = LawnApp::IsIceDemo(v44);
+      v46 = IsIceDemo == 0;
+      if ( !IsIceDemo )
+        v46 = *((_BYTE *)this + 357) == 0;
+      if ( !v46 )
+        goto LABEL_69;
+      v47 = *((_DWORD *)this + 111);
+      if ( v47 - 1 >= 10 )
+      {
+        v48 = (v47 - 1) / 10 + 1;
+        if ( v48 >= 6 )
+          v48 = 6;
+        v47 = v47 - 10 * v48 + 10;
+        if ( v48 == 4 )
+        {
+          v4.i32[0] = 0;
+          v5.f32[0] = Sexy::GameSelector_TransitionArea;
+          v48 = 4;
+          v5 = vsub_f32(v4, vcvt_f32_s32((int32x2_t)v5));
+LABEL_55:
+          if ( v47 == 3 )
+          {
+            v2.i32[0] = 0;
+            v6.f32[0] = Sexy::GameSelector_TransitionArea;
+            v6 = vsub_f32(v2, vcvt_f32_s32((int32x2_t)v6));
+          }
+          else
+          {
+            v6.i32[0] = 0;
+          }
+          if ( (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 49) + 364))(*((_DWORD *)this + 49)) )
+          {
+            v49 = &Sexy::GameSelector_TransitionArea_AdventureButtonDown;
+          }
+          else
+          {
+            v50 = *((_DWORD *)this + 49);
+            v51 = 0;
+            if ( !*(_BYTE *)(v50 + 80) )
+              goto LABEL_64;
+            v51 = 0;
+            if ( *(_BYTE *)(v50 + 81) )
+              goto LABEL_64;
+            v49 = &Sexy::GameSelector_TransitionArea_AdventureButtonDown_NotOver;
+          }
+          v51 = *v49;
+LABEL_64:
+          v2.i32[0] = v51;
+          v52 = vcvt_f32_s32((int32x2_t)v2);
+          v53 = vadd_f32(v52, v4);
+          v54 = vadd_f32(v52, v6);
+          v2.i32[0] = Sexy::MAIN_MENU_ORIGIN_X + Sexy::GameSelector_LevelNumber_1_Pos;
+          v3.i32[0] = Sexy::GameSelector_LevelTextOffset_Y + dword_591DCC;
+          v55 = (int32x2_t)vadd_f32(vcvt_f32_s32((int32x2_t)v2), vadd_f32(v52, v5));
+          v56 = (int32x2_t)vadd_f32(vcvt_f32_s32(v3), v53);
+          TodDrawImageCelF(
+            a2,
+            (Sexy::Image *)Sexy::IMAGE_SELECTORSCREEN_LEVELNUMBERS,
+            *(float *)v55.i32,
+            *(float *)v56.i32,
+            v48,
+            0);
+          if ( v47 > 9 )
+          {
+            if ( v47 == 10 )
+            {
+              v55.i32[0] = Sexy::MAIN_MENU_ORIGIN_X + Sexy::GameSelector_LevelNumber_2_Pos;
+              v56.i32[0] = Sexy::GameSelector_LevelTextOffset_Y + dword_591DD4;
+              v57 = (int32x2_t)vadd_f32(vcvt_f32_s32(v55), v54);
+              v58 = (int32x2_t)vadd_f32(vcvt_f32_s32(v56), v52);
+              TodDrawImageCelF(
+                a2,
+                (Sexy::Image *)Sexy::IMAGE_SELECTORSCREEN_LEVELNUMBERS,
+                *(float *)v57.i32,
+                *(float *)v58.i32,
+                1,
+                0);
+              v57.i32[0] = Sexy::MAIN_MENU_ORIGIN_X + Sexy::GameSelector_LevelNumber_3_Pos;
+              v58.i32[0] = Sexy::GameSelector_LevelTextOffset_Y + dword_591DDC;
+              v55 = (int32x2_t)vadd_f32(vcvt_f32_s32(v57), v54);
+              v56 = (int32x2_t)vadd_f32(vcvt_f32_s32(v58), v52);
+              TodDrawImageCelF(
+                a2,
+                (Sexy::Image *)Sexy::IMAGE_SELECTORSCREEN_LEVELNUMBERS,
+                *(float *)v55.i32,
+                *(float *)v56.i32,
+                0,
+                0);
+            }
+          }
+          else
+          {
+            v56.i32[0] = Sexy::GameSelector_LevelTextOffset_Y + dword_591DD4;
+            v55.i32[0] = Sexy::MAIN_MENU_ORIGIN_X + Sexy::GameSelector_LevelNumber_2_Pos;
+            v56 = (int32x2_t)vadd_f32(vcvt_f32_s32(v56), v52);
+            v55 = (int32x2_t)vadd_f32(vcvt_f32_s32(v55), v54);
+            TodDrawImageCelF(
+              a2,
+              (Sexy::Image *)Sexy::IMAGE_SELECTORSCREEN_LEVELNUMBERS,
+              *(float *)v55.i32,
+              *(float *)v56.i32,
+              v47,
+              0);
+          }
+          Sexy::Color::Color((Sexy::Color *)v72, 0xFFFFFF);
+          Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v72);
+          *(float *)v55.i32 = flt_591DE4;
+          v56.i32[0] = Sexy::MAIN_MENU_ORIGIN_X + Sexy::GameSelector_LevelNumber_Bar;
+          Sexy::Graphics::FillRect(
+            a2,
+            vcvt_s32_f32(vadd_f32(vcvt_f32_s32(v56), v54)).i32[0],
+            vcvt_s32_f32(vadd_f32(vcvt_f32_s32(v55), v52)).i32[0],
+            dword_591DE8,
+            dword_591DEC);
+          Sexy::Graphics::SetColorizeImages(a2, 0);
+LABEL_69:
+          Sexy::Graphics::SetColorizeImages(a2, 0);
+          Sexy::Graphics::DrawImage(
+            a2,
+            (Sexy::Image *)Sexy::IMAGE_REANIM_SELECTORSCREEN_MOREGAMES_TOP_LEAVES,
+            Sexy::MORE_GAMES_ORIGIN_X,
+            0);
+          GameSelector::DrawQuickplayAreaTrophies(this, a2);
+          GameSelector::DrawMWTPTrophies(this, a2);
+          v59 = (Reanimation *)LawnApp::ReanimationTryToGet(*((_DWORD *)this + 74), *((_DWORD *)this + 42));
+          if ( v59 )
+            Reanimation::Draw(v59, a2, v60, v61);
+          v62 = (Reanimation *)LawnApp::ReanimationTryToGet(*((_DWORD *)this + 74), *((_DWORD *)this + 43));
+          if ( v62 )
+            Reanimation::Draw(v62, a2, v63, v64);
+          GameSelector::DrawCoinBankGameSelector(this, a2);
+          Sexy::Graphics::Translate(a2, 0, 0);
+          v65 = TodAnimateCurve(
+                  Sexy::GameSelector_WhiteScreenAlphaTimeStart,
+                  0,
+                  *((_DWORD *)this + 120),
+                  Sexy::GameSelector_WhiteScreenAlphaPositionStart,
+                  0.0,
+                  1);
+          Sexy::Color::Color((Sexy::Color *)v73, 255, 255, 255, v65);
+          Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v73);
+          Sexy::Graphics::FillRect(a2, 0, 0, *((_DWORD *)this + 12), *((_DWORD *)this + 13));
+          GameSelector::DrawScrollTimer(this, a2);
+          return;
+        }
+        if ( v48 != 1 )
+        {
+          v4.i32[0] = 0;
+          v5.i32[0] = 0;
+          goto LABEL_55;
+        }
+      }
+      v5.i32[0] = 0;
+      v4.f32[0] = Sexy::GameSelector_TransitionArea;
+      v48 = 1;
+      v4 = vcvt_f32_s32((int32x2_t)v4);
+      goto LABEL_55;
+    }
+  }
+}
+
+
+2152. __ZN12GameSelector11SyncButtonsEv  (Address: 0xe6254)
+伪c代码:
+Reanimation *__fastcall GameSelector::SyncButtons(GameSelector *this)
+{
+  bool v2; // r5
+  bool v3; // r6
+  _BOOL4 v4; // r8
+  int v5; // r0
+  int v6; // r5
+  void (__fastcall *v7)(int, int, _BYTE *); // r6
+  int v8; // r0
+  int v9; // r5
+  void (__fastcall *v10)(int, int, _BYTE *); // r6
+  int v11; // r1
+  int v12; // r5
+  void (__fastcall *v13)(int, int, _BYTE *); // r6
+  int v14; // r5
+  void (__fastcall *v15)(int, int, int *); // r6
+  int v16; // r0
+  int *v17; // r2
+  int v18; // r0
+  bool v19; // zf
+  int v20; // r0
+  char v21; // r1
+  Reanimation *result; // r0
+  Reanimation *v23; // r5
+  _BYTE v24[16]; // [sp+0h] [bp-58h] BYREF
+  _BYTE v25[16]; // [sp+10h] [bp-48h] BYREF
+  _BYTE v26[16]; // [sp+20h] [bp-38h] BYREF
+  _BYTE v27[40]; // [sp+30h] [bp-28h] BYREF
+
+  v2 = 1;
+  v3 = 1;
+  if ( !LawnApp::CanShowAlmanac(*((LawnApp **)this + 74)) )
+    v3 = *((_BYTE *)this + 450) != 0;
+  if ( !LawnApp::CanShowStore(*((LawnApp **)this + 74)) )
+    v2 = *((_BYTE *)this + 450) != 0;
+  v4 = 0;
+  if ( !LawnApp::CanShowZenGarden(*((LawnApp **)this + 74)) )
+    v4 = *((_BYTE *)this + 450) == 0;
+  *(_BYTE *)(*((_DWORD *)this + 77) + 78) = !v3;
+  *(_BYTE *)(*((_DWORD *)this + 77) + 76) = v3;
+  *(_BYTE *)(*((_DWORD *)this + 76) + 78) = !v2;
+  *(_BYTE *)(*((_DWORD *)this + 76) + 76) = v2;
+  v5 = *(_DWORD *)(*((_DWORD *)this + 74) + 1936);
+  if ( v5 && *(_DWORD *)(v5 + 15172) )
+  {
+    *(_DWORD *)(*((_DWORD *)this + 52) + 176) = Sexy::IMAGE_CH_REANIM_BUTTON_MOREWAYSTOPLAY_LIT;
+    *(_DWORD *)(*((_DWORD *)this + 52) + 180) = Sexy::IMAGE_CH_REANIM_BUTTON_MOREWAYSTOPLAY_LIT;
+    (*(void (__fastcall **)(_DWORD, int, int *))(**((_DWORD **)this + 52) + 164))(
+      *((_DWORD *)this + 52),
+      5,
+      &Sexy::Color::White);
+  }
+  else
+  {
+    *(_DWORD *)(*((_DWORD *)this + 52) + 176) = Sexy::IMAGE_CH_REANIM_BUTTON_MOREWAYSTOPLAY;
+    *(_DWORD *)(*((_DWORD *)this + 52) + 180) = Sexy::IMAGE_CH_REANIM_BUTTON_MOREWAYSTOPLAY;
+    v6 = *((_DWORD *)this + 52);
+    v7 = *(void (__fastcall **)(int, int, _BYTE *))(*(_DWORD *)v6 + 164);
+    Sexy::Color::Color((Sexy::Color *)v24, 160, 160, 160);
+    v7(v6, 5, v24);
+  }
+  v8 = *(_DWORD *)(*((_DWORD *)this + 74) + 1936);
+  if ( v8 && *(_DWORD *)(v8 + 15176) )
+  {
+    *(_DWORD *)(*((_DWORD *)this + 51) + 176) = Sexy::IMAGE_CH_REANIM_BUTTON_CHINESE_LIT;
+    *(_DWORD *)(*((_DWORD *)this + 51) + 180) = Sexy::IMAGE_CH_REANIM_BUTTON_CHINESE_LIT;
+    (*(void (__fastcall **)(_DWORD, int, int *))(**((_DWORD **)this + 51) + 164))(
+      *((_DWORD *)this + 51),
+      5,
+      &Sexy::Color::White);
+  }
+  else
+  {
+    *(_DWORD *)(*((_DWORD *)this + 51) + 176) = Sexy::IMAGE_CH_REANIM_BUTTON_CHINESE;
+    *(_DWORD *)(*((_DWORD *)this + 51) + 180) = Sexy::IMAGE_CH_REANIM_BUTTON_CHINESE;
+    v9 = *((_DWORD *)this + 51);
+    v10 = *(void (__fastcall **)(int, int, _BYTE *))(*(_DWORD *)v9 + 164);
+    Sexy::Color::Color((Sexy::Color *)v25, 160, 160, 160);
+    v10(v9, 5, v25);
+  }
+  v11 = *((_DWORD *)this + 57);
+  if ( *((_BYTE *)this + 356) )
+  {
+    *(_DWORD *)(v11 + 176) = Sexy::IMAGE_REANIM_BUTTON_QUICKPLAY;
+    *(_DWORD *)(*((_DWORD *)this + 57) + 180) = Sexy::IMAGE_REANIM_BUTTON_QUICKPLAY;
+    v12 = *((_DWORD *)this + 57);
+    v13 = *(void (__fastcall **)(int, int, _BYTE *))(*(_DWORD *)v12 + 164);
+    Sexy::Color::Color((Sexy::Color *)v26, 160, 160, 160);
+    v13(v12, 5, v26);
+  }
+  else
+  {
+    *(_DWORD *)(v11 + 176) = Sexy::IMAGE_REANIM_BUTTON_QUICKPLAY_LIT;
+    *(_DWORD *)(*((_DWORD *)this + 57) + 180) = Sexy::IMAGE_REANIM_BUTTON_QUICKPLAY_LIT;
+    (*(void (__fastcall **)(_DWORD, int, int *))(**((_DWORD **)this + 57) + 164))(
+      *((_DWORD *)this + 57),
+      5,
+      &Sexy::Color::White);
+  }
+  v14 = *((_DWORD *)this + 71);
+  v15 = *(void (__fastcall **)(int, int, int *))(*(_DWORD *)v14 + 164);
+  if ( v4 )
+  {
+    Sexy::Color::Color((Sexy::Color *)v27, 128, 128, 128);
+    v16 = v14;
+    v17 = (int *)v27;
+  }
+  else
+  {
+    v16 = *((_DWORD *)this + 71);
+    v17 = &Sexy::Color::White;
+  }
+  v15(v16, 5, v17);
+  *(_DWORD *)(*((_DWORD *)this + 54) + 176) = Sexy::IMAGE_REANIM_BUTTON_MINIGAMES_LIT;
+  *(_DWORD *)(*((_DWORD *)this + 54) + 180) = Sexy::IMAGE_REANIM_BUTTON_MINIGAMES_LIT;
+  (*(void (__fastcall **)(_DWORD, int, int *))(**((_DWORD **)this + 54) + 164))(
+    *((_DWORD *)this + 54),
+    5,
+    &Sexy::Color::White);
+  v18 = *(_DWORD *)(*((_DWORD *)this + 74) + 1936);
+  v19 = v18 == 0;
+  if ( v18 )
+    v19 = *(_DWORD *)(v18 + 52) == 0;
+  if ( v19 )
+  {
+    (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 56) + 176))(*((_DWORD *)this + 56), 1);
+    v20 = *((_DWORD *)this + 56);
+    v21 = 0;
+  }
+  else
+  {
+    (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 56) + 176))(*((_DWORD *)this + 56), 0);
+    v20 = *((_DWORD *)this + 56);
+    v21 = 1;
+  }
+  *(_BYTE *)(v20 + 76) = v21;
+  *(_DWORD *)(*((_DWORD *)this + 55) + 176) = Sexy::IMAGE_REANIM_BUTTON_PUZZLE_LIT;
+  *(_DWORD *)(*((_DWORD *)this + 55) + 180) = Sexy::IMAGE_REANIM_BUTTON_PUZZLE_LIT;
+  (*(void (__fastcall **)(_DWORD, int, int *))(**((_DWORD **)this + 55) + 164))(
+    *((_DWORD *)this + 55),
+    5,
+    &Sexy::Color::White);
+  result = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+  if ( result )
+  {
+    v23 = result;
+    Reanimation::AssignRenderGroupToPrefix(result, (const char *)ReanimTrackId_woodsign5, 0);
+    (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 72) + 176))(*((_DWORD *)this + 72), 0);
+    *(_BYTE *)(*((_DWORD *)this + 72) + 76) = 1;
+    Reanimation::AssignRenderGroupToPrefix(v23, (const char *)ReanimTrackId_woodsign6_low, 0);
+    Reanimation::AssignRenderGroupToPrefix(v23, (const char *)ReanimTrackId_woodsign5, 0);
+    Reanimation::AssignRenderGroupToPrefix(v23, (const char *)ReanimTrackId_woodsign2_low, 0);
+    Reanimation::AssignRenderGroupToPrefix(v23, (const char *)ReanimTrackId_woodsign2_2_low, 0);
+    Reanimation::AssignRenderGroupToPrefix(v23, (const char *)ReanimTrackId_woodsign6_high, -1);
+    Reanimation::AssignRenderGroupToPrefix(v23, (const char *)ReanimTrackId_woodsign2_high, -1);
+    Reanimation::AssignRenderGroupToPrefix(v23, (const char *)ReanimTrackId_woodsign2_2_high, -1);
+    result = (Reanimation *)Sexy::LEADERBOARD_BUTTON_Y;
+    *(_DWORD *)(*((_DWORD *)this + 73) + 44) = Sexy::LEADERBOARD_BUTTON_Y;
+  }
+  return result;
+}
+
+
+2153. __ZThn156_N12GameSelector13BackFromStoreEv  (Address: 0xe6788)
+伪c代码:
+int __fastcall `non-virtual thunk to'GameSelector::BackFromStore(GameSelector *this)
+{
+  return GameSelector::BackFromStore((GameSelector *)((char *)this - 156));
+}
+
+
+2154. __ZN12GameSelector13BackFromStoreEv  (Address: 0xe679c)
+伪c代码:
+int __fastcall GameSelector::BackFromStore(GameSelector *this)
+{
+  int v2; // r0
+
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 296))(*((_DWORD *)this + 74), 4);
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 316))(*((_DWORD *)this + 74), 4);
+  LawnApp::UnloadInGameResources(*((LawnApp **)this + 74));
+  v2 = *((_DWORD *)this + 74);
+  if ( *((_BYTE *)this + 494) )
+    LawnApp::PreNewGame(v2, 0, 1);
+  else
+    Music::MakeSureMusicIsPlaying(*(_DWORD *)(v2 + 1952), 7);
+  *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 74) + 1936) + 15172) = 3;
+  if ( !*((_BYTE *)this + 494) )
+    GameSelector::SyncButtons(this);
+  return LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 74));
+}
+
+
+2155. __ZN12GameSelector11SyncProfileEb  (Address: 0xe6834)
+伪c代码:
+char *__fastcall GameSelector::SyncProfile(GameSelector *this, int a2)
+{
+  LawnApp **v3; // r5
+  TodParticleSystem *v4; // r0
+  PlayerInfo **v5; // r0
+  LawnApp *v6; // r0
+  int v7; // r0
+  _DWORD *v8; // r0
+  int v9; // t1
+  int v10; // r0
+  int v11; // t1
+  _DWORD *v12; // r0
+  int *v13; // r2
+  int *v14; // r0
+  int i; // r1
+  int v16; // r0
+  int v17; // r2
+  int *v18; // r2
+  int v19; // t1
+  bool v20; // zf
+  int *v21; // r0
+  int j; // r1
+  int v23; // r0
+  int v24; // r6
+  int k; // r8
+  int v26; // r1
+  bool v27; // r0
+
+  if ( a2 )
+  {
+    *((_BYTE *)this + 448) = 1;
+    v3 = (LawnApp **)((char *)this + 296);
+    LawnApp::PreloadForUser(*((LawnApp **)this + 74));
+    *((_BYTE *)this + 448) = 0;
+  }
+  else
+  {
+    v3 = (LawnApp **)((char *)this + 296);
+  }
+  v4 = (TodParticleSystem *)LawnApp::ParticleTryToGet(*((_DWORD *)this + 74), *((_DWORD *)this + 90));
+  if ( v4 )
+  {
+    TodParticleSystem::ParticleSystemDie(v4);
+    *((_DWORD *)this + 90) = 0;
+  }
+  *((_DWORD *)this + 111) = 1;
+  v5 = (PlayerInfo **)*((_DWORD *)this + 74);
+  if ( v5[484] )
+  {
+    *((_DWORD *)this + 111) = PlayerInfo::GetLevel(v5[484], 1);
+    v5 = (PlayerInfo **)*((_DWORD *)this + 74);
+  }
+  *((_BYTE *)this + 357) = 1;
+  *((_BYTE *)this + 356) = 1;
+  if ( !v5[484] || LawnApp::IsIceDemo((LawnApp *)v5) )
+    goto LABEL_55;
+  if ( LawnApp::SaveFileExists(*v3)
+    || (v6 = (LawnApp *)*((_DWORD *)this + 74), *((int *)this + 111) >= 2) && *((_DWORD *)v6 + 484)
+    || LawnApp::HasFinishedAdventure(v6) )
+  {
+    *((_BYTE *)this + 357) = 0;
+  }
+  if ( LawnApp::HasFinishedAdventure(*v3) )
+  {
+    *((_BYTE *)this + 356) = 0;
+    v7 = *(_DWORD *)(*((_DWORD *)this + 74) + 1936);
+    if ( *(_DWORD *)(v7 + 15172) != 3 )
+    {
+      *(_DWORD *)(v7 + 15172) = 2;
+      v7 = *((_DWORD *)*v3 + 484);
+    }
+    v9 = *(_DWORD *)(v7 + 15176);
+    v8 = (_DWORD *)(v7 + 15176);
+    if ( v9 == 3 )
+      goto LABEL_26;
+  }
+  else
+  {
+    v10 = *((_DWORD *)*v3 + 484);
+    if ( !*(_DWORD *)(v10 + 15172) && *((int *)this + 111) >= 25 )
+    {
+      *(_DWORD *)(v10 + 15172) = 2;
+      goto LABEL_26;
+    }
+    v11 = *(_DWORD *)(v10 + 15176);
+    v8 = (_DWORD *)(v10 + 15176);
+    if ( v11 || *((int *)this + 111) < 25 )
+      goto LABEL_26;
+  }
+  *v8 = 2;
+LABEL_26:
+  v12 = (_DWORD *)*((_DWORD *)*v3 + 484);
+  if ( !v12[3864] && v12[3793] )
+  {
+    v12[3864] = 1;
+    v12 = (_DWORD *)*((_DWORD *)*v3 + 484);
+  }
+  v13 = v12 + 3866;
+  if ( !v12[3866] && v12[3793] )
+  {
+    v14 = v12 + 29;
+    for ( i = 16; ; ++i )
+    {
+      if ( i >= 35 )
+      {
+        v16 = 1;
+        goto LABEL_36;
+      }
+      if ( *v14 > 0 )
+        break;
+      ++v14;
+    }
+    v16 = 0;
+LABEL_36:
+    *v13 = v16;
+  }
+  v17 = *((_DWORD *)*v3 + 484);
+  v19 = *(_DWORD *)(v17 + 15460);
+  v18 = (int *)(v17 + 15460);
+  v20 = v19 == 0;
+  if ( !v19 )
+    v20 = *((_BYTE *)this + 356) == 0;
+  if ( v20 )
+  {
+    v21 = (int *)(*((_DWORD *)*v3 + 484) + 116);
+    for ( j = 16; ; ++j )
+    {
+      if ( j >= 35 )
+      {
+        v23 = 1;
+        goto LABEL_46;
+      }
+      if ( *v21 > 0 )
+        break;
+      ++v21;
+    }
+    v23 = 0;
+LABEL_46:
+    *v18 = v23;
+  }
+  v24 = *((_DWORD *)*v3 + 484);
+  if ( !*(_DWORD *)(v24 + 15468) && *(_DWORD *)(v24 + 52) )
+  {
+    for ( k = 1; ; ++k )
+    {
+      if ( k >= 5 )
+      {
+        v26 = 1;
+        goto LABEL_54;
+      }
+      if ( *(_BYTE *)(v24 + LawnApp::GetLevelLockedIndex() + 15102) )
+        break;
+      v24 = *((_DWORD *)*v3 + 484);
+    }
+    v26 = 0;
+    v24 = *((_DWORD *)*v3 + 484);
+LABEL_54:
+    *(_DWORD *)(v24 + 15468) = v26;
+  }
+LABEL_55:
+  v27 = LawnApp::HasFinishedAdventure(*v3) && !LawnApp::IsTrialStageLocked(*v3);
+  *((_BYTE *)this + 449) = v27;
+  GameSelector::SyncButtons(this);
+  AlmanacInitForPlayer();
+  return BoardInitForPlayer();
+}
+
+
+2156. __ZN12GameSelector7KeyCharEw  (Address: 0xe6b7c)
+伪c代码:
+void __fastcall GameSelector::KeyChar(Sexy::SexyAppBase **a1, int a2)
+{
+  _DWORD *v2; // r4
+  Sexy::SexyAppBase **v3; // r4
+  int v4; // r0
+  int v5; // r0
+  int v6; // r12
+  _BYTE v8[8]; // [sp+8h] [bp-98h] BYREF
+
+  if ( a2 == 117 )
+  {
+    v3 = a1 + 74;
+    v4 = *((_DWORD *)a1[74] + 484);
+    if ( v4 )
+    {
+      *(_DWORD *)(v4 + 52) = 2;
+      PlayerInfo::AddCoins(*((PlayerInfo **)*v3 + 484), 50000, 0);
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 1184) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 1208) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 1212) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 1232) = 1;
+      *(_BYTE *)(*((_DWORD *)*v3 + 484) + 15159) = 0;
+      *(_BYTE *)(*((_DWORD *)*v3 + 484) + 15157) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 15172) = 3;
+      *(_BYTE *)(*((_DWORD *)*v3 + 484) + 15102) = 1;
+      --*(_DWORD *)(*((_DWORD *)*v3 + 484) + 15080);
+      *(_BYTE *)(*((_DWORD *)*v3 + 484) + 15103) = 1;
+      --*(_DWORD *)(*((_DWORD *)*v3 + 484) + 15080);
+      *(_BYTE *)(*((_DWORD *)*v3 + 484) + 15104) = 1;
+      --*(_DWORD *)(*((_DWORD *)*v3 + 484) + 15080);
+      *(_BYTE *)(*((_DWORD *)*v3 + 484) + 15105) = 1;
+      --*(_DWORD *)(*((_DWORD *)*v3 + 484) + 15080);
+      *(_BYTE *)(*((_DWORD *)*v3 + 484) + 15106) = 1;
+      --*(_DWORD *)(*((_DWORD *)*v3 + 484) + 15080);
+      *(_BYTE *)(*((_DWORD *)*v3 + 484) + 15107) = 1;
+      --*(_DWORD *)(*((_DWORD *)*v3 + 484) + 15080);
+      v5 = -18;
+      do
+      {
+        v6 = *((_DWORD *)*v3 + 484) + v5++;
+        *(_BYTE *)(v6 + 15102) = 1;
+        --*(_DWORD *)(*((_DWORD *)*v3 + 484) + 15076);
+      }
+      while ( v5 );
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 856) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 860) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 864) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 868) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 872) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 876) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 880) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 884) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 888) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 892) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 896) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 900) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 904) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 908) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 912) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 916) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 920) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 936) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 940) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 944) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 948) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 952) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 956) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 960) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 964) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 968) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 972) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 976) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 980) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 984) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 988) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 992) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 996) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 1000) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 1004) = 0;
+      PlayerInfo::ResetZenGarden(*((PlayerInfo **)*v3 + 484));
+      *(_BYTE *)(*((_DWORD *)*v3 + 484) + 15158) = 1;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 884) = 0;
+      *(_DWORD *)(*((_DWORD *)*v3 + 484) + 980) = 1;
+      GameSelector::SyncProfile((GameSelector *)a1, 1);
+      GetSavedGameName(v8, 0, *(_DWORD *)(*((_DWORD *)*v3 + 484) + 44));
+      Sexy::SexyAppBase::EraseFile(*v3, (const std::string *)v8);
+      std::string::~string((std::string *)v8);
+    }
+  }
+  else if ( a2 == 97 )
+  {
+    v2 = a1 + 74;
+    *(_BYTE *)(*v2 + 2108) = *(_BYTE *)(*v2 + 2108) == 0;
+    *(_BYTE *)(*v2 + 2164) = 0;
+    GameSelector::SyncButtons((GameSelector *)a1);
+  }
+}
+
+
+2157. __ZN12GameSelector18RemovedFromManagerEPN4Sexy13WidgetManagerE  (Address: 0xe70a8)
+伪c代码:
+int __fastcall GameSelector::RemovedFromManager(GameSelector *this, WidgetManager *a2)
+{
+  int v3; // r5
+  int result; // r0
+
+  v3 = 49;
+  result = Sexy::WidgetContainer::RemovedFromManager(this, a2);
+  do
+  {
+    if ( *((_DWORD *)this + v3) )
+      result = (*(int (__fastcall **)(GameSelector *))(*(_DWORD *)this + 20))(this);
+    ++v3;
+  }
+  while ( v3 != 74 );
+  return result;
+}
+
+
+2158. __ZN12GameSelector14AddedToManagerEPN4Sexy13WidgetManagerE  (Address: 0xe70e8)
+伪c代码:
+int __fastcall GameSelector::AddedToManager(GameSelector *this, WidgetManager *a2)
+{
+  int v3; // r5
+  int result; // r0
+
+  v3 = 49;
+  Sexy::WidgetContainer::AddedToManager(this, a2);
+  do
+  {
+    if ( *((_DWORD *)this + v3) )
+      (*(void (__fastcall **)(GameSelector *))(*(_DWORD *)this + 16))(this);
+    ++v3;
+  }
+  while ( v3 != 74 );
+  result = -Sexy::MAIN_MENU_ORIGIN_X;
+  *((_DWORD *)this + 10) = -Sexy::MAIN_MENU_ORIGIN_X;
+  return result;
+}
+
+
+2159. __ZN12GameSelectorD0Ev  (Address: 0xe7140)
+伪c代码:
+void __fastcall GameSelector::~GameSelector(GameSelector *this)
+{
+  *(_DWORD *)this = off_53F298;
+  *((_DWORD *)this + 38) = &off_53F418;
+  *((_DWORD *)this + 39) = &off_53F43C;
+  *((_DWORD *)this + 40) = &off_53F448;
+  *((_DWORD *)this + 41) = &off_53F454;
+  Sexy::WidgetContainer::RemoveAllWidgets(this, 1, 1);
+  LawnApp::RemoveReanimation(*((_DWORD *)this + 74), *((_DWORD *)this + 42));
+  LawnApp::RemoveReanimation(*((_DWORD *)this + 74), *((_DWORD *)this + 43));
+  LawnApp::RemoveReanimation(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+  LawnApp::UnloadMenuResources(*((LawnApp **)this + 74));
+  std::wstring::~wstring((char *)this + 336);
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+
+
+2160. __ZN12GameSelectorD1Ev  (Address: 0xe7354)
+伪c代码:
+void __fastcall GameSelector::~GameSelector(GameSelector *this)
+{
+  GameSelector::~GameSelector(this);
+}
+
+
+2161. __ZN12GameSelectorD2Ev  (Address: 0xe7364)
+伪c代码:
+void __fastcall GameSelector::~GameSelector(GameSelector *this)
+{
+  *(_DWORD *)this = off_53F298;
+  *((_DWORD *)this + 38) = &off_53F418;
+  *((_DWORD *)this + 39) = &off_53F43C;
+  *((_DWORD *)this + 40) = &off_53F448;
+  *((_DWORD *)this + 41) = &off_53F454;
+  Sexy::WidgetContainer::RemoveAllWidgets(this, 1, 1);
+  LawnApp::RemoveReanimation(*((_DWORD *)this + 74), *((_DWORD *)this + 42));
+  LawnApp::RemoveReanimation(*((_DWORD *)this + 74), *((_DWORD *)this + 43));
+  LawnApp::RemoveReanimation(*((_DWORD *)this + 74), *((_DWORD *)this + 91));
+  LawnApp::UnloadMenuResources(*((LawnApp **)this + 74));
+  std::wstring::~wstring((char *)this + 336);
+  Sexy::Widget::~Widget(this);
+}
+
+
+2162. __ZN12GameSelectorC1EP7LawnApp  (Address: 0xe7570)
+伪c代码:
+void __fastcall GameSelector::GameSelector(GameSelector *this, LawnApp *a2)
+{
+  GameSelector::GameSelector(this, a2);
+}
+
+
+2164. __GLOBAL__I__ZN12GameSelectorC2EP7LawnApp  (Address: 0xe87e0)
+伪c代码:
+int __fastcall `global constructor keyed to'GameSelector::GameSelector(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

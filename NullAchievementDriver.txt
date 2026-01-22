@@ -1,0 +1,49 @@
+
+10379. __ZN4Sexy21NullAchievementDriver4InitEv  (Address: 0x40fa5c)
+伪c代码:
+int __fastcall Sexy::NullAchievementDriver::Init(Sexy::NullAchievementDriver *this)
+{
+  return 1;
+}
+
+
+10380. __ZN4Sexy21NullAchievementDriver6UpdateEv  (Address: 0x40fa64)
+伪c代码:
+void __fastcall Sexy::NullAchievementDriver::Update(Sexy::NullAchievementDriver *this)
+{
+  ;
+}
+
+
+10381. __ZN4Sexy21NullAchievementDriver29StartReadUnlockedAchievementsEPNS_11UserProfileE  (Address: 0x40fa68)
+伪c代码:
+int Sexy::NullAchievementDriver::StartReadUnlockedAchievements()
+{
+  return 0;
+}
+
+
+10382. __ZN4Sexy21NullAchievementDriver22StartUnlockAchievementEPNS_11UserProfileEj  (Address: 0x40fa70)
+伪c代码:
+int Sexy::NullAchievementDriver::StartUnlockAchievement()
+{
+  return 0;
+}
+
+
+10383. __ZN4Sexy21NullAchievementDriverD1Ev  (Address: 0x40fa78)
+伪c代码:
+void __fastcall Sexy::NullAchievementDriver::~NullAchievementDriver(Sexy::NullAchievementDriver *this)
+{
+  *(_DWORD *)this = off_53A128;
+}
+
+
+10384. __ZN4Sexy21NullAchievementDriverD0Ev  (Address: 0x40fa90)
+伪c代码:
+void __fastcall Sexy::NullAchievementDriver::~NullAchievementDriver(Sexy::NullAchievementDriver *this)
+{
+  *(_DWORD *)this = off_53A128;
+  operator delete(this);
+}
+

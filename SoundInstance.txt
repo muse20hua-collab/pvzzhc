@@ -1,0 +1,17 @@
+
+8968. __ZN4Sexy13SoundInstanceD1Ev  (Address: 0x365f20)
+伪c代码:
+void __fastcall Sexy::SoundInstance::~SoundInstance(Sexy::SoundInstance *this)
+{
+  *(_DWORD *)this = off_535748;
+}
+
+
+8969. __ZN4Sexy13SoundInstanceD0Ev  (Address: 0x365f38)
+伪c代码:
+void __fastcall Sexy::SoundInstance::~SoundInstance(Sexy::SoundInstance *this)
+{
+  *(_DWORD *)this = off_535748;
+  operator delete(this);
+}
+

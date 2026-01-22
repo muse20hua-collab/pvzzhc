@@ -1,0 +1,890 @@
+
+10714. __ZN4Sexy23StructuredDataValidator21AppendValidationErrorERKSsS2_S2_  (Address: 0x430364)
+伪c代码:
+int __fastcall Sexy::StructuredDataValidator::AppendValidationError(
+        int this,
+        const std::string *a2,
+        const std::string *a3,
+        const std::string *a4)
+{
+  int v5; // r8
+  Sexy::StructuredData *v8; // r10
+  const char *v9; // r0
+  Sexy::StructuredData *v10; // r6
+  const char *v11; // r0
+  Sexy::StructuredData *v12; // r5
+  const char *v13; // r0
+
+  if ( *(_DWORD *)(this + 8) )
+  {
+    v5 = this;
+    Sexy::StructuredData::BeginObject(*(Sexy::StructuredData **)(this + 8), (char *)Sexy::StructuredData::noName);
+    v8 = *(Sexy::StructuredData **)(v5 + 8);
+    v9 = (const char *)std::string::c_str(a2);
+    Sexy::StructuredData::AddString(v8, "property", v9);
+    v10 = *(Sexy::StructuredData **)(v5 + 8);
+    v11 = (const char *)std::string::c_str(a3);
+    Sexy::StructuredData::AddString(v10, "schema", v11);
+    v12 = *(Sexy::StructuredData **)(v5 + 8);
+    v13 = (const char *)std::string::c_str(a4);
+    Sexy::StructuredData::AddString(v12, "message", v13);
+    return Sexy::StructuredData::EndObject(*(Sexy::StructuredData **)(v5 + 8));
+  }
+  return this;
+}
+
+
+10715. __ZN4Sexy23StructuredDataValidator18ValidateSimpleTypeEPKNS_14StructuredData5ValueES4_RSsS5_  (Address: 0x430420)
+伪c代码:
+int __fastcall Sexy::StructuredDataValidator::ValidateSimpleType(
+        Sexy::StructuredDataValidator *this,
+        const Sexy::StructuredData::Value *a2,
+        const Sexy::StructuredData::Value *a3,
+        std::string *a4,
+        std::string *a5)
+{
+  int v5; // r6
+  int v6; // r0
+  bool v7; // zf
+  char *__s2; // [sp+10h] [bp-A0h]
+  int v13; // [sp+14h] [bp-9Ch]
+  _BYTE v14[8]; // [sp+18h] [bp-98h] BYREF
+
+  __s2 = (char *)*((_DWORD *)a3 + 2);
+  v13 = 0;
+  v5 = 1;
+  while ( v13 < 8 )
+  {
+    if ( !strcmp(Sexy::StructuredDataValidator::kSchemaTypeStrings[v13], __s2) )
+    {
+      v5 = 1;
+      if ( v13 != 7 )
+      {
+        v5 = 1;
+        v6 = *(_DWORD *)a2;
+        if ( *(_DWORD *)a2 != v13 )
+        {
+          v5 = v13;
+          v7 = v13 == 2;
+          if ( v13 == 2 )
+          {
+            v5 = 1;
+            v7 = v6 == 3;
+          }
+          if ( !v7 )
+          {
+            v5 = 0;
+            if ( *((_DWORD *)this + 2) )
+            {
+              Sexy::StrFormat(
+                (Sexy *)v14,
+                "%s value found, but a %s is required",
+                Sexy::StructuredDataValidator::kSchemaTypeStrings[v6],
+                __s2);
+              Sexy::StructuredDataValidator::AppendValidationError((int)this, a4, a5, (const std::string *)v14);
+              v5 = 0;
+              std::string::~string((std::string *)v14);
+            }
+          }
+        }
+      }
+      return v5;
+    }
+    ++v13;
+  }
+  return v5;
+}
+
+
+10716. __ZN4Sexy23StructuredDataValidator16ResolveSchemaRefEPKNS_14StructuredData5ValueERSsS5_  (Address: 0x4305f8)
+伪c代码:
+int __fastcall Sexy::StructuredDataValidator::ResolveSchemaRef(
+        Sexy::StructuredDataValidator *this,
+        const Sexy::StructuredData::Value *a2,
+        std::string *a3,
+        std::string *a4)
+{
+  const char *v4; // r4
+  const char **v7; // [sp+4h] [bp-ACh]
+  const Sexy::StructuredData::Value *v10; // [sp+10h] [bp-A0h]
+  _BYTE v12[8]; // [sp+18h] [bp-98h] BYREF
+
+  v10 = a2;
+  v7 = Sexy::StructuredData::Value::ValueForName(a2, "$ref");
+  if ( v7 )
+  {
+    v4 = v7[2];
+    if ( !strcmp(v4, "#") )
+    {
+      std::string::operator=(a4, (char *)this + 4);
+      return *(_DWORD *)this;
+    }
+    else
+    {
+      if ( *((_DWORD *)this + 2) )
+      {
+        Sexy::StrFormat((Sexy *)v12, "unable to resolve $ref to \"%s\".", v4);
+        Sexy::StructuredDataValidator::AppendValidationError((int)this, a3, a4, (const std::string *)v12);
+        std::string::~string((std::string *)v12);
+      }
+      std::string::operator=(a4, "<default>");
+      return Sexy::StructuredData::Root((Sexy::StructuredData *)&Sexy::StructuredDataValidator::sDefaultSchema);
+    }
+  }
+  return (int)v10;
+}
+
+
+10717. __ZN4Sexy23StructuredDataValidator14ValidateStringEPKNS_14StructuredData5ValueES4_RSsS5_  (Address: 0x4307dc)
+伪c代码:
+int __fastcall Sexy::StructuredDataValidator::ValidateString(
+        Sexy::StructuredDataValidator *this,
+        const char **a2,
+        const Sexy::StructuredData::Value *a3,
+        std::string *a4,
+        std::string *a5)
+{
+  const char *v6; // r3
+  int v7; // r5
+  std::string *v8; // r0
+  const char **v9; // r0
+  const char *v10; // r3
+  const char **v12; // [sp+4h] [bp-B4h]
+  signed __int32 v14; // [sp+Ch] [bp-ACh]
+  _BYTE v17[8]; // [sp+18h] [bp-A0h] BYREF
+  _BYTE v18[8]; // [sp+20h] [bp-98h] BYREF
+
+  v14 = strlen(a2[2]);
+  v12 = Sexy::StructuredData::Value::ValueForName(a3, "minLength");
+  if ( v12 && (v6 = v12[2], v14 < (int)v6) )
+  {
+    v7 = 0;
+    if ( *((_DWORD *)this + 2) )
+    {
+      Sexy::StrFormat((Sexy *)v18, "string length (%d) is less than minLength (%d)", v14, v6);
+      Sexy::StructuredDataValidator::AppendValidationError((int)this, a4, a5, (const std::string *)v18);
+      v8 = (std::string *)v18;
+LABEL_9:
+      v7 = 0;
+      std::string::~string(v8);
+    }
+  }
+  else
+  {
+    v9 = Sexy::StructuredData::Value::ValueForName(a3, "maxLength");
+    v7 = 1;
+    if ( v9 )
+    {
+      v10 = v9[2];
+      v7 = 1;
+      if ( v14 > (int)v10 )
+      {
+        v7 = 0;
+        if ( *((_DWORD *)this + 2) )
+        {
+          Sexy::StrFormat((Sexy *)v17, "string length (%d) is greater than maxLength (%d)", v14, v10);
+          Sexy::StructuredDataValidator::AppendValidationError((int)this, a4, a5, (const std::string *)v17);
+          v8 = (std::string *)v17;
+          goto LABEL_9;
+        }
+      }
+    }
+  }
+  return v7;
+}
+
+
+10718. __ZN4Sexy23StructuredDataValidator14ValidateNumberEPKNS_14StructuredData5ValueES4_RSsS5_  (Address: 0x430a3c)
+伪c代码:
+int __fastcall Sexy::StructuredDataValidator::ValidateNumber(
+        Sexy::StructuredDataValidator *this,
+        const Sexy::StructuredData::Value *a2,
+        const Sexy::StructuredData::Value *a3,
+        std::string *a4,
+        std::string *a5)
+{
+  double v5; // r0
+  double *v6; // r0
+  double v7; // d8
+  const char **v8; // r0
+  const char *v9; // r1
+  double v10; // r0
+  double *v11; // r0
+  double v12; // d9
+  const char **v13; // r0
+  bool v14; // zf
+  const char *v15; // r5
+  int v16; // r6
+  std::string *v17; // r0
+  const char **v18; // r0
+  const char *v19; // r6
+  double v20; // r0
+  double *v21; // r0
+  double v22; // d9
+  const char **v23; // r0
+  bool v24; // zf
+  const char *v25; // r0
+  const char **v26; // r0
+  const char *v27; // r6
+  double v28; // r0
+  double *v29; // r0
+  double v30; // d9
+  _BYTE v35[8]; // [sp+20h] [bp-A8h] BYREF
+  _BYTE v36[8]; // [sp+28h] [bp-A0h] BYREF
+  _BYTE v37[8]; // [sp+30h] [bp-98h] BYREF
+
+  if ( *(_DWORD *)a2 == 3 )
+  {
+    v5 = *((double *)a2 + 1);
+  }
+  else
+  {
+    v6 = (double *)((char *)a2 + 8);
+    if ( *(_DWORD *)a2 == 2 )
+    {
+      v7 = *v6;
+      goto LABEL_7;
+    }
+    v5 = *v6;
+  }
+  v7 = (double)*(__int64 *)&v5;
+LABEL_7:
+  v8 = Sexy::StructuredData::Value::ValueForName(a3, "minimum");
+  if ( !v8 )
+    goto LABEL_23;
+  v9 = *v8;
+  if ( *v8 == (const char *)3 )
+  {
+    v10 = *((double *)v8 + 1);
+  }
+  else
+  {
+    v11 = (double *)(v8 + 2);
+    if ( v9 == (const char *)2 )
+    {
+      v12 = *v11;
+      goto LABEL_14;
+    }
+    v10 = *v11;
+  }
+  v12 = (double)*(__int64 *)&v10;
+LABEL_14:
+  v13 = Sexy::StructuredData::Value::ValueForName(a3, "exclusiveMinimum");
+  v14 = v13 == 0;
+  if ( v13 )
+    v14 = *((_BYTE *)v13 + 8) == 0;
+  if ( v14 )
+  {
+    if ( v7 < v12 )
+    {
+      v15 = "";
+LABEL_21:
+      v16 = 0;
+      if ( *((_DWORD *)this + 2) )
+      {
+        Sexy::StrFormat((Sexy *)v37, "number (%f) is less than%s minimum (%f)", v7, v15, v12);
+        Sexy::StructuredDataValidator::AppendValidationError((int)this, a4, a5, (const std::string *)v37);
+        v17 = (std::string *)v37;
+LABEL_49:
+        v16 = 0;
+        std::string::~string(v17);
+        return v16;
+      }
+      return v16;
+    }
+  }
+  else if ( v7 <= v12 )
+  {
+    v15 = " or equal to exclusive";
+    goto LABEL_21;
+  }
+LABEL_23:
+  v18 = Sexy::StructuredData::Value::ValueForName(a3, "maximum");
+  if ( !v18 )
+    goto LABEL_39;
+  v19 = *v18;
+  if ( *v18 == (const char *)3 )
+  {
+    v20 = *((double *)v18 + 1);
+  }
+  else
+  {
+    v21 = (double *)(v18 + 2);
+    if ( v19 == (const char *)2 )
+    {
+      v22 = *v21;
+      goto LABEL_30;
+    }
+    v20 = *v21;
+  }
+  v22 = (double)*(__int64 *)&v20;
+LABEL_30:
+  v23 = Sexy::StructuredData::Value::ValueForName(a3, "exclusiveMaximum");
+  v24 = v23 == 0;
+  if ( v23 )
+    v24 = *((_BYTE *)v23 + 8) == 0;
+  if ( !v24 )
+  {
+    if ( v7 >= v22 )
+    {
+      v25 = " or equal to exclusive ";
+      goto LABEL_37;
+    }
+LABEL_39:
+    v26 = Sexy::StructuredData::Value::ValueForName(a3, "divisibleBy");
+    v16 = 1;
+    if ( !v26 )
+      return v16;
+    v27 = *v26;
+    if ( *v26 == (const char *)3 )
+    {
+      v28 = *((double *)v26 + 1);
+    }
+    else
+    {
+      v29 = (double *)(v26 + 2);
+      if ( v27 == (const char *)2 )
+      {
+        v30 = *v29;
+LABEL_46:
+        v16 = 1;
+        if ( fmod(v7, v30) != 0.0 )
+        {
+          v16 = 0;
+          if ( *((_DWORD *)this + 2) )
+          {
+            Sexy::StrFormat((Sexy *)v35, "number (%f) is not evenly divisble by (%f)", v7, v30);
+            Sexy::StructuredDataValidator::AppendValidationError((int)this, a4, a5, (const std::string *)v35);
+            v17 = (std::string *)v35;
+            goto LABEL_49;
+          }
+        }
+        return v16;
+      }
+      v28 = *v29;
+    }
+    v30 = (double)*(__int64 *)&v28;
+    goto LABEL_46;
+  }
+  if ( v7 <= v22 )
+    goto LABEL_39;
+  v25 = "";
+LABEL_37:
+  v16 = 0;
+  if ( *((_DWORD *)this + 2) )
+  {
+    Sexy::StrFormat((Sexy *)v36, "number (%f) is less than%s maximum (%f)", v7, v25, v22);
+    Sexy::StructuredDataValidator::AppendValidationError((int)this, a4, a5, (const std::string *)v36);
+    v17 = (std::string *)v36;
+    goto LABEL_49;
+  }
+  return v16;
+}
+
+
+10719. __ZN4Sexy23StructuredDataValidator12ValidateTypeEPKNS_14StructuredData5ValueES4_RSsS5_  (Address: 0x430f00)
+伪c代码:
+int __fastcall Sexy::StructuredDataValidator::ValidateType(
+        Sexy::StructuredDataValidator *this,
+        const Sexy::StructuredData::Value *a2,
+        const Sexy::StructuredData::Value *a3,
+        std::string *a4,
+        std::string *a5)
+{
+  Sexy::StructuredData *v5; // r0
+  unsigned __int16 *v6; // r4
+  unsigned int v7; // r5
+  unsigned int i; // r11
+  unsigned int v9; // r0
+  unsigned int v10; // r0
+  int v12; // [sp+8h] [bp-B8h]
+  unsigned __int16 *v13; // [sp+Ch] [bp-B4h]
+  int v14; // [sp+10h] [bp-B0h]
+  _BYTE v18[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v19[8]; // [sp+28h] [bp-98h] BYREF
+
+  v13 = (unsigned __int16 *)Sexy::StructuredData::Value::ValueForName(a3, "type");
+  v14 = 1;
+  if ( v13 )
+  {
+    if ( *(_DWORD *)v13 == 6 )
+    {
+      v5 = (Sexy::StructuredData *)*((_DWORD *)this + 2);
+      if ( v5 )
+        v12 = Sexy::StructuredData::Mark(v5);
+      v14 = 0;
+      v6 = v13 + 10;
+      v7 = v13[4];
+      for ( i = 0; i < v7; ++i )
+      {
+        if ( *(_DWORD *)v6 == 1 )
+        {
+          if ( Sexy::StructuredDataValidator::ValidateSimpleType(
+                 this,
+                 a2,
+                 (const Sexy::StructuredData::Value *)v6,
+                 a4,
+                 a5) )
+          {
+            v14 = 1;
+            v10 = *((_DWORD *)this + 2);
+            if ( v10 )
+            {
+              Sexy::StructuredData::Rewind(v10, v12);
+              return 1;
+            }
+            return v14;
+          }
+        }
+        else
+        {
+          Sexy::StrFormat((Sexy *)v19, ".type[%u]", i);
+          std::string::string((std::string *)v18, a5);
+          std::string::append((std::string *)v18, (const std::string *)v19);
+          std::string::~string((std::string *)v19);
+          if ( Sexy::StructuredDataValidator::Validate(
+                 this,
+                 a2,
+                 (const Sexy::StructuredData::Value *)v6,
+                 a4,
+                 (std::string *)v18) )
+          {
+            v9 = *((_DWORD *)this + 2);
+            if ( v9 )
+              Sexy::StructuredData::Rewind(v9, v12);
+            std::string::~string((std::string *)v18);
+            return 2;
+          }
+          std::string::~string((std::string *)v18);
+        }
+        if ( (unsigned int)(*(_DWORD *)v6 - 5) < 2 )
+          v6 += 10 * v6[5];
+        v6 += 10;
+      }
+    }
+    else
+    {
+      v14 = 1;
+      if ( *(_DWORD *)v13 == 1 )
+        return Sexy::StructuredDataValidator::ValidateSimpleType(
+                 this,
+                 a2,
+                 (const Sexy::StructuredData::Value *)v13,
+                 a4,
+                 a5) != 0;
+    }
+  }
+  return v14;
+}
+
+
+10720. __ZN4Sexy23StructuredDataValidator8ValidateEPKNS_14StructuredData5ValueES4_RSsS5_  (Address: 0x431274)
+伪c代码:
+bool __fastcall Sexy::StructuredDataValidator::Validate(
+        Sexy::StructuredDataValidator *this,
+        const Sexy::StructuredData::Value *a2,
+        const Sexy::StructuredData::Value *a3,
+        std::string *a4,
+        std::string *a5)
+{
+  const Sexy::StructuredData::Value *v8; // r10
+  int v9; // r0
+  int v10; // r11
+  int v11; // r11
+  int v12; // r0
+  int v13; // r0
+  int v14; // r0
+  int v15; // r0
+  int v16; // r0
+
+  v8 = (const Sexy::StructuredData::Value *)Sexy::StructuredDataValidator::ResolveSchemaRef(this, a3, a4, a5);
+  v9 = Sexy::StructuredDataValidator::ValidateType(this, a2, v8, a4, a5);
+  if ( v9 != 1 )
+    return v9 == 2;
+  v11 = *(_DWORD *)a2;
+  if ( *(_DWORD *)a2 == 1 )
+  {
+    v12 = Sexy::StructuredDataValidator::ValidateString(this, (const char **)a2, v8, a4, a5);
+    goto LABEL_12;
+  }
+  if ( (unsigned int)(v11 - 2) < 2 || v11 == 3 )
+  {
+    v12 = Sexy::StructuredDataValidator::ValidateNumber(this, a2, v8, a4, a5);
+    goto LABEL_12;
+  }
+  if ( v11 == 5 )
+  {
+    v12 = Sexy::StructuredDataValidator::ValidateObject(this, a2, v8, a4, a5);
+LABEL_12:
+    v10 = 0;
+    if ( !v12 )
+      return v10;
+    goto LABEL_13;
+  }
+  v12 = 1;
+  if ( v11 == 6 )
+  {
+    v12 = Sexy::StructuredDataValidator::ValidateArray(this, a2, v8, a4, a5);
+    goto LABEL_12;
+  }
+LABEL_13:
+  v10 = v12;
+  if ( *((_BYTE *)this + 12) )
+  {
+    v13 = std::operator<<<char,std::char_traits<char>>(&std::cout, 80);
+    v14 = std::operator<<<char>(v13, a4);
+    v15 = std::operator<<<std::char_traits<char>>(v14, " ? ");
+    v16 = std::operator<<<char>(v15, a5);
+    std::ostream::operator<<(v16, &std::endl<char,std::char_traits<char>>);
+  }
+  *((_DWORD *)a2 + 4) = v8;
+  return v10;
+}
+
+
+10721. __ZN4Sexy23StructuredDataValidator14ValidateObjectEPKNS_14StructuredData5ValueES4_RSsS5_  (Address: 0x4313ec)
+伪c代码:
+int __fastcall Sexy::StructuredDataValidator::ValidateObject(
+        Sexy::StructuredDataValidator *this,
+        const Sexy::StructuredData::Value *a2,
+        const Sexy::StructuredData::Value *a3,
+        std::string *a4,
+        std::string *a5)
+{
+  int v7; // r8
+  char *v8; // r4
+  unsigned __int8 v9; // r10
+  const char *v10; // r11
+  const char **v11; // r0
+  const Sexy::StructuredData::Value *v12; // r11
+  unsigned __int16 *v13; // r4
+  unsigned int v14; // r5
+  int v15; // r11
+  const char **v16; // r0
+  bool v17; // zf
+  unsigned int v19; // [sp+8h] [bp-D8h]
+  unsigned __int16 *v21; // [sp+10h] [bp-D0h]
+  const char **v22; // [sp+14h] [bp-CCh]
+  _BYTE v25[8]; // [sp+20h] [bp-C0h] BYREF
+  _BYTE v26[8]; // [sp+28h] [bp-B8h] BYREF
+  _BYTE v27[8]; // [sp+30h] [bp-B0h] BYREF
+  _BYTE v28[8]; // [sp+38h] [bp-A8h] BYREF
+  _BYTE v29[8]; // [sp+40h] [bp-A0h] BYREF
+  _BYTE v30[8]; // [sp+48h] [bp-98h] BYREF
+
+  v21 = (unsigned __int16 *)Sexy::StructuredData::Value::ValueForName(a3, "properties");
+  v22 = Sexy::StructuredData::Value::ValueForName(a3, "additionalProperties");
+  v19 = *((unsigned __int16 *)a2 + 4);
+  v7 = -1;
+  v8 = (char *)a2 + 20;
+  v9 = 1;
+  while ( ++v7 < v19 )
+  {
+    std::string::string((std::string *)v29, a4);
+    std::string::append((std::string *)v29, ".");
+    v10 = (const char *)*((_DWORD *)v8 + 1);
+    std::string::string((std::string *)v28, (const std::string *)v29);
+    std::string::append((std::string *)v28, v10);
+    std::string::~string((std::string *)v29);
+    std::string::string((std::string *)v27, a5);
+    if ( v21
+      && (v11 = Sexy::StructuredData::Value::ValueForName((Sexy::StructuredData::Value *)v21, *((const char **)v8 + 1)),
+          (v12 = (const Sexy::StructuredData::Value *)v11) != 0) )
+    {
+      Sexy::StrFormat((Sexy *)v30, ".properties.%s", v11[1]);
+      std::string::append((std::string *)v27, (const std::string *)v30);
+      std::string::~string((std::string *)v30);
+    }
+    else if ( v22 )
+    {
+      if ( *v22 != (const char *)5 )
+        goto LABEL_13;
+      std::string::append((std::string *)v27, ".additionalProperties");
+      v12 = (const Sexy::StructuredData::Value *)v22;
+    }
+    else
+    {
+      v12 = (const Sexy::StructuredData::Value *)Sexy::StructuredData::Root((Sexy::StructuredData *)&Sexy::StructuredDataValidator::sDefaultSchema);
+      std::string::append((std::string *)v27, ".(additionalProperties)");
+    }
+    if ( v12 )
+    {
+      if ( !Sexy::StructuredDataValidator::Validate(
+              this,
+              (const Sexy::StructuredData::Value *)v8,
+              v12,
+              (std::string *)v28,
+              (std::string *)v27) )
+        v9 = 0;
+      goto LABEL_15;
+    }
+LABEL_13:
+    v9 = 0;
+    if ( *((_DWORD *)this + 2) )
+    {
+      Sexy::StrFormat((Sexy *)v26, "additional property \"%s\" found, but not allowed", *((const char **)v8 + 1));
+      Sexy::StructuredDataValidator::AppendValidationError((int)this, a4, a5, (const std::string *)v26);
+      v9 = 0;
+      std::string::~string((std::string *)v26);
+    }
+LABEL_15:
+    std::string::~string((std::string *)v27);
+    std::string::~string((std::string *)v28);
+    if ( (unsigned int)(*(_DWORD *)v8 - 5) < 2 )
+      v8 += 20 * *((unsigned __int16 *)v8 + 5);
+    v8 += 20;
+  }
+  if ( v21 )
+  {
+    v13 = v21 + 10;
+    v14 = v21[4];
+    v15 = -1;
+    while ( ++v15 < v14 )
+    {
+      v16 = Sexy::StructuredData::Value::ValueForName((Sexy::StructuredData::Value *)v13, "required");
+      v17 = v16 == 0;
+      if ( v16 )
+        v17 = *((_BYTE *)v16 + 8) == 0;
+      if ( !v17 && !Sexy::StructuredData::Value::ValueForName(a2, *((const char **)v13 + 1)) && *((_DWORD *)this + 2) )
+      {
+        Sexy::StrFormat((Sexy *)v25, "required property \"%s\" is missing.", *((const char **)v13 + 1));
+        Sexy::StructuredDataValidator::AppendValidationError((int)this, a4, a5, (const std::string *)v25);
+        v9 = 0;
+        std::string::~string((std::string *)v25);
+      }
+      if ( (unsigned int)(*(_DWORD *)v13 - 5) < 2 )
+        v13 += 10 * v13[5];
+      v13 += 10;
+    }
+  }
+  return v9;
+}
+
+
+10722. __ZN4Sexy23StructuredDataValidator13ValidateArrayEPKNS_14StructuredData5ValueES4_RSsS5_  (Address: 0x4319e0)
+伪c代码:
+int __fastcall Sexy::StructuredDataValidator::ValidateArray(
+        Sexy::StructuredDataValidator *this,
+        const Sexy::StructuredData::Value *a2,
+        const Sexy::StructuredData::Value *a3,
+        std::string *a4,
+        std::string *a5)
+{
+  unsigned __int8 v7; // r4
+  const char *v8; // r3
+  const char *v9; // r3
+  unsigned int v10; // r6
+  unsigned __int16 *v11; // r5
+  char *v12; // r11
+  const char **v15; // [sp+Ch] [bp-DCh]
+  const char **v16; // [sp+10h] [bp-D8h]
+  unsigned int v17; // [sp+14h] [bp-D4h]
+  const char **v20; // [sp+20h] [bp-C8h]
+  unsigned __int16 *v21; // [sp+24h] [bp-C4h]
+  _BYTE v22[8]; // [sp+28h] [bp-C0h] BYREF
+  _BYTE v23[8]; // [sp+30h] [bp-B8h] BYREF
+  _BYTE v24[8]; // [sp+38h] [bp-B0h] BYREF
+  _BYTE v25[8]; // [sp+40h] [bp-A8h] BYREF
+  _BYTE v26[8]; // [sp+48h] [bp-A0h] BYREF
+  _BYTE v27[8]; // [sp+50h] [bp-98h] BYREF
+
+  v21 = (unsigned __int16 *)Sexy::StructuredData::Value::ValueForName(a3, "items");
+  v20 = Sexy::StructuredData::Value::ValueForName(a3, "additionalItems");
+  v16 = Sexy::StructuredData::Value::ValueForName(a3, "minItems");
+  v15 = Sexy::StructuredData::Value::ValueForName(a3, "maxItems");
+  v17 = *((unsigned __int16 *)a2 + 4);
+  v7 = 1;
+  if ( v16 )
+  {
+    v8 = v16[2];
+    v7 = 1;
+    if ( (unsigned int)v8 > v17 )
+    {
+      v7 = 0;
+      if ( *((_DWORD *)this + 2) )
+      {
+        Sexy::StrFormat((Sexy *)v26, "array contains %u items, but the minimum is %d.", v17, v8);
+        Sexy::StructuredDataValidator::AppendValidationError((int)this, a4, a5, (const std::string *)v26);
+        v7 = 0;
+        std::string::~string((std::string *)v26);
+      }
+    }
+  }
+  if ( v15 )
+  {
+    v9 = v15[2];
+    if ( (unsigned int)v9 < v17 )
+    {
+      v7 = 0;
+      if ( *((_DWORD *)this + 2) )
+      {
+        Sexy::StrFormat((Sexy *)v25, "array contains %u items, but the maximum is %d.", v17, v9);
+        Sexy::StructuredDataValidator::AppendValidationError((int)this, a4, a5, (const std::string *)v25);
+        v7 = 0;
+        std::string::~string((std::string *)v25);
+      }
+    }
+  }
+  v10 = 0;
+  v11 = (unsigned __int16 *)((char *)a2 + 20);
+  while ( v10 < v17 )
+  {
+    Sexy::StrFormat((Sexy *)v27, "[%u]", v10);
+    std::string::string((std::string *)v24, a4);
+    std::string::append((std::string *)v24, (const std::string *)v27);
+    std::string::~string((std::string *)v27);
+    std::string::string((std::string *)v23, a5);
+    if ( v21 )
+    {
+      if ( *(_DWORD *)v21 == 6 )
+      {
+        if ( v21[4] <= v10 )
+        {
+          if ( v20 )
+          {
+            if ( *v20 != (const char *)5 )
+              goto LABEL_25;
+            std::string::append((std::string *)v23, ".additionalItems");
+            v12 = (char *)v20;
+          }
+          else
+          {
+            v12 = (char *)Sexy::StructuredData::Root((Sexy::StructuredData *)&Sexy::StructuredDataValidator::sDefaultSchema);
+            std::string::append((std::string *)v23, ".(additionalItems)");
+          }
+        }
+        else
+        {
+          v12 = Sexy::StructuredData::Value::ValueAtIndex((Sexy::StructuredData::Value *)v21, v10);
+          std::string::append((std::string *)v23, ".items[%u]", v10);
+        }
+      }
+      else
+      {
+        if ( *(_DWORD *)v21 != 5 )
+          goto LABEL_25;
+        std::string::append((std::string *)v23, ".items");
+        v12 = (char *)v21;
+      }
+    }
+    else
+    {
+      v12 = (char *)Sexy::StructuredData::Root((Sexy::StructuredData *)&Sexy::StructuredDataValidator::sDefaultSchema);
+      std::string::append((std::string *)v23, ".(items)");
+    }
+    if ( !v12 )
+    {
+LABEL_25:
+      Sexy::StrFormat((Sexy *)v22, "additional item [%u] found, but not allowed", v10);
+      Sexy::StructuredDataValidator::AppendValidationError((int)this, a4, a5, (const std::string *)v22);
+      v7 = 0;
+      std::string::~string((std::string *)v22);
+      goto LABEL_26;
+    }
+    if ( !Sexy::StructuredDataValidator::Validate(
+            this,
+            (const Sexy::StructuredData::Value *)v11,
+            (const Sexy::StructuredData::Value *)v12,
+            (std::string *)v24,
+            (std::string *)v23) )
+      v7 = 0;
+LABEL_26:
+    std::string::~string((std::string *)v23);
+    ++v10;
+    std::string::~string((std::string *)v24);
+    if ( (unsigned int)(*(_DWORD *)v11 - 5) < 2 )
+      v11 += 10 * v11[5];
+    v11 += 10;
+  }
+  return v7;
+}
+
+
+10723. __ZN4Sexy23StructuredDataValidator8ValidateEPNS_14StructuredDataEPKS1_S2_  (Address: 0x432038)
+伪c代码:
+bool __fastcall Sexy::StructuredDataValidator::Validate(
+        Sexy::StructuredDataValidator *this,
+        Sexy::StructuredData *a2,
+        const Sexy::StructuredData *a3,
+        Sexy::StructuredData *a4)
+{
+  Sexy::StructuredData *v4; // r5
+  Sexy::StructuredData *v6; // r0
+  int v7; // r1
+  int v8; // r1
+  int v9; // r0
+  _BOOL4 v10; // r4
+  Sexy::StructuredData *v11; // r0
+  Sexy::StructuredData::Value *v13; // [sp+8h] [bp-C0h]
+  Sexy::StructuredData::Value *v15; // [sp+10h] [bp-B8h]
+  _BYTE v17[8]; // [sp+18h] [bp-B0h] BYREF
+  _BYTE v18[8]; // [sp+20h] [bp-A8h] BYREF
+  _BYTE v19[8]; // [sp+28h] [bp-A0h] BYREF
+  _BYTE v20[8]; // [sp+30h] [bp-98h] BYREF
+
+  v4 = a2;
+  v13 = (Sexy::StructuredData::Value *)Sexy::StructuredData::Root(a2);
+  v6 = a3;
+  if ( !a3 )
+    v6 = v4;
+  v15 = (Sexy::StructuredData::Value *)Sexy::StructuredData::Root(v6);
+  std::allocator<char>::allocator(v19, v7);
+  std::string::string(v18, "$", v19);
+  std::allocator<char>::~allocator(v19);
+  std::allocator<char>::allocator(v20, v8);
+  std::string::string(v17, "$", v20);
+  std::allocator<char>::~allocator(v20);
+  *(_DWORD *)this = v15;
+  std::string::operator=((char *)this + 4, v17);
+  *((_DWORD *)this + 2) = a4;
+  if ( a4 )
+  {
+    v4 = (Sexy::StructuredData *)Sexy::StructuredData::Mark(a4);
+    Sexy::StructuredData::BeginArray(*((Sexy::StructuredData **)this + 2), "validationErrors");
+  }
+  if ( *((_BYTE *)this + 12) )
+  {
+    v9 = std::operator<<<std::char_traits<char>>(&std::cout, "--- begin validation ---");
+    std::ostream::operator<<(v9, &std::endl<char,std::char_traits<char>>);
+  }
+  v10 = Sexy::StructuredDataValidator::Validate(this, v13, v15, (std::string *)v18, (std::string *)v17);
+  v11 = (Sexy::StructuredData *)*((_DWORD *)this + 2);
+  if ( v11 )
+  {
+    if ( v10 )
+      Sexy::StructuredData::Rewind((unsigned int)v11, (unsigned int)v4);
+    else
+      Sexy::StructuredData::EndArray(v11);
+  }
+  std::string::~string((std::string *)v17);
+  std::string::~string((std::string *)v18);
+  return v10;
+}
+
+
+10724. __ZN4Sexy23StructuredDataValidatorC1Ev  (Address: 0x43235c)
+伪c代码:
+void __fastcall Sexy::StructuredDataValidator::StructuredDataValidator(Sexy::StructuredDataValidator *this)
+{
+  std::string::string((Sexy::StructuredDataValidator *)((char *)this + 4));
+  *((_BYTE *)this + 12) = 0;
+  if ( Sexy::StructuredData::Empty((Sexy::StructuredData *)&Sexy::StructuredDataValidator::sDefaultSchema) )
+  {
+    Sexy::StructuredData::BeginObject(
+      (Sexy::StructuredData *)&Sexy::StructuredDataValidator::sDefaultSchema,
+      (char *)Sexy::StructuredData::noName);
+    Sexy::StructuredData::EndObject((Sexy::StructuredData *)&Sexy::StructuredDataValidator::sDefaultSchema);
+  }
+}
+
+
+10725. __GLOBAL__I__ZN4Sexy23StructuredDataValidator14sDefaultSchemaE  (Address: 0x4324ac)
+伪c代码:
+int `global constructor keyed to'Sexy::StructuredDataValidator::sDefaultSchema()
+{
+  std::ios_base::Init::Init((std::ios_base::Init *)&std::__ioinit);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_0_91, 0, (void *)&_mh_execute_header);
+  Sexy::StructuredData::StructuredData((Sexy::StructuredData *)&Sexy::StructuredDataValidator::sDefaultSchema);
+  return __cxa_atexit((void (__fastcall *)(void *))__tcf_1_88, 0, (void *)&_mh_execute_header);
+}
+

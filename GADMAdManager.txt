@@ -1,0 +1,693 @@
+5699. -[GADMAdManager setDelegate:]  (Address: 0x257898)
+伪c代码:
+void __cdecl -[GADMAdManager setDelegate:](GADMAdManager *self, SEL a2, id a3)
+{
+  GADMAdNetworkConnectorImpl *currConnector; // r0
+  GADMAdNetworkConnectorImpl *lastConnector; // r0
+
+  currConnector = self->currConnector_;
+  if ( currConnector )
+    -[GADMAdNetworkConnectorImpl setGadmDelegate:](currConnector, "setGadmDelegate:", a3);
+  lastConnector = self->lastConnector_;
+  if ( lastConnector )
+    -[GADMAdNetworkConnectorImpl setGadmDelegate:](lastConnector, "setGadmDelegate:", a3);
+  self->delegate_ = (GADMDelegate *)a3;
+}
+
+------------------------------
+
+5700. -[GADMAdManager setAdUnit:]  (Address: 0x2578f4)
+伪c代码:
+void __cdecl -[GADMAdManager setAdUnit:](GADMAdManager *self, SEL a2, id a3)
+{
+  GADMAdNetworkConnectorImpl *currConnector; // r0
+  id v6; // r0
+  char **v7; // r1
+  id v8; // r0
+  GADMAdNetworkConnectorImpl *lastConnector; // r0
+  id v10; // r0
+  char **v11; // r1
+  id v12; // r0
+
+  currConnector = self->currConnector_;
+  if ( currConnector )
+  {
+    if ( a3 )
+    {
+      v6 = MEMORY[0x621F1C](&OBJC_CLASS___GADMView, "class");
+      if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v6) )
+      {
+        v7 = &selRef_setGadmView_;
+LABEL_5:
+        objc_msgSend(self->currConnector_, *v7, a3);
+        goto LABEL_9;
+      }
+      v8 = MEMORY[0x621DA0](&OBJC_CLASS___GADMInterstitial, "class");
+      if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v8) )
+      {
+        v7 = &selRef_setGadmInterstitial_;
+        goto LABEL_5;
+      }
+    }
+    else
+    {
+      -[GADMAdNetworkConnectorImpl setGadmInterstitial:](currConnector, "setGadmInterstitial:", 0);
+      -[GADMAdNetworkConnectorImpl setGadmView:](self->currConnector_, "setGadmView:", 0);
+    }
+  }
+LABEL_9:
+  lastConnector = self->lastConnector_;
+  if ( lastConnector )
+  {
+    if ( !a3 )
+    {
+      -[GADMAdNetworkConnectorImpl setGadmInterstitial:](lastConnector, "setGadmInterstitial:", 0);
+      -[GADMAdNetworkConnectorImpl setGadmView:](self->lastConnector_, "setGadmView:", 0);
+      goto LABEL_17;
+    }
+    v10 = MEMORY[0x621F1C](&OBJC_CLASS___GADMView, "class");
+    if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v10) )
+    {
+      v11 = &selRef_setGadmView_;
+    }
+    else
+    {
+      v12 = MEMORY[0x621DA0](&OBJC_CLASS___GADMInterstitial, "class");
+      if ( !(unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v12) )
+        goto LABEL_17;
+      v11 = &selRef_setGadmInterstitial_;
+    }
+    objc_msgSend(self->lastConnector_, *v11, a3);
+  }
+LABEL_17:
+  self->adUnit_ = (GADMAdUnit *)a3;
+}
+
+------------------------------
+
+5701. -[GADMAdManager delegate]  (Address: 0x257aa4)
+伪c代码:
+GADMDelegate *__cdecl -[GADMAdManager delegate](GADMAdManager *self, SEL a2)
+{
+  return self->delegate_;
+}
+
+------------------------------
+
+5702. -[GADMAdManager initWithDelegate:config:adUnit:adType:]  (Address: 0x257ab4)
+伪c代码:
+GADMAdManager *__cdecl -[GADMAdManager initWithDelegate:config:adUnit:adType:](
+        GADMAdManager *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5,
+        id a6)
+{
+  GADMAdManager *v8; // r4
+  NSMutableDictionary *v9; // r0
+  objc_super v11; // [sp+0h] [bp-18h] BYREF
+
+  v11.receiver = self;
+  v11.super_class = (Class)&OBJC_CLASS___GADMAdManager;
+  v8 = MEMORY[0x621F20](&v11, "init");
+  if ( v8 )
+  {
+    v8->delegate_ = (GADMDelegate *)a3;
+    v8->adUnit_ = (GADMAdUnit *)a5;
+    -[GADMAdManager setConfig:](v8, "setConfig:", a4);
+    -[GADMAdManager setAdType:](v8, "setAdType:", a6);
+    v9 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v8->pendingConnectors_ = MEMORY[0x621470](v9, "initWithCapacity:", 30);
+  }
+  return v8;
+}
+
+------------------------------
+
+5703. -[GADMAdManager dealloc]  (Address: 0x257b7c)
+伪c代码:
+void __cdecl -[GADMAdManager dealloc](GADMAdManager *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-18h] BYREF
+
+  MEMORY[0x62134C](self->adNetworkTimeoutTimer_, "invalidate");
+  self->adNetworkTimeoutTimer_ = 0;
+  self->requesting_ = 0;
+  MEMORY[0x621E08](self->adType_, "release");
+  self->adType_ = 0;
+  MEMORY[0x621F24](self->config_, "release");
+  self->config_ = 0;
+  MEMORY[0x6212D4](self->prioritizedAdNetCfgs_, "release");
+  self->prioritizedAdNetCfgs_ = 0;
+  MEMORY[0x621F28](self->currConnector_, "release");
+  self->currConnector_ = 0;
+  MEMORY[0x621F28](self->lastConnector_, "release");
+  self->lastConnector_ = 0;
+  MEMORY[0x621654](self->lastRequestTime_, "release");
+  self->lastRequestTime_ = 0;
+  MEMORY[0x621358](self->pendingConnectors_, "release");
+  self->pendingConnectors_ = 0;
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADMAdManager;
+  -[GADMAdManager dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5704. -[GADMAdManager buildPrioritizedAdNetCfgsAndMakeRequest]  (Address: 0x257cb4)
+伪c代码:
+void __cdecl -[GADMAdManager buildPrioritizedAdNetCfgsAndMakeRequest](GADMAdManager *self, SEL a2)
+{
+  NSMutableArray *v3; // r0
+  id v4; // r4
+  int v5; // r6
+  unsigned int i; // r5
+  void *v7; // r11
+  id v8; // r0
+  NSMutableArray *v9; // [sp+Ch] [bp-84h]
+  NSArray *obj; // [sp+14h] [bp-7Ch]
+  _BYTE v12[64]; // [sp+18h] [bp-78h] BYREF
+  __int64 v13; // [sp+58h] [bp-38h] BYREF
+  __int64 v14; // [sp+60h] [bp-30h]
+  __int64 v15; // [sp+68h] [bp-28h]
+  __int64 v16; // [sp+70h] [bp-20h]
+
+  v3 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+  v9 = MEMORY[0x62184C](v3, "init");
+  v15 = 0;
+  v16 = 0;
+  v13 = 0;
+  v14 = 0;
+  obj = -[GADMConfig adNetworkConfigs](self->config_, "adNetworkConfigs");
+  v4 = MEMORY[0x621650](obj, "countByEnumeratingWithState:objects:count:", &v13, v12, 16);
+  if ( v4 )
+  {
+    v5 = *(_DWORD *)v14;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v4; ++i )
+      {
+        if ( *(_DWORD *)v14 != v5 )
+          objc_enumerationMutation(obj);
+        v7 = *(void **)(HIDWORD(v13) + 4 * i);
+        v8 = objc_msgSend(v7, "adapterClass");
+        if ( !MEMORY[0x621384](self->pendingConnectors_, "objectForKey:", v8) )
+          MEMORY[0x6212D0](v9, "addObject:", v7);
+      }
+      v4 = MEMORY[0x621650](obj, "countByEnumeratingWithState:objects:count:", &v13, v12, 16);
+    }
+    while ( v4 );
+  }
+  -[GADMAdManager setPrioritizedAdNetCfgs:](self, "setPrioritizedAdNetCfgs:", v9);
+  MEMORY[0x6212D4](v9, "release");
+  -[GADMAdManager makeAdRequest](self, "makeAdRequest");
+}
+
+------------------------------
+
+5705. -[GADMAdManager requestNextAdNetwork]  (Address: 0x257e14)
+伪c代码:
+void __cdecl -[GADMAdManager requestNextAdNetwork](GADMAdManager *self, SEL a2)
+{
+  -[GADMAdManager makeAdRequest](self, "makeAdRequest");
+}
+
+------------------------------
+
+5706. -[GADMAdManager cancelPendingActions]  (Address: 0x257e2c)
+伪c代码:
+void __cdecl -[GADMAdManager cancelPendingActions](GADMAdManager *self, SEL a2)
+{
+  MEMORY[0x621E1C](&OBJC_CLASS___NSObject, "cancelPreviousPerformRequestsWithTarget:", self);
+  MEMORY[0x62134C](self->adNetworkTimeoutTimer_, "invalidate");
+  self->adNetworkTimeoutTimer_ = 0;
+  -[GADMAdManager setLastConnector:](self, "setLastConnector:", 0);
+  -[GADMAdManager setCurrConnector:](self, "setCurrConnector:", 0);
+}
+
+------------------------------
+
+5707. -[GADMAdManager makeAdRequest]  (Address: 0x257ea0)
+伪c代码:
+void __cdecl -[GADMAdManager makeAdRequest](GADMAdManager *self, SEL a2)
+{
+  GADRequestError *v3; // r2
+  id v4; // r8
+  GADMAdNetworkConnectorImpl *v5; // r0
+  GADMAdNetworkConnectorImpl *v6; // r5
+  NSDate *lastRequestTime; // r0
+  NSDate *v8; // r0
+  id v9; // r0
+  GADMAdNetworkConfig *v10; // r0
+  objc_class *v11; // r8
+  GADMAdNetworkConfig *v12; // r0
+  double v13; // r0
+  NSTimer *adNetworkTimeoutTimer; // r0
+  id v15; // r0
+  int v16; // r1
+  GADMAdUnit *adUnit; // r5
+  GADAdType *v18; // r2
+  int v19; // [sp+0h] [bp-28h]
+
+  if ( !MEMORY[0x6214F0](self->prioritizedAdNetCfgs_, "count") )
+    goto LABEL_2;
+  if ( MEMORY[0x621F3C](&OBJC_CLASS___NSThread, "isMainThread") )
+  {
+    if ( (unsigned __int8)MEMORY[0x621F34](self->adUnit_, "canMakeAdRequest") )
+    {
+      self->requesting_ = 1;
+      v4 = -[GADMAdManager nextNetworkCfgByPriority](self, "nextNetworkCfgByPriority");
+      if ( !v4 )
+      {
+LABEL_2:
+        MEMORY[0x62134C](self->adNetworkTimeoutTimer_, "invalidate");
+        self->adNetworkTimeoutTimer_ = 0;
+        -[GADMAdManager reportNoFill](self, "reportNoFill");
+        v3 = +[GADRequestError errorWithCode:](&OBJC_CLASS___GADRequestError, "errorWithCode:", 9);
+        MEMORY[0x621F2C](self->adUnit_, "notifyDelegateOfFailureToReceiveWithError:", v3);
+        return;
+      }
+      v5 = MEMORY[0x621F30](&OBJC_CLASS___GADMAdNetworkConnectorImpl, "alloc");
+      v6 = -[GADMAdNetworkConnectorImpl initWithGADMDelegate:ad:config:networkConfig:](
+             v5,
+             "initWithGADMDelegate:ad:config:networkConfig:",
+             self->delegate_,
+             self->adUnit_,
+             self->config_,
+             v4);
+      -[GADMAdManager setLastConnector:](self, "setLastConnector:", self->currConnector_);
+      -[GADMAdManager setCurrConnector:](self, "setCurrConnector:", v6);
+      MEMORY[0x621F28](v6, "release");
+      MEMORY[0x621808](self->prioritizedAdNetCfgs_, "removeObject:", v4);
+      lastRequestTime = self->lastRequestTime_;
+      if ( lastRequestTime )
+        MEMORY[0x621654](lastRequestTime, "release");
+      v8 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+      self->lastRequestTime_ = MEMORY[0x621878](v8, "retain");
+      v9 = objc_msgSend(v4, "adapterClass");
+      MEMORY[0x6213CC](self->pendingConnectors_, "setObject:forKey:", self->currConnector_, v9);
+      v10 = -[GADMAdNetworkConnectorImpl networkConfig](self->lastConnector_, "networkConfig");
+      v11 = -[GADMAdNetworkConfig adapterClass](v10, "adapterClass");
+      v12 = -[GADMAdNetworkConnectorImpl networkConfig](self->currConnector_, "networkConfig");
+      if ( v11 == -[GADMAdNetworkConfig adapterClass](v12, "adapterClass") )
+        -[GADMAdNetworkConnectorImpl askAdapterToStopBeingDelegate](
+          self->lastConnector_,
+          "askAdapterToStopBeingDelegate");
+      LODWORD(v13) = -[GADMConfig adNetworkTimeout](self->config_, "adNetworkTimeout");
+      if ( v13 > 0.0 )
+      {
+        adNetworkTimeoutTimer = self->adNetworkTimeoutTimer_;
+        if ( adNetworkTimeoutTimer )
+        {
+          MEMORY[0x62134C](adNetworkTimeoutTimer, "invalidate");
+          self->adNetworkTimeoutTimer_ = 0;
+        }
+        v15 = -[GADMConfig adNetworkTimeout](self->config_, "adNetworkTimeout");
+        self->adNetworkTimeoutTimer_ = MEMORY[0x62136C](
+                                         &OBJC_CLASS___NSTimer,
+                                         "scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:",
+                                         v15,
+                                         v16,
+                                         self,
+                                         "adNetworkTimeoutHandler:",
+                                         self->currConnector_,
+                                         0);
+      }
+      adUnit = self->adUnit_;
+      v18 = -[GADMAdManager adType](self, "adType");
+      MEMORY[0x621F40](adUnit, "getAdWithType:withConnector:", v18, self->currConnector_, v19);
+    }
+  }
+  else
+  {
+    MEMORY[0x621F38](self, "performSelectorOnMainThread:withObject:waitUntilDone:", "makeAdRequest", 0, 0);
+  }
+}
+
+------------------------------
+
+5708. -[GADMAdManager nextNetworkCfgByPriority]  (Address: 0x2582b4)
+伪c代码:
+id __cdecl -[GADMAdManager nextNetworkCfgByPriority](GADMAdManager *self, SEL a2)
+{
+  id v3; // r1
+  id result; // r0
+
+  v3 = MEMORY[0x6214F0](self->prioritizedAdNetCfgs_, "count");
+  result = 0;
+  if ( v3 )
+    return MEMORY[0x6217FC](self->prioritizedAdNetCfgs_, "objectAtIndex:", 0);
+  return result;
+}
+
+------------------------------
+
+5709. -[GADMAdManager pingMediationUrls:defaultUrl:withNetworkId:allocationId:andRefresh:]  (Address: 0x2582fc)
+伪c代码:
+void __cdecl -[GADMAdManager pingMediationUrls:defaultUrl:withNetworkId:allocationId:andRefresh:](
+        GADMAdManager *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5,
+        id a6,
+        char a7)
+{
+  NSArray *v7; // r5
+  __CFString *v8; // r6
+  id v9; // r0
+  int v10; // r1
+  id v11; // r8
+  unsigned int i; // r10
+  NSArray *v13; // r4
+  void *v14; // r11
+  id v15; // r0
+  id v16; // r6
+  NSString *v17; // r0
+  id v18; // r5
+  GADClickTrackerCollection *v19; // r0
+  int v20; // [sp+1Ch] [bp-A8h]
+  NSString *v21; // [sp+38h] [bp-8Ch]
+  GADMSharedContext *v22; // [sp+3Ch] [bp-88h]
+  __CFString *v23; // [sp+44h] [bp-80h]
+  _BYTE v25[64]; // [sp+4Ch] [bp-78h] BYREF
+  __int64 v26; // [sp+8Ch] [bp-38h] BYREF
+  __int64 v27; // [sp+94h] [bp-30h]
+  __int64 v28; // [sp+9Ch] [bp-28h]
+  __int64 v29; // [sp+A4h] [bp-20h]
+
+  v7 = (NSArray *)a3;
+  if ( a3 )
+  {
+    if ( !objc_msgSend(a3, "count", a3, a4) )
+      return;
+  }
+  else
+  {
+    v7 = MEMORY[0x621380](&OBJC_CLASS___NSArray, "arrayWithObject:", a4);
+  }
+  v8 = -[GADMConfig qdata](self->config_, "qdata");
+  v22 = +[GADMSharedContext sharedInstance](&OBJC_CLASS___GADMSharedContext, "sharedInstance");
+  v9 = -[GADMSharedContext sessionId](v22, "sessionId");
+  v21 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%qu"), v9, v10);
+  v28 = 0;
+  v29 = 0;
+  v26 = 0;
+  v27 = 0;
+  v11 = MEMORY[0x621650](v7, "countByEnumeratingWithState:objects:count:", &v26, v25, 16);
+  if ( !v8 )
+    v8 = &stru_5483C0;
+  v23 = v8;
+  if ( v11 )
+  {
+    v20 = *(_DWORD *)v27;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v11; ++i )
+      {
+        if ( *(_DWORD *)v27 != v20 )
+          objc_enumerationMutation(v7);
+        v13 = v7;
+        v14 = *(void **)(HIDWORD(v26) + 4 * i);
+        v15 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+        if ( (unsigned __int8)objc_msgSend(v14, "isKindOfClass:", v15) )
+        {
+          v16 = -[GADMSharedContext getSeqNumAndIncrement](v22, "getSeqNumAndIncrement");
+          v17 = -[GADMConfig appKey](self->config_, "appKey");
+          v18 = +[GADMUtilities mediationUrlFrom:adLocationId:adNetworkRefresh:allocationId:adNetworkId:qData:sessionId:sequenceNum:](
+                  &OBJC_CLASS___GADMUtilities,
+                  "mediationUrlFrom:adLocationId:adNetworkRefresh:allocationId:adNetworkId:qData:sessionId:sequenceNum:",
+                  v14,
+                  v17,
+                  a7,
+                  a6,
+                  a5,
+                  v23,
+                  v21,
+                  v16);
+          v19 = +[GADClickTrackerCollection sharedInstance](&OBJC_CLASS___GADClickTrackerCollection, "sharedInstance");
+          -[GADClickTrackerCollection trackURL:appendSpamSignals:](v19, "trackURL:appendSpamSignals:", v18, 0);
+        }
+        v7 = v13;
+      }
+      v11 = MEMORY[0x621650](v13, "countByEnumeratingWithState:objects:count:", &v26, v25, 16);
+    }
+    while ( v11 );
+  }
+}
+
+------------------------------
+
+5710. -[GADMAdManager reportImpression:allocationId:isRefresh:]  (Address: 0x25853c)
+伪c代码:
+void __cdecl -[GADMAdManager reportImpression:allocationId:isRefresh:](
+        GADMAdManager *self,
+        SEL a2,
+        id a3,
+        id a4,
+        char a5)
+{
+  NSArray *v8; // r0
+
+  v8 = -[GADMConfig impressionUrls](self->config_, "impressionUrls");
+  -[GADMAdManager pingMediationUrls:defaultUrl:withNetworkId:allocationId:andRefresh:](
+    self,
+    "pingMediationUrls:defaultUrl:withNetworkId:allocationId:andRefresh:",
+    v8,
+    CFSTR("http://e.admob.com/imp?ad_loc=@gw_adlocid@&qdata=@gw_qdata@&ad_network_id=@gw_adnetid@&js=@gw_sdkver@&session_id=@gw_sessid@&seq_num=@gw_seqnum@&nr=@gw_adnetrefresh@"),
+    a3,
+    a4,
+    a5);
+}
+
+------------------------------
+
+5711. -[GADMAdManager reportClick:allocationId:isRefresh:]  (Address: 0x258594)
+伪c代码:
+void __cdecl -[GADMAdManager reportClick:allocationId:isRefresh:](GADMAdManager *self, SEL a2, id a3, id a4, char a5)
+{
+  GADMAdNetworkConnectorImpl *currConnector; // r0
+  NSArray *v9; // r0
+
+  currConnector = self->currConnector_;
+  if ( currConnector )
+  {
+    if ( self->lastConnectorNotifiedForAClick_ != currConnector )
+    {
+      self->lastConnectorNotifiedForAClick_ = currConnector;
+      v9 = -[GADMConfig clickUrls](self->config_, "clickUrls");
+      -[GADMAdManager pingMediationUrls:defaultUrl:withNetworkId:allocationId:andRefresh:](
+        self,
+        "pingMediationUrls:defaultUrl:withNetworkId:allocationId:andRefresh:",
+        v9,
+        CFSTR("http://e.admob.com/clk?ad_loc=@gw_adlocid@&qdata=@gw_qdata@&ad_network_id=@gw_adnetid@&js=@gw_sdkver@&session_id=@gw_sessid@&seq_num=@gw_seqnum@&nr=@gw_adnetrefresh@"),
+        a3,
+        a4,
+        a5);
+    }
+  }
+}
+
+------------------------------
+
+5712. -[GADMAdManager reportNoFill]  (Address: 0x258618)
+伪c代码:
+void __cdecl -[GADMAdManager reportNoFill](GADMAdManager *self, SEL a2)
+{
+  NSArray *v3; // r0
+
+  v3 = -[GADMConfig noFillUrls](self->config_, "noFillUrls");
+  -[GADMAdManager pingMediationUrls:defaultUrl:withNetworkId:allocationId:andRefresh:](
+    self,
+    "pingMediationUrls:defaultUrl:withNetworkId:allocationId:andRefresh:",
+    v3,
+    CFSTR("http://e.admob.com/nofill?ad_loc=@gw_adlocid@&qdata=@gw_qdata@&js=@gw_sdkver@&session_id=@gw_sessid@&seq_num=@gw_seqnum@"),
+    0,
+    0,
+    0);
+}
+
+------------------------------
+
+5713. -[GADMAdManager adRequestReturnsFromConnector:]  (Address: 0x258668)
+伪c代码:
+void __cdecl -[GADMAdManager adRequestReturnsFromConnector:](GADMAdManager *self, SEL a2, id a3)
+{
+  id v5; // r0
+  id v6; // r5
+  id v7; // r0
+  id v8; // r0
+
+  MEMORY[0x62134C](self->adNetworkTimeoutTimer_, "invalidate");
+  self->adNetworkTimeoutTimer_ = 0;
+  self->requesting_ = 0;
+  v5 = objc_msgSend(a3, "networkConfig");
+  v6 = objc_msgSend(v5, "adapterClass");
+  v7 = MEMORY[0x621384](self->pendingConnectors_, "objectForKey:", v6);
+  if ( v7 )
+  {
+    v8 = objc_msgSend(v7, "retain");
+    objc_msgSend(v8, "autorelease");
+    MEMORY[0x621804](self->pendingConnectors_, "removeObjectForKey:", v6);
+  }
+}
+
+------------------------------
+
+5714. -[GADMAdManager adNetworkTimeoutHandler:]  (Address: 0x258724)
+伪c代码:
+void __cdecl -[GADMAdManager adNetworkTimeoutHandler:](GADMAdManager *self, SEL a2, id a3)
+{
+  id v4; // r5
+  id v5; // r0
+  id v6; // r0
+
+  v4 = objc_msgSend(a3, "userInfo");
+  MEMORY[0x62134C](self->adNetworkTimeoutTimer_, "invalidate");
+  self->adNetworkTimeoutTimer_ = 0;
+  self->requesting_ = 0;
+  objc_msgSend(v4, "askAdapterToStopBeingDelegate");
+  v5 = objc_msgSend(v4, "networkConfig");
+  v6 = objc_msgSend(v5, "adapterClass");
+  MEMORY[0x621804](self->pendingConnectors_, "removeObjectForKey:", v6);
+  -[GADMAdManager requestNextAdNetwork](self, "requestNextAdNetwork");
+}
+
+------------------------------
+
+5715. -[GADMAdManager adUnit]  (Address: 0x2587d8)
+伪c代码:
+GADMAdUnit *__cdecl -[GADMAdManager adUnit](GADMAdManager *self, SEL a2)
+{
+  return self->adUnit_;
+}
+
+------------------------------
+
+5716. -[GADMAdManager config]  (Address: 0x2587e8)
+伪c代码:
+GADMConfig *__cdecl -[GADMAdManager config](GADMAdManager *self, SEL a2)
+{
+  return self->config_;
+}
+
+------------------------------
+
+5717. -[GADMAdManager setConfig:]  (Address: 0x2587f8)
+伪c代码:
+void __cdecl -[GADMAdManager setConfig:](GADMAdManager *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 24, a3, 0, 0);
+}
+
+------------------------------
+
+5718. -[GADMAdManager adType]  (Address: 0x25881c)
+伪c代码:
+GADAdType *__cdecl -[GADMAdManager adType](GADMAdManager *self, SEL a2)
+{
+  return self->adType_;
+}
+
+------------------------------
+
+5719. -[GADMAdManager setAdType:]  (Address: 0x25882c)
+伪c代码:
+void __cdecl -[GADMAdManager setAdType:](GADMAdManager *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 28, a3, 0, 0);
+}
+
+------------------------------
+
+5720. -[GADMAdManager prioritizedAdNetCfgs]  (Address: 0x258850)
+伪c代码:
+NSMutableArray *__cdecl -[GADMAdManager prioritizedAdNetCfgs](GADMAdManager *self, SEL a2)
+{
+  return (NSMutableArray *)objc_getProperty(self, a2, 32, 1);
+}
+
+------------------------------
+
+5721. -[GADMAdManager setPrioritizedAdNetCfgs:]  (Address: 0x258868)
+伪c代码:
+void __cdecl -[GADMAdManager setPrioritizedAdNetCfgs:](GADMAdManager *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 32, a3, 1, 0);
+}
+
+------------------------------
+
+5722. -[GADMAdManager currConnector]  (Address: 0x25888c)
+伪c代码:
+GADMAdNetworkConnectorImpl *__cdecl -[GADMAdManager currConnector](GADMAdManager *self, SEL a2)
+{
+  return self->currConnector_;
+}
+
+------------------------------
+
+5723. -[GADMAdManager setCurrConnector:]  (Address: 0x25889c)
+伪c代码:
+void __cdecl -[GADMAdManager setCurrConnector:](GADMAdManager *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 36, a3, 0, 0);
+}
+
+------------------------------
+
+5724. -[GADMAdManager lastConnector]  (Address: 0x2588c0)
+伪c代码:
+GADMAdNetworkConnectorImpl *__cdecl -[GADMAdManager lastConnector](GADMAdManager *self, SEL a2)
+{
+  return self->lastConnector_;
+}
+
+------------------------------
+
+5725. -[GADMAdManager setLastConnector:]  (Address: 0x2588d0)
+伪c代码:
+void __cdecl -[GADMAdManager setLastConnector:](GADMAdManager *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 40, a3, 0, 0);
+}
+
+------------------------------
+
+5726. -[GADMAdManager lastRequestTime]  (Address: 0x2588f4)
+伪c代码:
+NSDate *__cdecl -[GADMAdManager lastRequestTime](GADMAdManager *self, SEL a2)
+{
+  return self->lastRequestTime_;
+}
+
+------------------------------
+
+5727. -[GADMAdManager setLastRequestTime:]  (Address: 0x258904)
+伪c代码:
+void __cdecl -[GADMAdManager setLastRequestTime:](GADMAdManager *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 44, a3, 0, 0);
+}
+
+------------------------------
+
+5728. -[GADMAdManager pendingConnectors]  (Address: 0x258928)
+伪c代码:
+NSMutableDictionary *__cdecl -[GADMAdManager pendingConnectors](GADMAdManager *self, SEL a2)
+{
+  return self->pendingConnectors_;
+}
+
+------------------------------
+
+5729. -[GADMAdManager setPendingConnectors:]  (Address: 0x258938)
+伪c代码:
+void __cdecl -[GADMAdManager setPendingConnectors:](GADMAdManager *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 48, a3, 0, 0);
+}
+
+------------------------------
+

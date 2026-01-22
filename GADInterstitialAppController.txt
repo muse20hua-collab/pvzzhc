@@ -1,0 +1,246 @@
+5670. -[GADInterstitialAppController timeout:]  (Address: 0x2563d4)
+伪c代码:
+void __cdecl -[GADInterstitialAppController timeout:](GADInterstitialAppController *self, SEL a2, id a3)
+{
+  id v4; // r0
+  NSString *v5; // r0
+  id v6; // r0
+  GADRequestError *v7; // r0
+
+  MEMORY[0x62134C](self->timeout_, "invalidate", a3);
+  v4 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+  objc_msgSend(v4, "setAppOpenInterstitialTimeOut");
+  v5 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Interstitial request timed out."));
+  +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v5);
+  -[GADInterstitialAppController interstitialWillDismissScreen:](
+    self,
+    "interstitialWillDismissScreen:",
+    self->interstitial_);
+  v6 = -[GADInterstitial privateRequest](self->interstitial_, "privateRequest");
+  v7 = +[GADRequestError errorWithCode:request:](&OBJC_CLASS___GADRequestError, "errorWithCode:request:", 5, v6);
+  -[GADInterstitial sendInterstitialError:](self->interstitial_, "sendInterstitialError:", v7);
+}
+
+------------------------------
+
+5671. -[GADInterstitialAppController initWithWindow:image:timeout:interstitial:]  (Address: 0x2564d8)
+伪c代码:
+GADInterstitialAppController *__cdecl -[GADInterstitialAppController initWithWindow:image:timeout:interstitial:](
+        GADInterstitialAppController *self,
+        SEL a2,
+        id a3,
+        id a4,
+        int a5,
+        id a6)
+{
+  GADInterstitialAppController *v7; // r4
+  id v8; // r0
+  id v9; // r0
+  UIApplication *v10; // r0
+  UIApplication *v11; // r0
+  NSTimer *v12; // r0
+  UIView *v13; // r0
+  UIView *v14; // r0
+  UIView *v15; // r0
+  id v16; // r0
+  UIImageView *v17; // r0
+  id v18; // r0
+  CGPoint v21; // [sp+14h] [bp-30h] BYREF
+  __int64 v22; // [sp+1Ch] [bp-28h]
+  objc_super v23; // [sp+24h] [bp-20h] BYREF
+
+  v23.receiver = self;
+  v23.super_class = (Class)&OBJC_CLASS___GADInterstitialAppController;
+  v7 = MEMORY[0x621E94](&v23, "initWithNibName:bundle:", 0, 0);
+  if ( v7 )
+  {
+    v7->interstitial_ = (GADInterstitial *)objc_msgSend(a6, "retain");
+    MEMORY[0x621E98](v7, "retain");
+    v7->window_ = (UIWindow *)a3;
+    v8 = objc_msgSend(a3, "subviews");
+    if ( objc_msgSend(v8, "count") )
+    {
+      v9 = objc_msgSend(a3, "subviews");
+      v7->storedUserViews_ = (NSArray *)objc_msgSend(v9, "retain");
+      MEMORY[0x621E9C](v7->storedUserViews_, "makeObjectsPerformSelector:", "removeFromSuperview");
+    }
+    v10 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    v7->hideStatusBar_ = MEMORY[0x621BCC](v10, "isStatusBarHidden");
+    v11 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    MEMORY[0x621D0C](v11, "setStatusBarHidden:", 1);
+    v12 = MEMORY[0x62136C](
+            &OBJC_CLASS___NSTimer,
+            "scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:",
+            (double)a5,
+            v7,
+            "timeout:",
+            0,
+            0);
+    v7->timeout_ = MEMORY[0x621370](v12, "retain");
+    if ( a3 )
+    {
+      objc_msgSend_stret(&v21, (SEL)a3, "frame");
+    }
+    else
+    {
+      v21 = 0;
+      v22 = 0;
+    }
+    v21 = CGPointZero;
+    v13 = MEMORY[0x6216A4](&OBJC_CLASS___UIView, "alloc");
+    v14 = MEMORY[0x621EA0](v13, "initWithFrame:", v21, (_DWORD)v22, HIDWORD(v22));
+    v15 = MEMORY[0x621EB0](v14, "autorelease");
+    MEMORY[0x621EA4](v7, "setView:", v15);
+    v16 = MEMORY[0x621EA8](v7, "view");
+    objc_msgSend(a3, "addSubview:", v16);
+    v17 = MEMORY[0x621C90](&OBJC_CLASS___UIImageView, "alloc");
+    v7->imageView_ = MEMORY[0x621EAC](v17, "initWithImage:", a4);
+    v18 = MEMORY[0x621EA8](v7, "view");
+    objc_msgSend(v18, "addSubview:", v7->imageView_);
+  }
+  return v7;
+}
+
+------------------------------
+
+5672. -[GADInterstitialAppController dealloc]  (Address: 0x256774)
+伪c代码:
+void __cdecl -[GADInterstitialAppController dealloc](GADInterstitialAppController *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-14h] BYREF
+
+  MEMORY[0x621EB4](self->interstitial_, "release");
+  MEMORY[0x62134C](self->timeout_, "invalidate");
+  MEMORY[0x621350](self->timeout_, "release");
+  MEMORY[0x6218A4](self->storedUserViews_, "release");
+  MEMORY[0x621EB8](self->imageView_, "removeFromSuperview");
+  MEMORY[0x621EBC](self->imageView_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADInterstitialAppController;
+  -[GADInterstitialAppController dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5673. -[GADInterstitialAppController removeSelfAsDelegate]  (Address: 0x256828)
+伪c代码:
+void __cdecl -[GADInterstitialAppController removeSelfAsDelegate](GADInterstitialAppController *self, SEL a2)
+{
+  id v2; // r0
+  id v3; // r0
+
+  v2 = -[GADInterstitial private](self->interstitial_, "private");
+  v3 = objc_msgSend(v2, "delegateManager");
+  objc_msgSend(v3, "setSdkInterstitialDelegate:", 0);
+}
+
+------------------------------
+
+5674. -[GADInterstitialAppController restoreWindowAndRelease]  (Address: 0x256870)
+伪c代码:
+void __cdecl -[GADInterstitialAppController restoreWindowAndRelease](GADInterstitialAppController *self, SEL a2)
+{
+  UIApplication *v3; // r0
+  NSArray *storedUserViews; // r6
+  id v5; // r4
+  int v6; // r11
+  unsigned int i; // r8
+  int v8; // r2
+  _BYTE v9[64]; // [sp+8h] [bp-78h] BYREF
+  __int64 v10; // [sp+48h] [bp-38h] BYREF
+  __int64 v11; // [sp+50h] [bp-30h]
+  __int64 v12; // [sp+58h] [bp-28h]
+  __int64 v13; // [sp+60h] [bp-20h]
+
+  v3 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  MEMORY[0x621D0C](v3, "setStatusBarHidden:", self->hideStatusBar_);
+  MEMORY[0x621EB8](self->imageView_, "removeFromSuperview");
+  v12 = 0;
+  v13 = 0;
+  v10 = 0;
+  v11 = 0;
+  storedUserViews = self->storedUserViews_;
+  v5 = MEMORY[0x621650](storedUserViews, "countByEnumeratingWithState:objects:count:", &v10, v9, 16);
+  if ( v5 )
+  {
+    v6 = *(_DWORD *)v11;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v5; ++i )
+      {
+        if ( *(_DWORD *)v11 != v6 )
+          objc_enumerationMutation(storedUserViews);
+        v8 = *(_DWORD *)(HIDWORD(v10) + 4 * i);
+        MEMORY[0x62158C](self->window_, "addSubview:", v8);
+      }
+      v5 = MEMORY[0x621650](storedUserViews, "countByEnumeratingWithState:objects:count:", &v10, v9, 16);
+    }
+    while ( v5 );
+  }
+  MEMORY[0x621DB0](self, "autorelease");
+}
+
+------------------------------
+
+5675. -[GADInterstitialAppController shouldAutorotateToInterfaceOrientation:]  (Address: 0x256990)
+伪c代码:
+char __cdecl -[GADInterstitialAppController shouldAutorotateToInterfaceOrientation:](
+        GADInterstitialAppController *self,
+        SEL a2,
+        int a3)
+{
+  if ( a3 != 1 )
+    LOBYTE(a3) = 0;
+  return a3;
+}
+
+------------------------------
+
+5676. -[GADInterstitialAppController interstitialDidReceiveAd:]  (Address: 0x25699c)
+伪c代码:
+void __cdecl -[GADInterstitialAppController interstitialDidReceiveAd:](
+        GADInterstitialAppController *self,
+        SEL a2,
+        id a3)
+{
+  MEMORY[0x62134C](self->timeout_, "invalidate", a3);
+  -[GADInterstitial presentFromRootViewController:](self->interstitial_, "presentFromRootViewController:", self);
+}
+
+------------------------------
+
+5677. -[GADInterstitialAppController interstitial:didFailToReceiveAdWithError:]  (Address: 0x2569e4)
+伪c代码:
+void __cdecl -[GADInterstitialAppController interstitial:didFailToReceiveAdWithError:](
+        GADInterstitialAppController *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  id v6; // r0
+
+  MEMORY[0x62134C](self->timeout_, "invalidate", a3);
+  if ( objc_msgSend(a4, "code") == (id)1 )
+  {
+    v6 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+    objc_msgSend(v6, "setAppOpenInterstitialNoFill");
+  }
+  -[GADInterstitialAppController removeSelfAsDelegate](self, "removeSelfAsDelegate");
+  -[GADInterstitialAppController restoreWindowAndRelease](self, "restoreWindowAndRelease");
+}
+
+------------------------------
+
+5678. -[GADInterstitialAppController interstitialWillDismissScreen:]  (Address: 0x256a74)
+伪c代码:
+void __cdecl -[GADInterstitialAppController interstitialWillDismissScreen:](
+        GADInterstitialAppController *self,
+        SEL a2,
+        id a3)
+{
+  -[GADInterstitialAppController removeSelfAsDelegate](self, "removeSelfAsDelegate", a3);
+  -[GADInterstitialAppController restoreWindowAndRelease](self, "restoreWindowAndRelease");
+}
+
+------------------------------
+

@@ -1,0 +1,12 @@
+
+6344. __ZN8ImageLib12ErrorHandler11OnErrorExitEP18jpeg_common_struct  (Address: 0x28c628)
+伪c代码:
+void __fastcall __noreturn ImageLib::ErrorHandler::OnErrorExit(int *a1)
+{
+  int v1; // r4
+
+  v1 = *a1;
+  (*(void (__fastcall **)(int *))(*a1 + 8))(a1);
+  longjmp((int *)(v1 + 132), 1);
+}
+

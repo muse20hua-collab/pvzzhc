@@ -1,0 +1,316 @@
+
+7948. __ZN4Sexy24CoreFoundationHttpDriver6UpdateEv  (Address: 0x328b84)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpDriver::Update(Sexy::CoreFoundationHttpDriver *this)
+{
+  ;
+}
+
+
+7949. __ZN4Sexy24CoreFoundationHttpDriver16GetNetworkStatusEv  (Address: 0x328b88)
+伪c代码:
+int __fastcall Sexy::CoreFoundationHttpDriver::GetNetworkStatus(Sexy::CoreFoundationHttpDriver *this)
+{
+  return *((_DWORD *)this + 1);
+}
+
+
+7950. __ZN4Sexy24CoreFoundationHttpDriver20GetPrimaryMACAddressEv  (Address: 0x328b90)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpDriver::GetPrimaryMACAddress(Sexy::CoreFoundationHttpDriver *this)
+{
+  int v1; // r1
+  int v2; // r1
+  unsigned __int8 *v3; // r0
+  int v4; // r1
+  unsigned __int8 *v5; // r4
+  int v6; // r1
+  unsigned __int8 *v7; // r0
+  _BYTE v9[4]; // [sp+18h] [bp-D0h] BYREF
+  size_t __size; // [sp+1Ch] [bp-CCh] BYREF
+  int v11[5]; // [sp+20h] [bp-C8h] BYREF
+  _BYTE v13[8]; // [sp+38h] [bp-B0h] BYREF
+  _BYTE v14[8]; // [sp+40h] [bp-A8h] BYREF
+  _BYTE v15[8]; // [sp+48h] [bp-A0h] BYREF
+  _BYTE v16[8]; // [sp+50h] [bp-98h] BYREF
+
+  v11[0] = 4;
+  v11[1] = 17;
+  v11[2] = 0;
+  v11[3] = 18;
+  v11[4] = 3;
+  if ( if_nametoindex("en0") )
+  {
+    if ( sysctl(v11, 6u, 0, &__size, 0, 0) >= 0 )
+    {
+      v3 = (unsigned __int8 *)malloc(__size);
+      if ( v3 )
+      {
+        v5 = v3;
+        if ( sysctl(v11, 6u, v3, &__size, 0, 0) >= 0 )
+        {
+          v7 = &v5[v5[117]];
+          Sexy::StrFormat(
+            (Sexy *)v9,
+            "%02X:%02X:%02X:%02X:%02X:%02X",
+            v7[120],
+            v7[121],
+            v7[122],
+            v7[123],
+            v7[124],
+            v7[125]);
+          free(v5);
+          std::string::string(this, (const std::string *)v9);
+          std::string::~string((std::string *)v9);
+        }
+        else
+        {
+          printf("Error: sysctl, take 2");
+          std::allocator<char>::allocator(v16, v6);
+          std::string::string(this, 0, v16);
+          std::allocator<char>::~allocator(v16);
+        }
+      }
+      else
+      {
+        puts("Could not allocate memory. error!");
+        std::allocator<char>::allocator(v15, v4);
+        std::string::string(this, 0, v15);
+        std::allocator<char>::~allocator(v15);
+      }
+    }
+    else
+    {
+      puts("Error: sysctl, take 1");
+      std::allocator<char>::allocator(v14, v2);
+      std::string::string(this, 0, v14);
+      std::allocator<char>::~allocator(v14);
+    }
+  }
+  else
+  {
+    puts("Error: if_nametoindex error");
+    std::allocator<char>::allocator(v13, v1);
+    std::string::string(this, 0, v13);
+    std::allocator<char>::~allocator(v13);
+  }
+}
+
+
+7951. __ZN4Sexy24CoreFoundationHttpDriver20ReachabilityCallbackEPK23__SCNetworkReachabilityjPv  (Address: 0x328efc)
+伪c代码:
+int __fastcall Sexy::CoreFoundationHttpDriver::ReachabilityCallback(
+        Sexy::CoreFoundationHttpDriver *this,
+        unsigned int a2,
+        unsigned int a3,
+        void *a4)
+{
+  unsigned int v6; // r1
+  int result; // r0
+  int v8; // r6
+  int v9; // r5
+  int v10; // r5
+
+  v6 = 0;
+  if ( (a2 & 2) != 0 )
+  {
+    v6 = (a2 >> 1) & 2 ^ 2;
+    if ( (a2 & 0x18) == 8 )
+      v6 = 2;
+    if ( (a2 & 0x40000) != 0 )
+      v6 = 1;
+  }
+  result = *(_DWORD *)(a3 + 4);
+  if ( result != v6 )
+  {
+    *(_DWORD *)(a3 + 4) = v6;
+    v8 = a3 + 12;
+    v9 = *(_DWORD *)(a3 + 20);
+    if ( v9 != a3 + 12 )
+    {
+      (*(void (__fastcall **)(_DWORD))(**(_DWORD **)(v9 + 16) + 8))(*(_DWORD *)(v9 + 16));
+      result = std::_Rb_tree_increment((const _Rb_tree_node_base *)v9);
+      if ( result != v8 )
+      {
+        v10 = result;
+        do
+        {
+          (*(void (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(v10 + 16) + 8))(
+            *(_DWORD *)(v10 + 16),
+            *(_DWORD *)(a3 + 4));
+          result = std::_Rb_tree_increment((const _Rb_tree_node_base *)v10);
+          v10 = result;
+        }
+        while ( result != v8 );
+      }
+    }
+  }
+  return result;
+}
+
+
+7952. __ZN4Sexy24CoreFoundationHttpDriverD0Ev  (Address: 0x328fa8)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpDriver::~CoreFoundationHttpDriver(Sexy::CoreFoundationHttpDriver *this)
+{
+  __CFRunLoop *Current; // r0
+  const __SCNetworkReachability *target; // [sp+4h] [bp-9Ch]
+
+  *(_DWORD *)this = off_5459E8;
+  target = (const __SCNetworkReachability *)*((_DWORD *)this + 8);
+  if ( target )
+  {
+    Current = CFRunLoopGetCurrent();
+    SCNetworkReachabilityUnscheduleFromRunLoop(target, Current, kCFRunLoopDefaultMode);
+    CFRelease(*((CFTypeRef *)this + 8));
+    *((_DWORD *)this + 8) = 0;
+  }
+  std::_Rb_tree<Sexy::INetworkStatusListener *,Sexy::INetworkStatusListener *,std::_Identity<Sexy::INetworkStatusListener *>,std::less<Sexy::INetworkStatusListener *>,std::allocator<Sexy::INetworkStatusListener *>>::_M_erase(
+    (char *)this + 8,
+    *((_DWORD *)this + 4));
+  operator delete(this);
+}
+
+
+7953. __ZN4Sexy24CoreFoundationHttpDriverD1Ev  (Address: 0x329114)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpDriver::~CoreFoundationHttpDriver(Sexy::CoreFoundationHttpDriver *this)
+{
+  __CFRunLoop *Current; // r0
+  const __SCNetworkReachability *target; // [sp+4h] [bp-9Ch]
+
+  *(_DWORD *)this = off_5459E8;
+  target = (const __SCNetworkReachability *)*((_DWORD *)this + 8);
+  if ( target )
+  {
+    Current = CFRunLoopGetCurrent();
+    SCNetworkReachabilityUnscheduleFromRunLoop(target, Current, kCFRunLoopDefaultMode);
+    CFRelease(*((CFTypeRef *)this + 8));
+    *((_DWORD *)this + 8) = 0;
+  }
+  std::_Rb_tree<Sexy::INetworkStatusListener *,Sexy::INetworkStatusListener *,std::_Identity<Sexy::INetworkStatusListener *>,std::less<Sexy::INetworkStatusListener *>,std::allocator<Sexy::INetworkStatusListener *>>::_M_erase(
+    (char *)this + 8,
+    *((_DWORD *)this + 4));
+}
+
+
+7954. __ZN4Sexy24CoreFoundationHttpDriver21CreateHttpTransactionERKSsS2_  (Address: 0x329278)
+伪c代码:
+Sexy::CoreFoundationHttpTransaction *__fastcall Sexy::CoreFoundationHttpDriver::CreateHttpTransaction(
+        Sexy::CoreFoundationHttpDriver *this,
+        const std::string *a2,
+        const std::string *a3)
+{
+  Sexy::CoreFoundationHttpTransaction *v6; // [sp+Ch] [bp-94h]
+
+  v6 = (Sexy::CoreFoundationHttpTransaction *)operator new(0x34u);
+  Sexy::CoreFoundationHttpTransaction::CoreFoundationHttpTransaction(v6, a2, a3);
+  return v6;
+}
+
+
+7955. __ZN4Sexy24CoreFoundationHttpDriver24AddNetworkStatusListenerEPNS_22INetworkStatusListenerE  (Address: 0x329364)
+伪c代码:
+int __fastcall Sexy::CoreFoundationHttpDriver::AddNetworkStatusListener(int a1, int a2)
+{
+  int v4; // [sp+4h] [bp-14h] BYREF
+  _BYTE v5[16]; // [sp+8h] [bp-10h] BYREF
+
+  v4 = a2;
+  std::_Rb_tree<Sexy::INetworkStatusListener *,Sexy::INetworkStatusListener *,std::_Identity<Sexy::INetworkStatusListener *>,std::less<Sexy::INetworkStatusListener *>,std::allocator<Sexy::INetworkStatusListener *>>::_M_insert_unique(
+    v5,
+    a1 + 8,
+    &v4);
+  return (*(int (__fastcall **)(int, _DWORD))(*(_DWORD *)v4 + 8))(v4, *(_DWORD *)(a1 + 4));
+}
+
+
+7956. __ZN4Sexy24CoreFoundationHttpDriver27RemoveNetworkStatusListenerEPNS_22INetworkStatusListenerE  (Address: 0x3293a8)
+伪c代码:
+int __fastcall Sexy::CoreFoundationHttpDriver::RemoveNetworkStatusListener(int a1, int a2)
+{
+  int v3; // [sp+0h] [bp-Ch] BYREF
+
+  v3 = a2;
+  return std::_Rb_tree<Sexy::INetworkStatusListener *,Sexy::INetworkStatusListener *,std::_Identity<Sexy::INetworkStatusListener *>,std::less<Sexy::INetworkStatusListener *>,std::allocator<Sexy::INetworkStatusListener *>>::erase(
+           a1 + 8,
+           &v3);
+}
+
+
+7957. __ZN4Sexy24CoreFoundationHttpDriver27StartReachabilityMonitoringEv  (Address: 0x3293c8)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpDriver::StartReachabilityMonitoring(Sexy::CoreFoundationHttpDriver *this)
+{
+  const __SCNetworkReachability *v2; // r0
+  const __SCNetworkReachability *v3; // r6
+  __CFRunLoop *Current; // r0
+  SCNetworkReachabilityFlags v5; // r1
+  char *v6; // r5
+  int v7; // r6
+  char *v8; // r0
+  char *v9; // r6
+  SCNetworkReachabilityFlags flags; // [sp+4h] [bp-3Ch] BYREF
+  SCNetworkReachabilityContext context; // [sp+8h] [bp-38h] BYREF
+  sockaddr address; // [sp+20h] [bp-20h] BYREF
+
+  memset(address.sa_data, 0, sizeof(address.sa_data));
+  address.sa_len = 16;
+  address.sa_family = 2;
+  v2 = SCNetworkReachabilityCreateWithAddress(kCFAllocatorDefault, &address);
+  v3 = v2;
+  if ( v2 )
+  {
+    context.version = 0;
+    memset(&context.retain, 0, 12);
+    context.info = this;
+    if ( SCNetworkReachabilitySetCallback(
+           v2,
+           (SCNetworkReachabilityCallBack)Sexy::CoreFoundationHttpDriver::ReachabilityCallback,
+           &context)
+      && (Current = CFRunLoopGetCurrent(), SCNetworkReachabilityScheduleWithRunLoop(v3, Current, kCFRunLoopDefaultMode)) )
+    {
+      *((_DWORD *)this + 8) = v3;
+      if ( SCNetworkReachabilityGetFlags(v3, &flags) )
+      {
+        v5 = 0;
+        if ( (flags & 2) != 0 )
+        {
+          v5 = (flags >> 1) & 2 ^ 2;
+          if ( (flags & 0x18) == 8 )
+            v5 = 2;
+          if ( (flags & 0x40000) != 0 )
+            v5 = 1;
+        }
+        if ( *((_DWORD *)this + 1) != v5 )
+        {
+          *((_DWORD *)this + 1) = v5;
+          v6 = (char *)this + 12;
+          v7 = *((_DWORD *)this + 5);
+          if ( (Sexy::CoreFoundationHttpDriver *)v7 != (Sexy::CoreFoundationHttpDriver *)((char *)this + 12) )
+          {
+            (*(void (__fastcall **)(_DWORD))(**(_DWORD **)(v7 + 16) + 8))(*(_DWORD *)(v7 + 16));
+            v8 = (char *)std::_Rb_tree_increment((const _Rb_tree_node_base *)v7);
+            if ( v8 != v6 )
+            {
+              v9 = v8;
+              do
+              {
+                (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)v9 + 4) + 8))(
+                  *((_DWORD *)v9 + 4),
+                  *((_DWORD *)this + 1));
+                v9 = (char *)std::_Rb_tree_increment((const _Rb_tree_node_base *)v9);
+              }
+              while ( v9 != v6 );
+            }
+          }
+        }
+      }
+    }
+    else
+    {
+      CFRelease(v3);
+    }
+  }
+}
+

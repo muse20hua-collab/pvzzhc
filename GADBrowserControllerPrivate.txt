@@ -1,0 +1,306 @@
+5306. -[GADBrowserControllerPrivate dealloc]  (Address: 0x24b374)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate dealloc](GADBrowserControllerPrivate *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-14h] BYREF
+
+  objc_msgSend(*(id *)((char *)&self->webViewDelegate_ + 1), "setDelegate:", 0);
+  objc_msgSend(*(id *)((char *)&self->referringURLToLoad_ + 1), "release");
+  objc_msgSend(*(id *)((char *)&self->webViewDelegate_ + 1), "release");
+  objc_msgSend(*(id *)(&self->super.viewDidAppear_ + 1), "release");
+  objc_msgSend(*(id *)((char *)&self->urlToLoad_ + 1), "release");
+  objc_msgSend(*(id *)((char *)&self->webView_ + 1), "release");
+  objc_msgSend(*(id *)((char *)&self->toolbar_ + 1), "release");
+  objc_msgSend(*(id *)((char *)&self->flexibleSpaceButton_ + 1), "release");
+  objc_msgSend(*(id *)((char *)&self->backButton_ + 1), "release");
+  objc_msgSend(*(id *)((char *)&self->backButtonDisabled_ + 1), "release");
+  objc_msgSend(*(id *)((char *)&self->forwardButton_ + 1), "release");
+  objc_msgSend(*(id *)((char *)&self->forwardButtonDisabled_ + 1), "release");
+  objc_msgSend(*(id *)((char *)&self->reloadButton_ + 1), "release");
+  objc_msgSend(*(id *)((char *)&self->safariButton_ + 1), "release");
+  objc_msgSend(*(id *)((char *)&self->doneButton_ + 1), "release");
+  objc_msgSend(*(id *)((char *)&self->spinnerContainingButton_ + 1), "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADBrowserControllerPrivate;
+  -[GADViewControllerPrivate dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5307. -[GADBrowserControllerPrivate urlToLoad]  (Address: 0x24b4f0)
+伪c代码:
+NSURL *__cdecl -[GADBrowserControllerPrivate urlToLoad](GADBrowserControllerPrivate *self, SEL a2)
+{
+  return *(NSURL **)(&self->super.viewDidAppear_ + 1);
+}
+
+------------------------------
+
+5308. -[GADBrowserControllerPrivate setUrlToLoad:]  (Address: 0x24b500)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setUrlToLoad:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 21, a3, 0, 0);
+}
+
+------------------------------
+
+5309. -[GADBrowserControllerPrivate referringURLToLoad]  (Address: 0x24b524)
+伪c代码:
+NSURL *__cdecl -[GADBrowserControllerPrivate referringURLToLoad](GADBrowserControllerPrivate *self, SEL a2)
+{
+  return *(NSURL **)((char *)&self->urlToLoad_ + 1);
+}
+
+------------------------------
+
+5310. -[GADBrowserControllerPrivate setReferringURLToLoad:]  (Address: 0x24b534)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setReferringURLToLoad:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 25, a3, 0, 0);
+}
+
+------------------------------
+
+5311. -[GADBrowserControllerPrivate webViewDelegate]  (Address: 0x24b558)
+伪c代码:
+GADWebViewDelegate *__cdecl -[GADBrowserControllerPrivate webViewDelegate](GADBrowserControllerPrivate *self, SEL a2)
+{
+  return *(GADWebViewDelegate **)((char *)&self->referringURLToLoad_ + 1);
+}
+
+------------------------------
+
+5312. -[GADBrowserControllerPrivate setWebViewDelegate:]  (Address: 0x24b568)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setWebViewDelegate:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 29, a3, 0, 0);
+}
+
+------------------------------
+
+5313. -[GADBrowserControllerPrivate webView]  (Address: 0x24b58c)
+伪c代码:
+GADWebView *__cdecl -[GADBrowserControllerPrivate webView](GADBrowserControllerPrivate *self, SEL a2)
+{
+  return *(GADWebView **)((char *)&self->webViewDelegate_ + 1);
+}
+
+------------------------------
+
+5314. -[GADBrowserControllerPrivate setWebView:]  (Address: 0x24b59c)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setWebView:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 33, a3, 0, 0);
+}
+
+------------------------------
+
+5315. -[GADBrowserControllerPrivate toolbar]  (Address: 0x24b5c0)
+伪c代码:
+UIToolbar *__cdecl -[GADBrowserControllerPrivate toolbar](GADBrowserControllerPrivate *self, SEL a2)
+{
+  return *(UIToolbar **)((char *)&self->webView_ + 1);
+}
+
+------------------------------
+
+5316. -[GADBrowserControllerPrivate setToolbar:]  (Address: 0x24b5d0)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setToolbar:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 37, a3, 0, 0);
+}
+
+------------------------------
+
+5317. -[GADBrowserControllerPrivate flexibleSpaceButton]  (Address: 0x24b5f4)
+伪c代码:
+UIBarButtonItem *__cdecl -[GADBrowserControllerPrivate flexibleSpaceButton](GADBrowserControllerPrivate *self, SEL a2)
+{
+  return *(UIBarButtonItem **)((char *)&self->toolbar_ + 1);
+}
+
+------------------------------
+
+5318. -[GADBrowserControllerPrivate setFlexibleSpaceButton:]  (Address: 0x24b604)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setFlexibleSpaceButton:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 41, a3, 0, 0);
+}
+
+------------------------------
+
+5319. -[GADBrowserControllerPrivate backButton]  (Address: 0x24b628)
+伪c代码:
+UIBarButtonItem *__cdecl -[GADBrowserControllerPrivate backButton](GADBrowserControllerPrivate *self, SEL a2)
+{
+  return *(UIBarButtonItem **)((char *)&self->flexibleSpaceButton_ + 1);
+}
+
+------------------------------
+
+5320. -[GADBrowserControllerPrivate setBackButton:]  (Address: 0x24b638)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setBackButton:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 45, a3, 0, 0);
+}
+
+------------------------------
+
+5321. -[GADBrowserControllerPrivate backButtonDisabled]  (Address: 0x24b65c)
+伪c代码:
+UIBarButtonItem *__cdecl -[GADBrowserControllerPrivate backButtonDisabled](GADBrowserControllerPrivate *self, SEL a2)
+{
+  return *(UIBarButtonItem **)((char *)&self->backButton_ + 1);
+}
+
+------------------------------
+
+5322. -[GADBrowserControllerPrivate setBackButtonDisabled:]  (Address: 0x24b66c)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setBackButtonDisabled:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 49, a3, 0, 0);
+}
+
+------------------------------
+
+5323. -[GADBrowserControllerPrivate forwardButton]  (Address: 0x24b690)
+伪c代码:
+UIBarButtonItem *__cdecl -[GADBrowserControllerPrivate forwardButton](GADBrowserControllerPrivate *self, SEL a2)
+{
+  return *(UIBarButtonItem **)((char *)&self->backButtonDisabled_ + 1);
+}
+
+------------------------------
+
+5324. -[GADBrowserControllerPrivate setForwardButton:]  (Address: 0x24b6a0)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setForwardButton:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 53, a3, 0, 0);
+}
+
+------------------------------
+
+5325. -[GADBrowserControllerPrivate forwardButtonDisabled]  (Address: 0x24b6c4)
+伪c代码:
+UIBarButtonItem *__cdecl -[GADBrowserControllerPrivate forwardButtonDisabled](
+        GADBrowserControllerPrivate *self,
+        SEL a2)
+{
+  return *(UIBarButtonItem **)((char *)&self->forwardButton_ + 1);
+}
+
+------------------------------
+
+5326. -[GADBrowserControllerPrivate setForwardButtonDisabled:]  (Address: 0x24b6d4)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setForwardButtonDisabled:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 57, a3, 0, 0);
+}
+
+------------------------------
+
+5327. -[GADBrowserControllerPrivate reloadButton]  (Address: 0x24b6f8)
+伪c代码:
+UIBarButtonItem *__cdecl -[GADBrowserControllerPrivate reloadButton](GADBrowserControllerPrivate *self, SEL a2)
+{
+  return *(UIBarButtonItem **)((char *)&self->forwardButtonDisabled_ + 1);
+}
+
+------------------------------
+
+5328. -[GADBrowserControllerPrivate setReloadButton:]  (Address: 0x24b708)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setReloadButton:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 61, a3, 0, 0);
+}
+
+------------------------------
+
+5329. -[GADBrowserControllerPrivate safariButton]  (Address: 0x24b72c)
+伪c代码:
+UIBarButtonItem *__cdecl -[GADBrowserControllerPrivate safariButton](GADBrowserControllerPrivate *self, SEL a2)
+{
+  return *(UIBarButtonItem **)((char *)&self->reloadButton_ + 1);
+}
+
+------------------------------
+
+5330. -[GADBrowserControllerPrivate setSafariButton:]  (Address: 0x24b73c)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setSafariButton:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 65, a3, 0, 0);
+}
+
+------------------------------
+
+5331. -[GADBrowserControllerPrivate doneButton]  (Address: 0x24b760)
+伪c代码:
+UIBarButtonItem *__cdecl -[GADBrowserControllerPrivate doneButton](GADBrowserControllerPrivate *self, SEL a2)
+{
+  return *(UIBarButtonItem **)((char *)&self->safariButton_ + 1);
+}
+
+------------------------------
+
+5332. -[GADBrowserControllerPrivate setDoneButton:]  (Address: 0x24b770)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setDoneButton:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 69, a3, 0, 0);
+}
+
+------------------------------
+
+5333. -[GADBrowserControllerPrivate spinnerContainingButton]  (Address: 0x24b794)
+伪c代码:
+UIBarButtonItem *__cdecl -[GADBrowserControllerPrivate spinnerContainingButton](
+        GADBrowserControllerPrivate *self,
+        SEL a2)
+{
+  return *(UIBarButtonItem **)((char *)&self->doneButton_ + 1);
+}
+
+------------------------------
+
+5334. -[GADBrowserControllerPrivate setSpinnerContainingButton:]  (Address: 0x24b7a4)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setSpinnerContainingButton:](
+        GADBrowserControllerPrivate *self,
+        SEL a2,
+        id a3)
+{
+  objc_setProperty(self, a2, 73, a3, 0, 0);
+}
+
+------------------------------
+
+5335. -[GADBrowserControllerPrivate spinner]  (Address: 0x24b7c8)
+伪c代码:
+UIActivityIndicatorView *__cdecl -[GADBrowserControllerPrivate spinner](GADBrowserControllerPrivate *self, SEL a2)
+{
+  return *(UIActivityIndicatorView **)((char *)&self->spinnerContainingButton_ + 1);
+}
+
+------------------------------
+
+5336. -[GADBrowserControllerPrivate setSpinner:]  (Address: 0x24b7d8)
+伪c代码:
+void __cdecl -[GADBrowserControllerPrivate setSpinner:](GADBrowserControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 77, a3, 0, 0);
+}
+
+------------------------------
+

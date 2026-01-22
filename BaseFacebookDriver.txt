@@ -1,0 +1,58 @@
+
+10386. __ZN4Sexy18BaseFacebookDriver15FireDidNotLoginEb  (Address: 0x40ff00)
+伪c代码:
+int __fastcall Sexy::BaseFacebookDriver::FireDidNotLogin(int this, bool a2)
+{
+  int v2; // r3
+
+  *(_BYTE *)(this + 216) = 0;
+  v2 = *(_DWORD *)(this + 220);
+  if ( v2 )
+    return (*(int (__fastcall **)(_DWORD, int, bool))(*(_DWORD *)v2 + 4))(*(_DWORD *)(this + 220), this, a2);
+  return this;
+}
+
+
+10387. __ZN4Sexy18BaseFacebookDriver13FireDidLogoutEv  (Address: 0x40ff38)
+伪c代码:
+int __fastcall Sexy::BaseFacebookDriver::FireDidLogout(int this)
+{
+  int v1; // r2
+
+  v1 = *(_DWORD *)(this + 220);
+  if ( v1 )
+    return (*(int (__fastcall **)(_DWORD, int))(*(_DWORD *)v1 + 8))(*(_DWORD *)(this + 220), this);
+  return this;
+}
+
+
+10392. __GLOBAL__I__ZN4Sexy18BaseFacebookDriverC2Ev  (Address: 0x40ffe0)
+伪c代码:
+void __fastcall `global constructor keyed to'Sexy::BaseFacebookDriver::BaseFacebookDriver(int a1, int a2)
+{
+  int v2; // r1
+  int v3; // r1
+  int v4; // r1
+  _BYTE v5[8]; // [sp+0h] [bp-B0h] BYREF
+  _BYTE v6[8]; // [sp+8h] [bp-A8h] BYREF
+  _BYTE v7[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE v8[8]; // [sp+18h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v5, a2);
+  std::string::string(&_MergedGlobals_116, "fbUserId", v5);
+  std::allocator<char>::~allocator(v5);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_0_89, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v6, v2);
+  std::string::string(&unk_61FF7C, "fbAccessToken", v6);
+  std::allocator<char>::~allocator(v6);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_1_86, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v7, v3);
+  std::string::string(&unk_61FF80, "fbExpirationDate", v7);
+  std::allocator<char>::~allocator(v7);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_2_80, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v8, v4);
+  std::string::string(&unk_61FF84, "id,name,gender,picture", v8);
+  std::allocator<char>::~allocator(v8);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_3_78, 0, (void *)&_mh_execute_header);
+}
+

@@ -1,0 +1,591 @@
+
+8052. __ZN4Sexy29CoreFoundationHttpTransactionC2ERKSsS2_  (Address: 0x333a68)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpTransaction::CoreFoundationHttpTransaction(
+        Sexy::CoreFoundationHttpTransaction *this,
+        const std::string *a2,
+        const std::string *a3)
+{
+  const char *v3; // r0
+  const __CFString *v4; // r6
+  const __CFString *v5; // r8
+  const __CFString *v6; // r5
+  const __CFURL *v7; // r10
+  const char *v8; // r0
+  const __CFString *v9; // r11
+
+  *(_DWORD *)this = &off_545A88;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = 0;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 0;
+  *((_DWORD *)this + 8) = 0;
+  *((_DWORD *)this + 9) = 1077805056;
+  *((_DWORD *)this + 10) = 0;
+  *((_DWORD *)this + 11) = 0;
+  *((_DWORD *)this + 12) = 0;
+  v3 = (const char *)std::string::c_str(a3);
+  v4 = CFStringCreateWithCString(kCFAllocatorDefault, v3, 0x8000100u);
+  v5 = CFURLCreateStringByReplacingPercentEscapes(0, v4, &stru_5483C0);
+  v6 = CFURLCreateStringByAddingPercentEscapes(0, v5, 0, 0, 0x8000100u);
+  v7 = CFURLCreateWithString(kCFAllocatorDefault, v6, 0);
+  v8 = (const char *)std::string::c_str(a2);
+  v9 = CFStringCreateWithCString(kCFAllocatorDefault, v8, 0x8000100u);
+  *((_DWORD *)this + 3) = CFHTTPMessageCreateRequest(kCFAllocatorDefault, v9, v7, kCFHTTPVersion1_1);
+  CFRelease(v9);
+  CFRelease(v7);
+  CFRelease(v6);
+  CFRelease(v5);
+  CFRelease(v4);
+}
+
+
+8053. __ZN4Sexy29CoreFoundationHttpTransaction11SetListenerEPNS_13IHttpListenerE  (Address: 0x333ce8)
+伪c代码:
+int __fastcall Sexy::CoreFoundationHttpTransaction::SetListener(int this, Sexy::IHttpListener *a2)
+{
+  *(_DWORD *)(this + 4) = a2;
+  return this;
+}
+
+
+8054. __ZN4Sexy29CoreFoundationHttpTransaction11SetUserDataEPv  (Address: 0x333cf0)
+伪c代码:
+int __fastcall Sexy::CoreFoundationHttpTransaction::SetUserData(int this, void *a2)
+{
+  *(_DWORD *)(this + 8) = a2;
+  return this;
+}
+
+
+8055. __ZN4Sexy29CoreFoundationHttpTransaction10SetTimeoutEi  (Address: 0x333cf8)
+伪c代码:
+int __fastcall Sexy::CoreFoundationHttpTransaction::SetTimeout(int this, int a2)
+{
+  *(double *)(this + 32) = (double)a2;
+  return this;
+}
+
+
+8056. __ZN4Sexy29CoreFoundationHttpTransaction7ReleaseEv  (Address: 0x333d08)
+伪c代码:
+int __fastcall Sexy::CoreFoundationHttpTransaction::Release(int this)
+{
+  if ( this )
+    return (*(int (__fastcall **)(int))(*(_DWORD *)this + 60))(this);
+  return this;
+}
+
+
+8057. __ZN4Sexy29CoreFoundationHttpTransaction11GetUserDataEv  (Address: 0x333d28)
+伪c代码:
+int __fastcall Sexy::CoreFoundationHttpTransaction::GetUserData(Sexy::CoreFoundationHttpTransaction *this)
+{
+  return *((_DWORD *)this + 2);
+}
+
+
+8058. __ZN4Sexy29CoreFoundationHttpTransaction20GetSerializedRequestEv  (Address: 0x333d30)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpTransaction::GetSerializedRequest(
+        Sexy::CoreFoundationHttpTransaction *this,
+        int a2)
+{
+  const __CFData *v3; // r0
+  const __CFData *v4; // r4
+  const char *BytePtr; // r5
+  CFIndex Length; // r0
+
+  std::string::string(this);
+  v3 = CFHTTPMessageCopySerializedMessage(*(CFHTTPMessageRef *)(a2 + 12));
+  v4 = v3;
+  if ( v3 )
+  {
+    BytePtr = (const char *)CFDataGetBytePtr(v3);
+    Length = CFDataGetLength(v4);
+    std::string::assign(this, BytePtr, Length);
+    CFRelease(v4);
+  }
+}
+
+
+8059. __ZN4Sexy29CoreFoundationHttpTransaction17GetResponseLengthEv  (Address: 0x333e88)
+伪c代码:
+int __fastcall Sexy::CoreFoundationHttpTransaction::GetResponseLength(Sexy::CoreFoundationHttpTransaction *this)
+{
+  __CFHTTPMessage *v1; // r0
+  int v2; // r1
+  CFStringRef v3; // r0
+  const __CFString *v4; // r4
+  __CFNumberFormatter *v5; // r5
+  int ValueFromString; // r6
+  _DWORD valuePtr[4]; // [sp+4h] [bp-10h] BYREF
+
+  v1 = (__CFHTTPMessage *)*((_DWORD *)this + 4);
+  v2 = -1;
+  if ( v1 )
+  {
+    v3 = CFHTTPMessageCopyHeaderFieldValue(v1, CFSTR("Content-Length"));
+    v2 = -1;
+    if ( v3 )
+    {
+      v4 = v3;
+      v5 = CFNumberFormatterCreate(kCFAllocatorDefault, 0, kCFNumberFormatterNoStyle);
+      ValueFromString = CFNumberFormatterGetValueFromString(v5, v4, 0, kCFNumberIntType, valuePtr);
+      CFRelease(v4);
+      CFRelease(v5);
+      v2 = -1;
+      if ( ValueFromString )
+        return valuePtr[0];
+    }
+  }
+  return v2;
+}
+
+
+8060. __ZN4Sexy29CoreFoundationHttpTransaction13GetStatusCodeEv  (Address: 0x333f28)
+伪c代码:
+CFIndex __fastcall Sexy::CoreFoundationHttpTransaction::GetStatusCode(Sexy::CoreFoundationHttpTransaction *this)
+{
+  __CFHTTPMessage *v1; // r0
+  int v2; // r1
+
+  v1 = (__CFHTTPMessage *)*((_DWORD *)this + 4);
+  v2 = 0;
+  if ( v1 )
+    return CFHTTPMessageGetResponseStatusCode(v1);
+  return v2;
+}
+
+
+8061. __ZN4Sexy29CoreFoundationHttpTransaction15CloseReadStreamEv  (Address: 0x333f50)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpTransaction::CloseReadStream(CFRunLoopTimerRef *this)
+{
+  __CFReadStream *v2; // r0
+  __CFReadStream *v3; // r6
+  __CFRunLoop *Current; // r0
+
+  if ( this[7] )
+  {
+    CFRunLoopTimerInvalidate(this[7]);
+    CFRelease(this[7]);
+    this[7] = 0;
+  }
+  v2 = this[5];
+  if ( v2 )
+  {
+    CFReadStreamSetClient(v2, 0, 0, 0);
+    v3 = this[5];
+    Current = CFRunLoopGetCurrent();
+    CFReadStreamUnscheduleFromRunLoop(v3, Current, kCFRunLoopCommonModes);
+    CFReadStreamClose(this[5]);
+    CFRelease(this[5]);
+    this[5] = 0;
+  }
+}
+
+
+8062. __ZN4Sexy29CoreFoundationHttpTransaction17TimerCallBackStubEP16__CFRunLoopTimerPv  (Address: 0x333fdc)
+伪c代码:
+int __fastcall Sexy::CoreFoundationHttpTransaction::TimerCallBackStub(
+        Sexy::CoreFoundationHttpTransaction *this,
+        __CFRunLoopTimer *a2,
+        void *a3)
+{
+  CFErrorRef v4; // r5
+  const void *v5; // r0
+  void *userInfoValues; // [sp+8h] [bp-14h] BYREF
+  void *userInfoKeys; // [sp+Ch] [bp-10h] BYREF
+
+  userInfoValues = CFSTR("HTTP transaction timed out.");
+  userInfoKeys = (void *)kCFErrorDescriptionKey;
+  v4 = CFErrorCreateWithUserInfoKeysAndValues(
+         kCFAllocatorDefault,
+         CFSTR("com.popcap.framework.ErrorDomain"),
+         100,
+         (const void *const *)&userInfoKeys,
+         (const void *const *)&userInfoValues,
+         1);
+  v5 = (const void *)*((_DWORD *)a2 + 6);
+  if ( v5 )
+    CFRelease(v5);
+  *((_DWORD *)a2 + 6) = v4;
+  Sexy::CoreFoundationHttpTransaction::CloseReadStream((CFRunLoopTimerRef *)a2);
+  return (*(int (__fastcall **)(_DWORD, __CFRunLoopTimer *))(**((_DWORD **)a2 + 1) + 20))(*((_DWORD *)a2 + 1), a2);
+}
+
+
+8064. __ZN4Sexy29CoreFoundationHttpTransaction15GetErrorMessageEv  (Address: 0x334374)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpTransaction::GetErrorMessage(Sexy::CoreFoundationHttpTransaction *this, int a2)
+{
+  const __CFString *v3; // r4
+  __CFError *err; // [sp+4h] [bp-9Ch]
+  _BYTE v5[4]; // [sp+8h] [bp-98h] BYREF
+  std::string *v6; // [sp+Ch] [bp-94h]
+
+  v6 = this;
+  std::string::string(this);
+  err = *(__CFError **)(a2 + 24);
+  if ( err )
+  {
+    v3 = CFErrorCopyDescription(err);
+    Sexy::CFStringToString((Sexy *)v5, v3);
+    std::string::operator=(v6, v5);
+    std::string::~string((std::string *)v5);
+    CFRelease(v3);
+  }
+}
+
+
+8065. __ZN4Sexy29CoreFoundationHttpTransaction17GetResponseHeaderERKSs  (Address: 0x334510)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpTransaction::GetResponseHeader(
+        Sexy::CoreFoundationHttpTransaction *this,
+        CFHTTPMessageRef *a2,
+        std::string *a3)
+{
+  const char *v4; // r0
+  const __CFString *v5; // r4
+  const __CFString *v6; // r5
+  _BYTE v9[4]; // [sp+10h] [bp-98h] BYREF
+  std::string *v10; // [sp+14h] [bp-94h]
+
+  v10 = this;
+  std::string::string(this);
+  if ( a2[4] )
+  {
+    v4 = (const char *)std::string::c_str(a3);
+    v5 = CFStringCreateWithCStringNoCopy(kCFAllocatorDefault, v4, 0x600u, kCFAllocatorNull);
+    v6 = CFHTTPMessageCopyHeaderFieldValue(a2[4], v5);
+    if ( v6 )
+    {
+      Sexy::CFStringToString((Sexy *)v9, v6);
+      std::string::operator=(v10, v9);
+      std::string::~string((std::string *)v9);
+      CFRelease(v6);
+    }
+    CFRelease(v5);
+  }
+}
+
+
+8066. __ZN4Sexy29CoreFoundationHttpTransaction13GetStatusLineEv  (Address: 0x33472c)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpTransaction::GetStatusLine(Sexy::CoreFoundationHttpTransaction *this, int a2)
+{
+  const __CFString *v3; // r4
+  __CFHTTPMessage *response; // [sp+4h] [bp-9Ch]
+  _BYTE v5[4]; // [sp+8h] [bp-98h] BYREF
+  std::string *v6; // [sp+Ch] [bp-94h]
+
+  v6 = this;
+  std::string::string(this);
+  response = *(__CFHTTPMessage **)(a2 + 16);
+  if ( response )
+  {
+    v3 = CFHTTPMessageCopyResponseStatusLine(response);
+    if ( v3 )
+    {
+      Sexy::CFStringToString((Sexy *)v5, v3);
+      std::string::operator=(v6, v5);
+      std::string::~string((std::string *)v5);
+      CFRelease(v3);
+    }
+  }
+}
+
+
+8067. __ZN4Sexy29CoreFoundationHttpTransaction5StartEv  (Address: 0x3348d0)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __fastcall Sexy::CoreFoundationHttpTransaction::Start(CFHTTPMessageRef *this)
+{
+  __CFReadStream *v2; // r0
+  __CFReadStream *v3; // r8
+  __CFRunLoop *Current; // r0
+  CFAbsoluteTime v5; // r0
+  double v6; // d16
+  __CFRunLoop *v7; // r0
+  CFRunLoopTimerContext context; // [sp+18h] [bp-40h] BYREF
+  CFStreamClientContext clientContext; // [sp+30h] [bp-28h] BYREF
+
+  v2 = CFReadStreamCreateForHTTPRequest(kCFAllocatorDefault, this[3]);
+  this[5] = v2;
+  if ( v2 )
+  {
+    CFReadStreamSetProperty(v2, kCFStreamPropertyHTTPShouldAutoredirect, kCFBooleanTrue);
+    clientContext.version = 0;
+    clientContext.info = this;
+    memset(&clientContext.retain, 0, 12);
+    CFReadStreamSetClient(
+      this[5],
+      0x1Bu,
+      (CFReadStreamClientCallBack)Sexy::CoreFoundationHttpTransaction::ReadStreamCallBackStub,
+      &clientContext);
+    v3 = this[5];
+    Current = CFRunLoopGetCurrent();
+    CFReadStreamScheduleWithRunLoop(v3, Current, kCFRunLoopCommonModes);
+    CFReadStreamOpen(this[5]);
+    if ( *((double *)this + 4) != 0.0 )
+    {
+      v5 = CFAbsoluteTimeGetCurrent();
+      v6 = *((double *)this + 4);
+      context.version = 0;
+      context.info = this;
+      memset(&context.retain, 0, 12);
+      this[7] = CFRunLoopTimerCreate(
+                  kCFAllocatorDefault,
+                  v5 + v6,
+                  22118400.0,
+                  0,
+                  0,
+                  (CFRunLoopTimerCallBack)Sexy::CoreFoundationHttpTransaction::TimerCallBackStub,
+                  &context);
+      v7 = CFRunLoopGetCurrent();
+      CFRunLoopAddTimer(v7, this[7], kCFRunLoopDefaultMode);
+    }
+  }
+}
+
+
+8068. __ZN4Sexy29CoreFoundationHttpTransaction22ReadStreamCallBackStubEP14__CFReadStreammPv  (Address: 0x334a30)
+伪c代码:
+int __fastcall Sexy::CoreFoundationHttpTransaction::ReadStreamCallBackStub(
+        CFReadStreamRef stream,
+        __CFReadStream *a2,
+        Sexy::CoreFoundationHttpTransaction *this,
+        void *a4)
+{
+  return Sexy::CoreFoundationHttpTransaction::ReadStreamCallBack(this, stream, (unsigned int)a2);
+}
+
+
+8069. __ZN4Sexy29CoreFoundationHttpTransactionD0Ev  (Address: 0x334a50)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpTransaction::~CoreFoundationHttpTransaction(CFRunLoopTimerRef *this)
+{
+  CFRunLoopTimerRef v2; // r0
+  CFRunLoopTimerRef v3; // r0
+  CFRunLoopTimerRef v4; // r0
+  CFRunLoopTimerRef v5; // r0
+
+  *this = (CFRunLoopTimerRef)&off_545A88;
+  Sexy::CoreFoundationHttpTransaction::CloseReadStream(this);
+  v2 = this[11];
+  if ( v2 )
+    operator delete[](v2);
+  this[10] = 0;
+  this[11] = 0;
+  this[12] = 0;
+  v3 = this[4];
+  if ( v3 )
+    CFRelease(v3);
+  v4 = this[3];
+  if ( v4 )
+    CFRelease(v4);
+  v5 = this[6];
+  if ( v5 )
+    CFRelease(v5);
+  operator delete(this);
+}
+
+
+8070. __ZN4Sexy29CoreFoundationHttpTransaction16SetRequestHeaderERKSsS2_  (Address: 0x334ad0)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpTransaction::SetRequestHeader(
+        CFHTTPMessageRef *this,
+        const std::string *a2,
+        const std::string *a3)
+{
+  const char *v5; // r0
+  const __CFString *v6; // r8
+  const char *v7; // r0
+  const __CFString *v8; // r4
+
+  if ( this[3] )
+  {
+    v5 = (const char *)std::string::c_str(a2);
+    v6 = CFStringCreateWithCString(kCFAllocatorDefault, v5, 0x600u);
+    v7 = (const char *)std::string::c_str(a3);
+    v8 = CFStringCreateWithCString(kCFAllocatorDefault, v7, 0x600u);
+    CFHTTPMessageSetHeaderFieldValue(this[3], v6, v8);
+    CFRelease(v6);
+    CFRelease(v8);
+  }
+}
+
+
+8071. __ZN4Sexy29CoreFoundationHttpTransaction14SetRequestBodyEPKvm  (Address: 0x334b60)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpTransaction::SetRequestBody(
+        CFHTTPMessageRef *this,
+        const UInt8 *a2,
+        CFIndex a3)
+{
+  const __CFData *v4; // r5
+
+  v4 = CFDataCreate(kCFAllocatorDefault, a2, a3);
+  CFHTTPMessageSetBody(this[3], v4);
+  CFRelease(v4);
+}
+
+
+8072. __ZN4Sexy29CoreFoundationHttpTransactionD1Ev  (Address: 0x334b9c)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpTransaction::~CoreFoundationHttpTransaction(CFRunLoopTimerRef *this)
+{
+  CFRunLoopTimerRef v2; // r0
+  CFRunLoopTimerRef v3; // r0
+  CFRunLoopTimerRef v4; // r0
+  CFRunLoopTimerRef v5; // r0
+
+  *this = (CFRunLoopTimerRef)&off_545A88;
+  Sexy::CoreFoundationHttpTransaction::CloseReadStream(this);
+  v2 = this[11];
+  if ( v2 )
+    operator delete[](v2);
+  this[10] = 0;
+  this[11] = 0;
+  this[12] = 0;
+  v3 = this[4];
+  if ( v3 )
+    CFRelease(v3);
+  v4 = this[3];
+  if ( v4 )
+    CFRelease(v4);
+  v5 = this[6];
+  if ( v5 )
+    CFRelease(v5);
+}
+
+
+8073. __ZN4Sexy29CoreFoundationHttpTransaction18ReadStreamCallBackEP14__CFReadStreamm  (Address: 0x334c14)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpTransaction::ReadStreamCallBack(
+        CFReadStreamRef *this,
+        CFReadStreamRef stream,
+        int a3)
+{
+  CFErrorRef v5; // r5
+  CFReadStreamRef v6; // r0
+  __CFRunLoopTimer *v7; // r5
+  CFAbsoluteTime v8; // r1
+  __CFReadStream *v9; // r0
+  void (*v10)(void); // r5
+  __CFReadStream *v11; // r0
+  UInt8 *v12; // r0
+  CFIndex *v13; // r6
+  CFReadStreamRef v14; // r0
+  CFIndex v15; // r5
+  __CFRunLoopTimer *v16; // r6
+  CFAbsoluteTime v17; // r1
+  __CFReadStream *v18; // r0
+
+  if ( a3 > 15 )
+  {
+    if ( a3 != 16 )
+      return;
+    if ( !this[4] )
+    {
+      v18 = (__CFReadStream *)CFReadStreamCopyProperty(this[5], kCFStreamPropertyHTTPResponseHeader);
+      this[4] = v18;
+      if ( v18 )
+        (*(void (__fastcall **)(CFReadStreamRef, CFReadStreamRef *))(*(_DWORD *)this[1] + 8))(this[1], this);
+    }
+    Sexy::CoreFoundationHttpTransaction::CloseReadStream(this);
+    v10 = *(void (**)(void))(*(_DWORD *)this[1] + 16);
+LABEL_15:
+    v10();
+    return;
+  }
+  if ( a3 != 1 )
+  {
+    if ( a3 == 2 )
+    {
+      if ( !this[4] )
+      {
+        v11 = (__CFReadStream *)CFReadStreamCopyProperty(this[5], kCFStreamPropertyHTTPResponseHeader);
+        this[4] = v11;
+        if ( v11 )
+          (*(void (__fastcall **)(CFReadStreamRef, CFReadStreamRef *))(*(_DWORD *)this[1] + 8))(this[1], this);
+      }
+      v12 = (UInt8 *)this[10];
+      if ( v12 )
+      {
+        v13 = (CFIndex *)(this + 12);
+      }
+      else
+      {
+        v14 = this[11];
+        if ( v14 )
+          operator delete[](v14);
+        this[10] = 0;
+        this[11] = 0;
+        this[12] = (CFReadStreamRef)2048;
+        v13 = (CFIndex *)(this + 12);
+        v12 = (UInt8 *)operator new[](0x800u);
+        this[10] = (CFReadStreamRef)v12;
+        this[11] = (CFReadStreamRef)v12;
+      }
+      v15 = CFReadStreamRead(stream, v12, *v13);
+      if ( v15 >= 1 )
+      {
+        v16 = this[7];
+        if ( v16 && *((double *)this + 4) != 0.0 )
+        {
+          v17 = CFAbsoluteTimeGetCurrent() + *((double *)this + 4);
+          CFRunLoopTimerSetNextFireDate(v16, v17);
+        }
+        (*(void (__fastcall **)(CFReadStreamRef, CFReadStreamRef *, CFReadStreamRef, CFIndex))(*(_DWORD *)this[1] + 12))(
+          this[1],
+          this,
+          this[10],
+          v15);
+      }
+    }
+    else if ( a3 == 8 )
+    {
+      v5 = CFReadStreamCopyError(stream);
+      v6 = this[6];
+      if ( v6 )
+        CFRelease(v6);
+      this[6] = v5;
+      Sexy::CoreFoundationHttpTransaction::CloseReadStream(this);
+      (*(void (__fastcall **)(CFReadStreamRef, CFReadStreamRef *))(*(_DWORD *)this[1] + 20))(this[1], this);
+    }
+    return;
+  }
+  v7 = this[7];
+  if ( v7 && *((double *)this + 4) != 0.0 )
+  {
+    v8 = CFAbsoluteTimeGetCurrent() + *((double *)this + 4);
+    CFRunLoopTimerSetNextFireDate(v7, v8);
+  }
+  if ( !this[4] )
+  {
+    v9 = (__CFReadStream *)CFReadStreamCopyProperty(this[5], kCFStreamPropertyHTTPResponseHeader);
+    this[4] = v9;
+    if ( v9 )
+    {
+      v10 = *(void (**)(void))(*(_DWORD *)this[1] + 8);
+      goto LABEL_15;
+    }
+  }
+}
+
+
+8074. __ZN4Sexy29CoreFoundationHttpTransactionC1ERKSsS2_  (Address: 0x334e68)
+伪c代码:
+void __fastcall Sexy::CoreFoundationHttpTransaction::CoreFoundationHttpTransaction(
+        Sexy::CoreFoundationHttpTransaction *this,
+        const std::string *a2,
+        const std::string *a3)
+{
+  Sexy::CoreFoundationHttpTransaction::CoreFoundationHttpTransaction(this, a2, a3);
+}
+

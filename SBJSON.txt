@@ -1,0 +1,239 @@
+8584. -[SBJSON setSortKeys:]  (Address: 0x352fac)
+伪c代码:
+void __cdecl -[SBJSON setSortKeys:](SBJSON *self, SEL a2, char a3)
+{
+  objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonWriter), "setSortKeys:", a3);
+}
+
+------------------------------
+
+8585. -[SBJSON sortKeys]  (Address: 0x352fd0)
+伪c代码:
+char __cdecl -[SBJSON sortKeys](SBJSON *self, SEL a2)
+{
+  return (unsigned __int8)objc_msgSend(
+                            *(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonWriter),
+                            "sortKeys");
+}
+
+------------------------------
+
+8586. -[SBJSON setHumanReadable:]  (Address: 0x352ff4)
+伪c代码:
+void __cdecl -[SBJSON setHumanReadable:](SBJSON *self, SEL a2, char a3)
+{
+  objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonWriter), "setHumanReadable:", a3);
+}
+
+------------------------------
+
+8587. -[SBJSON humanReadable]  (Address: 0x353018)
+伪c代码:
+char __cdecl -[SBJSON humanReadable](SBJSON *self, SEL a2)
+{
+  return (unsigned __int8)objc_msgSend(
+                            *(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonWriter),
+                            "humanReadable");
+}
+
+------------------------------
+
+8588. -[SBJSON setMaxDepth:]  (Address: 0x35303c)
+伪c代码:
+void __cdecl -[SBJSON setMaxDepth:](SBJSON *self, SEL a2, unsigned int a3)
+{
+  objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonParser), "setMaxDepth:");
+  objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonWriter), "setMaxDepth:", a3);
+}
+
+------------------------------
+
+8589. -[SBJSON maxDepth]  (Address: 0x353078)
+伪c代码:
+unsigned int __cdecl -[SBJSON maxDepth](SBJSON *self, SEL a2)
+{
+  return (unsigned int)objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonParser), "maxDepth");
+}
+
+------------------------------
+
+8590. -[SBJSON objectWithString:error:]  (Address: 0x353098)
+伪c代码:
+id __cdecl -[SBJSON objectWithString:error:](SBJSON *self, SEL a2, id a3, id *a4)
+{
+  return -[SBJSON objectWithString:allowScalar:error:](self, "objectWithString:allowScalar:error:", a3, 0, a4);
+}
+
+------------------------------
+
+8591. -[SBJSON fragmentWithString:error:]  (Address: 0x3530b8)
+伪c代码:
+id __cdecl -[SBJSON fragmentWithString:error:](SBJSON *self, SEL a2, id a3, id *a4)
+{
+  return -[SBJSON objectWithString:allowScalar:error:](self, "objectWithString:allowScalar:error:", a3, 1, a4);
+}
+
+------------------------------
+
+8592. -[SBJSON objectWithString:allowScalar:error:]  (Address: 0x3530d8)
+伪c代码:
+id __cdecl -[SBJSON objectWithString:allowScalar:error:](SBJSON *self, SEL a2, id a3, char a4, id *a5)
+{
+  id v6; // r0
+  void *v7; // r4
+  int v8; // r6
+  id v9; // r0
+
+  if ( a4 )
+    v6 = objc_msgSend(
+           *(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonParser),
+           "fragmentWithString:",
+           a3);
+  else
+    v6 = objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonParser), "objectWithString:", a3);
+  v7 = v6;
+  if ( !v6 )
+  {
+    objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_errorTrace), "release");
+    v8 = OBJC_IVAR___SBJsonBase_errorTrace;
+    v9 = objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonParser), "errorTrace");
+    *(Class *)((char *)&self->super.super.isa + v8) = (Class)objc_msgSend(v9, "mutableCopy");
+    if ( a5 )
+      *a5 = objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_errorTrace), "lastObject");
+  }
+  return v7;
+}
+
+------------------------------
+
+8593. -[SBJSON objectWithString:]  (Address: 0x353190)
+伪c代码:
+id __cdecl -[SBJSON objectWithString:](SBJSON *self, SEL a2, id a3)
+{
+  id v4; // r5
+  int v5; // r8
+  id v6; // r0
+
+  v4 = objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonParser), "objectWithString:", a3);
+  if ( !v4 )
+  {
+    objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_errorTrace), "release");
+    v5 = OBJC_IVAR___SBJsonBase_errorTrace;
+    v6 = objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonParser), "errorTrace");
+    *(Class *)((char *)&self->super.super.isa + v5) = (Class)objc_msgSend(v6, "mutableCopy");
+  }
+  return v4;
+}
+
+------------------------------
+
+8594. -[SBJSON stringWithObject:error:]  (Address: 0x353208)
+伪c代码:
+id __cdecl -[SBJSON stringWithObject:error:](SBJSON *self, SEL a2, id a3, id *a4)
+{
+  return -[SBJSON stringWithObject:allowScalar:error:](self, "stringWithObject:allowScalar:error:", a3, 0, a4);
+}
+
+------------------------------
+
+8595. -[SBJSON stringWithFragment:error:]  (Address: 0x353228)
+伪c代码:
+id __cdecl -[SBJSON stringWithFragment:error:](SBJSON *self, SEL a2, id a3, id *a4)
+{
+  return -[SBJSON stringWithObject:allowScalar:error:](self, "stringWithObject:allowScalar:error:", a3, 1, a4);
+}
+
+------------------------------
+
+8596. -[SBJSON stringWithObject:allowScalar:error:]  (Address: 0x353248)
+伪c代码:
+id __cdecl -[SBJSON stringWithObject:allowScalar:error:](SBJSON *self, SEL a2, id a3, char a4, id *a5)
+{
+  id v6; // r0
+  void *v7; // r4
+  int v8; // r6
+  id v9; // r0
+
+  if ( a4 )
+    v6 = objc_msgSend(
+           *(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonWriter),
+           "stringWithFragment:",
+           a3);
+  else
+    v6 = objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonWriter), "stringWithObject:", a3);
+  v7 = v6;
+  if ( !v6 )
+  {
+    objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_errorTrace), "release");
+    v8 = OBJC_IVAR___SBJsonBase_errorTrace;
+    v9 = objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonWriter), "errorTrace");
+    *(Class *)((char *)&self->super.super.isa + v8) = (Class)objc_msgSend(v9, "mutableCopy");
+    if ( a5 )
+      *a5 = objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_errorTrace), "lastObject");
+  }
+  return v7;
+}
+
+------------------------------
+
+8597. -[SBJSON stringWithObject:]  (Address: 0x353300)
+伪c代码:
+id __cdecl -[SBJSON stringWithObject:](SBJSON *self, SEL a2, id a3)
+{
+  id v4; // r5
+  int v5; // r8
+  id v6; // r0
+
+  v4 = objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonWriter), "stringWithObject:", a3);
+  if ( !v4 )
+  {
+    objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_errorTrace), "release");
+    v5 = OBJC_IVAR___SBJsonBase_errorTrace;
+    v6 = objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonWriter), "errorTrace");
+    *(Class *)((char *)&self->super.super.isa + v5) = (Class)objc_msgSend(v6, "mutableCopy");
+  }
+  return v4;
+}
+
+------------------------------
+
+8598. -[SBJSON dealloc]  (Address: 0x353378)
+伪c代码:
+void __cdecl -[SBJSON dealloc](SBJSON *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonWriter), "release");
+  objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___SBJSON_jsonParser), "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___SBJSON;
+  -[SBJsonBase dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+8599. -[SBJSON init]  (Address: 0x3533d4)
+伪c代码:
+SBJSON *__cdecl -[SBJSON init](SBJSON *self, SEL a2)
+{
+  SBJSON *v2; // r4
+  int v3; // r5
+  int v4; // r5
+  objc_super v6; // [sp+0h] [bp-14h] BYREF
+
+  v6.receiver = self;
+  v6.super_class = (Class)&OBJC_CLASS___SBJSON;
+  v2 = -[SBJsonBase init](&v6, "init");
+  if ( v2 )
+  {
+    v3 = OBJC_IVAR___SBJSON_jsonWriter;
+    *(Class *)((char *)&v2->super.super.isa + v3) = (Class)MEMORY[0x6224F8](&OBJC_CLASS___SBJsonWriter, "new");
+    v4 = OBJC_IVAR___SBJSON_jsonParser;
+    *(Class *)((char *)&v2->super.super.isa + v4) = (Class)MEMORY[0x622500](&OBJC_CLASS___SBJsonParser, "new");
+    -[SBJSON setMaxDepth:](v2, "setMaxDepth:", 512);
+  }
+  return v2;
+}
+
+------------------------------
+

@@ -1,0 +1,256 @@
+
+3356. __ZN15SaveGameContext9SyncImageERPN4Sexy5ImageEb  (Address: 0x16b710)
+伪c代码:
+int __fastcall SaveGameContext::SyncImage(SaveGameContext *this, Sexy::Image **a2, int a3)
+{
+  __int64 v6; // r0
+  int IdByImage; // r0
+
+  if ( *((_BYTE *)this + 29) )
+  {
+    v6 = *((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5);
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) > 3 )
+    {
+      HIDWORD(v6) = *((unsigned __int8 *)this + 28);
+      LODWORD(v6) = 0;
+      if ( !*((_BYTE *)this + 28) )
+      {
+        LODWORD(v6) = Sexy::Buffer::ReadLong(this);
+        if ( (_UNKNOWN *)v6 == (_UNKNOWN *)((char *)&loc_F423C + 3) )
+          goto LABEL_8;
+      }
+    }
+    else
+    {
+      *((_BYTE *)this + 28) = 1;
+      LODWORD(v6) = 0;
+    }
+    if ( !a3 )
+    {
+      LODWORD(v6) = Sexy::GetImageById((Sexy *)v6, SHIDWORD(v6));
+      *a2 = (Sexy::Image *)v6;
+      return v6;
+    }
+LABEL_8:
+    *a2 = 0;
+    return v6;
+  }
+  if ( !*a2 )
+  {
+    IdByImage = 999999;
+LABEL_11:
+    LODWORD(v6) = Sexy::Buffer::WriteLong(this, IdByImage);
+    return v6;
+  }
+  IdByImage = Sexy::GetIdByImage(*a2, (Image *)a2);
+  if ( !*((_BYTE *)this + 29) )
+    goto LABEL_11;
+  if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) > 3 )
+  {
+    LODWORD(v6) = *((unsigned __int8 *)this + 28);
+    if ( !*((_BYTE *)this + 28) )
+      LODWORD(v6) = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    LODWORD(v6) = 1;
+    *((_BYTE *)this + 28) = 1;
+  }
+  return v6;
+}
+
+
+3357. __ZN15SaveGameContext18SyncReanimationDefERP20ReanimatorDefinition  (Address: 0x16b81c)
+伪c代码:
+int __fastcall SaveGameContext::SyncReanimationDef(Sexy::Buffer *this, _DWORD *a2)
+{
+  int v4; // r2
+  int v5; // r0
+  int v6; // r6
+  int result; // r0
+  unsigned int Long; // r0
+  int v9; // r1
+  int v10; // r3
+
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) > 3 )
+    {
+      v6 = 0;
+      if ( !*((_BYTE *)this + 28) )
+      {
+        Long = Sexy::Buffer::ReadLong(this);
+        if ( Long == -1 )
+        {
+          result = 0;
+          *a2 = 0;
+          return result;
+        }
+        v6 = Long;
+        if ( Long >= 0x82 )
+        {
+          result = 1;
+          *((_BYTE *)this + 28) = 1;
+          return result;
+        }
+      }
+    }
+    else
+    {
+      v6 = 0;
+      *((_BYTE *)this + 28) = 1;
+    }
+    ReanimatorEnsureDefinitionLoaded(v6, 1);
+    result = gReanimatorDefArray + 16 * v6;
+    *a2 = result;
+    return result;
+  }
+  v4 = 0;
+  v5 = gReanimatorDefArray - 16;
+  do
+  {
+    v10 = v4;
+    v9 = -1;
+    if ( v4 >= 130 )
+      break;
+    v5 += 16;
+    ++v4;
+    v9 = v10;
+  }
+  while ( v5 != *a2 );
+  return Sexy::Buffer::WriteLong(this, v9);
+}
+
+
+3358. __ZN15SaveGameContext9SyncBytesEPvi  (Address: 0x16b920)
+伪c代码:
+void *__fastcall SaveGameContext::SyncBytes(SaveGameContext *this, unsigned __int8 *a2, int a3)
+{
+  int Long; // r0
+
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) > 3 )
+    {
+      Long = 0;
+      if ( !*((_BYTE *)this + 28) )
+        Long = Sexy::Buffer::ReadLong(this);
+    }
+    else
+    {
+      *((_BYTE *)this + 28) = 1;
+      Long = 0;
+    }
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a3);
+    Long = a3;
+  }
+  if ( !*((_BYTE *)this + 29) )
+    return (void *)Sexy::Buffer::WriteBytes(this, a2, a3);
+  if ( Long != a3 || (*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8 < a3 )
+  {
+    *((_BYTE *)this + 28) = 1;
+    return memset(a2, 0, a3);
+  }
+  if ( *((_BYTE *)this + 28) )
+    return memset(a2, 0, a3);
+  return (void *)Sexy::Buffer::ReadBytes(this, a2, a3);
+}
+
+
+3359. __Z15SyncReanimationP5BoardP11ReanimationR15SaveGameContextb  (Address: 0x16ba24)
+伪c代码:
+Sexy::Image **__fastcall SyncReanimation(Board *a1, Reanimation *a2, SaveGameContext *this, int a4)
+{
+  char *v5; // r8
+  Sexy::Image **result; // r0
+  int v9; // r6
+  unsigned __int8 *v10; // r1
+  char *GlobalAllocator; // r0
+  char *v12; // r10
+  _DWORD *v13; // r8
+  int v14; // r11
+  _DWORD *v15; // r0
+  _DWORD *v16; // r0
+  int v17; // r1
+  _DWORD *v18; // r2
+  _DWORD *v19; // r3
+  int v20; // r8
+  Sexy::Image **v21; // r11
+  int __len; // [sp+0h] [bp-20h]
+
+  v5 = (char *)a2 + 12;
+  SaveGameContext::SyncReanimationDef(this, (_DWORD *)a2 + 3);
+  if ( *((_BYTE *)this + 29) )
+    *((_DWORD *)a2 + 24) = *(_DWORD *)(*(_DWORD *)(*((_DWORD *)a1 + 39) + 1924) + 8);
+  result = *(Sexy::Image ***)v5;
+  v9 = *(_DWORD *)(*(_DWORD *)v5 + 4);
+  if ( v9 )
+  {
+    __len = 96 * v9;
+    if ( *((_BYTE *)this + 29) )
+    {
+      GlobalAllocator = FindGlobalAllocator((char *)__len);
+      v12 = GlobalAllocator;
+      ++*((_DWORD *)GlobalAllocator + 3);
+      v13 = *(_DWORD **)GlobalAllocator;
+      if ( !*(_DWORD *)GlobalAllocator )
+      {
+        v14 = *((_DWORD *)GlobalAllocator + 4);
+        v15 = (_DWORD *)operator new[](*((_DWORD *)GlobalAllocator + 2) * v14 + 4);
+        *v15 = *((_DWORD *)v12 + 1);
+        *((_DWORD *)v12 + 1) = v15;
+        v13 = *(_DWORD **)v12;
+        if ( *((int *)v12 + 2) >= 1 )
+        {
+          v16 = v15 + 1;
+          v17 = 0;
+          v18 = v16;
+          do
+          {
+            v19 = v16;
+            *v16 = v13;
+            v16 = (_DWORD *)((char *)v16 + v14);
+            ++v17;
+            v18 = (_DWORD *)((char *)v18 + v14);
+            v13 = v19;
+          }
+          while ( *((_DWORD *)v12 + 2) > v17 );
+          v13 = (_DWORD *)((char *)v18 - v14);
+        }
+        *(_DWORD *)v12 = v13;
+      }
+      *(_DWORD *)v12 = *v13;
+      memset(v13, 0, __len);
+      *((_DWORD *)a2 + 22) = v13;
+      v10 = (unsigned __int8 *)v13;
+    }
+    else
+    {
+      v10 = (unsigned __int8 *)*((_DWORD *)a2 + 22);
+    }
+    result = (Sexy::Image **)SaveGameContext::SyncBytes(this, v10, __len);
+    if ( v9 >= 1 )
+    {
+      v20 = 68;
+      do
+      {
+        v21 = (Sexy::Image **)(*((_DWORD *)a2 + 22) + v20);
+        v20 += 96;
+        SaveGameContext::SyncImage(this, v21, a4);
+        result = (Sexy::Image **)*((unsigned __int8 *)this + 29);
+        if ( *((_BYTE *)this + 29) )
+        {
+          result = v21 - 5;
+          *(v21 - 5) = (Sexy::Image *)"";
+        }
+        --v9;
+      }
+      while ( v9 );
+    }
+  }
+  return result;
+}
+

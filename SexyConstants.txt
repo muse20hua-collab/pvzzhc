@@ -1,0 +1,27 @@
+10594. +[SexyConstants applicationName]  (Address: 0x42aa5c)
+伪c代码:
+id __cdecl +[SexyConstants applicationName](id a1, SEL a2)
+{
+  id result; // r0
+  NSBundle *v3; // r0
+  NSBundle *v4; // r0
+
+  result = (id)+[SexyConstants applicationName]::applicationName;
+  if ( !+[SexyConstants applicationName]::applicationName )
+  {
+    v3 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+    result = MEMORY[0x621278](v3, "objectForInfoDictionaryKey:", CFSTR("CFBundleName"));
+    +[SexyConstants applicationName]::applicationName = (int)result;
+    if ( !result )
+    {
+      NSLog(&cfstr_NsbundleMainbu.isa);
+      v4 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+      result = MEMORY[0x621488](v4, "localizedStringForKey:value:table:", CFSTR("SexyAppFramework"), &stru_5483C0, 0);
+      +[SexyConstants applicationName]::applicationName = (int)result;
+    }
+  }
+  return result;
+}
+
+------------------------------
+

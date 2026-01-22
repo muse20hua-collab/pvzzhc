@@ -1,0 +1,256 @@
+
+6724. __GLOBAL__I_gXprintfInitCrit  (Address: 0x2b09fc)
+伪c代码:
+int `global constructor keyed to'_gXprintfInitCrit()
+{
+  pthread_mutexattr_t v1; // [sp+0h] [bp-10h] BYREF
+
+  pthread_mutexattr_init(&v1);
+  pthread_mutexattr_settype(&v1, 2);
+  pthread_mutex_init(&gXprintfInitCrit, &v1);
+  pthread_mutexattr_destroy(&v1);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_0_73, 0, (void *)&_mh_execute_header);
+  return Sexy::MTRand::MTRand((Sexy::MTRand *)&Sexy::gCommonMTRand);
+}
+
+
+8797. __ZN4Sexy6MTRand14SetRandAllowedEb  (Address: 0x35c8a0)
+伪c代码:
+int *__fastcall Sexy::MTRand::SetRandAllowed(int *this, bool a2)
+{
+  if ( this )
+  {
+    if ( gRandAllowed >= 1 )
+    {
+      this = &gRandAllowed;
+      --gRandAllowed;
+    }
+  }
+  else
+  {
+    this = &gRandAllowed;
+    ++gRandAllowed;
+  }
+  return this;
+}
+
+
+8798. __ZN4Sexy6MTRand5SRandEm  (Address: 0x35c8ec)
+伪c代码:
+_DWORD *__fastcall Sexy::MTRand::SRand(_DWORD *this, unsigned int a2)
+{
+  int v2; // r2
+  int v3; // r1
+
+  v2 = 1;
+  if ( !a2 )
+    a2 = 4357;
+  *this = a2;
+  this[624] = 1;
+  while ( 1 )
+  {
+    this[v2] = v2 + 1812433253 * (a2 ^ (a2 >> 30));
+    v3 = this[624];
+    v2 = v3 + 1;
+    this[624] = v3 + 1;
+    if ( v3 + 1 >= 624 )
+      break;
+    a2 = this[v3];
+  }
+  return this;
+}
+
+
+8799. __ZN4Sexy6MTRandC1Ev  (Address: 0x35c930)
+伪c代码:
+_DWORD *__fastcall Sexy::MTRand::MTRand(_DWORD *this)
+{
+  int v1; // r3
+  unsigned int v2; // r1
+  int v3; // r1
+
+  v1 = 2;
+  v2 = -1673174022;
+  this[624] = 2;
+  *this = 4357;
+  this[1] = -1673174022;
+  while ( 1 )
+  {
+    this[v1] = v1 + 1812433253 * (v2 ^ (v2 >> 30));
+    v3 = this[624];
+    v1 = v3 + 1;
+    this[624] = v3 + 1;
+    if ( v3 + 1 >= 624 )
+      break;
+    v2 = this[v3];
+  }
+  return this;
+}
+
+
+8800. __ZN4Sexy6MTRandC1Em  (Address: 0x35c97c)
+伪c代码:
+_DWORD *__fastcall Sexy::MTRand::MTRand(_DWORD *this, unsigned int a2)
+{
+  int v2; // r12
+  unsigned int v3; // r2
+  int v4; // r2
+
+  v2 = 2;
+  if ( !a2 )
+    a2 = 4357;
+  this[624] = 2;
+  v3 = 1812433253 * (a2 ^ (a2 >> 30)) + 1;
+  *this = a2;
+  this[1] = v3;
+  while ( 1 )
+  {
+    this[v2] = v2 + 1812433253 * (v3 ^ (v3 >> 30));
+    v4 = this[624];
+    v2 = v4 + 1;
+    this[624] = v4 + 1;
+    if ( v4 + 1 >= 624 )
+      break;
+    v3 = this[v4];
+  }
+  return this;
+}
+
+
+8801. __ZN4Sexy6MTRand12NextNoAssertEv  (Address: 0x35c9cc)
+伪c代码:
+int __fastcall Sexy::MTRand::NextNoAssert(Sexy::MTRand *this)
+{
+  int v1; // r1
+  unsigned int v2; // r2
+  int v3; // r1
+  int v4; // r1
+  int v5; // r2
+  _DWORD *v6; // r12
+  int v7; // lr
+  int v8; // r1
+  int v9; // r2
+  char *v10; // r12
+  int v11; // lr
+  int v12; // r4
+  unsigned int v13; // r0
+
+  v1 = *((_DWORD *)this + 624);
+  if ( v1 >= 624 )
+  {
+    v4 = *(_DWORD *)this;
+    v5 = -908;
+    do
+    {
+      v6 = (_DWORD *)((char *)this + v5);
+      v5 += 4;
+      v7 = v6[228];
+      v6[227] = Sexy::MTRand::NextNoAssert(void)::mag01[v7 & 1] ^ v6[624] ^ ((v7 & 0x7FFFFFFE | v4 & 0x80000000) >> 1);
+      v4 = v7;
+    }
+    while ( v5 );
+    v8 = *((_DWORD *)this + 227);
+    v9 = 0;
+    do
+    {
+      v10 = (char *)this + v9;
+      v11 = *(_DWORD *)((char *)this + v9);
+      v9 += 4;
+      v12 = *((_DWORD *)v10 + 228);
+      *((_DWORD *)v10 + 227) = Sexy::MTRand::NextNoAssert(void)::mag01[v12 & 1]
+                             ^ v11
+                             ^ ((v12 & 0x7FFFFFFE | v8 & 0x80000000) >> 1);
+      v8 = v12;
+    }
+    while ( v9 != 1584 );
+    v2 = *(_DWORD *)this;
+    *((_DWORD *)this + 623) = Sexy::MTRand::NextNoAssert(void)::mag01[*(_DWORD *)this & 1]
+                            ^ *((_DWORD *)this + 396)
+                            ^ ((*(_DWORD *)this & 0x7FFFFFFE | *((_DWORD *)this + 623) & 0x80000000) >> 1);
+    v3 = 1;
+    *((_DWORD *)this + 624) = 0;
+  }
+  else
+  {
+    v2 = *((_DWORD *)this + v1);
+    v3 = v1 + 1;
+  }
+  *((_DWORD *)this + 624) = v3;
+  v13 = ((((v2 ^ (v2 >> 11)) << 7) & 0x9D2C5680 ^ v2 ^ (v2 >> 11)) << 15)
+      & 0xEFC60000
+      ^ ((v2 ^ (v2 >> 11)) << 7)
+      & 0x9D2C5680
+      ^ v2
+      ^ (v2 >> 11);
+  return v13 & 0x7FFFFFFF ^ (v13 >> 18);
+}
+
+
+8802. __ZN4Sexy6MTRand4NextEv  (Address: 0x35caf0)
+伪c代码:
+int __fastcall Sexy::MTRand::Next(Sexy::MTRand *this)
+{
+  return Sexy::MTRand::NextNoAssert(this);
+}
+
+
+8803. __ZN4Sexy6MTRand12NextNoAssertEm  (Address: 0x35cb00)
+伪c代码:
+unsigned int __fastcall Sexy::MTRand::NextNoAssert(Sexy::MTRand *this, unsigned int a2)
+{
+  return Sexy::MTRand::NextNoAssert(this) % a2;
+}
+
+
+8804. __ZN4Sexy6MTRand4NextEm  (Address: 0x35cb1c)
+伪c代码:
+unsigned int __fastcall Sexy::MTRand::Next(Sexy::MTRand *this, unsigned int a2)
+{
+  return Sexy::MTRand::NextNoAssert(this) % a2;
+}
+
+
+8805. __ZN4Sexy6MTRand4NextEf  (Address: 0x35cb38)
+伪c代码:
+int __fastcall Sexy::MTRand::Next(Sexy::MTRand *this, float a2)
+{
+  float v2; // s0
+
+  v2 = (double)(unsigned int)Sexy::MTRand::NextNoAssert(this) / 2147483650.0 * a2;
+  return LODWORD(v2);
+}
+
+
+8806. __ZN4Sexy6MTRand5SRandERKSs  (Address: 0x35cb78)
+伪c代码:
+int __fastcall Sexy::MTRand::SRand(Sexy::MTRand *this, const std::string *a2)
+{
+  int v4; // r2
+  unsigned __int64 i; // r0
+  int v6; // r1
+  int v7; // r0
+
+  if ( std::string::size(a2) == 2500 )
+  {
+    *((_DWORD *)this + 624) = *(_DWORD *)std::string::c_str(a2);
+    v7 = std::string::c_str(a2);
+    LODWORD(i) = memcpy(this, (const void *)(v7 + 4), 0x9C0u);
+  }
+  else
+  {
+    v4 = 2;
+    *((_DWORD *)this + 624) = 2;
+    *(_QWORD *)this = 0x9C4563FA00001105LL;
+    for ( i = 0x9C4563FA6C078965LL; ; HIDWORD(i) = *((_DWORD *)this + v6) )
+    {
+      *((_DWORD *)this + v4) = v4 + 1812433253 * (HIDWORD(i) ^ (HIDWORD(i) >> 30));
+      v6 = *((_DWORD *)this + 624);
+      v4 = v6 + 1;
+      *((_DWORD *)this + 624) = v6 + 1;
+      if ( v6 + 1 >= 624 )
+        break;
+    }
+  }
+  return i;
+}
+

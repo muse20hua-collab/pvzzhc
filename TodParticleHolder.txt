@@ -1,0 +1,322 @@
+
+428. __ZN17TodParticleHolderC1Ev  (Address: 0x27cb0)
+伪c代码:
+void __fastcall TodParticleHolder::TodParticleHolder(TodParticleHolder *this)
+{
+  *(_DWORD *)this = 0;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = 1;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 0;
+  *((_DWORD *)this + 8) = 0;
+  *((_DWORD *)this + 9) = 0;
+  *((_DWORD *)this + 10) = 0;
+  *((_DWORD *)this + 11) = 0;
+  *((_DWORD *)this + 12) = 1;
+  *((_DWORD *)this + 13) = 0;
+  *((_DWORD *)this + 14) = 0;
+  *((_DWORD *)this + 15) = 0;
+  *((_DWORD *)this + 16) = 0;
+  *((_DWORD *)this + 17) = 0;
+  *((_DWORD *)this + 18) = 0;
+  *((_DWORD *)this + 19) = 1;
+  *((_DWORD *)this + 20) = 0;
+}
+
+
+460. __ZN17TodParticleHolder13DisposeHolderEv  (Address: 0x28478)
+伪c代码:
+_DWORD *__fastcall TodParticleHolder::DisposeHolder(void **this)
+{
+  void *v2; // r0
+  _DWORD *v3; // r0
+  _DWORD *v4; // r5
+  _DWORD *result; // r0
+  _DWORD *v6; // r6
+
+  if ( *this )
+  {
+    TodLib::DataArray<TodParticleSystem>::DataArrayFreeAll(this);
+    if ( *this )
+      operator delete[](*this);
+    this[6] = 0;
+    *this = 0;
+    this[1] = 0;
+    this[2] = 0;
+    this[3] = 0;
+    this[4] = 0;
+  }
+  if ( this[7] )
+  {
+    TodLib::DataArray<TodParticleEmitter>::DataArrayFreeAll((int)(this + 7));
+    v2 = this[7];
+    if ( v2 )
+      operator delete[](v2);
+    this[13] = 0;
+    this[7] = 0;
+    this[8] = 0;
+    this[9] = 0;
+    this[10] = 0;
+    this[11] = 0;
+  }
+  if ( this[14] )
+    TodLib::DataArray<TodParticle>::DataArrayDispose(this + 14);
+  v3 = this[22];
+  if ( v3 )
+  {
+    do
+    {
+      v4 = (_DWORD *)*v3;
+      operator delete[](v3);
+      v3 = v4;
+    }
+    while ( v4 );
+  }
+  this[22] = 0;
+  this[21] = 0;
+  this[24] = 0;
+  result = this[27];
+  if ( result )
+  {
+    do
+    {
+      v6 = (_DWORD *)*result;
+      operator delete[](result);
+      result = v6;
+    }
+    while ( v6 );
+  }
+  this[27] = 0;
+  this[26] = 0;
+  this[29] = 0;
+  return result;
+}
+
+
+461. __ZN17TodParticleHolderD1Ev  (Address: 0x28578)
+伪c代码:
+void __fastcall TodParticleHolder::~TodParticleHolder(void **this)
+{
+  void *v1; // r0
+
+  TodParticleHolder::DisposeHolder(this);
+  TodLib::DataArray<TodParticle>::DataArrayDispose(this + 14);
+  if ( this[7] )
+  {
+    TodLib::DataArray<TodParticleEmitter>::DataArrayFreeAll((int)(this + 7));
+    v1 = this[7];
+    if ( v1 )
+      operator delete[](v1);
+    this[7] = 0;
+    this[8] = 0;
+    this[9] = 0;
+    this[10] = 0;
+    this[11] = 0;
+    this[13] = 0;
+  }
+  if ( *this )
+  {
+    TodLib::DataArray<TodParticleSystem>::DataArrayFreeAll(this);
+    if ( *this )
+      operator delete[](*this);
+    *this = 0;
+    this[1] = 0;
+    this[2] = 0;
+    this[3] = 0;
+    this[4] = 0;
+    this[6] = 0;
+  }
+}
+
+
+462. __ZN17TodParticleHolder16InitializeHolderEv  (Address: 0x2884c)
+伪c代码:
+_DWORD *__fastcall TodParticleHolder::InitializeHolder(TodParticleHolder *this)
+{
+  void *v2; // r0
+  void *v3; // r0
+  __int64 v4; // r0
+  void *v5; // r0
+  _DWORD *v6; // r0
+  _DWORD *v7; // r1
+  _DWORD *v8; // r0
+  _DWORD *v9; // r2
+  int v10; // r3
+  _DWORD *v11; // r12
+  _DWORD *v12; // r0
+  _DWORD *v13; // r1
+  _DWORD *result; // r0
+  _DWORD *v15; // r2
+  int v16; // r3
+  _DWORD *v17; // r12
+
+  v2 = (void *)operator new[](0x2000u);
+  *(_DWORD *)this = v2;
+  memset(v2, 0, 0x2000u);
+  *((_DWORD *)this + 2) = 1024;
+  *((_DWORD *)this + 5) = 53618;
+  *((_DWORD *)this + 6) = "particle systems";
+  v3 = (void *)operator new[](0x2000u);
+  *((_DWORD *)this + 7) = v3;
+  memset(v3, 0, 0x2000u);
+  LODWORD(v4) = 56681;
+  *((_DWORD *)this + 9) = 1024;
+  HIDWORD(v4) = "emitters";
+  *((_QWORD *)this + 6) = v4;
+  v5 = (void *)operator new[](0x2000u);
+  *((_DWORD *)this + 14) = v5;
+  memset(v5, 0, 0x2000u);
+  *((_DWORD *)this + 16) = 1024;
+  *((_DWORD *)this + 19) = 53618;
+  *((_DWORD *)this + 20) = "particles";
+  *((_DWORD *)this + 21) = 0;
+  *((_DWORD *)this + 22) = 0;
+  *((_DWORD *)this + 23) = 1024;
+  *((_DWORD *)this + 24) = 0;
+  *((_DWORD *)this + 25) = 12;
+  v6 = (_DWORD *)operator new[](0x3004u);
+  *v6 = *((_DWORD *)this + 22);
+  *((_DWORD *)this + 22) = v6;
+  v7 = (_DWORD *)*((_DWORD *)this + 21);
+  if ( *((int *)this + 23) >= 1 )
+  {
+    v9 = v6 + 1;
+    v8 = v6 - 2;
+    v10 = 0;
+    do
+    {
+      v8[3] = v7;
+      v8 += 3;
+      v11 = v9;
+      ++v10;
+      v9 += 3;
+      v7 = v11;
+    }
+    while ( *((_DWORD *)this + 23) > v10 );
+  }
+  else
+  {
+    v8 = (_DWORD *)*((_DWORD *)this + 21);
+  }
+  *((_DWORD *)this + 21) = v8;
+  *((_DWORD *)this + 26) = 0;
+  *((_DWORD *)this + 27) = 0;
+  *((_DWORD *)this + 28) = 1024;
+  *((_DWORD *)this + 29) = 0;
+  *((_DWORD *)this + 30) = 12;
+  v12 = (_DWORD *)operator new[](0x3004u);
+  *v12 = *((_DWORD *)this + 27);
+  *((_DWORD *)this + 27) = v12;
+  v13 = (_DWORD *)*((_DWORD *)this + 26);
+  if ( *((int *)this + 28) >= 1 )
+  {
+    v15 = v12 + 1;
+    result = v12 - 2;
+    v16 = 0;
+    do
+    {
+      result[3] = v13;
+      result += 3;
+      v17 = v15;
+      ++v16;
+      v15 += 3;
+      v13 = v17;
+    }
+    while ( *((_DWORD *)this + 28) > v16 );
+  }
+  else
+  {
+    result = (_DWORD *)*((_DWORD *)this + 26);
+  }
+  *((_DWORD *)this + 26) = result;
+  return result;
+}
+
+
+483. __ZN17TodParticleHolder26AllocParticleSystemFromDefEffiP21TodParticleDefinition14ParticleEffect  (Address: 0x2b5fc)
+伪c代码:
+TodParticleSystem *__fastcall TodParticleHolder::AllocParticleSystemFromDef(
+        int *a1,
+        int a2,
+        int a3,
+        int a4,
+        _DWORD *a5,
+        int a6)
+{
+  TodParticleSystem *v7; // r5
+  int v9; // r5
+  int v10; // r0
+  int v11; // r1
+  int v12; // r8
+  int v13; // r10
+  int v14; // r11
+  int v15; // r0
+  void *v16; // r0
+  int v17; // r0
+
+  v7 = 0;
+  if ( a1[4] != a1[2] )
+  {
+    v7 = 0;
+    if ( a5[1] + a1[11] <= (unsigned int)a1[9] )
+    {
+      v9 = a1[1];
+      v10 = a1[3];
+      if ( v10 == v9 )
+      {
+        v11 = v9 + 1;
+        a1[1] = v9 + 1;
+        v12 = *a1;
+      }
+      else
+      {
+        v12 = *a1;
+        v11 = *(_DWORD *)(*a1 + 8 * v10 + 4);
+        v9 = a1[3];
+      }
+      a1[3] = v11;
+      v13 = v12 + 8 * v9;
+      v14 = 0;
+      *(_DWORD *)(v13 + 4) = v9 | (a1[5] << 16);
+      v15 = a1[5] + 1;
+      if ( a1[5] == 0xFFFF )
+        v15 = 1;
+      a1[5] = v15;
+      ++a1[4];
+      v16 = malloc(0x2Cu);
+      *(_DWORD *)(v12 + 8 * v9) = v16;
+      memset(v16, 0, 0x2Cu);
+      v17 = *(_DWORD *)(v12 + 8 * v9);
+      if ( v17 )
+      {
+        *(_BYTE *)(v17 + 36) = 0;
+        *(_DWORD *)(v17 + 32) = 0;
+        *(_WORD *)(v17 + 28) = 0;
+        *(_DWORD *)(v17 + 24) = 0;
+        *(_DWORD *)(v17 + 20) = 0;
+        *(_DWORD *)(v17 + 16) = 0;
+        *(_DWORD *)(v17 + 12) = 0;
+        *(_DWORD *)(v17 + 8) = 0;
+        *(_DWORD *)(v17 + 4) = 0;
+        v14 = *(_DWORD *)(v12 + 8 * v9);
+      }
+      *(_DWORD *)(v14 + 40) = v13;
+      v7 = *(TodParticleSystem **)(v12 + 8 * v9);
+      *((_DWORD *)v7 + 2) = a1;
+      TodParticleSystem::TodParticleInitializeFromDef(v7, a2, a3, a4, a5, a6);
+    }
+  }
+  return v7;
+}
+
+
+484. __ZN17TodParticleHolder19AllocParticleSystemEffi14ParticleEffect  (Address: 0x2b750)
+伪c代码:
+TodParticleSystem *__fastcall TodParticleHolder::AllocParticleSystem(int *a1, int a2, int a3, int a4, int a5)
+{
+  return TodParticleHolder::AllocParticleSystemFromDef(a1, a2, a3, a4, (_DWORD *)(gParticleDefArray + 8 * a5), a5);
+}
+

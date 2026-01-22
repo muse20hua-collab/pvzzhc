@@ -1,0 +1,169 @@
+10359. -[EAGLView drawView:]  (Address: 0x40d918)
+伪c代码:
+void __cdecl -[EAGLView drawView:](EAGLView *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+10360. -[EAGLView isCurrentContext]  (Address: 0x40d91c)
+伪c代码:
+char __cdecl -[EAGLView isCurrentContext](EAGLView *self, SEL a2)
+{
+  return 1;
+}
+
+------------------------------
+
+10361. -[EAGLView clearCurrentContext]  (Address: 0x40d924)
+伪c代码:
+void __cdecl -[EAGLView clearCurrentContext](EAGLView *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+10362. -[EAGLView layoutSubviews]  (Address: 0x40d928)
+伪c代码:
+void __cdecl -[EAGLView layoutSubviews](EAGLView *self, SEL a2)
+{
+  ESRenderer *renderer; // r6
+  id v4; // r0
+
+  renderer = self->renderer;
+  v4 = MEMORY[0x622710](self, "layer");
+  MEMORY[0x622714](renderer, "resizeFromLayer:", v4);
+  -[EAGLView drawView:](self, "drawView:", 0);
+}
+
+------------------------------
+
+10363. -[EAGLView getSysFBO]  (Address: 0x40d98c)
+伪c代码:
+unsigned int __cdecl -[EAGLView getSysFBO](EAGLView *self, SEL a2)
+{
+  return (unsigned int)MEMORY[0x622718](self->renderer, "getSysFBO");
+}
+
+------------------------------
+
+10364. -[EAGLView setCurrentContext]  (Address: 0x40d9b8)
+伪c代码:
+void __cdecl -[EAGLView setCurrentContext](EAGLView *self, SEL a2)
+{
+  MEMORY[0x62271C](self->renderer, "setCurrentContext");
+}
+
+------------------------------
+
+10365. -[EAGLView setLoadingContext]  (Address: 0x40d9e4)
+伪c代码:
+void __cdecl -[EAGLView setLoadingContext](EAGLView *self, SEL a2)
+{
+  MEMORY[0x622720](self->renderer, "setLoadingContext");
+}
+
+------------------------------
+
+10366. -[EAGLView swapBuffers]  (Address: 0x40da10)
+伪c代码:
+void __cdecl -[EAGLView swapBuffers](EAGLView *self, SEL a2)
+{
+  if ( self->FirstPass )
+    MEMORY[0x622724](self->renderer, "swapBuffers");
+  self->FirstPass = 1;
+}
+
+------------------------------
+
+10367. -[EAGLView dealloc]  (Address: 0x40da6c)
+伪c代码:
+void __cdecl -[EAGLView dealloc](EAGLView *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x622728](self->renderer, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___EAGLView;
+  -[EAGLView dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+10368. +[EAGLView layerClass]  (Address: 0x40dad0)
+伪c代码:
+Class __cdecl +[EAGLView layerClass](id a1, SEL a2)
+{
+  return (Class)MEMORY[0x62272C](&OBJC_CLASS___CAEAGLLayer, "class");
+}
+
+------------------------------
+
+10369. -[EAGLView initWithFrame:pixelFormat:]  (Address: 0x40daf8)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+EAGLView *__cdecl -[EAGLView initWithFrame:pixelFormat:](EAGLView *self, SEL a2, CGRect a3, id a4)
+{
+  id v4; // r6
+  NSNumber *v5; // r0
+  NSDictionary *v6; // r0
+  Sexy::SexyAppBase *v7; // r4
+  int Boolean; // r4
+  ES2Renderer *v9; // r0
+  ES1Renderer *v10; // r0
+  EAGLView *v12; // [sp+10h] [bp-B0h]
+  EAGLView *v13; // [sp+14h] [bp-ACh]
+  objc_super v14; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v15[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v16[8]; // [sp+28h] [bp-98h] BYREF
+
+  v14.receiver = self;
+  v14.super_class = (Class)&OBJC_CLASS___EAGLView;
+  v13 = MEMORY[0x622730](&v14, "initWithFrame:", a3.origin.x, a3.origin.y, a3.size.width, a3.size.height);
+  v12 = 0;
+  if ( v13 )
+  {
+    v4 = MEMORY[0x622710](v13, "layer");
+    objc_msgSend(v4, "setOpaque:", 1);
+    v5 = MEMORY[0x621554](&OBJC_CLASS___NSNumber, "numberWithBool:", 0);
+    v6 = MEMORY[0x621390](
+           &OBJC_CLASS___NSDictionary,
+           "dictionaryWithObjectsAndKeys:",
+           v5,
+           kEAGLDrawablePropertyRetainedBacking,
+           kEAGLColorFormatRGB565,
+           kEAGLDrawablePropertyColorFormat,
+           0);
+    objc_msgSend(v4, "setDrawableProperties:", v6);
+    v13->IsOpenGLES20 = 1;
+    v13->FirstPass = 0;
+    v13->renderer = 0;
+    v7 = (Sexy::SexyAppBase *)Sexy::gSexyAppBase;
+    std::allocator<char>::allocator(v16, 1);
+    std::string::string(v15, "drivers.ios.use_gles20", v16);
+    Boolean = Sexy::SexyAppBase::GetBoolean(v7, (const std::string *)v15, 0);
+    std::string::~string((std::string *)v15);
+    std::allocator<char>::~allocator(v16);
+    if ( Boolean )
+    {
+      v9 = MEMORY[0x622734](&OBJC_CLASS___ES2Renderer, "alloc");
+      v13->renderer = (ESRenderer *)-[ES2Renderer init](v9, "init");
+    }
+    if ( v13->renderer )
+      return v13;
+    v12 = 0;
+    v13->IsOpenGLES20 = 0;
+    v10 = MEMORY[0x622738](&OBJC_CLASS___ES1Renderer, "alloc");
+    v13->renderer = (ESRenderer *)-[ES1Renderer init](v10, "init");
+    if ( v13->renderer )
+      return v13;
+    else
+      MEMORY[0x62273C](v13, "release");
+  }
+  return v12;
+}
+
+------------------------------
+

@@ -1,0 +1,1273 @@
+7884. -[SexyGameCenter GC_OS_VERSION_SUPPORTED]  (Address: 0x325a84)
+伪c代码:
+int __cdecl -[SexyGameCenter GC_OS_VERSION_SUPPORTED](SexyGameCenter *self, SEL a2)
+{
+  return self->GC_OS_VERSION_SUPPORTED;
+}
+
+------------------------------
+
+7885. -[SexyGameCenter leaderboardsPlayersAlias]  (Address: 0x325a98)
+伪c代码:
+NSMutableDictionary *__cdecl -[SexyGameCenter leaderboardsPlayersAlias](SexyGameCenter *self, SEL a2)
+{
+  return self->leaderboardsPlayersAlias;
+}
+
+------------------------------
+
+7886. -[SexyGameCenter leaderboardsScores]  (Address: 0x325aac)
+伪c代码:
+NSMutableArray *__cdecl -[SexyGameCenter leaderboardsScores](SexyGameCenter *self, SEL a2)
+{
+  return self->leaderboardsScores;
+}
+
+------------------------------
+
+7887. -[SexyGameCenter leaderboardsContent]  (Address: 0x325ac0)
+伪c代码:
+NSMutableArray *__cdecl -[SexyGameCenter leaderboardsContent](SexyGameCenter *self, SEL a2)
+{
+  return self->leaderboardsContent;
+}
+
+------------------------------
+
+7888. -[SexyGameCenter leaderboardsDictionary]  (Address: 0x325ad4)
+伪c代码:
+NSMutableDictionary *__cdecl -[SexyGameCenter leaderboardsDictionary](SexyGameCenter *self, SEL a2)
+{
+  return self->leaderboardsDictionary;
+}
+
+------------------------------
+
+7889. -[SexyGameCenter achievementsDictionary]  (Address: 0x325ae8)
+伪c代码:
+NSMutableDictionary *__cdecl -[SexyGameCenter achievementsDictionary](SexyGameCenter *self, SEL a2)
+{
+  return self->achievementsDictionary;
+}
+
+------------------------------
+
+7890. -[SexyGameCenter init]  (Address: 0x325afc)
+伪c代码:
+SexyGameCenter *__cdecl -[SexyGameCenter init](SexyGameCenter *self, SEL a2)
+{
+  SexyGameCenter *v2; // r4
+  NSMutableDictionary *v3; // r0
+  NSMutableDictionary *v4; // r0
+  NSMutableArray *v5; // r0
+  NSMutableArray *v6; // r0
+  NSMutableDictionary *v7; // r0
+  objc_super v9; // [sp+0h] [bp-10h] BYREF
+
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___SexyGameCenter;
+  v2 = -[SexyGameCenter init](&v9, "init");
+  if ( v2 )
+  {
+    v3 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v2->achievementsDictionary = MEMORY[0x621848](v3, "init");
+    v4 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v2->leaderboardsDictionary = MEMORY[0x621848](v4, "init");
+    v5 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+    v2->leaderboardsContent = MEMORY[0x62184C](v5, "init");
+    v6 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+    v2->leaderboardsScores = MEMORY[0x6212CC](v6, "initWithCapacity:", 3);
+    v7 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v2->leaderboardsPlayersAlias = MEMORY[0x621848](v7, "init");
+    v2->GC_OS_VERSION_SUPPORTED = -1;
+  }
+  return v2;
+}
+
+------------------------------
+
+7891. +[SexyGameCenter sharedInstance]  (Address: 0x325c90)
+伪c代码:
+id __cdecl +[SexyGameCenter sharedInstance](id a1, SEL a2)
+{
+  SexyGameCenter *v2; // r0
+  void *v4; // [sp+0h] [bp-98h]
+
+  v4 = (void *)gameCenter_37162;
+  if ( !gameCenter_37162 )
+  {
+    objc_sync_enter(a1);
+    if ( !gameCenter_37162 )
+    {
+      v2 = MEMORY[0x622290](&OBJC_CLASS___SexyGameCenter, "alloc");
+      gameCenter_37162 = -[SexyGameCenter init](v2, "init");
+    }
+    objc_sync_exit(a1);
+    return (id)gameCenter_37162;
+  }
+  return v4;
+}
+
+------------------------------
+
+7892. -[SexyGameCenter setAchievementsDictionary:]  (Address: 0x325df0)
+伪c代码:
+void __cdecl -[SexyGameCenter setAchievementsDictionary:](SexyGameCenter *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 0);
+}
+
+------------------------------
+
+7893. -[SexyGameCenter setLeaderboardsDictionary:]  (Address: 0x325e24)
+伪c代码:
+void __cdecl -[SexyGameCenter setLeaderboardsDictionary:](SexyGameCenter *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 0);
+}
+
+------------------------------
+
+7894. -[SexyGameCenter setLeaderboardsContent:]  (Address: 0x325e58)
+伪c代码:
+void __cdecl -[SexyGameCenter setLeaderboardsContent:](SexyGameCenter *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 12, a3, 0, 0);
+}
+
+------------------------------
+
+7895. -[SexyGameCenter setLeaderboardsScores:]  (Address: 0x325e8c)
+伪c代码:
+void __cdecl -[SexyGameCenter setLeaderboardsScores:](SexyGameCenter *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 16, a3, 0, 0);
+}
+
+------------------------------
+
+7896. -[SexyGameCenter setLeaderboardsPlayersAlias:]  (Address: 0x325ec0)
+伪c代码:
+void __cdecl -[SexyGameCenter setLeaderboardsPlayersAlias:](SexyGameCenter *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 20, a3, 0, 0);
+}
+
+------------------------------
+
+7897. -[SexyGameCenter getLocalPlayerIndex:]  (Address: 0x325ef4)
+伪c代码:
+signed __int64 __cdecl -[SexyGameCenter getLocalPlayerIndex:](SexyGameCenter *self, SEL a2, id a3)
+{
+  GKLocalPlayer *v5; // r0
+  int v6; // r2
+  signed __int64 result; // r0
+  int v8; // r3
+  unsigned int v9; // r8
+  int v10; // r6
+  unsigned int v11; // r11
+  int v12; // r10
+  id v13; // r0
+  void *v14; // r4
+  unsigned int v15; // r6
+  int v16; // r5
+  unsigned int i; // r8
+  void *v18; // r0
+  id v19; // r10
+  GKLocalPlayer *v20; // r0
+  id v21; // r0
+  NSMutableArray *leaderboardsContent; // [sp+4h] [bp-DCh]
+  int v23; // [sp+4h] [bp-DCh]
+  int v24; // [sp+8h] [bp-D8h] BYREF
+  int v25; // [sp+Ch] [bp-D4h]
+  int *v26; // [sp+10h] [bp-D0h]
+  int v27; // [sp+14h] [bp-CCh]
+  int v28; // [sp+18h] [bp-C8h]
+  int v29; // [sp+1Ch] [bp-C4h]
+  int v30; // [sp+20h] [bp-C0h]
+  int v31; // [sp+24h] [bp-BCh]
+  _BYTE v32[64]; // [sp+28h] [bp-B8h] BYREF
+  int v33; // [sp+68h] [bp-78h] BYREF
+  int v34; // [sp+6Ch] [bp-74h]
+  int *v35; // [sp+70h] [bp-70h]
+  int v36; // [sp+74h] [bp-6Ch]
+  int v37; // [sp+78h] [bp-68h]
+  int v38; // [sp+7Ch] [bp-64h]
+  int v39; // [sp+80h] [bp-60h]
+  int v40; // [sp+84h] [bp-5Ch]
+  _BYTE v41[88]; // [sp+88h] [bp-58h] BYREF
+
+  v5 = MEMORY[0x622294](&OBJC_CLASS___GKLocalPlayer, "localPlayer");
+  LOBYTE(result) = MEMORY[0x622298](v5, "isAuthenticated");
+  v6 = -1;
+  HIDWORD(result) = -1;
+  if ( (_BYTE)result )
+  {
+    LODWORD(result) = self->leaderboardsScores;
+    v6 = -1;
+    HIDWORD(result) = -1;
+    if ( (_DWORD)result )
+    {
+      result = (unsigned int)objc_msgSend((id)result, "count") | 0xFFFFFFFF00000000LL;
+      v6 = -1;
+      if ( (_DWORD)result )
+      {
+        v31 = 0;
+        v30 = 0;
+        v29 = 0;
+        v28 = 0;
+        v27 = 0;
+        v26 = 0;
+        v25 = 0;
+        v24 = 0;
+        leaderboardsContent = self->leaderboardsContent;
+        result = (unsigned int)MEMORY[0x6214F4](
+                                 leaderboardsContent,
+                                 "countByEnumeratingWithState:objects:count:",
+                                 &v24,
+                                 v32,
+                                 16)
+               | 0xFFFFFFFF00000000LL;
+        v6 = -1;
+        if ( (_DWORD)result )
+        {
+          v8 = -1;
+          v9 = result;
+          v10 = *v26;
+LABEL_8:
+          v12 = v8 + 2;
+          v11 = 0;
+          while ( 1 )
+          {
+            if ( *v26 != v10 )
+              objc_enumerationMutation(self->leaderboardsContent);
+            v13 = objc_msgSend(*(id *)(v25 + 4 * v11), "category");
+            if ( (unsigned __int8)objc_msgSend(v13, "isEqualToString:", a3) )
+              break;
+            ++v11;
+            ++v12;
+            if ( v11 >= v9 )
+            {
+              result = (unsigned int)MEMORY[0x6214F4](
+                                       leaderboardsContent,
+                                       "countByEnumeratingWithState:objects:count:",
+                                       &v24,
+                                       v32,
+                                       16)
+                     | 0xFFFFFFFF00000000LL;
+              v6 = -1;
+              v8 = v12 - 2;
+              v9 = result;
+              if ( !(_DWORD)result )
+                goto LABEL_23;
+              goto LABEL_8;
+            }
+          }
+          v6 = -1;
+          HIDWORD(result) = -1;
+          if ( v12 )
+          {
+            result = (unsigned int)MEMORY[0x6217FC](self->leaderboardsScores, "objectAtIndex:", v12 - 1)
+                   | 0xFFFFFFFF00000000LL;
+            v6 = -1;
+            if ( (_DWORD)result )
+            {
+              v14 = (void *)result;
+              v40 = 0;
+              v39 = 0;
+              v38 = 0;
+              v37 = 0;
+              v36 = 0;
+              v35 = 0;
+              v34 = 0;
+              v33 = 0;
+              result = (unsigned int)objc_msgSend(
+                                       (id)result,
+                                       "countByEnumeratingWithState:objects:count:",
+                                       &v33,
+                                       v41,
+                                       16)
+                     | 0xFFFFFFFF00000000LL;
+              v6 = -1;
+              if ( (_DWORD)result )
+              {
+                v15 = result;
+                v23 = -1;
+                v16 = *v35;
+                while ( 2 )
+                {
+                  for ( i = 0; i < v15; ++i )
+                  {
+                    if ( *v35 != v16 )
+                      objc_enumerationMutation(v14);
+                    v18 = *(void **)(v34 + 4 * i);
+                    if ( v18 )
+                    {
+                      v19 = objc_msgSend(v18, "playerID");
+                      v20 = MEMORY[0x622294](&OBJC_CLASS___GKLocalPlayer, "localPlayer");
+                      v21 = MEMORY[0x62229C](v20, "playerID");
+                      if ( (unsigned __int8)objc_msgSend(v19, "isEqualToString:", v21) )
+                      {
+                        v6 = v23 + i + 1;
+                        HIDWORD(result) = v6 >> 31;
+                        goto LABEL_23;
+                      }
+                    }
+                  }
+                  v15 = (unsigned int)objc_msgSend(v14, "countByEnumeratingWithState:objects:count:", &v33, v41, 16);
+                  v23 += i;
+                  v6 = -1;
+                  HIDWORD(result) = -1;
+                  if ( v15 )
+                    continue;
+                  break;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LABEL_23:
+  LODWORD(result) = v6;
+  return result;
+}
+
+------------------------------
+
+7898. -[SexyGameCenter getNumLoadedScores]  (Address: 0x326270)
+伪c代码:
+int __cdecl -[SexyGameCenter getNumLoadedScores](SexyGameCenter *self, SEL a2)
+{
+  int v3; // r1
+  NSMutableArray *leaderboardsScores; // r0
+  id v5; // r0
+
+  v3 = 0;
+  leaderboardsScores = self->leaderboardsScores;
+  if ( leaderboardsScores )
+  {
+    v5 = MEMORY[0x6214F0](leaderboardsScores, "count");
+    v3 = 0;
+    if ( v5 )
+      return (int)MEMORY[0x6214F0](self->leaderboardsScores, "count");
+  }
+  return v3;
+}
+
+------------------------------
+
+7899. -[SexyGameCenter getGKScorePlayerAlias:]  (Address: 0x3262e0)
+伪c代码:
+id __cdecl -[SexyGameCenter getGKScorePlayerAlias:](SexyGameCenter *self, SEL a2, id a3)
+{
+  NSMutableDictionary *leaderboardsPlayersAlias; // r0
+  id v7; // r4
+
+  leaderboardsPlayersAlias = self->leaderboardsPlayersAlias;
+  if ( !leaderboardsPlayersAlias )
+    return &stru_5483C0;
+  if ( !MEMORY[0x621800](leaderboardsPlayersAlias, "count") )
+    return &stru_5483C0;
+  v7 = MEMORY[0x621384](self->leaderboardsPlayersAlias, "objectForKey:", a3);
+  if ( !objc_msgSend(v7, "length") )
+    return &stru_5483C0;
+  return v7;
+}
+
+------------------------------
+
+7900. -[SexyGameCenter getGKScoreVal:::]  (Address: 0x32639c)
+伪c代码:
+signed __int64 __cdecl -[SexyGameCenter getGKScoreVal:::](SexyGameCenter *self, SEL a2, id a3, int a4, int a5)
+{
+  int v7; // r2
+  signed __int64 result; // r0
+  int v9; // r3
+  unsigned int v10; // r8
+  int v11; // r6
+  unsigned int v12; // r11
+  int v13; // r10
+  id v14; // r0
+  void *v15; // r4
+  NSMutableArray *leaderboardsContent; // [sp+Ch] [bp-7Ch]
+  int v18; // [sp+10h] [bp-78h] BYREF
+  int v19; // [sp+14h] [bp-74h]
+  int *v20; // [sp+18h] [bp-70h]
+  int v21; // [sp+1Ch] [bp-6Ch]
+  int v22; // [sp+20h] [bp-68h]
+  int v23; // [sp+24h] [bp-64h]
+  int v24; // [sp+28h] [bp-60h]
+  int v25; // [sp+2Ch] [bp-5Ch]
+  _BYTE v26[88]; // [sp+30h] [bp-58h] BYREF
+
+  v7 = -1;
+  HIDWORD(result) = -1;
+  LODWORD(result) = self->leaderboardsScores;
+  if ( (_DWORD)result )
+  {
+    result = (unsigned int)objc_msgSend((id)result, "count") | 0xFFFFFFFF00000000LL;
+    v7 = -1;
+    if ( (_DWORD)result )
+    {
+      v25 = 0;
+      v24 = 0;
+      v23 = 0;
+      v22 = 0;
+      v21 = 0;
+      v20 = 0;
+      v19 = 0;
+      v18 = 0;
+      leaderboardsContent = self->leaderboardsContent;
+      result = (unsigned int)MEMORY[0x6214F4](
+                               leaderboardsContent,
+                               "countByEnumeratingWithState:objects:count:",
+                               &v18,
+                               v26,
+                               16)
+             | 0xFFFFFFFF00000000LL;
+      v7 = -1;
+      if ( (_DWORD)result )
+      {
+        v9 = -1;
+        v10 = result;
+        v11 = *v20;
+LABEL_7:
+        v13 = v9 + 2;
+        v12 = 0;
+        while ( 1 )
+        {
+          if ( *v20 != v11 )
+            objc_enumerationMutation(self->leaderboardsContent);
+          v14 = objc_msgSend(*(id *)(v19 + 4 * v12), "category");
+          if ( (unsigned __int8)objc_msgSend(v14, "isEqualToString:", a3) )
+            break;
+          ++v12;
+          ++v13;
+          if ( v12 >= v10 )
+          {
+            result = (unsigned int)MEMORY[0x6214F4](
+                                     leaderboardsContent,
+                                     "countByEnumeratingWithState:objects:count:",
+                                     &v18,
+                                     v26,
+                                     16)
+                   | 0xFFFFFFFF00000000LL;
+            v7 = -1;
+            v9 = v13 - 2;
+            v10 = result;
+            if ( !(_DWORD)result )
+              goto LABEL_20;
+            goto LABEL_7;
+          }
+        }
+        v7 = -1;
+        HIDWORD(result) = -1;
+        if ( v13 )
+        {
+          result = (unsigned int)MEMORY[0x6217FC](self->leaderboardsScores, "objectAtIndex:", v13 - 1)
+                 | 0xFFFFFFFF00000000LL;
+          v7 = -1;
+          if ( (_DWORD)result )
+          {
+            v15 = (void *)result;
+            result = (unsigned int)objc_msgSend((id)result, "count") | 0xFFFFFFFF00000000LL;
+            v7 = -1;
+            if ( (unsigned int)result > a4 )
+            {
+              result = (unsigned int)objc_msgSend(v15, "objectAtIndex:", a4) | 0xFFFFFFFF00000000LL;
+              v7 = -1;
+              if ( (_DWORD)result )
+              {
+                if ( a5 == 2 )
+                {
+                  result = (int)objc_msgSend((id)result, "rank");
+                  goto LABEL_19;
+                }
+                v7 = a5;
+                if ( a5 == 5 )
+                {
+                  LODWORD(result) = objc_msgSend((id)result, "value");
+LABEL_19:
+                  v7 = result;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LABEL_20:
+  LODWORD(result) = v7;
+  return result;
+}
+
+------------------------------
+
+7901. -[SexyGameCenter getGKScoreString:::]  (Address: 0x32660c)
+伪c代码:
+id __cdecl -[SexyGameCenter getGKScoreString:::](SexyGameCenter *self, SEL a2, id a3, int a4, int a5)
+{
+  NSMutableArray *leaderboardsScores; // r0
+  id result; // r0
+  id v9; // r0
+  unsigned int v10; // r8
+  int v11; // r6
+  int v12; // r1
+  int v13; // r10
+  unsigned int v14; // r11
+  id v15; // r0
+  id v16; // r0
+  id v17; // r0
+  void *v18; // r4
+  id v19; // r0
+  void *v20; // r4
+  id v21; // r0
+  NSMutableArray *leaderboardsContent; // [sp+Ch] [bp-7Ch]
+  int v24; // [sp+10h] [bp-78h] BYREF
+  int v25; // [sp+14h] [bp-74h]
+  int *v26; // [sp+18h] [bp-70h]
+  int v27; // [sp+1Ch] [bp-6Ch]
+  int v28; // [sp+20h] [bp-68h]
+  int v29; // [sp+24h] [bp-64h]
+  int v30; // [sp+28h] [bp-60h]
+  int v31; // [sp+2Ch] [bp-5Ch]
+  _BYTE v32[88]; // [sp+30h] [bp-58h] BYREF
+
+  leaderboardsScores = self->leaderboardsScores;
+  if ( !leaderboardsScores )
+    return &stru_5483C0;
+  if ( !MEMORY[0x6214F0](leaderboardsScores, "count") )
+    return &stru_5483C0;
+  v31 = 0;
+  v30 = 0;
+  v29 = 0;
+  v28 = 0;
+  v27 = 0;
+  v26 = 0;
+  v25 = 0;
+  v24 = 0;
+  leaderboardsContent = self->leaderboardsContent;
+  v9 = MEMORY[0x6214F4](leaderboardsContent, "countByEnumeratingWithState:objects:count:", &v24, v32, 16);
+  if ( !v9 )
+    return &stru_5483C0;
+  v10 = (unsigned int)v9;
+  v11 = *v26;
+  v12 = -1;
+  while ( 2 )
+  {
+    v13 = v12 + 2;
+    v14 = 0;
+    do
+    {
+      if ( *v26 != v11 )
+        objc_enumerationMutation(self->leaderboardsContent);
+      v15 = objc_msgSend(*(id *)(v25 + 4 * v14), "category");
+      if ( (unsigned __int8)objc_msgSend(v15, "isEqualToString:", a3) )
+      {
+        if ( !v13 )
+          return &stru_5483C0;
+        v17 = MEMORY[0x6217FC](self->leaderboardsScores, "objectAtIndex:", v13 - 1);
+        if ( !v17 )
+          return &stru_5483C0;
+        v18 = v17;
+        if ( (unsigned int)objc_msgSend(v17, "count") <= a4 )
+          return &stru_5483C0;
+        v19 = objc_msgSend(v18, "objectAtIndex:", a4);
+        if ( !v19 )
+          return &stru_5483C0;
+        v20 = v19;
+        objc_msgSend(v19, "value");
+        result = (id)a5;
+        switch ( a5 )
+        {
+          case 0:
+            result = objc_msgSend(v20, "formattedValue");
+            break;
+          case 1:
+            result = objc_msgSend(v20, "category");
+            break;
+          case 3:
+            result = objc_msgSend(v20, "playerID");
+            break;
+          case 4:
+            v21 = objc_msgSend(v20, "playerID");
+            result = -[SexyGameCenter getGKScorePlayerAlias:](self, "getGKScorePlayerAlias:", v21);
+            break;
+          default:
+            return result;
+        }
+        return result;
+      }
+      ++v14;
+      ++v13;
+    }
+    while ( v14 < v10 );
+    v16 = MEMORY[0x6214F4](leaderboardsContent, "countByEnumeratingWithState:objects:count:", &v24, v32, 16);
+    v12 = v13 - 2;
+    v10 = (unsigned int)v16;
+    if ( v16 )
+      continue;
+    break;
+  }
+  return &stru_5483C0;
+}
+
+------------------------------
+
+7902. -[SexyGameCenter getLeaderboardScore::::::]  (Address: 0x326924)
+伪c代码:
+char __cdecl -[SexyGameCenter getLeaderboardScore::::::](
+        SexyGameCenter *self,
+        SEL a2,
+        int a3,
+        int a4,
+        id a5,
+        id a6,
+        id a7,
+        int *a8)
+{
+  NSMutableArray *leaderboardsScores; // r0
+  id v11; // r0
+  void *v12; // r4
+
+  leaderboardsScores = self->leaderboardsScores;
+  if ( leaderboardsScores )
+  {
+    if ( MEMORY[0x6217FC](leaderboardsScores, "objectAtIndex:", a3) )
+    {
+      v11 = MEMORY[0x6217FC](self->leaderboardsScores, "objectAtIndex:", a4);
+      if ( v11 )
+      {
+        v12 = v11;
+        objc_msgSend(v11, "formattedValue");
+        objc_msgSend(v12, "category");
+        objc_msgSend(v12, "playerID");
+      }
+    }
+  }
+  return 0;
+}
+
+------------------------------
+
+7903. -[SexyGameCenter getScoresForLeaderboard:]  (Address: 0x3269d4)
+伪c代码:
+id __cdecl -[SexyGameCenter getScoresForLeaderboard:](SexyGameCenter *self, SEL a2, int a3)
+{
+  void *v3; // r3
+  NSMutableArray *leaderboardsScores; // r0
+
+  v3 = 0;
+  leaderboardsScores = self->leaderboardsScores;
+  if ( leaderboardsScores )
+    return MEMORY[0x6217FC](leaderboardsScores, "objectAtIndex:", a3, 0);
+  return v3;
+}
+
+------------------------------
+
+7904. -[SexyGameCenter mappedPlayerIDToPlayer:error:]  (Address: 0x326a14)
+伪c代码:
+void __cdecl -[SexyGameCenter mappedPlayerIDToPlayer:error:](SexyGameCenter *self, SEL a2, id a3, id a4)
+{
+  id v5; // r5
+  id v6; // r0
+
+  v5 = objc_msgSend(a3, "playerID");
+  v6 = objc_msgSend(a4, "localizedDescription");
+  NSLog(&cfstr_Mapplayeridtop.isa, v5, v6);
+}
+
+------------------------------
+
+7905. -[SexyGameCenter mapPlayerIDtoPlayer:]  (Address: 0x326a68)
+伪c代码:
+void __cdecl -[SexyGameCenter mapPlayerIDtoPlayer:](SexyGameCenter *self, SEL a2, id a3)
+{
+  NSArray *v3; // r0
+  _DWORD v4[10]; // [sp+0h] [bp-28h] BYREF
+
+  v4[0] = _NSConcreteStackBlock;
+  v4[1] = 1107296256;
+  v4[2] = 0;
+  v4[3] = ____SexyGameCenter_mapPlayerIDtoPlayer___block_invoke_1;
+  v4[4] = &unk_535258;
+  v4[5] = self;
+  v4[6] = a3;
+  v3 = MEMORY[0x621380](&OBJC_CLASS___NSArray, "arrayWithObject:");
+  MEMORY[0x6222A0](&OBJC_CLASS___GKPlayer, "loadPlayersForIdentifiers:withCompletionHandler:", v3, v4);
+}
+
+------------------------------
+
+7906. -[SexyGameCenter mapPlayerIDstoPlayersAlias:]  (Address: 0x326b14)
+伪c代码:
+void __cdecl -[SexyGameCenter mapPlayerIDstoPlayersAlias:](SexyGameCenter *self, SEL a2, id a3)
+{
+  _DWORD v3[10]; // [sp+0h] [bp-28h] BYREF
+
+  v3[0] = _NSConcreteStackBlock;
+  v3[1] = 1107296256;
+  v3[2] = 0;
+  v3[3] = ____SexyGameCenter_mapPlayerIDstoPlayersAlias___block_invoke_1;
+  v3[4] = &unk_535240;
+  v3[5] = self;
+  v3[6] = a3;
+  MEMORY[0x6222A0](&OBJC_CLASS___GKPlayer, "loadPlayersForIdentifiers:withCompletionHandler:", a3, v3);
+}
+
+------------------------------
+
+7907. -[SexyGameCenter reloadScoresComplete:theScores:theError:]  (Address: 0x326b98)
+伪c代码:
+void __cdecl -[SexyGameCenter reloadScoresComplete:theScores:theError:](
+        SexyGameCenter *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5)
+{
+  id v5; // r0
+  unsigned int v6; // r5
+  int v7; // r4
+  int v8; // r1
+  unsigned int v9; // r8
+  int v10; // r6
+  id v11; // r0
+  id v12; // r10
+  id v13; // r0
+  NSMutableArray *leaderboardsScores; // r0
+  NSMutableArray *v15; // r5
+  NSMutableArray *v16; // r0
+  NSMutableArray *v17; // r4
+  id v18; // r0
+  NSMutableArray *v19; // r0
+  int v20; // r4
+  id v21; // r0
+  unsigned int v22; // r5
+  int v23; // r6
+  int v24; // r8
+  void *v25; // r10
+  int v26; // r3
+  id v27; // r0
+  int v28; // [sp+4h] [bp-F4h]
+  NSMutableArray *leaderboardsContent; // [sp+8h] [bp-F0h]
+  NSMutableArray *v30; // [sp+8h] [bp-F0h]
+  NSMutableArray *v32; // [sp+Ch] [bp-ECh]
+  char v35[4]; // [sp+18h] [bp-E0h] BYREF
+  int v36; // [sp+1Ch] [bp-DCh]
+  int v37; // [sp+20h] [bp-D8h] BYREF
+  int v38; // [sp+24h] [bp-D4h]
+  int *v39; // [sp+28h] [bp-D0h]
+  int v40; // [sp+2Ch] [bp-CCh]
+  int v41; // [sp+30h] [bp-C8h]
+  int v42; // [sp+34h] [bp-C4h]
+  int v43; // [sp+38h] [bp-C0h]
+  int v44; // [sp+3Ch] [bp-BCh]
+  _BYTE v45[64]; // [sp+40h] [bp-B8h] BYREF
+  int v46; // [sp+80h] [bp-78h] BYREF
+  int v47; // [sp+84h] [bp-74h]
+  int *v48; // [sp+88h] [bp-70h]
+  int v49; // [sp+8Ch] [bp-6Ch]
+  int v50; // [sp+90h] [bp-68h]
+  int v51; // [sp+94h] [bp-64h]
+  int v52; // [sp+98h] [bp-60h]
+  int v53; // [sp+9Ch] [bp-5Ch]
+  _BYTE v54[88]; // [sp+A0h] [bp-58h] BYREF
+
+  if ( !a5 )
+  {
+    if ( a4 )
+    {
+      if ( objc_msgSend(a4, "count") )
+      {
+        v44 = 0;
+        v43 = 0;
+        v42 = 0;
+        v41 = 0;
+        v40 = 0;
+        v39 = 0;
+        v38 = 0;
+        v37 = 0;
+        leaderboardsContent = self->leaderboardsContent;
+        v5 = MEMORY[0x6214F4](leaderboardsContent, "countByEnumeratingWithState:objects:count:", &v37, v45, 16);
+        if ( v5 )
+        {
+          v6 = (unsigned int)v5;
+          v7 = *v39;
+          v8 = -1;
+LABEL_8:
+          v10 = v8 + 2;
+          v9 = 0;
+          while ( 1 )
+          {
+            if ( *v39 != v7 )
+              objc_enumerationMutation(self->leaderboardsContent);
+            v12 = objc_msgSend(*(id *)(v38 + 4 * v9), "category");
+            v13 = objc_msgSend(a3, "category");
+            if ( (unsigned __int8)objc_msgSend(v12, "isEqualToString:", v13) )
+              break;
+            ++v9;
+            ++v10;
+            if ( v9 >= v6 )
+            {
+              v11 = MEMORY[0x6214F4](leaderboardsContent, "countByEnumeratingWithState:objects:count:", &v37, v45, 16);
+              v8 = v10 - 2;
+              v6 = (unsigned int)v11;
+              if ( !v11 )
+                return;
+              goto LABEL_8;
+            }
+          }
+          if ( v10 )
+          {
+            leaderboardsScores = self->leaderboardsScores;
+            if ( leaderboardsScores && (unsigned int)MEMORY[0x6214F0](leaderboardsScores, "count") > v10 - 1 )
+            {
+              v32 = (NSMutableArray *)MEMORY[0x6217FC](self->leaderboardsScores, "objectAtIndex:", v10 - 1);
+            }
+            else
+            {
+              v15 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+              objc_msgSend_stret(v35, (SEL)a3, "range");
+              v16 = MEMORY[0x6212CC](v15, "initWithCapacity:", v36);
+              v32 = MEMORY[0x621FC0](v16, "autorelease");
+              MEMORY[0x622148](self->leaderboardsScores, "insertObject:atIndex:");
+            }
+            if ( v32 && MEMORY[0x6214F0](self->leaderboardsScores, "count") )
+              MEMORY[0x6214E0](v32, "removeAllObjects");
+            v17 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+            v18 = objc_msgSend(a4, "count");
+            v19 = MEMORY[0x6212CC](v17, "initWithCapacity:", v18);
+            v20 = 0;
+            v30 = MEMORY[0x621FC0](v19, "autorelease");
+            v53 = 0;
+            v52 = 0;
+            v51 = 0;
+            v50 = 0;
+            v49 = 0;
+            v48 = 0;
+            v47 = 0;
+            v46 = 0;
+            v21 = objc_msgSend(a4, "countByEnumeratingWithState:objects:count:", &v46, v54, 16);
+            if ( v21 )
+            {
+              v22 = (unsigned int)v21;
+              v28 = *v48;
+              do
+              {
+                v23 = 0;
+                if ( v22 <= 1 )
+                  v22 = 1;
+                do
+                {
+                  if ( *v48 != v28 )
+                    objc_enumerationMutation(a4);
+                  v24 = v20 + v23;
+                  v25 = *(void **)(v47 + 4 * v23);
+                  v26 = v20 + v23++;
+                  MEMORY[0x622148](v32, "insertObject:atIndex:", v25, v26);
+                  v27 = objc_msgSend(v25, "playerID");
+                  MEMORY[0x622148](v30, "insertObject:atIndex:", v27, v24);
+                }
+                while ( v22 != v23 );
+                v20 += v22;
+                v22 = (unsigned int)objc_msgSend(a4, "countByEnumeratingWithState:objects:count:", &v46, v54, 16);
+              }
+              while ( v22 );
+            }
+            -[SexyGameCenter mapPlayerIDstoPlayersAlias:](self, "mapPlayerIDstoPlayersAlias:", v30);
+          }
+        }
+      }
+    }
+  }
+}
+
+------------------------------
+
+7908. -[SexyGameCenter getNumLeaderboards]  (Address: 0x327028)
+伪c代码:
+int __cdecl -[SexyGameCenter getNumLeaderboards](SexyGameCenter *self, SEL a2)
+{
+  NSMutableDictionary *leaderboardsDictionary; // r0
+  int v3; // r1
+
+  leaderboardsDictionary = self->leaderboardsDictionary;
+  v3 = 0;
+  if ( leaderboardsDictionary )
+    return (int)MEMORY[0x621800](leaderboardsDictionary, "count");
+  return v3;
+}
+
+------------------------------
+
+7909. -[SexyGameCenter loadCategoryTitles:]  (Address: 0x327068)
+伪c代码:
+void __cdecl -[SexyGameCenter loadCategoryTitles:](SexyGameCenter *self, SEL a2, id a3)
+{
+  GKLocalPlayer *v5; // r0
+  NSAutoreleasePool *v6; // r0
+  NSAutoreleasePool *v7; // r6
+  _DWORD v8[10]; // [sp+0h] [bp-28h] BYREF
+
+  v5 = MEMORY[0x622294](&OBJC_CLASS___GKLocalPlayer, "localPlayer");
+  if ( MEMORY[0x622298](v5, "isAuthenticated") )
+  {
+    v6 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+    v7 = MEMORY[0x6213D8](v6, "init");
+    v8[0] = _NSConcreteStackBlock;
+    v8[1] = 1107296256;
+    v8[2] = 0;
+    v8[3] = ____SexyGameCenter_loadCategoryTitles___block_invoke_1;
+    v8[4] = &unk_535228;
+    v8[5] = a3;
+    v8[6] = self;
+    MEMORY[0x6222A4](&OBJC_CLASS___GKLeaderboard, "loadCategoriesWithCompletionHandler:", v8);
+    MEMORY[0x6215D0](v7, "release");
+  }
+}
+
+------------------------------
+
+7910. -[SexyGameCenter scoreReported:]  (Address: 0x327168)
+伪c代码:
+void __cdecl -[SexyGameCenter scoreReported:](SexyGameCenter *self, SEL a2, id a3)
+{
+  id v3; // r0
+
+  if ( a3 )
+  {
+    v3 = objc_msgSend(a3, "localizedDescription");
+    NSLog(&cfstr_ScoreReportedF.isa, v3);
+  }
+  else
+  {
+    NSLog(&cfstr_HighScoreRepor.isa, a2);
+  }
+}
+
+------------------------------
+
+7911. -[SexyGameCenter reportScore:forCategory:]  (Address: 0x3271b8)
+伪c代码:
+void __cdecl -[SexyGameCenter reportScore:forCategory:](SexyGameCenter *self, SEL a2, signed __int64 a3, id a4)
+{
+  int v5; // r4
+  int v6; // r5
+  GKLocalPlayer *v7; // r0
+  NSAutoreleasePool *v8; // r0
+  NSAutoreleasePool *v9; // r10
+  GKScore *v10; // r0
+  GKScore *v11; // r0
+  GKScore *v12; // r8
+  _DWORD v13[12]; // [sp+0h] [bp-30h] BYREF
+
+  v5 = HIDWORD(a3);
+  v6 = a3;
+  v7 = MEMORY[0x622294](&OBJC_CLASS___GKLocalPlayer, "localPlayer");
+  if ( MEMORY[0x622298](v7, "isAuthenticated") )
+  {
+    v8 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+    v9 = MEMORY[0x6213D8](v8, "init");
+    v10 = MEMORY[0x6222A8](&OBJC_CLASS___GKScore, "alloc");
+    v11 = MEMORY[0x6222AC](v10, "initWithCategory:", a4);
+    v12 = MEMORY[0x6222B0](v11, "autorelease");
+    MEMORY[0x6222B4](v12, "setValue:", v6, v5);
+    v13[0] = _NSConcreteStackBlock;
+    v13[1] = 1107296256;
+    v13[2] = 0;
+    v13[3] = ____SexyGameCenter_reportScore_forCategory___block_invoke_1;
+    v13[4] = &unk_535210;
+    v13[5] = self;
+    MEMORY[0x6222B8](v12, "reportScoreWithCompletionHandler:", v13);
+    MEMORY[0x6215D0](v9, "release");
+  }
+}
+
+------------------------------
+
+7912. -[SexyGameCenter reloadHighScoresForCategory:]  (Address: 0x32731c)
+伪c代码:
+void __cdecl -[SexyGameCenter reloadHighScoresForCategory:](SexyGameCenter *self, SEL a2, id a3)
+{
+  GKLocalPlayer *v5; // r0
+  GKLeaderboard *v6; // r0
+  GKLeaderboard *v7; // r0
+  GKLeaderboard *v8; // r6
+  id v9; // r4
+  NSMutableArray *v10; // r8
+  NSMutableArray *v11; // r0
+  NSMutableArray *v12; // r0
+  _DWORD v13[2]; // [sp+0h] [bp-38h] BYREF
+  _DWORD v14[12]; // [sp+8h] [bp-30h] BYREF
+
+  v5 = MEMORY[0x622294](&OBJC_CLASS___GKLocalPlayer, "localPlayer");
+  if ( MEMORY[0x622298](v5, "isAuthenticated") )
+  {
+    v6 = MEMORY[0x6222BC](&OBJC_CLASS___GKLeaderboard, "alloc");
+    v7 = MEMORY[0x6222C0](v6, "init");
+    v8 = MEMORY[0x6222C4](v7, "autorelease");
+    MEMORY[0x6222C8](v8, "setCategory:", a3);
+    MEMORY[0x6222CC](v8, "setTimeScope:", 2);
+    MEMORY[0x6222D0](v8, "setRange:", 1, 30);
+    MEMORY[0x6222D4](v8, "setPlayerScope:", 1);
+    v9 = MEMORY[0x6214F0](self->leaderboardsContent, "count");
+    MEMORY[0x622148](self->leaderboardsContent, "insertObject:atIndex:", v8, v9);
+    v10 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+    objc_msgSend_stret(v13, (SEL)v8, "range");
+    v11 = MEMORY[0x6212CC](v10, "initWithCapacity:", v13[1]);
+    v12 = MEMORY[0x621FC0](v11, "autorelease");
+    MEMORY[0x622148](self->leaderboardsScores, "insertObject:atIndex:", v12, v9);
+    v14[0] = _NSConcreteStackBlock;
+    v14[1] = 1107296256;
+    v14[2] = 0;
+    v14[3] = ____SexyGameCenter_reloadHighScoresForCategory___block_invoke_1;
+    v14[4] = &unk_535270;
+    v14[5] = self;
+    v14[6] = v8;
+    MEMORY[0x6222D8](v8, "loadScoresWithCompletionHandler:", v14);
+  }
+}
+
+------------------------------
+
+7913. -[SexyGameCenter launchGameCenter]  (Address: 0x327550)
+伪c代码:
+void __cdecl -[SexyGameCenter launchGameCenter](SexyGameCenter *self, SEL a2)
+{
+  UIApplication *v2; // r4
+  NSURL *v3; // r0
+
+  v2 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  v3 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", CFSTR("gamecenter:"));
+  MEMORY[0x621570](v2, "openURL:", v3);
+}
+
+------------------------------
+
+7914. -[SexyGameCenter resetAchievements]  (Address: 0x3275c0)
+伪c代码:
+void __cdecl -[SexyGameCenter resetAchievements](SexyGameCenter *self, SEL a2)
+{
+  GKLocalPlayer *v2; // r0
+
+  v2 = MEMORY[0x622294](&OBJC_CLASS___GKLocalPlayer, "localPlayer");
+  if ( MEMORY[0x622298](v2, "isAuthenticated") )
+    MEMORY[0x6222DC](&OBJC_CLASS___GKAchievement, "resetAchievementsWithCompletionHandler:", &__block_holder_tmp_4_249);
+}
+
+------------------------------
+
+7915. -[SexyGameCenter isGameCenterAchievementAvailable]  (Address: 0x327628)
+伪c代码:
+char __cdecl -[SexyGameCenter isGameCenterAchievementAvailable](SexyGameCenter *self, SEL a2)
+{
+  NSMutableDictionary *achievementsDictionary; // r0
+  char v3; // r1
+
+  achievementsDictionary = self->achievementsDictionary;
+  v3 = 0;
+  if ( achievementsDictionary )
+    return MEMORY[0x621800](achievementsDictionary, "count") != 0;
+  return v3;
+}
+
+------------------------------
+
+7916. -[SexyGameCenter isGameCenterAchievementAvailable:]  (Address: 0x327670)
+伪c代码:
+char __cdecl -[SexyGameCenter isGameCenterAchievementAvailable:](SexyGameCenter *self, SEL a2, id a3)
+{
+  return MEMORY[0x621384](self->achievementsDictionary, "objectForKey:", a3) != 0;
+}
+
+------------------------------
+
+7917. -[SexyGameCenter getAchievementFromIdentifier:]  (Address: 0x3276a8)
+伪c代码:
+id __cdecl -[SexyGameCenter getAchievementFromIdentifier:](SexyGameCenter *self, SEL a2, id a3)
+{
+  id v5; // r0
+  GKAchievement *v6; // r0
+  GKAchievement *v7; // r0
+  GKAchievement *v8; // r4
+  NSMutableDictionary *achievementsDictionary; // r5
+  NSString *v10; // r0
+  id v11; // r0
+
+  v5 = MEMORY[0x621384](self->achievementsDictionary, "objectForKey:");
+  if ( !v5 )
+  {
+    v6 = MEMORY[0x6222E0](&OBJC_CLASS___GKAchievement, "alloc");
+    v7 = MEMORY[0x6222E4](v6, "initWithIdentifier:", a3);
+    v8 = MEMORY[0x6222E8](v7, "autorelease");
+    achievementsDictionary = self->achievementsDictionary;
+    v10 = MEMORY[0x6222EC](v8, "identifier");
+    MEMORY[0x6213CC](achievementsDictionary, "setObject:forKey:", v8, v10);
+    v5 = v8;
+  }
+  v11 = objc_msgSend(v5, "retain");
+  return objc_msgSend(v11, "autorelease");
+}
+
+------------------------------
+
+7918. -[SexyGameCenter loadAchievements]  (Address: 0x32778c)
+伪c代码:
+void __cdecl -[SexyGameCenter loadAchievements](SexyGameCenter *self, SEL a2)
+{
+  NSAutoreleasePool *v3; // r0
+  NSAutoreleasePool *v4; // r5
+  _DWORD v5[8]; // [sp+0h] [bp-20h] BYREF
+
+  v3 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+  v4 = MEMORY[0x6213D8](v3, "init");
+  v5[0] = _NSConcreteStackBlock;
+  v5[1] = 1107296256;
+  v5[2] = 0;
+  v5[3] = ____SexyGameCenter_loadAchievements__block_invoke_1;
+  v5[4] = &unk_5351F8;
+  v5[5] = self;
+  MEMORY[0x6222F0](&OBJC_CLASS___GKAchievement, "loadAchievementsWithCompletionHandler:", v5);
+  MEMORY[0x6215D0](v4, "release");
+}
+
+------------------------------
+
+7919. -[SexyGameCenter reportAchievementWithIdentifier:]  (Address: 0x327854)
+伪c代码:
+void __cdecl -[SexyGameCenter reportAchievementWithIdentifier:](SexyGameCenter *self, SEL a2, id a3)
+{
+  GKLocalPlayer *v4; // r0
+  GKAchievement *v5; // r0
+  GKAchievement *v6; // r0
+  GKAchievement *v7; // r0
+  GKAchievement *v8; // r4
+
+  v4 = MEMORY[0x622294](&OBJC_CLASS___GKLocalPlayer, "localPlayer");
+  if ( MEMORY[0x622298](v4, "isAuthenticated") )
+  {
+    v5 = MEMORY[0x6222E0](&OBJC_CLASS___GKAchievement, "alloc");
+    v6 = MEMORY[0x6222E4](v5, "initWithIdentifier:", a3);
+    v7 = MEMORY[0x6222E8](v6, "autorelease");
+    if ( v7 )
+    {
+      v8 = v7;
+      MEMORY[0x6222F4](v7, "setPercentComplete:", 0, 1079574528);
+      MEMORY[0x6222F8](v8, "reportAchievementWithCompletionHandler:", &__block_holder_tmp_2_175);
+    }
+  }
+}
+
+------------------------------
+
+7920. -[SexyGameCenter authenticateLocalPlayer:]  (Address: 0x327924)
+伪c代码:
+void __cdecl -[SexyGameCenter authenticateLocalPlayer:](SexyGameCenter *self, SEL a2, id a3)
+{
+  GKLocalPlayer *v3; // r0
+  _DWORD v4[10]; // [sp+0h] [bp-28h] BYREF
+
+  v4[0] = _NSConcreteStackBlock;
+  v4[1] = 1107296256;
+  v4[2] = 0;
+  v4[3] = ____SexyGameCenter_authenticateLocalPlayer___block_invoke_1;
+  v4[4] = &unk_5351E0;
+  v4[5] = a3;
+  v4[6] = self;
+  v3 = MEMORY[0x622294](&OBJC_CLASS___GKLocalPlayer, "localPlayer");
+  MEMORY[0x6222FC](v3, "authenticateWithCompletionHandler:", v4);
+}
+
+------------------------------
+
+7921. -[SexyGameCenter authenticationChanged]  (Address: 0x3279b8)
+伪c代码:
+void __cdecl -[SexyGameCenter authenticationChanged](SexyGameCenter *self, SEL a2)
+{
+  GKLocalPlayer *v2; // r0
+
+  v2 = MEMORY[0x622294](&OBJC_CLASS___GKLocalPlayer, "localPlayer");
+  MEMORY[0x622298](v2, "isAuthenticated");
+}
+
+------------------------------
+
+7922. -[SexyGameCenter registerForAuthenticationNotification]  (Address: 0x3279f0)
+伪c代码:
+void __cdecl -[SexyGameCenter registerForAuthenticationNotification](SexyGameCenter *self, SEL a2)
+{
+  NSNotificationCenter *v3; // r0
+
+  v3 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+    v3,
+    "addObserver:selector:name:object:",
+    self,
+    "authenticationChanged",
+    GKPlayerAuthenticationDidChangeNotificationName,
+    0);
+}
+
+------------------------------
+
+7923. -[SexyGameCenter isAuthenticated]  (Address: 0x327a5c)
+伪c代码:
+char __cdecl -[SexyGameCenter isAuthenticated](SexyGameCenter *self, SEL a2)
+{
+  GKLocalPlayer *v2; // r0
+
+  v2 = MEMORY[0x622294](&OBJC_CLASS___GKLocalPlayer, "localPlayer");
+  return MEMORY[0x622298](v2, "isAuthenticated");
+}
+
+------------------------------
+
+7924. -[SexyGameCenter isGameCenterAvailable]  (Address: 0x327a94)
+伪c代码:
+char __cdecl -[SexyGameCenter isGameCenterAvailable](SexyGameCenter *self, SEL a2)
+{
+  Class v3; // r5
+  UIDevice *v4; // r0
+  NSString *v5; // r0
+  id v6; // r0
+
+  v3 = NSClassFromString(&cfstr_Gklocalplayer.isa);
+  if ( self->GC_OS_VERSION_SUPPORTED < 0 )
+  {
+    v4 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+    v5 = -[GADMAdNetworkConnector credentials](v4, "systemVersion");
+    self->GC_OS_VERSION_SUPPORTED = -[GADMAdNetworkConnector userLocationDescription](
+                                      v5,
+                                      "compare:options:",
+                                      CFSTR("4.1"),
+                                      64) != NSOrderedAscending;
+  }
+  v6 = +[SexyDevice getDeviceModel](&OBJC_CLASS___SexyDevice, "getDeviceModel");
+  return v3 && (unsigned int)v6 >= 3 && self->GC_OS_VERSION_SUPPORTED != 0;
+}
+
+------------------------------
+
+7925. -[SexyGameCenter dealloc]  (Address: 0x327b88)
+伪c代码:
+void __cdecl -[SexyGameCenter dealloc](SexyGameCenter *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621358](self->achievementsDictionary, "release");
+  MEMORY[0x621358](self->leaderboardsDictionary, "release");
+  MEMORY[0x6212D4](self->leaderboardsContent, "release");
+  MEMORY[0x6212D4](self->leaderboardsScores, "release");
+  MEMORY[0x621358](self->leaderboardsPlayersAlias, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___SexyGameCenter;
+  -[SexyGameCenter dealloc](&v3, "dealloc");
+}
+
+------------------------------
+

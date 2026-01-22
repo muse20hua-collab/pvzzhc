@@ -1,0 +1,23 @@
+
+10204. __ZN4Sexy15ISaveGameDriver20CreateSaveGameDriverEv  (Address: 0x402ccc)
+伪c代码:
+_DWORD *__fastcall Sexy::ISaveGameDriver::CreateSaveGameDriver(Sexy::ISaveGameDriver *this)
+{
+  _DWORD *result; // r0
+
+  result = (_DWORD *)operator new(4u);
+  *result = off_546C48;
+  return result;
+}
+
+
+10238. __GLOBAL__I__ZN4Sexy15ISaveGameDriver20CreateSaveGameDriverEv  (Address: 0x404648)
+伪c代码:
+int `global constructor keyed to'Sexy::ISaveGameDriver::CreateSaveGameDriver()
+{
+  std::string::string((std::string *)&Sexy::FilesystemSaveGameContext::mEmptyString);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_0_88, 0, (void *)&_mh_execute_header);
+  std::wstring::basic_string(&Sexy::FilesystemSaveGameContext::mEmptySexyString);
+  return __cxa_atexit((void (__fastcall *)(void *))__tcf_1_85, 0, (void *)&_mh_execute_header);
+}
+

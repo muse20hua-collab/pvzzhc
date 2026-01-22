@@ -1,0 +1,3010 @@
+
+1186. __ZThn160_N11AwardScreen11ButtonPressEi  (Address: 0x62680)
+伪c代码:
+int __fastcall `non-virtual thunk to'AwardScreen::ButtonPress(AwardScreen *this, int a2)
+{
+  return (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 7) + 216))(*((_DWORD *)this + 7), Sexy::SOUND_TAP);
+}
+
+
+1187. __ZN11AwardScreen11ButtonPressEi  (Address: 0x626ac)
+伪c代码:
+int __fastcall AwardScreen::ButtonPress(AwardScreen *this, int a2)
+{
+  return (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 47) + 216))(*((_DWORD *)this + 47), Sexy::SOUND_TAP);
+}
+
+
+1214. __ZN11AwardScreen12CreateWidgetEii  (Address: 0x62a84)
+伪c代码:
+void __fastcall AwardScreen::CreateWidget(AwardScreen *this, int a2, int a3)
+{
+  int v3; // r6
+  int v4; // r8
+  int Height; // r0
+  int v6; // r4
+  Sexy::ScrollWidget *v7; // r5
+  int v8; // [sp+4h] [bp-ACh]
+  Sexy::Widget *v11; // [sp+10h] [bp-A0h]
+  Sexy::Widget *v12; // [sp+10h] [bp-A0h]
+
+  v11 = (Sexy::Widget *)operator new(0x98u);
+  Sexy::Widget::Widget(v11);
+  *((_DWORD *)this + 50) = v11;
+  v8 = Sexy::AwardScreen_ScrollWidget_Rect;
+  v12 = (Sexy::Widget *)dword_591BBC;
+  v3 = Sexy::AwardScreen_ScrollBar_Dimensions;
+  v4 = dword_591BB4;
+  Height = Sexy::Image::GetHeight((Sexy::Image *)Sexy::IMAGE_ALMANAC_PLANTS_TOPGRADIENT);
+  v6 = dword_591BC0;
+  (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD, int, int))(**((_DWORD **)this + 50) + 184))(
+    *((_DWORD *)this + 50),
+    0,
+    0,
+    dword_591BC0,
+    a3 * a2 + 2 * Height);
+  v7 = (Sexy::ScrollWidget *)operator new(0x15Cu);
+  Sexy::ScrollWidget::ScrollWidget(v7);
+  *((_DWORD *)this + 51) = v7;
+  Sexy::ScrollWidget::SetScrollMode(v7, 2);
+  (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 51) + 16))(
+    *((_DWORD *)this + 51),
+    *((_DWORD *)this + 50));
+  (*(void (__fastcall **)(_DWORD, int, Sexy::Widget *, int, int))(**((_DWORD **)this + 51) + 184))(
+    *((_DWORD *)this + 51),
+    v8,
+    v12,
+    v6 + v3,
+    v4);
+  (*(void (__fastcall **)(AwardScreen *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 51));
+}
+
+
+1215. __ZN11AwardScreen9MouseDownEiii  (Address: 0x62ca8)
+伪c代码:
+GameButton **__fastcall AwardScreen::MouseDown(GameButton **this, int a2, int a3, int a4)
+{
+  GameButton **v4; // r4
+
+  if ( a4 == 1 )
+  {
+    v4 = this;
+    GameButton::Update(this[42]);
+    GameButton::Update(v4[43]);
+    GameButton::Update(v4[44]);
+    if ( GameButton::IsMouseOver(v4[42]) )
+      (*(void (__fastcall **)(GameButton *, int))(*(_DWORD *)v4[47] + 216))(v4[47], Sexy::SOUND_TAP);
+    if ( GameButton::IsMouseOver(v4[43]) )
+      (*(void (__fastcall **)(GameButton *, int))(*(_DWORD *)v4[47] + 216))(v4[47], Sexy::SOUND_TAP);
+    if ( GameButton::IsMouseOver(v4[44]) )
+      (*(void (__fastcall **)(GameButton *, int))(*(_DWORD *)v4[47] + 216))(v4[47], Sexy::SOUND_TAP);
+    this = (GameButton **)v4[45];
+    if ( this )
+    {
+      GameButton::Update((GameButton *)this);
+      this = (GameButton **)GameButton::IsMouseOver(v4[45]);
+      if ( this )
+        return (GameButton **)(*(int (__fastcall **)(GameButton *, int))(*(_DWORD *)v4[47] + 216))(
+                                v4[47],
+                                Sexy::SOUND_TAP);
+    }
+  }
+  return this;
+}
+
+
+1216. __ZThn156_N11AwardScreen13BackFromStoreEv  (Address: 0x62da8)
+伪c代码:
+int __fastcall `non-virtual thunk to'AwardScreen::BackFromStore(AwardScreen *this)
+{
+  _DWORD *v1; // r1
+  int v3; // r2
+  _DWORD *v4; // r2
+  int v5; // t1
+
+  v1 = (_DWORD *)*((_DWORD *)this + 8);
+  v3 = v1[484];
+  if ( v3 )
+  {
+    v5 = *(_DWORD *)(v3 + 15172);
+    v4 = (_DWORD *)(v3 + 15172);
+    if ( v5 == 1 )
+    {
+      *v4 = 3;
+      LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 8));
+      v1 = (_DWORD *)*((_DWORD *)this + 8);
+    }
+  }
+  (*(void (__fastcall **)(_DWORD *, int))(*v1 + 316))(v1, 4);
+  LawnApp::KillAwardScreen(*((LawnApp **)this + 8));
+  return LawnApp::PreNewGame(*((_DWORD *)this + 8), 0, 0);
+}
+
+
+1217. __ZN11AwardScreen13BackFromStoreEv  (Address: 0x62e18)
+伪c代码:
+int __fastcall AwardScreen::BackFromStore(AwardScreen *this)
+{
+  _DWORD *v1; // r1
+  int v3; // r2
+  _DWORD *v4; // r2
+  int v5; // t1
+
+  v1 = (_DWORD *)*((_DWORD *)this + 47);
+  v3 = v1[484];
+  if ( v3 )
+  {
+    v5 = *(_DWORD *)(v3 + 15172);
+    v4 = (_DWORD *)(v3 + 15172);
+    if ( v5 == 1 )
+    {
+      *v4 = 3;
+      LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 47));
+      v1 = (_DWORD *)*((_DWORD *)this + 47);
+    }
+  }
+  (*(void (__fastcall **)(_DWORD *, int))(*v1 + 316))(v1, 4);
+  LawnApp::KillAwardScreen(*((LawnApp **)this + 47));
+  return LawnApp::PreNewGame(*((_DWORD *)this + 47), 0, 0);
+}
+
+
+1218. __ZThn152_N11AwardScreen15BackFromAlmanacEv  (Address: 0x62e88)
+伪c代码:
+int __fastcall `non-virtual thunk to'AwardScreen::BackFromAlmanac(LawnApp **this)
+{
+  LawnApp::KillAwardScreen(this[9]);
+  LawnApp::PreNewGame(this[9], 0, 0);
+  return Sexy::SexyAppBase::CleanSharedImages(this[9]);
+}
+
+
+1219. __ZN11AwardScreen15BackFromAlmanacEv  (Address: 0x62eb8)
+伪c代码:
+int __fastcall AwardScreen::BackFromAlmanac(LawnApp **this)
+{
+  LawnApp::KillAwardScreen(this[47]);
+  LawnApp::PreNewGame(this[47], 0, 0);
+  return Sexy::SexyAppBase::CleanSharedImages(this[47]);
+}
+
+
+1220. __ZN11AwardScreen18StartButtonPressedEv  (Address: 0x62ee8)
+伪c代码:
+int __fastcall AwardScreen::StartButtonPressed(AwardScreen *this)
+{
+  int result; // r0
+  int v3; // r1
+  LawnApp *v4; // r0
+  int IsQuickPlayMode; // r0
+  LawnApp *v6; // r2
+  int IsSurvivalMode; // r0
+  int IsPuzzleMode; // r0
+  int IsAdventureMode; // r0
+  bool v10; // zf
+  int Level; // r0
+  int v12; // r5
+  StoreScreen *v13; // r0
+  int v14; // r1
+  int v15; // r5
+  StoreScreen *v16; // r0
+  StoreScreen *v17; // r6
+  LawnApp *v18; // r0
+  int v19; // r0
+  StoreScreen *v20; // r0
+  int v21; // r1
+  StoreScreen *v22; // r4
+
+  result = (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 47) + 296))(*((_DWORD *)this + 47), 4);
+  if ( result )
+    return result;
+  v3 = *((_DWORD *)this + 49);
+  if ( v3 == 1 )
+  {
+    LawnApp::KillAwardScreen(*((LawnApp **)this + 47));
+    return LawnApp::ShowCreditScreen(*((LawnApp **)this + 47));
+  }
+  v4 = (LawnApp *)*((_DWORD *)this + 47);
+  if ( v3 == 2 )
+  {
+    LawnApp::KillAwardScreen(v4);
+    return LawnApp::ShowGameSelector(*((LawnApp **)this + 47));
+  }
+  IsAdventureMode = LawnApp::IsAdventureMode(v4);
+  v10 = IsAdventureMode == 0;
+  if ( !IsAdventureMode )
+    v10 = *((_DWORD *)this + 49) == 0;
+  if ( !v10 )
+  {
+    Level = PlayerInfo::GetLevel(*(PlayerInfo **)(*((_DWORD *)this + 47) + 1936), 1);
+    v12 = Level;
+    if ( Level <= 24 )
+    {
+      if ( Level == 15 )
+        return LawnApp::DoAlmanacDialog(*((_DWORD *)this + 47), -1, -1, (char *)this + 152, 0);
+      goto LABEL_27;
+    }
+    switch ( Level )
+    {
+      case 25:
+        v15 = *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 47) + 1936) + 15184);
+        v16 = (StoreScreen *)((int (*)(void))LawnApp::ShowStoreScreen)();
+        v17 = v16;
+        if ( v15 != 27 )
+          return StoreScreen::SetupForIntro(v16, 2100, 0);
+        StoreScreen::SetupForIntro(v16, 301, 0);
+        result = StoreScreen::SetTutorialState(v17, 0);
+        *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 47) + 1936) + 15172) = 1;
+        return result;
+      case 35:
+        v13 = (StoreScreen *)LawnApp::ShowStoreScreen(*((_DWORD *)this + 47), (char *)this + 156, 0);
+        v14 = 601;
+        break;
+      case 42:
+        v13 = (StoreScreen *)LawnApp::ShowStoreScreen(*((_DWORD *)this + 47), (char *)this + 156, 0);
+        v14 = 3100;
+        break;
+      default:
+LABEL_27:
+        v18 = (LawnApp *)*((_DWORD *)this + 47);
+        if ( v12 == 45 )
+        {
+          LawnApp::KillAwardScreen(v18);
+          LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 47));
+          LawnApp::PreNewGame(*((_DWORD *)this + 47), 43, 0);
+          return ZenGarden::SetupForZenTutorial(*(ZenGarden **)(*((_DWORD *)this + 47) + 1920), 0);
+        }
+        else if ( LawnApp::IsAdventureMode(v18)
+               && !LawnApp::HasFinishedAdventure(*((LawnApp **)this + 47))
+               && (v19 = *((_DWORD *)this + 47), *(_DWORD *)(*(_DWORD *)(v19 + 1936) + 15172) == 1) )
+        {
+          v20 = (StoreScreen *)LawnApp::ShowStoreScreen(v19, (char *)this + 156, 0);
+          v21 = 301;
+          v22 = v20;
+          if ( v12 > 25 )
+            v21 = 305;
+          StoreScreen::SetupForIntro(v20, v21, 0);
+          return StoreScreen::SetTutorialState(v22, 0);
+        }
+        else
+        {
+          LawnApp::KillAwardScreen(*((LawnApp **)this + 47));
+          return LawnApp::PreNewGame(*((_DWORD *)this + 47), 0, 0);
+        }
+    }
+    return StoreScreen::SetupForIntro(v13, v14, 0);
+  }
+  LawnApp::KillAwardScreen(*((LawnApp **)this + 47));
+  IsQuickPlayMode = LawnApp::IsQuickPlayMode(*((LawnApp **)this + 47));
+  v6 = (LawnApp *)*((_DWORD *)this + 47);
+  if ( IsQuickPlayMode )
+    return LawnApp::ShowGameSelectorQuickPlay(v6, 0);
+  IsSurvivalMode = LawnApp::IsSurvivalMode(*((LawnApp **)this + 47));
+  v6 = (LawnApp *)*((_DWORD *)this + 47);
+  if ( IsSurvivalMode )
+    return LawnApp::ShowGameSelectorQuickPlay(v6, 0);
+  IsPuzzleMode = LawnApp::IsPuzzleMode(*((LawnApp **)this + 47));
+  v6 = (LawnApp *)*((_DWORD *)this + 47);
+  if ( IsPuzzleMode )
+    return LawnApp::ShowGameSelectorQuickPlay(v6, 0);
+  result = LawnApp::IsChallengeMode(*((LawnApp **)this + 47));
+  if ( result )
+    return LawnApp::ShowGameSelectorQuickPlay(*((LawnApp **)this + 47), 0);
+  return result;
+}
+
+
+1221. __ZThn160_N11AwardScreen13ButtonDepressEi  (Address: 0x631c8)
+伪c代码:
+int __fastcall `non-virtual thunk to'AwardScreen::ButtonDepress(AwardScreen *this, int a2)
+{
+  return AwardScreen::StartButtonPressed((AwardScreen *)((char *)this - 160));
+}
+
+
+1222. __ZN11AwardScreen13ButtonDepressEi  (Address: 0x631dc)
+伪c代码:
+int __fastcall AwardScreen::ButtonDepress(AwardScreen *this, int a2)
+{
+  return AwardScreen::StartButtonPressed(this);
+}
+
+
+1223. __ZN11AwardScreen27AchievementsContinuePressedEv  (Address: 0x631ec)
+伪c代码:
+int __fastcall AwardScreen::AchievementsContinuePressed(LawnApp **this)
+{
+  LawnApp *v3; // r0
+  int IsQuickPlayMode; // r0
+  LawnApp *v5; // r2
+  LawnApp *v6; // r0
+  int IsSurvivalMode; // r0
+  int IsPuzzleMode; // r0
+  int IsChallengeMode; // r0
+  LawnApp *v10; // r4
+  char v11; // r5
+  int Level; // r6
+  StoreScreen *v13; // r0
+  int v14; // r1
+  StoreScreen *v15; // r4
+
+  if ( *((_BYTE *)this + 225) )
+  {
+    LawnApp::KillAwardScreen(this[47]);
+    return LawnApp::DoBackToMain(this[47], 0);
+  }
+  if ( this[49] == (LawnApp *)3 )
+  {
+    LawnApp::KillAwardScreen(this[47]);
+    if ( LawnApp::HasBeatenChallengeOnce(this[47], *((_DWORD *)this[47] + 472)) )
+    {
+      v3 = this[47];
+      return LawnApp::ShowAwardScreen(v3);
+    }
+    IsQuickPlayMode = LawnApp::IsQuickPlayMode(this[47]);
+    v5 = this[47];
+    if ( IsQuickPlayMode
+      || (IsSurvivalMode = LawnApp::IsSurvivalMode(this[47]), v5 = this[47], IsSurvivalMode)
+      || (IsPuzzleMode = LawnApp::IsPuzzleMode(this[47]), v5 = this[47], IsPuzzleMode) )
+    {
+      v6 = v5;
+    }
+    else
+    {
+      IsChallengeMode = LawnApp::IsChallengeMode(this[47]);
+      v10 = this[47];
+      if ( !IsChallengeMode )
+        return LawnApp::PreNewGame(v10, 0, 0);
+      v6 = v10;
+    }
+    return LawnApp::ShowGameSelectorQuickPlay(v6, 0);
+  }
+  *((_BYTE *)this[42] + 225) = *((_BYTE *)this + 184) == 0;
+  *((_BYTE *)this[42] + 26) = *((_BYTE *)this + 184) == 0;
+  *((_BYTE *)this[43] + 225) = *((_BYTE *)this + 185) == 0;
+  *((_BYTE *)this[43] + 26) = *((_BYTE *)this + 185) == 0;
+  *((_BYTE *)this[44] + 26) = 1;
+  *((_BYTE *)this[44] + 225) = 1;
+  v11 = *((_BYTE *)this + 224);
+  *((_BYTE *)this + 224) = 0;
+  Level = PlayerInfo::GetLevel(*((PlayerInfo **)this[47] + 484), 0);
+  if ( !LawnApp::IsAdventureMode(this[47]) )
+  {
+    LawnApp::KillAwardScreen(this[47]);
+    if ( *(_DWORD *)(*((_DWORD *)this[47] + 484) + 4 * LawnApp::GetCurrentChallengeIndex(this[47]) + 56) == 1 )
+    {
+      v3 = this[47];
+      return LawnApp::ShowAwardScreen(v3);
+    }
+    v6 = this[47];
+    return LawnApp::ShowGameSelectorQuickPlay(v6, 0);
+  }
+  if ( !LawnApp::HasFinishedAdventure(this[47]) && *(_DWORD *)(*((_DWORD *)this[47] + 484) + 15172) == 1 )
+  {
+    v13 = (StoreScreen *)LawnApp::ShowStoreScreen(this[47], this + 39, 0);
+    v14 = 301;
+    v15 = v13;
+    if ( Level > 25 )
+      v14 = 305;
+    StoreScreen::SetupForIntro(v13, v14, 0);
+    return StoreScreen::SetTutorialState(v15, 0);
+  }
+  else
+  {
+    LawnApp::KillAwardScreen(this[47]);
+    if ( Level == 1 )
+    {
+      if ( LawnApp::HasFinishedAdventure(this[47]) )
+      {
+        *((_BYTE *)this + 226) = 1;
+        LawnApp::ShowAwardScreen(this[47]);
+        *((_BYTE *)this[41] + 253) = 0;
+        *((_BYTE *)this[41] + 78) = 0;
+        return (*((int (__fastcall **)(LawnApp **, _DWORD, _DWORD, _DWORD, _DWORD))*this + 46))(
+                 this,
+                 0,
+                 0,
+                 *((_DWORD *)this[47] + 27),
+                 *((_DWORD *)this[47] + 28));
+      }
+    }
+    else if ( Level == 45 && !LawnApp::HasFinishedAdventure(this[47]) )
+    {
+      LawnApp::WriteCurrentUserConfig(this[47]);
+      LawnApp::PreNewGame(this[47], 43, 0);
+      return ZenGarden::SetupForZenTutorial(*((ZenGarden **)this[47] + 480), 0);
+    }
+    v3 = this[47];
+    if ( v11 )
+      return LawnApp::ShowAwardScreen(v3);
+    return LawnApp::PreNewGame(v3, *((_DWORD *)v3 + 472), 0);
+  }
+}
+
+
+1224. __ZN11AwardScreen7MouseUpEiii  (Address: 0x6352c)
+伪c代码:
+GameButton **__fastcall AwardScreen::MouseUp(GameButton **this, int a2, int a3, int a4)
+{
+  GameButton **v4; // r4
+  int v5; // r2
+  int v6; // r1
+
+  if ( a4 == 1 )
+  {
+    v4 = this;
+    if ( GameButton::IsMouseOver(this[42]) )
+      AwardScreen::StartButtonPressed((AwardScreen *)v4);
+    if ( GameButton::IsMouseOver(v4[44]) )
+      AwardScreen::AchievementsContinuePressed(v4);
+    if ( GameButton::IsMouseOver(v4[43]) )
+    {
+      LawnApp::KillAwardScreen(v4[47]);
+      LawnApp::ShowGameSelector(v4[47]);
+    }
+    this = (GameButton **)v4[45];
+    if ( this )
+    {
+      this = (GameButton **)GameButton::IsMouseOver((GameButton *)this);
+      if ( this )
+      {
+        if ( *((_BYTE *)v4 + 224) )
+        {
+          v5 = (v4[54] - v4[53]) / 24;
+          v6 = 3;
+        }
+        else
+        {
+          v6 = 2;
+          v5 = 1;
+        }
+        return (GameButton **)LawnApp::setWeiboShareType(v4[47], v6, v5);
+      }
+    }
+  }
+  return this;
+}
+
+
+1225. __ZN11AwardScreen7KeyCharEw  (Address: 0x635e4)
+伪c代码:
+AwardScreen *__fastcall AwardScreen::KeyChar(AwardScreen *this, int a2)
+{
+  AwardScreen *v3; // r5
+  bool v4; // zf
+
+  v3 = this;
+  if ( a2 <= 26 )
+  {
+    if ( a2 != 13 )
+      return this;
+    goto LABEL_3;
+  }
+  if ( a2 <= 47 )
+  {
+    v4 = a2 == 27;
+    if ( a2 != 27 )
+      v4 = a2 == 32;
+    if ( !v4 )
+    {
+      if ( a2 != 36 )
+        return this;
+      goto LABEL_11;
+    }
+LABEL_3:
+    this = (AwardScreen *)AwardScreen::StartButtonPressed(this);
+    if ( a2 != 36 )
+      goto LABEL_4;
+LABEL_11:
+    PlayerInfo::AddCoins(*(PlayerInfo **)(*((_DWORD *)v3 + 47) + 1936), 100, 0);
+    return (AwardScreen *)(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)v3 + 47) + 216))(
+                            *((_DWORD *)v3 + 47),
+                            Sexy::SOUND_BUTTONCLICK);
+  }
+LABEL_4:
+  if ( a2 == 48 )
+  {
+    PlayerInfo::AddCoins(*(PlayerInfo **)(*((_DWORD *)v3 + 47) + 1936), 50000, 0);
+    return (AwardScreen *)(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)v3 + 47) + 216))(
+                            *((_DWORD *)v3 + 47),
+                            Sexy::SOUND_BUTTONCLICK);
+  }
+  return this;
+}
+
+
+1226. __ZN11AwardScreen18RemovedFromManagerEPN4Sexy13WidgetManagerE  (Address: 0x636a8)
+伪c代码:
+int __fastcall AwardScreen::RemovedFromManager(AwardScreen *this, WidgetManager *a2)
+{
+  return Sexy::WidgetContainer::RemovedFromManager(this, a2);
+}
+
+
+1227. __ZN11AwardScreen14AddedToManagerEPN4Sexy13WidgetManagerE  (Address: 0x636b8)
+伪c代码:
+int __fastcall AwardScreen::AddedToManager(AwardScreen *this, WidgetManager *a2)
+{
+  return Sexy::WidgetContainer::AddedToManager(this, a2);
+}
+
+
+1228. __ZN11AwardScreen6UpdateEv  (Address: 0x636c8)
+伪c代码:
+int __fastcall AwardScreen::Update(GameButton **this)
+{
+  int v2; // r2
+  GameButton *v3; // r5
+  GameButton *v4; // r0
+  unsigned int v5; // r0
+  int result; // r0
+  GameButton *v7; // r0
+  unsigned int v8; // r6
+  int i; // r8
+  int v10; // r0
+  char *v11; // r5
+  float v12; // t1
+  int v13; // r11
+
+  Sexy::Widget::Update((Sexy::Widget *)this);
+  if ( *((_BYTE *)this + 224) )
+  {
+    v2 = (int)this[52] + 1;
+    this[52] = (GameButton *)v2;
+    v3 = this[53];
+    v4 = this[54];
+    if ( v4 == v3 )
+    {
+      v5 = (v4 - v3) / 24;
+    }
+    else
+    {
+      v8 = 0;
+      for ( i = 12; ; i += 24 )
+      {
+        v10 = *(_DWORD *)((char *)v3 + i - 8);
+        if ( v2 >= v10 )
+        {
+          v12 = *(float *)((char *)v3 + i);
+          v11 = (char *)v3 + i;
+          v13 = *((_DWORD *)v11 + 2);
+          *((_DWORD *)v11 + 2) = TodAnimateCurve(v10, *((_DWORD *)v11 - 1), v2, *((_DWORD *)v11 + 1), v12, 4);
+          if ( v13 != LODWORD(v12) && *(_DWORD *)((char *)this[53] + i + 8) == *(_DWORD *)((char *)this[53] + i) )
+            (*(void (__fastcall **)(GameButton *, int))(*(_DWORD *)this[47] + 216))(this[47], Sexy::SOUND_ACHIEVEMENT);
+        }
+        v3 = this[53];
+        ++v8;
+        v5 = (this[54] - v3) / 24;
+        if ( v8 >= v5 )
+          break;
+        v2 = (int)this[52];
+      }
+    }
+    if ( *((_DWORD *)v3 + 6 * v5 - 1) == *((_DWORD *)v3 + 6 * v5 - 3) )
+    {
+      *((_BYTE *)this[44] + 225) = 0;
+      *((_BYTE *)this[44] + 26) = 0;
+      *((_BYTE *)this[45] + 225) = 0;
+      *((_BYTE *)this[45] + 26) = 0;
+    }
+  }
+  result = (*(int (__fastcall **)(GameButton *))(*(_DWORD *)this[47] + 324))(this[47]);
+  if ( result <= 0 )
+  {
+    GameButton::Update(this[42]);
+    GameButton::Update(this[43]);
+    GameButton::Update(this[44]);
+    v7 = this[45];
+    if ( v7 )
+      GameButton::Update(v7);
+    result = (int)this[48];
+    if ( result >= 1 )
+      this[48] = (GameButton *)--result;
+  }
+  return result;
+}
+
+
+1229. __ZN11AwardScreen24DrawTomeAchievementsMistEPN4Sexy8GraphicsE  (Address: 0x63878)
+伪c代码:
+int __fastcall AwardScreen::DrawTomeAchievementsMist(AwardScreen *this, Sexy::Graphics *a2)
+{
+  int32x2_t v2; // d0
+  float32x2_t v4; // d0
+  __int32 v5; // r0
+  int v6; // r9
+  int v7; // r10
+  int v8; // r6
+  int v9; // lr
+  int v10; // r6
+  int v11; // r8
+  int result; // r0
+  int v13; // [sp+0h] [bp-60h]
+  int v14; // [sp+0h] [bp-60h]
+  int v15; // [sp+0h] [bp-60h]
+  int v16; // [sp+0h] [bp-60h]
+  int v17; // [sp+0h] [bp-60h]
+  int v18; // [sp+4h] [bp-5Ch]
+  int v19; // [sp+4h] [bp-5Ch]
+  int v20; // [sp+4h] [bp-5Ch]
+  int v21; // [sp+4h] [bp-5Ch]
+  int v22; // [sp+4h] [bp-5Ch]
+  int v23; // [sp+8h] [bp-58h]
+  int v24; // [sp+8h] [bp-58h]
+  int v25; // [sp+8h] [bp-58h]
+  int v26; // [sp+8h] [bp-58h]
+  int v27; // [sp+8h] [bp-58h]
+  int v28; // [sp+Ch] [bp-54h]
+  int v29; // [sp+Ch] [bp-54h]
+  int v30; // [sp+Ch] [bp-54h]
+  int v31; // [sp+Ch] [bp-54h]
+  int v32; // [sp+Ch] [bp-54h]
+  int v33; // [sp+10h] [bp-50h] BYREF
+  int v34; // [sp+14h] [bp-4Ch]
+  int Width; // [sp+18h] [bp-48h]
+  int Height; // [sp+1Ch] [bp-44h]
+  _DWORD v37[2]; // [sp+20h] [bp-40h] BYREF
+  int v38; // [sp+28h] [bp-38h]
+  int v39; // [sp+2Ch] [bp-34h]
+  _DWORD v40[2]; // [sp+30h] [bp-30h] BYREF
+  int v41; // [sp+38h] [bp-28h]
+  int v42; // [sp+3Ch] [bp-24h]
+
+  v2.i32[0] = Sexy::Image::GetWidth((Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_FRAME_MIST);
+  v4 = vcvt_f32_s32(v2);
+  v40[0] = Sexy::AchievementsFrameMistLRect;
+  v40[1] = dword_591794;
+  v41 = dword_591798;
+  v42 = dword_59179C;
+  v37[0] = Sexy::AchievementsFrameMistRRect;
+  v37[1] = dword_5917A4;
+  v38 = dword_5917A8;
+  v39 = dword_5917AC;
+  v33 = 0;
+  v34 = 0;
+  Width = Sexy::Image::GetWidth((Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_FRAME_MIST);
+  Height = Sexy::Image::GetHeight((Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_FRAME_MIST);
+  v5 = (dword_5DAD4C + 2) % vcvt_s32_f32(vadd_f32(v4, v4)).i32[0];
+  dword_5DAD4C = v5;
+  v13 = *((_DWORD *)a2 + 8);
+  v28 = *((_DWORD *)a2 + 9);
+  v23 = *((_DWORD *)a2 + 10);
+  v18 = *((_DWORD *)a2 + 11);
+  v6 = dword_591794;
+  v7 = dword_591798;
+  v8 = dword_59179C;
+  *((_DWORD *)a2 + 8) = Sexy::AchievementsFrameMistLRect;
+  *((_DWORD *)a2 + 9) = v6;
+  *((_DWORD *)a2 + 10) = v7;
+  *((_DWORD *)a2 + 11) = v8;
+  v40[0] -= v5;
+  Sexy::Graphics::DrawImage(a2, Sexy::IMAGE_ACHIEVEMENTS_FRAME_MIST, v40, &v33, v13, v18, v23, v28, v33, v34);
+  v40[0] += v41;
+  Sexy::Graphics::DrawImage(a2, Sexy::IMAGE_ACHIEVEMENTS_FRAME_MIST, v40, &v33, v14, v19, v24, v29, v33, v34);
+  v9 = dword_5917A4;
+  v10 = dword_5917A8;
+  v11 = dword_5917AC;
+  *((_DWORD *)a2 + 8) = Sexy::AchievementsFrameMistRRect;
+  *((_DWORD *)a2 + 9) = v9;
+  *((_DWORD *)a2 + 10) = v10;
+  *((_DWORD *)a2 + 11) = v11;
+  v37[0] -= dword_5DAD4C;
+  Sexy::Graphics::DrawImage(a2, Sexy::IMAGE_ACHIEVEMENTS_FRAME_MIST, v37, &v33, v15, v20, v25, v30, v33, v34);
+  v37[0] += v38;
+  result = Sexy::Graphics::DrawImage(a2, Sexy::IMAGE_ACHIEVEMENTS_FRAME_MIST, v37, &v33, v16, v21, v26, v31, v33, v34);
+  *((_DWORD *)a2 + 8) = v17;
+  *((_DWORD *)a2 + 9) = v32;
+  *((_DWORD *)a2 + 10) = v27;
+  *((_DWORD *)a2 + 11) = v22;
+  return result;
+}
+
+
+1230. __ZN11AwardScreen20DrawTomeAchievementsEPN4Sexy8GraphicsE  (Address: 0x63a78)
+伪c代码:
+int __fastcall AwardScreen::DrawTomeAchievements(AwardScreen *this, Sexy::Graphics *a2)
+{
+  int *Color; // r0
+  int v5; // r1
+  int v6; // r2
+  int v7; // r3
+  AwardScreen *v8; // r0
+  _DWORD v10[4]; // [sp+8h] [bp-40h] BYREF
+  _BYTE v11[16]; // [sp+18h] [bp-30h] BYREF
+  _BYTE v12[32]; // [sp+28h] [bp-20h] BYREF
+
+  Color = (int *)Sexy::Graphics::GetColor(a2);
+  v5 = *Color;
+  v6 = Color[1];
+  v7 = Color[2];
+  v10[3] = Color[3];
+  v10[0] = v5;
+  v10[1] = v6;
+  v10[2] = v7;
+  Sexy::Color::Color((Sexy::Color *)v11, 50, 86, 112);
+  Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v11);
+  v8 = (AwardScreen *)Sexy::Graphics::FillRect(a2, 0, 0, *((_DWORD *)this + 12), *((_DWORD *)this + 13));
+  AwardScreen::DrawTomeAchievementsMist(v8, a2);
+  Sexy::Color::Color((Sexy::Color *)v12, 34, 41, 47);
+  Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v12);
+  Sexy::Graphics::FillRect(a2, 304, 176, 435, 394);
+  Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v10);
+  Sexy::Graphics::DrawImage(
+    a2,
+    (Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_FRAME_TOP_LEFT,
+    Sexy::AchievementsFrameTLPos,
+    dword_5917BC);
+  Sexy::Graphics::DrawImageMirror(
+    a2,
+    (Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_FRAME_TOP_LEFT,
+    Sexy::AchievementsFrameTRPos,
+    dword_5917C4,
+    1);
+  Sexy::Graphics::DrawImage(
+    a2,
+    (Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_FRAME_SKULL_RHS_OVERLAY,
+    Sexy::AchievementsFrameSkullPos,
+    dword_5917B4);
+  Sexy::Graphics::DrawImage(
+    a2,
+    (Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_FRAME_LEFT,
+    Sexy::AchievementsFrameLPos,
+    dword_5917CC);
+  Sexy::Graphics::DrawImageMirror(
+    a2,
+    (Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_FRAME_LEFT,
+    Sexy::AchievementsFrameRPos,
+    dword_5917D4,
+    1);
+  Sexy::Graphics::DrawImage(
+    a2,
+    (Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_FRAME_BOTTOM_LEFT,
+    Sexy::AchievementsFrameBLPos,
+    dword_5917DC);
+  Sexy::Graphics::DrawImage(
+    a2,
+    (Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_FRAME_BOTTOM_MIDDLE_LEFT,
+    Sexy::AchievementsFrameBMLPos,
+    dword_5917E4);
+  Sexy::Graphics::DrawImage(
+    a2,
+    (Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_FRAME_BOTTOM_MIDDLE_RIGHT,
+    Sexy::AchievementsFrameBMRPos,
+    dword_5917EC);
+  Sexy::Graphics::DrawImage(
+    a2,
+    (Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_FRAME_BOTTOM_RIGHT,
+    Sexy::AchievementsFrameBRPos,
+    dword_5917F4);
+  return Sexy::Graphics::DrawImage(
+           a2,
+           (Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_FRAME_MOON,
+           Sexy::AchievementsFrameMoonPos,
+           dword_5917FC);
+}
+
+
+1231. __ZN11AwardScreen16DrawAchievementsEPN4Sexy8GraphicsE  (Address: 0x63ccc)
+伪c代码:
+void __fastcall AwardScreen::DrawAchievements(AwardScreen *this, Sexy::Graphics *a2)
+{
+  #804 *v4; // r0
+  _BYTE *v5; // r1
+  unsigned int v6; // r5
+  int i; // r6
+  int v8; // r3
+  int v9; // r8
+  __int64 AchievementIcon; // r0
+  Sexy::Image *ImageById; // r0
+  int AchievementName; // r10
+  int v13; // r3
+  int v14; // r10
+  int v15; // r0
+  int AchievementDescription; // r8
+  __int64 v17; // r0
+  int Height; // r8
+  int v19; // [sp+1Ch] [bp-164h]
+  int v20; // [sp+20h] [bp-160h]
+  int v21; // [sp+24h] [bp-15Ch]
+  int v22; // [sp+28h] [bp-158h]
+  int v23; // [sp+2Ch] [bp-154h]
+  int v26; // [sp+38h] [bp-148h] BYREF
+  int v27; // [sp+3Ch] [bp-144h]
+  int v28; // [sp+40h] [bp-140h]
+  int v29; // [sp+44h] [bp-13Ch]
+  _BYTE v30[8]; // [sp+48h] [bp-138h] BYREF
+  _BYTE v31[16]; // [sp+50h] [bp-130h] BYREF
+  _BYTE v32[16]; // [sp+60h] [bp-120h] BYREF
+  _DWORD v33[4]; // [sp+70h] [bp-110h] BYREF
+  _BYTE v34[16]; // [sp+80h] [bp-100h] BYREF
+  _BYTE v35[8]; // [sp+90h] [bp-F0h] BYREF
+  _BYTE v36[8]; // [sp+98h] [bp-E8h] BYREF
+  _BYTE v37[8]; // [sp+A0h] [bp-E0h] BYREF
+  _BYTE v38[8]; // [sp+A8h] [bp-D8h] BYREF
+  _BYTE v39[16]; // [sp+B0h] [bp-D0h] BYREF
+  _BYTE v40[8]; // [sp+C0h] [bp-C0h] BYREF
+  _BYTE v41[8]; // [sp+C8h] [bp-B8h] BYREF
+  _BYTE v42[16]; // [sp+D0h] [bp-B0h] BYREF
+  _BYTE v43[16]; // [sp+E0h] [bp-A0h] BYREF
+
+  v4 = (#804 *)Sexy::Graphics::Get3D(a2);
+  Sexy::Graphics3D::ClearColorBuffer(v4, (const Sexy::Color *)&Sexy::Color::Black);
+  AwardScreen::DrawTomeAchievements(this, a2);
+  v22 = *((_DWORD *)a2 + 8);
+  v21 = *((_DWORD *)a2 + 9);
+  v20 = *((_DWORD *)a2 + 10);
+  v19 = *((_DWORD *)a2 + 11);
+  Sexy::Graphics::SetColorizeImages(a2, 1);
+  Sexy::Color::Color((Sexy::Color *)v31, 0, 0, 0, 77);
+  Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v31);
+  Sexy::Graphics::SetColorizeImages(a2, 0);
+  v23 = *((_DWORD *)this + 51);
+  if ( v23 )
+  {
+    (*(void (__fastcall **)(_BYTE *))(*(_DWORD *)v23 + 8))(v32);
+    v5 = v32;
+  }
+  else
+  {
+    v33[0] = 315;
+    v33[1] = 186;
+    v33[2] = 410;
+    v33[3] = 364;
+    v5 = v33;
+  }
+  Sexy::Graphics::SetClipRect(a2, v5);
+  Sexy::Graphics::Translate(a2, 310, 210);
+  v6 = -1;
+  for ( i = 0; ; i += 24 )
+  {
+    ++v6;
+    v17 = *(_QWORD *)((char *)this + 212);
+    if ( v6 >= (HIDWORD(v17) - (int)v17) / 24 )
+      break;
+    v8 = *((_DWORD *)this + 50);
+    v9 = Sexy::AwardScreen_AchievementItem_HeightSpacing + *(_DWORD *)(v17 + i + 20);
+    if ( v8 )
+      v9 += *(_DWORD *)(v8 + 44);
+    AchievementIcon = LawnApp::GetAchievementIcon(*((_DWORD *)this + 47), *(_DWORD *)(v17 + i));
+    ImageById = (Sexy::Image *)Sexy::GetImageById((Sexy *)AchievementIcon, SHIDWORD(AchievementIcon));
+    Sexy::Graphics::DrawImage(a2, ImageById, Sexy::AwardScreen_AchievementItemIcon_X, v9);
+    Sexy::Graphics::SetFont(a2, (Sexy::Font *)Sexy::FONT_DWARVENTODCRAFT15);
+    Sexy::Color::Color((Sexy::Color *)v34, 224, 187, 98);
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v34);
+    std::allocator<wchar_t>::allocator(v36);
+    std::wstring::basic_string(v35, "[", v36);
+    AchievementName = LawnApp::GetAchievementName(*((_DWORD *)this + 47), *(_DWORD *)(*((_DWORD *)this + 53) + i));
+    std::allocator<wchar_t>::allocator(v38);
+    std::wstring::basic_string(v37, AchievementName, v38);
+    TodReplaceString((int)v30, (int)v35, (const __int32 *)"{");
+    std::wstring::~wstring(v37);
+    std::allocator<wchar_t>::~allocator(v38);
+    std::wstring::~wstring(v35);
+    std::allocator<wchar_t>::~allocator(v36);
+    v13 = *(_DWORD *)(*((_DWORD *)this + 53) + i + 20);
+    v26 = Sexy::AwardScreen_AchievementItemText;
+    v14 = dword_591B9C + v13;
+    v27 = dword_591B9C + v13;
+    v28 = Sexy::AwardScreen_AchievementTitle_Width;
+    v29 = dword_591BA4;
+    v15 = *((_DWORD *)this + 50);
+    if ( v15 )
+    {
+      v14 += *(_DWORD *)(v15 + 44);
+      v27 = v14;
+    }
+    v27 = Sexy::Graphics::WriteWordWrapped(a2, &v26, v30, -1, -1, 0, -1, 0, 0, 1) + v14;
+    (*(void (__fastcall **)(int, _BYTE *))(*(_DWORD *)Sexy::FONT_DWARVENTODCRAFT15 + 36))(
+      Sexy::FONT_DWARVENTODCRAFT15,
+      v30);
+    Sexy::Graphics::SetFont(a2, (Sexy::Font *)Sexy::FONT_DWARVENTODCRAFT12);
+    Sexy::Color::Color((Sexy::Color *)v39, 255, 255, 255);
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v39);
+    AchievementDescription = LawnApp::GetAchievementDescription(
+                               *((_DWORD *)this + 47),
+                               *(_DWORD *)(*((_DWORD *)this + 53) + i));
+    std::allocator<wchar_t>::allocator(v41);
+    std::wstring::basic_string(v40, AchievementDescription, v41);
+    Sexy::Graphics::WriteWordWrapped(a2, &v26, v40, Sexy::AwardScreen_AchievementDescription_Height, -1, 0, -1, 0, 0, 1);
+    std::wstring::~wstring(v40);
+    std::allocator<wchar_t>::~allocator(v41);
+    std::wstring::~wstring(v30);
+  }
+  Sexy::Graphics::Translate(a2, -340, -210);
+  if ( *((_DWORD *)this + 51) )
+  {
+    if ( !*((_DWORD *)this + 48) )
+    {
+      Sexy::Color::Color((Sexy::Color *)v42, 34, 41, 47);
+      Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v42);
+      Sexy::Graphics::SetColorizeImages(a2, 1);
+      Height = Sexy::Image::GetHeight((Sexy::Image *)Sexy::IMAGE_ALMANAC_PLANTS_TOPGRADIENT);
+      Sexy::Graphics::DrawImage(
+        a2,
+        (Image *)Sexy::IMAGE_ALMANAC_PLANTS_TOPGRADIENT,
+        *(_DWORD *)(*((_DWORD *)this + 51) + 40),
+        *(_DWORD *)(*((_DWORD *)this + 51) + 44),
+        *(_DWORD *)(*((_DWORD *)this + 51) + 48),
+        Height);
+      Sexy::Graphics::DrawImage(
+        a2,
+        (Image *)Sexy::IMAGE_ALMANAC_PLANTS_BOTTOMGRADIENT,
+        *(_DWORD *)(*((_DWORD *)this + 51) + 40),
+        *(_DWORD *)(*((_DWORD *)this + 51) + 44) - Height + *(_DWORD *)(*((_DWORD *)this + 51) + 52),
+        *(_DWORD *)(*((_DWORD *)this + 51) + 48),
+        Height);
+      Sexy::Graphics::SetColorizeImages(a2, 0);
+    }
+    (*(void (__fastcall **)(_BYTE *))(*(_DWORD *)this + 8))(v43);
+    Sexy::Graphics::SetClipRect(a2, v43);
+  }
+  *((_DWORD *)a2 + 8) = v22;
+  *((_DWORD *)a2 + 9) = v21;
+  *((_DWORD *)a2 + 10) = v20;
+  *((_DWORD *)a2 + 11) = v19;
+}
+
+
+1232. __ZN11AwardScreen10DrawBottomEPN4Sexy8GraphicsERKSbIwSt11char_traitsIwESaIwEES8_S8_8SeedType  (Address: 0x64490)
+伪c代码:
+int __fastcall AwardScreen::DrawBottom(int a1, Sexy::Graphics *a2, int a3, int a4, int a5, int a6)
+{
+  __int64 v9; // r0
+  int v10; // r6
+  int v11; // r10
+  int v12; // r11
+  Sexy::Image *v13; // r6
+  bool v14; // zf
+  int *v15; // r6
+  int v16; // r4
+  int v17; // r8
+  int v18; // r10
+  int v19; // r11
+  int v20; // r4
+  int v21; // r11
+  int v22; // r6
+  int *v23; // r0
+  int v24; // r1
+  int v25; // r2
+  int v26; // r3
+  int v27; // r8
+  int v30; // [sp+20h] [bp-78h] BYREF
+  int v31; // [sp+24h] [bp-74h]
+  int v32; // [sp+28h] [bp-70h]
+  int v33; // [sp+2Ch] [bp-6Ch]
+  _DWORD v34[2]; // [sp+30h] [bp-68h] BYREF
+  __int64 v35; // [sp+38h] [bp-60h]
+  int v36[4]; // [sp+40h] [bp-58h] BYREF
+  int v37[4]; // [sp+50h] [bp-48h] BYREF
+  _BYTE v38[16]; // [sp+60h] [bp-38h] BYREF
+  int v39[10]; // [sp+70h] [bp-28h] BYREF
+
+  v9 = *(_QWORD *)(a1 + 48);
+  v34[0] = 0;
+  v34[1] = 0;
+  v35 = v9;
+  DrawImageBox((int)a2, (int)v34, (Sexy::Image *)Sexy::IMAGE_ALMANAC_ROUNDED_OUTLINE);
+  DrawImageBox((int)a2, (int)&Sexy::AwardScreen_ClayTablet, (Sexy::Image *)Sexy::IMAGE_ALMANAC_CLAY_TABLET);
+  Sexy::Graphics::DrawImage(
+    a2,
+    (Sexy::Image *)Sexy::IMAGE_ALMANAC_PLANTS_HEADER,
+    *(_DWORD *)(a1 + 48) / 2 - *(_DWORD *)(Sexy::IMAGE_ALMANAC_ZOMBIES_HEADER + 20) / 2,
+    30);
+  v10 = Sexy::AwardScreen_TitlePos;
+  v11 = dword_591B04;
+  v12 = Sexy::FONT_DWARVENTODCRAFT18;
+  Sexy::Color::Color((Sexy::Color *)v36, 90, 206, 45);
+  TodDrawString((int)a2, a3, v10, v11, v12, v36[0], v36[1], v36[2], v36[3], 2);
+  v30 = 0;
+  v31 = 0;
+  v32 = 0;
+  v33 = 0;
+  if ( std::wstring::empty(a4) )
+  {
+    v23 = &Sexy::AwardScreen_BottomText_Rect_NoText;
+    goto LABEL_12;
+  }
+  v13 = (Sexy::Image *)Sexy::IMAGE_ALMANAC_GROUNDDAY;
+  if ( a6 != -1 )
+  {
+    if ( Plant::IsNocturnal(a6) )
+      goto LABEL_13;
+    v14 = a6 == 11;
+    if ( a6 != 11 )
+      v14 = a6 == 25;
+    if ( v14 )
+    {
+LABEL_13:
+      v15 = &Sexy::IMAGE_ALMANAC_GROUNDNIGHT;
+      goto LABEL_9;
+    }
+    if ( Plant::IsAquatic(a6) )
+    {
+      v15 = &Sexy::IMAGE_ALMANAC_GROUNDPOOL;
+LABEL_9:
+      v13 = (Sexy::Image *)*v15;
+    }
+  }
+  v16 = *((_DWORD *)a2 + 8);
+  v17 = *((_DWORD *)a2 + 9);
+  v18 = *((_DWORD *)a2 + 10);
+  v19 = *((_DWORD *)a2 + 11);
+  Sexy::Graphics::SetClipRect(a2, &Sexy::AwardScreen_DrawBrownBox_Rect);
+  Sexy::Graphics::DrawImage(a2, v13, Sexy::AwardScreen_DrawGround_Pos, dword_591B74);
+  *((_DWORD *)a2 + 8) = v16;
+  *((_DWORD *)a2 + 9) = v17;
+  *((_DWORD *)a2 + 10) = v18;
+  *((_DWORD *)a2 + 11) = v19;
+  DrawImageBox((int)a2, (int)&Sexy::AwardScreen_DrawBrownBox_Rect, (Sexy::Image *)Sexy::IMAGE_ALMANAC_BROWN_RECT);
+  v20 = Sexy::AwardScreen_AwardString_Pos;
+  v21 = dword_591B8C;
+  v22 = Sexy::FONT_DWARVENTODCRAFT18;
+  Sexy::Color::Color((Sexy::Color *)v37, 226, 174, 66);
+  TodDrawString((int)a2, a4, v20, v21, v22, v37[0], v37[1], v37[2], v37[3], 2);
+  v23 = &Sexy::AwardScreen_BottomText_Rect_Text;
+LABEL_12:
+  v24 = *v23;
+  v25 = v23[1];
+  v26 = v23[2];
+  v33 = v23[3];
+  v30 = v24;
+  v31 = v25;
+  v32 = v26;
+  Sexy::Graphics::SetColorizeImages(a2, 1);
+  Sexy::Color::Color((Sexy::Color *)v38, 253, 186, 117);
+  Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v38);
+  DrawImageBox((int)a2, (int)&v30, (Sexy::Image *)Sexy::IMAGE_ALMANAC_PAPER);
+  Sexy::Graphics::SetColorizeImages(a2, 0);
+  v30 -= Sexy::AwardScreen_AlmanacPaperString_Inflate;
+  v32 += 2 * Sexy::AwardScreen_AlmanacPaperString_Inflate;
+  v31 -= dword_591B94;
+  v27 = Sexy::FONT_CONTINUUMBOLD14;
+  v33 += 2 * dword_591B94;
+  Sexy::Color::Color((Sexy::Color *)v39, 40, 50, 90);
+  return TodDrawStringWrapped((int)a2, a5, &v30, v27, v39, 5, 1, 1);
+}
+
+
+1233. __ZN11AwardScreen13DrawAwardSeedEPN4Sexy8GraphicsE  (Address: 0x6482c)
+伪c代码:
+void __fastcall AwardScreen::DrawAwardSeed(AwardScreen *this, Sexy::Graphics *a2)
+{
+  int32x2_t v2; // d0
+  int32x2_t v3; // d1
+  int Level; // r0
+  int IsTrialStageLocked; // r0
+  bool v6; // zf
+  int AwardSeedForLevel; // [sp+24h] [bp-BCh]
+  _BYTE v10[8]; // [sp+28h] [bp-B8h] BYREF
+  _BYTE v11[8]; // [sp+30h] [bp-B0h] BYREF
+  _BYTE v12[8]; // [sp+38h] [bp-A8h] BYREF
+  _BYTE v13[8]; // [sp+40h] [bp-A0h] BYREF
+  _BYTE v14[8]; // [sp+48h] [bp-98h] BYREF
+
+  Level = PlayerInfo::GetLevel(*(PlayerInfo **)(*((_DWORD *)this + 47) + 1936), 0);
+  AwardSeedForLevel = LawnApp::GetAwardSeedForLevel(*((LawnApp **)this + 47), Level - 1);
+  Plant::GetNameString(v11, AwardSeedForLevel, -1);
+  std::wstring::basic_string(v10);
+  IsTrialStageLocked = LawnApp::IsTrialStageLocked(*((LawnApp **)this + 47));
+  v6 = IsTrialStageLocked == 0;
+  if ( IsTrialStageLocked )
+  {
+    IsTrialStageLocked = AwardSeedForLevel;
+    v6 = AwardSeedForLevel == 19;
+  }
+  if ( v6 || IsTrialStageLocked <= 16 )
+  {
+    Plant::GetToolTip(v12, AwardSeedForLevel);
+    std::wstring::operator=(v10, v12);
+    std::wstring::~wstring(v12);
+  }
+  else
+  {
+    std::wstring::operator=(v10, "[");
+  }
+  std::allocator<wchar_t>::allocator(v14);
+  std::wstring::basic_string(v13, "[", v14);
+  AwardScreen::DrawBottom((int)this, a2, (int)v13, (int)v11, (int)v10, AwardSeedForLevel);
+  std::wstring::~wstring(v13);
+  std::allocator<wchar_t>::~allocator(v14);
+  *(float *)v2.i32 = Sexy::AwardScreen_Seed_Pos;
+  *(float *)v3.i32 = flt_591B6C;
+  DrawSmallSeedPacket(
+    (int)a2,
+    vcvt_f32_s32(v2).i32[0],
+    vcvt_f32_s32(v3).i32[0],
+    AwardSeedForLevel,
+    -1,
+    0.0,
+    255,
+    1,
+    0,
+    1,
+    1);
+  std::wstring::~wstring(v10);
+  std::wstring::~wstring(v11);
+}
+
+
+1234. __ZN11AwardScreen4DrawEPN4Sexy8GraphicsE  (Address: 0x64b7c)
+伪c代码:
+void __fastcall AwardScreen::Draw(AwardScreen *this, Sexy::Graphics *a2)
+{
+  int Level; // r6
+  int v3; // r0
+  int v4; // r4
+  int IsSurvivalMode; // r0
+  LawnApp *v6; // r4
+  int NumTrophies; // r0
+  _BYTE *v8; // r0
+  Sexy::Image *v9; // r1
+  __int64 v10; // r2
+  int IsChallengeMode; // r0
+  LawnApp *v12; // r4
+  int v13; // r5
+  LawnApp *v14; // r0
+  int v15; // r1
+  int MaxTrophies; // r0
+  _BYTE *v17; // r0
+  int v18; // r5
+  _BYTE *v19; // r0
+  int v20; // r5
+  Sexy::Image *v21; // r6
+  int Width; // r0
+  int v23; // r8
+  int v24; // r5
+  _BYTE *v25; // r0
+  int *v26; // r4
+  int *v27; // r0
+  int v28; // r4
+  int v29; // r8
+  int v30; // r5
+  int v31; // r8
+  int v32; // r5
+  int v33; // r8
+  int v34; // r5
+  int v35; // r8
+  int v36; // r5
+  GameButton *v37; // r0
+  int v38; // r0
+  unsigned __int32 v39; // r4
+  int v40; // r0
+  const Sexy::Color *v41; // r4
+  unsigned int v42; // r0
+  int v43; // [sp+0h] [bp-458h]
+  int v44; // [sp+0h] [bp-458h]
+  _BYTE v47[16]; // [sp+28h] [bp-430h] BYREF
+  _BYTE v48[8]; // [sp+38h] [bp-420h] BYREF
+  _BYTE v49[8]; // [sp+40h] [bp-418h] BYREF
+  _BYTE v50[8]; // [sp+48h] [bp-410h] BYREF
+  _BYTE v51[8]; // [sp+50h] [bp-408h] BYREF
+  _BYTE v52[8]; // [sp+58h] [bp-400h] BYREF
+  _BYTE v53[8]; // [sp+60h] [bp-3F8h] BYREF
+  _BYTE v54[8]; // [sp+68h] [bp-3F0h] BYREF
+  _BYTE v55[8]; // [sp+70h] [bp-3E8h] BYREF
+  _BYTE v56[8]; // [sp+78h] [bp-3E0h] BYREF
+  _BYTE v57[8]; // [sp+80h] [bp-3D8h] BYREF
+  _BYTE v58[8]; // [sp+88h] [bp-3D0h] BYREF
+  _BYTE v59[8]; // [sp+90h] [bp-3C8h] BYREF
+  _BYTE v60[8]; // [sp+98h] [bp-3C0h] BYREF
+  _BYTE v61[8]; // [sp+A0h] [bp-3B8h] BYREF
+  _BYTE v62[8]; // [sp+A8h] [bp-3B0h] BYREF
+  _BYTE v63[8]; // [sp+B0h] [bp-3A8h] BYREF
+  _BYTE v64[8]; // [sp+B8h] [bp-3A0h] BYREF
+  _BYTE v65[8]; // [sp+C0h] [bp-398h] BYREF
+  _BYTE v66[8]; // [sp+C8h] [bp-390h] BYREF
+  _BYTE v67[8]; // [sp+D0h] [bp-388h] BYREF
+  _BYTE v68[8]; // [sp+D8h] [bp-380h] BYREF
+  _BYTE v69[8]; // [sp+E0h] [bp-378h] BYREF
+  _BYTE v70[8]; // [sp+E8h] [bp-370h] BYREF
+  _BYTE v71[8]; // [sp+F0h] [bp-368h] BYREF
+  _BYTE v72[8]; // [sp+F8h] [bp-360h] BYREF
+  _BYTE v73[8]; // [sp+100h] [bp-358h] BYREF
+  _BYTE v74[8]; // [sp+108h] [bp-350h] BYREF
+  _BYTE v75[8]; // [sp+110h] [bp-348h] BYREF
+  _BYTE v76[8]; // [sp+118h] [bp-340h] BYREF
+  _BYTE v77[8]; // [sp+120h] [bp-338h] BYREF
+  _BYTE v78[8]; // [sp+128h] [bp-330h] BYREF
+  _BYTE v79[8]; // [sp+130h] [bp-328h] BYREF
+  _BYTE v80[8]; // [sp+138h] [bp-320h] BYREF
+  _BYTE v81[8]; // [sp+140h] [bp-318h] BYREF
+  _BYTE v82[8]; // [sp+148h] [bp-310h] BYREF
+  _BYTE v83[8]; // [sp+150h] [bp-308h] BYREF
+  _BYTE v84[8]; // [sp+158h] [bp-300h] BYREF
+  _BYTE v85[8]; // [sp+160h] [bp-2F8h] BYREF
+  _BYTE v86[8]; // [sp+168h] [bp-2F0h] BYREF
+  _BYTE v87[8]; // [sp+170h] [bp-2E8h] BYREF
+  _BYTE v88[8]; // [sp+178h] [bp-2E0h] BYREF
+  _BYTE v89[8]; // [sp+180h] [bp-2D8h] BYREF
+  _BYTE v90[8]; // [sp+188h] [bp-2D0h] BYREF
+  _BYTE v91[8]; // [sp+190h] [bp-2C8h] BYREF
+  _BYTE v92[8]; // [sp+198h] [bp-2C0h] BYREF
+  _BYTE v93[8]; // [sp+1A0h] [bp-2B8h] BYREF
+  _BYTE v94[8]; // [sp+1A8h] [bp-2B0h] BYREF
+  _BYTE v95[8]; // [sp+1B0h] [bp-2A8h] BYREF
+  _BYTE v96[8]; // [sp+1B8h] [bp-2A0h] BYREF
+  _BYTE v97[8]; // [sp+1C0h] [bp-298h] BYREF
+  _BYTE v98[8]; // [sp+1C8h] [bp-290h] BYREF
+  _BYTE v99[8]; // [sp+1D0h] [bp-288h] BYREF
+  _BYTE v100[8]; // [sp+1D8h] [bp-280h] BYREF
+  _BYTE v101[8]; // [sp+1E0h] [bp-278h] BYREF
+  _BYTE v102[8]; // [sp+1E8h] [bp-270h] BYREF
+  _BYTE v103[8]; // [sp+1F0h] [bp-268h] BYREF
+  int v104[4]; // [sp+1F8h] [bp-260h] BYREF
+  _BYTE v105[8]; // [sp+208h] [bp-250h] BYREF
+  _BYTE v106[8]; // [sp+210h] [bp-248h] BYREF
+  _BYTE v107[8]; // [sp+218h] [bp-240h] BYREF
+  _BYTE v108[8]; // [sp+220h] [bp-238h] BYREF
+  _BYTE v109[8]; // [sp+228h] [bp-230h] BYREF
+  _BYTE v110[8]; // [sp+230h] [bp-228h] BYREF
+  _BYTE v111[8]; // [sp+238h] [bp-220h] BYREF
+  _BYTE v112[8]; // [sp+240h] [bp-218h] BYREF
+  int v113[4]; // [sp+248h] [bp-210h] BYREF
+  _BYTE v114[8]; // [sp+258h] [bp-200h] BYREF
+  _BYTE v115[8]; // [sp+260h] [bp-1F8h] BYREF
+  _BYTE v116[8]; // [sp+268h] [bp-1F0h] BYREF
+  _BYTE v117[8]; // [sp+270h] [bp-1E8h] BYREF
+  _BYTE v118[8]; // [sp+278h] [bp-1E0h] BYREF
+  _BYTE v119[8]; // [sp+280h] [bp-1D8h] BYREF
+  _BYTE v120[8]; // [sp+288h] [bp-1D0h] BYREF
+  _BYTE v121[8]; // [sp+290h] [bp-1C8h] BYREF
+  _BYTE v122[8]; // [sp+298h] [bp-1C0h] BYREF
+  _BYTE v123[8]; // [sp+2A0h] [bp-1B8h] BYREF
+  _BYTE v124[8]; // [sp+2A8h] [bp-1B0h] BYREF
+  _BYTE v125[8]; // [sp+2B0h] [bp-1A8h] BYREF
+  _BYTE v126[8]; // [sp+2B8h] [bp-1A0h] BYREF
+  _BYTE v127[8]; // [sp+2C0h] [bp-198h] BYREF
+  int v128[4]; // [sp+2C8h] [bp-190h] BYREF
+  _BYTE v129[8]; // [sp+2D8h] [bp-180h] BYREF
+  _BYTE v130[8]; // [sp+2E0h] [bp-178h] BYREF
+  _BYTE v131[8]; // [sp+2E8h] [bp-170h] BYREF
+  _BYTE v132[8]; // [sp+2F0h] [bp-168h] BYREF
+  _BYTE v133[8]; // [sp+2F8h] [bp-160h] BYREF
+  _BYTE v134[8]; // [sp+300h] [bp-158h] BYREF
+  _BYTE v135[8]; // [sp+308h] [bp-150h] BYREF
+  _BYTE v136[8]; // [sp+310h] [bp-148h] BYREF
+  int v137[4]; // [sp+318h] [bp-140h] BYREF
+  _BYTE v138[8]; // [sp+328h] [bp-130h] BYREF
+  _BYTE v139[8]; // [sp+330h] [bp-128h] BYREF
+  _BYTE v140[8]; // [sp+338h] [bp-120h] BYREF
+  _BYTE v141[8]; // [sp+340h] [bp-118h] BYREF
+  _BYTE v142[8]; // [sp+348h] [bp-110h] BYREF
+  _BYTE v143[8]; // [sp+350h] [bp-108h] BYREF
+  _BYTE v144[8]; // [sp+358h] [bp-100h] BYREF
+  _BYTE v145[8]; // [sp+360h] [bp-F8h] BYREF
+  int v146[4]; // [sp+368h] [bp-F0h] BYREF
+  _BYTE v147[8]; // [sp+378h] [bp-E0h] BYREF
+  _BYTE v148[8]; // [sp+380h] [bp-D8h] BYREF
+  _BYTE v149[8]; // [sp+388h] [bp-D0h] BYREF
+  _BYTE v150[8]; // [sp+390h] [bp-C8h] BYREF
+  _BYTE v151[8]; // [sp+398h] [bp-C0h] BYREF
+  _BYTE v152[8]; // [sp+3A0h] [bp-B8h] BYREF
+  _BYTE v153[16]; // [sp+3A8h] [bp-B0h] BYREF
+  _BYTE v154[16]; // [sp+3B8h] [bp-A0h] BYREF
+
+  if ( !(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 47) + 296))(*((_DWORD *)this + 47), 4) )
+  {
+    Level = PlayerInfo::GetLevel(*(PlayerInfo **)(*((_DWORD *)this + 47) + 1936), 0);
+    Sexy::Graphics::SetLinearBlend(a2, 1);
+    if ( *((_BYTE *)this + 224) )
+    {
+      AwardScreen::DrawAchievements(this, a2);
+LABEL_76:
+      GameButton::Draw(*((GameButton **)this + 42), a2);
+      GameButton::Draw(*((GameButton **)this + 43), a2);
+      GameButton::Draw(*((GameButton **)this + 44), a2);
+      v37 = (GameButton *)*((_DWORD *)this + 45);
+      if ( v37 )
+      {
+        GameButton::Draw(v37, a2);
+        v38 = *((_DWORD *)this + 45);
+        if ( !*(_BYTE *)(v38 + 225) )
+          Sexy::Graphics::DrawImage(
+            a2,
+            (Image *)Sexy::IMAGE_PRESENT_GOLD,
+            *(_DWORD *)(v38 + 8) + *(_DWORD *)(v38 + 20) / 4,
+            *(_DWORD *)(v38 + 12) - *(_DWORD *)(v38 + 20) / 4,
+            *(_DWORD *)(Sexy::IMAGE_PRESENT_GOLD + 20) / 2,
+            *(_DWORD *)(Sexy::IMAGE_PRESENT_GOLD + 24) / 2);
+      }
+      v39 = TodAnimateCurve(180, 0, *((_DWORD *)this + 48), 255, 0.0, 1);
+      if ( (unsigned int)(*((_DWORD *)this + 49) - 1) >= 2 )
+      {
+        if ( !LawnApp::IsAdventureMode(*((LawnApp **)this + 47)) )
+        {
+LABEL_83:
+          v43 = v39;
+          v41 = (const Sexy::Color *)v154;
+          Sexy::Color::Color((Sexy::Color *)v154, 255, 255, 255, v43);
+          goto LABEL_87;
+        }
+        v40 = PlayerInfo::GetLevel(*(PlayerInfo **)(*((_DWORD *)this + 47) + 1936), 0);
+        if ( v40 > 19 )
+        {
+          v42 = v40 - 20;
+          if ( v42 > 0x1E || ((1 << v42) & 0x40100401) == 0 )
+            goto LABEL_83;
+        }
+        else if ( v40 != 10 )
+        {
+          goto LABEL_83;
+        }
+      }
+      v44 = v39;
+      v41 = (const Sexy::Color *)v153;
+      Sexy::Color::Color((Sexy::Color *)v153, 0, 0, 0, v44);
+LABEL_87:
+      Sexy::Graphics::SetColor(a2, v41);
+      if ( !*((_BYTE *)this + 224) )
+        Sexy::Graphics::FillRect(a2, 0, 0, Sexy::Global_Screen_Width, Sexy::Global_Screen_Height);
+      return;
+    }
+    v3 = *((_DWORD *)this + 49);
+    switch ( v3 )
+    {
+      case 3:
+        goto LABEL_76;
+      case 2:
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Image *)Sexy::IMAGE_BACKGROUND1,
+          Sexy::AwardScreen_Note_Help_Background,
+          dword_5919F4,
+          dword_5919F8,
+          dword_5919FC);
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Sexy::Image *)Sexy::IMAGE_ZOMBIE_NOTE,
+          Sexy::AwardScreen_Note_Help_Paper,
+          dword_591A04);
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Sexy::Image *)Sexy::IMAGE_ZOMBIE_NOTE_HELP,
+          Sexy::AwardScreen_Note_Help_Text,
+          dword_591A0C);
+        goto LABEL_76;
+      case 1:
+        Sexy::Color::Color((Sexy::Color *)v47, 125, 200, 255, 255);
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v47);
+        Sexy::Graphics::SetColorizeImages(a2, 1);
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Image *)Sexy::IMAGE_BACKGROUND6BOSS,
+          Sexy::AwardScreen_Note_Credits_Background,
+          dword_5919CC,
+          dword_5919D0,
+          dword_5919D4);
+        Sexy::Graphics::SetColorizeImages(a2, 0);
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Sexy::Image *)Sexy::IMAGE_ZOMBIE_NOTE,
+          Sexy::AwardScreen_Note_Credits_Paper,
+          dword_5919DC);
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Image *)Sexy::IMAGE_CREDITS_ZOMBIENOTE,
+          Sexy::AwardScreen_Note_Credits_Text,
+          dword_5919E4,
+          dword_5919E8,
+          dword_5919EC);
+        goto LABEL_76;
+    }
+    v4 = Sexy::FONT_DWARVENTODCRAFT18;
+    if ( !LawnApp::IsAdventureMode(*((LawnApp **)this + 47)) )
+    {
+      if ( LawnApp::EarnedGoldTrophy(*((LawnApp **)this + 47)) )
+      {
+        std::allocator<wchar_t>::allocator(v49);
+        std::wstring::basic_string(v48, "[", v49);
+        std::allocator<wchar_t>::allocator(v51);
+        std::wstring::basic_string(v50, "[", v51);
+        std::allocator<wchar_t>::allocator(v53);
+        std::wstring::basic_string(v52, "[", v53);
+        AwardScreen::DrawBottom((int)this, a2, (int)v48, (int)v50, (int)v52, -1);
+        std::wstring::~wstring(v52);
+        std::allocator<wchar_t>::~allocator(v53);
+        std::wstring::~wstring(v50);
+        std::allocator<wchar_t>::~allocator(v51);
+        std::wstring::~wstring(v48);
+        std::allocator<wchar_t>::~allocator(v49);
+LABEL_19:
+        v9 = (Sexy::Image *)Sexy::IMAGE_TROPHY_HI_RES;
+        HIDWORD(v10) = 220;
+        LODWORD(v10) = 530 - *(_DWORD *)(Sexy::IMAGE_TROPHY_HI_RES + 20) / 2;
+LABEL_52:
+        Sexy::Graphics::DrawImage(a2, v9, v10, SHIDWORD(v10));
+        goto LABEL_76;
+      }
+      IsSurvivalMode = LawnApp::IsSurvivalMode(*((LawnApp **)this + 47));
+      v6 = (LawnApp *)*((_DWORD *)this + 47);
+      if ( IsSurvivalMode )
+      {
+        NumTrophies = LawnApp::GetNumTrophies(v6, 4);
+        if ( NumTrophies > 7 )
+        {
+          if ( NumTrophies == 10 )
+          {
+            std::allocator<wchar_t>::allocator(v61);
+            std::wstring::basic_string(v60, "[", v61);
+            std::allocator<wchar_t>::allocator(v63);
+            std::wstring::basic_string(v62, "[", v63);
+            std::allocator<wchar_t>::allocator(v65);
+            std::wstring::basic_string(v64, "[", v65);
+            AwardScreen::DrawBottom((int)this, a2, (int)v60, (int)v62, (int)v64, -1);
+            std::wstring::~wstring(v64);
+            std::allocator<wchar_t>::~allocator(v65);
+            std::wstring::~wstring(v62);
+            std::allocator<wchar_t>::~allocator(v63);
+            std::wstring::~wstring(v60);
+            v8 = v61;
+          }
+          else
+          {
+            std::allocator<wchar_t>::allocator(v67);
+            std::wstring::basic_string(v66, "[", v67);
+            std::allocator<wchar_t>::allocator(v69);
+            std::wstring::basic_string(v68, "[", v69);
+            std::allocator<wchar_t>::allocator(v71);
+            std::wstring::basic_string(v70, "[", v71);
+            AwardScreen::DrawBottom((int)this, a2, (int)v66, (int)v68, (int)v70, -1);
+            std::wstring::~wstring(v70);
+            std::allocator<wchar_t>::~allocator(v71);
+            std::wstring::~wstring(v68);
+            std::allocator<wchar_t>::~allocator(v69);
+            std::wstring::~wstring(v66);
+            v8 = v67;
+          }
+        }
+        else
+        {
+          std::allocator<wchar_t>::allocator(v55);
+          std::wstring::basic_string(v54, "[", v55);
+          std::allocator<wchar_t>::allocator(v57);
+          std::wstring::basic_string(v56, "[", v57);
+          std::allocator<wchar_t>::allocator(v59);
+          std::wstring::basic_string(v58, "[", v59);
+          AwardScreen::DrawBottom((int)this, a2, (int)v54, (int)v56, (int)v58, -1);
+          std::wstring::~wstring(v58);
+          std::allocator<wchar_t>::~allocator(v59);
+          std::wstring::~wstring(v56);
+          std::allocator<wchar_t>::~allocator(v57);
+          std::wstring::~wstring(v54);
+          v8 = v55;
+        }
+        std::allocator<wchar_t>::~allocator(v8);
+        goto LABEL_19;
+      }
+      if ( !LawnApp::IsPuzzleMode(v6) && !LawnApp::IsChallengeMode(*((LawnApp **)this + 47)) )
+      {
+        v18 = LawnApp::GetNumTrophies(*((LawnApp **)this + 47), 1);
+        if ( LawnApp::GetMaxTrophies(*((LawnApp **)this + 47), 1) <= v18 )
+        {
+          std::allocator<wchar_t>::allocator(v91);
+          std::wstring::basic_string(v90, "[", v91);
+          std::allocator<wchar_t>::allocator(v93);
+          std::wstring::basic_string(v92, "[", v93);
+          std::allocator<wchar_t>::allocator(v95);
+          std::wstring::basic_string(v94, "[", v95);
+          AwardScreen::DrawBottom((int)this, a2, (int)v90, (int)v92, (int)v94, -1);
+          std::wstring::~wstring(v94);
+          std::allocator<wchar_t>::~allocator(v95);
+          std::wstring::~wstring(v92);
+          std::allocator<wchar_t>::~allocator(v93);
+          std::wstring::~wstring(v90);
+          v19 = v91;
+        }
+        else
+        {
+          std::allocator<wchar_t>::allocator(v85);
+          std::wstring::basic_string(v84, "[", v85);
+          std::allocator<wchar_t>::allocator(v87);
+          std::wstring::basic_string(v86, "[", v87);
+          std::allocator<wchar_t>::allocator(v89);
+          std::wstring::basic_string(v88, "[", v89);
+          AwardScreen::DrawBottom((int)this, a2, (int)v84, (int)v86, (int)v88, -1);
+          std::wstring::~wstring(v88);
+          std::allocator<wchar_t>::~allocator(v89);
+          std::wstring::~wstring(v86);
+          std::allocator<wchar_t>::~allocator(v87);
+          std::wstring::~wstring(v84);
+          v19 = v85;
+        }
+        std::allocator<wchar_t>::~allocator(v19);
+        v20 = Sexy::AwardScreen_Trophy;
+        v21 = (Sexy::Image *)Sexy::IMAGE_TROPHY_HI_RES;
+        Width = Sexy::Image::GetWidth((Sexy::Image *)Sexy::IMAGE_TROPHY_HI_RES);
+        Sexy::Graphics::DrawImage(a2, v21, v20 - Width / 2, dword_591ADC);
+        goto LABEL_76;
+      }
+      IsChallengeMode = LawnApp::IsChallengeMode(*((LawnApp **)this + 47));
+      v12 = (LawnApp *)*((_DWORD *)this + 47);
+      if ( IsChallengeMode )
+      {
+        v13 = LawnApp::GetNumTrophies(v12, 1);
+        v14 = (LawnApp *)*((_DWORD *)this + 47);
+        v15 = 1;
+      }
+      else
+      {
+        MaxTrophies = 0;
+        v13 = 0;
+        if ( (unsigned int)(*((_DWORD *)v12 + 472) - 60) > 9 )
+        {
+LABEL_27:
+          if ( (unsigned int)(*(_DWORD *)(*((_DWORD *)this + 47) + 1888) - 50) <= 9 )
+          {
+            v13 = LawnApp::GetNumTrophies(*((LawnApp **)this + 47), 3);
+            MaxTrophies = LawnApp::GetMaxTrophies(*((LawnApp **)this + 47), 3);
+          }
+          if ( v13 >= MaxTrophies )
+          {
+            std::allocator<wchar_t>::allocator(v79);
+            std::wstring::basic_string(v78, "[", v79);
+            std::allocator<wchar_t>::allocator(v81);
+            std::wstring::basic_string(v80, "[", v81);
+            std::allocator<wchar_t>::allocator(v83);
+            std::wstring::basic_string(v82, "[", v83);
+            AwardScreen::DrawBottom((int)this, a2, (int)v78, (int)v80, (int)v82, -1);
+            std::wstring::~wstring(v82);
+            std::allocator<wchar_t>::~allocator(v83);
+            std::wstring::~wstring(v80);
+            std::allocator<wchar_t>::~allocator(v81);
+            std::wstring::~wstring(v78);
+            v17 = v79;
+          }
+          else
+          {
+            std::allocator<wchar_t>::allocator(v73);
+            std::wstring::basic_string(v72, "[", v73);
+            std::allocator<wchar_t>::allocator(v75);
+            std::wstring::basic_string(v74, "[", v75);
+            std::allocator<wchar_t>::allocator(v77);
+            std::wstring::basic_string(v76, "[", v77);
+            AwardScreen::DrawBottom((int)this, a2, (int)v72, (int)v74, (int)v76, -1);
+            std::wstring::~wstring(v76);
+            std::allocator<wchar_t>::~allocator(v77);
+            std::wstring::~wstring(v74);
+            std::allocator<wchar_t>::~allocator(v75);
+            std::wstring::~wstring(v72);
+            v17 = v73;
+          }
+          std::allocator<wchar_t>::~allocator(v17);
+          v10 = *(_QWORD *)&Sexy::AwardScreen_Trophy;
+          v9 = (Sexy::Image *)Sexy::IMAGE_TROPHY_HI_RES;
+          goto LABEL_52;
+        }
+        v13 = LawnApp::GetNumTrophies(v12, 2);
+        v14 = (LawnApp *)*((_DWORD *)this + 47);
+        v15 = 2;
+      }
+      MaxTrophies = LawnApp::GetMaxTrophies(v14, v15);
+      goto LABEL_27;
+    }
+    if ( Level > 49 )
+    {
+      if ( Level == 50 )
+      {
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Image *)Sexy::IMAGE_BACKGROUND1,
+          Sexy::AwardScreen_Note_Final_Background,
+          dword_591A9C,
+          dword_591AA0,
+          dword_591AA4);
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Sexy::Image *)Sexy::IMAGE_ZOMBIE_NOTE,
+          Sexy::AwardScreen_Note_Final_Paper,
+          dword_591AAC);
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Sexy::Image *)Sexy::IMAGE_ZOMBIE_FINAL_NOTE,
+          Sexy::AwardScreen_Note_Final_Text,
+          dword_591AB4);
+        std::allocator<wchar_t>::allocator(v145);
+        std::wstring::basic_string(v144, "[", v145);
+        v35 = Sexy::AwardScreen_Note_Message;
+        v36 = dword_591A34;
+        Sexy::Color::Color((Sexy::Color *)v146, 255, 200, 0, 255);
+        TodDrawString((int)a2, (int)v144, v35, v36, v4, v146[0], v146[1], v146[2], v146[3], 2);
+        std::wstring::~wstring(v144);
+        v25 = v145;
+        goto LABEL_75;
+      }
+      goto LABEL_73;
+    }
+    if ( Level > 44 )
+    {
+      if ( Level != 45 )
+        goto LABEL_73;
+      std::allocator<wchar_t>::allocator(v139);
+      std::wstring::basic_string(v138, "[", v139);
+      std::allocator<wchar_t>::allocator(v141);
+      std::wstring::basic_string(v140, "[", v141);
+      std::allocator<wchar_t>::allocator(v143);
+      std::wstring::basic_string(v142, "[", v143);
+      AwardScreen::DrawBottom((int)this, a2, (int)v138, (int)v140, (int)v142, -1);
+      std::wstring::~wstring(v142);
+      std::allocator<wchar_t>::~allocator(v143);
+      std::wstring::~wstring(v140);
+      std::allocator<wchar_t>::~allocator(v141);
+      std::wstring::~wstring(v138);
+      std::allocator<wchar_t>::~allocator(v139);
+      v28 = *(_DWORD *)(Sexy::IMAGE_BACON + 20);
+      v10 = *(_QWORD *)&Sexy::AwardScreen_DrawTrophyWateringCan_Pos;
+      v9 = (Sexy::Image *)Sexy::IMAGE_TROPHY_WATERINGCAN;
+    }
+    else
+    {
+      if ( Level > 39 )
+      {
+        if ( Level == 40 )
+        {
+          Sexy::Graphics::DrawImage(
+            a2,
+            (Image *)Sexy::IMAGE_BACKGROUND2,
+            Sexy::AwardScreen_Note_4_Background,
+            dword_591A7C,
+            dword_591A80,
+            dword_591A84);
+          Sexy::Graphics::DrawImage(
+            a2,
+            (Sexy::Image *)Sexy::IMAGE_ZOMBIE_NOTE,
+            Sexy::AwardScreen_Note_4_Paper,
+            dword_591A8C);
+          Sexy::Graphics::DrawImage(
+            a2,
+            (Sexy::Image *)Sexy::IMAGE_ZOMBIE_NOTE4,
+            Sexy::AwardScreen_Note_4_Text,
+            dword_591A94);
+          std::allocator<wchar_t>::allocator(v136);
+          std::wstring::basic_string(v135, "[", v136);
+          v33 = Sexy::AwardScreen_Note_Message;
+          v34 = dword_591A34;
+          Sexy::Color::Color((Sexy::Color *)v137, 255, 200, 0, 255);
+          TodDrawString((int)a2, (int)v135, v33, v34, v4, v137[0], v137[1], v137[2], v137[3], 2);
+          std::wstring::~wstring(v135);
+          v25 = v136;
+          goto LABEL_75;
+        }
+        goto LABEL_73;
+      }
+      if ( Level > 34 )
+      {
+        if ( Level != 35 )
+          goto LABEL_73;
+        std::allocator<wchar_t>::allocator(v130);
+        std::wstring::basic_string(v129, "[", v130);
+        std::allocator<wchar_t>::allocator(v132);
+        std::wstring::basic_string(v131, "[", v132);
+        std::allocator<wchar_t>::allocator(v134);
+        std::wstring::basic_string(v133, "[", v134);
+        AwardScreen::DrawBottom((int)this, a2, (int)v129, (int)v131, (int)v133, -1);
+        std::wstring::~wstring(v133);
+        std::allocator<wchar_t>::~allocator(v134);
+        std::wstring::~wstring(v131);
+        std::allocator<wchar_t>::~allocator(v132);
+        std::wstring::~wstring(v129);
+        std::allocator<wchar_t>::~allocator(v130);
+        v26 = &Sexy::IMAGE_TACO;
+        v27 = &Sexy::AwardScreen_Taco;
+      }
+      else
+      {
+        if ( Level > 29 )
+        {
+          if ( Level == 30 )
+          {
+            Sexy::Graphics::DrawImage(
+              a2,
+              (Image *)Sexy::IMAGE_BACKGROUND1,
+              Sexy::AwardScreen_Note_3_Background,
+              dword_591A5C,
+              dword_591A60,
+              dword_591A64);
+            Sexy::Graphics::DrawImage(
+              a2,
+              (Sexy::Image *)Sexy::IMAGE_ZOMBIE_NOTE,
+              Sexy::AwardScreen_Note_3_Paper,
+              dword_591A6C);
+            Sexy::Graphics::DrawImage(
+              a2,
+              (Sexy::Image *)Sexy::IMAGE_ZOMBIE_NOTE3,
+              Sexy::AwardScreen_Note_3_Text,
+              dword_591A74);
+            std::allocator<wchar_t>::allocator(v127);
+            std::wstring::basic_string(v126, "[", v127);
+            v31 = Sexy::AwardScreen_Note_Message;
+            v32 = dword_591A34;
+            Sexy::Color::Color((Sexy::Color *)v128, 255, 200, 0, 255);
+            TodDrawString((int)a2, (int)v126, v31, v32, v4, v128[0], v128[1], v128[2], v128[3], 2);
+            std::wstring::~wstring(v126);
+            v25 = v127;
+            goto LABEL_75;
+          }
+          goto LABEL_73;
+        }
+        if ( Level > 24 )
+        {
+          if ( Level != 25 )
+            goto LABEL_73;
+          if ( *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 47) + 1936) + 15184) == 27 )
+          {
+            std::allocator<wchar_t>::allocator(v115);
+            std::wstring::basic_string(v114, "[", v115);
+            std::allocator<wchar_t>::allocator(v117);
+            std::wstring::basic_string(v116, "[", v117);
+            std::allocator<wchar_t>::allocator(v119);
+            std::wstring::basic_string(v118, "[", v119);
+            AwardScreen::DrawBottom((int)this, a2, (int)v114, (int)v116, (int)v118, -1);
+            std::wstring::~wstring(v118);
+            std::allocator<wchar_t>::~allocator(v119);
+            std::wstring::~wstring(v116);
+            std::allocator<wchar_t>::~allocator(v117);
+            std::wstring::~wstring(v114);
+            std::allocator<wchar_t>::~allocator(v115);
+            v26 = &Sexy::IMAGE_PRESENTOPEN;
+          }
+          else
+          {
+            std::allocator<wchar_t>::allocator(v121);
+            std::wstring::basic_string(v120, "[", v121);
+            std::allocator<wchar_t>::allocator(v123);
+            std::wstring::basic_string(v122, "[", v123);
+            std::allocator<wchar_t>::allocator(v125);
+            std::wstring::basic_string(v124, "[", v125);
+            AwardScreen::DrawBottom((int)this, a2, (int)v120, (int)v122, (int)v124, -1);
+            std::wstring::~wstring(v124);
+            std::allocator<wchar_t>::~allocator(v125);
+            std::wstring::~wstring(v122);
+            std::allocator<wchar_t>::~allocator(v123);
+            std::wstring::~wstring(v120);
+            std::allocator<wchar_t>::~allocator(v121);
+            v26 = &Sexy::IMAGE_BACON;
+          }
+          v27 = &Sexy::AwardScreen_CarKeys;
+        }
+        else
+        {
+          if ( Level > 19 )
+          {
+            if ( Level == 20 )
+            {
+              Sexy::Graphics::DrawImage(
+                a2,
+                (Image *)Sexy::IMAGE_BACKGROUND2,
+                Sexy::AwardScreen_Note_2_Background,
+                dword_591A3C,
+                dword_591A40,
+                dword_591A44);
+              Sexy::Graphics::DrawImage(
+                a2,
+                (Sexy::Image *)Sexy::IMAGE_ZOMBIE_NOTE,
+                Sexy::AwardScreen_Note_2_Paper,
+                dword_591A4C);
+              Sexy::Graphics::DrawImage(
+                a2,
+                (Sexy::Image *)Sexy::IMAGE_ZOMBIE_NOTE2,
+                Sexy::AwardScreen_Note_2_Text,
+                dword_591A54);
+              std::allocator<wchar_t>::allocator(v112);
+              std::wstring::basic_string(v111, "[", v112);
+              v29 = Sexy::AwardScreen_Note_Message;
+              v30 = dword_591A34;
+              Sexy::Color::Color((Sexy::Color *)v113, 255, 200, 0, 255);
+              TodDrawString((int)a2, (int)v111, v29, v30, v4, v113[0], v113[1], v113[2], v113[3], 2);
+              std::wstring::~wstring(v111);
+              v25 = v112;
+              goto LABEL_75;
+            }
+LABEL_73:
+            AwardScreen::DrawAwardSeed(this, a2);
+            goto LABEL_76;
+          }
+          if ( Level > 14 )
+          {
+            if ( Level != 15 )
+              goto LABEL_73;
+            std::allocator<wchar_t>::allocator(v106);
+            std::wstring::basic_string(v105, "[", v106);
+            std::allocator<wchar_t>::allocator(v108);
+            std::wstring::basic_string(v107, "[", v108);
+            std::allocator<wchar_t>::allocator(v110);
+            std::wstring::basic_string(v109, "[", v110);
+            AwardScreen::DrawBottom((int)this, a2, (int)v105, (int)v107, (int)v109, -1);
+            std::wstring::~wstring(v109);
+            std::allocator<wchar_t>::~allocator(v110);
+            std::wstring::~wstring(v107);
+            std::allocator<wchar_t>::~allocator(v108);
+            std::wstring::~wstring(v105);
+            std::allocator<wchar_t>::~allocator(v106);
+            v26 = &Sexy::IMAGE_ALMANAC;
+            v27 = &Sexy::AwardScreen_Almanac;
+          }
+          else
+          {
+            if ( Level == 1 )
+            {
+              if ( LawnApp::HasFinishedAdventure(*((LawnApp **)this + 47)) )
+              {
+                std::allocator<wchar_t>::allocator(v148);
+                std::wstring::basic_string(v147, "[", v148);
+                std::allocator<wchar_t>::allocator(v150);
+                std::wstring::basic_string(v149, &unk_4D72F0, v150);
+                std::allocator<wchar_t>::allocator(v152);
+                std::wstring::basic_string(v151, "[", v152);
+                AwardScreen::DrawBottom((int)this, a2, (int)v147, (int)v149, (int)v151, -1);
+                std::wstring::~wstring(v151);
+                std::allocator<wchar_t>::~allocator(v152);
+                std::wstring::~wstring(v149);
+                std::allocator<wchar_t>::~allocator(v150);
+                std::wstring::~wstring(v147);
+                v25 = v148;
+                goto LABEL_75;
+              }
+              goto LABEL_73;
+            }
+            if ( Level != 5 )
+            {
+              if ( Level == 10 )
+              {
+                Sexy::Graphics::DrawImage(
+                  a2,
+                  (Image *)Sexy::IMAGE_BACKGROUND1,
+                  Sexy::AwardScreen_Note_1_Background,
+                  dword_591A14,
+                  dword_591A18,
+                  dword_591A1C);
+                Sexy::Graphics::DrawImage(
+                  a2,
+                  (Sexy::Image *)Sexy::IMAGE_ZOMBIE_NOTE,
+                  Sexy::AwardScreen_Note_1_Paper,
+                  dword_591A24);
+                Sexy::Graphics::DrawImage(
+                  a2,
+                  (Sexy::Image *)Sexy::IMAGE_ZOMBIE_NOTE1,
+                  Sexy::AwardScreen_Note_1_Text,
+                  dword_591A2C);
+                std::allocator<wchar_t>::allocator(v103);
+                std::wstring::basic_string(v102, "[", v103);
+                v23 = Sexy::AwardScreen_Note_Message;
+                v24 = dword_591A34;
+                Sexy::Color::Color((Sexy::Color *)v104, 255, 200, 0, 255);
+                TodDrawString((int)a2, (int)v102, v23, v24, v4, v104[0], v104[1], v104[2], v104[3], 2);
+                std::wstring::~wstring(v102);
+                v25 = v103;
+LABEL_75:
+                std::allocator<wchar_t>::~allocator(v25);
+                goto LABEL_76;
+              }
+              goto LABEL_73;
+            }
+            std::allocator<wchar_t>::allocator(v97);
+            std::wstring::basic_string(v96, "[", v97);
+            std::allocator<wchar_t>::allocator(v99);
+            std::wstring::basic_string(v98, "[", v99);
+            std::allocator<wchar_t>::allocator(v101);
+            std::wstring::basic_string(v100, "[", v101);
+            AwardScreen::DrawBottom((int)this, a2, (int)v96, (int)v98, (int)v100, -1);
+            std::wstring::~wstring(v100);
+            std::allocator<wchar_t>::~allocator(v101);
+            std::wstring::~wstring(v98);
+            std::allocator<wchar_t>::~allocator(v99);
+            std::wstring::~wstring(v96);
+            std::allocator<wchar_t>::~allocator(v97);
+            v26 = &Sexy::IMAGE_SHOVEL_HI_RES;
+            v27 = &Sexy::AwardScreen_Shovel;
+          }
+        }
+      }
+      v9 = (Sexy::Image *)*v26;
+      v28 = *(_DWORD *)(*v26 + 20);
+      v10 = *(_QWORD *)v27;
+    }
+    LODWORD(v10) = v10 - v28 / 2;
+    goto LABEL_52;
+  }
+}
+
+
+1235. __ZN11AwardScreen6ResizeEiiii  (Address: 0x6743c)
+伪c代码:
+int __fastcall AwardScreen::Resize(AwardScreen *this, int a2, int a3, int a4, int a5)
+{
+  return Sexy::Widget::Resize(this, a2, a3, a4, a5);
+}
+
+
+1236. __ZN11AwardScreen21AwardScreenInitializeE9AwardTypebb  (Address: 0x6745c)
+伪c代码:
+void __fastcall AwardScreen::AwardScreenInitialize(int a1, int a2, int a3, char a4)
+{
+  _BOOL4 v4; // r1
+  int v5; // r1
+  int v6; // r5
+  int v7; // r6
+  int v8; // r0
+  _DWORD *v9; // r1
+  int v10; // r0
+  int v11; // r3
+  __int64 v12; // r0
+  int v13; // r2
+  int v14; // lr
+  unsigned int v15; // r12
+  unsigned int v16; // r3
+  int Level; // r5
+  int v18; // r1
+  int v19; // r1
+  int v20; // r1
+  _BYTE *v21; // r0
+  LawnApp *v22; // r0
+  int v23; // r1
+  int v24; // r1
+  int v25; // r1
+  int v26; // r1
+  int v27; // r1
+  int v28; // r1
+  int v29; // r1
+  int v30; // r1
+  int v31; // r1
+  int v32; // r1
+  int v33; // r1
+  int v34; // r1
+  GameButton *v35; // r4
+  GameButton *v36; // r6
+  _BOOL4 v37; // r6
+  _DWORD *v38; // r10
+  int v39; // r1
+  int v40; // r2
+  int v41; // r3
+  _DWORD *v42; // r10
+  int v43; // r1
+  int v44; // r2
+  int v45; // r3
+  int v46; // r0
+  unsigned int v47; // r0
+  int v48; // r3
+  int v49; // r12
+  int v50; // r1
+  int v51; // r1
+  GameButton *v52; // r8
+  GameButton *v53; // r6
+  _DWORD *v54; // r10
+  int v55; // r1
+  int v56; // r2
+  int v57; // r3
+  _DWORD *v58; // r10
+  int v59; // r1
+  int v60; // r2
+  int v61; // r3
+  GameButton *v62; // r0
+  GameButton *v63; // r6
+  int v64; // r0
+  int v65; // r0
+  int v66; // r0
+  _DWORD *v67; // r1
+  int v68; // r2
+  _DWORD *v69; // r10
+  int v70; // r1
+  int v71; // r2
+  int v72; // r3
+  _DWORD *v73; // r10
+  int v74; // r1
+  int v75; // r2
+  int v76; // r3
+  int v77; // r0
+  _BYTE *v78; // r2
+  int v79; // r0
+  bool v80; // r6
+  int v81; // r6
+  _BYTE *v82; // r0
+  int v83; // r6
+  int v84; // r6
+  int v85; // r6
+  _BYTE *v86; // r0
+  int v87; // r6
+  int v88; // r6
+  GameButton *v89; // r4
+  GameButton *v90; // r5
+  int v91; // r4
+  _DWORD *v92; // r6
+  int v93; // r1
+  int v94; // r2
+  int v95; // r3
+  _DWORD *v96; // r6
+  int v97; // r1
+  int v98; // r2
+  int v99; // r3
+  int v100; // r0
+  GameButton *v101; // r4
+  unsigned int v102; // r0
+  GameButton *v103; // r5
+  GameButton *v104; // r6
+  int v105; // r4
+  _DWORD *v106; // r6
+  int v107; // r1
+  int v108; // r2
+  int v109; // r3
+  _DWORD *v110; // r6
+  int v111; // r1
+  int v112; // r2
+  int v113; // r3
+  int v114; // r1
+  int v115; // r4
+  int v116; // r0
+  unsigned int v117; // r0
+  LawnApp **v119; // [sp+18h] [bp-310h]
+  int v121; // [sp+24h] [bp-304h]
+  int v122; // [sp+2Ch] [bp-2FCh]
+  int v123; // [sp+30h] [bp-2F8h]
+  int v124; // [sp+34h] [bp-2F4h]
+  _BYTE v125[8]; // [sp+38h] [bp-2F0h] BYREF
+  _BYTE v126[8]; // [sp+40h] [bp-2E8h] BYREF
+  _BYTE v127[8]; // [sp+48h] [bp-2E0h] BYREF
+  _BYTE v128[8]; // [sp+50h] [bp-2D8h] BYREF
+  _BYTE v129[8]; // [sp+58h] [bp-2D0h] BYREF
+  _BYTE v130[8]; // [sp+60h] [bp-2C8h] BYREF
+  _BYTE v131[8]; // [sp+68h] [bp-2C0h] BYREF
+  _BYTE v132[8]; // [sp+70h] [bp-2B8h] BYREF
+  _BYTE v133[8]; // [sp+78h] [bp-2B0h] BYREF
+  _BYTE v134[8]; // [sp+80h] [bp-2A8h] BYREF
+  _BYTE v135[8]; // [sp+88h] [bp-2A0h] BYREF
+  _BYTE v136[8]; // [sp+90h] [bp-298h] BYREF
+  _BYTE v137[8]; // [sp+98h] [bp-290h] BYREF
+  _BYTE v138[8]; // [sp+A0h] [bp-288h] BYREF
+  _BYTE v139[8]; // [sp+A8h] [bp-280h] BYREF
+  _BYTE v140[8]; // [sp+B0h] [bp-278h] BYREF
+  _BYTE v141[8]; // [sp+B8h] [bp-270h] BYREF
+  _BYTE v142[8]; // [sp+C0h] [bp-268h] BYREF
+  _BYTE v143[8]; // [sp+C8h] [bp-260h] BYREF
+  _BYTE v144[8]; // [sp+D0h] [bp-258h] BYREF
+  _BYTE v145[8]; // [sp+D8h] [bp-250h] BYREF
+  _BYTE v146[8]; // [sp+E0h] [bp-248h] BYREF
+  _BYTE v147[8]; // [sp+E8h] [bp-240h] BYREF
+  _BYTE v148[8]; // [sp+F0h] [bp-238h] BYREF
+  _BYTE v149[8]; // [sp+F8h] [bp-230h] BYREF
+  _BYTE v150[8]; // [sp+100h] [bp-228h] BYREF
+  _BYTE v151[8]; // [sp+108h] [bp-220h] BYREF
+  _BYTE v152[8]; // [sp+110h] [bp-218h] BYREF
+  _BYTE v153[8]; // [sp+118h] [bp-210h] BYREF
+  _BYTE v154[8]; // [sp+120h] [bp-208h] BYREF
+  _BYTE v155[8]; // [sp+128h] [bp-200h] BYREF
+  _BYTE v156[8]; // [sp+130h] [bp-1F8h] BYREF
+  _DWORD v157[4]; // [sp+138h] [bp-1F0h] BYREF
+  _DWORD v158[4]; // [sp+148h] [bp-1E0h] BYREF
+  _DWORD v159[4]; // [sp+158h] [bp-1D0h] BYREF
+  _DWORD v160[4]; // [sp+168h] [bp-1C0h] BYREF
+  _BYTE v161[8]; // [sp+178h] [bp-1B0h] BYREF
+  _BYTE v162[8]; // [sp+180h] [bp-1A8h] BYREF
+  _BYTE v163[8]; // [sp+188h] [bp-1A0h] BYREF
+  _BYTE v164[8]; // [sp+190h] [bp-198h] BYREF
+  _DWORD v165[4]; // [sp+198h] [bp-190h] BYREF
+  _DWORD v166[4]; // [sp+1A8h] [bp-180h] BYREF
+  _BYTE v167[8]; // [sp+1B8h] [bp-170h] BYREF
+  _BYTE v168[8]; // [sp+1C0h] [bp-168h] BYREF
+  _BYTE v169[8]; // [sp+1C8h] [bp-160h] BYREF
+  _BYTE v170[8]; // [sp+1D0h] [bp-158h] BYREF
+  _BYTE v171[8]; // [sp+1D8h] [bp-150h] BYREF
+  _BYTE v172[8]; // [sp+1E0h] [bp-148h] BYREF
+  _BYTE v173[8]; // [sp+1E8h] [bp-140h] BYREF
+  _BYTE v174[8]; // [sp+1F0h] [bp-138h] BYREF
+  _BYTE v175[8]; // [sp+1F8h] [bp-130h] BYREF
+  _BYTE v176[8]; // [sp+200h] [bp-128h] BYREF
+  _BYTE v177[8]; // [sp+208h] [bp-120h] BYREF
+  _BYTE v178[8]; // [sp+210h] [bp-118h] BYREF
+  _BYTE v179[8]; // [sp+218h] [bp-110h] BYREF
+  _BYTE v180[8]; // [sp+220h] [bp-108h] BYREF
+  _DWORD v181[4]; // [sp+228h] [bp-100h] BYREF
+  _DWORD v182[4]; // [sp+238h] [bp-F0h] BYREF
+  _BYTE v183[8]; // [sp+248h] [bp-E0h] BYREF
+  _BYTE v184[8]; // [sp+250h] [bp-D8h] BYREF
+  _DWORD v185[4]; // [sp+258h] [bp-D0h] BYREF
+  _DWORD v186[4]; // [sp+268h] [bp-C0h] BYREF
+  _BYTE v187[8]; // [sp+278h] [bp-B0h] BYREF
+  _BYTE v188[4]; // [sp+280h] [bp-A8h] BYREF
+  GameButton *v189; // [sp+284h] [bp-A4h]
+  GameButton *v190; // [sp+288h] [bp-A0h]
+  GameButton *v191; // [sp+28Ch] [bp-9Ch]
+  GameButton *v192; // [sp+290h] [bp-98h]
+  GameButton *v193; // [sp+294h] [bp-94h]
+
+  *(_BYTE *)(a1 + 57) = 0;
+  *(_DWORD *)(a1 + 192) = 180;
+  *(_DWORD *)(a1 + 196) = a2;
+  if ( a3 )
+    v4 = *(_BYTE *)(a1 + 226) == 0;
+  else
+    v4 = 0;
+  *(_BYTE *)(a1 + 224) = v4;
+  *(_DWORD *)(a1 + 208) = 0;
+  *(_BYTE *)(a1 + 225) = a4;
+  *(_DWORD *)(a1 + 216) = *(_DWORD *)(a1 + 212);
+  std::allocator<char>::allocator(v126, v4);
+  std::string::string(v125, "Almanac", v126);
+  TodLoadResources((const std::string *)v125, 1);
+  std::string::~string((std::string *)v125);
+  std::allocator<char>::~allocator(v126);
+  if ( *(_BYTE *)(a1 + 224) )
+  {
+    std::allocator<char>::allocator(v128, v5);
+    std::string::string(v127, "DelayLoad_AchievementsScreen", v128);
+    TodLoadResources((const std::string *)v127, 1);
+    std::string::~string((std::string *)v127);
+    std::allocator<char>::~allocator(v128);
+    v6 = 0;
+    v7 = 14864;
+    v119 = (LawnApp **)(a1 + 188);
+    do
+    {
+      v8 = *((_DWORD *)*v119 + 484);
+      if ( *(_BYTE *)(v8 + v7 + 100) && !*(_BYTE *)(v8 + v7) )
+      {
+        *(_BYTE *)(v8 + v7) = 1;
+        v9 = *(_DWORD **)(a1 + 216);
+        v121 = Sexy::AwardScreen_AchievementAnimTime_Offset_Start + 100 * (((int)v9 - *(_DWORD *)(a1 + 212)) / 24);
+        v123 = Sexy::AwardScreen_AchievementStart_Y;
+        v124 = Sexy::AwardScreen_AchievementStart_Y;
+        if ( v9 == *(_DWORD **)(a1 + 220) )
+        {
+          std::vector<AwardScreen::AchievementItem>::_M_insert_aux(a1 + 212);
+        }
+        else
+        {
+          v10 = 0;
+          if ( v9 )
+          {
+            *v9 = v6;
+            v9[1] = v121;
+            v9[2] = v121 + 100;
+            v9[3] = v122;
+            v9[4] = v123;
+            v9[5] = v124;
+            v10 = *(_DWORD *)(a1 + 216);
+          }
+          *(_DWORD *)(a1 + 216) = v10 + 24;
+        }
+      }
+      ++v6;
+      ++v7;
+    }
+    while ( v6 != 46 );
+    v11 = *(_DWORD *)(a1 + 216);
+    LODWORD(v12) = *(_DWORD *)(a1 + 212);
+    if ( (_DWORD)v12 == v11 )
+    {
+      *(_BYTE *)(a1 + 224) = 0;
+    }
+    else
+    {
+      v13 = Sexy::AwardScreen_AchievementItemHeight;
+      v14 = 12;
+      v15 = 0;
+      v16 = (v11 - (int)v12) / 24 * Sexy::AwardScreen_AchievementItemHeight / 2
+          + 18
+          - ((unsigned int)((v11 - (int)v12) / 24 * Sexy::AwardScreen_AchievementItemHeight) >> 1);
+      do
+      {
+        ++v15;
+        *(_DWORD *)(v12 + v14) = v16;
+        v16 += v13;
+        v14 += 24;
+        v12 = *(_QWORD *)(a1 + 212);
+        HIDWORD(v12) = (HIDWORD(v12) - (int)v12) / 24;
+      }
+      while ( v15 < HIDWORD(v12) );
+      if ( HIDWORD(v12) >= 4 )
+        AwardScreen::CreateWidget((AwardScreen *)a1, SHIDWORD(v12), v13);
+    }
+    LawnApp::WriteCurrentUserConfig(*v119);
+  }
+  else
+  {
+    v119 = (LawnApp **)(a1 + 188);
+  }
+  Level = PlayerInfo::GetLevel(*((PlayerInfo **)*v119 + 484), 0);
+  v18 = *(_DWORD *)(a1 + 196);
+  if ( v18 == 1 )
+  {
+    LawnApp::DelayLoadBackgroundResource(*v119, "DelayLoad_Background6");
+    std::allocator<char>::allocator(v130, v19);
+    std::string::string(v129, "DelayLoad_ZombieNote", v130);
+    TodLoadResources((const std::string *)v129, 1);
+    std::string::~string((std::string *)v129);
+    std::allocator<char>::~allocator(v130);
+    std::allocator<char>::allocator(v132, v20);
+    std::string::string(v131, "DelayLoad_credits_note", v132);
+    TodLoadResources((const std::string *)v131, 1);
+    std::string::~string((std::string *)v131);
+    v21 = v132;
+  }
+  else
+  {
+    v22 = *v119;
+    if ( v18 == 2 )
+    {
+      LawnApp::DelayLoadBackgroundResource(v22, "DelayLoad_Background1");
+      std::allocator<char>::allocator(v134, v23);
+      std::string::string(v133, "DelayLoad_ZombieNote", v134);
+      TodLoadResources((const std::string *)v133, 1);
+      std::string::~string((std::string *)v133);
+      std::allocator<char>::~allocator(v134);
+      std::allocator<char>::allocator(v136, v24);
+      std::string::string(v135, "DelayLoad_ZombieNoteHelp", v136);
+      TodLoadResources((const std::string *)v135, 1);
+      std::string::~string((std::string *)v135);
+      v21 = v136;
+    }
+    else
+    {
+      if ( !LawnApp::IsAdventureMode(v22) )
+        goto LABEL_40;
+      if ( Level > 19 )
+      {
+        if ( Level > 29 )
+        {
+          switch ( Level )
+          {
+            case 30:
+              LawnApp::DelayLoadBackgroundResource(*v119, "DelayLoad_Background1");
+              std::allocator<char>::allocator(v146, v31);
+              std::string::string(v145, "DelayLoad_ZombieNote", v146);
+              TodLoadResources((const std::string *)v145, 1);
+              std::string::~string((std::string *)v145);
+              std::allocator<char>::~allocator(v146);
+              std::allocator<char>::allocator(v148, v32);
+              std::string::string(v147, "DelayLoad_ZombieNote3", v148);
+              TodLoadResources((const std::string *)v147, 1);
+              std::string::~string((std::string *)v147);
+              v21 = v148;
+              break;
+            case 40:
+              LawnApp::DelayLoadBackgroundResource(*v119, "DelayLoad_Background2");
+              std::allocator<char>::allocator(v150, v33);
+              std::string::string(v149, "DelayLoad_ZombieNote", v150);
+              TodLoadResources((const std::string *)v149, 1);
+              std::string::~string((std::string *)v149);
+              std::allocator<char>::~allocator(v150);
+              std::allocator<char>::allocator(v152, v34);
+              std::string::string(v151, "DelayLoad_ZombieNote4", v152);
+              TodLoadResources((const std::string *)v151, 1);
+              std::string::~string((std::string *)v151);
+              v21 = v152;
+              break;
+            case 50:
+              LawnApp::DelayLoadBackgroundResource(*v119, "DelayLoad_Background1");
+              std::allocator<char>::allocator(v154, v29);
+              std::string::string(v153, "DelayLoad_ZombieNote", v154);
+              TodLoadResources((const std::string *)v153, 1);
+              std::string::~string((std::string *)v153);
+              std::allocator<char>::~allocator(v154);
+              std::allocator<char>::allocator(v156, v30);
+              std::string::string(v155, "DelayLoad_ZombieFinalNote", v156);
+              TodLoadResources((const std::string *)v155, 1);
+              std::string::~string((std::string *)v155);
+              v21 = v156;
+              break;
+            default:
+              goto LABEL_40;
+          }
+        }
+        else
+        {
+          if ( Level != 20 )
+            goto LABEL_40;
+          LawnApp::DelayLoadBackgroundResource(*v119, "DelayLoad_Background2");
+          std::allocator<char>::allocator(v142, v27);
+          std::string::string(v141, "DelayLoad_ZombieNote", v142);
+          TodLoadResources((const std::string *)v141, 1);
+          std::string::~string((std::string *)v141);
+          std::allocator<char>::~allocator(v142);
+          std::allocator<char>::allocator(v144, v28);
+          std::string::string(v143, "DelayLoad_ZombieNote2", v144);
+          TodLoadResources((const std::string *)v143, 1);
+          std::string::~string((std::string *)v143);
+          v21 = v144;
+        }
+      }
+      else
+      {
+        if ( Level != 10 )
+          goto LABEL_40;
+        LawnApp::DelayLoadBackgroundResource(*v119, "DelayLoad_Background1");
+        std::allocator<char>::allocator(v138, v25);
+        std::string::string(v137, "DelayLoad_ZombieNote", v138);
+        TodLoadResources((const std::string *)v137, 1);
+        std::string::~string((std::string *)v137);
+        std::allocator<char>::~allocator(v138);
+        std::allocator<char>::allocator(v140, v26);
+        std::string::string(v139, "DelayLoad_ZombieNote1", v140);
+        TodLoadResources((const std::string *)v139, 1);
+        std::string::~string((std::string *)v139);
+        v21 = v140;
+      }
+    }
+  }
+  std::allocator<char>::~allocator(v21);
+LABEL_40:
+  v35 = *(GameButton **)(a1 + 168);
+  if ( v35 )
+  {
+    GameButton::~GameButton(v35);
+    operator delete(v35);
+    *(_DWORD *)(a1 + 168) = 0;
+  }
+  v189 = (GameButton *)operator new(0x110u);
+  v36 = v189;
+  GameButton::GameButton(v189, 100);
+  *(_DWORD *)(a1 + 168) = v36;
+  v37 = 0;
+  *((_DWORD *)v189 + 36) = 0;
+  *(_DWORD *)(*(_DWORD *)(a1 + 168) + 148) = 0;
+  GameButton::SetFont(*(GameButton **)(a1 + 168), (Sexy::Font *)Sexy::FONT_DWARVENTODCRAFT15);
+  v38 = *(_DWORD **)(a1 + 168);
+  Sexy::Color::Color((Sexy::Color *)v157, 213, 159, 43);
+  v39 = v157[1];
+  v40 = v157[2];
+  v41 = v157[3];
+  v38[7] = v157[0];
+  v38[8] = v39;
+  v38[9] = v40;
+  v38[10] = v41;
+  v42 = *(_DWORD **)(a1 + 168);
+  Sexy::Color::Color((Sexy::Color *)v158, 213, 159, 43);
+  v43 = v158[1];
+  v44 = v158[2];
+  v45 = v158[3];
+  v42[11] = v158[0];
+  v42[12] = v43;
+  v42[13] = v44;
+  v42[14] = v45;
+  *(_DWORD *)(*(_DWORD *)(a1 + 168) + 260) = -1;
+  *(_DWORD *)(*(_DWORD *)(a1 + 168) + 4) = a1;
+  *(_BYTE *)(*(_DWORD *)(a1 + 168) + 225) = 0;
+  *(_BYTE *)(*(_DWORD *)(a1 + 168) + 26) = 0;
+  *(_DWORD *)(*(_DWORD *)(a1 + 168) + 140) = Sexy::IMAGE_AWARDS_CONTINUE_BUTTON;
+  *(_DWORD *)(*(_DWORD *)(a1 + 168) + 152) = Sexy::IMAGE_AWARDS_CONTINUE_BUTTON_DISABLED;
+  *(_DWORD *)(*(_DWORD *)(a1 + 168) + 156) = Sexy::IMAGE_AWARDS_CONTINUE_BUTTON_HIGHLIGHT;
+  if ( !*((_DWORD *)*v119 + 472) )
+  {
+    v46 = PlayerInfo::GetLevel(*((PlayerInfo **)*v119 + 484), 0);
+    if ( v46 <= 19 )
+    {
+      v37 = v46 != 10;
+      goto LABEL_48;
+    }
+    v47 = v46 - 20;
+    if ( v47 <= 0x1E && ((1 << v47) & 0x40100401) != 0 )
+      goto LABEL_48;
+  }
+  v37 = 1;
+LABEL_48:
+  v48 = *(_DWORD *)(Sexy::IMAGE_AWARDS_CONTINUE_BUTTON + 20);
+  v49 = v48 / 2;
+  v50 = *((_DWORD *)*v119 + 27) / 2;
+  if ( v37 )
+    v51 = v50 - v49;
+  else
+    v51 = v50 - 3 * v49;
+  GameButton::Resize(
+    *(GameButton **)(a1 + 168),
+    v51,
+    Sexy::AwardScreen_AchievementStartContinueButton_Y,
+    v48,
+    Sexy::AwardScreen_AchievementStartContinueButton_Height);
+  *(_DWORD *)(*(_DWORD *)(a1 + 168) + 132) = 0;
+  v52 = *(GameButton **)(a1 + 176);
+  if ( v52 )
+  {
+    GameButton::~GameButton(v52);
+    operator delete(v52);
+    *(_DWORD *)(a1 + 176) = 0;
+  }
+  v190 = (GameButton *)operator new(0x110u);
+  v53 = v190;
+  GameButton::GameButton(v190, 100);
+  *(_DWORD *)(a1 + 176) = v53;
+  if ( *(_BYTE *)(a1 + 224) )
+  {
+    *((_BYTE *)v190 + 252) = 1;
+  }
+  else
+  {
+    *((_DWORD *)v190 + 35) = Sexy::IMAGE_AWARDS_CONTINUE_BUTTON;
+    *(_DWORD *)(*(_DWORD *)(a1 + 176) + 152) = Sexy::IMAGE_AWARDS_CONTINUE_BUTTON_DISABLED;
+    *(_DWORD *)(*(_DWORD *)(a1 + 176) + 156) = Sexy::IMAGE_AWARDS_CONTINUE_BUTTON_HIGHLIGHT;
+  }
+  *(_DWORD *)(*(_DWORD *)(a1 + 176) + 144) = 0;
+  *(_DWORD *)(*(_DWORD *)(a1 + 176) + 148) = 0;
+  GameButton::SetFont(*(GameButton **)(a1 + 176), (Sexy::Font *)Sexy::FONT_DWARVENTODCRAFT15);
+  v54 = *(_DWORD **)(a1 + 176);
+  Sexy::Color::Color((Sexy::Color *)v159, 213, 159, 43);
+  v55 = v159[1];
+  v56 = v159[2];
+  v57 = v159[3];
+  v54[7] = v159[0];
+  v54[8] = v55;
+  v54[9] = v56;
+  v54[10] = v57;
+  v58 = *(_DWORD **)(a1 + 176);
+  Sexy::Color::Color((Sexy::Color *)v160, 213, 159, 43);
+  v59 = v160[1];
+  v60 = v160[2];
+  v61 = v160[3];
+  v58[11] = v160[0];
+  v58[12] = v59;
+  v58[13] = v60;
+  v58[14] = v61;
+  v62 = *(GameButton **)(a1 + 176);
+  if ( *(_BYTE *)(a1 + 224) )
+    GameButton::Resize(v62, 370, 510, 156, 42);
+  else
+    GameButton::Resize(v62, 150, 340, 156, 42);
+  *(_DWORD *)(*(_DWORD *)(a1 + 176) + 132) = 0;
+  *(_DWORD *)(*(_DWORD *)(a1 + 176) + 260) = -1;
+  *(_DWORD *)(*(_DWORD *)(a1 + 176) + 4) = a1;
+  *(_BYTE *)(*(_DWORD *)(a1 + 176) + 225) = 1;
+  *(_BYTE *)(*(_DWORD *)(a1 + 176) + 26) = 1;
+  v63 = *(GameButton **)(a1 + 172);
+  if ( !v63 )
+  {
+    v191 = (GameButton *)operator new(0x110u);
+    v63 = v191;
+    GameButton::GameButton(v191, 101);
+    *(_DWORD *)(a1 + 172) = v63;
+  }
+  std::allocator<wchar_t>::allocator(v162);
+  std::wstring::basic_string(v161, "[", v162);
+  GameButton::SetLabel(v63, v161);
+  std::wstring::~wstring(v161);
+  std::allocator<wchar_t>::~allocator(v162);
+  *(_DWORD *)(*(_DWORD *)(a1 + 172) + 140) = Sexy::IMAGE_BOARD_MENU_BUTTON;
+  *(_DWORD *)(*(_DWORD *)(a1 + 172) + 144) = 0;
+  *(_DWORD *)(*(_DWORD *)(a1 + 172) + 148) = 0;
+  *(_DWORD *)(*(_DWORD *)(a1 + 172) + 152) = 0;
+  *(_DWORD *)(*(_DWORD *)(a1 + 172) + 156) = 0;
+  GameButton::Resize(
+    *(GameButton **)(a1 + 172),
+    *((_DWORD *)*v119 + 27) - 20 - *(_DWORD *)(Sexy::IMAGE_BOARD_MENU_BUTTON + 20),
+    25,
+    *(_DWORD *)(Sexy::IMAGE_BOARD_MENU_BUTTON + 20),
+    *(_DWORD *)(Sexy::IMAGE_BOARD_MENU_BUTTON + 24));
+  *(_DWORD *)(*(_DWORD *)(a1 + 172) + 4) = a1;
+  *(_BYTE *)(*(_DWORD *)(a1 + 172) + 225) = 0;
+  *(_BYTE *)(*(_DWORD *)(a1 + 172) + 26) = 0;
+  v64 = *(_DWORD *)(a1 + 164);
+  if ( v64 )
+  {
+    *(_BYTE *)(v64 + 253) = 1;
+    *(_BYTE *)(*(_DWORD *)(a1 + 164) + 78) = 1;
+  }
+  if ( LawnApp::IsFirstTimeAdventureMode(*v119) && Level <= 3 )
+  {
+    *(_BYTE *)(*(_DWORD *)(a1 + 172) + 225) = 1;
+    *(_BYTE *)(*(_DWORD *)(a1 + 172) + 26) = 1;
+  }
+  v65 = *(_DWORD *)(a1 + 164);
+  if ( v65 )
+  {
+    *(_BYTE *)(v65 + 253) = 1;
+    *(_BYTE *)(*(_DWORD *)(a1 + 164) + 78) = 1;
+  }
+  v66 = *(_DWORD *)(a1 + 196);
+  if ( v66 == 2 )
+  {
+    v81 = *(_DWORD *)(a1 + 168);
+    std::allocator<wchar_t>::allocator(v168);
+    std::wstring::basic_string(v167, "[", v168);
+    GameButton::SetLabel(v81, v167);
+    std::wstring::~wstring(v167);
+    v82 = v168;
+LABEL_80:
+    std::allocator<wchar_t>::~allocator(v82);
+    *(_BYTE *)(*(_DWORD *)(a1 + 172) + 225) = 1;
+    *(_BYTE *)(*(_DWORD *)(a1 + 172) + 26) = 1;
+    goto LABEL_95;
+  }
+  if ( v66 != 1 )
+  {
+    if ( !LawnApp::IsAdventureMode(*v119) )
+    {
+      v83 = *(_DWORD *)(a1 + 168);
+      std::allocator<wchar_t>::allocator(v170);
+      std::wstring::basic_string(v169, "[", v170);
+      GameButton::SetLabel(v83, v169);
+      std::wstring::~wstring(v169);
+      v82 = v170;
+      goto LABEL_80;
+    }
+    if ( Level <= 14 )
+    {
+      if ( Level == 1 && LawnApp::HasFinishedAdventure(*v119) )
+      {
+        v84 = *(_DWORD *)(a1 + 168);
+        std::allocator<wchar_t>::allocator(v172);
+        std::wstring::basic_string(v171, "[", v172);
+        GameButton::SetLabel(v84, v171);
+        std::wstring::~wstring(v171);
+        v82 = v172;
+        goto LABEL_80;
+      }
+      goto LABEL_93;
+    }
+    if ( Level > 24 )
+    {
+      if ( (unsigned int)(Level - 25) <= 0x14 && ((unsigned int)&loc_100400 & (1 << (Level - 25))) != 0 )
+      {
+        v87 = *(_DWORD *)(a1 + 168);
+        std::allocator<wchar_t>::allocator(v176);
+        std::wstring::basic_string(v175, "[", v176);
+        GameButton::SetLabel(v87, v175);
+        std::wstring::~wstring(v175);
+        v86 = v176;
+        goto LABEL_94;
+      }
+    }
+    else if ( Level == 15 )
+    {
+      v85 = *(_DWORD *)(a1 + 168);
+      std::allocator<wchar_t>::allocator(v174);
+      std::wstring::basic_string(v173, "[", v174);
+      GameButton::SetLabel(v85, v173);
+      std::wstring::~wstring(v173);
+      v86 = v174;
+LABEL_94:
+      std::allocator<wchar_t>::~allocator(v86);
+      goto LABEL_95;
+    }
+LABEL_93:
+    v88 = *(_DWORD *)(a1 + 168);
+    std::allocator<wchar_t>::allocator(v178);
+    std::wstring::basic_string(v177, "[", v178);
+    GameButton::SetLabel(v88, v177);
+    std::wstring::~wstring(v177);
+    v86 = v178;
+    goto LABEL_94;
+  }
+  if ( !*(_DWORD *)(a1 + 164) )
+  {
+    std::allocator<wchar_t>::allocator(v164);
+    std::wstring::basic_string(v163, "[", v164);
+    *(_DWORD *)(a1 + 164) = MakeNewButton(
+                              100,
+                              a1 + 160,
+                              v163,
+                              Sexy::FONT_HOUSEOFTERROR28,
+                              Sexy::IMAGE_CREDITS_PLAYBUTTON,
+                              0,
+                              0);
+    std::wstring::~wstring(v163);
+    std::allocator<wchar_t>::~allocator(v164);
+  }
+  v67 = (_DWORD *)(a1 + 4);
+  while ( 1 )
+  {
+    v67 = (_DWORD *)*v67;
+    if ( v67 == (_DWORD *)(a1 + 4) )
+      break;
+    v68 = *(_DWORD *)(a1 + 164);
+    if ( v67[2] == v68 )
+      goto LABEL_76;
+  }
+  (*(void (__fastcall **)(int, _DWORD))(*(_DWORD *)a1 + 16))(a1, *(_DWORD *)(a1 + 164));
+  v68 = *(_DWORD *)(a1 + 164);
+LABEL_76:
+  *(_DWORD *)(v68 + 320) = 1;
+  *(_DWORD *)(*(_DWORD *)(a1 + 164) + 324) = 1;
+  v69 = *(_DWORD **)(*(_DWORD *)(a1 + 164) + 84);
+  Sexy::Color::Color((Sexy::Color *)v165, 255, 255, 255);
+  v70 = v165[1];
+  v71 = v165[2];
+  v72 = v165[3];
+  *v69 = v165[0];
+  v69[1] = v70;
+  v69[2] = v71;
+  v69[3] = v72;
+  v73 = *(_DWORD **)(*(_DWORD *)(a1 + 164) + 84);
+  Sexy::Color::Color((Sexy::Color *)v166, 213, 159, 43);
+  v74 = v166[1];
+  v75 = v166[2];
+  v76 = v166[3];
+  v73[4] = v166[0];
+  v73[5] = v74;
+  v73[6] = v75;
+  v73[7] = v76;
+  (*(void (__fastcall **)(_DWORD, int, int, int, int))(**(_DWORD **)(a1 + 164) + 184))(
+    *(_DWORD *)(a1 + 164),
+    Sexy::AwardScreen_CreditsButton,
+    dword_591B54,
+    dword_591B58,
+    dword_591B5C);
+  *(_DWORD *)(*(_DWORD *)(a1 + 164) + 308) = Sexy::AwardScreen_CreditsButton_Offset;
+  *(_DWORD *)(*(_DWORD *)(a1 + 164) + 312) = dword_591B64;
+  v77 = *(_DWORD *)(a1 + 164);
+  if ( a3 )
+  {
+    v78 = (_BYTE *)(a1 + 226);
+    *(_BYTE *)(v77 + 253) = *(_BYTE *)(a1 + 226) == 0;
+    v79 = *(_DWORD *)(a1 + 164);
+    v80 = *(_BYTE *)(a1 + 226) == 0;
+  }
+  else
+  {
+    *(_BYTE *)(v77 + 253) = 0;
+    v78 = (_BYTE *)(a1 + 226);
+    v79 = *(_DWORD *)(a1 + 164);
+    v80 = 0;
+  }
+  *(_BYTE *)(v79 + 78) = v80;
+  *v78 = 0;
+  *(_BYTE *)(*(_DWORD *)(a1 + 168) + 225) = 1;
+  *(_BYTE *)(*(_DWORD *)(a1 + 168) + 26) = 1;
+  (*(void (__fastcall **)(int, _DWORD, _DWORD, _DWORD, _DWORD))(*(_DWORD *)a1 + 184))(
+    a1,
+    0,
+    0,
+    *((_DWORD *)*v119 + 27),
+    *((_DWORD *)*v119 + 28));
+LABEL_95:
+  if ( LawnApp::IsFirstTimeAdventureMode(*v119)
+    && Level == 25
+    && LawnApp::IsTrialStageLocked(*v119)
+    && !*(_DWORD *)(*((_DWORD *)*v119 + 484) + 1252) )
+  {
+    *(_BYTE *)(*(_DWORD *)(a1 + 172) + 225) = 1;
+    *(_BYTE *)(*(_DWORD *)(a1 + 172) + 26) = 1;
+  }
+  if ( *(_BYTE *)(a1 + 224) )
+  {
+    v89 = *(GameButton **)(a1 + 180);
+    if ( v89 )
+    {
+      GameButton::~GameButton(v89);
+      operator delete(v89);
+      *(_DWORD *)(a1 + 180) = 0;
+    }
+    v192 = (GameButton *)operator new(0x110u);
+    v90 = v192;
+    GameButton::GameButton(v192, 100);
+    *(_DWORD *)(a1 + 180) = v90;
+    GameButton::Resize(v90, 566, 510, 156, 42);
+    *(_BYTE *)(*(_DWORD *)(a1 + 180) + 252) = 1;
+    v91 = *(_DWORD *)(a1 + 180);
+    std::allocator<wchar_t>::allocator(v180);
+    std::wstring::basic_string(v179, "[", v180);
+    GameButton::SetLabel(v91, v179);
+    std::wstring::~wstring(v179);
+    std::allocator<wchar_t>::~allocator(v180);
+    GameButton::SetFont(*(GameButton **)(a1 + 180), (Sexy::Font *)Sexy::FONT_DWARVENTODCRAFT15);
+    v92 = *(_DWORD **)(a1 + 180);
+    Sexy::Color::Color((Sexy::Color *)v181, 213, 159, 43);
+    v93 = v181[1];
+    v94 = v181[2];
+    v95 = v181[3];
+    v92[7] = v181[0];
+    v92[8] = v93;
+    v92[9] = v94;
+    v92[10] = v95;
+    v96 = *(_DWORD **)(a1 + 180);
+    Sexy::Color::Color((Sexy::Color *)v182, 213, 159, 43);
+    v97 = v182[1];
+    v98 = v182[2];
+    v99 = v182[3];
+    v96[11] = v182[0];
+    v96[12] = v97;
+    v96[13] = v98;
+    v96[14] = v99;
+    *(_BYTE *)(*(_DWORD *)(a1 + 180) + 225) = 1;
+    *(_BYTE *)(*(_DWORD *)(a1 + 180) + 26) = 1;
+    goto LABEL_114;
+  }
+  if ( *((_DWORD *)*v119 + 472) )
+    goto LABEL_107;
+  v100 = PlayerInfo::GetLevel(*((PlayerInfo **)*v119 + 484), 0);
+  if ( v100 > 19 )
+  {
+    v102 = v100 - 20;
+    if ( v102 > 0x1E || ((1 << v102) & 0x40100401) == 0 )
+    {
+LABEL_107:
+      v101 = *(GameButton **)(a1 + 180);
+      if ( v101 )
+      {
+        GameButton::~GameButton(v101);
+        operator delete(v101);
+        *(_DWORD *)(a1 + 180) = 0;
+      }
+      goto LABEL_114;
+    }
+  }
+  else if ( v100 != 10 )
+  {
+    goto LABEL_107;
+  }
+  v103 = *(GameButton **)(a1 + 180);
+  if ( v103 )
+  {
+    GameButton::~GameButton(v103);
+    operator delete(v103);
+    *(_DWORD *)(a1 + 180) = 0;
+  }
+  v193 = (GameButton *)operator new(0x110u);
+  v104 = v193;
+  GameButton::GameButton(v193, 100);
+  *(_DWORD *)(a1 + 180) = v104;
+  GameButton::Resize(
+    v104,
+    *(_DWORD *)(Sexy::IMAGE_AWARDS_CONTINUE_BUTTON + 20) / 2 + *((_DWORD *)*v119 + 27) / 2,
+    Sexy::AwardScreen_AchievementStartContinueButton_Y + 20,
+    *(_DWORD *)(Sexy::IMAGE_AWARDS_CONTINUE_BUTTON + 20),
+    *(_DWORD *)(Sexy::IMAGE_AWARDS_CONTINUE_BUTTON + 24));
+  *(_DWORD *)(*(_DWORD *)(a1 + 180) + 140) = Sexy::IMAGE_AWARDS_CONTINUE_BUTTON;
+  *(_DWORD *)(*(_DWORD *)(a1 + 180) + 152) = Sexy::IMAGE_AWARDS_CONTINUE_BUTTON_DISABLED;
+  *(_DWORD *)(*(_DWORD *)(a1 + 180) + 156) = Sexy::IMAGE_AWARDS_CONTINUE_BUTTON_HIGHLIGHT;
+  *(_BYTE *)(*(_DWORD *)(a1 + 180) + 252) = 0;
+  v105 = *(_DWORD *)(a1 + 180);
+  std::allocator<wchar_t>::allocator(v184);
+  std::wstring::basic_string(v183, "[", v184);
+  GameButton::SetLabel(v105, v183);
+  std::wstring::~wstring(v183);
+  std::allocator<wchar_t>::~allocator(v184);
+  GameButton::SetFont(*(GameButton **)(a1 + 180), (Sexy::Font *)Sexy::FONT_DWARVENTODCRAFT15);
+  v106 = *(_DWORD **)(a1 + 180);
+  Sexy::Color::Color((Sexy::Color *)v185, 213, 159, 43);
+  v107 = v185[1];
+  v108 = v185[2];
+  v109 = v185[3];
+  v106[7] = v185[0];
+  v106[8] = v107;
+  v106[9] = v108;
+  v106[10] = v109;
+  v110 = *(_DWORD **)(a1 + 180);
+  Sexy::Color::Color((Sexy::Color *)v186, 213, 159, 43);
+  v111 = v186[1];
+  v112 = v186[2];
+  v113 = v186[3];
+  v110[11] = v186[0];
+  v110[12] = v111;
+  v110[13] = v112;
+  v110[14] = v113;
+  *(_DWORD *)(*(_DWORD *)(a1 + 180) + 132) = 0;
+LABEL_114:
+  if ( *(_BYTE *)(a1 + 224) )
+  {
+    v114 = *(_DWORD *)(a1 + 168);
+    *(_BYTE *)(a1 + 184) = *(_BYTE *)(v114 + 225) == 0;
+    *(_BYTE *)(a1 + 185) = *(_BYTE *)(*(_DWORD *)(a1 + 172) + 225) == 0;
+    *(_BYTE *)(v114 + 225) = 1;
+    *(_BYTE *)(*(_DWORD *)(a1 + 168) + 26) = 1;
+    *(_BYTE *)(*(_DWORD *)(a1 + 172) + 225) = 1;
+    *(_BYTE *)(*(_DWORD *)(a1 + 172) + 26) = 1;
+    v115 = *(_DWORD *)(a1 + 176);
+    std::allocator<wchar_t>::allocator(v188);
+    std::wstring::basic_string(v187, "[", v188);
+    GameButton::SetLabel(v115, v187);
+    std::wstring::~wstring(v187);
+    std::allocator<wchar_t>::~allocator(v188);
+    *(_BYTE *)(*(_DWORD *)(a1 + 172) + 26) = 0;
+  }
+  if ( (unsigned int)(*(_DWORD *)(a1 + 196) - 1) < 2 )
+    goto LABEL_120;
+  if ( LawnApp::IsAdventureMode(*v119) )
+  {
+    v116 = PlayerInfo::GetLevel(*((PlayerInfo **)*v119 + 484), 0);
+    if ( v116 > 19 )
+    {
+      v117 = v116 - 20;
+      if ( v117 <= 0x1E && ((1 << v117) & 0x40100401) != 0 )
+        goto LABEL_120;
+    }
+    else if ( v116 == 10 )
+    {
+LABEL_120:
+      Music::StopAllMusic(*((Music **)*v119 + 488));
+      *(_DWORD *)(*(_DWORD *)(a1 + 168) + 12) += 20;
+      *(_DWORD *)(*(_DWORD *)(a1 + 172) + 12) += 20;
+      LawnApp::PlayFoley(*v119, 85);
+      return;
+    }
+  }
+  Music::StopAllMusic(*((Music **)*v119 + 488));
+}
+
+
+1237. __ZN11AwardScreenD0Ev  (Address: 0x69708)
+伪c代码:
+void __fastcall AwardScreen::~AwardScreen(AwardScreen *this, int a2)
+{
+  int v2; // r0
+  GameButton *v3; // r4
+  GameButton *v4; // r4
+  GameButton *v5; // r4
+  GameButton *v6; // r4
+  void *v7; // r0
+  _BYTE v8[8]; // [sp+8h] [bp-B0h] BYREF
+  _BYTE v9[8]; // [sp+10h] [bp-A8h] BYREF
+  _BYTE v10[8]; // [sp+18h] [bp-A0h] BYREF
+  _BYTE v11[4]; // [sp+20h] [bp-98h] BYREF
+  Sexy::WidgetContainer *v12; // [sp+24h] [bp-94h]
+
+  v12 = this;
+  *(_DWORD *)this = off_53E378;
+  *((_DWORD *)v12 + 38) = &off_53E4F0;
+  *((_DWORD *)v12 + 39) = &off_53E4FC;
+  *((_DWORD *)v12 + 40) = &off_53E508;
+  if ( *((_BYTE *)v12 + 224) )
+  {
+    std::allocator<char>::allocator(v9, a2);
+    std::string::string(v8, "DelayLoad_AchievementsScreen", v9);
+    TodDeleteResources((const std::string *)v8);
+    std::string::~string((std::string *)v8);
+    std::allocator<char>::~allocator(v9);
+  }
+  std::allocator<char>::allocator(v11, a2);
+  std::string::string(v10, "Almanac", v11);
+  TodDeleteResources((const std::string *)v10);
+  std::string::~string((std::string *)v10);
+  std::allocator<char>::~allocator(v11);
+  Sexy::SexyAppBase::CleanSharedImages(*((Sexy::SexyAppBase **)v12 + 47));
+  v2 = *((_DWORD *)v12 + 41);
+  if ( v2 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v2 + 4))(v2);
+  v3 = (GameButton *)*((_DWORD *)v12 + 42);
+  if ( v3 )
+  {
+    GameButton::~GameButton(v3);
+    operator delete(v3);
+  }
+  v4 = (GameButton *)*((_DWORD *)v12 + 45);
+  if ( v4 )
+  {
+    GameButton::~GameButton(v4);
+    operator delete(v4);
+  }
+  v5 = (GameButton *)*((_DWORD *)v12 + 43);
+  if ( v5 )
+  {
+    GameButton::~GameButton(v5);
+    operator delete(v5);
+  }
+  v6 = (GameButton *)*((_DWORD *)v12 + 44);
+  if ( v6 )
+  {
+    GameButton::~GameButton(v6);
+    operator delete(v6);
+  }
+  Sexy::WidgetContainer::RemoveAllWidgets(v12, 0, 0);
+  v7 = (void *)*((_DWORD *)v12 + 53);
+  if ( v7 )
+    operator delete(v7);
+  Sexy::Widget::~Widget(v12);
+  operator delete(v12);
+}
+
+
+1238. __ZN11AwardScreenD1Ev  (Address: 0x69ac4)
+伪c代码:
+void __fastcall AwardScreen::~AwardScreen(AwardScreen *this)
+{
+  AwardScreen::~AwardScreen(this);
+}
+
+
+1239. __ZN11AwardScreenD2Ev  (Address: 0x69ad4)
+伪c代码:
+void __fastcall AwardScreen::~AwardScreen(AwardScreen *this, int a2)
+{
+  int v2; // r0
+  GameButton *v3; // r4
+  GameButton *v4; // r4
+  GameButton *v5; // r4
+  GameButton *v6; // r4
+  void *v7; // r0
+  _BYTE v8[8]; // [sp+8h] [bp-B0h] BYREF
+  _BYTE v9[8]; // [sp+10h] [bp-A8h] BYREF
+  _BYTE v10[8]; // [sp+18h] [bp-A0h] BYREF
+  _BYTE v11[4]; // [sp+20h] [bp-98h] BYREF
+  Sexy::WidgetContainer *v12; // [sp+24h] [bp-94h]
+
+  v12 = this;
+  *(_DWORD *)this = off_53E378;
+  *((_DWORD *)v12 + 38) = &off_53E4F0;
+  *((_DWORD *)v12 + 39) = &off_53E4FC;
+  *((_DWORD *)v12 + 40) = &off_53E508;
+  if ( *((_BYTE *)v12 + 224) )
+  {
+    std::allocator<char>::allocator(v9, a2);
+    std::string::string(v8, "DelayLoad_AchievementsScreen", v9);
+    TodDeleteResources((const std::string *)v8);
+    std::string::~string((std::string *)v8);
+    std::allocator<char>::~allocator(v9);
+  }
+  std::allocator<char>::allocator(v11, a2);
+  std::string::string(v10, "Almanac", v11);
+  TodDeleteResources((const std::string *)v10);
+  std::string::~string((std::string *)v10);
+  std::allocator<char>::~allocator(v11);
+  Sexy::SexyAppBase::CleanSharedImages(*((Sexy::SexyAppBase **)v12 + 47));
+  v2 = *((_DWORD *)v12 + 41);
+  if ( v2 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v2 + 4))(v2);
+  v3 = (GameButton *)*((_DWORD *)v12 + 42);
+  if ( v3 )
+  {
+    GameButton::~GameButton(v3);
+    operator delete(v3);
+  }
+  v4 = (GameButton *)*((_DWORD *)v12 + 45);
+  if ( v4 )
+  {
+    GameButton::~GameButton(v4);
+    operator delete(v4);
+  }
+  v5 = (GameButton *)*((_DWORD *)v12 + 43);
+  if ( v5 )
+  {
+    GameButton::~GameButton(v5);
+    operator delete(v5);
+  }
+  v6 = (GameButton *)*((_DWORD *)v12 + 44);
+  if ( v6 )
+  {
+    GameButton::~GameButton(v6);
+    operator delete(v6);
+  }
+  Sexy::WidgetContainer::RemoveAllWidgets(v12, 0, 0);
+  v7 = (void *)*((_DWORD *)v12 + 53);
+  if ( v7 )
+    operator delete(v7);
+  Sexy::Widget::~Widget(v12);
+}
+
+
+1240. __ZN11AwardScreenC1EP7LawnApp9AwardTypebb  (Address: 0x69e88)
+伪c代码:
+int __fastcall AwardScreen::AwardScreen(int a1, int a2, int a3, char a4, char a5)
+{
+  int result; // r0
+
+  Sexy::Widget::Widget((Sexy::Widget *)a1);
+  *(_DWORD *)a1 = off_53E378;
+  *(_DWORD *)(a1 + 152) = &off_53E4F0;
+  *(_DWORD *)(a1 + 156) = &off_53E4FC;
+  *(_DWORD *)(a1 + 160) = &off_53E508;
+  result = 0;
+  *(_DWORD *)(a1 + 212) = 0;
+  *(_DWORD *)(a1 + 216) = 0;
+  *(_DWORD *)(a1 + 220) = 0;
+  *(_DWORD *)(a1 + 188) = a2;
+  *(_BYTE *)(a1 + 57) = 0;
+  *(_DWORD *)(a1 + 192) = 180;
+  *(_DWORD *)(a1 + 196) = a3;
+  *(_BYTE *)(a1 + 224) = a4;
+  *(_DWORD *)(a1 + 208) = 0;
+  *(_BYTE *)(a1 + 225) = a5;
+  *(_DWORD *)(a1 + 164) = 0;
+  *(_DWORD *)(a1 + 168) = 0;
+  *(_DWORD *)(a1 + 172) = 0;
+  *(_DWORD *)(a1 + 176) = 0;
+  *(_DWORD *)(a1 + 180) = 0;
+  *(_DWORD *)(a1 + 200) = 0;
+  *(_DWORD *)(a1 + 204) = 0;
+  *(_BYTE *)(a1 + 226) = 0;
+  return result;
+}
+
+
+1244. __ZN11AwardScreen9LostFocusEv  (Address: 0x69f3c)
+伪c代码:
+void __fastcall AwardScreen::LostFocus(AwardScreen *this)
+{
+  ;
+}
+
+
+1246. __GLOBAL__I__ZN11AwardScreenC2EP7LawnApp9AwardTypebb  (Address: 0x6a1b4)
+伪c代码:
+int __fastcall `global constructor keyed to'AwardScreen::AwardScreen(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

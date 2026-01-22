@@ -1,0 +1,272 @@
+
+6392. __ZN4Sexy14MusicInterfaceC2Ev  (Address: 0x2916b8)
+伪c代码:
+_DWORD *__fastcall Sexy::MusicInterface::MusicInterface(_DWORD *this)
+{
+  *this = off_544BD8;
+  return this;
+}
+
+
+6393. __ZN4Sexy14MusicInterfaceD1Ev  (Address: 0x2916d0)
+伪c代码:
+void __fastcall Sexy::MusicInterface::~MusicInterface(Sexy::MusicInterface *this)
+{
+  *(_DWORD *)this = off_544BD8;
+}
+
+
+6394. __ZN4Sexy14MusicInterfaceD0Ev  (Address: 0x2916e8)
+伪c代码:
+void __fastcall Sexy::MusicInterface::~MusicInterface(Sexy::MusicInterface *this)
+{
+  *(_DWORD *)this = off_544BD8;
+  operator delete(this);
+}
+
+
+6395. __ZN4Sexy14MusicInterface9LoadMusicEiRKSs  (Address: 0x29170c)
+伪c代码:
+int Sexy::MusicInterface::LoadMusic()
+{
+  return 0;
+}
+
+
+6396. __ZN4Sexy14MusicInterface9PlayMusicEiiby  (Address: 0x291714)
+伪c代码:
+void __fastcall Sexy::MusicInterface::PlayMusic(
+        Sexy::MusicInterface *this,
+        int a2,
+        int a3,
+        bool a4,
+        unsigned __int64 a5)
+{
+  ;
+}
+
+
+6397. __ZN4Sexy14MusicInterface9StopMusicEi  (Address: 0x291718)
+伪c代码:
+void __fastcall Sexy::MusicInterface::StopMusic(Sexy::MusicInterface *this, int a2)
+{
+  ;
+}
+
+
+6398. __ZN4Sexy14MusicInterface10PauseMusicEi  (Address: 0x29171c)
+伪c代码:
+void __fastcall Sexy::MusicInterface::PauseMusic(Sexy::MusicInterface *this, int a2)
+{
+  ;
+}
+
+
+6399. __ZN4Sexy14MusicInterface11ResumeMusicEi  (Address: 0x291720)
+伪c代码:
+void __fastcall Sexy::MusicInterface::ResumeMusic(Sexy::MusicInterface *this, int a2)
+{
+  ;
+}
+
+
+6400. __ZN4Sexy14MusicInterface12StopAllMusicEv  (Address: 0x291724)
+伪c代码:
+void __fastcall Sexy::MusicInterface::StopAllMusic(Sexy::MusicInterface *this)
+{
+  ;
+}
+
+
+6401. __ZN4Sexy14MusicInterface11UnloadMusicEi  (Address: 0x291728)
+伪c代码:
+void __fastcall Sexy::MusicInterface::UnloadMusic(Sexy::MusicInterface *this, int a2)
+{
+  ;
+}
+
+
+6402. __ZN4Sexy14MusicInterface14UnloadAllMusicEv  (Address: 0x29172c)
+伪c代码:
+void __fastcall Sexy::MusicInterface::UnloadAllMusic(Sexy::MusicInterface *this)
+{
+  ;
+}
+
+
+6403. __ZN4Sexy14MusicInterface13PauseAllMusicEv  (Address: 0x291730)
+伪c代码:
+void __fastcall Sexy::MusicInterface::PauseAllMusic(Sexy::MusicInterface *this)
+{
+  ;
+}
+
+
+6404. __ZN4Sexy14MusicInterface14ResumeAllMusicEv  (Address: 0x291734)
+伪c代码:
+void __fastcall Sexy::MusicInterface::ResumeAllMusic(Sexy::MusicInterface *this)
+{
+  ;
+}
+
+
+6405. __ZN4Sexy14MusicInterface6FadeInEiidb  (Address: 0x291738)
+伪c代码:
+void __fastcall Sexy::MusicInterface::FadeIn(Sexy::MusicInterface *this, int a2, int a3, double a4, bool a5)
+{
+  ;
+}
+
+
+6406. __ZN4Sexy14MusicInterface7FadeOutEibd  (Address: 0x29173c)
+伪c代码:
+void __fastcall Sexy::MusicInterface::FadeOut(Sexy::MusicInterface *this, int a2, bool a3, double a4)
+{
+  ;
+}
+
+
+6407. __ZN4Sexy14MusicInterface10FadeOutAllEbd  (Address: 0x291740)
+伪c代码:
+void __fastcall Sexy::MusicInterface::FadeOutAll(Sexy::MusicInterface *this, bool a2, double a3)
+{
+  ;
+}
+
+
+6408. __ZN4Sexy14MusicInterface13SetSongVolumeEid  (Address: 0x291744)
+伪c代码:
+void __fastcall Sexy::MusicInterface::SetSongVolume(Sexy::MusicInterface *this, int a2, double a3)
+{
+  ;
+}
+
+
+6409. __ZN4Sexy14MusicInterface16SetSongMaxVolumeEid  (Address: 0x291748)
+伪c代码:
+void __fastcall Sexy::MusicInterface::SetSongMaxVolume(Sexy::MusicInterface *this, int a2, double a3)
+{
+  ;
+}
+
+
+6410. __ZN4Sexy14MusicInterface9IsPlayingEi  (Address: 0x29174c)
+伪c代码:
+int __fastcall Sexy::MusicInterface::IsPlaying(Sexy::MusicInterface *this, int a2)
+{
+  return 0;
+}
+
+
+6411. __ZN4Sexy14MusicInterface9SetVolumeEd  (Address: 0x291754)
+伪c代码:
+void __fastcall Sexy::MusicInterface::SetVolume(Sexy::MusicInterface *this, double a2)
+{
+  ;
+}
+
+
+6412. __ZN4Sexy14MusicInterface15SetMusicAmplifyEid  (Address: 0x291758)
+伪c代码:
+void __fastcall Sexy::MusicInterface::SetMusicAmplify(Sexy::MusicInterface *this, int a2, double a3)
+{
+  ;
+}
+
+
+6413. __ZN4Sexy14MusicInterface6UpdateEv  (Address: 0x29175c)
+伪c代码:
+void __fastcall Sexy::MusicInterface::Update(Sexy::MusicInterface *this)
+{
+  ;
+}
+
+
+6414. __ZN4Sexy14MusicInterface13GetMusicTempoEi  (Address: 0x291760)
+伪c代码:
+int __fastcall Sexy::MusicInterface::GetMusicTempo(Sexy::MusicInterface *this, int a2)
+{
+  return -1;
+}
+
+
+6415. __ZN4Sexy14MusicInterface13SetMusicTempoEii  (Address: 0x291768)
+伪c代码:
+void __fastcall Sexy::MusicInterface::SetMusicTempo(Sexy::MusicInterface *this, int a2, int a3)
+{
+  ;
+}
+
+
+6416. __ZN4Sexy14MusicInterface13GetMusicOrderEi  (Address: 0x29176c)
+伪c代码:
+int __fastcall Sexy::MusicInterface::GetMusicOrder(Sexy::MusicInterface *this, int a2)
+{
+  return -1;
+}
+
+
+6417. __ZN4Sexy14MusicInterface13SetMusicOrderEii  (Address: 0x291774)
+伪c代码:
+void __fastcall Sexy::MusicInterface::SetMusicOrder(Sexy::MusicInterface *this, int a2, int a3)
+{
+  ;
+}
+
+
+6418. __ZN4Sexy14MusicInterface11GetMusicRowEi  (Address: 0x291778)
+伪c代码:
+int __fastcall Sexy::MusicInterface::GetMusicRow(Sexy::MusicInterface *this, int a2)
+{
+  return -1;
+}
+
+
+6419. __ZN4Sexy14MusicInterface11SetMusicRowEii  (Address: 0x291780)
+伪c代码:
+void __fastcall Sexy::MusicInterface::SetMusicRow(Sexy::MusicInterface *this, int a2, int a3)
+{
+  ;
+}
+
+
+6420. __ZN4Sexy14MusicInterface21GetMusicChannelVolumeEii  (Address: 0x291784)
+伪c代码:
+int __fastcall Sexy::MusicInterface::GetMusicChannelVolume(Sexy::MusicInterface *this, int a2, int a3)
+{
+  return -1;
+}
+
+
+6421. __ZN4Sexy14MusicInterface21SetMusicChannelVolumeEiii  (Address: 0x29178c)
+伪c代码:
+void __fastcall Sexy::MusicInterface::SetMusicChannelVolume(Sexy::MusicInterface *this, int a2, int a3, int a4)
+{
+  ;
+}
+
+
+6422. __ZN4Sexy14MusicInterface18OnMusicPosCallbackEiii  (Address: 0x291790)
+伪c代码:
+void __fastcall Sexy::MusicInterface::OnMusicPosCallback(Sexy::MusicInterface *this, int a2, int a3, int a4)
+{
+  ;
+}
+
+
+6423. __ZN4Sexy14MusicInterfaceC1Ev  (Address: 0x291794)
+伪c代码:
+_DWORD *__fastcall Sexy::MusicInterface::MusicInterface(_DWORD *this)
+{
+  *this = off_544BD8;
+  return this;
+}
+
+
+6424. __ZN4Sexy14MusicInterfaceD2Ev  (Address: 0x2917ac)
+伪c代码:
+void __fastcall Sexy::MusicInterface::~MusicInterface(Sexy::MusicInterface *this)
+{
+  *(_DWORD *)this = off_544BD8;
+}
+

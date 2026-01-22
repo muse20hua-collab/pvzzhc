@@ -1,0 +1,344 @@
+4905. -[FlurryHttpAsyncTask dealloc]  (Address: 0x23ee2c)
+伪c代码:
+void __cdecl -[FlurryHttpAsyncTask dealloc](FlurryHttpAsyncTask *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  -[FlurryHttpAsyncTask setConnection:](self, "setConnection:", 0);
+  -[FlurryHttpAsyncTask setTag:](self, "setTag:", 0);
+  -[FlurryHttpAsyncTask setTaskParams:](self, "setTaskParams:", 0);
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___FlurryHttpAsyncTask;
+  -[FlurryHttpAsyncTask dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+4906. -[FlurryHttpAsyncTask init]  (Address: 0x23ee98)
+伪c代码:
+FlurryHttpAsyncTask *__cdecl -[FlurryHttpAsyncTask init](FlurryHttpAsyncTask *self, SEL a2)
+{
+  FlurryHttpAsyncTask *v2; // r0
+  FlurryHttpAsyncTask *v3; // r4
+  NSMutableDictionary *v4; // r0
+  objc_super v6; // [sp+0h] [bp-10h] BYREF
+
+  v6.receiver = self;
+  v6.super_class = (Class)&OBJC_CLASS___FlurryHttpAsyncTask;
+  v2 = -[FlurryHttpAsyncTask init](&v6, "init");
+  v3 = v2;
+  if ( v2 )
+  {
+    -[FlurryHttpAsyncTask setConnection:](v2, "setConnection:", 0);
+    -[FlurryHttpAsyncTask setTag:](v3, "setTag:", 0);
+    v4 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v3->_taskParams = MEMORY[0x621848](v4, "init");
+  }
+  return v3;
+}
+
+------------------------------
+
+4907. +[FlurryHttpAsyncTask get:delegate:]  (Address: 0x23ef24)
+伪c代码:
+id __cdecl +[FlurryHttpAsyncTask get:delegate:](id a1, SEL a2, id a3, id a4)
+{
+  return objc_msgSend(a1, "get:headerFields:delegate:", a3, 0, a4);
+}
+
+------------------------------
+
+4908. +[FlurryHttpAsyncTask get:headerFields:delegate:]  (Address: 0x23ef44)
+伪c代码:
+id __cdecl +[FlurryHttpAsyncTask get:headerFields:delegate:](id a1, SEL a2, id a3, id a4, id a5)
+{
+  id v8; // r0
+
+  v8 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v8) )
+    a3 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", a3);
+  return objc_msgSend(
+           a1,
+           "sendMethod:to:body:headerFields:timeoutInterval:useWebView:delegate:",
+           CFSTR("GET"),
+           a3,
+           0,
+           a4,
+           20,
+           0,
+           a5);
+}
+
+------------------------------
+
+4909. +[FlurryHttpAsyncTask post:body:delegate:]  (Address: 0x23efe4)
+伪c代码:
+id __cdecl +[FlurryHttpAsyncTask post:body:delegate:](id a1, SEL a2, id a3, id a4, id a5)
+{
+  return objc_msgSend(a1, "post:body:headerFields:delegate:", a3, a4, 0, a5);
+}
+
+------------------------------
+
+4910. +[FlurryHttpAsyncTask post:body:headerFields:delegate:]  (Address: 0x23f008)
+伪c代码:
+id __cdecl +[FlurryHttpAsyncTask post:body:headerFields:delegate:](id a1, SEL a2, id a3, id a4, id a5, id a6)
+{
+  id v9; // r0
+
+  v9 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v9) )
+    a3 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", a3);
+  return objc_msgSend(
+           a1,
+           "sendMethod:to:body:headerFields:timeoutInterval:useWebView:delegate:",
+           CFSTR("POST"),
+           a3,
+           a4,
+           a5,
+           20,
+           0,
+           a6);
+}
+
+------------------------------
+
+4911. +[FlurryHttpAsyncTask sendMethod:to:body:headerFields:timeoutInterval:useWebView:delegate:]  (Address: 0x23f0ac)
+伪c代码:
+id __cdecl +[FlurryHttpAsyncTask sendMethod:to:body:headerFields:timeoutInterval:useWebView:delegate:](
+        id a1,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5,
+        id a6,
+        int a7,
+        char a8,
+        id a9)
+{
+  NSMutableURLRequest *v11; // r0
+  NSMutableURLRequest *v12; // r11
+  FlurryHttpAsyncTask *v13; // r0
+  FlurryHttpAsyncTask *v14; // r0
+  FlurryHttpAsyncTask *v15; // r6
+  FlurryConnectionDelegate *v16; // r0
+  FlurryConnectionDelegate *v17; // r0
+  FlurryConnectionDelegate *v18; // r4
+  NSURLConnection *v19; // r0
+  NSURLConnection *v20; // r0
+  NSURLConnection *v21; // r0
+  NSURLConnection *v22; // r5
+  NSRunLoop *v23; // r0
+  NSURLConnection *v24; // r0
+  UIWebView *v25; // r0
+  UIWebView *v26; // r0
+
+  v11 = MEMORY[0x621944](&OBJC_CLASS___NSMutableURLRequest, "alloc");
+  v12 = MEMORY[0x621950](v11, "initWithURL:cachePolicy:timeoutInterval:", a4, 4, (double)a7);
+  MEMORY[0x62195C](v12, "setAllHTTPHeaderFields:", a6);
+  MEMORY[0x621750](v12, "setHTTPMethod:", a3);
+  MEMORY[0x621754](v12, "setHTTPBody:", a5);
+  MEMORY[0x621960](v12, "setCachePolicy:", 4);
+  MEMORY[0x621964](v12, "setHTTPShouldHandleCookies:", 0);
+  if ( a8 )
+  {
+    v25 = MEMORY[0x62168C](&OBJC_CLASS___UIWebView, "alloc");
+    v26 = MEMORY[0x621954](v25, "initWithFrame:", 1092616192);
+    MEMORY[0x621968](v26, "performSelectorOnMainThread:withObject:waitUntilDone:", "loadRequest:", v12, 1);
+    return 0;
+  }
+  else
+  {
+    v13 = MEMORY[0x6219AC](&OBJC_CLASS___FlurryHttpAsyncTask, "alloc");
+    v14 = -[FlurryHttpAsyncTask init](v13, "init");
+    v15 = MEMORY[0x6219B4](v14, "autorelease");
+    v16 = MEMORY[0x621948](&OBJC_CLASS___FlurryConnectionDelegate, "alloc");
+    v17 = -[FlurryConnectionDelegate initWithTaskDelegate:taskParent:](v16, "initWithTaskDelegate:taskParent:", a9, v15);
+    v18 = MEMORY[0x62196C](v17, "autorelease");
+    v19 = MEMORY[0x62174C](&OBJC_CLASS___NSURLConnection, "alloc");
+    v20 = MEMORY[0x621760](v19, "initWithRequest:delegate:startImmediately:", v12, v18, 0);
+    v21 = MEMORY[0x621970](v20, "autorelease");
+    -[FlurryHttpAsyncTask setConnection:](v15, "setConnection:", v21);
+    MEMORY[0x6219B8](v12, "autorelease");
+    v22 = -[FlurryHttpAsyncTask connection](v15, "connection");
+    v23 = MEMORY[0x6219B0](&OBJC_CLASS___NSRunLoop, "mainRunLoop");
+    MEMORY[0x6219BC](v22, "scheduleInRunLoop:forMode:", v23, NSDefaultRunLoopMode);
+    v24 = -[FlurryHttpAsyncTask connection](v15, "connection");
+    MEMORY[0x6215B4](v24, "start");
+  }
+  return v15;
+}
+
+------------------------------
+
+4912. -[FlurryHttpAsyncTask cancelTask]  (Address: 0x23f2e8)
+伪c代码:
+void __cdecl -[FlurryHttpAsyncTask cancelTask](FlurryHttpAsyncTask *self, SEL a2)
+{
+  NSURLConnection *v2; // r0
+
+  v2 = -[FlurryHttpAsyncTask connection](self, "connection");
+  MEMORY[0x6215B0](v2, "cancel");
+}
+
+------------------------------
+
+4913. +[FlurryHttpAsyncTask queryDictionaryToString:]  (Address: 0x23f310)
+伪c代码:
+id __cdecl +[FlurryHttpAsyncTask queryDictionaryToString:](id a1, SEL a2, id a3)
+{
+  NSMutableArray *v4; // r0
+  id v5; // r6
+  int v6; // r5
+  unsigned int i; // r8
+  int v8; // r10
+  id v9; // r0
+  NSString *v10; // r0
+  id v11; // r4
+  NSMutableArray *v13; // [sp+18h] [bp-80h]
+  _BYTE v14[64]; // [sp+1Ch] [bp-7Ch] BYREF
+  __int64 v15; // [sp+5Ch] [bp-3Ch] BYREF
+  __int64 v16; // [sp+64h] [bp-34h]
+  __int64 v17; // [sp+6Ch] [bp-2Ch]
+  __int64 v18; // [sp+74h] [bp-24h]
+
+  v4 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+  v13 = MEMORY[0x62184C](v4, "init");
+  v17 = 0;
+  v18 = 0;
+  v15 = 0;
+  v16 = 0;
+  v5 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v15, v14, 16);
+  if ( v5 )
+  {
+    v6 = *(_DWORD *)v16;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v5; ++i )
+      {
+        if ( *(_DWORD *)v16 != v6 )
+          objc_enumerationMutation(a3);
+        v8 = *(_DWORD *)(HIDWORD(v15) + 4 * i);
+        v9 = objc_msgSend(a3, "objectForKey:", v8);
+        v10 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@=%@"), v8, v9);
+        MEMORY[0x6212D0](v13, "addObject:", v10);
+      }
+      v5 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v15, v14, 16);
+    }
+    while ( v5 );
+  }
+  v11 = MEMORY[0x621978](v13, "componentsJoinedByString:", CFSTR("&"));
+  MEMORY[0x6212D4](v13, "release");
+  return v11;
+}
+
+------------------------------
+
+4914. +[FlurryHttpAsyncTask urlWithProtocol:host:port:path:query:]  (Address: 0x23f474)
+伪c代码:
+id __cdecl +[FlurryHttpAsyncTask urlWithProtocol:host:port:path:query:](
+        id a1,
+        SEL a2,
+        id a3,
+        id a4,
+        int a5,
+        id a6,
+        id a7)
+{
+  NSMutableString *v10; // r0
+  NSMutableString *v11; // r4
+  __CFString *v12; // r3
+  bool v13; // zf
+  id v14; // r0
+  id v15; // r3
+  NSURL *v16; // r5
+
+  v10 = MEMORY[0x6212A0](&OBJC_CLASS___NSMutableString, "alloc");
+  v11 = MEMORY[0x62197C](v10, "init");
+  v12 = CFSTR("http");
+  if ( a3 )
+    v12 = (__CFString *)a3;
+  MEMORY[0x621864](v11, "appendFormat:", CFSTR("%@://"), v12);
+  if ( a4 )
+    MEMORY[0x621980](v11, "appendString:", a4);
+  v13 = a5 == 0;
+  if ( a5 )
+    v13 = a5 == 80;
+  if ( !v13 )
+    MEMORY[0x621864](v11, "appendFormat:", CFSTR(":%d"), a5);
+  if ( a6 )
+    MEMORY[0x621864](v11, "appendFormat:", CFSTR("/%@"));
+  if ( a7 )
+  {
+    v14 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+    if ( (unsigned __int8)objc_msgSend(a7, "isKindOfClass:", v14) )
+    {
+      v15 = objc_msgSend(a1, "queryDictionaryToString:", a7);
+      MEMORY[0x621864](v11, "appendFormat:", CFSTR("?%@"), v15);
+    }
+    else
+    {
+      MEMORY[0x621864](v11, "appendFormat:", CFSTR("?%@"), a7);
+    }
+  }
+  v16 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v11);
+  MEMORY[0x621868](v11, "release");
+  return v16;
+}
+
+------------------------------
+
+4915. -[FlurryHttpAsyncTask connection]  (Address: 0x23f5e0)
+伪c代码:
+NSURLConnection *__cdecl -[FlurryHttpAsyncTask connection](FlurryHttpAsyncTask *self, SEL a2)
+{
+  return self->_connection;
+}
+
+------------------------------
+
+4916. -[FlurryHttpAsyncTask setConnection:]  (Address: 0x23f5f0)
+伪c代码:
+void __cdecl -[FlurryHttpAsyncTask setConnection:](FlurryHttpAsyncTask *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 0);
+}
+
+------------------------------
+
+4917. -[FlurryHttpAsyncTask tag]  (Address: 0x23f614)
+伪c代码:
+NSString *__cdecl -[FlurryHttpAsyncTask tag](FlurryHttpAsyncTask *self, SEL a2)
+{
+  return self->_tag;
+}
+
+------------------------------
+
+4918. -[FlurryHttpAsyncTask setTag:]  (Address: 0x23f624)
+伪c代码:
+void __cdecl -[FlurryHttpAsyncTask setTag:](FlurryHttpAsyncTask *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 0);
+}
+
+------------------------------
+
+4919. -[FlurryHttpAsyncTask taskParams]  (Address: 0x23f648)
+伪c代码:
+NSMutableDictionary *__cdecl -[FlurryHttpAsyncTask taskParams](FlurryHttpAsyncTask *self, SEL a2)
+{
+  return self->_taskParams;
+}
+
+------------------------------
+
+4920. -[FlurryHttpAsyncTask setTaskParams:]  (Address: 0x23f658)
+伪c代码:
+void __cdecl -[FlurryHttpAsyncTask setTaskParams:](FlurryHttpAsyncTask *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 12, a3, 0, 0);
+}
+
+------------------------------
+

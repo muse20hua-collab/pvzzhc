@@ -1,0 +1,9 @@
+
+226. __GLOBAL__I__ZN16ReanimAtlasImageC2Ev  (Address: 0x13f00)
+伪c代码:
+int `global constructor keyed to'ReanimAtlasImage::ReanimAtlasImage()
+{
+  std::ios_base::Init::Init((std::ios_base::Init *)&std::__ioinit);
+  return __cxa_atexit((void (__fastcall *)(void *))__tcf_0_4, 0, (void *)&_mh_execute_header);
+}
+

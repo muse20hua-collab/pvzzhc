@@ -1,0 +1,84 @@
+
+3630. __ZN11TypingCheck7AddCharEc  (Address: 0x18f660)
+伪c代码:
+void __fastcall TypingCheck::AddChar(TypingCheck *this, char a2)
+{
+  ;
+}
+
+
+3631. __ZN11TypingCheck10AddKeyCodeEN4Sexy7KeyCodeE  (Address: 0x18f664)
+伪c代码:
+int __fastcall TypingCheck::AddKeyCode(int a1, char a2)
+{
+  return std::string::operator+=(a1, a2);
+}
+
+
+3633. __ZN11TypingCheck5CheckEN4Sexy7KeyCodeE  (Address: 0x18f694)
+伪c代码:
+int __fastcall TypingCheck::Check(std::string *a1, char a2)
+{
+  int v5; // [sp+4h] [bp-A4h]
+  unsigned int v6; // [sp+8h] [bp-A0h]
+  std::string *v7; // [sp+Ch] [bp-9Ch]
+  _BYTE v8[8]; // [sp+10h] [bp-98h] BYREF
+
+  v7 = (std::string *)((char *)a1 + 4);
+  std::string::operator+=((char *)a1 + 4, a2);
+  v6 = std::string::length(a1);
+  v5 = 0;
+  if ( v6 )
+  {
+    if ( std::string::length(v7) > v6 )
+    {
+      std::string::substr((std::string *)v8, (unsigned int)v7, 1u);
+      std::string::operator=(v7, v8);
+      std::string::~string((std::string *)v8);
+    }
+    v5 = 0;
+    if ( !std::string::compare(v7, a1) )
+    {
+      std::string::clear(v7);
+      return 1;
+    }
+  }
+  return v5;
+}
+
+
+3634. __ZN11TypingCheckC1ERKSs  (Address: 0x18f83c)
+伪c代码:
+void __fastcall TypingCheck::TypingCheck(TypingCheck *this, const std::string *a2)
+{
+  int v3; // r4
+
+  std::string::string(this);
+  std::string::string((TypingCheck *)((char *)this + 4));
+  if ( (int)std::string::length(a2) >= 1 )
+  {
+    v3 = 0;
+    do
+      std::string::operator[](a2, v3++);
+    while ( std::string::length(a2) > v3 );
+  }
+}
+
+
+3635. __ZN11TypingCheckC1Ev  (Address: 0x18f9d4)
+伪c代码:
+void __fastcall TypingCheck::TypingCheck(TypingCheck *this)
+{
+  std::string::string(this);
+  std::string::string((TypingCheck *)((char *)this + 4));
+}
+
+
+3636. __GLOBAL__I__ZN11TypingCheckC2Ev  (Address: 0x18fad4)
+伪c代码:
+int `global constructor keyed to'TypingCheck::TypingCheck()
+{
+  std::ios_base::Init::Init((std::ios_base::Init *)&std::__ioinit);
+  return __cxa_atexit((void (__fastcall *)(void *))__tcf_0_60, 0, (void *)&_mh_execute_header);
+}
+

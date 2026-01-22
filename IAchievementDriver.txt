@@ -1,0 +1,12 @@
+
+10378. __ZN4Sexy18IAchievementDriver23CreateAchievementDriverEv  (Address: 0x40fa34)
+伪c代码:
+_DWORD *__fastcall Sexy::IAchievementDriver::CreateAchievementDriver(Sexy::IAchievementDriver *this)
+{
+  _DWORD *result; // r0
+
+  result = (_DWORD *)operator new(4u);
+  *result = off_53A128;
+  return result;
+}
+

@@ -1,0 +1,51 @@
+
+4208. __ZN4Sexy8GameInfoC2Ev  (Address: 0x1d5c44)
+伪c代码:
+void __fastcall Sexy::GameInfo::GameInfo(Sexy::GameInfo *this)
+{
+  std::wstring::basic_string(this);
+  std::wstring::basic_string((char *)this + 4);
+  std::string::string((Sexy::GameInfo *)((char *)this + 16));
+  std::string::string((Sexy::GameInfo *)((char *)this + 20));
+  std::string::string((Sexy::GameInfo *)((char *)this + 24));
+  *((_DWORD *)this + 13) = 0;
+  *((_DWORD *)this + 12) = 0;
+  *((_DWORD *)this + 12) = (char *)this + 48;
+  *((_DWORD *)this + 13) = (char *)this + 48;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 10) = 1;
+  *((_DWORD *)this + 11) = 1;
+  *((_DWORD *)this + 9) = 0;
+}
+
+
+4209. __ZN4Sexy8GameInfoD2Ev  (Address: 0x1d5e58)
+伪c代码:
+void __fastcall Sexy::GameInfo::~GameInfo(Sexy::GameInfo *this)
+{
+  Sexy::GameInfo **v1; // r0
+  Sexy::GameInfo *v2; // r5
+  int v3; // [sp+0h] [bp-98h]
+
+  v3 = *((_DWORD *)this + 2);
+  if ( v3 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v3 + 4))(v3);
+  v1 = (Sexy::GameInfo **)*((_DWORD *)this + 12);
+  if ( (Sexy::GameInfo **)((char *)this + 48) != v1 )
+  {
+    do
+    {
+      v2 = *v1;
+      operator delete(v1);
+      v1 = (Sexy::GameInfo **)v2;
+    }
+    while ( (Sexy::GameInfo *)((char *)this + 48) != v2 );
+  }
+  std::string::~string((Sexy::GameInfo *)((char *)this + 24));
+  std::string::~string((Sexy::GameInfo *)((char *)this + 20));
+  std::string::~string((Sexy::GameInfo *)((char *)this + 16));
+  std::wstring::~wstring((char *)this + 4);
+  std::wstring::~wstring(this);
+}
+

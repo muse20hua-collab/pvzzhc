@@ -1,0 +1,458 @@
+8091. -[DMGCatBar touchesBegan:withEvent:]  (Address: 0x335844)
+伪c代码:
+void __cdecl -[DMGCatBar touchesBegan:withEvent:](DMGCatBar *self, SEL a2, id a3, id a4)
+{
+  ;
+}
+
+------------------------------
+
+8092. -[DMGCatBar touchesMoved:withEvent:]  (Address: 0x335848)
+伪c代码:
+void __cdecl -[DMGCatBar touchesMoved:withEvent:](DMGCatBar *self, SEL a2, id a3, id a4)
+{
+  ;
+}
+
+------------------------------
+
+8093. -[DMGCatBar m_CurrCat]  (Address: 0x33584c)
+伪c代码:
+NSString *__cdecl -[DMGCatBar m_CurrCat](DMGCatBar *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_m_CurrCat);
+}
+
+------------------------------
+
+8094. -[DMGCatBar dealloc]  (Address: 0x33585c)
+伪c代码:
+void __cdecl -[DMGCatBar dealloc](DMGCatBar *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_m_CurrCat), "release");
+  objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_background), "release");
+  objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonNew), "release");
+  objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonSoon), "release");
+  objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonAll), "release");
+  objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonHot), "release");
+  objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonYou), "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___DMGCatBar;
+  -[DMGCatBar dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+8095. -[DMGCatBar setCategory:]  (Address: 0x335910)
+伪c代码:
+void __cdecl -[DMGCatBar setCategory:](DMGCatBar *self, SEL a2, id a3)
+{
+  objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_parentController), "loadWeb:");
+  if ( a3 == CFSTR("new") )
+  {
+    objc_msgSend(
+      *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonNew),
+      "setButtonPressed:",
+      1);
+  }
+  else if ( a3 == CFSTR("hot") )
+  {
+    objc_msgSend(
+      *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonHot),
+      "setButtonPressed:",
+      1);
+  }
+  else if ( a3 == CFSTR("you") )
+  {
+    objc_msgSend(
+      *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonYou),
+      "setButtonPressed:",
+      1);
+  }
+  else if ( a3 == CFSTR("all") )
+  {
+    objc_msgSend(
+      *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonAll),
+      "setButtonPressed:",
+      1);
+  }
+  else if ( a3 == CFSTR("soon") )
+  {
+    objc_msgSend(
+      *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonSoon),
+      "setButtonPressed:",
+      1);
+  }
+}
+
+------------------------------
+
+8096. -[DMGCatBar unselectAll]  (Address: 0x3359e4)
+伪c代码:
+void __cdecl -[DMGCatBar unselectAll](DMGCatBar *self, SEL a2)
+{
+  objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonHot), "setButtonPressed:", 0);
+  objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonNew), "setButtonPressed:", 0);
+  objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonYou), "setButtonPressed:", 0);
+  objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonAll), "setButtonPressed:", 0);
+  objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonSoon), "setButtonPressed:", 0);
+}
+
+------------------------------
+
+8097. -[DMGCatBar initCatBar::]  (Address: 0x335a5c)
+伪c代码:
+id __cdecl -[DMGCatBar initCatBar::](DMGCatBar *self, SEL a2, CGRect a3, id a4)
+{
+  DMGCatBar *v4; // r0
+  DMGCatBar *v5; // r4
+  int v6; // r6
+  UIImageView *v7; // r0
+  UIImage *v8; // r0
+  DMGCatButton *v9; // r11
+  id v10; // r0
+  UIImage *v11; // r0
+  UIImage *v12; // r0
+  DMGCatButton *v13; // r6
+  id v14; // r0
+  UIImage *v15; // r0
+  UIImage *v16; // r0
+  DMGCatButton *v17; // r6
+  id v18; // r0
+  UIImage *v19; // r0
+  UIImage *v20; // r0
+  DMGCatButton *v21; // r6
+  id v22; // r0
+  UIImage *v23; // r0
+  UIImage *v24; // r0
+  DMGCatButton *v25; // r6
+  id v26; // r0
+  UIImage *v27; // r0
+  UIImage *v28; // r0
+  id result; // r0
+  int v30; // [sp+8h] [bp-70h]
+  int v31; // [sp+Ch] [bp-6Ch]
+  int v32; // [sp+10h] [bp-68h]
+  int v33; // [sp+14h] [bp-64h]
+  int v34; // [sp+18h] [bp-60h]
+  objc_super v35; // [sp+58h] [bp-20h] BYREF
+
+  v35.receiver = self;
+  v35.super_class = (Class)&OBJC_CLASS___DMGCatBar;
+  v4 = MEMORY[0x622360](&v35, "initWithFrame:", a3.origin.x, a3.origin.y, a3.size.width, a3.size.height);
+  v5 = v4;
+  if ( v4 )
+  {
+    DMG_BUTTON_WIDTH = DMG_MAIN_SCREEN_WIDTH / 5.0;
+    DMG_BUTTON_HEIGHT = 1111228416;
+    *(Class *)((char *)&v4->super.super.super.isa + OBJC_IVAR___DMGCatBar_parentController) = (Class)a4;
+    v6 = OBJC_IVAR___DMGCatBar_background;
+    v7 = MEMORY[0x621C90](&OBJC_CLASS___UIImageView, "alloc");
+    *(Class *)((char *)&v5->super.super.super.isa + v6) = (Class)MEMORY[0x621C98](
+                                                                   v7,
+                                                                   "initWithFrame:",
+                                                                   0,
+                                                                   0,
+                                                                   DMG_MAIN_SCREEN_WIDTH,
+                                                                   1112014848);
+    v8 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("bottombar_dmg.png"));
+    objc_msgSend(*(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_background), "setImage:", v8);
+    v34 = OBJC_IVAR___DMGCatBar_buttonYou;
+    v9 = MEMORY[0x622364](&OBJC_CLASS___DMGCatButton, "alloc");
+    v10 = objc_msgSend(
+            *(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_parentController),
+            "getString:",
+            CFSTR("CatYouStr"));
+    *(Class *)((char *)&v5->super.super.super.isa + v34) = (Class)-[DMGCatButton initWithTitle:displayStr:depressed:](
+                                                                    v9,
+                                                                    "initWithTitle:displayStr:depressed:",
+                                                                    CFSTR("you"),
+                                                                    v10,
+                                                                    1);
+    v11 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("you_lo.png"));
+    objc_msgSend(*(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonYou), "setM_RegImg:", v11);
+    v12 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("you_hi.png"));
+    objc_msgSend(*(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonYou), "setM_SelImg:", v12);
+    v33 = OBJC_IVAR___DMGCatBar_buttonNew;
+    v13 = MEMORY[0x622364](&OBJC_CLASS___DMGCatButton, "alloc");
+    v14 = objc_msgSend(
+            *(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_parentController),
+            "getString:",
+            CFSTR("CatNewStr"));
+    *(Class *)((char *)&v5->super.super.super.isa + v33) = (Class)-[DMGCatButton initWithTitle:displayStr:depressed:](
+                                                                    v13,
+                                                                    "initWithTitle:displayStr:depressed:",
+                                                                    CFSTR("new"),
+                                                                    v14,
+                                                                    0);
+    v15 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("dmg_new_lo.png"));
+    objc_msgSend(*(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonNew), "setM_RegImg:", v15);
+    v16 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("dmg_new_hi.png"));
+    objc_msgSend(*(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonNew), "setM_SelImg:", v16);
+    v32 = OBJC_IVAR___DMGCatBar_buttonHot;
+    v17 = MEMORY[0x622364](&OBJC_CLASS___DMGCatButton, "alloc");
+    v18 = objc_msgSend(
+            *(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_parentController),
+            "getString:",
+            CFSTR("CatHotstr"));
+    *(Class *)((char *)&v5->super.super.super.isa + v32) = (Class)-[DMGCatButton initWithTitle:displayStr:depressed:](
+                                                                    v17,
+                                                                    "initWithTitle:displayStr:depressed:",
+                                                                    CFSTR("hot"),
+                                                                    v18,
+                                                                    0);
+    v19 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("hot_lo.png"));
+    objc_msgSend(*(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonHot), "setM_RegImg:", v19);
+    v20 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("hot_hi.png"));
+    objc_msgSend(*(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonHot), "setM_SelImg:", v20);
+    v31 = OBJC_IVAR___DMGCatBar_buttonAll;
+    v21 = MEMORY[0x622364](&OBJC_CLASS___DMGCatButton, "alloc");
+    v22 = objc_msgSend(
+            *(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_parentController),
+            "getString:",
+            CFSTR("CatAllStr"));
+    *(Class *)((char *)&v5->super.super.super.isa + v31) = (Class)-[DMGCatButton initWithTitle:displayStr:depressed:](
+                                                                    v21,
+                                                                    "initWithTitle:displayStr:depressed:",
+                                                                    CFSTR("all"),
+                                                                    v22,
+                                                                    0);
+    v23 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("all_lo.png"));
+    objc_msgSend(*(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonAll), "setM_RegImg:", v23);
+    v24 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("all_hi.png"));
+    objc_msgSend(*(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonAll), "setM_SelImg:", v24);
+    v30 = OBJC_IVAR___DMGCatBar_buttonSoon;
+    v25 = MEMORY[0x622364](&OBJC_CLASS___DMGCatButton, "alloc");
+    v26 = objc_msgSend(
+            *(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_parentController),
+            "getString:",
+            CFSTR("CatSoonStr"));
+    *(Class *)((char *)&v5->super.super.super.isa + v30) = (Class)-[DMGCatButton initWithTitle:displayStr:depressed:](
+                                                                    v25,
+                                                                    "initWithTitle:displayStr:depressed:",
+                                                                    CFSTR("soon"),
+                                                                    v26,
+                                                                    0);
+    v27 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("soon_lo.png"));
+    objc_msgSend(*(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonSoon), "setM_RegImg:", v27);
+    v28 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("soon_hi.png"));
+    objc_msgSend(*(id *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonSoon), "setM_SelImg:", v28);
+  }
+  result = v5;
+  *(Class *)((char *)&v5->super.super.super.isa + OBJC_IVAR___DMGCatBar_m_CurrCat) = (Class)CFSTR("you");
+  return result;
+}
+
+------------------------------
+
+8098. -[DMGCatBar removeAllViews]  (Address: 0x335e78)
+伪c代码:
+void __cdecl -[DMGCatBar removeAllViews](DMGCatBar *self, SEL a2)
+{
+  id v3; // r0
+  _DWORD *v4; // r3
+  id v5; // r5
+  int v6; // r8
+  unsigned int v7; // r4
+  id v8; // r0
+  void *v9; // r0
+  id v10; // [sp+4h] [bp-80h]
+  _BYTE v11[64]; // [sp+Ch] [bp-78h] BYREF
+  int v12; // [sp+4Ch] [bp-38h] BYREF
+  int v13; // [sp+50h] [bp-34h]
+  _DWORD *v14; // [sp+54h] [bp-30h]
+  int v15; // [sp+58h] [bp-2Ch]
+  int v16; // [sp+5Ch] [bp-28h]
+  int v17; // [sp+60h] [bp-24h]
+  int v18; // [sp+64h] [bp-20h]
+  int v19; // [sp+68h] [bp-1Ch]
+
+  v12 = 0;
+  v13 = 0;
+  v14 = 0;
+  v15 = 0;
+  v16 = 0;
+  v17 = 0;
+  v18 = 0;
+  v19 = 0;
+  v10 = MEMORY[0x622368](self, "subviews");
+  v3 = objc_msgSend(v10, "countByEnumeratingWithState:objects:count:", &v12, v11, 16);
+  if ( v3 )
+  {
+    v4 = v14;
+    v5 = v3;
+    v6 = *v14;
+    while ( 1 )
+    {
+      v7 = 0;
+      while ( 1 )
+      {
+        if ( *v4 != v6 )
+        {
+          v8 = MEMORY[0x622368](self, "subviews");
+          objc_enumerationMutation(v8);
+        }
+        v9 = *(void **)(v13 + 4 * v7++);
+        objc_msgSend(v9, "removeFromSuperview");
+        if ( (unsigned int)v5 <= v7 )
+          break;
+        v4 = v14;
+      }
+      v5 = objc_msgSend(v10, "countByEnumeratingWithState:objects:count:", &v12, v11, 16);
+      if ( !v5 )
+        break;
+      v4 = v14;
+    }
+  }
+}
+
+------------------------------
+
+8099. -[DMGCatBar touchesEnded:withEvent:]  (Address: 0x335f24)
+伪c代码:
+void __cdecl -[DMGCatBar touchesEnded:withEvent:](DMGCatBar *self, SEL a2, id a3, id a4)
+{
+  id v5; // r0
+  const char *v6; // r0
+  _DWORD v7[3]; // [sp+0h] [bp-Ch] BYREF
+
+  v5 = objc_msgSend(a4, "allTouches", a3);
+  v6 = (const char *)objc_msgSend(v5, "anyObject");
+  objc_msgSend_stret(v7, v6, "locationInView:", self);
+  -[DMGCatBar receiveTouchPoint:](self, "receiveTouchPoint:", v7[0], v7[1]);
+}
+
+------------------------------
+
+8100. -[DMGCatBar setM_CurrCat:]  (Address: 0x335f78)
+伪c代码:
+void __cdecl -[DMGCatBar setM_CurrCat:](DMGCatBar *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___DMGCatBar_m_CurrCat, a3, 0, 0);
+}
+
+------------------------------
+
+8101. -[DMGCatBar receiveTouchPoint:]  (Address: 0x335fa0)
+伪c代码:
+void __cdecl -[DMGCatBar receiveTouchPoint:](DMGCatBar *self, SEL a2, CGPoint a3)
+{
+  int v4; // r2
+  __CFString *v5; // r4
+  void *v6; // r8
+  id v7; // r0
+
+  v4 = (int)(float)(a3.x / DMG_BUTTON_WIDTH);
+  if ( v4 )
+  {
+    switch ( v4 )
+    {
+      case 1:
+        v5 = CFSTR("new");
+        break;
+      case 2:
+        v5 = CFSTR("hot");
+        break;
+      case 3:
+        v5 = CFSTR("all");
+        break;
+      case 4:
+        v5 = CFSTR("soon");
+        break;
+      default:
+        goto LABEL_14;
+    }
+  }
+  else
+  {
+    v5 = CFSTR("you");
+  }
+  if ( v5 != &stru_5483C0
+    && objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_m_CurrCat), "compare:", v5) )
+  {
+    v6 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_parentController);
+    v7 = objc_msgSend(v6, "mContext");
+    objc_msgSend(v6, "logServer:::::", 30005, 13, v5, 4, v7);
+    -[DMGCatBar unselectAll](self, "unselectAll");
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_m_CurrCat) = (Class)v5;
+    -[DMGCatBar setCategory:](self, "setCategory:", v5);
+  }
+LABEL_14:
+  -[DMGCatBar renderAtPoint:](self, "renderAtPoint:", 0, 0);
+}
+
+------------------------------
+
+8102. -[DMGCatBar renderAtPoint:]  (Address: 0x3360c0)
+伪c代码:
+void __cdecl -[DMGCatBar renderAtPoint:](DMGCatBar *self, SEL a2, CGPoint a3)
+{
+  float32x2_t v3; // d6
+  float32x2_t v4; // d7
+  float32x2_t v5; // d8
+  float32x2_t v7; // d7
+
+  v5.i32[0] = 0;
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_background),
+    "setFrame:",
+    0,
+    0,
+    DMG_MAIN_SCREEN_WIDTH,
+    1112014848,
+    0,
+    0,
+    DMG_MAIN_SCREEN_WIDTH,
+    1112014848,
+    0,
+    0,
+    DMG_MAIN_SCREEN_WIDTH,
+    1112014848);
+  -[DMGCatBar removeAllViews](self, "removeAllViews");
+  MEMORY[0x62236C](
+    self,
+    "addSubview:",
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_background));
+  v4.f32[0] = DMG_BUTTON_WIDTH;
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonYou),
+    "renderAtPoint:parent:",
+    vmul_f32(v4, v5).u32[0],
+    0,
+    self);
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonNew),
+    "renderAtPoint:parent:",
+    DMG_BUTTON_WIDTH,
+    0,
+    self);
+  v4.f32[0] = DMG_BUTTON_WIDTH;
+  v7 = vadd_f32(v4, v4);
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonHot),
+    "renderAtPoint:parent:",
+    v7.i32[0],
+    0,
+    self);
+  v7.i32[0] = 3.0;
+  v3.f32[0] = DMG_BUTTON_WIDTH;
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonAll),
+    "renderAtPoint:parent:",
+    vmul_f32(v3, v7).u32[0],
+    0,
+    self);
+  v7.i32[0] = 4.0;
+  v3.f32[0] = DMG_BUTTON_WIDTH;
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGCatBar_buttonSoon),
+    "renderAtPoint:parent:",
+    vmul_f32(v3, v7).u32[0],
+    0,
+    self);
+}
+
+------------------------------
+

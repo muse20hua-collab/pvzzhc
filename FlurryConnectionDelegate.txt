@@ -1,0 +1,344 @@
+4846. -[FlurryConnectionDelegate init]  (Address: 0x23ccd0)
+伪c代码:
+FlurryConnectionDelegate *__cdecl -[FlurryConnectionDelegate init](FlurryConnectionDelegate *self, SEL a2)
+{
+  FlurryConnectionDelegate *v2; // r4
+  NSMutableData *v3; // r0
+  objc_super v5; // [sp+0h] [bp-10h] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___FlurryConnectionDelegate;
+  v2 = -[FlurryConnectionDelegate init](&v5, "init");
+  if ( v2 )
+  {
+    v3 = MEMORY[0x621788](&OBJC_CLASS___NSMutableData, "alloc");
+    v2->_body = MEMORY[0x621790](v3, "init");
+    v2->_done = 0;
+  }
+  return v2;
+}
+
+------------------------------
+
+4847. -[FlurryConnectionDelegate initWithTaskDelegate:taskParent:]  (Address: 0x23cd44)
+伪c代码:
+FlurryConnectionDelegate *__cdecl -[FlurryConnectionDelegate initWithTaskDelegate:taskParent:](
+        FlurryConnectionDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  FlurryConnectionDelegate *v6; // r6
+  NSMutableData *v7; // r0
+  objc_super v9; // [sp+0h] [bp-18h] BYREF
+
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___FlurryConnectionDelegate;
+  v6 = -[FlurryConnectionDelegate init](&v9, "init");
+  if ( v6 )
+  {
+    v7 = MEMORY[0x621788](&OBJC_CLASS___NSMutableData, "alloc");
+    v6->_body = MEMORY[0x621790](v7, "init");
+    v6->_done = 0;
+    -[FlurryConnectionDelegate setHttpTaskDelegate:](v6, "setHttpTaskDelegate:", a3);
+    -[FlurryConnectionDelegate setHttpTask:](v6, "setHttpTask:", a4);
+  }
+  return v6;
+}
+
+------------------------------
+
+4848. -[FlurryConnectionDelegate dealloc]  (Address: 0x23cdec)
+伪c代码:
+void __cdecl -[FlurryConnectionDelegate dealloc](FlurryConnectionDelegate *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621764](self->_body, "release");
+  MEMORY[0x621928](self->_response, "release");
+  MEMORY[0x6215AC](self->_error, "release");
+  -[FlurryConnectionDelegate setHttpTaskDelegate:](self, "setHttpTaskDelegate:", 0);
+  -[FlurryConnectionDelegate setHttpTask:](self, "setHttpTask:", 0);
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___FlurryConnectionDelegate;
+  -[FlurryConnectionDelegate dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+4849. -[FlurryConnectionDelegate isDone]  (Address: 0x23ce8c)
+伪c代码:
+char __cdecl -[FlurryConnectionDelegate isDone](FlurryConnectionDelegate *self, SEL a2)
+{
+  return self->_done;
+}
+
+------------------------------
+
+4850. -[FlurryConnectionDelegate connection:willSendRequest:redirectResponse:]  (Address: 0x23ce9c)
+伪c代码:
+id __cdecl -[FlurryConnectionDelegate connection:willSendRequest:redirectResponse:](
+        FlurryConnectionDelegate *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5)
+{
+  return a4;
+}
+
+------------------------------
+
+4851. -[FlurryConnectionDelegate connection:didReceiveAuthenticationChallenge:]  (Address: 0x23cea0)
+伪c代码:
+void __cdecl -[FlurryConnectionDelegate connection:didReceiveAuthenticationChallenge:](
+        FlurryConnectionDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  id v5; // r5
+  id v6; // r0
+
+  v5 = objc_msgSend(a4, "sender", a3);
+  v6 = objc_msgSend(a4, "proposedCredential");
+  objc_msgSend(v5, "useCredential:forAuthenticationChallenge:", v6, a4);
+}
+
+------------------------------
+
+4852. -[FlurryConnectionDelegate connection:didCancelAuthenticationChallenge:]  (Address: 0x23cee4)
+伪c代码:
+void __cdecl -[FlurryConnectionDelegate connection:didCancelAuthenticationChallenge:](
+        FlurryConnectionDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  FlurryHttpAsyncTaskDelegate *v5; // r0
+  FlurryHttpAsyncTaskDelegate *v6; // r8
+  FlurryHttpAsyncTask *v7; // r6
+  id v8; // r0
+
+  self->_done = 1;
+  if ( -[FlurryConnectionDelegate httpTaskDelegate](self, "httpTaskDelegate") )
+  {
+    v5 = -[FlurryConnectionDelegate httpTaskDelegate](self, "httpTaskDelegate");
+    if ( (unsigned __int8)MEMORY[0x621930](v5, "respondsToSelector:", "requestDidFail:withResponse:") )
+    {
+      v6 = -[FlurryConnectionDelegate httpTaskDelegate](self, "httpTaskDelegate");
+      v7 = -[FlurryConnectionDelegate httpTask](self, "httpTask");
+      v8 = -[FlurryConnectionDelegate constructResponse](self, "constructResponse");
+      MEMORY[0x62192C](v6, "requestDidFail:withResponse:", v7, v8);
+    }
+  }
+}
+
+------------------------------
+
+4853. -[FlurryConnectionDelegate connection:didReceiveResponse:]  (Address: 0x23cf84)
+伪c代码:
+void __cdecl -[FlurryConnectionDelegate connection:didReceiveResponse:](
+        FlurryConnectionDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled", a3) )
+    NSLog(&cfstr_FlurryHttpConn.isa, a4);
+  self->_response = (NSHTTPURLResponse *)objc_msgSend(a4, "retain");
+}
+
+------------------------------
+
+4854. -[FlurryConnectionDelegate connection:didReceiveData:]  (Address: 0x23cfe0)
+伪c代码:
+void __cdecl -[FlurryConnectionDelegate connection:didReceiveData:](
+        FlurryConnectionDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  MEMORY[0x621784](self->_body, "appendData:", a4);
+}
+
+------------------------------
+
+4855. -[FlurryConnectionDelegate connectionDidFinishLoading:]  (Address: 0x23d008)
+伪c代码:
+void __cdecl -[FlurryConnectionDelegate connectionDidFinishLoading:](FlurryConnectionDelegate *self, SEL a2, id a3)
+{
+  FlurryHttpAsyncTaskDelegate *v4; // r0
+  FlurryHttpAsyncTaskDelegate *v5; // r8
+  FlurryHttpAsyncTask *v6; // r6
+  id v7; // r0
+
+  self->_done = 1;
+  if ( -[FlurryConnectionDelegate httpTaskDelegate](self, "httpTaskDelegate") )
+  {
+    v4 = -[FlurryConnectionDelegate httpTaskDelegate](self, "httpTaskDelegate");
+    if ( (unsigned __int8)MEMORY[0x621930](v4, "respondsToSelector:", "requestSuccessful:withResponse:") )
+    {
+      v5 = -[FlurryConnectionDelegate httpTaskDelegate](self, "httpTaskDelegate");
+      v6 = -[FlurryConnectionDelegate httpTask](self, "httpTask");
+      v7 = -[FlurryConnectionDelegate constructResponse](self, "constructResponse");
+      MEMORY[0x621934](v5, "requestSuccessful:withResponse:", v6, v7);
+    }
+  }
+}
+
+------------------------------
+
+4856. -[FlurryConnectionDelegate connection:didFailWithError:]  (Address: 0x23d0a8)
+伪c代码:
+void __cdecl -[FlurryConnectionDelegate connection:didFailWithError:](
+        FlurryConnectionDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  FlurryHttpAsyncTaskDelegate *v5; // r0
+  FlurryHttpAsyncTaskDelegate *v6; // r8
+  FlurryHttpAsyncTask *v7; // r6
+  id v8; // r0
+
+  self->_error = (NSError *)objc_msgSend(a4, "retain", a3);
+  self->_done = 1;
+  if ( -[FlurryConnectionDelegate httpTaskDelegate](self, "httpTaskDelegate") )
+  {
+    v5 = -[FlurryConnectionDelegate httpTaskDelegate](self, "httpTaskDelegate");
+    if ( (unsigned __int8)MEMORY[0x621930](v5, "respondsToSelector:", "requestDidFail:withResponse:") )
+    {
+      v6 = -[FlurryConnectionDelegate httpTaskDelegate](self, "httpTaskDelegate");
+      v7 = -[FlurryConnectionDelegate httpTask](self, "httpTask");
+      v8 = -[FlurryConnectionDelegate constructResponse](self, "constructResponse");
+      MEMORY[0x62192C](v6, "requestDidFail:withResponse:", v7, v8);
+    }
+  }
+}
+
+------------------------------
+
+4857. -[FlurryConnectionDelegate connection:willCacheResponse:]  (Address: 0x23d168)
+伪c代码:
+id __cdecl -[FlurryConnectionDelegate connection:willCacheResponse:](
+        FlurryConnectionDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  return 0;
+}
+
+------------------------------
+
+4858. -[FlurryConnectionDelegate connectionCanceled]  (Address: 0x23d16c)
+伪c代码:
+void __cdecl -[FlurryConnectionDelegate connectionCanceled](FlurryConnectionDelegate *self, SEL a2)
+{
+  FlurryHttpAsyncTaskDelegate *v3; // r0
+  FlurryHttpAsyncTaskDelegate *v4; // r8
+  FlurryHttpAsyncTask *v5; // r6
+  id v6; // r0
+
+  self->_done = 1;
+  if ( -[FlurryConnectionDelegate httpTaskDelegate](self, "httpTaskDelegate") )
+  {
+    v3 = -[FlurryConnectionDelegate httpTaskDelegate](self, "httpTaskDelegate");
+    if ( (unsigned __int8)MEMORY[0x621930](v3, "respondsToSelector:", "requestDidCancel:withResponse:") )
+    {
+      v4 = -[FlurryConnectionDelegate httpTaskDelegate](self, "httpTaskDelegate");
+      v5 = -[FlurryConnectionDelegate httpTask](self, "httpTask");
+      v6 = -[FlurryConnectionDelegate constructResponse](self, "constructResponse");
+      MEMORY[0x621938](v4, "requestDidCancel:withResponse:", v5, v6);
+    }
+  }
+}
+
+------------------------------
+
+4859. -[FlurryConnectionDelegate constructResponse]  (Address: 0x23d20c)
+伪c代码:
+id __cdecl -[FlurryConnectionDelegate constructResponse](FlurryConnectionDelegate *self, SEL a2)
+{
+  FlurryHTTPResponse *v3; // r8
+  NSHTTPURLResponse *v4; // r6
+  NSMutableData *v5; // r4
+  NSError *v6; // r0
+  FlurryHTTPResponse *v7; // r0
+
+  v3 = MEMORY[0x62193C](&OBJC_CLASS___FlurryHTTPResponse, "alloc");
+  v4 = -[FlurryConnectionDelegate response](self, "response");
+  v5 = -[FlurryConnectionDelegate body](self, "body");
+  v6 = -[FlurryConnectionDelegate error](self, "error");
+  v7 = -[FlurryHTTPResponse initWithResponse:body:error:](v3, "initWithResponse:body:error:", v4, v5, v6);
+  return MEMORY[0x621940](v7, "autorelease");
+}
+
+------------------------------
+
+4860. -[FlurryConnectionDelegate response]  (Address: 0x23d2a0)
+伪c代码:
+NSHTTPURLResponse *__cdecl -[FlurryConnectionDelegate response](FlurryConnectionDelegate *self, SEL a2)
+{
+  return self->_response;
+}
+
+------------------------------
+
+4861. -[FlurryConnectionDelegate body]  (Address: 0x23d2b0)
+伪c代码:
+NSMutableData *__cdecl -[FlurryConnectionDelegate body](FlurryConnectionDelegate *self, SEL a2)
+{
+  return self->_body;
+}
+
+------------------------------
+
+4862. -[FlurryConnectionDelegate error]  (Address: 0x23d2c0)
+伪c代码:
+NSError *__cdecl -[FlurryConnectionDelegate error](FlurryConnectionDelegate *self, SEL a2)
+{
+  return self->_error;
+}
+
+------------------------------
+
+4863. -[FlurryConnectionDelegate httpTaskDelegate]  (Address: 0x23d2d0)
+伪c代码:
+FlurryHttpAsyncTaskDelegate *__cdecl -[FlurryConnectionDelegate httpTaskDelegate](
+        FlurryConnectionDelegate *self,
+        SEL a2)
+{
+  return self->_httpTaskDelegate;
+}
+
+------------------------------
+
+4864. -[FlurryConnectionDelegate setHttpTaskDelegate:]  (Address: 0x23d2e0)
+伪c代码:
+void __cdecl -[FlurryConnectionDelegate setHttpTaskDelegate:](FlurryConnectionDelegate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 12, a3, 0, 0);
+}
+
+------------------------------
+
+4865. -[FlurryConnectionDelegate httpTask]  (Address: 0x23d304)
+伪c代码:
+FlurryHttpAsyncTask *__cdecl -[FlurryConnectionDelegate httpTask](FlurryConnectionDelegate *self, SEL a2)
+{
+  return self->_httpTask;
+}
+
+------------------------------
+
+4866. -[FlurryConnectionDelegate setHttpTask:]  (Address: 0x23d314)
+伪c代码:
+void __cdecl -[FlurryConnectionDelegate setHttpTask:](FlurryConnectionDelegate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 16, a3, 0, 0);
+}
+
+------------------------------
+

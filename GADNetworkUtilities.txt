@@ -1,0 +1,544 @@
+5077. +[GADNetworkUtilities isMediationURL:]  (Address: 0x243494)
+伪c代码:
+char __cdecl +[GADNetworkUtilities isMediationURL:](id a1, SEL a2, id a3)
+{
+  const char *v3; // r1
+  int v5; // [sp+0h] [bp-10h] BYREF
+
+  v3 = (const char *)objc_msgSend(a3, "absoluteString");
+  if ( !v3 )
+    return 1;
+  objc_msgSend_stret(&v5, v3, "rangeOfString:", CFSTR("mediate?"));
+  return v5 != 0x7FFFFFFF;
+}
+
+------------------------------
+
+5078. +[GADNetworkUtilities isSDKJavaScriptURL:]  (Address: 0x2434e8)
+伪c代码:
+char __cdecl +[GADNetworkUtilities isSDKJavaScriptURL:](id a1, SEL a2, id a3)
+{
+  id v3; // r0
+
+  v3 = objc_msgSend(a3, "absoluteString");
+  return (unsigned __int8)objc_msgSend(v3, "isEqualToString:", CFSTR("http://media.admob.com/sdk-core-v40.js"));
+}
+
+------------------------------
+
+5079. +[GADNetworkUtilities isXFPURL:]  (Address: 0x24351c)
+伪c代码:
+char __cdecl +[GADNetworkUtilities isXFPURL:](id a1, SEL a2, id a3)
+{
+  id v3; // r0
+
+  v3 = objc_msgSend(a3, "host");
+  return (unsigned __int8)objc_msgSend(v3, "isEqualToString:", CFSTR("pubads.g.doubleclick.net"));
+}
+
+------------------------------
+
+5080. +[GADNetworkUtilities userAgentString]  (Address: 0x243550)
+伪c代码:
+id __cdecl +[GADNetworkUtilities userAgentString](id a1, SEL a2)
+{
+  return (id)_MergedGlobals_90;
+}
+
+------------------------------
+
+5081. +[GADNetworkUtilities setUserAgentString:]  (Address: 0x243560)
+伪c代码:
+void __cdecl +[GADNetworkUtilities setUserAgentString:](id a1, SEL a2, id a3)
+{
+  if ( objc_msgSend(a3, "length") )
+  {
+    if ( !(unsigned __int8)objc_msgSend(a3, "isEqualToString:", _MergedGlobals_90) )
+    {
+      objc_msgSend((id)_MergedGlobals_90, "release");
+      _MergedGlobals_90 = (int)objc_msgSend(a3, "copy");
+    }
+  }
+}
+
+------------------------------
+
+5082. +[GADNetworkUtilities appendQueryKey:value:toURL:]  (Address: 0x2435c8)
+伪c代码:
+id __cdecl +[GADNetworkUtilities appendQueryKey:value:toURL:](id a1, SEL a2, id a3, id a4, id a5)
+{
+  NSDictionary *v6; // r0
+
+  if ( !a4 )
+    a4 = &stru_5483C0;
+  v6 = MEMORY[0x621ABC](&OBJC_CLASS___NSDictionary, "dictionaryWithObject:forKey:", a4, a3);
+  return objc_msgSend(a1, "appendQueryParameters:toURL:", v6, a5);
+}
+
+------------------------------
+
+5083. +[GADNetworkUtilities appendQueryParameters:toURL:]  (Address: 0x243618)
+伪c代码:
+id __cdecl +[GADNetworkUtilities appendQueryParameters:toURL:](id a1, SEL a2, id a3, id a4)
+{
+  id result; // r0
+  id v7; // r0
+  NSMutableString *v8; // r8
+  id v9; // r0
+  __CFString *v10; // r6
+  id v11; // r0
+  unsigned int i; // r4
+  int v13; // r11
+  id v14; // r0
+  id v15; // r0
+  id v16; // r6
+  id v17; // r0
+  __CFString *v18; // [sp+4h] [bp-A0h]
+  int v19; // [sp+Ch] [bp-98h]
+  id v20; // [sp+20h] [bp-84h]
+  _BYTE v21[64]; // [sp+24h] [bp-80h] BYREF
+  __int64 v22; // [sp+64h] [bp-40h] BYREF
+  __int64 v23; // [sp+6Ch] [bp-38h]
+  __int64 v24; // [sp+74h] [bp-30h]
+  __int64 v25; // [sp+7Ch] [bp-28h]
+  _DWORD v26[8]; // [sp+84h] [bp-20h] BYREF
+
+  result = 0;
+  if ( !a4 )
+    return result;
+  v7 = objc_msgSend(a4, "absoluteString");
+  v8 = MEMORY[0x6212A4](&OBJC_CLASS___NSMutableString, "stringWithString:", v7);
+  v9 = objc_msgSend(a4, "query");
+  v10 = CFSTR("?");
+  if ( objc_msgSend(v9, "length") )
+    v10 = CFSTR("&");
+  if ( !v8 )
+  {
+    v26[1] = 0;
+    v26[0] = 0;
+LABEL_7:
+    v18 = (__CFString *)MEMORY[0x621AC0](v8, "substringFromIndex:");
+    v11 = MEMORY[0x621AC4](v8, "substringToIndex:", v26[0]);
+    v8 = MEMORY[0x6212A4](&OBJC_CLASS___NSMutableString, "stringWithString:", v11);
+    goto LABEL_8;
+  }
+  objc_msgSend_stret(v26, (SEL)v8, "rangeOfString:options:", CFSTR("&adurl="), 2);
+  v18 = &stru_5483C0;
+  if ( v26[0] != 0x7FFFFFFF )
+    goto LABEL_7;
+LABEL_8:
+  v24 = 0;
+  v25 = 0;
+  v22 = 0;
+  v23 = 0;
+  v20 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v22, v21, 16);
+  if ( v20 )
+  {
+    v19 = *(_DWORD *)v23;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v20; ++i )
+      {
+        if ( *(_DWORD *)v23 != v19 )
+          objc_enumerationMutation(a3);
+        v13 = *(_DWORD *)(HIDWORD(v22) + 4 * i);
+        MEMORY[0x621980](v8, "appendString:", v10);
+        MEMORY[0x621980](v8, "appendString:", v13);
+        v14 = objc_msgSend(a3, "objectForKey:", v13);
+        v15 = objc_msgSend(v14, "description");
+        v16 = +[GADNetworkUtilities encodeURL:](&OBJC_CLASS___GADNetworkUtilities, "encodeURL:", v15);
+        if ( objc_msgSend(v16, "length") )
+        {
+          MEMORY[0x621980](v8, "appendString:", CFSTR("="));
+          MEMORY[0x621980](v8, "appendString:", v16);
+        }
+        v10 = CFSTR("&");
+      }
+      v20 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v22, v21, 16);
+      v10 = CFSTR("&");
+    }
+    while ( v20 );
+  }
+  v17 = MEMORY[0x621AC8](v8, "stringByAppendingString:", v18);
+  return MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v17);
+}
+
+------------------------------
+
+5084. +[GADNetworkUtilities dictionaryFromQueryString:withLowercaseKeys:]  (Address: 0x243878)
+伪c代码:
+id __cdecl +[GADNetworkUtilities dictionaryFromQueryString:withLowercaseKeys:](id a1, SEL a2, id a3, char a4)
+{
+  NSCharacterSet *v5; // r5
+  NSScanner *v6; // r4
+  id v7; // r6
+  id v8; // r0
+  id v9; // r8
+  id v10; // r0
+  id v11; // r2
+  bool v12; // zf
+  const char *v14; // [sp+0h] [bp-40h]
+  id v16; // [sp+20h] [bp-20h]
+  id v17[7]; // [sp+24h] [bp-1Ch] BYREF
+
+  v5 = MEMORY[0x621ACC](&OBJC_CLASS___NSCharacterSet, "characterSetWithCharactersInString:", CFSTR("&;"));
+  v16 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  if ( a3 )
+  {
+    v6 = MEMORY[0x62132C](&OBJC_CLASS___NSScanner, "scannerWithString:", a3);
+    if ( !MEMORY[0x621AD4](v6, "isAtEnd") )
+    {
+      v14 = "scanUpToCharactersFromSet:intoString:";
+      do
+      {
+        v17[0] = 0;
+        objc_msgSend(v6, v14, v5, v17, v14);
+        MEMORY[0x621AD0](v6, "scanCharactersFromSet:intoString:", v5, 0);
+        v7 = objc_msgSend(v17[0], "componentsSeparatedByString:", CFSTR("="));
+        if ( objc_msgSend(v7, "count") == (id)2 )
+        {
+          v8 = objc_msgSend(v7, "objectAtIndex:", 0);
+          v9 = objc_msgSend(v8, "stringByReplacingPercentEscapesUsingEncoding:", 4);
+          if ( a4 )
+            v9 = objc_msgSend(v9, "lowercaseString");
+          v10 = objc_msgSend(v7, "objectAtIndex:", 1);
+          v11 = objc_msgSend(v10, "stringByReplacingPercentEscapesUsingEncoding:", 4);
+          v12 = v11 == 0;
+          if ( v11 )
+            v12 = v9 == 0;
+          if ( !v12 )
+            objc_msgSend(v16, "setObject:forKey:");
+        }
+      }
+      while ( !MEMORY[0x621AD4](v6, "isAtEnd") );
+    }
+  }
+  return v16;
+}
+
+------------------------------
+
+5085. +[GADNetworkUtilities encodeURL:]  (Address: 0x243a20)
+伪c代码:
+id __cdecl +[GADNetworkUtilities encodeURL:](id a1, SEL a2, id a3)
+{
+  __CFString *v3; // r0
+
+  v3 = (__CFString *)CFURLCreateStringByAddingPercentEscapes(
+                       0,
+                       (CFStringRef)a3,
+                       0,
+                       CFSTR("!*'();:@&=+$,/?%#[]"),
+                       0x8000100u);
+  return MEMORY[0x6217B8](v3, "autorelease");
+}
+
+------------------------------
+
+5086. +[GADNetworkUtilities parameterValueForKey:fromURL:]  (Address: 0x243a58)
+伪c代码:
+id __cdecl +[GADNetworkUtilities parameterValueForKey:fromURL:](id a1, SEL a2, id a3, id a4)
+{
+  id v4; // r0
+  id v5; // r4
+  id result; // r0
+  int v7; // r6
+  unsigned int i; // r5
+  id v9; // r11
+  id v10; // r0
+  id obj; // [sp+14h] [bp-7Ch]
+  _BYTE v13[64]; // [sp+18h] [bp-78h] BYREF
+  __int64 v14; // [sp+58h] [bp-38h] BYREF
+  __int64 v15; // [sp+60h] [bp-30h]
+  __int64 v16; // [sp+68h] [bp-28h]
+  __int64 v17; // [sp+70h] [bp-20h]
+
+  v4 = objc_msgSend(a4, "query");
+  obj = objc_msgSend(v4, "componentsSeparatedByString:", CFSTR("&"));
+  v16 = 0;
+  v17 = 0;
+  v14 = 0;
+  v15 = 0;
+  v5 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v14, v13, 16);
+  result = 0;
+  if ( v5 )
+  {
+    v7 = *(_DWORD *)v15;
+    while ( 2 )
+    {
+      for ( i = 0; i < (unsigned int)v5; ++i )
+      {
+        if ( *(_DWORD *)v15 != v7 )
+          objc_enumerationMutation(obj);
+        v9 = objc_msgSend(*(id *)(HIDWORD(v14) + 4 * i), "componentsSeparatedByString:", CFSTR("="));
+        v10 = objc_msgSend(v9, "objectAtIndex:", 0);
+        if ( !objc_msgSend(a3, "compare:", v10) && (unsigned int)objc_msgSend(v9, "count") >= 2 )
+          return objc_msgSend(v9, "objectAtIndex:", 1);
+      }
+      v5 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v14, v13, 16);
+      result = 0;
+      if ( v5 )
+        continue;
+      break;
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+5087. +[GADNetworkUtilities urlStringWithoutHashFragment:]  (Address: 0x243b70)
+伪c代码:
+id __cdecl +[GADNetworkUtilities urlStringWithoutHashFragment:](id a1, SEL a2, id a3)
+{
+  id v3; // r4
+  _DWORD v5[3]; // [sp+4h] [bp-Ch] BYREF
+
+  v3 = a3;
+  if ( !a3 )
+  {
+    v5[1] = 0;
+    v5[0] = 0;
+    return objc_msgSend(v3, "substringToIndex:");
+  }
+  objc_msgSend_stret(v5, (SEL)a3, "rangeOfString:options:", CFSTR("#"), 4);
+  if ( v5[0] != 0x7FFFFFFF )
+    return objc_msgSend(v3, "substringToIndex:");
+  return v3;
+}
+
+------------------------------
+
+5088. +[GADNetworkUtilities headersFromResponse:]  (Address: 0x243bc8)
+伪c代码:
+id __cdecl +[GADNetworkUtilities headersFromResponse:](id a1, SEL a2, id a3)
+{
+  id v4; // r0
+  unsigned __int8 v5; // r1
+  id result; // r0
+
+  v4 = MEMORY[0x621A60](&OBJC_CLASS___NSHTTPURLResponse, "class");
+  v5 = (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v4);
+  result = 0;
+  if ( v5 )
+    return objc_msgSend(a3, "allHeaderFields");
+  return result;
+}
+
+------------------------------
+
+5089. +[GADNetworkUtilities dateFromHttpDateString:]  (Address: 0x243c20)
+伪c代码:
+id __cdecl +[GADNetworkUtilities dateFromHttpDateString:](id a1, SEL a2, id a3)
+{
+  id v3; // r4
+  void *DateFormatter; // r0
+  id v5; // r4
+  id v6; // r0
+  void *v7; // r0
+  id v8; // r0
+  void *v9; // r0
+
+  objc_sync_enter(a1);
+  v3 = (id)dword_5E8BA4;
+  if ( !dword_5E8BA4 )
+  {
+    DateFormatter = (void *)CreateDateFormatter(CFSTR("EEE, dd MMM yyyy HH:mm:ss z"));
+    v3 = objc_msgSend(DateFormatter, "retain");
+    dword_5E8BA4 = (int)v3;
+  }
+  v5 = objc_msgSend(v3, "dateFromString:", a3);
+  if ( !v5 )
+  {
+    v6 = (id)dword_5E8BA8;
+    if ( !dword_5E8BA8 )
+    {
+      v7 = (void *)CreateDateFormatter(CFSTR("EEE MMM d HH:mm:ss yyyy"));
+      v6 = objc_msgSend(v7, "retain");
+      dword_5E8BA8 = (int)v6;
+    }
+    v5 = objc_msgSend(v6, "dateFromString:", a3);
+    if ( !v5 )
+    {
+      v8 = (id)dword_5E8BAC;
+      if ( !dword_5E8BAC )
+      {
+        v9 = (void *)CreateDateFormatter(CFSTR("EEEE, dd-MMM-yy HH:mm:ss z"));
+        v8 = objc_msgSend(v9, "retain");
+        dword_5E8BAC = (int)v8;
+      }
+      v5 = objc_msgSend(v8, "dateFromString:", a3);
+    }
+  }
+  objc_sync_exit(a1);
+  return v5;
+}
+
+------------------------------
+
+5091. +[GADNetworkUtilities expirationDateFromHeaders:]  (Address: 0x243eb8)
+伪c代码:
+id __cdecl +[GADNetworkUtilities expirationDateFromHeaders:](id a1, SEL a2, id a3)
+{
+  id v4; // r0
+  unsigned __int8 v5; // r1
+  id result; // r0
+  NSDate *v7; // r0
+  NSDate *v8; // r8
+  const char *v9; // r0
+  const char *v10; // r6
+  NSScanner *v11; // r4
+  NSDate *v12; // r0
+  NSDate *v13; // r0
+  id v14; // r2
+  id v15; // r2
+  double v16; // r0
+  double v17; // d16
+  int v18; // [sp+4h] [bp-28h] BYREF
+  int v19; // [sp+8h] [bp-24h]
+  int v20; // [sp+Ch] [bp-20h] BYREF
+  int v21; // [sp+10h] [bp-1Ch] BYREF
+  int v22; // [sp+14h] [bp-18h]
+
+  v4 = objc_msgSend(a3, "objectForKey:", CFSTR("Pragma"));
+  if ( !v4 || (v5 = (unsigned __int8)objc_msgSend(v4, "isEqualToString:", CFSTR("no-cache")), result = 0, !v5) )
+  {
+    if ( objc_msgSend(a3, "objectForKey:", CFSTR("Date")) )
+      v7 = +[GADNetworkUtilities dateFromHttpDateString:](&OBJC_CLASS___GADNetworkUtilities, "dateFromHttpDateString:");
+    else
+      v7 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+    v8 = v7;
+    v9 = (const char *)objc_msgSend(a3, "objectForKey:", CFSTR("Cache-Control"));
+    v10 = v9;
+    if ( !v9 )
+      goto LABEL_12;
+    objc_msgSend_stret(&v21, v9, "rangeOfString:", CFSTR("no-store"));
+    result = 0;
+    if ( v22 )
+      return result;
+    objc_msgSend_stret(&v18, v10, "rangeOfString:", CFSTR("max-age="));
+    v22 = v19;
+    v21 = v18;
+    if ( v19
+      && (v11 = MEMORY[0x62132C](&OBJC_CLASS___NSScanner, "scannerWithString:", v10),
+          MEMORY[0x621334](v11, "setScanLocation:", v22 + v21),
+          MEMORY[0x621338](v11, "scanInteger:", &v20)) )
+    {
+      result = 0;
+      if ( v20 >= 1 )
+      {
+        v12 = MEMORY[0x621328](&OBJC_CLASS___NSDate, "alloc");
+        v13 = MEMORY[0x621330](v12, "initWithTimeInterval:sinceDate:", (double)v20, v8);
+        return MEMORY[0x62133C](v13, "autorelease");
+      }
+    }
+    else
+    {
+LABEL_12:
+      v14 = objc_msgSend(a3, "objectForKey:", CFSTR("Expires"));
+      result = 0;
+      if ( v14 )
+      {
+        v15 = +[GADNetworkUtilities dateFromHttpDateString:](
+                &OBJC_CLASS___GADNetworkUtilities,
+                "dateFromHttpDateString:");
+        result = 0;
+        if ( v15 )
+        {
+          LODWORD(v16) = objc_msgSend(v15, "timeIntervalSinceDate:", v8);
+          v17 = v16;
+          result = 0;
+          if ( v17 > 0.0 )
+            return MEMORY[0x621320](&OBJC_CLASS___NSDate, "dateWithTimeIntervalSinceNow:", v17);
+        }
+      }
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+5092. +[GADNetworkUtilities createArrayOfURLsfromHeader:]  (Address: 0x2440ec)
+伪c代码:
+id __cdecl +[GADNetworkUtilities createArrayOfURLsfromHeader:](id a1, SEL a2, id a3)
+{
+  id v3; // r4
+  id v4; // r6
+  unsigned int i; // r5
+  id v6; // r11
+  NSURL *v7; // r0
+  NSURL *v8; // r8
+  NSString *v9; // r0
+  int v11; // [sp+8h] [bp-98h]
+  NSCharacterSet *v12; // [sp+20h] [bp-80h]
+  id obj; // [sp+24h] [bp-7Ch]
+  _BYTE v14[64]; // [sp+28h] [bp-78h] BYREF
+  __int64 v15; // [sp+68h] [bp-38h] BYREF
+  __int64 v16; // [sp+70h] [bp-30h]
+  __int64 v17; // [sp+78h] [bp-28h]
+  __int64 v18; // [sp+80h] [bp-20h]
+
+  obj = objc_msgSend(a3, "componentsSeparatedByString:", CFSTR(" "));
+  v12 = MEMORY[0x621AD8](&OBJC_CLASS___NSCharacterSet, "whitespaceCharacterSet");
+  v17 = 0;
+  v18 = 0;
+  v15 = 0;
+  v16 = 0;
+  v3 = 0;
+  v4 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v15, v14, 16);
+  if ( v4 )
+  {
+    v3 = 0;
+    v11 = *(_DWORD *)v16;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v4; ++i )
+      {
+        if ( *(_DWORD *)v16 != v11 )
+          objc_enumerationMutation(obj);
+        v6 = objc_msgSend(*(id *)(HIDWORD(v15) + 4 * i), "stringByTrimmingCharactersInSet:", v12);
+        v7 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v6);
+        v8 = v7;
+        if ( v7 && (v9 = MEMORY[0x621A14](v7, "absoluteString"), MEMORY[0x6218E8](v9, "length")) )
+        {
+          if ( !v3 )
+            v3 = MEMORY[0x6213D0](&OBJC_CLASS___NSMutableArray, "array");
+          objc_msgSend(v3, "addObject:", v8);
+        }
+        else
+        {
+          objc_msgSend(v6, "length");
+        }
+      }
+      v4 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v15, v14, 16);
+    }
+    while ( v4 );
+  }
+  return v3;
+}
+
+------------------------------
+
+5093. +[GADNetworkUtilities getImpressionTicketFromUrlPath:]  (Address: 0x244268)
+伪c代码:
+id __cdecl +[GADNetworkUtilities getImpressionTicketFromUrlPath:](id a1, SEL a2, id a3)
+{
+  id v3; // r4
+  id v4; // r1
+  id result; // r0
+  id v6; // r0
+
+  v3 = objc_msgSend(a3, "componentsSeparatedByString:", CFSTR("/"));
+  v4 = objc_msgSend(v3, "count");
+  result = 0;
+  if ( (unsigned int)v4 >= 4 )
+  {
+    v6 = objc_msgSend(v3, "subarrayWithRange:", 2, 2);
+    return objc_msgSend(v6, "componentsJoinedByString:", CFSTR("/"));
+  }
+  return result;
+}
+
+------------------------------
+

@@ -1,0 +1,409 @@
+
+951. __ZN14IconListWidget9ShowCoinsE13StoreCoinType  (Address: 0x495b0)
+伪c代码:
+int __fastcall IconListWidget::ShowCoins(_DWORD *a1, int a2)
+{
+  int v3; // r1
+  _DWORD **v5; // r6
+  _DWORD **v6; // r5
+  _DWORD *v7; // r10
+  int v8; // r0
+  int v9; // r12
+  _DWORD *v10; // r11
+  _DWORD *v11; // r0
+  void (__fastcall *v12)(_DWORD *, int); // r2
+  int v13; // r1
+  int v14; // r0
+
+  v3 = 0;
+  a1[13] = 0;
+  v5 = (_DWORD **)a1[44];
+  v6 = (_DWORD **)a1[45];
+  if ( v5 != v6 )
+  {
+    if ( a2 )
+    {
+      do
+      {
+        v10 = *v5;
+        if ( a2 != 1 || std::wstring::compare(v10 + 44, "G") )
+        {
+          v11 = v10;
+          v12 = *(void (__fastcall **)(_DWORD *, int))(*v10 + 152);
+          v13 = 0;
+        }
+        else
+        {
+          (*(void (__fastcall **)(_DWORD *, _DWORD, _DWORD, _DWORD, _DWORD))(*v10 + 184))(
+            v10,
+            v10[10],
+            a1[13],
+            v10[12],
+            v10[13]);
+          a1[13] += v10[13];
+          v11 = v10;
+          v12 = *(void (__fastcall **)(_DWORD *, int))(*v10 + 152);
+          v13 = 1;
+        }
+        ++v5;
+        v12(v11, v13);
+      }
+      while ( v6 != v5 );
+    }
+    else
+    {
+      do
+      {
+        v7 = *v5;
+        v8 = std::wstring::compare(*v5 + 44, "C");
+        v9 = *v7;
+        if ( v8 )
+        {
+          (*(void (__fastcall **)(_DWORD *, _DWORD))(v9 + 152))(v7, 0);
+        }
+        else
+        {
+          (*(void (__fastcall **)(_DWORD *, _DWORD, _DWORD, _DWORD, _DWORD))(v9 + 184))(
+            v7,
+            v7[10],
+            a1[13],
+            v7[12],
+            v7[13]);
+          a1[13] += v7[13];
+          (*(void (__fastcall **)(_DWORD *, int))(*v7 + 152))(v7, 1);
+        }
+        ++v5;
+      }
+      while ( v6 != v5 );
+    }
+    v3 = a1[13];
+  }
+  v14 = Sexy::GetMoreCoinScreen_Add_Height + v3;
+  a1[13] = Sexy::GetMoreCoinScreen_Add_Height + v3;
+  return (*(int (__fastcall **)(_DWORD *, _DWORD, _DWORD, _DWORD, int))(*a1 + 184))(a1, a1[10], a1[11], a1[12], v14);
+}
+
+
+986. __ZN14IconListWidget7MouseUpEiii  (Address: 0x4a5a4)
+伪c代码:
+int __fastcall IconListWidget::MouseUp(IconListWidget *this, int a2, int a3, int a4)
+{
+  return Sexy::Widget::MouseUp(this, a2, a3, a4);
+}
+
+
+1002. __ZN14IconListWidget16RemoveIconWidgetEP10IconWidget  (Address: 0x4b614)
+伪c代码:
+int __fastcall IconListWidget::RemoveIconWidget(int this, IconWidget *a2)
+{
+  Sexy::WidgetContainer *v2; // r5
+  IconWidget **v4; // r6
+  IconWidget **v5; // r11
+  IconWidget **v6; // r0
+  IconWidget **v7; // r8
+
+  if ( a2 )
+  {
+    v2 = (Sexy::WidgetContainer *)this;
+    v4 = *(IconWidget ***)(this + 176);
+    v5 = *(IconWidget ***)(this + 180);
+    v6 = v5;
+    while ( v5 != v4 )
+    {
+      v7 = v4 + 1;
+      while ( *v4 == a2 )
+      {
+        if ( v7 != v6 )
+        {
+          memmove(v4, v4 + 1, (char *)v6 - (char *)v7);
+          v6 = (IconWidget **)*((_DWORD *)v2 + 45);
+        }
+        *((_DWORD *)v2 + 45) = --v6;
+      }
+      ++v4;
+    }
+    Sexy::WidgetContainer::RemoveWidget(v2, a2);
+    return (*(int (__fastcall **)(Sexy::WidgetContainer *, _DWORD, _DWORD, _DWORD, int))(*(_DWORD *)v2 + 184))(
+             v2,
+             *((_DWORD *)v2 + 10),
+             *((_DWORD *)v2 + 11),
+             *((_DWORD *)v2 + 12),
+             *((_DWORD *)v2 + 13) - *((_DWORD *)a2 + 13));
+  }
+  return this;
+}
+
+
+1003. __ZN14IconListWidget13AddIconWidgetEP10IconWidgeti  (Address: 0x4b6c4)
+伪c代码:
+int __fastcall IconListWidget::AddIconWidget(IconListWidget *this, IconWidget *a2, int a3)
+{
+  __int64 v4; // r4
+  int v6; // r0
+  IconWidget *v7; // r4
+  int v8; // r0
+  int v9; // r3
+  IconWidget *v11; // [sp+4h] [bp-14h]
+
+  v11 = a2;
+  v4 = *(_QWORD *)((char *)this + 180);
+  if ( (_DWORD)v4 == HIDWORD(v4) )
+  {
+    std::vector<IconWidget *>::_M_insert_aux((int)this + 176, (void *)v4);
+    a2 = v11;
+  }
+  else
+  {
+    v6 = 0;
+    if ( (_DWORD)v4 )
+    {
+      *(_DWORD *)v4 = a2;
+      v6 = *((_DWORD *)this + 45);
+    }
+    *((_DWORD *)this + 45) = v6 + 4;
+  }
+  v7 = a2;
+  Sexy::WidgetContainer::AddWidget(this, a2);
+  v8 = *((_DWORD *)v7 + 12);
+  v9 = *((_DWORD *)this + 40);
+  if ( v9 < v8 )
+  {
+    *((_DWORD *)this + 40) = v8;
+    v9 = v8;
+  }
+  return (*(int (__fastcall **)(IconListWidget *, _DWORD, _DWORD, int, int))(*(_DWORD *)this + 184))(
+           this,
+           *((_DWORD *)this + 10),
+           *((_DWORD *)this + 11),
+           v9,
+           *((_DWORD *)this + 13) + a3 + *((_DWORD *)v7 + 13));
+}
+
+
+1004. __ZN14IconListWidget6UpdateEv  (Address: 0x4b774)
+伪c代码:
+int __fastcall IconListWidget::Update(IconListWidget *this)
+{
+  return Sexy::Widget::Update(this);
+}
+
+
+1006. __ZThn152_N14IconListWidgetD0Ev  (Address: 0x4b794)
+伪c代码:
+void __fastcall `non-virtual thunk to'IconListWidget::~IconListWidget(IconListWidget *this)
+{
+  IconListWidget::~IconListWidget((IconListWidget *)((char *)this - 152));
+}
+
+
+1007. __ZN14IconListWidgetD0Ev  (Address: 0x4b7a8)
+伪c代码:
+void __fastcall IconListWidget::~IconListWidget(IconListWidget *this)
+{
+  IconListWidget **v1; // r0
+  IconListWidget **v2; // r2
+  IconListWidget **v3; // r1
+  void *v4; // r0
+  void *v5; // r0
+
+  *(_DWORD *)this = off_53DA78;
+  *((_DWORD *)this + 38) = off_53DBE8;
+  if ( this != (IconListWidget *)-152 )
+  {
+    v1 = (IconListWidget **)*((_DWORD *)this + 41);
+    v2 = (IconListWidget **)*((_DWORD *)this + 42);
+    if ( v1 != v2 )
+    {
+      v3 = v1 + 1;
+      while ( *(v3 - 1) != (IconListWidget *)((char *)this + 152) )
+      {
+        if ( (char *)++v3 - (char *)v2 == 4 )
+          goto LABEL_10;
+      }
+      if ( v2 != v3 )
+      {
+        memmove(v3 - 1, v3, (char *)v2 - (char *)v3);
+        v2 = (IconListWidget **)*((_DWORD *)this + 42);
+      }
+      *((_DWORD *)this + 42) = v2 - 1;
+    }
+  }
+LABEL_10:
+  Sexy::WidgetContainer::RemoveAllWidgets(this, 1, 1);
+  v4 = (void *)*((_DWORD *)this + 44);
+  if ( v4 )
+    operator delete(v4);
+  v5 = (void *)*((_DWORD *)this + 41);
+  if ( v5 )
+    operator delete(v5);
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+
+
+1008. __ZN14IconListWidgetD1Ev  (Address: 0x4b9c4)
+伪c代码:
+void __fastcall IconListWidget::~IconListWidget(IconListWidget *this)
+{
+  IconListWidget::~IconListWidget(this);
+}
+
+
+1009. __ZN14IconListWidget4DrawEPN4Sexy8GraphicsE  (Address: 0x4b9d4)
+伪c代码:
+int __fastcall IconListWidget::Draw(int this, Sexy::Graphics *a2)
+{
+  __int64 i; // r4
+  int v3; // r10
+  int v4; // [sp+0h] [bp-28h] BYREF
+
+  for ( i = *(_QWORD *)(this + 176); HIDWORD(i) != (_DWORD)i; LODWORD(i) = i + 4 )
+  {
+    v3 = *(_DWORD *)i;
+    this = *(unsigned __int8 *)(*(_DWORD *)i + 76);
+    if ( *(_BYTE *)(*(_DWORD *)i + 76) )
+    {
+      (*(void (__fastcall **)(int *, _DWORD))(*(_DWORD *)v3 + 8))(&v4, *(_DWORD *)i);
+      this = IconWidget::DrawCoinItem(v3);
+    }
+  }
+  return this;
+}
+
+
+1010. __ZThn152_N14IconListWidgetD1Ev  (Address: 0x4ba48)
+伪c代码:
+void __fastcall `non-virtual thunk to'IconListWidget::~IconListWidget(IconListWidget *this)
+{
+  IconListWidget::~IconListWidget((IconListWidget *)((char *)this - 152));
+}
+
+
+1011. __ZN14IconListWidgetD2Ev  (Address: 0x4ba5c)
+伪c代码:
+void __fastcall IconListWidget::~IconListWidget(IconListWidget *this)
+{
+  IconListWidget **v1; // r0
+  IconListWidget **v2; // r2
+  IconListWidget **v3; // r1
+  void *v4; // r0
+  void *v5; // r0
+
+  *(_DWORD *)this = off_53DA78;
+  *((_DWORD *)this + 38) = off_53DBE8;
+  if ( this != (IconListWidget *)-152 )
+  {
+    v1 = (IconListWidget **)*((_DWORD *)this + 41);
+    v2 = (IconListWidget **)*((_DWORD *)this + 42);
+    if ( v1 != v2 )
+    {
+      v3 = v1 + 1;
+      while ( *(v3 - 1) != (IconListWidget *)((char *)this + 152) )
+      {
+        if ( (char *)++v3 - (char *)v2 == 4 )
+          goto LABEL_10;
+      }
+      if ( v2 != v3 )
+      {
+        memmove(v3 - 1, v3, (char *)v2 - (char *)v3);
+        v2 = (IconListWidget **)*((_DWORD *)this + 42);
+      }
+      *((_DWORD *)this + 42) = v2 - 1;
+    }
+  }
+LABEL_10:
+  Sexy::WidgetContainer::RemoveAllWidgets(this, 1, 1);
+  v4 = (void *)*((_DWORD *)this + 44);
+  if ( v4 )
+    operator delete(v4);
+  v5 = (void *)*((_DWORD *)this + 41);
+  if ( v5 )
+    operator delete(v5);
+  Sexy::Widget::~Widget(this);
+}
+
+
+1015. __ZN14IconListWidgetC2Ev  (Address: 0x4bfe8)
+伪c代码:
+void __fastcall IconListWidget::IconListWidget(IconListWidget *this)
+{
+  Sexy::Widget::Widget(this);
+  *(_DWORD *)this = off_53DA78;
+  *((_DWORD *)this + 38) = off_53DBE8;
+  *((_DWORD *)this + 39) = 0;
+  *((_DWORD *)this + 40) = 0;
+  *((_DWORD *)this + 41) = 0;
+  *((_DWORD *)this + 42) = 0;
+  *((_DWORD *)this + 43) = 0;
+  *((_DWORD *)this + 44) = 0;
+  *((_DWORD *)this + 45) = 0;
+  *((_DWORD *)this + 46) = 0;
+  if ( this != (IconListWidget *)-152 )
+    std::vector<IIconSelectionChange *>::_M_insert_aux((int)this + 164, 0);
+}
+
+
+1021. __ZN14IconListWidget31CheckIfAnyItemsAlreadyPurchasedEb  (Address: 0x4d2f0)
+伪c代码:
+void __fastcall IconListWidget::CheckIfAnyItemsAlreadyPurchased(IconListWidget *this, int a2)
+{
+  IconWidget *v2; // r10
+  bool v3; // r1
+  int v4; // r0
+  int v5; // r0
+  const std::string *v6; // r1
+  _BOOL4 IsPurchased; // r10
+  bool v8; // zf
+  IconWidget **v10; // [sp+1Ch] [bp-A4h]
+  bool v11; // [sp+20h] [bp-A0h]
+  IconWidget **v12; // [sp+24h] [bp-9Ch]
+  _BYTE v13[8]; // [sp+28h] [bp-98h] BYREF
+
+  v12 = (IconWidget **)*((_DWORD *)this + 44);
+  v10 = (IconWidget **)*((_DWORD *)this + 45);
+  v11 = 0;
+  while ( v10 != v12 )
+  {
+    if ( std::wstring::compare((char *)*v12 + 176, "G") )
+    {
+      Sexy::SexyStringToString(v13, (char *)*v12 + 168);
+      IsPurchased = Sexy::Store_IsPurchased((Sexy *)v13, v6);
+      std::string::~string((std::string *)v13);
+      if ( IsPurchased )
+      {
+        v2 = *v12;
+        if ( *((_DWORD *)*v12 + 45) != 3 )
+        {
+          v3 = 1;
+          if ( *((_DWORD *)v2 + 39) )
+          {
+            v4 = std::wstring::empty((char *)v2 + 168);
+            v3 = 1;
+            if ( !v4 )
+            {
+              *((_DWORD *)v2 + 45) = 3;
+              if ( std::wstring::compare((char *)v2 + 176, "G") )
+                IconWidget::UpdateBuyButton(v2);
+              v3 = 1;
+              if ( *((_DWORD *)v2 + 45) == 3 )
+              {
+                v5 = *(_DWORD *)(Sexy::gSexyAppBase + 1936);
+                v3 = 1;
+                if ( v5 )
+                  v3 = PlayerInfo::HandleInAppPurchase(v5, *((_DWORD *)v2 + 46)) == 0;
+              }
+            }
+          }
+          v11 = !v3 || v11;
+        }
+      }
+    }
+    ++v12;
+  }
+  v8 = !v11;
+  if ( v11 )
+    v8 = a2 == 0;
+  if ( !v8 )
+    LawnApp::LawnMessageBox(Sexy::gSexyAppBase, 59);
+}
+

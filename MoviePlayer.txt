@@ -1,0 +1,340 @@
+645. -[MoviePlayer movieLoadStateDidChangeNotification:]  (Address: 0x37f0c)
+伪c代码:
+void __cdecl -[MoviePlayer movieLoadStateDidChangeNotification:](MoviePlayer *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+646. -[MoviePlayer mMoviePlayer]  (Address: 0x37f10)
+伪c代码:
+id __cdecl -[MoviePlayer mMoviePlayer](MoviePlayer *self, SEL a2)
+{
+  return self->mMoviePlayer;
+}
+
+------------------------------
+
+647. -[MoviePlayer mAppPlayingMovie]  (Address: 0x37f24)
+伪c代码:
+char __cdecl -[MoviePlayer mAppPlayingMovie](MoviePlayer *self, SEL a2)
+{
+  return self->mAppPlayingMovie;
+}
+
+------------------------------
+
+648. -[MoviePlayer setMAppPlayingMovie:]  (Address: 0x37f3c)
+伪c代码:
+void __cdecl -[MoviePlayer setMAppPlayingMovie:](MoviePlayer *self, SEL a2, char a3)
+{
+  self->mAppPlayingMovie = a3;
+}
+
+------------------------------
+
+677. -[MoviePlayer registerMovieCallbacks]  (Address: 0x383d8)
+伪c代码:
+void __cdecl -[MoviePlayer registerMovieCallbacks](MoviePlayer *self, SEL a2)
+{
+  NSNotificationCenter *v3; // r0
+  NSNotificationCenter *v4; // r0
+  NSNotificationCenter *v5; // r0
+
+  v3 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+    v3,
+    "addObserver:selector:name:object:",
+    self,
+    "moviePreloadDidFinish:",
+    MPMoviePlayerContentPreloadDidFinishNotification,
+    0);
+  v4 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+    v4,
+    "addObserver:selector:name:object:",
+    self,
+    "moviePlayBackDidFinish:",
+    MPMoviePlayerPlaybackDidFinishNotification,
+    0);
+  v5 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+    v5,
+    "addObserver:selector:name:object:",
+    self,
+    "movieScalingModeDidChange:",
+    MPMoviePlayerScalingModeDidChangeNotification,
+    0);
+}
+
+------------------------------
+
+678. -[MoviePlayer removeMovieCallbacks]  (Address: 0x384e4)
+伪c代码:
+void __cdecl -[MoviePlayer removeMovieCallbacks](MoviePlayer *self, SEL a2)
+{
+  NSNotificationCenter *v3; // r0
+  NSNotificationCenter *v4; // r0
+  NSNotificationCenter *v5; // r0
+
+  v3 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userKeywords](
+    v3,
+    "removeObserver:name:object:",
+    self,
+    MPMoviePlayerContentPreloadDidFinishNotification,
+    0);
+  v4 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userKeywords](
+    v4,
+    "removeObserver:name:object:",
+    self,
+    MPMoviePlayerPlaybackDidFinishNotification,
+    0);
+  v5 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userKeywords](
+    v5,
+    "removeObserver:name:object:",
+    self,
+    MPMoviePlayerScalingModeDidChangeNotification,
+    0);
+}
+
+------------------------------
+
+679. +[MoviePlayer initialize]  (Address: 0x385cc)
+伪c代码:
+void __cdecl +[MoviePlayer initialize](id a1, SEL a2)
+{
+  MoviePlayer *v2; // r0
+
+  if ( !dword_5DA2D8 )
+  {
+    v2 = -[GADMAdNetworkConnector networkExtras](&OBJC_CLASS___MoviePlayer, "alloc");
+    dword_5DA2D8 = -[MoviePlayer init](v2, "init");
+  }
+}
+
+------------------------------
+
+680. +[MoviePlayer cancelGlobalMoviePlayer]  (Address: 0x38620)
+伪c代码:
+void __cdecl +[MoviePlayer cancelGlobalMoviePlayer](id a1, SEL a2)
+{
+  if ( *(_DWORD *)(dword_5DA2D8 + 4) )
+    objc_msgSend((id)dword_5DA2D8, "cancelMoviePlayer");
+}
+
+------------------------------
+
+681. +[MoviePlayer newMoviePlayer:]  (Address: 0x38664)
+伪c代码:
+id __cdecl +[MoviePlayer newMoviePlayer:](id a1, SEL a2, id a3)
+{
+  void *v4; // r0
+  UIDevice *v5; // r0
+  NSString *v6; // r0
+  id v7; // r0
+  int v8; // r8
+  Class v9; // r0
+  objc_class *v10; // r0
+  id v11; // r4
+  MPMoviePlayerController *v12; // r0
+
+  v4 = *(void **)(dword_5DA2D8 + 4);
+  if ( v4 )
+  {
+    objc_msgSend(v4, "release");
+    *(_DWORD *)(dword_5DA2D8 + 4) = 0;
+  }
+  v5 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  v6 = -[GADMAdNetworkConnector credentials](v5, "systemVersion");
+  v7 = -[GADMAdNetworkConnector userLocationDescription](v6, "compare:options:", CFSTR("3.2"), 64);
+  v8 = dword_5DA2D8;
+  if ( v7 == (id)-1 )
+  {
+    v12 = +[NSMutableDictionary dictionary](&OBJC_CLASS___MPMoviePlayerController, "alloc");
+    *(_DWORD *)(v8 + 4) = +[GADAdMobExtras alloc](v12, "initWithContentURL:", a3);
+    return *(id *)(dword_5DA2D8 + 4);
+  }
+  else
+  {
+    v9 = NSClassFromString(&cfstr_Movieviewcontr.isa);
+    v10 = -[GADMAdNetworkConnector userLatitude](v9, "alloc");
+    *(_DWORD *)(v8 + 4) = -[GADAdMobExtras init](v10, "initWithContentURL:", a3);
+    v11 = objc_msgSend(*(id *)(dword_5DA2D8 + 4), "moviePlayer");
+    objc_msgSend(v11, "prepareToPlay");
+    objc_msgSend(v11, "setFullscreen:", 1);
+  }
+  return v11;
+}
+
+------------------------------
+
+682. +[MoviePlayer showMoviePlayer]  (Address: 0x38808)
+伪c代码:
+void __cdecl +[MoviePlayer showMoviePlayer](id a1, SEL a2)
+{
+  id v2; // r0
+  id v3; // r0
+  id v4; // r0
+  id v5; // r0
+
+  v2 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  objc_msgSend(v2, "SetOrientationFix");
+  v3 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  objc_msgSend(v3, "pauseVsync");
+  v4 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v5 = objc_msgSend(v4, "viewController");
+  objc_msgSend(v5, "presentMoviePlayerViewControllerAnimated:", *(_DWORD *)(dword_5DA2D8 + 4));
+}
+
+------------------------------
+
+683. -[MoviePlayer movieScalingModeDidChange:]  (Address: 0x388c8)
+伪c代码:
+void __cdecl -[MoviePlayer movieScalingModeDidChange:](MoviePlayer *self, SEL a2, id a3)
+{
+  Sexy::HideStatusBar((Sexy *)self);
+}
+
+------------------------------
+
+684. -[MoviePlayer moviePlayBackDidFinish:]  (Address: 0x388d8)
+伪c代码:
+void __cdecl -[MoviePlayer moviePlayBackDidFinish:](MoviePlayer *self, SEL a2, id a3)
+{
+  UIDevice *v4; // r0
+  NSString *v5; // r0
+  id v6; // r6
+  NSNotificationCenter *v7; // r0
+  id v8; // r0
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+
+  if ( *(_BYTE *)(dword_5DA2D8 + 8) )
+  {
+    v4 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice", a3);
+    v5 = -[GADMAdNetworkConnector credentials](v4, "systemVersion");
+    if ( -[GADMAdNetworkConnector userLocationDescription](v5, "compare:options:", CFSTR("3.2"), 64) != NSOrderedAscending )
+    {
+      v6 = objc_msgSend(*(id *)(dword_5DA2D8 + 4), "moviePlayer");
+      v7 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+      -[GADMAdNetworkConnector userKeywords](
+        v7,
+        "removeObserver:name:object:",
+        self,
+        MPMoviePlayerPlaybackDidFinishNotification,
+        v6);
+      objc_msgSend(v6, "pause");
+      objc_msgSend(v6, "stop");
+    }
+    v8 = *(id *)(dword_5DA2D8 + 4);
+    if ( v8 )
+    {
+      objc_msgSend(v8, "release");
+      *(_DWORD *)(dword_5DA2D8 + 4) = 0;
+      v9 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+      v10 = objc_msgSend(v9, "viewController");
+      objc_msgSend(v10, "dismissMoviePlayerViewControllerAnimated");
+      v11 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+      objc_msgSend(v11, "resumeVsync");
+      v12 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+      v8 = objc_msgSend(v12, "ApplyOrientationFix");
+    }
+    Sexy::HideStatusBar((Sexy *)v8);
+  }
+}
+
+------------------------------
+
+685. -[MoviePlayer moviePreloadDidFinish:]  (Address: 0x38adc)
+伪c代码:
+void __cdecl -[MoviePlayer moviePreloadDidFinish:](MoviePlayer *self, SEL a2, id a3)
+{
+  id v3; // r0
+  bool v4; // r1
+
+  if ( *(_DWORD *)(dword_5DA2D8 + 4) )
+  {
+    v3 = objc_msgSend(a3, "userInfo");
+    if ( objc_msgSend(v3, "objectForKey:", CFSTR("error")) )
+    {
+      objc_msgSend(*(id *)(dword_5DA2D8 + 4), "release");
+      *(_DWORD *)(dword_5DA2D8 + 4) = 0;
+      Sexy::SexyAppBridge_MoviePreloadDidFinish(0, 4);
+    }
+    else
+    {
+      *(_BYTE *)(dword_5DA2D8 + 8) = 1;
+      Sexy::SexyAppBridge_MoviePreloadDidFinish((Sexy *)1, v4);
+    }
+  }
+}
+
+------------------------------
+
+686. -[MoviePlayer cancelMoviePlayer]  (Address: 0x38ba4)
+伪c代码:
+void __cdecl -[MoviePlayer cancelMoviePlayer](MoviePlayer *self, SEL a2)
+{
+  id v2; // r0
+  id v3; // r0
+  id v4; // r0
+  id v5; // r0
+
+  objc_msgSend(*(id *)(dword_5DA2D8 + 4), "release");
+  *(_DWORD *)(dword_5DA2D8 + 4) = 0;
+  Sexy::SexyAppBridge_MoviePlaybackDidFinish((Sexy *)4);
+  *(_BYTE *)(dword_5DA2D8 + 8) = 0;
+  v2 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v3 = objc_msgSend(v2, "viewController");
+  objc_msgSend(v3, "dismissMoviePlayerViewControllerAnimated");
+  v4 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  objc_msgSend(v4, "resumeVsync");
+  v5 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  objc_msgSend(v5, "ApplyOrientationFix");
+}
+
+------------------------------
+
+687. -[MoviePlayer dealloc]  (Address: 0x38ca4)
+伪c代码:
+void __cdecl -[MoviePlayer dealloc](MoviePlayer *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  -[MoviePlayer removeMovieCallbacks](self, "removeMovieCallbacks");
+  objc_msgSend(self->mMoviePlayer, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___MoviePlayer;
+  -[MoviePlayer dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+688. -[MoviePlayer init]  (Address: 0x38d18)
+伪c代码:
+MoviePlayer *__cdecl -[MoviePlayer init](MoviePlayer *self, SEL a2)
+{
+  MoviePlayer *v2; // r0
+  MoviePlayer *v3; // r4
+  objc_super v5; // [sp+0h] [bp-10h] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___MoviePlayer;
+  v2 = -[MoviePlayer init](&v5, "init");
+  v3 = v2;
+  if ( v2 )
+  {
+    v2->mMoviePlayer = 0;
+    -[MoviePlayer registerMovieCallbacks](v2, "registerMovieCallbacks");
+  }
+  return v3;
+}
+
+------------------------------
+

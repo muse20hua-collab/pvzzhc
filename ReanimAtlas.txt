@@ -1,0 +1,89 @@
+
+223. __ZN11ReanimAtlas18ReanimAtlasDisposeEv  (Address: 0x13ed8)
+伪c代码:
+void __fastcall ReanimAtlas::ReanimAtlasDispose(ReanimAtlas *this)
+{
+  ;
+}
+
+
+224. __ZN11ReanimAtlas21GetEncodedReanimAtlasEPN4Sexy5ImageE  (Address: 0x13edc)
+伪c代码:
+int __fastcall ReanimAtlas::GetEncodedReanimAtlas(ReanimAtlas *this, Image *a2)
+{
+  return 0;
+}
+
+
+304. __Z25ReanimationFreeDefinitionP20ReanimatorDefinition  (Address: 0x17ce4)
+伪c代码:
+_BYTE **__fastcall ReanimationFreeDefinition(int a1)
+{
+  _BYTE **result; // r0
+  int v3; // r1
+  int v4; // r2
+  int i; // r3
+  _BYTE **v6; // lr
+  int v7; // r5
+  int v8; // r1
+  int v9; // r6
+  _BYTE *v10; // r8
+  _BYTE *v11; // r10
+  _BYTE *v12; // r9
+
+  if ( *(_DWORD *)(a1 + 12) )
+  {
+    ReanimAtlas::ReanimAtlasDispose(*(ReanimAtlas **)(a1 + 12));
+    operator delete(*(void **)(a1 + 12));
+    *(_DWORD *)(a1 + 12) = 0;
+  }
+  result = *(_BYTE ***)a1;
+  if ( *(_DWORD *)a1 )
+  {
+    v3 = *(_DWORD *)(a1 + 4);
+    if ( v3 >= 1 )
+    {
+      v4 = 1;
+      for ( i = 2; ; i += 4 )
+      {
+        v6 = &result[i];
+        if ( &result[i] != (_BYTE **)8 )
+        {
+          v7 = (int)v6[1];
+          if ( v7 >= 1 )
+          {
+            v8 = 0;
+            v9 = 40;
+            v10 = 0;
+            do
+            {
+              v11 = result[i];
+              v12 = v10;
+              v10 = *(_BYTE **)&v11[v9];
+              if ( *v10 )
+              {
+                if ( v10 == v12 )
+                {
+                  *(_DWORD *)&v11[v9] = "";
+                  v10 = v12;
+                  v7 = (int)v6[1];
+                }
+              }
+              ++v8;
+              v9 += 44;
+            }
+            while ( v7 > v8 );
+            v3 = *(_DWORD *)(a1 + 4);
+          }
+        }
+        if ( v3 <= v4 )
+          break;
+        result = *(_BYTE ***)a1;
+        ++v4;
+      }
+    }
+    return DefinitionFreeMap(&gReanimatorDefMap, a1);
+  }
+  return result;
+}
+

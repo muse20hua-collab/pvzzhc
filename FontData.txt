@@ -1,0 +1,2988 @@
+
+7801. __ZN4Sexy8FontData5ErrorERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x311c50)
+伪c代码:
+int Sexy::FontData::Error()
+{
+  return 0;
+}
+
+
+7836. __ZN4Sexy8FontData10LoadLegacyEPNS_5ImageERKSs  (Address: 0x3199a0)
+伪c代码:
+int __fastcall Sexy::FontData::LoadLegacy(_List_node_base *this, Sexy::Image *a2, const std::string *a3)
+{
+  std::_List_node_base *node; // r0
+  int *M_prev; // r4
+  int v5; // r1
+  Sexy::FontData *v6; // r5
+  Sexy::Image *v7; // r0
+  Sexy::Image *v8; // r0
+  const char *v9; // r0
+  FILE *v10; // r0
+  FILE *v11; // r5
+  int v12; // r6
+  int CharData; // r0
+  int i; // r4
+  int v15; // r5
+  int v16; // r0
+  int v17; // r11
+  _DWORD *v18; // r10
+  Sexy::Image *v19; // r0
+  int Height; // r0
+  int v21; // r0
+  int v22; // r5
+  int v23; // r8
+  _List_node_base *v24; // r4
+  int v25; // r5
+  int j; // r8
+  int v29; // [sp+8h] [bp-1C0h]
+  int *v31; // [sp+10h] [bp-1B8h]
+  FILE *v33; // [sp+14h] [bp-1B4h]
+  int v34; // [sp+18h] [bp-1B0h] BYREF
+  char v35; // [sp+1Eh] [bp-1AAh] BYREF
+  char v36; // [sp+1Fh] [bp-1A9h]
+  _BYTE v37[208]; // [sp+20h] [bp-1A8h] BYREF
+  Sexy::FontData *v38; // [sp+F0h] [bp-D8h] BYREF
+  _BYTE v39[4]; // [sp+F8h] [bp-D0h] BYREF
+  int *v40; // [sp+FCh] [bp-CCh]
+  _BYTE v41[8]; // [sp+100h] [bp-C8h] BYREF
+  _BYTE v42[8]; // [sp+108h] [bp-C0h] BYREF
+  _BYTE v43[8]; // [sp+110h] [bp-B8h] BYREF
+  _DWORD v44[2]; // [sp+118h] [bp-B0h] BYREF
+  _BYTE v45[8]; // [sp+120h] [bp-A8h] BYREF
+  _DWORD v46[3]; // [sp+128h] [bp-A0h] BYREF
+  std::string *v47; // [sp+134h] [bp-94h]
+
+  v29 = 0;
+  if ( !LOBYTE(this[9]._M_next) )
+  {
+    Sexy::FontLayer::FontLayer((Sexy::FontLayer *)v37, (Sexy::FontData *)this);
+    node = (std::_List_node_base *)std::list<Sexy::FontLayer>::_M_create_node(&this[14], v37);
+    std::_List_node_base::hook(node, this + 14);
+    Sexy::FontLayer::~FontLayer((Sexy::FontLayer *)v37);
+    M_prev = (int *)this[14]._M_prev;
+    std::allocator<char>::allocator(v42, v5);
+    std::string::string(v41, "MAIN", v42);
+    v47 = (std::string *)v39;
+    std::string::string((std::string *)v39, (const std::string *)v41);
+    v40 = M_prev + 2;
+    std::_Rb_tree<std::string,std::pair<std::string const,Sexy::FontLayer *>,std::_Select1st<std::pair<std::string const,Sexy::FontLayer *>>,std::less<std::string>,std::allocator<std::pair<std::string const,Sexy::FontLayer *>>>::_M_insert_unique(
+      (int)&v38,
+      (int)&this[15],
+      (std::string *)v39);
+    v6 = v38;
+    std::string::~string(v47);
+    std::string::~string((std::string *)v41);
+    std::allocator<char>::~allocator(v42);
+    v29 = 0;
+    if ( v6 != (Sexy::FontData *)&this[15]._M_prev )
+    {
+      v31 = M_prev + 34;
+      Sexy::SharedImageRef::operator=((int)(M_prev + 34), (int)a2);
+      v7 = (Sexy::Image *)Sexy::SharedImageRef::operator->(M_prev + 34);
+      M_prev[49] = Sexy::Image::GetHeight(v7);
+      v8 = (Sexy::Image *)Sexy::SharedImageRef::operator->(M_prev + 34);
+      M_prev[46] = Sexy::Image::GetHeight(v8);
+      v9 = (const char *)std::string::c_str(a3);
+      v10 = fopen(v9, "r");
+      v29 = 0;
+      if ( v10 )
+      {
+        v11 = v10;
+        v33 = v10;
+        std::string::operator=(&this[18], a3);
+        v12 = (int)(M_prev + 19);
+        CharData = Sexy::CharDataHashTable::GetCharData((int)(M_prev + 19), 32, 1);
+        fscanf(v11, "%d%d", CharData + 28, M_prev + 46);
+        for ( i = 0; !feof(v33); i += v34 )
+        {
+          v35 = 0;
+          v36 = 0;
+          v34 = 0;
+          fscanf(v33, "%1s%d", &v35, &v34);
+          if ( !v35 )
+            break;
+          v15 = v35;
+          v16 = Sexy::CharDataHashTable::GetCharData(v12, v35, 1);
+          v17 = v34;
+          v18 = (_DWORD *)v16;
+          v19 = (Sexy::Image *)Sexy::SharedImageRef::operator->(v31);
+          Height = Sexy::Image::GetHeight(v19);
+          *v18 = i;
+          v18[1] = 0;
+          v18[2] = v17;
+          v18[3] = Height;
+          v21 = Sexy::CharDataHashTable::GetCharData(v12, v15, 1);
+          *(_DWORD *)(v21 + 28) = v34;
+        }
+        v22 = 65;
+        v23 = 97;
+        v24 = this + 11;
+        do
+        {
+          if ( !*(_DWORD *)(Sexy::CharDataHashTable::GetCharData(v12, v22, 1) + 28)
+            && *(_DWORD *)(Sexy::CharDataHashTable::GetCharData(v12, v23, 1) + 28) )
+          {
+            v44[0] = v22;
+            v44[1] = v23;
+            std::_Rb_tree<wchar_t,std::pair<wchar_t const,wchar_t>,std::_Select1st<std::pair<wchar_t const,wchar_t>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,wchar_t>>>::_M_insert_unique(
+              v43,
+              v24,
+              v44);
+          }
+          ++v22;
+          ++v23;
+        }
+        while ( v22 != 91 );
+        v25 = 97;
+        for ( j = 65; j != 91; ++j )
+        {
+          if ( !*(_DWORD *)(Sexy::CharDataHashTable::GetCharData(v12, v25, 1) + 28)
+            && *(_DWORD *)(Sexy::CharDataHashTable::GetCharData(v12, j, 1) + 28) )
+          {
+            v46[0] = v25;
+            v46[1] = j;
+            std::_Rb_tree<wchar_t,std::pair<wchar_t const,wchar_t>,std::_Select1st<std::pair<wchar_t const,wchar_t>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,wchar_t>>>::_M_insert_unique(
+              v45,
+              v24,
+              v46);
+          }
+          ++v25;
+        }
+        v29 = 1;
+        LOBYTE(this[9]._M_next) = 1;
+        fclose(v33);
+      }
+    }
+  }
+  return v29;
+}
+
+
+7837. __ZN4Sexy8FontData4LoadEPNS_11SexyAppBaseERKSs  (Address: 0x319ed4)
+伪c代码:
+int __fastcall Sexy::FontData::Load(Sexy::FontData *this, Sexy::SexyAppBase *a2, const std::string *a3)
+{
+  int v4; // [sp+Ch] [bp-B4h]
+  _BYTE v7[8]; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v8[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v9[8]; // [sp+28h] [bp-98h] BYREF
+
+  v4 = 0;
+  if ( !*((_BYTE *)this + 72) )
+  {
+    *((_DWORD *)this + 20) = a2;
+    std::wstring::operator=((char *)this + 44, &unk_4E8A5C);
+    Sexy::StringToWString((Sexy *)v9, a3);
+    std::operator+<wchar_t>((int)v8, unk_4E8A60, (int)v9);
+    std::wstring::basic_string(v7, v8);
+    std::wstring::append(v7, &unk_4E8AC8);
+    std::wstring::operator=((char *)this + 148, v7);
+    std::wstring::~wstring(v7);
+    std::wstring::~wstring(v8);
+    std::wstring::~wstring(v9);
+    std::string::operator=((char *)this + 144, a3);
+    *((_BYTE *)this + 72) = (*(int (__fastcall **)(Sexy::FontData *, const std::string *))(*(_DWORD *)this + 52))(
+                              this,
+                              a3);
+    return 1;
+  }
+  return v4;
+}
+
+
+7838. __ZN4Sexy8FontData11DataToLayerEPNS_11DataElementEPPNS_9FontLayerE  (Address: 0x31a190)
+伪c代码:
+int __fastcall Sexy::FontData::DataToLayer(_DWORD *a1, int a2, _DWORD *a3)
+{
+  _DWORD *v3; // r4
+  _DWORD *v4; // r0
+  _DWORD *v5; // r8
+  _DWORD *v6; // r10
+  void (__fastcall *v7)(_DWORD *, _BYTE *); // r8
+  int v8; // r0
+  int v11; // [sp+10h] [bp-B8h]
+  _BYTE v13[8]; // [sp+18h] [bp-B0h] BYREF
+  _BYTE v14[8]; // [sp+20h] [bp-A8h] BYREF
+  _BYTE v15[8]; // [sp+28h] [bp-A0h] BYREF
+  _BYTE v16[8]; // [sp+30h] [bp-98h] BYREF
+
+  *a3 = 0;
+  v11 = 0;
+  if ( !*(_BYTE *)(a2 + 4) )
+  {
+    Sexy::StringToUpper((int)v14, a2 + 8);
+    Sexy::WStringToString((std::string *)v13, (int)v14, 0);
+    std::wstring::~wstring(v14);
+    v3 = a1 + 31;
+    v4 = a1 + 32;
+    v5 = a1 + 31;
+    while ( 1 )
+    {
+      v6 = (_DWORD *)*v4;
+      if ( !*v4 )
+        break;
+      if ( (int)std::string::compare((std::string *)(v6 + 4), (const std::string *)v13) >= 0 )
+      {
+        v5 = v6;
+        v4 = v6 + 2;
+      }
+      else
+      {
+        v4 = v6 + 3;
+      }
+    }
+    if ( v5 == v3 || (int)std::string::compare((std::string *)v13, (const std::string *)(v5 + 4)) < 0 || v5 == v3 )
+    {
+      v7 = *(void (__fastcall **)(_DWORD *, _BYTE *))(*a1 + 40);
+      std::allocator<wchar_t>::allocator(v16);
+      std::wstring::basic_string(v15, &unk_4E8AD4, v16);
+      v7(a1, v15);
+      std::wstring::~wstring(v15);
+      std::allocator<wchar_t>::~allocator(v16);
+      v8 = 0;
+    }
+    else
+    {
+      *a3 = v5[5];
+      v8 = 1;
+    }
+    v11 = v8;
+    std::string::~string((std::string *)v13);
+  }
+  return v11;
+}
+
+
+7839. __ZN4Sexy8FontData23GetColorFromDataElementEPNS_11DataElementERNS_5ColorE  (Address: 0x31a458)
+伪c代码:
+int __fastcall Sexy::FontData::GetColorFromDataElement(Sexy::FontData *this, Sexy::DataElement *a2, Sexy::Color *a3)
+{
+  double *v3; // r0
+  int v4; // r4
+  int v5; // r0
+  int v6; // r1
+  int v7; // r2
+  int v8; // r6
+  int v9; // r0
+  int v10; // r1
+  int v11; // r2
+  int v14; // [sp+18h] [bp-D0h] BYREF
+  int v15; // [sp+1Ch] [bp-CCh]
+  int v16; // [sp+20h] [bp-C8h]
+  int v17; // [sp+24h] [bp-C4h] BYREF
+  _DWORD v18[4]; // [sp+28h] [bp-C0h] BYREF
+  _BYTE v19[8]; // [sp+38h] [bp-B0h] BYREF
+  _DWORD v20[5]; // [sp+40h] [bp-A8h] BYREF
+  double **v21; // [sp+54h] [bp-94h]
+
+  if ( *((_BYTE *)a2 + 4) )
+  {
+    v21 = (double **)&v14;
+    v14 = 0;
+    v15 = 0;
+    v16 = 0;
+    if ( Sexy::DescParser::DataToDoubleVector(this, a2) )
+    {
+      v3 = *v21;
+    }
+    else
+    {
+      v4 = 0;
+      v3 = *v21;
+      if ( v15 - (_DWORD)*v21 == 32 )
+        goto LABEL_6;
+    }
+    Sexy::Color::Color(
+      (Sexy::Color *)v18,
+      (int)(*v3 * 255.0),
+      (int)(v3[1] * 255.0),
+      (int)(v3[2] * 255.0),
+      (int)(v3[3] * 255.0));
+    v5 = v18[1];
+    v6 = v18[2];
+    v7 = v18[3];
+    *(_DWORD *)a3 = v18[0];
+    v4 = 1;
+    *((_DWORD *)a3 + 1) = v5;
+    *((_DWORD *)a3 + 2) = v6;
+    *((_DWORD *)a3 + 3) = v7;
+    v3 = *v21;
+LABEL_6:
+    if ( v3 )
+      operator delete(v3);
+    return v4;
+  }
+  v4 = 0;
+  v17 = 0;
+  std::wstring::basic_string(v19, (char *)a2 + 8);
+  v8 = Sexy::StringToInt((int)v19, &v17);
+  std::wstring::~wstring(v19);
+  if ( v8 )
+  {
+    Sexy::Color::Color((Sexy::Color *)v20, v17);
+    v9 = v20[1];
+    v10 = v20[2];
+    v11 = v20[3];
+    *(_DWORD *)a3 = v20[0];
+    v4 = 1;
+    *((_DWORD *)a3 + 1) = v9;
+    *((_DWORD *)a3 + 2) = v10;
+    *((_DWORD *)a3 + 3) = v11;
+  }
+  return v4;
+}
+
+
+7840. __ZN4Sexy8FontData13HandleCommandERKNS_15ListDataElementE  (Address: 0x31a6e0)
+伪c代码:
+int __fastcall Sexy::FontData::HandleCommand(_List_node_base *this, const Sexy::ListDataElement *a2)
+{
+  __darwin_ct_rune_t *v2; // r4
+  __darwin_ct_rune_t *i; // r5
+  __darwin_ct_rune_t v4; // r10
+  __int64 v5; // r0
+  int v6; // r0
+  _BOOL4 v7; // r4
+  _Rb_tree_node_base *p_M_prev; // r5
+  _List_node_base *p_M_left; // r4
+  _Rb_tree_node_base *v10; // r10
+  _Rb_tree_node_base *M_next; // r11
+  _Rb_tree_node_base *M_parent; // r4
+  char *v13; // r4
+  _BYTE *v14; // r4
+  Sexy::ListDataElement *v15; // r5
+  int v16; // r0
+  int v17; // r4
+  int v18; // r4
+  int v19; // r5
+  bool v20; // zf
+  int v21; // r4
+  __darwin_ct_rune_t *v22; // r4
+  __darwin_ct_rune_t *j; // r5
+  __darwin_ct_rune_t v24; // r10
+  __int64 v25; // r4
+  int v26; // r4
+  unsigned int k; // r6
+  Sexy::ListDataElement **v28; // r1
+  int v29; // r2
+  Sexy::ListDataElement *v30; // r8
+  int v31; // r8
+  Sexy::ListDataElement *v32; // r10
+  void **v33; // r1
+  Sexy::ListDataElement *v34; // r11
+  int v35; // r2
+  void **v36; // r1
+  int v37; // r2
+  void **v38; // r1
+  int v39; // r2
+  void **v40; // r1
+  int v41; // r8
+  int v42; // r8
+  _Rb_tree_node_base *v43; // r5
+  _List_node_base *p_M_right; // r4
+  _Rb_tree_node_base *v45; // r10
+  _Rb_tree_node_base *v46; // r11
+  _Rb_tree_node_base *v47; // r4
+  char *v48; // r4
+  int *v49; // r4
+  _DWORD *v50; // r4
+  _DWORD *v51; // r0
+  __darwin_ct_rune_t *v52; // r4
+  __darwin_ct_rune_t *m; // r5
+  __darwin_ct_rune_t v54; // r10
+  __int64 v55; // r4
+  int v56; // r4
+  int v57; // r4
+  __darwin_ct_rune_t *v58; // r4
+  __darwin_ct_rune_t *n; // r5
+  __darwin_ct_rune_t v60; // r10
+  __int64 v61; // r4
+  char *v62; // r4
+  char *v63; // r0
+  int v64; // r8
+  int v65; // r1
+  unsigned int ii; // r10
+  int v67; // r0
+  int v68; // r0
+  _DWORD *v69; // r4
+  _DWORD *v70; // r0
+  char *v71; // r4
+  char *v72; // r6
+  char *v73; // r4
+  char *v74; // r6
+  void **v75; // r4
+  __darwin_ct_rune_t *v76; // r4
+  __darwin_ct_rune_t *jj; // r5
+  __darwin_ct_rune_t v78; // r10
+  __int64 v79; // r4
+  int v80; // r4
+  std::_List_node_base *node; // r0
+  _List_node_base *M_prev; // r5
+  int v83; // r1
+  Sexy::FontData *v84; // r0
+  char v85; // r4
+  _List_node_base *v86; // r4
+  __darwin_ct_rune_t *v87; // r4
+  __darwin_ct_rune_t *kk; // r5
+  __darwin_ct_rune_t v89; // r10
+  __int64 v90; // r4
+  std::_List_node_base *v91; // r0
+  _List_node_base *v92; // r5
+  int v93; // r1
+  Sexy::FontData *v94; // r0
+  char v95; // r4
+  _List_node_base *v96; // r4
+  __darwin_ct_rune_t *v97; // r4
+  __darwin_ct_rune_t *mm; // r5
+  __darwin_ct_rune_t v99; // r10
+  __int64 v100; // r4
+  int v101; // r4
+  int v102; // r8
+  unsigned int v103; // r10
+  std::string *v104; // r1
+  int v105; // r0
+  _DWORD *v106; // r5
+  __darwin_ct_rune_t *v107; // r4
+  __darwin_ct_rune_t *nn; // r5
+  __darwin_ct_rune_t v109; // r10
+  __int64 v110; // r4
+  int v111; // r4
+  int v112; // r8
+  unsigned int v113; // r10
+  std::string *v114; // r1
+  int v115; // r0
+  _DWORD *v116; // r5
+  __darwin_ct_rune_t *v117; // r4
+  __darwin_ct_rune_t *i1; // r5
+  __darwin_ct_rune_t v119; // r10
+  __int64 v120; // r4
+  int v121; // r4
+  int v122; // r5
+  _BOOL4 v123; // r4
+  int v124; // r4
+  __darwin_ct_rune_t *v125; // r4
+  __darwin_ct_rune_t *i2; // r5
+  __darwin_ct_rune_t v127; // r10
+  __int64 v128; // r4
+  int v129; // r4
+  int v130; // r4
+  __darwin_ct_rune_t *v131; // r4
+  __darwin_ct_rune_t *i3; // r5
+  __darwin_ct_rune_t v133; // r10
+  __int64 v134; // r4
+  int v135; // r4
+  int v136; // r4
+  __darwin_ct_rune_t *v137; // r4
+  __darwin_ct_rune_t *i4; // r5
+  __darwin_ct_rune_t v139; // r10
+  char v140; // r6
+  _BOOL4 v141; // r5
+  int v142; // r5
+  void (__fastcall *v143)(int *, int, _BYTE *, _BYTE *, char *, _DWORD, _DWORD); // r10
+  int v144; // r1
+  int v145; // r5
+  int i5; // r4
+  int v147; // r4
+  _List_node_base *v148; // r4
+  __darwin_ct_rune_t *v149; // r4
+  __darwin_ct_rune_t *i6; // r5
+  __darwin_ct_rune_t v151; // r10
+  __int64 v152; // r4
+  int v153; // r4
+  int v154; // r4
+  unsigned int v155; // r5
+  __darwin_ct_rune_t *v156; // r4
+  __darwin_ct_rune_t *i7; // r5
+  __darwin_ct_rune_t v158; // r10
+  __int64 v159; // r4
+  int ColorFromDataElement; // r0
+  _List_node_base *v161; // r4
+  char *v162; // r0
+  __darwin_ct_rune_t *v163; // r4
+  __darwin_ct_rune_t *i8; // r5
+  __darwin_ct_rune_t v165; // r10
+  __int64 v166; // r4
+  __darwin_ct_rune_t *v167; // r4
+  __darwin_ct_rune_t *i9; // r5
+  __darwin_ct_rune_t v169; // r10
+  __int64 v170; // r4
+  int v171; // r4
+  int v172; // r4
+  __darwin_ct_rune_t *v173; // r4
+  __darwin_ct_rune_t *i10; // r5
+  __darwin_ct_rune_t v175; // r10
+  __int64 v176; // r4
+  int v177; // r4
+  int v178; // r4
+  __darwin_ct_rune_t *v179; // r4
+  __darwin_ct_rune_t *i11; // r5
+  __darwin_ct_rune_t v181; // r10
+  __int64 v182; // r4
+  int v183; // r4
+  int v184; // r4
+  __darwin_ct_rune_t *v185; // r4
+  __darwin_ct_rune_t *i12; // r5
+  __darwin_ct_rune_t v187; // r10
+  __int64 v188; // r4
+  int v189; // r4
+  __darwin_ct_rune_t *v190; // r4
+  __darwin_ct_rune_t *i13; // r5
+  __darwin_ct_rune_t v192; // r10
+  __int64 v193; // r4
+  char *v194; // r4
+  char *v195; // r5
+  void *v196; // r1
+  int v197; // r10
+  int v198; // r6
+  unsigned int v199; // r11
+  int v200; // r0
+  int v201; // r1
+  int v202; // r4
+  int CharData; // r0
+  char *v204; // r6
+  __darwin_ct_rune_t *v205; // r4
+  __darwin_ct_rune_t *i14; // r5
+  __darwin_ct_rune_t v207; // r10
+  __int64 v208; // r4
+  int v209; // r4
+  int v210; // r4
+  __darwin_ct_rune_t *v211; // r4
+  __darwin_ct_rune_t *i15; // r5
+  __darwin_ct_rune_t v213; // r10
+  int v214; // r6
+  int *v215; // r4
+  Sexy::Image *v216; // r0
+  Sexy::Image *v217; // r0
+  unsigned int v218; // r4
+  int v219; // r5
+  int v220; // r6
+  int v221; // r8
+  int v222; // r10
+  _DWORD *v223; // r0
+  int v224; // r6
+  int v225; // r8
+  int v226; // r10
+  int v227; // r11
+  bool v228; // cc
+  _List_node_base *v229; // r6
+  int v230; // r1
+  int *v231; // r0
+  int v232; // r4
+  int v233; // r0
+  int *v234; // r4
+  int v235; // r5
+  int v236; // r0
+  int v237; // r1
+  int v238; // r5
+  int *v239; // r2
+  int v240; // r6
+  int v241; // r6
+  _List_node_base *v242; // r4
+  char *v243; // r4
+  char *v244; // r8
+  _List_node_base *v245; // r4
+  __darwin_ct_rune_t *v246; // r4
+  __darwin_ct_rune_t *i16; // r5
+  __darwin_ct_rune_t v248; // r10
+  char *v249; // r4
+  char *v250; // r0
+  int v251; // r6
+  int v252; // r8
+  unsigned int v253; // r10
+  int v254; // r11
+  _DWORD *v255; // r0
+  int v256; // r1
+  int v257; // r0
+  int v258; // r11
+  char *v259; // r6
+  __darwin_ct_rune_t *v260; // r4
+  __darwin_ct_rune_t *i17; // r5
+  __darwin_ct_rune_t v262; // r10
+  __int64 v263; // r4
+  char *v264; // r4
+  char *v265; // r5
+  void *v266; // r1
+  int v267; // r10
+  unsigned int v268; // r11
+  int v269; // r1
+  int v270; // r0
+  int v271; // r4
+  int v272; // r1
+  int v273; // r5
+  char *v274; // r1
+  char *v275; // r4
+  int v276; // r0
+  int v277; // r5
+  char *v278; // r1
+  void *v279; // r0
+  int v280; // r5
+  int v281; // r4
+  __int64 v282; // r0
+  unsigned int v283; // r4
+  unsigned int v284; // r2
+  __int16 v285; // r6
+  int v286; // r8
+  int v287; // r10
+  unsigned int v288; // r11
+  _WORD *v289; // r2
+  int v290; // r0
+  int v291; // r1
+  __int16 v292; // r1
+  char *v293; // r0
+  char *v294; // r6
+  __darwin_ct_rune_t *v295; // r4
+  __darwin_ct_rune_t *i18; // r5
+  __darwin_ct_rune_t v297; // r10
+  __int64 v298; // r4
+  int v299; // r4
+  int v300; // r4
+  __darwin_ct_rune_t *v301; // r4
+  __darwin_ct_rune_t *i19; // r5
+  __darwin_ct_rune_t v303; // r10
+  __int64 v304; // r4
+  char *v305; // r4
+  char *v306; // r5
+  void *v307; // r1
+  int v308; // r10
+  int v309; // r6
+  unsigned int v310; // r11
+  int v311; // r0
+  int v312; // r1
+  int v313; // r1
+  int v314; // r0
+  char *v315; // r6
+  __darwin_ct_rune_t *v316; // r4
+  __darwin_ct_rune_t *i20; // r5
+  __darwin_ct_rune_t v318; // r10
+  __int64 v319; // r4
+  char *v320; // r4
+  char *v321; // r5
+  int v322; // r8
+  int v323; // r10
+  unsigned int i22; // r11
+  char *v325; // r4
+  char *v326; // r4
+  char *v327; // r6
+  char *v328; // r6
+  __darwin_ct_rune_t *v329; // r4
+  __darwin_ct_rune_t *i21; // r5
+  __darwin_ct_rune_t v331; // r10
+  __int64 v332; // r4
+  _List_node_base *v334; // r4
+  _List_node_base *v335; // r4
+  int Height; // [sp+14h] [bp-74Ch]
+  char *v337; // [sp+18h] [bp-748h]
+  int Width; // [sp+18h] [bp-748h]
+  Sexy::ListDataElement *v340; // [sp+1Ch] [bp-744h]
+  int *v341; // [sp+1Ch] [bp-744h]
+  int *v342; // [sp+1Ch] [bp-744h]
+  _DWORD *v343; // [sp+1Ch] [bp-744h]
+  int v345; // [sp+24h] [bp-73Ch]
+  Sexy::ListDataElement *v346; // [sp+24h] [bp-73Ch]
+  int v347; // [sp+28h] [bp-738h] BYREF
+  int v348; // [sp+2Ch] [bp-734h] BYREF
+  int v349; // [sp+30h] [bp-730h] BYREF
+  _DWORD v350[3]; // [sp+34h] [bp-72Ch] BYREF
+  int v351; // [sp+40h] [bp-720h] BYREF
+  _DWORD v352[2]; // [sp+44h] [bp-71Ch] BYREF
+  int v353; // [sp+4Ch] [bp-714h] BYREF
+  int v354; // [sp+50h] [bp-710h] BYREF
+  int v355; // [sp+54h] [bp-70Ch]
+  int v356; // [sp+58h] [bp-708h]
+  int v357; // [sp+60h] [bp-700h] BYREF
+  _DWORD v358[2]; // [sp+64h] [bp-6FCh] BYREF
+  int v359; // [sp+6Ch] [bp-6F4h] BYREF
+  int v360; // [sp+70h] [bp-6F0h] BYREF
+  int v361; // [sp+74h] [bp-6ECh] BYREF
+  int v362; // [sp+78h] [bp-6E8h] BYREF
+  char *v363; // [sp+7Ch] [bp-6E4h]
+  char *v364; // [sp+80h] [bp-6E0h]
+  int v365; // [sp+88h] [bp-6D8h] BYREF
+  int v366; // [sp+8Ch] [bp-6D4h]
+  int v367; // [sp+90h] [bp-6D0h]
+  int v368; // [sp+98h] [bp-6C8h] BYREF
+  _DWORD v369[2]; // [sp+9Ch] [bp-6C4h] BYREF
+  int v370; // [sp+A4h] [bp-6BCh] BYREF
+  char v371[4]; // [sp+A8h] [bp-6B8h] BYREF
+  int v372; // [sp+ACh] [bp-6B4h]
+  int v373; // [sp+B0h] [bp-6B0h]
+  _BYTE v374[8]; // [sp+B8h] [bp-6A8h] BYREF
+  int v375; // [sp+C0h] [bp-6A0h]
+  int v376; // [sp+C4h] [bp-69Ch]
+  int v377; // [sp+D0h] [bp-690h] BYREF
+  _DWORD v378[2]; // [sp+D4h] [bp-68Ch] BYREF
+  int v379; // [sp+DCh] [bp-684h] BYREF
+  char v380[4]; // [sp+E0h] [bp-680h] BYREF
+  int v381; // [sp+E4h] [bp-67Ch]
+  int v382; // [sp+E8h] [bp-678h]
+  _BYTE v383[8]; // [sp+F0h] [bp-670h] BYREF
+  int v384; // [sp+F8h] [bp-668h]
+  int v385; // [sp+FCh] [bp-664h]
+  int v386; // [sp+108h] [bp-658h] BYREF
+  _DWORD v387[2]; // [sp+10Ch] [bp-654h] BYREF
+  _DWORD *v388; // [sp+114h] [bp-64Ch] BYREF
+  int v389; // [sp+118h] [bp-648h] BYREF
+  int v390; // [sp+11Ch] [bp-644h] BYREF
+  int v391; // [sp+120h] [bp-640h] BYREF
+  int v392; // [sp+124h] [bp-63Ch]
+  int v393; // [sp+128h] [bp-638h]
+  int v394; // [sp+130h] [bp-630h] BYREF
+  _DWORD v395[2]; // [sp+134h] [bp-62Ch] BYREF
+  int v396; // [sp+13Ch] [bp-624h] BYREF
+  int v397; // [sp+140h] [bp-620h] BYREF
+  int v398; // [sp+144h] [bp-61Ch]
+  int v399; // [sp+148h] [bp-618h]
+  int v400; // [sp+14Ch] [bp-614h] BYREF
+  int v401; // [sp+150h] [bp-610h] BYREF
+  int v402; // [sp+154h] [bp-60Ch] BYREF
+  int v403; // [sp+158h] [bp-608h] BYREF
+  int v404; // [sp+15Ch] [bp-604h] BYREF
+  int v405; // [sp+160h] [bp-600h] BYREF
+  int v406; // [sp+164h] [bp-5FCh] BYREF
+  int v407; // [sp+168h] [bp-5F8h] BYREF
+  int v408; // [sp+16Ch] [bp-5F4h] BYREF
+  unsigned int v409; // [sp+170h] [bp-5F0h] BYREF
+  int v410; // [sp+174h] [bp-5ECh] BYREF
+  _BYTE v411[8]; // [sp+178h] [bp-5E8h] BYREF
+  int v412[3]; // [sp+180h] [bp-5E0h] BYREF
+  char v413; // [sp+18Fh] [bp-5D1h] BYREF
+  _BYTE v414[8]; // [sp+190h] [bp-5D0h] BYREF
+  _BYTE v415[8]; // [sp+198h] [bp-5C8h] BYREF
+  int v416; // [sp+1A0h] [bp-5C0h] BYREF
+  int v417; // [sp+1A4h] [bp-5BCh] BYREF
+  int v418; // [sp+1A8h] [bp-5B8h] BYREF
+  int v419; // [sp+1ACh] [bp-5B4h] BYREF
+  int v420; // [sp+1B0h] [bp-5B0h] BYREF
+  int v421; // [sp+1B4h] [bp-5ACh] BYREF
+  int v422; // [sp+1B8h] [bp-5A8h] BYREF
+  int v423; // [sp+1BCh] [bp-5A4h] BYREF
+  int v424; // [sp+1C0h] [bp-5A0h] BYREF
+  _DWORD v425[2]; // [sp+1C4h] [bp-59Ch] BYREF
+  int v426; // [sp+1CCh] [bp-594h] BYREF
+  int v427; // [sp+1D0h] [bp-590h] BYREF
+  _DWORD v428[2]; // [sp+1D4h] [bp-58Ch] BYREF
+  int v429; // [sp+1DCh] [bp-584h] BYREF
+  char v430[4]; // [sp+1E0h] [bp-580h] BYREF
+  Sexy::FontLayer *v431; // [sp+1E4h] [bp-57Ch] BYREF
+  _BYTE v432[8]; // [sp+1E8h] [bp-578h] BYREF
+  int v433; // [sp+1F0h] [bp-570h] BYREF
+  _DWORD v434[3]; // [sp+1F4h] [bp-56Ch] BYREF
+  int v435; // [sp+200h] [bp-560h] BYREF
+  _DWORD v436[2]; // [sp+204h] [bp-55Ch] BYREF
+  _List_node_base *v437; // [sp+20Ch] [bp-554h] BYREF
+  _BYTE v438[8]; // [sp+210h] [bp-550h] BYREF
+  _BYTE v439[8]; // [sp+218h] [bp-548h] BYREF
+  int v440; // [sp+220h] [bp-540h] BYREF
+  int v441; // [sp+224h] [bp-53Ch]
+  int v442; // [sp+228h] [bp-538h]
+  int v443; // [sp+230h] [bp-530h] BYREF
+  int v444; // [sp+234h] [bp-52Ch]
+  int v445; // [sp+238h] [bp-528h]
+  _BYTE v446[8]; // [sp+240h] [bp-520h] BYREF
+  _BYTE v447[8]; // [sp+248h] [bp-518h] BYREF
+  char v448[8]; // [sp+250h] [bp-510h] BYREF
+  char v449[4]; // [sp+258h] [bp-508h] BYREF
+  Sexy::ListDataElement *v450; // [sp+25Ch] [bp-504h]
+  char v451[8]; // [sp+260h] [bp-500h] BYREF
+  char v452[4]; // [sp+268h] [bp-4F8h] BYREF
+  int v453; // [sp+26Ch] [bp-4F4h]
+  char v454[8]; // [sp+270h] [bp-4F0h] BYREF
+  char v455[4]; // [sp+278h] [bp-4E8h] BYREF
+  int v456; // [sp+27Ch] [bp-4E4h]
+  Sexy::ListDataElement *v457; // [sp+284h] [bp-4DCh]
+  char v458[4]; // [sp+288h] [bp-4D8h] BYREF
+  void *v459; // [sp+28Ch] [bp-4D4h]
+  char v460[4]; // [sp+290h] [bp-4D0h] BYREF
+  void *v461; // [sp+294h] [bp-4CCh]
+  char v462[4]; // [sp+298h] [bp-4C8h] BYREF
+  void *v463; // [sp+29Ch] [bp-4C4h]
+  char v464[4]; // [sp+2A0h] [bp-4C0h] BYREF
+  void *v465; // [sp+2A4h] [bp-4BCh]
+  char v466[8]; // [sp+2A8h] [bp-4B8h] BYREF
+  char v467[4]; // [sp+2B0h] [bp-4B0h] BYREF
+  Sexy::ListDataElement *v468; // [sp+2B4h] [bp-4ACh]
+  _BYTE v469[8]; // [sp+2B8h] [bp-4A8h] BYREF
+  char v470[8]; // [sp+2C0h] [bp-4A0h] BYREF
+  _DWORD v471[2]; // [sp+2C8h] [bp-498h] BYREF
+  _BYTE v472[8]; // [sp+2D0h] [bp-490h] BYREF
+  _BYTE v473[208]; // [sp+2D8h] [bp-488h] BYREF
+  _BYTE v474[8]; // [sp+3A8h] [bp-3B8h] BYREF
+  char v475[4]; // [sp+3B0h] [bp-3B0h] BYREF
+  _List_node_base *v476; // [sp+3B4h] [bp-3ACh]
+  _BYTE v477[8]; // [sp+3B8h] [bp-3A8h] BYREF
+  _BYTE v478[8]; // [sp+3C0h] [bp-3A0h] BYREF
+  _BYTE v479[8]; // [sp+3C8h] [bp-398h] BYREF
+  _BYTE v480[48]; // [sp+3D0h] [bp-390h] BYREF
+  _BYTE v481[8]; // [sp+4A0h] [bp-2C0h] BYREF
+  _DWORD v482[2]; // [sp+4A8h] [bp-2B8h] BYREF
+  _BYTE v483[8]; // [sp+4B0h] [bp-2B0h] BYREF
+  _BYTE v484[8]; // [sp+4B8h] [bp-2A8h] BYREF
+  _BYTE v485[8]; // [sp+4C0h] [bp-2A0h] BYREF
+  _BYTE v486[8]; // [sp+4C8h] [bp-298h] BYREF
+  _BYTE v487[8]; // [sp+4D0h] [bp-290h] BYREF
+  _BYTE v488[8]; // [sp+4D8h] [bp-288h] BYREF
+  _BYTE v489[8]; // [sp+4E0h] [bp-280h] BYREF
+  _BYTE v490[8]; // [sp+4E8h] [bp-278h] BYREF
+  _BYTE v491[8]; // [sp+4F0h] [bp-270h] BYREF
+  _BYTE v492[8]; // [sp+4F8h] [bp-268h] BYREF
+  _BYTE v493[8]; // [sp+500h] [bp-260h] BYREF
+  _BYTE v494[8]; // [sp+508h] [bp-258h] BYREF
+  int v495[4]; // [sp+510h] [bp-250h] BYREF
+  int v496[4]; // [sp+520h] [bp-240h] BYREF
+  int v497[4]; // [sp+530h] [bp-230h] BYREF
+  _BYTE v498[8]; // [sp+540h] [bp-220h] BYREF
+  _BYTE v499[8]; // [sp+548h] [bp-218h] BYREF
+  _BYTE v500[8]; // [sp+550h] [bp-210h] BYREF
+  _BYTE v501[8]; // [sp+558h] [bp-208h] BYREF
+  _BYTE v502[8]; // [sp+560h] [bp-200h] BYREF
+  _BYTE v503[8]; // [sp+568h] [bp-1F8h] BYREF
+  _BYTE v504[8]; // [sp+570h] [bp-1F0h] BYREF
+  _BYTE v505[8]; // [sp+578h] [bp-1E8h] BYREF
+  _BYTE v506[8]; // [sp+580h] [bp-1E0h] BYREF
+  _BYTE v507[8]; // [sp+588h] [bp-1D8h] BYREF
+  _BYTE v508[8]; // [sp+590h] [bp-1D0h] BYREF
+  _BYTE v509[8]; // [sp+598h] [bp-1C8h] BYREF
+  _BYTE v510[8]; // [sp+5A0h] [bp-1C0h] BYREF
+  _BYTE v511[8]; // [sp+5A8h] [bp-1B8h] BYREF
+  int v512; // [sp+5B0h] [bp-1B0h]
+  int v513; // [sp+5B4h] [bp-1ACh]
+  int v514; // [sp+5B8h] [bp-1A8h]
+  _BYTE v515[8]; // [sp+5C0h] [bp-1A0h] BYREF
+  int v516; // [sp+5C8h] [bp-198h] BYREF
+  char v517[4]; // [sp+5D0h] [bp-190h] BYREF
+  int v518; // [sp+5D4h] [bp-18Ch] BYREF
+  _BYTE v519[8]; // [sp+5D8h] [bp-188h] BYREF
+  _BYTE v520[8]; // [sp+5E0h] [bp-180h] BYREF
+  _BYTE v521[8]; // [sp+5E8h] [bp-178h] BYREF
+  _BYTE v522[8]; // [sp+5F0h] [bp-170h] BYREF
+  _BYTE v523[8]; // [sp+5F8h] [bp-168h] BYREF
+  _BYTE v524[8]; // [sp+600h] [bp-160h] BYREF
+  _BYTE v525[8]; // [sp+608h] [bp-158h] BYREF
+  char v526[4]; // [sp+610h] [bp-150h] BYREF
+  int v527; // [sp+614h] [bp-14Ch] BYREF
+  Sexy::ListDataElement *v528; // [sp+618h] [bp-148h]
+  char *v529; // [sp+61Ch] [bp-144h]
+  char *v530; // [sp+620h] [bp-140h]
+  char *v531; // [sp+624h] [bp-13Ch]
+  int *v532; // [sp+628h] [bp-138h]
+  void **v533; // [sp+62Ch] [bp-134h]
+  Sexy::ListDataElement *v534; // [sp+630h] [bp-130h]
+  Sexy::ListDataElement *v535; // [sp+634h] [bp-12Ch]
+  void *v536; // [sp+638h] [bp-128h]
+  void *v537; // [sp+63Ch] [bp-124h]
+  void *v538; // [sp+640h] [bp-120h]
+  void *v539; // [sp+644h] [bp-11Ch]
+  char *v540; // [sp+648h] [bp-118h]
+  void **v541; // [sp+64Ch] [bp-114h]
+  char **v542; // [sp+650h] [bp-110h]
+  void **v543; // [sp+654h] [bp-10Ch]
+  void **v544; // [sp+658h] [bp-108h]
+  std::string *v545; // [sp+65Ch] [bp-104h]
+  std::string *v546; // [sp+660h] [bp-100h]
+  int *v547; // [sp+664h] [bp-FCh]
+  _DWORD *v548; // [sp+668h] [bp-F8h]
+  int *v549; // [sp+66Ch] [bp-F4h]
+  _DWORD *v550; // [sp+670h] [bp-F0h]
+  int *v551; // [sp+674h] [bp-ECh]
+  void **v552; // [sp+678h] [bp-E8h]
+  char **v553; // [sp+67Ch] [bp-E4h]
+  void **v554; // [sp+680h] [bp-E0h]
+  void **v555; // [sp+684h] [bp-DCh]
+  void **v556; // [sp+688h] [bp-D8h]
+  char *v557; // [sp+68Ch] [bp-D4h]
+  void **v558; // [sp+690h] [bp-D0h]
+  char **v559; // [sp+694h] [bp-CCh]
+  char *v560; // [sp+698h] [bp-C8h]
+  void **v561; // [sp+69Ch] [bp-C4h]
+  char **v562; // [sp+6A0h] [bp-C0h]
+  void **v563; // [sp+6A4h] [bp-BCh]
+  void **v564; // [sp+6A8h] [bp-B8h]
+  void **v565; // [sp+6ACh] [bp-B4h]
+  char **v566; // [sp+6B0h] [bp-B0h]
+  void **v567; // [sp+6B4h] [bp-ACh]
+  void **v568; // [sp+6B8h] [bp-A8h]
+  char **v569; // [sp+6BCh] [bp-A4h]
+  void **v570; // [sp+6C0h] [bp-A0h]
+  void **v571; // [sp+6C4h] [bp-9Ch]
+  char *v572; // [sp+6C8h] [bp-98h]
+  int *v573; // [sp+6CCh] [bp-94h]
+
+  std::wstring::basic_string(v447, **((_DWORD **)a2 + 2) + 8);
+  v2 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i = (__darwin_ct_rune_t *)&unk_4E8B14; ; ++i )
+  {
+    v4 = __tolower(*v2);
+    if ( v4 != __tolower(*i) )
+      break;
+    if ( !v4 )
+    {
+      v5 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v5) - (_DWORD)v5 != 12 )
+        goto LABEL_513;
+      v6 = *(_DWORD *)(v5 + 4);
+      if ( *(_BYTE *)(v6 + 4) )
+        goto LABEL_259;
+      Sexy::StringToUpper((int)v446, v6 + 8);
+      v7 = 1;
+      LOBYTE(v345) = 1;
+      if ( Sexy::DescParser::IsImmediate(this, v446) )
+        goto LABEL_28;
+      p_M_prev = (_Rb_tree_node_base *)&this[6]._M_prev;
+      p_M_left = this + 7;
+      v10 = (_Rb_tree_node_base *)&this[6]._M_prev;
+      while ( 1 )
+      {
+        M_next = (_Rb_tree_node_base *)p_M_left->_M_next;
+        if ( !p_M_left->_M_next )
+          break;
+        if ( std::wstring::compare(&M_next[1], v446) >= 0 )
+        {
+          v10 = M_next;
+          p_M_left = (_List_node_base *)&M_next->_M_left;
+        }
+        else
+        {
+          p_M_left = (_List_node_base *)&M_next->_M_right;
+        }
+      }
+      if ( v10 != p_M_prev && std::wstring::compare(v446, &v10[1]) >= 0 && v10 != p_M_prev )
+      {
+        M_parent = v10[1]._M_parent;
+        if ( M_parent )
+          (*(void (__fastcall **)(_Rb_tree_node_base *))(M_parent->_M_color + 4))(M_parent);
+        v13 = (char *)std::_Rb_tree_rebalance_for_erase(v10, p_M_prev);
+        std::wstring::~wstring(v13 + 16);
+        operator delete(v13);
+        --this[8]._M_prev;
+      }
+      v14 = *(_BYTE **)(*((_DWORD *)a2 + 2) + 8);
+      if ( v14[4] )
+      {
+        v528 = (Sexy::ListDataElement *)operator new(0x14u);
+        v15 = v528;
+        Sexy::ListDataElement::ListDataElement(v528);
+        if ( !Sexy::DescParser::GetValues(
+                (Sexy::DescParser *)this,
+                *(Sexy::ListDataElement **)(*((_DWORD *)a2 + 2) + 8),
+                v15) )
+        {
+          v7 = 0;
+          LOBYTE(v345) = 0;
+          if ( v528 )
+          {
+            v7 = 0;
+            (*(void (__fastcall **)(Sexy::ListDataElement *))(*(_DWORD *)v528 + 4))(v15);
+            LOBYTE(v345) = 0;
+          }
+          goto LABEL_28;
+        }
+        v529 = v449;
+        std::wstring::basic_string(v449, v446);
+        v450 = v528;
+        std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::DataElement *>,std::_Select1st<std::pair<std::wstring const,Sexy::DataElement *>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,Sexy::DataElement *>>>::_M_insert_unique(
+          v448,
+          &this[6],
+          v449);
+        std::wstring::~wstring(v529);
+      }
+      else
+      {
+        v16 = ((int (__fastcall *)(_List_node_base *, _BYTE *))this->_M_next[5]._M_prev)(this, v14 + 8);
+        if ( v16 )
+        {
+          v17 = (*(int (__fastcall **)(int))(*(_DWORD *)v16 + 8))(v16);
+          v530 = v452;
+          std::wstring::basic_string(v452, v446);
+          v453 = v17;
+          std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::DataElement *>,std::_Select1st<std::pair<std::wstring const,Sexy::DataElement *>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,Sexy::DataElement *>>>::_M_insert_unique(
+            v451,
+            &this[6],
+            v452);
+          std::wstring::~wstring(v530);
+        }
+        else
+        {
+          v18 = (*(int (__fastcall **)(_BYTE *))(*(_DWORD *)v14 + 8))(v14);
+          v531 = v455;
+          std::wstring::basic_string(v455, v446);
+          v456 = v18;
+          std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::DataElement *>,std::_Select1st<std::pair<std::wstring const,Sexy::DataElement *>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,Sexy::DataElement *>>>::_M_insert_unique(
+            v454,
+            &this[6],
+            v455);
+          std::wstring::~wstring(v531);
+        }
+      }
+      v7 = 1;
+      LOBYTE(v345) = 0;
+LABEL_28:
+      std::wstring::~wstring(v446);
+      goto LABEL_29;
+    }
+    ++v2;
+  }
+  v22 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( j = (__darwin_ct_rune_t *)&unk_4E8B30; ; ++j )
+  {
+    v24 = __tolower(*v22);
+    if ( v24 != __tolower(*j) )
+      break;
+    if ( !v24 )
+    {
+      v25 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v25) - (_DWORD)v25 != 16 )
+        goto LABEL_513;
+      v532 = &v443;
+      v443 = 0;
+      v444 = 0;
+      v445 = 0;
+      v533 = (void **)&v440;
+      v440 = 0;
+      v441 = 0;
+      v442 = 0;
+      LOBYTE(v345) = 1;
+      if ( !*(_BYTE *)(*(_DWORD *)(v25 + 4) + 4) )
+      {
+        LOBYTE(v345) = 1;
+        if ( Sexy::DescParser::DataToIntVector(this, *(_DWORD *)(v25 + 8), &v443) )
+        {
+          LOBYTE(v345) = 1;
+          if ( v444 - *v532 == 16 )
+          {
+            LOBYTE(v345) = 1;
+            if ( Sexy::DescParser::DataToIntVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 12), &v440) )
+            {
+              Sexy::StringToUpper((int)v439, *(_DWORD *)(*((_DWORD *)a2 + 2) + 4) + 8);
+              v534 = (Sexy::ListDataElement *)operator new(0x14u);
+              Sexy::ListDataElement::ListDataElement(v534);
+              v346 = v534;
+              v340 = v534;
+              v337 = (char *)v534 + 8;
+              v26 = 0;
+              for ( k = 0; (v441 - (int)*v533) >> 2 > k; ++k )
+              {
+                v535 = (Sexy::ListDataElement *)operator new(0x14u);
+                Sexy::ListDataElement::ListDataElement(v535);
+                v457 = v535;
+                v28 = (Sexy::ListDataElement **)*((_DWORD *)v346 + 3);
+                if ( v28 == *((Sexy::ListDataElement ***)v340 + 4) )
+                {
+                  std::vector<Sexy::DataElement *>::_M_insert_aux((int)v337, v28);
+                }
+                else
+                {
+                  v29 = 0;
+                  if ( v28 )
+                  {
+                    *v28 = v535;
+                    v29 = *((_DWORD *)v346 + 3);
+                  }
+                  *((_DWORD *)v346 + 3) = v29 + 4;
+                }
+                std::wstring::basic_string(v438);
+                Sexy::StrFormat((int)v458, (int)&unk_4E8B8C, *(_DWORD *)*v532 + v26);
+                std::wstring::operator=(v438, v458);
+                std::wstring::~wstring(v458);
+                v30 = v535;
+                v536 = (void *)operator new(0x10u);
+                Sexy::SingleDataElement::SingleDataElement(v536, v438);
+                v31 = (int)v30 + 8;
+                v459 = v536;
+                v32 = v535;
+                v33 = (void **)*((_DWORD *)v535 + 3);
+                v34 = v535;
+                if ( v33 == *((void ***)v535 + 4) )
+                {
+                  std::vector<Sexy::DataElement *>::_M_insert_aux(v31, v33);
+                }
+                else
+                {
+                  v35 = 0;
+                  if ( v33 )
+                  {
+                    *v33 = v536;
+                    v35 = *((_DWORD *)v32 + 3);
+                  }
+                  *((_DWORD *)v32 + 3) = v35 + 4;
+                }
+                Sexy::StrFormat((int)v460, (int)&unk_4E8B8C, *(_DWORD *)(*v532 + 4));
+                std::wstring::operator=(v438, v460);
+                std::wstring::~wstring(v460);
+                v537 = (void *)operator new(0x10u);
+                Sexy::SingleDataElement::SingleDataElement(v537, v438);
+                v461 = v537;
+                v36 = (void **)*((_DWORD *)v32 + 3);
+                if ( v36 == *((void ***)v34 + 4) )
+                {
+                  std::vector<Sexy::DataElement *>::_M_insert_aux(v31, v36);
+                }
+                else
+                {
+                  v37 = 0;
+                  if ( v36 )
+                  {
+                    *v36 = v537;
+                    v37 = *((_DWORD *)v32 + 3);
+                  }
+                  *((_DWORD *)v32 + 3) = v37 + 4;
+                }
+                Sexy::StrFormat((int)v462, (int)&unk_4E8B8C, *((_DWORD *)*v533 + k));
+                std::wstring::operator=(v438, v462);
+                std::wstring::~wstring(v462);
+                v538 = (void *)operator new(0x10u);
+                Sexy::SingleDataElement::SingleDataElement(v538, v438);
+                v463 = v538;
+                v38 = (void **)*((_DWORD *)v32 + 3);
+                if ( v38 == *((void ***)v34 + 4) )
+                {
+                  std::vector<Sexy::DataElement *>::_M_insert_aux(v31, v38);
+                }
+                else
+                {
+                  v39 = 0;
+                  if ( v38 )
+                  {
+                    *v38 = v538;
+                    v39 = *((_DWORD *)v32 + 3);
+                  }
+                  *((_DWORD *)v32 + 3) = v39 + 4;
+                }
+                Sexy::StrFormat((int)v464, (int)&unk_4E8B8C, *(_DWORD *)(*v532 + 12));
+                std::wstring::operator=(v438, v464);
+                std::wstring::~wstring(v464);
+                v539 = (void *)operator new(0x10u);
+                Sexy::SingleDataElement::SingleDataElement(v539, v438);
+                v465 = v539;
+                v40 = (void **)*((_DWORD *)v32 + 3);
+                if ( v40 == *((void ***)v34 + 4) )
+                {
+                  std::vector<Sexy::DataElement *>::_M_insert_aux(v31, v40);
+                }
+                else
+                {
+                  v41 = 0;
+                  if ( v40 )
+                  {
+                    *v40 = v539;
+                    v41 = *((_DWORD *)v32 + 3);
+                  }
+                  *((_DWORD *)v32 + 3) = v41 + 4;
+                }
+                v42 = *((_DWORD *)*v533 + k);
+                std::wstring::~wstring(v438);
+                v26 += v42;
+              }
+              v43 = (_Rb_tree_node_base *)&this[6]._M_prev;
+              p_M_right = this + 7;
+              v45 = (_Rb_tree_node_base *)&this[6]._M_prev;
+              while ( 1 )
+              {
+                v46 = (_Rb_tree_node_base *)p_M_right->_M_next;
+                if ( !p_M_right->_M_next )
+                  break;
+                if ( std::wstring::compare(&v46[1], v439) >= 0 )
+                {
+                  v45 = v46;
+                  p_M_right = (_List_node_base *)&v46->_M_left;
+                }
+                else
+                {
+                  p_M_right = (_List_node_base *)&v46->_M_right;
+                }
+              }
+              if ( v45 != v43 && std::wstring::compare(v439, &v45[1]) >= 0 && v45 != v43 )
+              {
+                v47 = v45[1]._M_parent;
+                if ( v47 )
+                  (*(void (__fastcall **)(_Rb_tree_node_base *))(v47->_M_color + 4))(v47);
+                v48 = (char *)std::_Rb_tree_rebalance_for_erase(v45, v43);
+                std::wstring::~wstring(v48 + 16);
+                operator delete(v48);
+                --this[8]._M_prev;
+              }
+              v540 = v467;
+              std::wstring::basic_string(v467, v439);
+              v468 = v534;
+              std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::DataElement *>,std::_Select1st<std::pair<std::wstring const,Sexy::DataElement *>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,Sexy::DataElement *>>>::_M_insert_unique(
+                v466,
+                &this[6],
+                v467);
+              std::wstring::~wstring(v540);
+              LOBYTE(v345) = 0;
+              std::wstring::~wstring(v439);
+            }
+          }
+        }
+      }
+      if ( *v533 )
+        operator delete(*v533);
+      v49 = v532;
+LABEL_84:
+      v50 = (_DWORD *)*v49;
+      goto LABEL_85;
+    }
+    ++v22;
+  }
+  v52 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( m = (__darwin_ct_rune_t *)&unk_4E8B98; ; ++m )
+  {
+    v54 = __tolower(*v52);
+    if ( v54 != __tolower(*m) )
+      break;
+    if ( !v54 )
+    {
+      v55 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v55) - (_DWORD)v55 != 8 )
+        goto LABEL_513;
+      v56 = *(_DWORD *)(v55 + 4);
+      if ( *(_BYTE *)(v56 + 4) )
+        goto LABEL_259;
+      std::wstring::basic_string(v469, v56 + 8);
+      v57 = Sexy::StringToInt((int)v469, (int *)&v437);
+      std::wstring::~wstring(v469);
+      if ( !v57 )
+        goto LABEL_259;
+      this[10]._M_prev = v437;
+      goto LABEL_509;
+    }
+    ++v52;
+  }
+  v58 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( n = (__darwin_ct_rune_t *)&unk_4E8BE8; ; ++n )
+  {
+    v60 = __tolower(*v58);
+    if ( v60 != __tolower(*n) )
+      break;
+    if ( !v60 )
+    {
+      v61 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v61) - (_DWORD)v61 != 12 )
+        goto LABEL_513;
+      v541 = (void **)&v435;
+      v19 = 0;
+      v435 = 0;
+      v542 = (char **)v436;
+      v436[0] = 0;
+      v436[1] = 0;
+      v543 = (void **)&v433;
+      v433 = 0;
+      v544 = (void **)v434;
+      v434[0] = 0;
+      v434[1] = 0;
+      LOBYTE(v345) = 1;
+      if ( Sexy::DescParser::DataToStringVector(this, *(_DWORD *)(v61 + 4), &v435) )
+      {
+        if ( Sexy::DescParser::DataToStringVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), &v433) )
+        {
+          v62 = *v542;
+          v63 = (char *)*v541;
+          if ( (*v542 - (_BYTE *)*v541) >> 2 == ((_BYTE *)*v544 - (_BYTE *)*v543) >> 2 )
+          {
+            v19 = 0;
+            v64 = 0;
+            v65 = 0;
+            for ( ii = 0; ; ++ii )
+            {
+              v345 = v65;
+              if ( (v62 - v63) >> 2 <= ii )
+                break;
+              v67 = std::wstring::length(&v63[v64]);
+              v65 = 1;
+              if ( v67 == 1 )
+              {
+                v68 = std::wstring::length((char *)*v543 + v64);
+                v65 = 1;
+                if ( v68 == 1 )
+                {
+                  v69 = (_DWORD *)std::wstring::operator[]((char *)*v541 + v64, 0);
+                  v70 = (_DWORD *)std::wstring::operator[]((char *)*v543 + v64, 0);
+                  v471[0] = *v69;
+                  v471[1] = *v70;
+                  std::_Rb_tree<wchar_t,std::pair<wchar_t const,wchar_t>,std::_Select1st<std::pair<wchar_t const,wchar_t>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,wchar_t>>>::_M_insert_unique(
+                    v470,
+                    &this[11],
+                    v471);
+                  v65 = v345;
+                }
+              }
+              v64 += 4;
+              v62 = *v542;
+              v63 = (char *)*v541;
+            }
+          }
+          else
+          {
+            v19 = 1;
+            LOBYTE(v345) = 0;
+          }
+        }
+        else
+        {
+          v19 = 0;
+          LOBYTE(v345) = 1;
+        }
+      }
+      v71 = (char *)*v543;
+      v72 = (char *)*v544;
+      if ( *v543 != *v544 )
+      {
+        do
+        {
+          std::wstring::~wstring(v71);
+          v71 += 4;
+        }
+        while ( v72 != v71 );
+        v71 = (char *)*v543;
+      }
+      if ( v71 )
+        operator delete(v71);
+      v73 = (char *)*v541;
+      v74 = *v542;
+      if ( *v541 != *v542 )
+      {
+        do
+        {
+          std::wstring::~wstring(v73);
+          v73 += 4;
+        }
+        while ( v74 != v73 );
+        v75 = v541;
+        goto LABEL_119;
+      }
+      goto LABEL_120;
+    }
+    ++v58;
+  }
+  v76 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( jj = (__darwin_ct_rune_t *)&unk_4E8C14; ; ++jj )
+  {
+    v78 = __tolower(*v76);
+    if ( v78 != __tolower(*jj) )
+      break;
+    if ( !v78 )
+    {
+      v79 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v79) - (_DWORD)v79 == 8 )
+      {
+        v80 = *(_DWORD *)(v79 + 4);
+        if ( !*(_BYTE *)(v80 + 4) )
+        {
+          Sexy::StringToUpper((int)v472, v80 + 8);
+          Sexy::WStringToString((std::string *)v432, (int)v472, 0);
+          std::wstring::~wstring(v472);
+          Sexy::FontLayer::FontLayer((Sexy::FontLayer *)v473, (Sexy::FontData *)this);
+          node = (std::_List_node_base *)std::list<Sexy::FontLayer>::_M_create_node(&this[14], v473);
+          std::_List_node_base::hook(node, this + 14);
+          Sexy::FontLayer::~FontLayer((Sexy::FontLayer *)v473);
+          M_prev = this[14]._M_prev;
+          std::string::operator=(&M_prev[4]._M_prev, v432);
+          v83 = -1;
+          v84 = (Sexy::FontData *)this[14]._M_next;
+          while ( v84 != (Sexy::FontData *)&this[14] )
+          {
+            v84 = *(Sexy::FontData **)v84;
+            ++v83;
+          }
+          M_prev[25]._M_prev = (_List_node_base *)v83;
+          v545 = (std::string *)v475;
+          std::string::string((std::string *)v475, (const std::string *)v432);
+          v476 = M_prev + 1;
+          std::_Rb_tree<std::string,std::pair<std::string const,Sexy::FontLayer *>,std::_Select1st<std::pair<std::string const,Sexy::FontLayer *>>,std::less<std::string>,std::allocator<std::pair<std::string const,Sexy::FontLayer *>>>::_M_insert_unique(
+            (int)v474,
+            (int)&this[15],
+            (std::string *)v475);
+          v85 = v474[4];
+          std::string::~string(v545);
+          if ( !v85 )
+          {
+            v86 = this->_M_next[5]._M_next;
+            std::allocator<wchar_t>::allocator(v478);
+            std::wstring::basic_string(v477, &unk_4E8C44, v478);
+            ((void (__fastcall *)(_List_node_base *, _BYTE *))v86)(this, v477);
+            std::wstring::~wstring(v477);
+            std::allocator<wchar_t>::~allocator(v478);
+          }
+          v21 = 1;
+          std::string::~string((std::string *)v432);
+          goto LABEL_510;
+        }
+        goto LABEL_259;
+      }
+      goto LABEL_513;
+    }
+    ++v76;
+  }
+  v87 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( kk = (__darwin_ct_rune_t *)&unk_4E8C98; ; ++kk )
+  {
+    v89 = __tolower(*v87);
+    if ( v89 != __tolower(*kk) )
+      break;
+    if ( !v89 )
+    {
+      v90 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v90) - (_DWORD)v90 == 12 )
+      {
+        if ( !*(_BYTE *)(*(_DWORD *)(v90 + 4) + 4) && Sexy::FontData::DataToLayer(this, *(_DWORD *)(v90 + 8), &v431) )
+        {
+          Sexy::StringToUpper((int)v479, *(_DWORD *)(*((_DWORD *)a2 + 2) + 4) + 8);
+          Sexy::WStringToString((std::string *)v430, (int)v479, 0);
+          std::wstring::~wstring(v479);
+          Sexy::FontLayer::FontLayer((Sexy::FontLayer *)v480, v431);
+          v91 = (std::_List_node_base *)std::list<Sexy::FontLayer>::_M_create_node(&this[14], v480);
+          std::_List_node_base::hook(v91, this + 14);
+          Sexy::FontLayer::~FontLayer((Sexy::FontLayer *)v480);
+          v92 = this[14]._M_prev;
+          std::string::operator=(&v92[4]._M_prev, v430);
+          v93 = -1;
+          v94 = (Sexy::FontData *)this[14]._M_next;
+          while ( v94 != (Sexy::FontData *)&this[14] )
+          {
+            v94 = *(Sexy::FontData **)v94;
+            ++v93;
+          }
+          v92[25]._M_prev = (_List_node_base *)v93;
+          v546 = (std::string *)v482;
+          std::string::string((std::string *)v482, (const std::string *)v430);
+          v482[1] = v92 + 1;
+          std::_Rb_tree<std::string,std::pair<std::string const,Sexy::FontLayer *>,std::_Select1st<std::pair<std::string const,Sexy::FontLayer *>>,std::less<std::string>,std::allocator<std::pair<std::string const,Sexy::FontLayer *>>>::_M_insert_unique(
+            (int)v481,
+            (int)&this[15],
+            (std::string *)v482);
+          v95 = v481[4];
+          std::string::~string(v546);
+          if ( !v95 )
+          {
+            v96 = this->_M_next[5]._M_next;
+            std::allocator<wchar_t>::allocator(v484);
+            std::wstring::basic_string(v483, &unk_4E8C44, v484);
+            ((void (__fastcall *)(_List_node_base *, _BYTE *))v96)(this, v483);
+            std::wstring::~wstring(v483);
+            std::allocator<wchar_t>::~allocator(v484);
+          }
+          v21 = 1;
+          std::string::~string((std::string *)v430);
+          goto LABEL_510;
+        }
+        goto LABEL_259;
+      }
+      goto LABEL_513;
+    }
+    ++v87;
+  }
+  v97 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( mm = (__darwin_ct_rune_t *)&unk_4E8CD8; ; ++mm )
+  {
+    v99 = __tolower(*v97);
+    if ( v99 != __tolower(*mm) )
+      break;
+    if ( !v99 )
+    {
+      v100 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v100) - (_DWORD)v100 != 12 )
+        goto LABEL_513;
+      v547 = &v427;
+      v427 = 0;
+      v548 = v428;
+      v428[0] = 0;
+      v428[1] = 0;
+      LOBYTE(v345) = 1;
+      if ( Sexy::FontData::DataToLayer(this, *(_DWORD *)(v100 + 4), &v429) )
+      {
+        LOBYTE(v345) = 1;
+        if ( Sexy::DescParser::DataToStringVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), &v427) )
+        {
+          v101 = v429;
+          v102 = 0;
+          v341 = (int *)(v429 + 32);
+          v103 = 0;
+          LOBYTE(v345) = 0;
+          while ( (*v548 - *v547) >> 2 > v103 )
+          {
+            Sexy::StringToUpper((int)v486, *v547 + v102);
+            Sexy::WStringToString((std::string *)v485, (int)v486, 0);
+            v104 = *(std::string **)(v101 + 36);
+            if ( v104 == *(std::string **)(v101 + 40) )
+            {
+              std::vector<std::string>::_M_insert_aux(v341, (int)v104, (const std::string *)v485);
+            }
+            else
+            {
+              v105 = 0;
+              if ( v104 )
+              {
+                std::string::string(v104, (const std::string *)v485);
+                v105 = *(_DWORD *)(v101 + 36);
+              }
+              *(_DWORD *)(v101 + 36) = v105 + 4;
+            }
+            std::string::~string((std::string *)v485);
+            std::wstring::~wstring(v486);
+            v102 += 4;
+            ++v103;
+          }
+        }
+      }
+      v50 = (_DWORD *)*v547;
+      v106 = (_DWORD *)*v548;
+      if ( *v547 != *v548 )
+      {
+        do
+          std::wstring::~wstring(v50++);
+        while ( v106 != v50 );
+        v49 = v547;
+        goto LABEL_84;
+      }
+      goto LABEL_85;
+    }
+    ++v97;
+  }
+  v107 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( nn = (__darwin_ct_rune_t *)&unk_4E8D1C; ; ++nn )
+  {
+    v109 = __tolower(*v107);
+    if ( v109 != __tolower(*nn) )
+      break;
+    if ( !v109 )
+    {
+      v110 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v110) - (_DWORD)v110 != 12 )
+        goto LABEL_513;
+      v549 = &v424;
+      v424 = 0;
+      v550 = v425;
+      v425[0] = 0;
+      v425[1] = 0;
+      LOBYTE(v345) = 1;
+      if ( Sexy::FontData::DataToLayer(this, *(_DWORD *)(v110 + 4), &v426) )
+      {
+        LOBYTE(v345) = 1;
+        if ( Sexy::DescParser::DataToStringVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), &v424) )
+        {
+          v111 = v426;
+          v112 = 0;
+          v342 = (int *)(v426 + 44);
+          v113 = 0;
+          LOBYTE(v345) = 0;
+          while ( (*v550 - *v549) >> 2 > v113 )
+          {
+            Sexy::StringToUpper((int)v488, *v549 + v112);
+            Sexy::WStringToString((std::string *)v487, (int)v488, 0);
+            v114 = *(std::string **)(v111 + 48);
+            if ( v114 == *(std::string **)(v111 + 52) )
+            {
+              std::vector<std::string>::_M_insert_aux(v342, (int)v114, (const std::string *)v487);
+            }
+            else
+            {
+              v115 = 0;
+              if ( v114 )
+              {
+                std::string::string(v114, (const std::string *)v487);
+                v115 = *(_DWORD *)(v111 + 48);
+              }
+              *(_DWORD *)(v111 + 48) = v115 + 4;
+            }
+            std::string::~string((std::string *)v487);
+            std::wstring::~wstring(v488);
+            v112 += 4;
+            ++v113;
+          }
+        }
+      }
+      v50 = (_DWORD *)*v549;
+      v116 = (_DWORD *)*v550;
+      if ( *v549 != *v550 )
+      {
+        do
+          std::wstring::~wstring(v50++);
+        while ( v116 != v50 );
+        v49 = v549;
+        goto LABEL_84;
+      }
+LABEL_85:
+      v19 = 0;
+      if ( !v50 )
+        goto LABEL_383;
+      v51 = v50;
+      goto LABEL_305;
+    }
+    ++v107;
+  }
+  v117 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i1 = (__darwin_ct_rune_t *)&unk_4E8D60; ; ++i1 )
+  {
+    v119 = __tolower(*v117);
+    if ( v119 != __tolower(*i1) )
+      break;
+    if ( !v119 )
+    {
+      v120 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v120) - (_DWORD)v120 != 16 )
+        goto LABEL_513;
+      if ( !Sexy::FontData::DataToLayer(this, *(_DWORD *)(v120 + 4), &v423) )
+        goto LABEL_259;
+      v121 = *((_DWORD *)a2 + 2);
+      v122 = *(_DWORD *)(v121 + 8);
+      if ( *(_BYTE *)(v122 + 4) || *(_BYTE *)(*(_DWORD *)(v121 + 12) + 4) )
+        goto LABEL_259;
+      std::wstring::basic_string(v489, v122 + 8);
+      v123 = 0;
+      if ( Sexy::StringToInt((int)v489, &v422) )
+      {
+        std::wstring::basic_string(v490, *(_DWORD *)(*((_DWORD *)a2 + 2) + 12) + 8);
+        v123 = Sexy::StringToInt((int)v490, &v421) != 0;
+        std::wstring::~wstring(v490);
+      }
+      std::wstring::~wstring(v489);
+      if ( !v123 )
+        goto LABEL_259;
+      v124 = v423;
+      *(_DWORD *)(v423 + 164) = v422;
+      *(_DWORD *)(v124 + 168) = v421;
+      goto LABEL_509;
+    }
+    ++v117;
+  }
+  v125 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i2 = (__darwin_ct_rune_t *)&unk_4E8DA0; ; ++i2 )
+  {
+    v127 = __tolower(*v125);
+    if ( v127 != __tolower(*i2) )
+      break;
+    if ( !v127 )
+    {
+      v128 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v128) - (_DWORD)v128 != 12 )
+        goto LABEL_513;
+      if ( !Sexy::FontData::DataToLayer(this, *(_DWORD *)(v128 + 4), &v420) )
+        goto LABEL_259;
+      v129 = *(_DWORD *)(*((_DWORD *)a2 + 2) + 8);
+      if ( *(_BYTE *)(v129 + 4) )
+        goto LABEL_259;
+      std::wstring::basic_string(v491, v129 + 8);
+      v130 = Sexy::StringToInt((int)v491, &v419);
+      std::wstring::~wstring(v491);
+      if ( !v130 )
+        goto LABEL_259;
+      *(_DWORD *)(v420 + 172) = v419;
+      goto LABEL_509;
+    }
+    ++v125;
+  }
+  v131 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i3 = (__darwin_ct_rune_t *)&unk_4E8DE8; ; ++i3 )
+  {
+    v133 = __tolower(*v131);
+    if ( v133 != __tolower(*i3) )
+      break;
+    if ( !v133 )
+    {
+      v134 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v134) - (_DWORD)v134 != 12 )
+        goto LABEL_513;
+      if ( !Sexy::FontData::DataToLayer(this, *(_DWORD *)(v134 + 4), &v418) )
+        goto LABEL_259;
+      v135 = *(_DWORD *)(*((_DWORD *)a2 + 2) + 8);
+      if ( *(_BYTE *)(v135 + 4) )
+        goto LABEL_259;
+      std::wstring::basic_string(v492, v135 + 8);
+      v136 = Sexy::StringToInt((int)v492, &v417);
+      std::wstring::~wstring(v492);
+      if ( !v136 )
+        goto LABEL_259;
+      *(_DWORD *)(v418 + 184) = v417;
+      goto LABEL_509;
+    }
+    ++v131;
+  }
+  v137 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i4 = (__darwin_ct_rune_t *)&unk_4E8E24; ; ++i4 )
+  {
+    v139 = __tolower(*v137);
+    if ( v139 != __tolower(*i4) )
+      break;
+    if ( !v139 )
+    {
+      if ( *((_DWORD *)a2 + 3) - *((_DWORD *)a2 + 2) != 12 )
+        goto LABEL_513;
+      std::wstring::basic_string(v415);
+      LOBYTE(v345) = 1;
+      if ( Sexy::FontData::DataToLayer(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 4), &v416)
+        && (LOBYTE(v345) = 1, Sexy::DescParser::DataToString(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), v415)) )
+      {
+        Sexy::ToString((std::string *)v493, (int)v415);
+        Sexy::GetFileDir((Sexy *)v494, (const std::string *)&this[18], 0);
+        Sexy::GetPathFrom((Sexy *)v414, (const std::string *)v493, (const std::string *)v494);
+        std::string::~string((std::string *)v494);
+        std::string::~string((std::string *)v493);
+        v140 = *(_BYTE *)(Sexy::gSexyAppBase + 1404);
+        *(_BYTE *)(Sexy::gSexyAppBase + 1404) = 0;
+        Sexy::SharedImageRef::SharedImageRef((int)v412);
+        if ( !*(_DWORD *)(Sexy::gSexyAppBase + 1652) || !std::string::empty((std::string *)&this[19]) )
+          goto LABEL_227;
+        Sexy::ResourceManager::GetIdByPath(
+          (Sexy::ResourceManager *)v411,
+          *(const std::string **)(Sexy::gSexyAppBase + 1652));
+        v141 = 0;
+        if ( !std::string::empty((std::string *)v411) )
+        {
+          Sexy::ResourceManager::GetImage(
+            (Sexy::ResourceManager *)v495,
+            *(const std::string **)(Sexy::gSexyAppBase + 1652));
+          Sexy::SharedImageRef::operator=((int)v412, v495);
+          Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v495);
+          if ( !Sexy::SharedImageRef::operator Sexy::DeviceImage *(v412) )
+          {
+            Sexy::ResourceManager::LoadImage(
+              (Sexy::ResourceManager *)v496,
+              *(const std::string **)(Sexy::gSexyAppBase + 1652));
+            Sexy::SharedImageRef::operator=((int)v412, v496);
+            Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v496);
+          }
+          v141 = Sexy::SharedImageRef::operator Sexy::DeviceImage *(v412) != 0;
+        }
+        std::string::~string((std::string *)v411);
+        if ( !v141 )
+        {
+LABEL_227:
+          v142 = Sexy::gSexyAppBase;
+          v143 = *(void (__fastcall **)(int *, int, _BYTE *, _BYTE *, char *, _DWORD, _DWORD))(*(_DWORD *)Sexy::gSexyAppBase
+                                                                                             + 276);
+          std::string::string((std::string *)v498, (const std::string *)&this[19]);
+          std::string::append((std::string *)v498, (const std::string *)v414);
+          std::allocator<char>::allocator(v500, v144);
+          std::string::string(v499, "", v500);
+          v143(v497, v142, v498, v499, &v413, 0, 0);
+          Sexy::SharedImageRef::operator=((int)v412, v497);
+          Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v497);
+          std::string::~string((std::string *)v499);
+          std::allocator<char>::~allocator(v500);
+          std::string::~string((std::string *)v498);
+        }
+        v145 = v416;
+        std::string::operator=(v416 + 144, v414);
+        *(_BYTE *)(Sexy::gSexyAppBase + 1404) = v140;
+        if ( Sexy::SharedImageRef::operator Sexy::Image *(v412) )
+        {
+          if ( !v413 && *(_DWORD *)(Sexy::SharedImageRef::operator->(v412) + 72) )
+          {
+            *(_BYTE *)(v145 + 140) = 1;
+            for ( i5 = 0; i5 < 256; ++i5 )
+            {
+              if ( (*(_DWORD *)(*(_DWORD *)(Sexy::SharedImageRef::operator->(v412) + 72) + 4 * i5) & 0xFFFFFF) != 0xFFFFFF
+                && *(_DWORD *)(*(_DWORD *)(Sexy::SharedImageRef::operator->(v412) + 72) + 4 * i5) )
+              {
+                *(_BYTE *)(v145 + 140) = 0;
+                break;
+              }
+            }
+          }
+          v147 = 1;
+          Sexy::SharedImageRef::operator=(v145 + 128, v412);
+        }
+        else
+        {
+          v148 = this->_M_next[5]._M_next;
+          std::allocator<wchar_t>::allocator(v502);
+          std::wstring::basic_string(v501, &unk_4E8E5C, v502);
+          ((void (__fastcall *)(_List_node_base *, _BYTE *))v148)(this, v501);
+          std::wstring::~wstring(v501);
+          v147 = 0;
+          std::allocator<wchar_t>::~allocator(v502);
+        }
+        Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v412);
+        std::string::~string((std::string *)v414);
+        LOBYTE(v345) = 0;
+        v7 = v147 != 0;
+      }
+      else
+      {
+        v7 = 1;
+      }
+      std::wstring::~wstring(v415);
+LABEL_29:
+      v19 = 0;
+      v20 = !v7;
+      v21 = 0;
+      if ( !v20 )
+        goto LABEL_383;
+      goto LABEL_510;
+    }
+    ++v137;
+  }
+  v149 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i6 = (__darwin_ct_rune_t *)&unk_4E8EB0; ; ++i6 )
+  {
+    v151 = __tolower(*v149);
+    if ( v151 != __tolower(*i6) )
+      break;
+    if ( !v151 )
+    {
+      v152 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v152) - (_DWORD)v152 != 12 )
+        goto LABEL_513;
+      if ( !Sexy::FontData::DataToLayer(this, *(_DWORD *)(v152 + 4), &v410) )
+        goto LABEL_259;
+      v153 = *(_DWORD *)(*((_DWORD *)a2 + 2) + 8);
+      if ( *(_BYTE *)(v153 + 4) )
+        goto LABEL_259;
+      std::wstring::basic_string(v503, v153 + 8);
+      v154 = Sexy::StringToInt((int)v503, (int *)&v409);
+      v155 = v409;
+      std::wstring::~wstring(v503);
+      if ( !v154 || v155 > 1 )
+        goto LABEL_259;
+      *(_DWORD *)(v410 + 148) = v409;
+      goto LABEL_509;
+    }
+    ++v149;
+  }
+  v156 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i7 = (__darwin_ct_rune_t *)&unk_4E8EF4; ; ++i7 )
+  {
+    v158 = __tolower(*v156);
+    if ( v158 != __tolower(*i7) )
+      break;
+    if ( !v158 )
+    {
+      v159 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v159) - (_DWORD)v159 != 12 )
+        goto LABEL_513;
+      if ( !Sexy::FontData::DataToLayer(this, *(_DWORD *)(v159 + 4), &v408) )
+        goto LABEL_259;
+      ColorFromDataElement = Sexy::FontData::GetColorFromDataElement(
+                               (Sexy::FontData *)this,
+                               *(Sexy::DataElement **)(*((_DWORD *)a2 + 2) + 8),
+                               (Sexy::Color *)(v408 + 96));
+      goto LABEL_258;
+    }
+    ++v156;
+  }
+  v163 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i8 = (__darwin_ct_rune_t *)&unk_4E8F3C; ; ++i8 )
+  {
+    v165 = __tolower(*v163);
+    if ( v165 != __tolower(*i8) )
+      break;
+    if ( !v165 )
+    {
+      v166 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v166) - (_DWORD)v166 != 12 )
+        goto LABEL_513;
+      if ( !Sexy::FontData::DataToLayer(this, *(_DWORD *)(v166 + 4), &v407) )
+        goto LABEL_259;
+      ColorFromDataElement = Sexy::FontData::GetColorFromDataElement(
+                               (Sexy::FontData *)this,
+                               *(Sexy::DataElement **)(*((_DWORD *)a2 + 2) + 8),
+                               (Sexy::Color *)(v407 + 112));
+LABEL_258:
+      v21 = 1;
+      if ( ColorFromDataElement )
+        goto LABEL_510;
+      goto LABEL_259;
+    }
+    ++v163;
+  }
+  v167 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i9 = (__darwin_ct_rune_t *)&unk_4E8F80; ; ++i9 )
+  {
+    v169 = __tolower(*v167);
+    if ( v169 != __tolower(*i9) )
+      break;
+    if ( !v169 )
+    {
+      v170 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v170) - (_DWORD)v170 != 12 )
+        goto LABEL_513;
+      if ( !Sexy::FontData::DataToLayer(this, *(_DWORD *)(v170 + 4), &v406) )
+        goto LABEL_259;
+      v171 = *(_DWORD *)(*((_DWORD *)a2 + 2) + 8);
+      if ( *(_BYTE *)(v171 + 4) )
+        goto LABEL_259;
+      std::wstring::basic_string(v504, v171 + 8);
+      v172 = Sexy::StringToInt((int)v504, &v405);
+      std::wstring::~wstring(v504);
+      if ( !v172 )
+        goto LABEL_259;
+      *(_DWORD *)(v406 + 176) = v405;
+      goto LABEL_509;
+    }
+    ++v167;
+  }
+  v173 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i10 = (__darwin_ct_rune_t *)&unk_4E8FBC; ; ++i10 )
+  {
+    v175 = __tolower(*v173);
+    if ( v175 != __tolower(*i10) )
+      break;
+    if ( !v175 )
+    {
+      v176 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v176) - (_DWORD)v176 != 12 )
+        goto LABEL_513;
+      if ( !Sexy::FontData::DataToLayer(this, *(_DWORD *)(v176 + 4), &v404) )
+        goto LABEL_259;
+      v177 = *(_DWORD *)(*((_DWORD *)a2 + 2) + 8);
+      if ( *(_BYTE *)(v177 + 4) )
+        goto LABEL_259;
+      std::wstring::basic_string(v505, v177 + 8);
+      v178 = Sexy::StringToInt((int)v505, &v403);
+      std::wstring::~wstring(v505);
+      if ( !v178 )
+        goto LABEL_259;
+      *(_DWORD *)(v404 + 180) = v403;
+      goto LABEL_509;
+    }
+    ++v173;
+  }
+  v179 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i11 = (__darwin_ct_rune_t *)&unk_4E9014; ; ++i11 )
+  {
+    v181 = __tolower(*v179);
+    if ( v181 != __tolower(*i11) )
+      break;
+    if ( !v181 )
+    {
+      v182 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v182) - (_DWORD)v182 != 12 )
+        goto LABEL_513;
+      if ( !Sexy::FontData::DataToLayer(this, *(_DWORD *)(v182 + 4), &v402) )
+        goto LABEL_259;
+      v183 = *(_DWORD *)(*((_DWORD *)a2 + 2) + 8);
+      if ( *(_BYTE *)(v183 + 4) )
+        goto LABEL_259;
+      std::wstring::basic_string(v506, v183 + 8);
+      v184 = Sexy::StringToInt((int)v506, &v401);
+      std::wstring::~wstring(v506);
+      if ( !v184 )
+        goto LABEL_259;
+      *(_DWORD *)(v402 + 192) = v401;
+      goto LABEL_509;
+    }
+    ++v179;
+  }
+  v185 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i12 = (__darwin_ct_rune_t *)&unk_4E907C; ; ++i12 )
+  {
+    v187 = __tolower(*v185);
+    if ( v187 != __tolower(*i12) )
+      break;
+    if ( !v187 )
+    {
+      v188 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v188) - (_DWORD)v188 != 12 )
+        goto LABEL_513;
+      v551 = &v397;
+      v397 = 0;
+      v398 = 0;
+      v399 = 0;
+      LOBYTE(v345) = 1;
+      if ( Sexy::FontData::DataToLayer(this, *(_DWORD *)(v188 + 4), &v400)
+        && (LOBYTE(v345) = 1, Sexy::DescParser::DataToIntVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), &v397)) )
+      {
+        v51 = (_DWORD *)*v551;
+        LOBYTE(v345) = 1;
+        if ( v398 - *v551 == 8 )
+        {
+          v189 = v400;
+          *(_DWORD *)(v400 + 152) = *v51;
+          *(_DWORD *)(v189 + 156) = *(_DWORD *)(*v551 + 4);
+          LOBYTE(v345) = 0;
+          goto LABEL_303;
+        }
+      }
+      else
+      {
+LABEL_303:
+        v51 = (_DWORD *)*v551;
+      }
+      v19 = 0;
+      if ( !v51 )
+        goto LABEL_383;
+LABEL_305:
+      operator delete(v51);
+      v19 = 0;
+      goto LABEL_383;
+    }
+    ++v185;
+  }
+  v190 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i13 = (__darwin_ct_rune_t *)&unk_4E90B8; ; ++i13 )
+  {
+    v192 = __tolower(*v190);
+    if ( v192 != __tolower(*i13) )
+      break;
+    if ( !v192 )
+    {
+      v193 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v193) - (_DWORD)v193 != 16 )
+        goto LABEL_513;
+      v552 = (void **)&v394;
+      v394 = 0;
+      v553 = (char **)v395;
+      v395[0] = 0;
+      v395[1] = 0;
+      v554 = (void **)&v391;
+      v391 = 0;
+      v392 = 0;
+      v393 = 0;
+      LOBYTE(v345) = 1;
+      if ( Sexy::FontData::DataToLayer(this, *(_DWORD *)(v193 + 4), &v396) )
+      {
+        LOBYTE(v345) = 1;
+        if ( Sexy::DescParser::DataToStringVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), &v394) )
+        {
+          LOBYTE(v345) = 1;
+          if ( Sexy::DescParser::DataToIntVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 12), &v391) )
+          {
+            v194 = *v553;
+            v195 = (char *)*v552;
+            v196 = *v554;
+            if ( (*v553 - (_BYTE *)*v552) >> 2 != (v392 - (int)*v554) >> 2 )
+            {
+              v19 = 1;
+              LOBYTE(v345) = 0;
+              goto LABEL_322;
+            }
+            v345 = 0;
+            v197 = 0;
+            v198 = v396 + 68;
+            v199 = 0;
+            while ( (v194 - v195) >> 2 > v199 )
+            {
+              v200 = std::wstring::length(&v195[v197]);
+              v201 = 1;
+              if ( v200 == 1 )
+              {
+                v202 = *(_DWORD *)std::wstring::operator[]((char *)*v552 + v197, 0);
+                CharData = Sexy::CharDataHashTable::GetCharData(v198, v202, 1);
+                v201 = v345;
+                *(_DWORD *)(CharData + 28) = *(_DWORD *)((char *)*v554 + v197);
+              }
+              v197 += 4;
+              ++v199;
+              v194 = *v553;
+              v345 = v201;
+              v195 = (char *)*v552;
+            }
+          }
+        }
+      }
+      v19 = 0;
+      v196 = *v554;
+LABEL_322:
+      if ( v196 )
+        operator delete(v196);
+      v73 = (char *)*v552;
+      v204 = *v553;
+      if ( *v552 != *v553 )
+      {
+        do
+        {
+          std::wstring::~wstring(v73);
+          v73 += 4;
+        }
+        while ( v204 != v73 );
+        v75 = v552;
+        goto LABEL_119;
+      }
+      goto LABEL_120;
+    }
+    ++v190;
+  }
+  v205 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i14 = (__darwin_ct_rune_t *)&unk_4E9104; ; ++i14 )
+  {
+    v207 = __tolower(*v205);
+    if ( v207 != __tolower(*i14) )
+      break;
+    if ( !v207 )
+    {
+      v208 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v208) - (_DWORD)v208 != 12 )
+        goto LABEL_513;
+      if ( !Sexy::FontData::DataToLayer(this, *(_DWORD *)(v208 + 4), &v390) )
+        goto LABEL_259;
+      v209 = *(_DWORD *)(*((_DWORD *)a2 + 2) + 8);
+      if ( *(_BYTE *)(v209 + 4) )
+        goto LABEL_259;
+      std::wstring::basic_string(v507, v209 + 8);
+      v210 = Sexy::StringToInt((int)v507, &v389);
+      std::wstring::~wstring(v507);
+      if ( !v210 )
+        goto LABEL_259;
+      *(_DWORD *)(v390 + 160) = v389;
+      goto LABEL_509;
+    }
+    ++v205;
+  }
+  v211 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+  for ( i15 = (__darwin_ct_rune_t *)&unk_4E9144; ; ++i15 )
+  {
+    v213 = __tolower(*v211);
+    if ( v213 != __tolower(*i15) )
+    {
+      v246 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+      for ( i16 = (__darwin_ct_rune_t *)&unk_4E9250; ; ++i16 )
+      {
+        v248 = __tolower(*v246);
+        if ( v248 != __tolower(*i16) )
+          break;
+        if ( !v248 )
+        {
+          if ( *((_DWORD *)a2 + 3) - *((_DWORD *)a2 + 2) != 16 )
+            goto LABEL_513;
+          v558 = (void **)&v377;
+          v377 = 0;
+          v559 = (char **)v378;
+          v378[0] = 0;
+          v378[1] = 0;
+          Sexy::ListDataElement::ListDataElement((Sexy::ListDataElement *)v374);
+          if ( !Sexy::FontData::DataToLayer(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 4), &v379)
+            || !Sexy::DescParser::DataToStringVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), &v377)
+            || !Sexy::DescParser::DataToList(
+                  (Sexy::DescParser *)this,
+                  *(Sexy::DataElement **)(*((_DWORD *)a2 + 2) + 12),
+                  (Sexy::ListDataElement *)v374) )
+          {
+            v19 = 0;
+            LOBYTE(v345) = 1;
+            goto LABEL_407;
+          }
+          v249 = *v559;
+          v250 = (char *)*v558;
+          if ( (*v559 - (_BYTE *)*v558) >> 2 != (v376 - v375) >> 2 )
+          {
+            v19 = 1;
+            LOBYTE(v345) = 0;
+LABEL_407:
+            Sexy::ListDataElement::~ListDataElement((Sexy::ListDataElement *)v374);
+            v73 = (char *)*v558;
+            v259 = *v559;
+            if ( *v558 != *v559 )
+            {
+              do
+              {
+                std::wstring::~wstring(v73);
+                v73 += 4;
+              }
+              while ( v259 != v73 );
+              v75 = v558;
+              goto LABEL_119;
+            }
+            goto LABEL_120;
+          }
+          v560 = v371;
+          v251 = v379 + 68;
+          v19 = 0;
+          v252 = 0;
+          v345 = 0;
+          v253 = 0;
+          while ( 2 )
+          {
+            if ( (v249 - v250) >> 2 <= v253 )
+              goto LABEL_407;
+            *(_DWORD *)v560 = 0;
+            v372 = 0;
+            v373 = 0;
+            v254 = 1;
+            if ( std::wstring::length(&v250[v252]) == 1
+              && (v254 = 1, Sexy::DescParser::DataToIntVector(this, *(_DWORD *)(v375 + v252), v371)) )
+            {
+              v254 = 1;
+              v255 = *(_DWORD **)v560;
+              if ( v372 - *(_DWORD *)v560 == 8 )
+              {
+                v256 = *(_DWORD *)std::wstring::operator[]((char *)*v558 + v252, 0);
+                v257 = Sexy::CharDataHashTable::GetCharData(v251, v256, 1);
+                v258 = *(_DWORD *)(*(_DWORD *)v560 + 4);
+                *(_DWORD *)(v257 + 16) = **(_DWORD **)v560;
+                *(_DWORD *)(v257 + 20) = v258;
+                v254 = v345;
+                goto LABEL_402;
+              }
+            }
+            else
+            {
+LABEL_402:
+              v255 = *(_DWORD **)v560;
+            }
+            if ( v255 )
+              operator delete(v255);
+            v252 += 4;
+            ++v253;
+            v249 = *v559;
+            v345 = v254;
+            v250 = (char *)*v558;
+            continue;
+          }
+        }
+        ++v246;
+      }
+      v260 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+      for ( i17 = (__darwin_ct_rune_t *)&unk_4E92A0; ; ++i17 )
+      {
+        v262 = __tolower(*v260);
+        if ( v262 != __tolower(*i17) )
+          break;
+        if ( !v262 )
+        {
+          v263 = *((_QWORD *)a2 + 1);
+          if ( HIDWORD(v263) - (_DWORD)v263 != 16 )
+            goto LABEL_513;
+          v561 = (void **)&v368;
+          v368 = 0;
+          v562 = (char **)v369;
+          v369[0] = 0;
+          v563 = (void **)&v365;
+          v369[1] = 0;
+          v365 = 0;
+          v366 = 0;
+          v367 = 0;
+          LOBYTE(v345) = 1;
+          if ( Sexy::FontData::DataToLayer(this, *(_DWORD *)(v263 + 4), &v370) )
+          {
+            LOBYTE(v345) = 1;
+            if ( Sexy::DescParser::DataToStringVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), &v368) )
+            {
+              LOBYTE(v345) = 1;
+              if ( Sexy::DescParser::DataToIntVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 12), &v365) )
+              {
+                v264 = *v562;
+                v265 = (char *)*v561;
+                v266 = *v563;
+                if ( (*v562 - (_BYTE *)*v561) >> 2 != (v366 - (int)*v563) >> 2 )
+                {
+                  v19 = 1;
+                  LOBYTE(v345) = 0;
+                  goto LABEL_443;
+                }
+                v564 = (void **)&v362;
+                v267 = 0;
+                v268 = 0;
+                v362 = 0;
+                v269 = 0;
+                v363 = 0;
+                v364 = 0;
+                while ( 1 )
+                {
+                  v345 = v269;
+                  if ( (v264 - v265) >> 2 <= v268 )
+                    break;
+                  v270 = std::wstring::length(&v265[v267]);
+                  v269 = 1;
+                  if ( v270 == 2 )
+                  {
+                    v271 = *(_DWORD *)std::wstring::operator[]((char *)*v561 + v267, 0);
+                    v272 = *(_DWORD *)std::wstring::operator[]((char *)*v561 + v267, 1);
+                    v273 = *(_DWORD *)((char *)*v563 + v267);
+                    v512 = v271;
+                    v513 = v272;
+                    v274 = v363;
+                    v514 = v273;
+                    if ( v363 == v364 )
+                    {
+                      std::vector<SortedKern>::_M_insert_aux(&v362);
+                    }
+                    else
+                    {
+                      v275 = 0;
+                      if ( v363 )
+                      {
+                        v276 = v514;
+                        v277 = v513;
+                        *(_DWORD *)v363 = v512;
+                        *((_DWORD *)v274 + 1) = v277;
+                        *((_DWORD *)v274 + 2) = v276;
+                        v275 = v363;
+                      }
+                      v363 = v275 + 12;
+                    }
+                    v269 = v345;
+                  }
+                  v267 += 4;
+                  ++v268;
+                  v264 = *v562;
+                  v265 = (char *)*v561;
+                }
+                v278 = v363;
+                v279 = *v564;
+                if ( *v564 != v363 )
+                {
+                  qsort(
+                    v279,
+                    (v363 - (_BYTE *)v279) / 12,
+                    0xCu,
+                    (int (__cdecl *)(const void *, const void *))SortedKern::Compare);
+                  v278 = v363;
+                  v279 = *v564;
+                }
+                v280 = v370;
+                v281 = (unsigned __int64)(715827883LL * (v278 - (_BYTE *)v279)) >> 32;
+                v527 = 0;
+                v282 = *(_QWORD *)(v370 + 56);
+                v283 = (v281 >> 1) + ((unsigned int)v281 >> 31);
+                v284 = (HIDWORD(v282) - (int)v282) >> 2;
+                if ( v284 <= v283 )
+                  std::vector<int>::_M_fill_insert((char *)(v370 + 56), (char *)HIDWORD(v282), v283 - v284, &v527);
+                else
+                  *(_DWORD *)(v370 + 60) = v282 + 4 * v283;
+                v285 = 0;
+                v286 = 8;
+                v287 = 2;
+                v288 = 0;
+                while ( 1 )
+                {
+                  v293 = (char *)*v564;
+                  if ( (v363 - (_BYTE *)*v564) / 12 <= v288 )
+                    break;
+                  v289 = (_WORD *)(*(_DWORD *)(v280 + 56) + v287);
+                  *(v289 - 1) = *(_DWORD *)&v293[v286 - 4];
+                  *v289 = *(_DWORD *)&v293[v286];
+                  v290 = Sexy::CharDataHashTable::GetCharData(v280 + 68, *(_DWORD *)&v293[v286 - 8], 1);
+                  v291 = *(unsigned __int16 *)(v290 + 26);
+                  v287 += 4;
+                  v286 += 12;
+                  ++v288;
+                  v20 = v291 == 0;
+                  v292 = v291 + 1;
+                  if ( v20 )
+                    *(_WORD *)(v290 + 24) = v285;
+                  ++v285;
+                  *(_WORD *)(v290 + 26) = v292;
+                }
+                if ( v293 )
+                  operator delete(v293);
+              }
+            }
+          }
+          v19 = 0;
+          v266 = *v563;
+LABEL_443:
+          if ( v266 )
+            operator delete(v266);
+          v73 = (char *)*v561;
+          v294 = *v562;
+          if ( *v561 != *v562 )
+          {
+            do
+            {
+              std::wstring::~wstring(v73);
+              v73 += 4;
+            }
+            while ( v294 != v73 );
+            v75 = v561;
+            goto LABEL_119;
+          }
+          goto LABEL_120;
+        }
+        ++v260;
+      }
+      v295 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+      for ( i18 = (__darwin_ct_rune_t *)&unk_4E92F4; ; ++i18 )
+      {
+        v297 = __tolower(*v295);
+        if ( v297 != __tolower(*i18) )
+        {
+          v301 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+          for ( i19 = (__darwin_ct_rune_t *)&unk_4E933C; ; ++i19 )
+          {
+            v303 = __tolower(*v301);
+            if ( v303 != __tolower(*i19) )
+              break;
+            if ( !v303 )
+            {
+              v304 = *((_QWORD *)a2 + 1);
+              if ( HIDWORD(v304) - (_DWORD)v304 != 16 )
+                goto LABEL_513;
+              v565 = (void **)&v357;
+              v357 = 0;
+              v566 = (char **)v358;
+              v358[0] = 0;
+              v567 = (void **)&v354;
+              v358[1] = 0;
+              v354 = 0;
+              v355 = 0;
+              v356 = 0;
+              LOBYTE(v345) = 1;
+              if ( Sexy::FontData::DataToLayer(this, *(_DWORD *)(v304 + 4), &v359) )
+              {
+                LOBYTE(v345) = 1;
+                if ( Sexy::DescParser::DataToStringVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), &v357) )
+                {
+                  LOBYTE(v345) = 1;
+                  if ( Sexy::DescParser::DataToIntVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 12), &v354) )
+                  {
+                    v305 = *v566;
+                    v306 = (char *)*v565;
+                    v307 = *v567;
+                    if ( (*v566 - (_BYTE *)*v565) >> 2 != (v355 - (int)*v567) >> 2 )
+                    {
+                      v19 = 1;
+                      LOBYTE(v345) = 0;
+                      goto LABEL_473;
+                    }
+                    v345 = 0;
+                    v308 = 0;
+                    v309 = v359 + 68;
+                    v310 = 0;
+                    while ( (v305 - v306) >> 2 > v310 )
+                    {
+                      v311 = std::wstring::length(&v306[v308]);
+                      v312 = 1;
+                      if ( v311 == 1 )
+                      {
+                        v313 = *(_DWORD *)std::wstring::operator[]((char *)*v565 + v308, 0);
+                        v314 = Sexy::CharDataHashTable::GetCharData(v309, v313, 1);
+                        v312 = v345;
+                        *(_DWORD *)(v314 + 32) = *(_DWORD *)((char *)*v567 + v308);
+                      }
+                      v308 += 4;
+                      ++v310;
+                      v305 = *v566;
+                      v345 = v312;
+                      v306 = (char *)*v565;
+                    }
+                  }
+                }
+              }
+              v19 = 0;
+              v307 = *v567;
+LABEL_473:
+              if ( v307 )
+                operator delete(v307);
+              v73 = (char *)*v565;
+              v315 = *v566;
+              if ( *v565 != *v566 )
+              {
+                do
+                {
+                  std::wstring::~wstring(v73);
+                  v73 += 4;
+                }
+                while ( v315 != v73 );
+                v75 = v565;
+                goto LABEL_119;
+              }
+              goto LABEL_120;
+            }
+            ++v301;
+          }
+          v316 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+          for ( i20 = (__darwin_ct_rune_t *)&unk_4E9388; ; ++i20 )
+          {
+            v318 = __tolower(*v316);
+            if ( v318 != __tolower(*i20) )
+            {
+              v329 = (__darwin_ct_rune_t *)std::wstring::c_str(v447);
+              for ( i21 = (__darwin_ct_rune_t *)&unk_4E93C4; ; ++i21 )
+              {
+                v331 = __tolower(*v329);
+                if ( v331 != __tolower(*i21) )
+                  break;
+                if ( !v331 )
+                {
+                  v332 = *((_QWORD *)a2 + 1);
+                  if ( HIDWORD(v332) - (_DWORD)v332 == 12 )
+                  {
+                    v347 = 0;
+                    if ( Sexy::FontData::DataToLayer(this, *(_DWORD *)(v332 + 4), &v348)
+                      && Sexy::DescParser::DataToInt(
+                           (Sexy::DescParser *)this,
+                           *(Sexy::DataElement **)(*((_DWORD *)a2 + 2) + 8),
+                           &v347) )
+                    {
+                      *(_BYTE *)(v348 + 200) = v347 != 0;
+                      goto LABEL_509;
+                    }
+LABEL_259:
+                    v161 = this->_M_next[5]._M_next;
+                    std::allocator<wchar_t>::allocator(v524);
+                    std::wstring::basic_string(v523, &unk_4E94D8, v524);
+                    ((void (__fastcall *)(_List_node_base *, _BYTE *))v161)(this, v523);
+                    std::wstring::~wstring(v523);
+                    v162 = v524;
+                    goto LABEL_512;
+                  }
+LABEL_513:
+                  v335 = this->_M_next[5]._M_next;
+                  std::allocator<wchar_t>::allocator(v522);
+                  std::wstring::basic_string(v521, &unk_4E9464, v522);
+                  ((void (__fastcall *)(_List_node_base *, _BYTE *))v335)(this, v521);
+                  std::wstring::~wstring(v521);
+                  v162 = v522;
+LABEL_512:
+                  std::allocator<wchar_t>::~allocator(v162);
+                  v21 = 0;
+                  goto LABEL_510;
+                }
+                ++v329;
+              }
+              v334 = this->_M_next[5]._M_next;
+              std::allocator<wchar_t>::allocator(v520);
+              std::wstring::basic_string(v519, &unk_4E9424, v520);
+              ((void (__fastcall *)(_List_node_base *, _BYTE *))v334)(this, v519);
+              std::wstring::~wstring(v519);
+              v162 = v520;
+              goto LABEL_512;
+            }
+            if ( !v318 )
+              break;
+            ++v316;
+          }
+          v319 = *((_QWORD *)a2 + 1);
+          if ( HIDWORD(v319) - (_DWORD)v319 != 16 )
+            goto LABEL_513;
+          v568 = (void **)&v351;
+          v19 = 0;
+          v351 = 0;
+          v569 = (char **)v352;
+          v352[0] = 0;
+          v570 = (void **)&v349;
+          v352[1] = 0;
+          v349 = 0;
+          v571 = (void **)v350;
+          v350[0] = 0;
+          v350[1] = 0;
+          LOBYTE(v345) = 1;
+          if ( Sexy::FontData::DataToLayer(this, *(_DWORD *)(v319 + 4), &v353) )
+          {
+            if ( Sexy::DescParser::DataToStringVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), &v351)
+              && Sexy::DescParser::DataToStringVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 12), &v349) )
+            {
+              v320 = *v569;
+              v321 = (char *)*v568;
+              if ( (*v569 - (_BYTE *)*v568) >> 2 == ((_BYTE *)*v571 - (_BYTE *)*v570) >> 2 )
+              {
+                v573 = &v518;
+                v572 = v517;
+                LOBYTE(v345) = 0;
+                v322 = v353 + 4;
+                v323 = 0;
+                for ( i22 = 0; (v320 - v321) >> 2 > i22; ++i22 )
+                {
+                  v325 = (char *)*v570;
+                  std::wstring::basic_string(v572, &v321[v323]);
+                  std::wstring::basic_string(v573, &v325[v323]);
+                  std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_insert_unique(
+                    &v516,
+                    v322,
+                    v517);
+                  std::wstring::~wstring(v573);
+                  std::wstring::~wstring(v572);
+                  v323 += 4;
+                  v320 = *v569;
+                  v321 = (char *)*v568;
+                }
+                v19 = 0;
+              }
+              else
+              {
+                v19 = 1;
+                LOBYTE(v345) = 0;
+              }
+            }
+            else
+            {
+              v19 = 0;
+              LOBYTE(v345) = 1;
+            }
+          }
+          v326 = (char *)*v570;
+          v327 = (char *)*v571;
+          if ( *v570 != *v571 )
+          {
+            do
+            {
+              std::wstring::~wstring(v326);
+              v326 += 4;
+            }
+            while ( v327 != v326 );
+            v326 = (char *)*v570;
+          }
+          if ( v326 )
+            operator delete(v326);
+          v73 = (char *)*v568;
+          v328 = *v569;
+          if ( *v568 != *v569 )
+          {
+            do
+            {
+              std::wstring::~wstring(v73);
+              v73 += 4;
+            }
+            while ( v328 != v73 );
+            v75 = v568;
+LABEL_119:
+            v73 = (char *)*v75;
+          }
+LABEL_120:
+          if ( v73 )
+            operator delete(v73);
+          goto LABEL_383;
+        }
+        if ( !v297 )
+          break;
+        ++v295;
+      }
+      v298 = *((_QWORD *)a2 + 1);
+      if ( HIDWORD(v298) - (_DWORD)v298 != 12 )
+        goto LABEL_513;
+      if ( !Sexy::FontData::DataToLayer(this, *(_DWORD *)(v298 + 4), &v361) )
+        goto LABEL_259;
+      v299 = *(_DWORD *)(*((_DWORD *)a2 + 2) + 8);
+      if ( *(_BYTE *)(v299 + 4) )
+        goto LABEL_259;
+      std::wstring::basic_string(v515, v299 + 8);
+      v300 = Sexy::StringToInt((int)v515, &v360);
+      std::wstring::~wstring(v515);
+      if ( !v300 )
+        goto LABEL_259;
+      *(_DWORD *)(v361 + 196) = v360;
+LABEL_509:
+      v21 = 1;
+      goto LABEL_510;
+    }
+    if ( !v213 )
+      break;
+    ++v211;
+  }
+  if ( *((_DWORD *)a2 + 3) - *((_DWORD *)a2 + 2) != 16 )
+    goto LABEL_513;
+  v555 = (void **)&v386;
+  v386 = 0;
+  v556 = (void **)v387;
+  v387[0] = 0;
+  v387[1] = 0;
+  Sexy::ListDataElement::ListDataElement((Sexy::ListDataElement *)v383);
+  if ( !Sexy::FontData::DataToLayer(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 4), &v388)
+    || !Sexy::DescParser::DataToStringVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), &v386)
+    || !Sexy::DescParser::DataToList(
+          (Sexy::DescParser *)this,
+          *(Sexy::DataElement **)(*((_DWORD *)a2 + 2) + 12),
+          (Sexy::ListDataElement *)v383) )
+  {
+    v214 = 1;
+    v19 = 0;
+    LOBYTE(v345) = 1;
+    goto LABEL_377;
+  }
+  if ( ((_BYTE *)*v556 - (_BYTE *)*v555) >> 2 != (v385 - v384) >> 2 )
+  {
+    v214 = 1;
+    LOBYTE(v345) = 0;
+LABEL_376:
+    v19 = v214;
+    goto LABEL_377;
+  }
+  v343 = v388;
+  v215 = v388 + 32;
+  if ( !Sexy::SharedImageRef::operator Sexy::Image *(v388 + 32) )
+  {
+    v242 = this->_M_next[5]._M_next;
+    std::allocator<wchar_t>::allocator(v511);
+    std::wstring::basic_string(v510, &unk_4E9200, v511);
+    ((void (__fastcall *)(_List_node_base *, _BYTE *))v242)(this, v510);
+    std::wstring::~wstring(v510);
+    v214 = 0;
+    std::allocator<wchar_t>::~allocator(v511);
+    LOBYTE(v345) = 0;
+    goto LABEL_376;
+  }
+  v216 = (Sexy::Image *)Sexy::SharedImageRef::operator->(v215);
+  Width = Sexy::Image::GetWidth(v216);
+  v217 = (Sexy::Image *)Sexy::SharedImageRef::operator->(v215);
+  Height = Sexy::Image::GetHeight(v217);
+  v557 = v380;
+  v218 = 0;
+  v345 = 0;
+  v219 = 0;
+  while ( 2 )
+  {
+    if ( ((_BYTE *)*v556 - (_BYTE *)*v555) >> 2 > v218 )
+    {
+      v220 = (int)*v555 + v219;
+      *(_DWORD *)v557 = 0;
+      v381 = 0;
+      v382 = 0;
+      v221 = 1;
+      v222 = 1;
+      if ( std::wstring::length(v220) == 1 )
+      {
+        v221 = 1;
+        v222 = 1;
+        if ( Sexy::DescParser::DataToIntVector(this, *(_DWORD *)(v384 + v219), v380) )
+        {
+          v223 = *(_DWORD **)v557;
+          v221 = 1;
+          if ( v381 - *(_DWORD *)v557 != 16 )
+          {
+            v222 = 1;
+LABEL_363:
+            if ( v223 )
+              operator delete(v223);
+            v214 = 0;
+            if ( !v221 )
+            {
+              LOBYTE(v345) = v222;
+              goto LABEL_376;
+            }
+            v219 += 4;
+            ++v218;
+            v345 = v222;
+            continue;
+          }
+          v224 = *v223;
+          v225 = v223[1];
+          v226 = v223[2];
+          v227 = v223[3];
+          if ( v226 < 1 )
+            goto LABEL_360;
+          v228 = v224 < 0;
+          if ( v224 >= 0 )
+            v228 = v225 < 0;
+          if ( v228 || v226 + v224 > Width || v227 + v225 > Height )
+          {
+            v229 = this->_M_next[5]._M_next;
+            std::allocator<wchar_t>::allocator(v509);
+            std::wstring::basic_string(v508, &unk_4E9188, v509);
+            ((void (__fastcall *)(_List_node_base *, _BYTE *))v229)(this, v508);
+            std::wstring::~wstring(v508);
+            v221 = 0;
+            std::allocator<wchar_t>::~allocator(v509);
+          }
+          else
+          {
+LABEL_360:
+            v230 = *(_DWORD *)std::wstring::operator[]((char *)*v555 + v219, 0);
+            v231 = (int *)Sexy::CharDataHashTable::GetCharData((int)(v343 + 17), v230, 1);
+            *v231 = v224;
+            v231[1] = v225;
+            v231[2] = v226;
+            v231[3] = v227;
+            v221 = 1;
+          }
+          v222 = v345;
+        }
+      }
+      v223 = *(_DWORD **)v557;
+      goto LABEL_363;
+    }
+    break;
+  }
+  v19 = 0;
+  v343[47] = 0;
+  v232 = v343[18];
+  v233 = v343[19] - v232;
+  v214 = 1;
+  if ( v233 >= 1 )
+  {
+    v234 = (int *)(v232 + 20);
+    v235 = (unsigned __int64)(1717986919LL * v233) >> 32;
+    v236 = 0;
+    v237 = 0;
+    v238 = (v235 >> 4) + ((unsigned int)v235 >> 31);
+    do
+    {
+      v239 = v234 - 2;
+      v240 = *v234;
+      v234 += 10;
+      ++v237;
+      v241 = v240 + *v239;
+      if ( v241 > v236 )
+      {
+        v343[47] = v241;
+        v236 = v241;
+      }
+      v214 = 1;
+    }
+    while ( v237 < v238 );
+    v19 = 0;
+  }
+LABEL_377:
+  Sexy::ListDataElement::~ListDataElement((Sexy::ListDataElement *)v383);
+  v243 = (char *)*v555;
+  v244 = (char *)*v556;
+  if ( *v555 != *v556 )
+  {
+    do
+    {
+      std::wstring::~wstring(v243);
+      v243 += 4;
+    }
+    while ( v244 != v243 );
+    v243 = (char *)*v555;
+  }
+  if ( v243 )
+    operator delete(v243);
+  v21 = 0;
+  if ( !v214 )
+    goto LABEL_510;
+LABEL_383:
+  if ( (_BYTE)v345 )
+    goto LABEL_259;
+  v21 = 1;
+  if ( v19 )
+  {
+    v245 = this->_M_next[5]._M_next;
+    std::allocator<wchar_t>::allocator(v526);
+    std::wstring::basic_string(v525, &unk_4E9534, v526);
+    ((void (__fastcall *)(_List_node_base *, _BYTE *))v245)(this, v525);
+    std::wstring::~wstring(v525);
+    v162 = v526;
+    goto LABEL_512;
+  }
+LABEL_510:
+  std::wstring::~wstring(v447);
+  return v21;
+}
+
+
+7841. __ZN4Sexy8FontDataD0Ev  (Address: 0x3205bc)
+伪c代码:
+void __fastcall Sexy::FontData::~FontData(Sexy::FontData *this)
+{
+  _Rb_tree_node_base *v1; // r4
+  _Rb_tree_node_base *M_parent; // r0
+  int v3; // r2
+  char *v4; // r4
+  char *v5; // r5
+  char *v6; // r8
+  char *v7; // r0
+  _Rb_tree_node_base *v8; // [sp+4h] [bp-9Ch]
+  _BYTE v9[4]; // [sp+8h] [bp-98h] BYREF
+  Sexy::DescParser *v10; // [sp+Ch] [bp-94h]
+
+  v10 = this;
+  *(_DWORD *)this = off_545948;
+  v8 = (_Rb_tree_node_base *)*((_DWORD *)v10 + 15);
+  v1 = (_Rb_tree_node_base *)((char *)v10 + 52);
+  while ( v8 != v1 )
+  {
+    std::wstring::basic_string(v9, &v8[1]);
+    M_parent = v8[1]._M_parent;
+    if ( M_parent )
+      (*(void (__fastcall **)(_Rb_tree_node_base *))(M_parent->_M_color + 4))(M_parent);
+    v8 = (_Rb_tree_node_base *)std::_Rb_tree_increment(v8);
+    std::wstring::~wstring(v9);
+  }
+  std::string::~string((Sexy::DescParser *)((char *)v10 + 152));
+  std::wstring::~wstring((char *)v10 + 148);
+  std::string::~string((Sexy::DescParser *)((char *)v10 + 144));
+  std::_Rb_tree<std::string,std::pair<std::string const,Sexy::FontLayer *>,std::_Select1st<std::pair<std::string const,Sexy::FontLayer *>>,std::less<std::string>,std::allocator<std::pair<std::string const,Sexy::FontLayer *>>>::_M_erase(
+    (char *)v10 + 120,
+    *((_DWORD *)v10 + 32));
+  v4 = (char *)*((_DWORD *)v10 + 28);
+  v5 = (char *)v10 + 112;
+  while ( v5 != v4 )
+  {
+    v6 = *(char **)v4;
+    Sexy::FontLayer::~FontLayer((Sexy::FontLayer *)(v4 + 8));
+    v7 = v4;
+    v4 = v6;
+    operator delete(v7);
+  }
+  std::_Rb_tree<wchar_t,std::pair<wchar_t const,wchar_t>,std::_Select1st<std::pair<wchar_t const,wchar_t>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,wchar_t>>>::_M_erase(
+    (char *)v10 + 88,
+    *((_DWORD *)v10 + 24),
+    v3);
+  Sexy::DescParser::~DescParser(v10);
+  operator delete(v10);
+}
+
+
+7842. __ZN4Sexy8FontDataD1Ev  (Address: 0x3209f4)
+伪c代码:
+void __fastcall Sexy::FontData::~FontData(Sexy::FontData *this)
+{
+  Sexy::FontData::~FontData(this);
+}
+
+
+7843. __ZN4Sexy8FontDataD2Ev  (Address: 0x320a04)
+伪c代码:
+void __fastcall Sexy::FontData::~FontData(Sexy::FontData *this)
+{
+  _Rb_tree_node_base *v1; // r4
+  _Rb_tree_node_base *M_parent; // r0
+  int v3; // r2
+  char *v4; // r4
+  char *v5; // r5
+  char *v6; // r8
+  char *v7; // r0
+  _Rb_tree_node_base *v8; // [sp+4h] [bp-9Ch]
+  _BYTE v9[4]; // [sp+8h] [bp-98h] BYREF
+  Sexy::DescParser *v10; // [sp+Ch] [bp-94h]
+
+  v10 = this;
+  *(_DWORD *)this = off_545948;
+  v8 = (_Rb_tree_node_base *)*((_DWORD *)v10 + 15);
+  v1 = (_Rb_tree_node_base *)((char *)v10 + 52);
+  while ( v8 != v1 )
+  {
+    std::wstring::basic_string(v9, &v8[1]);
+    M_parent = v8[1]._M_parent;
+    if ( M_parent )
+      (*(void (__fastcall **)(_Rb_tree_node_base *))(M_parent->_M_color + 4))(M_parent);
+    v8 = (_Rb_tree_node_base *)std::_Rb_tree_increment(v8);
+    std::wstring::~wstring(v9);
+  }
+  std::string::~string((Sexy::DescParser *)((char *)v10 + 152));
+  std::wstring::~wstring((char *)v10 + 148);
+  std::string::~string((Sexy::DescParser *)((char *)v10 + 144));
+  std::_Rb_tree<std::string,std::pair<std::string const,Sexy::FontLayer *>,std::_Select1st<std::pair<std::string const,Sexy::FontLayer *>>,std::less<std::string>,std::allocator<std::pair<std::string const,Sexy::FontLayer *>>>::_M_erase(
+    (char *)v10 + 120,
+    *((_DWORD *)v10 + 32));
+  v4 = (char *)*((_DWORD *)v10 + 28);
+  v5 = (char *)v10 + 112;
+  while ( v5 != v4 )
+  {
+    v6 = *(char **)v4;
+    Sexy::FontLayer::~FontLayer((Sexy::FontLayer *)(v4 + 8));
+    v7 = v4;
+    v4 = v6;
+    operator delete(v7);
+  }
+  std::_Rb_tree<wchar_t,std::pair<wchar_t const,wchar_t>,std::_Select1st<std::pair<wchar_t const,wchar_t>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,wchar_t>>>::_M_erase(
+    (char *)v10 + 88,
+    *((_DWORD *)v10 + 24),
+    v3);
+  Sexy::DescParser::~DescParser(v10);
+}
+
+
+7844. __ZN4Sexy8FontDataC2Ev  (Address: 0x320e34)
+伪c代码:
+void __fastcall Sexy::FontData::FontData(Sexy::FontData *this)
+{
+  Sexy::DescParser::DescParser(this);
+  *(_DWORD *)this = off_545948;
+  *((_DWORD *)this + 23) = 0;
+  *((_DWORD *)this + 24) = 0;
+  *((_DWORD *)this + 25) = 0;
+  *((_DWORD *)this + 26) = 0;
+  *((_DWORD *)this + 27) = 0;
+  *((_DWORD *)this + 25) = (char *)this + 92;
+  *((_DWORD *)this + 26) = (char *)this + 92;
+  *((_DWORD *)this + 28) = 0;
+  *((_DWORD *)this + 29) = 0;
+  *((_DWORD *)this + 28) = (char *)this + 112;
+  *((_DWORD *)this + 29) = (char *)this + 112;
+  *((_DWORD *)this + 31) = 0;
+  *((_DWORD *)this + 32) = 0;
+  *((_DWORD *)this + 33) = 0;
+  *((_DWORD *)this + 34) = 0;
+  *((_DWORD *)this + 35) = 0;
+  *((_DWORD *)this + 33) = (char *)this + 124;
+  *((_DWORD *)this + 34) = (char *)this + 124;
+  std::string::string((Sexy::FontData *)((char *)this + 144));
+  std::wstring::basic_string((char *)this + 148);
+  std::string::string((Sexy::FontData *)((char *)this + 152));
+  *((_BYTE *)this + 72) = 0;
+  *((_DWORD *)this + 20) = 0;
+  *((_DWORD *)this + 19) = 0;
+  *((_DWORD *)this + 21) = 0;
+}
+

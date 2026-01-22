@@ -1,0 +1,721 @@
+10301. +[FluentMobileTrackingManager buildUrl:]  (Address: 0x4088b0)
+伪c代码:
+id __cdecl +[FluentMobileTrackingManager buildUrl:](id a1, SEL a2, id a3)
+{
+  id v4; // r4
+  id v5; // r0
+  id v6; // r4
+
+  v4 = +[FluentMobileTrackingManager getEventToUpload:](&OBJC_CLASS___FluentMobileTrackingManager, "getEventToUpload:");
+  v5 = objc_msgSend(a3, "objectForKey:", CFSTR("encrypted"));
+  if ( v5 )
+    LOBYTE(v5) = (unsigned __int8)objc_msgSend(v5, "boolValue");
+  v6 = +[FluentMobileTrackingManager buildBasicUrl:encrypted:controller:](
+         &OBJC_CLASS___FluentMobileTrackingManager,
+         "buildBasicUrl:encrypted:controller:",
+         v4,
+         (char)v5,
+         CFSTR("event"));
+  +[FluentMobileTrackingManager appendDictionaryParameters:toUrl:](
+    &OBJC_CLASS___FluentMobileTrackingManager,
+    "appendDictionaryParameters:toUrl:",
+    a3,
+    v6);
+  +[FluentMobileTrackingManager appendAdditionalParameters:](
+    &OBJC_CLASS___FluentMobileTrackingManager,
+    "appendAdditionalParameters:",
+    v6);
+  return objc_msgSend(v6, "stringByAddingPercentEscapesUsingEncoding:", 4);
+}
+
+------------------------------
+
+10302. +[FluentMobileTrackingManager getEventToUpload:]  (Address: 0x40895c)
+伪c代码:
+id __cdecl +[FluentMobileTrackingManager getEventToUpload:](id a1, SEL a2, id a3)
+{
+  __CFString *v4; // r6
+
+  v4 = CFSTR("Launch");
+  if ( a3 && objc_msgSend(a3, "objectForKey:", CFSTR("event")) )
+    return objc_msgSend(a3, "objectForKey:", CFSTR("event"));
+  return v4;
+}
+
+------------------------------
+
+10303. +[FluentMobileTrackingManager buildBasicUrl:encrypted:controller:]  (Address: 0x4089a4)
+伪c代码:
+id __cdecl +[FluentMobileTrackingManager buildBasicUrl:encrypted:controller:](id a1, SEL a2, id a3, char a4, id a5)
+{
+  int v5; // r6
+  NSMutableString *v6; // r0
+  NSMutableString *v7; // r10
+  id v8; // r0
+  id v9; // r11
+  NSBundle *v10; // r0
+  NSDictionary *v11; // r0
+  id v12; // r0
+  NSString *v13; // r11
+  NSBundle *v14; // r0
+  NSDictionary *v15; // r0
+  id v16; // r0
+  id v17; // r4
+
+  v5 = a4;
+  v6 = MEMORY[0x6212A4](&OBJC_CLASS___NSMutableString, "stringWithString:", CFSTR("http://"));
+  if ( v5 )
+    v6 = MEMORY[0x6212A4](&OBJC_CLASS___NSMutableString, "stringWithString:", CFSTR("https://"));
+  v7 = v6;
+  if ( (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("NotificationLaunch"))
+    || (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("NotificationResume")) )
+  {
+    MEMORY[0x621864](v7, "appendFormat:", CFSTR("asotrack2.fluentmobile.com/"));
+  }
+  else
+  {
+    MEMORY[0x621864](v7, "appendFormat:", CFSTR("asotrack1.fluentmobile.com/"));
+  }
+  v8 = objc_msgSend(CFSTR("$Rev: 20069 $"), "componentsSeparatedByString:", CFSTR(" "));
+  v9 = objc_msgSend(v8, "objectAtIndex:", 1);
+  v10 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v11 = MEMORY[0x62127C](v10, "infoDictionary");
+  v12 = MEMORY[0x621280](v11, "objectForKey:", CFSTR("CFBundleIdentifier"));
+  v13 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@/ios/%@/%@"), v9, v12, a5);
+  v14 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v15 = MEMORY[0x62127C](v14, "infoDictionary");
+  v16 = MEMORY[0x621280](v15, "objectForKey:", CFSTR("iTunesAppId"));
+  v17 = v16;
+  if ( v16 && objc_msgSend(v16, "length") )
+    MEMORY[0x621864](v7, "appendFormat:", CFSTR("%@?appid=%@"), v13, v17);
+  else
+    MEMORY[0x621864](v7, "appendFormat:", CFSTR("%@?appid=%@"), v13, CFSTR("0"));
+  MEMORY[0x621864](v7, "appendFormat:", CFSTR("&event=%@"), a3);
+  return v7;
+}
+
+------------------------------
+
+10304. +[FluentMobileTrackingManager isIpad]  (Address: 0x408b68)
+伪c代码:
+char __cdecl +[FluentMobileTrackingManager isIpad](id a1, SEL a2)
+{
+  UIDevice *v2; // r0
+  char result; // r0
+  UIDevice *v4; // r0
+
+  v2 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  result = (unsigned __int8)MEMORY[0x621630](v2, "respondsToSelector:", "userInterfaceIdiom");
+  if ( result )
+  {
+    v4 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+    return MEMORY[0x621634](v4, "userInterfaceIdiom") == UIUserInterfaceIdiomPad;
+  }
+  return result;
+}
+
+------------------------------
+
+10305. +[FluentMobileTrackingManager uploadPurchaseEvent:price:currency:encrypted:]  (Address: 0x408bc0)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager uploadPurchaseEvent:price:currency:encrypted:](
+        id a1,
+        SEL a2,
+        id a3,
+        double a4,
+        id a5,
+        char a6)
+{
+  NSMutableDictionary *v8; // r5
+  NSNumber *v9; // r0
+  NSNumber *v10; // r0
+
+  v8 = MEMORY[0x621AF0](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithCapacity:", 3);
+  MEMORY[0x6213CC](v8, "setObject:forKey:", CFSTR("Purchase"), CFSTR("event"));
+  v9 = MEMORY[0x621554](&OBJC_CLASS___NSNumber, "numberWithBool:", a6);
+  MEMORY[0x6213CC](v8, "setObject:forKey:", v9, CFSTR("encrypted"));
+  if ( a3 )
+    MEMORY[0x6213CC](v8, "setObject:forKey:", a3, CFSTR("username"));
+  v10 = MEMORY[0x621A90](&OBJC_CLASS___NSNumber, "numberWithDouble:", LODWORD(a4), HIDWORD(a4));
+  MEMORY[0x6213CC](v8, "setObject:forKey:", v10, CFSTR("fvalue"));
+  if ( a5 )
+    MEMORY[0x6213CC](v8, "setObject:forKey:", a5, CFSTR("tvalue"));
+  objc_msgSend(a1, "uploadEventInfo:", v8);
+}
+
+------------------------------
+
+10306. +[FluentMobileTrackingManager uploadPurchaseEvent:price:currency:]  (Address: 0x408cb0)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager uploadPurchaseEvent:price:currency:](id a1, SEL a2, id a3, double a4, id a5)
+{
+  objc_msgSend(a1, "uploadPurchaseEvent:price:currency:encrypted:", a3, a4, a5, 0);
+}
+
+------------------------------
+
+10307. +[FluentMobileTrackingManager uploadPurchaseEvent:currency:encrypted:]  (Address: 0x408cec)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager uploadPurchaseEvent:currency:encrypted:](
+        id a1,
+        SEL a2,
+        id a3,
+        id a4,
+        char a5)
+{
+  NSMutableDictionary *v8; // r5
+  NSNumber *v9; // r0
+
+  v8 = MEMORY[0x621AF0](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithCapacity:", 3);
+  MEMORY[0x6213CC](v8, "setObject:forKey:", CFSTR("Purchase"), CFSTR("event"));
+  v9 = MEMORY[0x621554](&OBJC_CLASS___NSNumber, "numberWithBool:", a5);
+  MEMORY[0x6213CC](v8, "setObject:forKey:", v9, CFSTR("encrypted"));
+  if ( a3 )
+    MEMORY[0x6213CC](v8, "setObject:forKey:", a3, CFSTR("username"));
+  if ( a4 )
+    MEMORY[0x6213CC](v8, "setObject:forKey:", a4, CFSTR("tvalue"));
+  objc_msgSend(a1, "uploadEventInfo:", v8);
+}
+
+------------------------------
+
+10308. +[FluentMobileTrackingManager uploadPurchaseEvent:currency:]  (Address: 0x408db0)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager uploadPurchaseEvent:currency:](id a1, SEL a2, id a3, id a4)
+{
+  objc_msgSend(a1, "uploadPurchaseEvent:currency:encrypted:", a3, a4, 0);
+}
+
+------------------------------
+
+10309. +[FluentMobileTrackingManager uploadRegistrationEvent:encrypted:]  (Address: 0x408dd4)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager uploadRegistrationEvent:encrypted:](id a1, SEL a2, id a3, char a4)
+{
+  int v6; // r6
+  NSMutableDictionary *v7; // r5
+  NSNumber *v8; // r0
+
+  v6 = a4;
+  v7 = MEMORY[0x621AF0](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithCapacity:", 3);
+  MEMORY[0x6213CC](v7, "setObject:forKey:", CFSTR("Registration"), CFSTR("event"));
+  v8 = MEMORY[0x621554](&OBJC_CLASS___NSNumber, "numberWithBool:", v6);
+  MEMORY[0x6213CC](v7, "setObject:forKey:", v8, CFSTR("encrypted"));
+  if ( a3 )
+    MEMORY[0x6213CC](v7, "setObject:forKey:", a3, CFSTR("username"));
+  objc_msgSend(a1, "uploadEventInfo:", v7);
+}
+
+------------------------------
+
+10310. +[FluentMobileTrackingManager uploadRegistrationEvent:]  (Address: 0x408e7c)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager uploadRegistrationEvent:](id a1, SEL a2, id a3)
+{
+  objc_msgSend(a1, "uploadRegistrationEvent:encrypted:", a3, 0);
+}
+
+------------------------------
+
+10311. +[FluentMobileTrackingManager uploadAppStartEvent:]  (Address: 0x408e94)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager uploadAppStartEvent:](id a1, SEL a2, char a3)
+{
+  NSNumber *v4; // r0
+  NSDictionary *v5; // r0
+
+  v4 = MEMORY[0x621554](&OBJC_CLASS___NSNumber, "numberWithBool:", a3);
+  v5 = MEMORY[0x621ABC](&OBJC_CLASS___NSDictionary, "dictionaryWithObject:forKey:", v4, CFSTR("encrypted"));
+  objc_msgSend(a1, "uploadEventInfo:", v5);
+}
+
+------------------------------
+
+10312. +[FluentMobileTrackingManager uploadAppStartEvent]  (Address: 0x408ef0)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager uploadAppStartEvent](id a1, SEL a2)
+{
+  objc_msgSend(a1, "uploadAppStartEvent:", 0);
+}
+
+------------------------------
+
+10313. +[FluentMobileTrackingManager uploadLaunchEvent:encrypted:]  (Address: 0x408f08)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager uploadLaunchEvent:encrypted:](id a1, SEL a2, id a3, char a4)
+{
+  NSMutableDictionary *v6; // r4
+
+  v6 = MEMORY[0x621AF0](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithCapacity:", 3, a4);
+  if ( objc_msgSend(a3, "objectForKey:", UIApplicationLaunchOptionsRemoteNotificationKey) )
+    MEMORY[0x6213CC](v6, "setObject:forKey:", CFSTR("NotificationLaunch"), CFSTR("event"));
+  else
+    MEMORY[0x6213CC](v6, "setObject:forKey:", CFSTR("Launch"), CFSTR("event"));
+  objc_msgSend(a1, "uploadEventInfo:", v6);
+}
+
+------------------------------
+
+10314. +[FluentMobileTrackingManager uploadLaunchEvent:]  (Address: 0x408f98)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager uploadLaunchEvent:](id a1, SEL a2, id a3)
+{
+  objc_msgSend(a1, "uploadLaunchEvent:encrypted:", a3, 0);
+}
+
+------------------------------
+
+10315. +[FluentMobileTrackingManager uploadEventInfo:]  (Address: 0x408fb0)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager uploadEventInfo:](id a1, SEL a2, id a3)
+{
+  if ( a3 )
+    objc_msgSend(a1, "performSelectorInBackground:withObject:", "uploadEventInBackground:", a3);
+}
+
+------------------------------
+
+10316. +[FluentMobileTrackingManager recordStartupEvent:withDictionary:]  (Address: 0x408fd4)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager recordStartupEvent:withDictionary:](id a1, SEL a2, id a3, id a4)
+{
+  NSAutoreleasePool *v7; // r0
+  NSAutoreleasePool *v8; // r8
+  NSMutableDictionary *v9; // r0
+  NSMutableDictionary *v10; // r4
+
+  if ( a3 )
+  {
+    v7 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+    v8 = MEMORY[0x6213D8](v7, "init");
+    v9 = MEMORY[0x621AF0](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithCapacity:", 3);
+    v10 = v9;
+    if ( a4 )
+      MEMORY[0x6213CC](v9, "setObject:forKey:", a4, CFSTR("dictionary"));
+    MEMORY[0x6213CC](v10, "setObject:forKey:", a3, CFSTR("event"));
+    objc_msgSend(a1, "performSelectorInBackground:withObject:", "recordStartupEventInBackground:", v10);
+    MEMORY[0x6215D0](v8, "release");
+  }
+}
+
+------------------------------
+
+10317. +[FluentMobileTrackingManager uploadEventInBackground:]  (Address: 0x409090)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager uploadEventInBackground:](id a1, SEL a2, id a3)
+{
+  NSAutoreleasePool *v3; // r0
+  NSUserDefaults *v4; // r0
+  id v5; // r2
+  NSUserDefaults *v6; // r0
+  id v7; // r2
+  id v8; // r2
+  NSUserDefaults *v9; // r0
+  NSUserDefaults *v10; // r0
+  NSAutoreleasePool *v13; // [sp+10h] [bp-B0h]
+  NSMutableDictionary *v14; // [sp+18h] [bp-A8h]
+  __CFString *v15; // [sp+20h] [bp-A0h]
+  NSMutableArray *v16; // [sp+2Ch] [bp-94h]
+
+  v3 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+  v13 = MEMORY[0x6213D8](v3, "init");
+  if ( a3 )
+  {
+    objc_sync_enter(a1);
+    if ( !objc_msgSend(a3, "objectForKey:", CFSTR("event")) )
+    {
+      v14 = MEMORY[0x621AF0](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithCapacity:", 3);
+      v4 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+      v5 = MEMORY[0x621290](v4, "objectForKey:", CFSTR("FluentMobile.dictionary"));
+      if ( !v5 )
+      {
+        objc_sync_exit(a1);
+        return;
+      }
+      MEMORY[0x621D8C](v14, "addEntriesFromDictionary:", v5);
+      MEMORY[0x621D8C](v14, "addEntriesFromDictionary:", a3);
+      a3 = v14;
+    }
+    v15 = EVENTS_LOCK;
+    objc_sync_enter(EVENTS_LOCK);
+    v16 = MEMORY[0x621500](&OBJC_CLASS___NSMutableArray, "arrayWithCapacity:", 3);
+    v6 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+    v7 = MEMORY[0x621290](v6, "objectForKey:", CFSTR("FluentMobile.urls"));
+    if ( v7 )
+      v16 = MEMORY[0x6226FC](&OBJC_CLASS___NSMutableArray, "arrayWithArray:", v7);
+    v8 = objc_msgSend(a1, "buildUrl:", a3);
+    if ( v8 )
+      MEMORY[0x6212D0](v16, "addObject:", v8);
+    v9 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults", v8);
+    MEMORY[0x621474](v9, "setObject:forKey:", v16, CFSTR("FluentMobile.urls"));
+    objc_sync_exit(v15);
+    v10 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+    MEMORY[0x6215DC](v10, "removeObjectForKey:", CFSTR("FluentMobile.dictionary"));
+    objc_sync_exit(a1);
+    objc_msgSend(a1, "uploadEvents");
+    MEMORY[0x6215D0](v13, "release");
+  }
+}
+
+------------------------------
+
+10318. +[FluentMobileTrackingManager recordStartupEventInBackground:]  (Address: 0x409304)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager recordStartupEventInBackground:](id a1, SEL a2, id a3)
+{
+  NSAutoreleasePool *v3; // r0
+  NSUserDefaults *v4; // r0
+  id v5; // r0
+  NSMutableDictionary *v6; // r0
+  NSMutableDictionary *v7; // r0
+  id v8; // r0
+  NSUserDefaults *v9; // r0
+  NSAutoreleasePool *v12; // [sp+Ch] [bp-B4h]
+  id v13; // [sp+18h] [bp-A8h]
+  id v14; // [sp+1Ch] [bp-A4h]
+  NSMutableDictionary *v15; // [sp+30h] [bp-90h]
+
+  if ( a3 )
+  {
+    v3 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+    v12 = MEMORY[0x6213D8](v3, "init");
+    v13 = objc_msgSend(a3, "objectForKey:", CFSTR("event"));
+    if ( v13 )
+    {
+      v14 = objc_msgSend(a3, "objectForKey:", CFSTR("dictionary"));
+      objc_sync_enter(a1);
+      v4 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+      v5 = MEMORY[0x621290](v4, "objectForKey:", CFSTR("FluentMobile.dictionary"));
+      if ( v5 )
+      {
+        v7 = MEMORY[0x621468](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithDictionary:", v5);
+        v15 = v7;
+        if ( v14 )
+          MEMORY[0x621D8C](v7, "addEntriesFromDictionary:", v14);
+      }
+      else
+      {
+        if ( v14 )
+          v6 = MEMORY[0x621468](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithDictionary:", v14);
+        else
+          v6 = MEMORY[0x621AF0](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithCapacity:", 3);
+        v15 = v6;
+      }
+      v8 = MEMORY[0x621384](v15, "objectForKey:", CFSTR("event"));
+      if ( !v8 || !(unsigned __int8)objc_msgSend(v8, "isEqualToString:", CFSTR("NotificationLaunch")) )
+        MEMORY[0x6213CC](v15, "setObject:forKey:", v13, CFSTR("event"));
+      v9 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+      MEMORY[0x621474](v9, "setObject:forKey:", v15, CFSTR("FluentMobile.dictionary"));
+      objc_sync_exit(a1);
+      MEMORY[0x6215D0](v12, "release");
+    }
+  }
+}
+
+------------------------------
+
+10319. +[FluentMobileTrackingManager deviceType]  (Address: 0x40951c)
+伪c代码:
+id __cdecl +[FluentMobileTrackingManager deviceType](id a1, SEL a2)
+{
+  void *v2; // r4
+  NSString *v3; // r5
+  UIDevice *v5; // r0
+  size_t __size[4]; // [sp+4h] [bp-10h] BYREF
+
+  sysctlbyname("hw.machine", 0, __size, 0, 0);
+  v2 = malloc(__size[0]);
+  sysctlbyname("hw.machine", v2, __size, 0, 0);
+  v3 = MEMORY[0x621298](&OBJC_CLASS___NSString, "stringWithCString:encoding:", v2, 4);
+  free(v2);
+  if ( (unsigned __int8)objc_msgSend(CFSTR("i386"), "isEqualToString:", v3) )
+  {
+    if ( +[FluentMobileTrackingManager isIpad](&OBJC_CLASS___FluentMobileTrackingManager, "isIpad") )
+      return CFSTR("iPad Simulator");
+    else
+      return CFSTR("iPhone Simulator");
+  }
+  else if ( (unsigned __int8)objc_msgSend(CFSTR("iPhone1,1"), "isEqualToString:", v3) )
+  {
+    return CFSTR("Edge iPhone");
+  }
+  else if ( (unsigned __int8)objc_msgSend(CFSTR("iPhone1,2"), "isEqualToString:", v3) )
+  {
+    return CFSTR("iPhone 3G");
+  }
+  else if ( (unsigned __int8)objc_msgSend(CFSTR("iPhone2,1"), "isEqualToString:", v3) )
+  {
+    return CFSTR("iPhone 3GS");
+  }
+  else if ( (unsigned __int8)objc_msgSend(CFSTR("iPhone3,1"), "isEqualToString:", v3) )
+  {
+    return CFSTR("iPhone 4");
+  }
+  else if ( (unsigned __int8)objc_msgSend(CFSTR("iPod1,1"), "isEqualToString:", v3) )
+  {
+    return CFSTR("1st Gen iPod touch");
+  }
+  else if ( (unsigned __int8)objc_msgSend(CFSTR("iPod2,1"), "isEqualToString:", v3) )
+  {
+    return CFSTR("2nd Gen iPod touch");
+  }
+  else if ( (unsigned __int8)objc_msgSend(CFSTR("iPod3,1"), "isEqualToString:", v3) )
+  {
+    return CFSTR("3nd Gen iPod touch");
+  }
+  else if ( (unsigned __int8)objc_msgSend(CFSTR("iPad1,1"), "isEqualToString:", v3) )
+  {
+    return CFSTR("iPad");
+  }
+  else
+  {
+    v5 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+    return MEMORY[0x621B38](v5, "model");
+  }
+}
+
+------------------------------
+
+10320. +[FluentMobileTrackingManager appendAdditionalParameters:]  (Address: 0x4096f4)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager appendAdditionalParameters:](id a1, SEL a2, id a3)
+{
+  id DeviceId; // r0
+  id v5; // r0
+  NSBundle *v6; // r0
+  NSDictionary *v7; // r0
+  id v8; // r0
+  NSBundle *v9; // r0
+  NSDictionary *v10; // r0
+  id v11; // r0
+  UIDevice *v12; // r0
+  NSString *v13; // r0
+  UIDevice *v14; // r0
+  NSString *v15; // r0
+  NSLocale *v16; // r0
+  id v17; // r0
+  NSArray *v18; // r0
+  NSArray *v19; // r4
+  id v20; // r3
+  NSTimeZone *v21; // r11
+  NSString *v22; // r0
+  id v23; // r0
+  NSString *v24; // r0
+  NSFileManager *v25; // r0
+  signed __int8 v26; // r0
+
+  DeviceId = GetDeviceId();
+  objc_msgSend(a3, "appendFormat:", CFSTR("&udid=%@"), DeviceId);
+  v5 = +[FluentMobileTrackingManager deviceType](&OBJC_CLASS___FluentMobileTrackingManager, "deviceType");
+  objc_msgSend(a3, "appendFormat:", CFSTR("&device=%@"), v5);
+  v6 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v7 = MEMORY[0x62127C](v6, "infoDictionary");
+  v8 = MEMORY[0x621280](v7, "objectForKey:", CFSTR("CFBundleVersion"));
+  objc_msgSend(a3, "appendFormat:", CFSTR("&app_version=%@"), v8);
+  v9 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v10 = MEMORY[0x62127C](v9, "infoDictionary");
+  v11 = MEMORY[0x621280](v10, "objectForKey:", CFSTR("CFBundleDisplayName"));
+  objc_msgSend(a3, "appendFormat:", CFSTR("&app_name=%@"), v11);
+  v12 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  v13 = MEMORY[0x6225C4](v12, "systemName");
+  objc_msgSend(a3, "appendFormat:", CFSTR("&system_name=%@"), v13);
+  v14 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  v15 = -[GADMAdNetworkConnector credentials](v14, "systemVersion");
+  objc_msgSend(a3, "appendFormat:", CFSTR("&system_version=%@"), v15);
+  v16 = MEMORY[0x621840](&OBJC_CLASS___NSLocale, "currentLocale");
+  v17 = MEMORY[0x6223B0](v16, "objectForKey:", NSLocaleCountryCode);
+  objc_msgSend(a3, "appendFormat:", CFSTR("&country=%@"), v17);
+  v18 = MEMORY[0x622700](&OBJC_CLASS___NSLocale, "preferredLanguages");
+  v19 = v18;
+  if ( v18 && MEMORY[0x621A1C](v18, "count") )
+  {
+    v20 = MEMORY[0x621294](v19, "objectAtIndex:", 0);
+    objc_msgSend(a3, "appendFormat:", CFSTR("&lang=%@"), v20);
+  }
+  else
+  {
+    objc_msgSend(a3, "appendFormat:", CFSTR("&lang=%@"), CFSTR("en"));
+  }
+  v21 = MEMORY[0x622704](&OBJC_CLASS___NSTimeZone, "defaultTimeZone");
+  v22 = MEMORY[0x621854](v21, "name");
+  objc_msgSend(a3, "appendFormat:", CFSTR("&timezone=%@"), v22);
+  v23 = MEMORY[0x6225A0](v21, "secondsFromGMT");
+  v24 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v23);
+  objc_msgSend(a3, "appendFormat:", CFSTR("&gmtoffset=%@"), v24);
+  v25 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  v26 = MEMORY[0x621310](v25, "fileExistsAtPath:", CFSTR("/private/var/lib/apt"));
+  objc_msgSend(a3, "appendFormat:", CFSTR("&s9=%d"), v26);
+}
+
+------------------------------
+
+10321. +[FluentMobileTrackingManager performUpload:]  (Address: 0x4099ac)
+伪c代码:
+char __cdecl +[FluentMobileTrackingManager performUpload:](id a1, SEL a2, id a3)
+{
+  NSURL *v4; // r0
+  NSMutableURLRequest *v5; // r4
+  int v7; // [sp+4h] [bp-14h] BYREF
+  id v8[4]; // [sp+8h] [bp-10h] BYREF
+
+  v4 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:");
+  v5 = MEMORY[0x621A30](&OBJC_CLASS___NSMutableURLRequest, "requestWithURL:", v4);
+  MEMORY[0x62270C](v5, "setTimeoutInterval:", 0, 1076756480);
+  v8[0] = 0;
+  v7 = 0;
+  MEMORY[0x622708](&OBJC_CLASS___NSURLConnection, "sendSynchronousRequest:returningResponse:error:", v5, v8, &v7);
+  if ( v7 || objc_msgSend(v8[0], "statusCode") != (id)200 )
+  {
+    NSLog(&cfstr_FailedToUpload.isa, a3);
+    return 0;
+  }
+  else
+  {
+    NSLog(&cfstr_SuccessfullyUp.isa, a3);
+    return 1;
+  }
+}
+
+------------------------------
+
+10322. +[FluentMobileTrackingManager uploadEvents]  (Address: 0x409a68)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager uploadEvents](id a1, SEL a2)
+{
+  NSUserDefaults *v2; // r0
+  id v3; // r0
+  id v4; // r0
+  NSUserDefaults *v5; // r0
+  __CFString *v8; // [sp+Ch] [bp-12Ch]
+  NSMutableArray *obj; // [sp+24h] [bp-114h]
+  NSMutableArray *v10; // [sp+28h] [bp-110h]
+  int v11; // [sp+3Ch] [bp-FCh]
+  id v12; // [sp+40h] [bp-F8h]
+  int v13; // [sp+44h] [bp-F4h]
+  int v14; // [sp+48h] [bp-F0h]
+  _BYTE v15[64]; // [sp+80h] [bp-B8h] BYREF
+  int v16; // [sp+C0h] [bp-78h] BYREF
+  int v17; // [sp+C4h] [bp-74h]
+  int *v18; // [sp+C8h] [bp-70h]
+  int v19; // [sp+CCh] [bp-6Ch]
+  int v20; // [sp+D0h] [bp-68h]
+  int v21; // [sp+D4h] [bp-64h]
+  int v22; // [sp+D8h] [bp-60h]
+  int v23; // [sp+DCh] [bp-5Ch]
+
+  v8 = EVENTS_LOCK;
+  objc_sync_enter(EVENTS_LOCK);
+  v2 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+  v3 = MEMORY[0x621290](v2, "objectForKey:");
+  obj = MEMORY[0x6226FC](&OBJC_CLASS___NSMutableArray, "arrayWithArray:", v3);
+  v10 = MEMORY[0x6226FC](&OBJC_CLASS___NSMutableArray, "arrayWithArray:", obj);
+  if ( obj )
+  {
+    v16 = 0;
+    v17 = 0;
+    v18 = 0;
+    v19 = 0;
+    v20 = 0;
+    v21 = 0;
+    v22 = 0;
+    v23 = 0;
+    v4 = MEMORY[0x6214F4](obj, "countByEnumeratingWithState:objects:count:", &v16, v15, 16);
+    if ( v4 )
+    {
+      v12 = v4;
+      v13 = *v18;
+      do
+      {
+        v14 = 0;
+        do
+        {
+          if ( *v18 != v13 )
+            objc_enumerationMutation(obj);
+          v11 = *(_DWORD *)(v17 + 4 * v14);
+          if ( (unsigned __int8)objc_msgSend(a1, "performUpload:", v11) )
+          {
+            MEMORY[0x621808](v10, "removeObject:", v11);
+            v5 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+            MEMORY[0x621474](v5, "setObject:forKey:", v10, CFSTR("FluentMobile.urls"));
+          }
+        }
+        while ( (unsigned int)v12 > ++v14 );
+        v12 = MEMORY[0x6214F4](obj, "countByEnumeratingWithState:objects:count:", &v16, v15, 16);
+      }
+      while ( v12 );
+    }
+  }
+  objc_sync_exit(v8);
+}
+
+------------------------------
+
+10323. +[FluentMobileTrackingManager appendDictionaryParameters:toUrl:]  (Address: 0x409c3c)
+伪c代码:
+void __cdecl +[FluentMobileTrackingManager appendDictionaryParameters:toUrl:](id a1, SEL a2, id a3, id a4)
+{
+  NSArray *v4; // r11
+  id v5; // r0
+  _DWORD *v6; // r3
+  id v7; // r6
+  int v8; // r10
+  int v9; // r5
+  int v10; // r4
+  id v11; // r0
+  _BYTE v14[64]; // [sp+1Ch] [bp-78h] BYREF
+  int v15; // [sp+5Ch] [bp-38h] BYREF
+  int v16; // [sp+60h] [bp-34h]
+  _DWORD *v17; // [sp+64h] [bp-30h]
+  int v18; // [sp+68h] [bp-2Ch]
+  int v19; // [sp+6Ch] [bp-28h]
+  int v20; // [sp+70h] [bp-24h]
+  int v21; // [sp+74h] [bp-20h]
+  int v22; // [sp+78h] [bp-1Ch]
+
+  v15 = 0;
+  v16 = 0;
+  v17 = 0;
+  v18 = 0;
+  v19 = 0;
+  v20 = 0;
+  v21 = 0;
+  v22 = 0;
+  v4 = MEMORY[0x621B10](
+         &OBJC_CLASS___NSArray,
+         "arrayWithObjects:",
+         CFSTR("username"),
+         CFSTR("tvalue"),
+         CFSTR("fvalue"),
+         CFSTR("ivalue"),
+         0);
+  v5 = MEMORY[0x621650](v4, "countByEnumeratingWithState:objects:count:", &v15, v14, 16);
+  if ( v5 )
+  {
+    v6 = v17;
+    v7 = v5;
+    v8 = *v17;
+    while ( 1 )
+    {
+      v9 = 0;
+      while ( 1 )
+      {
+        if ( *v6 != v8 )
+          objc_enumerationMutation(v4);
+        v10 = *(_DWORD *)(v16 + 4 * v9);
+        v11 = objc_msgSend(a3, "objectForKey:", v10);
+        if ( v11 )
+          objc_msgSend(a4, "appendFormat:", CFSTR("&%@=%@"), v10, v11);
+        if ( (unsigned int)v7 <= ++v9 )
+          break;
+        v6 = v17;
+      }
+      v7 = MEMORY[0x621650](v4, "countByEnumeratingWithState:objects:count:", &v15, v14, 16);
+      if ( !v7 )
+        break;
+      v6 = v17;
+    }
+  }
+}
+
+------------------------------
+

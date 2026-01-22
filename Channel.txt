@@ -1,0 +1,55 @@
+
+10866. __ZN4Sexy21NetworkServiceManager7ChannelC1ERKS1_  (Address: 0x43f1d8)
+伪c代码:
+void __fastcall Sexy::NetworkServiceManager::Channel::Channel(_DWORD *a1, int *a2)
+{
+  __int64 v2; // r0
+  __int64 i; // r0
+  int v4; // r2
+  int v5; // r3
+  int v6; // r12
+  int v7; // lr
+  int v8; // r4
+  int v9; // [sp+0h] [bp-A8h]
+  int v10; // [sp+4h] [bp-A4h]
+  _DWORD *v13; // [sp+10h] [bp-98h]
+
+  v10 = a2[1];
+  v9 = *a2;
+  v13 = 0;
+  *a1 = 0;
+  a1[1] = 0;
+  a1[2] = 0;
+  if ( v10 != v9 )
+  {
+    if ( (unsigned int)((v10 - v9) / 28) >= 0x924924A )
+      std::__throw_bad_alloc();
+    LODWORD(v2) = operator new(v10 - v9);
+    *a1 = v2;
+    HIDWORD(v2) = v2 + 28 * ((v10 - v9) / 28);
+    *(_QWORD *)(a1 + 1) = v2;
+    v13 = (_DWORD *)v2;
+  }
+  for ( i = *(_QWORD *)a2; HIDWORD(i) != (_DWORD)i; v13 += 7 )
+  {
+    if ( v13 )
+    {
+      v4 = *(_DWORD *)i;
+      v5 = *(_DWORD *)(i + 4);
+      v6 = *(_DWORD *)(i + 8);
+      v7 = *(_DWORD *)(i + 12);
+      v8 = *(_DWORD *)(i + 16);
+      v13[5] = *(_DWORD *)(i + 20);
+      v13[4] = v8;
+      *v13 = v4;
+      v13[1] = v5;
+      v13[2] = v6;
+      v13[3] = v7;
+      v13[6] = *(_DWORD *)(i + 24);
+    }
+    LODWORD(i) = i + 28;
+  }
+  a1[1] = v13;
+  std::vector<Sexy::NetworkServiceManager::Slot>::vector(a1 + 4, a2 + 4);
+}
+

@@ -1,0 +1,136 @@
+
+7146. __ZN22BaseReadIntoBufferTask23CanExecuteOffMainThreadEv  (Address: 0x2cf524)
+伪c代码:
+int __fastcall BaseReadIntoBufferTask::CanExecuteOffMainThread(BaseReadIntoBufferTask *this)
+{
+  return 1;
+}
+
+
+7147. __ZN22BaseReadIntoBufferTask7ExecuteEv  (Address: 0x2cf52c)
+伪c代码:
+int __fastcall BaseReadIntoBufferTask::Execute(BaseReadIntoBufferTask *this)
+{
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 9) + 16))(*((_DWORD *)this + 9));
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 8) + 16))(*((_DWORD *)this + 8));
+  *((_DWORD *)this + 6) = 0;
+  (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD))(**((_DWORD **)this + 10) + 40))(
+    *((_DWORD *)this + 10),
+    *(_DWORD *)(*((_DWORD *)this + 9) + 16),
+    *((_DWORD *)this + 7));
+  return 1;
+}
+
+
+7148. __ZN22BaseReadIntoBufferTask6UpdateEv  (Address: 0x2cf584)
+伪c代码:
+int __fastcall BaseReadIntoBufferTask::Update(int this)
+{
+  int v1; // r4
+
+  if ( !*(_DWORD *)(this + 24) )
+  {
+    v1 = this;
+    this = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(this + 40) + 44))(*(_DWORD *)(this + 40));
+    if ( this )
+    {
+      if ( this != 2 )
+        return this;
+      this = -1;
+    }
+    else
+    {
+      this = 1;
+    }
+    *(_DWORD *)(v1 + 24) = this;
+  }
+  return this;
+}
+
+
+7149. __ZN22BaseReadIntoBufferTask6FinishEv  (Address: 0x2cf5d0)
+伪c代码:
+int __fastcall BaseReadIntoBufferTask::Finish(BaseReadIntoBufferTask *this)
+{
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 9) + 20))(*((_DWORD *)this + 9));
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 8) + 20))(*((_DWORD *)this + 8));
+  return 1;
+}
+
+
+7150. __ZN22BaseReadIntoBufferTask12GetOutBufferEv  (Address: 0x2cf604)
+伪c代码:
+int __fastcall BaseReadIntoBufferTask::GetOutBuffer(BaseReadIntoBufferTask *this)
+{
+  return *((_DWORD *)this + 9);
+}
+
+
+7151. __ZN22BaseReadIntoBufferTask15GetNumBytesReadEv  (Address: 0x2cf60c)
+伪c代码:
+int __fastcall BaseReadIntoBufferTask::GetNumBytesRead(BaseReadIntoBufferTask *this)
+{
+  return *((_DWORD *)this + 7);
+}
+
+
+7171. __ZN22BaseReadIntoBufferTask10CanExecuteEv  (Address: 0x2cf918)
+伪c代码:
+int __fastcall BaseReadIntoBufferTask::CanExecute(BaseReadIntoBufferTask *this)
+{
+  int v2; // r5
+  int v3; // r6
+  _DWORD *i; // r8
+  int v5; // r10
+
+  v2 = 0;
+  if ( !(*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 8) + 12))(*((_DWORD *)this + 8)) )
+  {
+    v3 = *((_DWORD *)this + 3);
+    for ( i = *(_DWORD **)(v3 + 244); ; ++i )
+    {
+      v2 = 0;
+      v5 = 0;
+      if ( i == *(_DWORD **)(v3 + 248) )
+        break;
+      v5 = *i;
+      if ( !(*(int (__fastcall **)(_DWORD))(*(_DWORD *)*i + 12))(*i) )
+        break;
+    }
+    *((_DWORD *)this + 9) = v5;
+    if ( v5 )
+      return 1;
+  }
+  return v2;
+}
+
+
+7183. __ZN22BaseReadIntoBufferTaskD1Ev  (Address: 0x2cfc70)
+伪c代码:
+void __fastcall BaseReadIntoBufferTask::~BaseReadIntoBufferTask(BaseReadIntoBufferTask *this)
+{
+  *(_DWORD *)this = off_532C18;
+}
+
+
+7184. __ZN22BaseReadIntoBufferTaskD0Ev  (Address: 0x2cfc88)
+伪c代码:
+void __fastcall BaseReadIntoBufferTask::~BaseReadIntoBufferTask(BaseReadIntoBufferTask *this)
+{
+  *(_DWORD *)this = off_532C18;
+  Sexy::SimpleMemPool::ReturnMemory((Sexy::SimpleMemPool *)&BaseReadIntoBufferTask::msPool, (unsigned __int8 *)this);
+}
+
+
+7189. __GLOBAL__I__ZN22BaseReadIntoBufferTask6msPoolE  (Address: 0x2d0048)
+伪c代码:
+int `global constructor keyed to'BaseReadIntoBufferTask::msPool()
+{
+  Sexy::SimpleMemPool::SimpleMemPool((Sexy::SimpleMemPool *)&BaseReadIntoBufferTask::msPool, 0x2Cu, 0xCu);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_0_77, 0, (void *)&_mh_execute_header);
+  Sexy::SimpleMemPool::SimpleMemPool((Sexy::SimpleMemPool *)&BaseReadWithoutBufferTask::msPool, 0x2Cu, 0xCu);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_1_78, 0, (void *)&_mh_execute_header);
+  Sexy::SimpleMemPool::SimpleMemPool((Sexy::SimpleMemPool *)&BaseDecompressionTask::msPool, 0x34u, 0x18u);
+  return __cxa_atexit((void (__fastcall *)(void *))__tcf_2_76, 0, (void *)&_mh_execute_header);
+}
+

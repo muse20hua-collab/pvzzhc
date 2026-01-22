@@ -1,0 +1,386 @@
+5653. -[GADDelegateManager didYouNilOutYourDelegate:selector:]  (Address: 0x255a9c)
+伪c代码:
+char __cdecl -[GADDelegateManager didYouNilOutYourDelegate:selector:](GADDelegateManager *self, SEL a2, id a3, SEL a4)
+{
+  id v6; // r0
+
+  v6 = objc_msgSend(a3, "retain");
+  objc_msgSend(v6, "autorelease");
+  return (unsigned __int8)objc_msgSend(a3, "respondsToSelector:", a4);
+}
+
+------------------------------
+
+5654. -[GADDelegateManager didReceiveAd]  (Address: 0x255adc)
+伪c代码:
+void __cdecl -[GADDelegateManager didReceiveAd](GADDelegateManager *self, SEL a2)
+{
+  NSThread *v3; // r5
+  GADDelegateManager *v4; // r0
+
+  v3 = MEMORY[0x621E50](&OBJC_CLASS___NSThread, "currentThread");
+  if ( v3 == MEMORY[0x621E64](&OBJC_CLASS___NSThread, "mainThread") )
+  {
+    v4 = MEMORY[0x621E54](self, "retain");
+    MEMORY[0x621E68](v4, "autorelease");
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->bannerDelegate_,
+           "adViewDidReceiveAd:") )
+    {
+      MEMORY[0x621E58](self->bannerDelegate_, "adViewDidReceiveAd:", self->adView_);
+    }
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->sdkInterstitialDelegate_,
+           "interstitialDidReceiveAd:") )
+    {
+      MEMORY[0x621E5C](self->sdkInterstitialDelegate_, "interstitialDidReceiveAd:", self->interstitial_);
+    }
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->interstitialDelegate_,
+           "interstitialDidReceiveAd:") )
+    {
+      MEMORY[0x621E5C](self->interstitialDelegate_, "interstitialDidReceiveAd:", self->interstitial_);
+    }
+  }
+  else
+  {
+    MEMORY[0x621E60](self, "performSelectorOnMainThread:withObject:waitUntilDone:", "didReceiveAd", 0, 1);
+  }
+}
+
+------------------------------
+
+5655. -[GADDelegateManager didFailToReceiveAdWithError:]  (Address: 0x255c40)
+伪c代码:
+void __cdecl -[GADDelegateManager didFailToReceiveAdWithError:](GADDelegateManager *self, SEL a2, id a3)
+{
+  NSThread *v5; // r4
+  GADDelegateManager *v6; // r0
+
+  v5 = MEMORY[0x621E50](&OBJC_CLASS___NSThread, "currentThread");
+  if ( v5 == MEMORY[0x621E64](&OBJC_CLASS___NSThread, "mainThread") )
+  {
+    v6 = MEMORY[0x621E54](self, "retain");
+    MEMORY[0x621E68](v6, "autorelease");
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->bannerDelegate_,
+           "adView:didFailToReceiveAdWithError:") )
+    {
+      MEMORY[0x621E6C](self->bannerDelegate_, "adView:didFailToReceiveAdWithError:", self->adView_, a3);
+    }
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->sdkInterstitialDelegate_,
+           "interstitial:didFailToReceiveAdWithError:") )
+    {
+      MEMORY[0x621E70](
+        self->sdkInterstitialDelegate_,
+        "interstitial:didFailToReceiveAdWithError:",
+        self->interstitial_,
+        a3);
+    }
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->interstitialDelegate_,
+           "interstitial:didFailToReceiveAdWithError:") )
+    {
+      MEMORY[0x621E70](
+        self->interstitialDelegate_,
+        "interstitial:didFailToReceiveAdWithError:",
+        self->interstitial_,
+        a3);
+    }
+  }
+  else
+  {
+    MEMORY[0x621E60](
+      self,
+      "performSelectorOnMainThread:withObject:waitUntilDone:",
+      "didFailToReceiveAdWithError:",
+      a3,
+      1);
+  }
+}
+
+------------------------------
+
+5656. -[GADDelegateManager willPresentScreen]  (Address: 0x255da4)
+伪c代码:
+void __cdecl -[GADDelegateManager willPresentScreen](GADDelegateManager *self, SEL a2)
+{
+  NSThread *v3; // r5
+  GADDelegateManager *v4; // r0
+
+  v3 = MEMORY[0x621E50](&OBJC_CLASS___NSThread, "currentThread");
+  if ( v3 == MEMORY[0x621E64](&OBJC_CLASS___NSThread, "mainThread") )
+  {
+    v4 = MEMORY[0x621E54](self, "retain");
+    MEMORY[0x621E68](v4, "autorelease");
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->bannerDelegate_,
+           "adViewWillPresentScreen:") )
+    {
+      MEMORY[0x621E74](self->bannerDelegate_, "adViewWillPresentScreen:", self->adView_);
+    }
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->sdkInterstitialDelegate_,
+           "interstitialWillPresentScreen:") )
+    {
+      MEMORY[0x621E78](self->sdkInterstitialDelegate_, "interstitialWillPresentScreen:", self->interstitial_);
+    }
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->interstitialDelegate_,
+           "interstitialWillPresentScreen:") )
+    {
+      MEMORY[0x621E78](self->interstitialDelegate_, "interstitialWillPresentScreen:", self->interstitial_);
+    }
+  }
+  else
+  {
+    MEMORY[0x621E60](self, "performSelectorOnMainThread:withObject:waitUntilDone:", "willPresentScreen", 0, 1);
+  }
+}
+
+------------------------------
+
+5657. -[GADDelegateManager willDismissScreen]  (Address: 0x255f08)
+伪c代码:
+void __cdecl -[GADDelegateManager willDismissScreen](GADDelegateManager *self, SEL a2)
+{
+  NSThread *v3; // r5
+  GADDelegateManager *v4; // r0
+
+  v3 = MEMORY[0x621E50](&OBJC_CLASS___NSThread, "currentThread");
+  if ( v3 == MEMORY[0x621E64](&OBJC_CLASS___NSThread, "mainThread") )
+  {
+    v4 = MEMORY[0x621E54](self, "retain");
+    MEMORY[0x621E68](v4, "autorelease");
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->bannerDelegate_,
+           "adViewWillDismissScreen:") )
+    {
+      MEMORY[0x621E7C](self->bannerDelegate_, "adViewWillDismissScreen:", self->adView_);
+    }
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->sdkInterstitialDelegate_,
+           "interstitialWillDismissScreen:") )
+    {
+      MEMORY[0x621E80](self->sdkInterstitialDelegate_, "interstitialWillDismissScreen:", self->interstitial_);
+    }
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->interstitialDelegate_,
+           "interstitialWillDismissScreen:") )
+    {
+      MEMORY[0x621E80](self->interstitialDelegate_, "interstitialWillDismissScreen:", self->interstitial_);
+    }
+  }
+  else
+  {
+    MEMORY[0x621E60](self, "performSelectorOnMainThread:withObject:waitUntilDone:", "willDismissScreen", 0, 1);
+  }
+}
+
+------------------------------
+
+5658. -[GADDelegateManager didDismissScreen]  (Address: 0x25606c)
+伪c代码:
+void __cdecl -[GADDelegateManager didDismissScreen](GADDelegateManager *self, SEL a2)
+{
+  NSThread *v3; // r5
+  GADDelegateManager *v4; // r0
+
+  v3 = MEMORY[0x621E50](&OBJC_CLASS___NSThread, "currentThread");
+  if ( v3 == MEMORY[0x621E64](&OBJC_CLASS___NSThread, "mainThread") )
+  {
+    v4 = MEMORY[0x621E54](self, "retain");
+    MEMORY[0x621E68](v4, "autorelease");
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->bannerDelegate_,
+           "adViewDidDismissScreen:") )
+    {
+      MEMORY[0x621E84](self->bannerDelegate_, "adViewDidDismissScreen:", self->adView_);
+    }
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->sdkInterstitialDelegate_,
+           "interstitialDidDismissScreen:") )
+    {
+      MEMORY[0x621E88](self->sdkInterstitialDelegate_, "interstitialDidDismissScreen:", self->interstitial_);
+    }
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->interstitialDelegate_,
+           "interstitialDidDismissScreen:") )
+    {
+      MEMORY[0x621E88](self->interstitialDelegate_, "interstitialDidDismissScreen:", self->interstitial_);
+    }
+  }
+  else
+  {
+    MEMORY[0x621E60](self, "performSelectorOnMainThread:withObject:waitUntilDone:", "didDismissScreen", 0, 1);
+  }
+}
+
+------------------------------
+
+5659. -[GADDelegateManager willLeaveApplication]  (Address: 0x2561d0)
+伪c代码:
+void __cdecl -[GADDelegateManager willLeaveApplication](GADDelegateManager *self, SEL a2)
+{
+  NSThread *v3; // r5
+  GADDelegateManager *v4; // r0
+
+  v3 = MEMORY[0x621E50](&OBJC_CLASS___NSThread, "currentThread");
+  if ( v3 == MEMORY[0x621E64](&OBJC_CLASS___NSThread, "mainThread") )
+  {
+    v4 = MEMORY[0x621E54](self, "retain");
+    MEMORY[0x621E68](v4, "autorelease");
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->bannerDelegate_,
+           "adViewWillLeaveApplication:") )
+    {
+      MEMORY[0x621E8C](self->bannerDelegate_, "adViewWillLeaveApplication:", self->adView_);
+    }
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->sdkInterstitialDelegate_,
+           "interstitialWillLeaveApplication:") )
+    {
+      MEMORY[0x621E90](self->sdkInterstitialDelegate_, "interstitialWillLeaveApplication:", self->interstitial_);
+    }
+    if ( -[GADDelegateManager didYouNilOutYourDelegate:selector:](
+           self,
+           "didYouNilOutYourDelegate:selector:",
+           self->interstitialDelegate_,
+           "interstitialWillLeaveApplication:") )
+    {
+      MEMORY[0x621E90](self->interstitialDelegate_, "interstitialWillLeaveApplication:", self->interstitial_);
+    }
+  }
+  else
+  {
+    MEMORY[0x621E60](self, "performSelectorOnMainThread:withObject:waitUntilDone:", "willLeaveApplication", 0, 1);
+  }
+}
+
+------------------------------
+
+5660. -[GADDelegateManager bannerDelegate]  (Address: 0x256334)
+伪c代码:
+GADBannerViewDelegate *__cdecl -[GADDelegateManager bannerDelegate](GADDelegateManager *self, SEL a2)
+{
+  return self->bannerDelegate_;
+}
+
+------------------------------
+
+5661. -[GADDelegateManager setBannerDelegate:]  (Address: 0x256344)
+伪c代码:
+void __cdecl -[GADDelegateManager setBannerDelegate:](GADDelegateManager *self, SEL a2, id a3)
+{
+  self->bannerDelegate_ = (GADBannerViewDelegate *)a3;
+}
+
+------------------------------
+
+5662. -[GADDelegateManager adView]  (Address: 0x256354)
+伪c代码:
+GADBannerView *__cdecl -[GADDelegateManager adView](GADDelegateManager *self, SEL a2)
+{
+  return self->adView_;
+}
+
+------------------------------
+
+5663. -[GADDelegateManager setAdView:]  (Address: 0x256364)
+伪c代码:
+void __cdecl -[GADDelegateManager setAdView:](GADDelegateManager *self, SEL a2, id a3)
+{
+  self->adView_ = (GADBannerView *)a3;
+}
+
+------------------------------
+
+5664. -[GADDelegateManager interstitialDelegate]  (Address: 0x256374)
+伪c代码:
+GADInterstitialDelegate *__cdecl -[GADDelegateManager interstitialDelegate](GADDelegateManager *self, SEL a2)
+{
+  return self->interstitialDelegate_;
+}
+
+------------------------------
+
+5665. -[GADDelegateManager setInterstitialDelegate:]  (Address: 0x256384)
+伪c代码:
+void __cdecl -[GADDelegateManager setInterstitialDelegate:](GADDelegateManager *self, SEL a2, id a3)
+{
+  self->interstitialDelegate_ = (GADInterstitialDelegate *)a3;
+}
+
+------------------------------
+
+5666. -[GADDelegateManager interstitial]  (Address: 0x256394)
+伪c代码:
+GADInterstitial *__cdecl -[GADDelegateManager interstitial](GADDelegateManager *self, SEL a2)
+{
+  return self->interstitial_;
+}
+
+------------------------------
+
+5667. -[GADDelegateManager setInterstitial:]  (Address: 0x2563a4)
+伪c代码:
+void __cdecl -[GADDelegateManager setInterstitial:](GADDelegateManager *self, SEL a2, id a3)
+{
+  self->interstitial_ = (GADInterstitial *)a3;
+}
+
+------------------------------
+
+5668. -[GADDelegateManager sdkInterstitialDelegate]  (Address: 0x2563b4)
+伪c代码:
+GADInterstitialDelegate *__cdecl -[GADDelegateManager sdkInterstitialDelegate](GADDelegateManager *self, SEL a2)
+{
+  return self->sdkInterstitialDelegate_;
+}
+
+------------------------------
+
+5669. -[GADDelegateManager setSdkInterstitialDelegate:]  (Address: 0x2563c4)
+伪c代码:
+void __cdecl -[GADDelegateManager setSdkInterstitialDelegate:](GADDelegateManager *self, SEL a2, id a3)
+{
+  self->sdkInterstitialDelegate_ = (GADInterstitialDelegate *)a3;
+}
+
+------------------------------
+

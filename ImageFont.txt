@@ -1,0 +1,3643 @@
+
+7802. __ZN4Sexy9ImageFont9CharWidthEw  (Address: 0x311c58)
+伪c代码:
+int __fastcall Sexy::ImageFont::CharWidth(int a1, int a2)
+{
+  return (*(int (__fastcall **)(int, int, _DWORD))(*(_DWORD *)a1 + 44))(a1, a2, 0);
+}
+
+
+7803. __ZN4Sexy9ImageFont10DrawStringEPNS_8GraphicsEiiRKSbIwSt11char_traitsIwESaIwEERKNS_5ColorERKNS_5TRectIiEE  (Address: 0x311c74)
+伪c代码:
+int __fastcall Sexy::ImageFont::DrawString(int a1)
+{
+  return (*(int (__fastcall **)(int))(*(_DWORD *)a1 + 60))(a1);
+}
+
+
+7804. __ZN4Sexy9ImageFont12SetPointSizeEi  (Address: 0x311cb4)
+伪c代码:
+int __fastcall Sexy::ImageFont::SetPointSize(int this, int a2)
+{
+  *(_DWORD *)(this + 24) = a2;
+  *(_BYTE *)(this + 41) = 0;
+  return this;
+}
+
+
+7805. __ZN4Sexy9ImageFont8SetScaleEd  (Address: 0x311cc4)
+伪c代码:
+int __fastcall Sexy::ImageFont::SetScale(int this, double a2)
+{
+  *(double *)(this + 52) = a2;
+  *(_BYTE *)(this + 41) = 0;
+  return this;
+}
+
+
+7806. __ZN4Sexy9ImageFont12GetPointSizeEv  (Address: 0x311cd8)
+伪c代码:
+int __fastcall Sexy::ImageFont::GetPointSize(Sexy::ImageFont *this)
+{
+  return *((_DWORD *)this + 6);
+}
+
+
+7807. __ZN4Sexy9ImageFont19GetDefaultPointSizeEv  (Address: 0x311ce0)
+伪c代码:
+int __fastcall Sexy::ImageFont::GetDefaultPointSize(Sexy::ImageFont *this)
+{
+  return *(_DWORD *)(*((_DWORD *)this + 5) + 84);
+}
+
+
+7808. __ZN4Sexy9ImageFont7PrepareEv  (Address: 0x311cec)
+伪c代码:
+int __fastcall Sexy::ImageFont::Prepare(int this)
+{
+  int v1; // r4
+
+  if ( !*(_BYTE *)(this + 41) )
+  {
+    v1 = this;
+    (*(void (__fastcall **)(int))(*(_DWORD *)this + 56))(this);
+    this = 1;
+    *(_BYTE *)(v1 + 41) = 1;
+  }
+  return this;
+}
+
+
+7809. __ZN4Sexy9ImageFont11StringWidthERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x311d1c)
+伪c代码:
+int __fastcall Sexy::ImageFont::StringWidth(int a1, int a2)
+{
+  int v4; // r6
+  int v5; // r8
+  int v6; // r10
+  _DWORD *v7; // r0
+  int v8; // r2
+
+  v4 = 0;
+  if ( std::wstring::length(a2) >= 1 )
+  {
+    v5 = 0;
+    v6 = 0;
+    v4 = 0;
+    do
+    {
+      v7 = (_DWORD *)std::wstring::operator[](a2, v5++);
+      v8 = v6;
+      v6 = *v7;
+      v4 += (*(int (__fastcall **)(int, _DWORD, int))(*(_DWORD *)a1 + 44))(a1, *v7, v8);
+    }
+    while ( std::wstring::length(a2) > v5 );
+  }
+  return v4;
+}
+
+
+7810. __ZN4Sexy9ImageFont13GetMappedCharEw  (Address: 0x311da0)
+伪c代码:
+int __fastcall Sexy::ImageFont::GetMappedChar(int a1, int a2)
+{
+  int v2; // r0
+  _DWORD *v3; // r2
+  _DWORD *v4; // r3
+  int result; // r0
+  _DWORD *v6; // r1
+  _DWORD *v7; // r12
+
+  v2 = *(_DWORD *)(a1 + 20);
+  v3 = (_DWORD *)(v2 + 92);
+  v4 = (_DWORD *)(v2 + 96);
+  result = a2;
+  v6 = v3;
+  while ( 1 )
+  {
+    v7 = (_DWORD *)*v4;
+    if ( !*v4 )
+      break;
+    if ( v7[4] >= result )
+    {
+      v6 = (_DWORD *)*v4;
+      v4 = v7 + 2;
+    }
+    else
+    {
+      v4 = v7 + 3;
+    }
+  }
+  if ( v6 != v3 && v6[4] <= result && v6 != v3 )
+    return v6[5];
+  return result;
+}
+
+
+7811. __ZN4Sexy9ImageFont6HasTagERKSs  (Address: 0x311df8)
+伪c代码:
+bool __fastcall Sexy::ImageFont::HasTag(Sexy::ImageFont *this, const std::string *a2)
+{
+  return std::__find<__gnu_cxx::__normal_iterator<std::string *,std::vector<std::string>>,std::string>(
+           *((std::string **)this + 7),
+           *((_DWORD *)this + 8),
+           a2) != *((_DWORD *)this + 8);
+}
+
+
+7813. __ZN4Sexy9ImageFont14SerializeWriteEPvi  (Address: 0x311e40)
+伪c代码:
+int __fastcall Sexy::ImageFont::SerializeWrite(Sexy::ImageFont *this, void *a2, __int64 a3)
+{
+  _DWORD *v3; // r0
+  int v4; // r3
+  _DWORD *v5; // r4
+  int v6; // r5
+  int v7; // r0
+  int v8; // r2
+  int v9; // r1
+  int v10; // r5
+  int v11; // r8
+  int v12; // r10
+  int i; // r11
+  int v14; // r1
+  int v15; // r0
+  int v16; // r8
+  int v17; // r10
+  int j; // r11
+  int v19; // r5
+  int v20; // r8
+  int v21; // r0
+  int v22; // r5
+  int v23; // r0
+  int v24; // r5
+  int v25; // r6
+  int v26; // r8
+  int v27; // r0
+  int v28; // r3
+  int v29; // r3
+  int v30; // r3
+  int v31; // r3
+  int v32; // r3
+  int v33; // r3
+  int v34; // r3
+  int v35; // r1
+  _Rb_tree_node_base *v36; // r5
+  int v37; // r3
+  _Rb_tree_node_base *v38; // r0
+  _DWORD *v39; // r0
+  _DWORD *v40; // r1
+  _DWORD *v41; // t1
+  char *v42; // r2
+  const std::string *v43; // r2
+  int v44; // r0
+  void **k; // r5
+  int v46; // r8
+  int v47; // r10
+  int v48; // r3
+  const std::string *v49; // r2
+  int v50; // r3
+  int v51; // r8
+  int v52; // r10
+  const std::string *v53; // r2
+  int v54; // r3
+  int v55; // r3
+  int v56; // r3
+  int v57; // r8
+  int v58; // r10
+  int v59; // r11
+  int v60; // r3
+  int v61; // r3
+  int v62; // r3
+  int v63; // r3
+  int v64; // r3
+  int v65; // r3
+  int v66; // r3
+  const std::string *v67; // r2
+  int v68; // r3
+  int v69; // r3
+  int v70; // r3
+  int v71; // r3
+  int v72; // r3
+  int v73; // r3
+  int v74; // r3
+  int v75; // r3
+  int v76; // r3
+  int v77; // r3
+  int v78; // r3
+  int v79; // r3
+  const std::string *v80; // r2
+  int v81; // r3
+  int v82; // r3
+  const std::string *v83; // r2
+  int v84; // r3
+  int v85; // r5
+  int m; // r8
+  int v87; // r3
+  int v88; // r3
+  int v91; // [sp+8h] [bp-C0h]
+  void *v93; // [sp+10h] [bp-B8h] BYREF
+  void *v94; // [sp+14h] [bp-B4h] BYREF
+  void *v95; // [sp+18h] [bp-B0h] BYREF
+  void *v96; // [sp+1Ch] [bp-ACh] BYREF
+  int v97; // [sp+20h] [bp-A8h] BYREF
+  void *v98; // [sp+24h] [bp-A4h] BYREF
+  void *v99; // [sp+28h] [bp-A0h] BYREF
+  void *v100; // [sp+2Ch] [bp-9Ch] BYREF
+  void *v101[2]; // [sp+30h] [bp-98h] BYREF
+
+  v91 = a3;
+  if ( (int)a3 <= 0 )
+  {
+    v3 = (_DWORD *)*((_DWORD *)this + 5);
+    v4 = *((_DWORD *)this + 5);
+    v5 = *(_DWORD **)(v4 + 112);
+    v6 = 4 * v3[27] + 29;
+    if ( v5 != (_DWORD *)(v4 + 112) )
+    {
+      do
+      {
+        v7 = std::string::length((std::string *)(v5 + 9));
+        v8 = v5[10];
+        v9 = v5[11];
+        v10 = v6 + v7 + 8;
+        if ( v9 - v8 >= 1 )
+        {
+          v11 = 1;
+          v12 = (v9 - v8) >> 2;
+          for ( i = 0; ; i += 4 )
+          {
+            v10 += std::string::length((std::string *)(v8 + i)) + 4;
+            if ( v11 >= v12 )
+              break;
+            v8 = v5[10];
+            ++v11;
+          }
+        }
+        v14 = v5[13];
+        v15 = v5[14] - v14;
+        if ( v15 >= 1 )
+        {
+          v16 = 1;
+          v17 = v15 >> 2;
+          for ( j = 0; ; j += 4 )
+          {
+            v10 += std::string::length((std::string *)(v14 + j)) + 4;
+            if ( v16 >= v17 )
+              break;
+            v14 = v5[13];
+            ++v16;
+          }
+        }
+        v19 = v10 + v5[17] + 100 - v5[16];
+        v20 = (v5[21] - v5[20]) / 40;
+        v21 = std::string::length((std::string *)(v5 + 38));
+        v5 = (_DWORD *)*v5;
+        v6 = v19 + v21 + 38 * v20;
+        v3 = (_DWORD *)*((_DWORD *)this + 5);
+      }
+      while ( v5 != v3 + 28 );
+    }
+    v22 = v6 + std::string::length((std::string *)(v3 + 36));
+    v23 = std::wstring::length(*((_DWORD *)this + 5) + 148);
+    LODWORD(a3) = *((_DWORD *)this + 7);
+    v24 = v22 + v23 + 16;
+    if ( *((_DWORD *)this + 8) - (int)a3 >= 1 )
+    {
+      v25 = 0;
+      v26 = 0;
+      do
+      {
+        v27 = std::string::length((std::string *)(a3 + v25));
+        v25 += 4;
+        v24 += v27 + 4;
+        ++v26;
+        a3 = *(_QWORD *)((char *)this + 28);
+      }
+      while ( (HIDWORD(a3) - (int)a3) >> 2 > v26 );
+    }
+    v91 = v24 + 10;
+  }
+  if ( a2 )
+  {
+    v100 = a2;
+    Sexy::SMemW((Sexy *)&v100, (void **)this + 1, (const void *)4, SHIDWORD(a3));
+    Sexy::SMemW((Sexy *)&v100, (void **)this + 2, (const void *)4, v28);
+    Sexy::SMemW((Sexy *)&v100, (void **)this + 3, (const void *)4, v29);
+    Sexy::SMemW((Sexy *)&v100, (void **)this + 4, (const void *)4, v30);
+    Sexy::SMemW((Sexy *)&v100, (void **)(*((_DWORD *)this + 5) + 72), (const void *)1, v31);
+    Sexy::SMemW((Sexy *)&v100, (void **)(*((_DWORD *)this + 5) + 84), (const void *)4, v32);
+    v99 = *(void **)(*((_DWORD *)this + 5) + 108);
+    Sexy::SMemW((Sexy *)&v100, &v99, (const void *)4, v33);
+    v35 = *((_DWORD *)this + 5);
+    v36 = *(_Rb_tree_node_base **)(v35 + 100);
+    if ( v36 != (_Rb_tree_node_base *)(v35 + 92) )
+    {
+      do
+      {
+        HIWORD(v96) = v36[1]._M_color;
+        LOWORD(v96) = v36[1]._M_parent;
+        Sexy::SMemW((Sexy *)&v100, (void **)((char *)&v96 + 2), (const void *)2, v34);
+        Sexy::SMemW((Sexy *)&v100, &v96, (const void *)2, v37);
+        v38 = (_Rb_tree_node_base *)std::_Rb_tree_increment(v36);
+        v35 = *((_DWORD *)this + 5);
+        v36 = v38;
+      }
+      while ( v38 != (_Rb_tree_node_base *)(v35 + 92) );
+    }
+    v41 = *(_DWORD **)(v35 + 112);
+    v40 = (_DWORD *)(v35 + 112);
+    v39 = v41;
+    v42 = 0;
+    while ( v39 != v40 )
+    {
+      v39 = (_DWORD *)*v39;
+      ++v42;
+    }
+    v98 = v42;
+    Sexy::SMemW((Sexy *)&v100, &v98, (const void *)4, v34);
+    v44 = *((_DWORD *)this + 5);
+    for ( k = *(void ***)(v44 + 112); k != (void **)(v44 + 112); v44 = *((_DWORD *)this + 5) )
+    {
+      Sexy::SMemWStr((Sexy *)&v100, k + 9, v43);
+      v46 = 0;
+      v47 = 0;
+      v95 = (void *)(((_BYTE *)k[11] - (_BYTE *)k[10]) >> 2);
+      Sexy::SMemW((Sexy *)&v100, &v95, (const void *)4, v48);
+      if ( (int)v95 >= 1 )
+      {
+        do
+        {
+          ++v47;
+          Sexy::SMemWStr((Sexy *)&v100, (void **)((char *)k[10] + v46), v49);
+          v46 += 4;
+        }
+        while ( v47 < (int)v95 );
+      }
+      v51 = 0;
+      v52 = 0;
+      v95 = (void *)(((_BYTE *)k[14] - (_BYTE *)k[13]) >> 2);
+      Sexy::SMemW((Sexy *)&v100, &v95, (const void *)4, v50);
+      if ( (int)v95 >= 1 )
+      {
+        do
+        {
+          ++v52;
+          Sexy::SMemWStr((Sexy *)&v100, (void **)((char *)k[13] + v51), v53);
+          v51 += 4;
+        }
+        while ( v52 < (int)v95 );
+      }
+      v94 = (void *)(((_BYTE *)k[17] - (_BYTE *)k[16]) >> 2);
+      Sexy::SMemW((Sexy *)&v100, &v94, (const void *)4, v54);
+      if ( v94 )
+        Sexy::SMemW((Sexy *)&v100, (void **)k[16], (const void *)(4 * (_DWORD)v94), v55);
+      v93 = (void *)(((_BYTE *)k[21] - (_BYTE *)k[20]) / 40);
+      Sexy::SMemW((Sexy *)&v100, &v93, (const void *)4, v55);
+      if ( (int)v93 >= 1 )
+      {
+        v57 = 0;
+        v58 = 0;
+        do
+        {
+          ++v58;
+          v59 = (int)k[20] + v57;
+          v57 += 40;
+          Sexy::SMemW((Sexy *)&v100, (void **)k[23] + 2 * *(_DWORD *)(v59 + 36), (const void *)2, v56);
+          Sexy::SMemW((Sexy *)&v100, (void **)v59, (const void *)0x10, v60);
+          Sexy::SMemW((Sexy *)&v100, (void **)(v59 + 16), (const void *)8, v61);
+          Sexy::SMemW((Sexy *)&v100, (void **)(v59 + 24), (const void *)2, v62);
+          Sexy::SMemW((Sexy *)&v100, (void **)(v59 + 26), (const void *)2, v63);
+          Sexy::SMemW((Sexy *)&v100, (void **)(v59 + 28), (const void *)4, v64);
+          Sexy::SMemW((Sexy *)&v100, (void **)(v59 + 32), (const void *)4, v65);
+        }
+        while ( v58 < (int)v93 );
+      }
+      Sexy::SMemW((Sexy *)&v100, k + 26, (const void *)0x10, v56);
+      Sexy::SMemW((Sexy *)&v100, k + 30, (const void *)0x10, v66);
+      Sexy::SMemWStr((Sexy *)&v100, k + 38, v67);
+      Sexy::SMemW((Sexy *)&v100, k + 39, (const void *)4, v68);
+      Sexy::SMemW((Sexy *)&v100, k + 40, (const void *)8, v69);
+      Sexy::SMemW((Sexy *)&v100, k + 42, (const void *)4, v70);
+      Sexy::SMemW((Sexy *)&v100, k + 43, (const void *)4, v71);
+      Sexy::SMemW((Sexy *)&v100, k + 44, (const void *)4, v72);
+      Sexy::SMemW((Sexy *)&v100, k + 45, (const void *)4, v73);
+      Sexy::SMemW((Sexy *)&v100, k + 46, (const void *)4, v74);
+      Sexy::SMemW((Sexy *)&v100, k + 47, (const void *)4, v75);
+      Sexy::SMemW((Sexy *)&v100, k + 48, (const void *)4, v76);
+      Sexy::SMemW((Sexy *)&v100, k + 49, (const void *)4, v77);
+      Sexy::SMemW((Sexy *)&v100, k + 50, (const void *)4, v78);
+      Sexy::SMemW((Sexy *)&v100, k + 51, (const void *)4, v79);
+      k = (void **)*k;
+    }
+    Sexy::SMemWStr((Sexy *)&v100, (void **)(v44 + 144), v43);
+    Sexy::ToString((std::string *)v101, *((_DWORD *)this + 5) + 148);
+    Sexy::SMemWStr((Sexy *)&v100, v101, v80);
+    std::string::~string((std::string *)v101);
+    Sexy::SMemW((Sexy *)&v100, (void **)this + 6, (const void *)4, v81);
+    v97 = (*((_DWORD *)this + 8) - *((_DWORD *)this + 7)) >> 2;
+    Sexy::SMemW((Sexy *)&v100, (void **)&v97, (const void *)4, v82);
+    if ( v97 >= 1 )
+    {
+      v85 = 0;
+      for ( m = 0; m < v97; ++m )
+      {
+        Sexy::SMemWStr((Sexy *)&v100, (void **)(*((_DWORD *)this + 7) + v85), v83);
+        v85 += 4;
+      }
+    }
+    Sexy::SMemW((Sexy *)&v100, (void **)this + 13, (const void *)8, v84);
+    Sexy::SMemW((Sexy *)&v100, (void **)this + 15, (const void *)1, v87);
+    Sexy::SMemW((Sexy *)&v100, (void **)this + 10, (const void *)1, v88);
+  }
+  return v91;
+}
+
+
+7814. __ZN4Sexy9ImageFont12WriteToCacheERKSsS2_  (Address: 0x3126e0)
+伪c代码:
+void Sexy::ImageFont::WriteToCache()
+{
+  ;
+}
+
+
+7820. __ZN4Sexy9ImageFont13CharWidthKernEww  (Address: 0x312f74)
+伪c代码:
+int __fastcall Sexy::ImageFont::CharWidthKern(int a1, int a2, int a3)
+{
+  double v3; // d10
+  _DWORD *v7; // r2
+  __int64 v8; // r0
+  _DWORD *v9; // r3
+  _DWORD *v10; // r12
+  _DWORD *v11; // lr
+  int v12; // r8
+  _DWORD *v13; // r3
+  int v14; // r12
+  _DWORD *v15; // r4
+  double v16; // d8
+  int v17; // r0
+  int v18; // r10
+  double v19; // d9
+  int v20; // r11
+  int v21; // r0
+  double v22; // d9
+  int v23; // r10
+  int v24; // r0
+  int v25; // r0
+  unsigned int v26; // r1
+  unsigned int v27; // r2
+  __int16 *v28; // r0
+  int CharData; // r0
+  float v30; // s0
+  double v31; // d17
+  int v32; // r0
+  int v33; // r0
+  unsigned int v34; // r1
+  unsigned int v35; // r2
+  __int16 *v36; // r0
+  int v38; // [sp+4h] [bp-34h]
+
+  (*(void (__fastcall **)(int))(*(_DWORD *)a1 + 96))(a1);
+  v8 = *(_QWORD *)(a1 + 20);
+  v7 = (_DWORD *)(v8 + 92);
+  LODWORD(v8) = v8 + 96;
+  v9 = (_DWORD *)v8;
+  v10 = v7;
+  while ( 1 )
+  {
+    v11 = (_DWORD *)*v9;
+    if ( !*v9 )
+      break;
+    if ( v11[4] >= a2 )
+    {
+      v10 = (_DWORD *)*v9;
+      v9 = v11 + 2;
+    }
+    else
+    {
+      v9 = v11 + 3;
+    }
+  }
+  if ( v10 != v7 && v10[4] <= a2 && v10 != v7 )
+    a2 = v10[5];
+  v12 = 0;
+  v38 = 0;
+  if ( a3 )
+  {
+    v13 = v7;
+    while ( 1 )
+    {
+      v14 = *(_DWORD *)v8;
+      if ( !*(_DWORD *)v8 )
+        break;
+      if ( *(_DWORD *)(v14 + 16) >= a3 )
+      {
+        v13 = *(_DWORD **)v8;
+        LODWORD(v8) = v14 + 8;
+      }
+      else
+      {
+        LODWORD(v8) = v14 + 12;
+      }
+    }
+    if ( v13 == v7 )
+    {
+      v38 = a3;
+    }
+    else if ( v13[4] <= a3 )
+    {
+      v38 = a3;
+      if ( v13 != v7 )
+        v38 = v13[5];
+    }
+    else
+    {
+      v38 = a3;
+    }
+  }
+  v15 = *(_DWORD **)(a1 + 44);
+  if ( v15 != (_DWORD *)(a1 + 44) )
+  {
+    v12 = 0;
+    v16 = (double)SHIDWORD(v8) * *(double *)(a1 + 52);
+    do
+    {
+      v17 = v15[3];
+      v18 = *(_DWORD *)(v17 + 172);
+      v19 = (double)*(int *)(Sexy::CharDataHashTable::GetCharData(v17 + 68, a2, 1) + 28);
+      if ( v18 )
+      {
+        LODWORD(v3) = v18;
+        v20 = 0;
+        CharData = Sexy::CharDataHashTable::GetCharData(v15[3] + 68, a2, 1);
+        v30 = vcvt_f32_s32(*(int32x2_t *)&v3).f32[0];
+        if ( v19 * v16 / v30 >= 0.0 )
+          v31 = 0.501;
+        else
+          v31 = -0.501;
+        v23 = (int)((double)*(int *)(CharData + 28) * v16 / v30 + v31);
+        if ( v38 )
+        {
+          v32 = v15[3];
+          v20 = *(_DWORD *)(v32 + 160);
+          v33 = Sexy::CharDataHashTable::GetCharData(v32 + 68, v38, 1);
+          v34 = *(unsigned __int16 *)(v33 + 26);
+          if ( *(_WORD *)(v33 + 26) )
+          {
+            v35 = 0;
+            v36 = (__int16 *)(*(_DWORD *)(v15[3] + 56) + 4 * *(unsigned __int16 *)(v33 + 24) + 2);
+            do
+            {
+              if ( (unsigned __int16)*(v36 - 1) == a2 )
+                v20 = (int)((double)v20 + (double)*v36 * v16 / (double)SLODWORD(v3));
+              ++v35;
+              v36 += 2;
+            }
+            while ( v35 < v34 );
+          }
+        }
+      }
+      else
+      {
+        v3 = *(double *)(a1 + 52);
+        v20 = 0;
+        v21 = Sexy::CharDataHashTable::GetCharData(v15[3] + 68, a2, 1);
+        if ( v19 * v3 >= 0.0 )
+          v22 = 0.501;
+        else
+          v22 = -0.501;
+        v23 = (int)((double)*(int *)(v21 + 28) * *(double *)(a1 + 52) + v22);
+        if ( v38 )
+        {
+          v24 = v15[3];
+          v20 = *(_DWORD *)(v24 + 160);
+          v25 = Sexy::CharDataHashTable::GetCharData(v24 + 68, v38, 1);
+          v26 = *(unsigned __int16 *)(v25 + 26);
+          if ( *(_WORD *)(v25 + 26) )
+          {
+            v27 = 0;
+            v28 = (__int16 *)(*(_DWORD *)(v15[3] + 56) + 4 * *(unsigned __int16 *)(v25 + 24) + 2);
+            do
+            {
+              if ( (unsigned __int16)*(v28 - 1) == a2 )
+                v20 = (int)((double)v20 + (double)*v28 * *(double *)(a1 + 52));
+              ++v27;
+              v28 += 2;
+            }
+            while ( v27 < v26 );
+          }
+        }
+      }
+      v15 = (_DWORD *)*v15;
+      if ( v20 + v23 > v12 )
+        v12 = v20 + v23;
+    }
+    while ( v15 != (_DWORD *)(a1 + 44) );
+  }
+  return v12;
+}
+
+
+7821. __ZN4Sexy9ImageFont9GetDefineERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x3132ac)
+伪c代码:
+void __fastcall Sexy::ImageFont::GetDefine(Sexy::DescParser *a1, int a2, int a3)
+{
+  bool v4[4]; // [sp+8h] [bp-A0h]
+  _BYTE v6[8]; // [sp+10h] [bp-98h] BYREF
+
+  *(_DWORD *)v4 = (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(a2 + 20) + 44))(*(_DWORD *)(a2 + 20), a3);
+  if ( *(_DWORD *)v4 )
+  {
+    Sexy::DescParser::DataElementToString(a1, *(const Sexy::DataElement **)(a2 + 20), v4[0]);
+  }
+  else
+  {
+    std::allocator<wchar_t>::allocator(v6);
+    std::wstring::basic_string(a1, &unk_4E8A5C, v6);
+    std::allocator<wchar_t>::~allocator(v6);
+  }
+}
+
+
+7822. __ZN4Sexy9ImageFont9RemoveTagERKSs  (Address: 0x3133ec)
+伪c代码:
+int __fastcall Sexy::ImageFont::RemoveTag(Sexy::ImageFont *this, const std::string *a2)
+{
+  int v3; // r0
+  int v4; // r4
+  int v5; // r1
+  int v6; // r4
+  int v7; // r1
+  int v8; // r4
+  int v9; // r6
+  _BYTE v12[8]; // [sp+10h] [bp-98h] BYREF
+
+  Sexy::StringToUpper((Sexy *)v12, a2);
+  v3 = std::__find<__gnu_cxx::__normal_iterator<std::string *,std::vector<std::string>>,std::string>(
+         *((std::string **)this + 7),
+         *((_DWORD *)this + 8),
+         (std::string *)v12);
+  v4 = 0;
+  v5 = *((_DWORD *)this + 8);
+  if ( v3 != v5 )
+  {
+    if ( v3 + 4 != v5 )
+    {
+      v6 = v5 - (v3 + 4);
+      if ( v6 >= 1 )
+      {
+        v7 = -(v6 >> 2);
+        if ( v6 >> 2 > 0 )
+          v7 = -1;
+        v8 = v7 + (v6 >> 2) + 1;
+        do
+        {
+          v9 = v3 + 4;
+          std::string::operator=(v3, v3 + 4);
+          --v8;
+          v3 = v9;
+        }
+        while ( v8 );
+        v5 = *((_DWORD *)this + 8);
+      }
+    }
+    *((_DWORD *)this + 8) = v5 - 4;
+    std::string::~string((std::string *)(v5 - 4));
+    *((_BYTE *)this + 41) = 0;
+    v4 = 1;
+  }
+  std::string::~string((std::string *)v12);
+  return v4;
+}
+
+
+7823. __ZN4Sexy9ImageFont6AddTagERKSs  (Address: 0x3135a0)
+伪c代码:
+int __fastcall Sexy::ImageFont::AddTag(Sexy::ImageFont *this, const std::string *a2)
+{
+  __int64 v2; // r4
+  int v3; // r0
+  int v6; // [sp+8h] [bp-A0h]
+  _BYTE v8[8]; // [sp+10h] [bp-98h] BYREF
+
+  v6 = 0;
+  if ( !(*(int (__fastcall **)(Sexy::ImageFont *))(*(_DWORD *)this + 88))(this) )
+  {
+    Sexy::StringToUpper((Sexy *)v8, a2);
+    v2 = *((_QWORD *)this + 4);
+    if ( (_DWORD)v2 == HIDWORD(v2) )
+    {
+      std::vector<std::string>::_M_insert_aux((int *)this + 7, v2, (const std::string *)v8);
+    }
+    else
+    {
+      v3 = 0;
+      if ( (_DWORD)v2 )
+      {
+        std::string::string((std::string *)v2, (const std::string *)v8);
+        v3 = *((_DWORD *)this + 8);
+      }
+      *((_DWORD *)this + 8) = v3 + 4;
+    }
+    *((_BYTE *)this + 41) = 0;
+    std::string::~string((std::string *)v8);
+    return 1;
+  }
+  return v6;
+}
+
+
+7826. __ZN4Sexy9ImageFont12DrawStringExEPNS_8GraphicsEiiRKSbIwSt11char_traitsIwESaIwEERKNS_5ColorEPKNS_5TRectIiEEPSt4listISD_SaISD_EEPi  (Address: 0x314124)
+伪c代码:
+void __fastcall Sexy::ImageFont::DrawStringEx(
+        int a1,
+        Sexy::Graphics *a2,
+        int a3,
+        int a4,
+        int a5,
+        _DWORD *a6,
+        int a7,
+        _List_node_base *a8,
+        _DWORD *a9)
+{
+  _List_node_base *M_next; // r0
+  _List_node_base *v10; // r4
+  unsigned int v11; // r4
+  int v12; // r5
+  int v13; // r1
+  _DWORD *v14; // r0
+  _DWORD *v15; // r1
+  _DWORD *v16; // r2
+  _DWORD *v17; // r3
+  int v18; // r4
+  _DWORD *v19; // r0
+  _DWORD *v20; // r4
+  _DWORD *v21; // r1
+  _DWORD *v22; // r2
+  int *v23; // r4
+  int CharData; // r6
+  _DWORD *v25; // r8
+  double v26; // d9
+  int v27; // r0
+  int v28; // r0
+  int v29; // r1
+  int v30; // r10
+  int v31; // r1
+  unsigned int v32; // r8
+  __int16 *v33; // r1
+  int v34; // r2
+  bool v35; // zf
+  double v36; // r10
+  double v37; // r0
+  unsigned int v38; // r2
+  __int16 *v39; // r1
+  __int64 v40; // r0
+  int v41; // r1
+  int v42; // r1
+  int v43; // r1
+  int v44; // r1
+  int v45; // r12
+  int v46; // r3
+  int v47; // lr
+  int v48; // r2
+  int v49; // r9
+  int v50; // r3
+  int v51; // r12
+  int v52; // r1
+  int v53; // r2
+  int v54; // r3
+  int v55; // r2
+  int v56; // r1
+  int v57; // r2
+  int v58; // r1
+  int v59; // r2
+  int v60; // r3
+  int v61; // r2
+  int v62; // r1
+  int v63; // r0
+  int v64; // r2
+  int v65; // r0
+  _Rb_tree_node_base **v66; // r6
+  int v67; // r2
+  int v68; // r3
+  int v69; // r12
+  _Rb_tree_node_base *v70; // r1
+  _Rb_tree_node_base **p_M_left; // r0
+  _Rb_tree_node_base *v72; // r8
+  _Rb_tree_node_base *v73; // r2
+  int inserted; // r0
+  _Rb_tree_node_base *v75; // r1
+  _Rb_tree_node_base **p_M_right; // r0
+  _Rb_tree_node_base *v77; // r2
+  int v78; // r0
+  _Rb_tree_node_base *v79; // r1
+  _Rb_tree_node_base **v80; // r0
+  _Rb_tree_node_base *v81; // r2
+  int v82; // r0
+  _Rb_tree_node_base *v83; // r1
+  _Rb_tree_node_base **v84; // r0
+  _Rb_tree_node_base *v85; // r2
+  int v86; // r0
+  int v87; // r0
+  char *v88; // r1
+  int v89; // r2
+  _Rb_tree_node_base *v90; // r1
+  _Rb_tree_node_base **v91; // r0
+  _Rb_tree_node_base *v92; // r2
+  int v93; // r0
+  int v94; // r11
+  _Rb_tree_node_base *v95; // r1
+  _Rb_tree_node_base *v96; // r0
+  int v97; // r0
+  int v98; // r6
+  std::_List_node_base *v99; // r0
+  int v100; // r1
+  char *Color; // r0
+  int v102; // r1
+  int v103; // r2
+  int v104; // r3
+  int DrawMode; // r8
+  int v106; // r1
+  int v107; // r1
+  int v108; // r2
+  int v109; // r3
+  _DWORD *v110; // r0
+  int v111; // r10
+  int v112; // r0
+  int v113; // r0
+  int v114; // r1
+  bool v115; // zf
+  Sexy::Image *v116; // r1
+  int v117; // r10
+  int v118; // r2
+  int v119; // r3
+  int v120; // r10
+  int v121; // r12
+  int v122; // lr
+  _DWORD *v123; // r1
+  Sexy::Image *v124; // r11
+  _DWORD *v125; // r10
+  int v126; // r0
+  int j; // r1
+  int v128; // r2
+  int v129; // r3
+  int v130; // r1
+  int v131; // r12
+  int v132; // lr
+  Sexy::Image *v133; // r0
+  int v134; // r2
+  int v135; // r3
+  int v136; // r12
+  int v137; // lr
+  int v138; // r9
+  int **v139; // r6
+  int *v140; // r6
+  char ColorizeImages; // [sp+8h] [bp-1F8h]
+  unsigned int v143; // [sp+10h] [bp-1F0h]
+  int v144; // [sp+18h] [bp-1E8h]
+  int v145; // [sp+1Ch] [bp-1E4h]
+  int v146; // [sp+20h] [bp-1E0h]
+  int v149; // [sp+38h] [bp-1C8h]
+  int **v150; // [sp+3Ch] [bp-1C4h]
+  int v151; // [sp+40h] [bp-1C0h]
+  int v152; // [sp+44h] [bp-1BCh]
+  int v153; // [sp+48h] [bp-1B8h]
+  int v154; // [sp+4Ch] [bp-1B4h]
+  int v155; // [sp+50h] [bp-1B0h]
+  int v156; // [sp+50h] [bp-1B0h]
+  _DWORD *v158; // [sp+58h] [bp-1A8h]
+  int v159; // [sp+5Ch] [bp-1A4h]
+  int i; // [sp+5Ch] [bp-1A4h]
+  int v161; // [sp+60h] [bp-1A0h] BYREF
+  int v162; // [sp+64h] [bp-19Ch]
+  int v163; // [sp+68h] [bp-198h]
+  int v164; // [sp+6Ch] [bp-194h]
+  _DWORD v165[4]; // [sp+70h] [bp-190h] BYREF
+  _DWORD v166[4]; // [sp+80h] [bp-180h] BYREF
+  int v167[4]; // [sp+90h] [bp-170h] BYREF
+  _DWORD v168[4]; // [sp+A0h] [bp-160h] BYREF
+  int v169[4]; // [sp+B0h] [bp-150h] BYREF
+  _DWORD v170[4]; // [sp+C0h] [bp-140h] BYREF
+  _DWORD v171[40]; // [sp+D0h] [bp-130h] BYREF
+
+  pthread_mutex_lock(&gRenderCritSec);
+  v150 = (int **)_MergedGlobals_102;
+  memset(_MergedGlobals_102, 0, sizeof(_MergedGlobals_102));
+  memset(&unk_61D890, 0, 0x400u);
+  if ( a8 )
+  {
+    M_next = a8->_M_next;
+    if ( a8 != a8->_M_next )
+    {
+      do
+      {
+        v10 = M_next->_M_next;
+        operator delete(M_next);
+        M_next = v10;
+      }
+      while ( a8 != v10 );
+    }
+    a8->_M_next = a8;
+    a8->_M_prev = a8;
+  }
+  if ( *(_BYTE *)(*(_DWORD *)(a1 + 20) + 72) )
+  {
+    (*(void (__fastcall **)(int))(*(_DWORD *)a1 + 96))(a1);
+    ColorizeImages = Sexy::Graphics::GetColorizeImages(a2);
+    Sexy::Graphics::SetColorizeImages((int)a2, 1);
+    v155 = 0;
+    v11 = 0;
+    v152 = a3;
+    while ( std::wstring::length(a5) > v11 )
+    {
+      v143 = v11 + 1;
+      v12 = *(_DWORD *)std::wstring::operator[](a5, v11);
+      v13 = *(_DWORD *)(a1 + 20);
+      v14 = (_DWORD *)(v13 + 92);
+      v15 = (_DWORD *)(v13 + 96);
+      v16 = v14;
+      while ( 1 )
+      {
+        v17 = (_DWORD *)*v15;
+        if ( !*v15 )
+          break;
+        if ( v17[4] >= v12 )
+        {
+          v16 = (_DWORD *)*v15;
+          v15 = v17 + 2;
+        }
+        else
+        {
+          v15 = v17 + 3;
+        }
+      }
+      if ( v16 != v14 && v16[4] <= v12 && v16 != v14 )
+        v12 = v16[5];
+      v159 = 0;
+      if ( std::wstring::length(a5) - 1 > v11 )
+      {
+        v159 = *(_DWORD *)std::wstring::operator[](a5, v143);
+        v18 = *(_DWORD *)(a1 + 20);
+        v19 = (_DWORD *)(v18 + 92);
+        v20 = (_DWORD *)(v18 + 96);
+        v21 = v19;
+        while ( 1 )
+        {
+          v22 = (_DWORD *)*v20;
+          if ( !*v20 )
+            break;
+          if ( v22[4] >= v159 )
+          {
+            v21 = (_DWORD *)*v20;
+            v20 = v22 + 2;
+          }
+          else
+          {
+            v20 = v22 + 3;
+          }
+        }
+        if ( v21 != v19 && v21[4] <= v159 && v21 != v19 )
+          v159 = v21[5];
+      }
+      v149 = v152;
+      v158 = (_DWORD *)((char *)&gRenderCommandPool + 52 * v155);
+      v23 = (int *)(a1 + 44);
+      while ( 1 )
+      {
+        v23 = (int *)*v23;
+        if ( v23 == (int *)(a1 + 44) )
+          break;
+        CharData = Sexy::CharDataHashTable::GetCharData(v23[3] + 68, v12, 1);
+        v25 = (_DWORD *)v23[3];
+        v26 = *(double *)(a1 + 52);
+        v27 = v25[43];
+        if ( v27 )
+          v26 = (double)*(int *)(a1 + 24) / (double)v27 * v26;
+        v28 = *(_DWORD *)(CharData + 16);
+        v29 = v25[38];
+        if ( v26 == 1.0 )
+        {
+          v30 = 0;
+          v154 = v29 + v152 + v28;
+          v151 = *(_DWORD *)(CharData + 28);
+          v153 = a4 - v25[44] + v25[39] + *(_DWORD *)(CharData + 20);
+          if ( v159 )
+          {
+            v30 = v25[40];
+            if ( *(_WORD *)(CharData + 26) )
+            {
+              v31 = v25[14] + 4 * *(unsigned __int16 *)(CharData + 24);
+              v32 = 0;
+              v33 = (__int16 *)(v31 + 2);
+              do
+              {
+                v34 = (unsigned __int16)*(v33 - 1);
+                ++v32;
+                v35 = v34 == v159;
+                if ( v34 == v159 )
+                  v34 = *v33;
+                v33 += 2;
+                if ( v35 )
+                  v30 += v34;
+              }
+              while ( v32 < *(unsigned __int16 *)(CharData + 26) );
+            }
+          }
+        }
+        else
+        {
+          v36 = floor((double)(v28 + v29) * v26);
+          v37 = floor((double)(v25[44] - v25[39] - *(_DWORD *)(CharData + 20)) * v26);
+          v151 = (int)((double)*(int *)(CharData + 28) * v26);
+          v154 = (int)v36 + v152;
+          v153 = a4 - (int)v37;
+          v30 = 0;
+          if ( v159 )
+          {
+            v30 = v25[40];
+            if ( *(_WORD *)(CharData + 26) )
+            {
+              v38 = 0;
+              v39 = (__int16 *)(v25[14] + 4 * *(unsigned __int16 *)(CharData + 24) + 2);
+              do
+              {
+                if ( (unsigned __int16)*(v39 - 1) == v159 )
+                  v30 += (int)((double)*v39 * v26);
+                ++v38;
+                v39 += 2;
+              }
+              while ( v38 < *(unsigned __int16 *)(CharData + 26) );
+            }
+          }
+        }
+        Sexy::Color::Color((Sexy::Color *)&v161);
+        v40 = *(_QWORD *)(v23 + 35);
+        if ( (_DWORD)v40 == HIDWORD(v40) )
+        {
+          v41 = *(_DWORD *)(v23[3] + 112) + *(_DWORD *)(v23[3] + 96) * *a6 / 255;
+          if ( v41 >= 255 )
+            v41 = 255;
+          v161 = v41;
+          v42 = *(_DWORD *)(v23[3] + 116) + *(_DWORD *)(v23[3] + 100) * a6[1] / 255;
+          if ( v42 >= 255 )
+            v42 = 255;
+          v162 = v42;
+          v43 = *(_DWORD *)(v23[3] + 120) + *(_DWORD *)(v23[3] + 104) * a6[2] / 255;
+          if ( v43 >= 255 )
+            v43 = 255;
+          v163 = v43;
+          v44 = *(_DWORD *)(v23[3] + 124) + *(_DWORD *)(v23[3] + 108) * a6[3] / 255;
+        }
+        else
+        {
+          v45 = v23[3];
+          v46 = *(_DWORD *)(HIDWORD(v40) - 16);
+          v47 = *(_DWORD *)(v45 + 96);
+          v48 = *a6 * v46;
+          v49 = *(_DWORD *)(HIDWORD(v40) - 4);
+          v50 = *(_DWORD *)(v45 + 112) * v46;
+          v51 = *(_DWORD *)(HIDWORD(v40) - 8);
+          v52 = *(_DWORD *)(HIDWORD(v40) - 12);
+          v53 = v50 / 255 + v48 * v47 / 65025;
+          if ( v53 >= 255 )
+            v53 = 255;
+          v161 = v53;
+          v54 = v23[3];
+          v55 = a6[1] * v52;
+          v56 = (unsigned __int64)(2155905153LL * *(_DWORD *)(v54 + 116) * v52) >> 32;
+          v57 = (unsigned __int64)(2164359683LL * v55 * *(_DWORD *)(v54 + 100)) >> 32;
+          v58 = (v56 >> 7) + ((unsigned int)v56 >> 31) + (v57 >> 15) + ((unsigned int)v57 >> 31);
+          if ( v58 >= 255 )
+            v58 = 255;
+          v162 = v58;
+          v59 = v23[3];
+          v60 = *(_DWORD *)(v59 + 104);
+          v61 = (unsigned __int64)(2155905153LL * *(_DWORD *)(v59 + 120) * v51) >> 32;
+          v62 = (v61 >> 7) + ((unsigned int)v61 >> 31) + a6[2] * v51 * v60 / 65025;
+          if ( v62 >= 255 )
+            v62 = 255;
+          v163 = v62;
+          v63 = v23[3];
+          v64 = *(_DWORD *)(v63 + 108);
+          v65 = (unsigned __int64)(2155905153LL * *(_DWORD *)(v63 + 124) * v49) >> 32;
+          v44 = (v65 >> 7) + ((unsigned int)v65 >> 31) + a6[3] * v49 * v64 / 65025;
+        }
+        if ( v44 >= 255 )
+          v44 = 255;
+        v164 = v44;
+        v144 = *(_DWORD *)(v23[3] + 196);
+        v145 = *(_DWORD *)(CharData + 32);
+        v146 = v155 + 1;
+        if ( v155 >= 4096 )
+          break;
+        v66 = (_Rb_tree_node_base **)(v23 + 31);
+        *v158 = v23 + 2;
+        v67 = v162;
+        v68 = v163;
+        v69 = v164;
+        v158[8] = v161;
+        v158[9] = v67;
+        v158[10] = v68;
+        v158[11] = v69;
+        v158[1] = v154;
+        v158[2] = v153;
+        v70 = (_Rb_tree_node_base *)(v23 + 30);
+        v156 = (int)(v23 + 29);
+        p_M_left = (_Rb_tree_node_base **)(v23 + 31);
+        v72 = (_Rb_tree_node_base *)(v23 + 30);
+        while ( 1 )
+        {
+          v73 = *p_M_left;
+          if ( !*p_M_left )
+            break;
+          if ( v73[1]._M_color >= v12 )
+          {
+            v70 = *p_M_left;
+            p_M_left = &v73->_M_left;
+          }
+          else
+          {
+            p_M_left = &v73->_M_right;
+          }
+        }
+        if ( v70 == v72 || v12 < v70[1]._M_color )
+        {
+          v171[34] = v12;
+          memset(&v171[35], 0, 16);
+          inserted = std::_Rb_tree<wchar_t,std::pair<wchar_t const,Sexy::TRect<int>>,std::_Select1st<std::pair<wchar_t const,Sexy::TRect<int>>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,Sexy::TRect<int>>>>::_M_insert_unique(
+                       v156,
+                       v70);
+        }
+        else
+        {
+          inserted = (int)v70;
+        }
+        v158[3] = *(_DWORD *)(inserted + 20);
+        v75 = (_Rb_tree_node_base *)(v23 + 30);
+        p_M_right = (_Rb_tree_node_base **)(v23 + 31);
+        while ( 1 )
+        {
+          v77 = *p_M_right;
+          if ( !*p_M_right )
+            break;
+          if ( v77[1]._M_color >= v12 )
+          {
+            v75 = *p_M_right;
+            p_M_right = &v77->_M_left;
+          }
+          else
+          {
+            p_M_right = &v77->_M_right;
+          }
+        }
+        if ( v75 == v72 || v12 < v75[1]._M_color )
+        {
+          v171[28] = v12;
+          memset(&v171[29], 0, 16);
+          v78 = std::_Rb_tree<wchar_t,std::pair<wchar_t const,Sexy::TRect<int>>,std::_Select1st<std::pair<wchar_t const,Sexy::TRect<int>>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,Sexy::TRect<int>>>>::_M_insert_unique(
+                  v156,
+                  v75);
+        }
+        else
+        {
+          v78 = (int)v75;
+        }
+        v158[4] = *(_DWORD *)(v78 + 24);
+        v79 = (_Rb_tree_node_base *)(v23 + 30);
+        v80 = (_Rb_tree_node_base **)(v23 + 31);
+        while ( 1 )
+        {
+          v81 = *v80;
+          if ( !*v80 )
+            break;
+          if ( v81[1]._M_color >= v12 )
+          {
+            v79 = *v80;
+            v80 = &v81->_M_left;
+          }
+          else
+          {
+            v80 = &v81->_M_right;
+          }
+        }
+        if ( v79 == v72 || v12 < v79[1]._M_color )
+        {
+          v171[22] = v12;
+          memset(&v171[23], 0, 16);
+          v82 = std::_Rb_tree<wchar_t,std::pair<wchar_t const,Sexy::TRect<int>>,std::_Select1st<std::pair<wchar_t const,Sexy::TRect<int>>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,Sexy::TRect<int>>>>::_M_insert_unique(
+                  v156,
+                  v79);
+        }
+        else
+        {
+          v82 = (int)v79;
+        }
+        v158[5] = *(_DWORD *)(v82 + 28);
+        v83 = (_Rb_tree_node_base *)(v23 + 30);
+        v84 = (_Rb_tree_node_base **)(v23 + 31);
+        while ( 1 )
+        {
+          v85 = *v84;
+          if ( !*v84 )
+            break;
+          if ( v85[1]._M_color >= v12 )
+          {
+            v83 = *v84;
+            v84 = &v85->_M_left;
+          }
+          else
+          {
+            v84 = &v85->_M_right;
+          }
+        }
+        if ( v83 == v72 || v12 < v83[1]._M_color )
+        {
+          v171[16] = v12;
+          memset(&v171[17], 0, 16);
+          v86 = std::_Rb_tree<wchar_t,std::pair<wchar_t const,Sexy::TRect<int>>,std::_Select1st<std::pair<wchar_t const,Sexy::TRect<int>>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,Sexy::TRect<int>>>>::_M_insert_unique(
+                  v156,
+                  v83);
+        }
+        else
+        {
+          v86 = (int)v83;
+        }
+        v158[6] = *(_DWORD *)(v86 + 32);
+        v158[7] = *(_DWORD *)(v23[3] + 148);
+        v158[12] = 0;
+        v87 = v144 + v145 + 128;
+        if ( v87 <= 0 )
+          v87 = 0;
+        if ( v87 >= 255 )
+          v87 = 255;
+        v88 = (char *)&_MergedGlobals_102[v87];
+        v89 = *((_DWORD *)v88 + 256);
+        if ( v89 )
+        {
+          *(_DWORD *)(v89 + 48) = v158;
+          *((_DWORD *)v88 + 256) = v158;
+        }
+        else
+        {
+          *((_DWORD *)v88 + 256) = v158;
+          _MergedGlobals_102[v87] = v158;
+        }
+        if ( a8 )
+        {
+          v90 = (_Rb_tree_node_base *)(v23 + 30);
+          v91 = (_Rb_tree_node_base **)(v23 + 31);
+          while ( 1 )
+          {
+            v92 = *v91;
+            if ( !*v91 )
+              break;
+            if ( v92[1]._M_color >= v12 )
+            {
+              v90 = *v91;
+              v91 = &v92->_M_left;
+            }
+            else
+            {
+              v91 = &v92->_M_right;
+            }
+          }
+          if ( v90 == v72 || v12 < v90[1]._M_color )
+          {
+            v171[10] = v12;
+            memset(&v171[11], 0, 16);
+            v93 = std::_Rb_tree<wchar_t,std::pair<wchar_t const,Sexy::TRect<int>>,std::_Select1st<std::pair<wchar_t const,Sexy::TRect<int>>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,Sexy::TRect<int>>>>::_M_insert_unique(
+                    v156,
+                    v90);
+          }
+          else
+          {
+            v93 = (int)v90;
+          }
+          v94 = *(_DWORD *)(v93 + 28);
+          v95 = (_Rb_tree_node_base *)(v23 + 30);
+          while ( 1 )
+          {
+            v96 = *v66;
+            if ( !*v66 )
+              break;
+            if ( v96[1]._M_color >= v12 )
+            {
+              v95 = *v66;
+              v66 = &v96->_M_left;
+            }
+            else
+            {
+              v66 = &v96->_M_right;
+            }
+          }
+          if ( v95 == v72 || v12 < v95[1]._M_color )
+          {
+            v171[4] = v12;
+            memset(&v171[5], 0, 16);
+            v97 = std::_Rb_tree<wchar_t,std::pair<wchar_t const,Sexy::TRect<int>>,std::_Select1st<std::pair<wchar_t const,Sexy::TRect<int>>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,Sexy::TRect<int>>>>::_M_insert_unique(
+                    v156,
+                    v95);
+          }
+          else
+          {
+            v97 = (int)v95;
+          }
+          v98 = *(_DWORD *)(v97 + 32);
+          v99 = (std::_List_node_base *)operator new(0x18u);
+          if ( v99 != (std::_List_node_base *)-8 )
+          {
+            *((_DWORD *)v99 + 2) = v154;
+            *((_DWORD *)v99 + 3) = v153;
+            *((_DWORD *)v99 + 4) = v94;
+            *((_DWORD *)v99 + 5) = v98;
+          }
+          std::_List_node_base::hook(v99, a8);
+        }
+        v100 = v149;
+        v158 += 13;
+        if ( v151 + v152 + v30 > v149 )
+          v100 = v151 + v152 + v30;
+        v149 = v100;
+        v155 = v146;
+      }
+      v152 = v149;
+      v11 = v143;
+    }
+    if ( a9 )
+      *a9 = v152 - a3;
+    Color = Sexy::Graphics::GetColor(a2);
+    v102 = *(_DWORD *)Color;
+    v103 = *((_DWORD *)Color + 1);
+    v104 = *((_DWORD *)Color + 2);
+    v165[3] = *((_DWORD *)Color + 3);
+    v165[0] = v102;
+    v165[1] = v103;
+    v165[2] = v104;
+    for ( i = 0; ; ++i )
+    {
+      v139 = v150;
+      if ( i >= 256 )
+        break;
+      while ( 1 )
+      {
+        v140 = *v139;
+        if ( !v140 )
+          break;
+        if ( *v140 )
+        {
+          DrawMode = Sexy::Graphics::GetDrawMode(a2);
+          v106 = v140[7];
+          if ( v106 != -1 )
+            Sexy::Graphics::SetDrawMode((int)a2, v106);
+          v107 = v140[9];
+          v108 = v140[10];
+          v109 = v140[11];
+          v166[0] = v140[8];
+          v166[1] = v107;
+          v166[2] = v108;
+          v166[3] = v109;
+          Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v166);
+          v110 = (_DWORD *)*v140;
+          if ( *(_BYTE *)(*v140 + 104)
+            && *(_BYTE *)(v110[1] + 200)
+            && Sexy::ImageFont::mAlphaCorrectionEnabled
+            && (v111 = (19660 * v140[8] + 38666 * v140[9] + 7208 * v140[10]) >> 21, v111 != 7) )
+          {
+            v112 = Sexy::SharedImageRef::operator Sexy::MemoryImage *(v110 + 2);
+            if ( *((_BYTE *)a2 + 104) )
+            {
+              v113 = Sexy::SharedImageRef::operator Sexy::MemoryImage *((int *)(*v140 + 12 * v111 + 8));
+              v115 = v113 == 0;
+              if ( v113 )
+              {
+                v114 = *(_DWORD *)(v113 + 72);
+                v115 = v114 == 0;
+              }
+              if ( v115
+                || (v35 = *(_DWORD *)(v114 + 1016) == Sexy::FONT_PALETTES[256 * v111 + 254],
+                    v116 = (Sexy::Image *)v113,
+                    !v35) )
+              {
+                Sexy::ActiveFontLayer::GenerateAlphaCorrectedImage((Sexy::ActiveFontLayer *)v167, *v140, v111);
+                v117 = Sexy::SharedImageRef::operator Sexy::MemoryImage *(v167);
+                Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v167);
+                v116 = (Sexy::Image *)v117;
+              }
+              v118 = v140[1];
+              v119 = v140[2];
+              v120 = v140[4];
+              v121 = v140[5];
+              v122 = v140[6];
+              v168[0] = v140[3];
+              v168[1] = v120;
+              v168[2] = v121;
+              v168[3] = v122;
+              Sexy::Graphics::DrawImage((int)a2, v116, v118, v119, v168);
+            }
+            else
+            {
+              if ( !v112 || (v123 = *(_DWORD **)(v112 + 72), v124 = (Sexy::Image *)v112, !v123) )
+              {
+                Sexy::ActiveFontLayer::GenerateAlphaCorrectedImage((Sexy::ActiveFontLayer *)v169, *v140, 0);
+                v124 = (Sexy::Image *)Sexy::SharedImageRef::operator Sexy::MemoryImage *(v169);
+                Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v169);
+                v123 = (_DWORD *)*((_DWORD *)v124 + 18);
+              }
+              v125 = &Sexy::FONT_PALETTES[256 * v111];
+              if ( v123[254] != v125[254] )
+              {
+                memcpy(v123, v125, 0x400u);
+                v126 = *((_DWORD *)v124 + 22);
+                if ( v126 )
+                {
+                  for ( j = 0; ; ++j )
+                  {
+                    *(_DWORD *)(v126 + j * 4) = v125[j] & 0xFF000000
+                                              | HIBYTE(v125[j])
+                                              | HIWORD(v125[j]) & 0xFF00
+                                              | (v125[j] >> 8) & 0xFF0000;
+                    if ( j == 255 )
+                      break;
+                    v126 = *((_DWORD *)v124 + 22);
+                  }
+                }
+              }
+              v128 = v140[1];
+              v129 = v140[2];
+              v130 = v140[4];
+              v131 = v140[5];
+              v132 = v140[6];
+              v170[0] = v140[3];
+              v170[1] = v130;
+              v170[2] = v131;
+              v170[3] = v132;
+              Sexy::Graphics::DrawImage((int)a2, v124, v128, v129, v170);
+            }
+          }
+          else
+          {
+            v133 = (Sexy::Image *)Sexy::SharedImageRef::operator Sexy::Image *(v110 + 23);
+            v134 = v140[1];
+            v135 = v140[2];
+            v136 = v140[4];
+            v137 = v140[5];
+            v138 = v140[6];
+            v171[0] = v140[3];
+            v171[1] = v136;
+            v171[2] = v137;
+            v171[3] = v138;
+            Sexy::Graphics::DrawImage((int)a2, v133, v134, v135, v171);
+          }
+          Sexy::Graphics::SetDrawMode((int)a2, DrawMode);
+        }
+        v139 = (int **)(v140 + 12);
+      }
+      ++v150;
+    }
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v165);
+    Sexy::Graphics::SetColorizeImages((int)a2, ColorizeImages);
+  }
+  else if ( a9 )
+  {
+    *a9 = 0;
+  }
+  pthread_mutex_unlock(&gRenderCritSec);
+}
+
+
+7828. __ZN4Sexy9ImageFont13SerializeReadEPvi  (Address: 0x315868)
+伪c代码:
+bool __fastcall Sexy::ImageFont::SerializeRead(Sexy::ImageFont *this, void *a2, int a3, int a4)
+{
+  int v4; // r3
+  int v5; // r3
+  int v6; // r3
+  int v7; // r3
+  int v8; // r3
+  int v9; // r3
+  int v10; // r3
+  int v11; // r5
+  int v12; // r3
+  int v13; // r0
+  std::string *v14; // r2
+  void **v15; // r6
+  _List_node_base *v16; // r6
+  std::_List_node_base *node; // r0
+  int v18; // r8
+  std::string *v19; // r2
+  int v20; // r6
+  int v21; // r6
+  int v22; // r3
+  int v23; // r3
+  std::string *v24; // r2
+  std::string *v25; // r1
+  int v26; // r0
+  int v27; // r6
+  int v28; // r3
+  std::string *v29; // r2
+  std::string *v30; // r1
+  int v31; // r0
+  int v32; // r3
+  int v33; // r3
+  void **v34; // r1
+  unsigned int v35; // r0
+  int v36; // r3
+  int v37; // r10
+  void **CharData; // r11
+  int v39; // r3
+  int v40; // r3
+  int v41; // r3
+  int v42; // r3
+  int v43; // r3
+  int v44; // r3
+  int v45; // r3
+  std::string *v46; // r2
+  _BOOL4 v47; // r10
+  int v48; // r10
+  void (__fastcall *v49)(int *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD); // r11
+  int v50; // r1
+  bool v51; // zf
+  int v52; // r0
+  int v53; // r3
+  int v54; // r3
+  int v55; // r3
+  int v56; // r3
+  int v57; // r3
+  int v58; // r3
+  int v59; // r3
+  int v60; // r3
+  int v61; // r3
+  int v62; // r3
+  int v63; // r3
+  int v64; // r3
+  std::string *v65; // r2
+  int v66; // r4
+  int v67; // r3
+  int v68; // r3
+  int v69; // r3
+  int v70; // r5
+  std::string *v71; // r2
+  std::string *v72; // r1
+  int v73; // r0
+  int v74; // r3
+  int v75; // r3
+  int v77; // [sp+14h] [bp-234h]
+  int v78; // [sp+14h] [bp-234h]
+  int v79; // [sp+18h] [bp-230h]
+  void *v81[2]; // [sp+20h] [bp-228h] BYREF
+  _BYTE v82[6]; // [sp+28h] [bp-220h] BYREF
+  void *v83[2]; // [sp+2Eh] [bp-21Ah] BYREF
+  void *v84[2]; // [sp+38h] [bp-210h] BYREF
+  int v85[3]; // [sp+40h] [bp-208h] BYREF
+  void *v86; // [sp+4Ch] [bp-1FCh] BYREF
+  void *v87; // [sp+50h] [bp-1F8h] BYREF
+  void *v88; // [sp+54h] [bp-1F4h] BYREF
+  void *v89; // [sp+58h] [bp-1F0h] BYREF
+  int v90; // [sp+5Ch] [bp-1ECh] BYREF
+  void *v91; // [sp+60h] [bp-1E8h] BYREF
+  void *v92; // [sp+64h] [bp-1E4h] BYREF
+  void *__dst; // [sp+68h] [bp-1E0h] BYREF
+  void *v94; // [sp+6Ch] [bp-1DCh] BYREF
+  _BYTE v95[8]; // [sp+70h] [bp-1D8h] BYREF
+  _DWORD v96[2]; // [sp+78h] [bp-1D0h] BYREF
+  _BYTE v97[208]; // [sp+80h] [bp-1C8h] BYREF
+  _BYTE v98[8]; // [sp+150h] [bp-F8h] BYREF
+  _BYTE v99[4]; // [sp+158h] [bp-F0h] BYREF
+  int v100; // [sp+15Ch] [bp-ECh]
+  int v101[4]; // [sp+160h] [bp-E8h] BYREF
+  int v102[4]; // [sp+170h] [bp-D8h] BYREF
+  int v103[4]; // [sp+180h] [bp-C8h] BYREF
+  _BYTE v104[8]; // [sp+190h] [bp-B8h] BYREF
+  _BYTE v105[8]; // [sp+198h] [bp-B0h] BYREF
+  _BYTE v106[8]; // [sp+1A0h] [bp-A8h] BYREF
+  _BYTE v107[8]; // [sp+1A8h] [bp-A0h] BYREF
+  int v108; // [sp+1B0h] [bp-98h] BYREF
+  std::string *v109; // [sp+1B4h] [bp-94h]
+
+  v77 = 0;
+  if ( a2 )
+  {
+    v94 = a2;
+    Sexy::SMemR((Sexy *)&v94, (void **)this + 1, (void *)4, a4);
+    Sexy::SMemR((Sexy *)&v94, (void **)this + 2, (void *)4, v4);
+    Sexy::SMemR((Sexy *)&v94, (void **)this + 3, (void *)4, v5);
+    Sexy::SMemR((Sexy *)&v94, (void **)this + 4, (void *)4, v6);
+    *(_DWORD *)(*((_DWORD *)this + 5) + 80) = Sexy::gSexyAppBase;
+    Sexy::SMemR((Sexy *)&v94, (void **)(*((_DWORD *)this + 5) + 72), (void *)1, v7);
+    Sexy::SMemR((Sexy *)&v94, (void **)(*((_DWORD *)this + 5) + 84), (void *)4, v8);
+    Sexy::SMemR((Sexy *)&v94, &__dst, (void *)4, v9);
+    if ( (int)__dst >= 1 )
+    {
+      v11 = 0;
+      do
+      {
+        Sexy::SMemR((Sexy *)&v94, (void **)((char *)&v89 + 2), (void *)2, v10);
+        ++v11;
+        Sexy::SMemR((Sexy *)&v94, &v89, (void *)2, v12);
+        v13 = *((_DWORD *)this + 5);
+        v96[0] = HIWORD(v89);
+        v96[1] = (unsigned __int16)v89;
+        std::_Rb_tree<wchar_t,std::pair<wchar_t const,wchar_t>,std::_Select1st<std::pair<wchar_t const,wchar_t>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,wchar_t>>>::_M_insert_unique(
+          v95,
+          v13 + 88,
+          v96);
+      }
+      while ( v11 < (int)__dst );
+    }
+    Sexy::SMemR((Sexy *)&v94, &v92, (void *)4, v10);
+    v14 = (std::string *)v99;
+    v109 = (std::string *)v99;
+    v78 = -1;
+    v79 = 0;
+    while ( 1 )
+    {
+      v15 = (void **)*((_DWORD *)this + 5);
+      if ( ++v78 >= (int)v92 )
+        break;
+      Sexy::FontLayer::FontLayer((Sexy::FontLayer *)v97, (Sexy::FontData *)v15);
+      v16 = (_List_node_base *)(v15 + 28);
+      node = (std::_List_node_base *)std::list<Sexy::FontLayer>::_M_create_node(v16, v97);
+      std::_List_node_base::hook(node, v16);
+      Sexy::FontLayer::~FontLayer((Sexy::FontLayer *)v97);
+      v18 = *(_DWORD *)(*((_DWORD *)this + 5) + 116);
+      Sexy::SMemRStr((Sexy *)&v94, (void **)(v18 + 36), v19);
+      v20 = *((_DWORD *)this + 5);
+      std::string::string(v109, (const std::string *)(v18 + 36));
+      v100 = v18 + 8;
+      std::_Rb_tree<std::string,std::pair<std::string const,Sexy::FontLayer *>,std::_Select1st<std::pair<std::string const,Sexy::FontLayer *>>,std::less<std::string>,std::allocator<std::pair<std::string const,Sexy::FontLayer *>>>::_M_insert_unique(
+        (int)v98,
+        v20 + 120,
+        (std::string *)v99);
+      v21 = -1;
+      std::string::~string(v109);
+      Sexy::SMemR((Sexy *)&v94, &v88, (void *)4, v22);
+      while ( ++v21 < (int)v88 )
+      {
+        std::string::string((std::string *)v84);
+        Sexy::SMemRStr((Sexy *)&v94, v84, v24);
+        v25 = *(std::string **)(v18 + 44);
+        if ( v25 == *(std::string **)(v18 + 48) )
+        {
+          std::vector<std::string>::_M_insert_aux((int *)(v18 + 40), (int)v25, (const std::string *)v84);
+        }
+        else
+        {
+          v26 = 0;
+          if ( v25 )
+          {
+            std::string::string(v25, (const std::string *)v84);
+            v26 = *(_DWORD *)(v18 + 44);
+          }
+          *(_DWORD *)(v18 + 44) = v26 + 4;
+        }
+        std::string::~string((std::string *)v84);
+      }
+      v27 = -1;
+      Sexy::SMemR((Sexy *)&v94, &v88, (void *)4, v23);
+      while ( ++v27 < (int)v88 )
+      {
+        std::string::string((std::string *)((char *)v83 + 2));
+        Sexy::SMemRStr((Sexy *)&v94, (void **)((char *)v83 + 2), v29);
+        v30 = *(std::string **)(v18 + 56);
+        if ( v30 == *(std::string **)(v18 + 60) )
+        {
+          std::vector<std::string>::_M_insert_aux((int *)(v18 + 52), (int)v30, (const std::string *)((char *)v83 + 2));
+        }
+        else
+        {
+          v31 = 0;
+          if ( v30 )
+          {
+            std::string::string(v30, (const std::string *)((char *)v83 + 2));
+            v31 = *(_DWORD *)(v18 + 56);
+          }
+          *(_DWORD *)(v18 + 56) = v31 + 4;
+        }
+        std::string::~string((std::string *)((char *)v83 + 2));
+      }
+      Sexy::SMemR((Sexy *)&v94, &v87, (void *)4, v28);
+      if ( v87 )
+      {
+        v108 = 0;
+        v33 = *(_DWORD *)(v18 + 68);
+        v34 = *(void ***)(v18 + 64);
+        v35 = (v33 - (int)v34) >> 2;
+        if ( v35 <= (unsigned int)v87 )
+        {
+          std::vector<int>::_M_fill_insert((char *)(v18 + 64), *(char **)(v18 + 68), (unsigned int)v87 - v35, &v108);
+          v34 = *(void ***)(v18 + 64);
+        }
+        else
+        {
+          *(_DWORD *)(v18 + 68) = &v34[(_DWORD)v87];
+        }
+        Sexy::SMemR((Sexy *)&v94, v34, (void *)(4 * (_DWORD)v87), v33);
+      }
+      Sexy::SMemR((Sexy *)&v94, &v86, (void *)4, v32);
+      if ( (int)v86 >= 1 )
+      {
+        v37 = 0;
+        do
+        {
+          Sexy::SMemR((Sexy *)&v94, v83, (void *)2, v36);
+          ++v37;
+          CharData = (void **)Sexy::CharDataHashTable::GetCharData(v18 + 76, LOWORD(v83[0]), 1);
+          Sexy::SMemR((Sexy *)&v94, CharData, (void *)0x10, v39);
+          Sexy::SMemR((Sexy *)&v94, CharData + 4, (void *)8, v40);
+          Sexy::SMemR((Sexy *)&v94, CharData + 6, (void *)2, v41);
+          Sexy::SMemR((Sexy *)&v94, (void **)((char *)CharData + 26), (void *)2, v42);
+          Sexy::SMemR((Sexy *)&v94, CharData + 7, (void *)4, v43);
+          Sexy::SMemR((Sexy *)&v94, CharData + 8, (void *)4, v44);
+        }
+        while ( v37 < (int)v86 );
+      }
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 104), (void *)0x10, v36);
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 120), (void *)0x10, v45);
+      Sexy::SMemRStr((Sexy *)&v94, (void **)(v18 + 152), v46);
+      Sexy::SharedImageRef::SharedImageRef((int)v85);
+      if ( !*(_DWORD *)(Sexy::gSexyAppBase + 1652) || !std::string::empty((std::string *)(*((_DWORD *)this + 5) + 152)) )
+        goto LABEL_38;
+      Sexy::ResourceManager::GetIdByPath(
+        (Sexy::ResourceManager *)v82,
+        *(const std::string **)(Sexy::gSexyAppBase + 1652));
+      v47 = 0;
+      if ( !std::string::empty((std::string *)v82) )
+      {
+        Sexy::ResourceManager::GetImage(
+          (Sexy::ResourceManager *)v101,
+          *(const std::string **)(Sexy::gSexyAppBase + 1652));
+        Sexy::SharedImageRef::operator=((int)v85, v101);
+        Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v101);
+        if ( !Sexy::SharedImageRef::operator Sexy::DeviceImage *(v85) )
+        {
+          Sexy::ResourceManager::LoadImage(
+            (Sexy::ResourceManager *)v102,
+            *(const std::string **)(Sexy::gSexyAppBase + 1652));
+          Sexy::SharedImageRef::operator=((int)v85, v102);
+          Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v102);
+        }
+        v47 = Sexy::SharedImageRef::operator Sexy::DeviceImage *(v85) != 0;
+      }
+      std::string::~string((std::string *)v82);
+      if ( !v47 )
+      {
+LABEL_38:
+        v48 = Sexy::gSexyAppBase;
+        v49 = *(void (__fastcall **)(int *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD))(*(_DWORD *)Sexy::gSexyAppBase
+                                                                                       + 276);
+        std::string::string((std::string *)v104, (const std::string *)(*((_DWORD *)this + 5) + 152));
+        std::string::append((std::string *)v104, (const std::string *)(v18 + 152));
+        std::allocator<char>::allocator(v106, v50);
+        std::string::string(v105, "", v106);
+        v49(v103, v48, v104, v105, 0, 1, 0);
+        Sexy::SharedImageRef::operator=((int)v85, v103);
+        Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v103);
+        std::string::~string((std::string *)v105);
+        std::allocator<char>::~allocator(v106);
+        std::string::~string((std::string *)v104);
+      }
+      Sexy::SharedImageRef::operator=(v18 + 136, v85);
+      v51 = Sexy::SharedImageRef::operator Sexy::DeviceImage *((int *)(v18 + 136)) == 0;
+      v52 = v79;
+      if ( v51 )
+        v52 = 1;
+      v79 = v52;
+      *(_BYTE *)(Sexy::SharedImageRef::operator->((int *)(v18 + 136)) + 84) = 1;
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 156), (void *)4, v53);
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 160), (void *)8, v54);
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 168), (void *)4, v55);
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 172), (void *)4, v56);
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 176), (void *)4, v57);
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 180), (void *)4, v58);
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 184), (void *)4, v59);
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 188), (void *)4, v60);
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 192), (void *)4, v61);
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 196), (void *)4, v62);
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 200), (void *)4, v63);
+      Sexy::SMemR((Sexy *)&v94, (void **)(v18 + 204), (void *)4, v64);
+      Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v85);
+    }
+    Sexy::SMemRStr((Sexy *)&v94, v15 + 36, v14);
+    std::string::string((std::string *)&v91);
+    Sexy::SMemRStr((Sexy *)&v94, &v91, v65);
+    v66 = *((_DWORD *)this + 5);
+    Sexy::ToSexyString((Sexy *)v107, (const std::string *)&v91);
+    std::wstring::operator=(v66 + 148, v107);
+    std::wstring::~wstring(v107);
+    Sexy::SMemR((Sexy *)&v94, (void **)this + 6, (void *)4, v67);
+    Sexy::SMemR((Sexy *)&v94, (void **)&v90, (void *)4, v68);
+    v70 = -1;
+    while ( ++v70 < v90 )
+    {
+      std::string::string((std::string *)v81);
+      Sexy::SMemRStr((Sexy *)&v94, v81, v71);
+      v72 = (std::string *)*((_DWORD *)this + 8);
+      if ( v72 == *((std::string **)this + 9) )
+      {
+        std::vector<std::string>::_M_insert_aux((int *)this + 7, (int)v72, (const std::string *)v81);
+      }
+      else
+      {
+        v73 = 0;
+        if ( v72 )
+        {
+          std::string::string(v72, (const std::string *)v81);
+          v73 = *((_DWORD *)this + 8);
+        }
+        *((_DWORD *)this + 8) = v73 + 4;
+      }
+      std::string::~string((std::string *)v81);
+    }
+    Sexy::SMemR((Sexy *)&v94, (void **)this + 13, (void *)8, v69);
+    Sexy::SMemR((Sexy *)&v94, (void **)this + 15, (void *)1, v74);
+    Sexy::SMemR((Sexy *)&v94, (void **)this + 10, (void *)1, v75);
+    *((_BYTE *)this + 41) = 0;
+    std::string::~string((std::string *)&v91);
+    return (unsigned __int8)v79 == 0;
+  }
+  return v77;
+}
+
+
+7829. __ZN4Sexy9ImageFont19SerializeReadEndianEPvi  (Address: 0x3167f0)
+伪c代码:
+bool __fastcall Sexy::ImageFont::SerializeReadEndian(Sexy::ImageFont *this, void *a2, int a3, int a4)
+{
+  int v4; // r0
+  int v5; // r3
+  int v6; // r0
+  int v7; // r3
+  int v8; // r0
+  int v9; // r3
+  int v10; // r0
+  int v11; // r3
+  int v12; // r3
+  int v13; // r5
+  int v14; // r0
+  int v15; // r3
+  int v16; // r3
+  int v17; // r0
+  int v18; // r5
+  __int16 v19; // r0
+  int v20; // r3
+  int v21; // r0
+  int v22; // r1
+  void *v23; // r0
+  int v24; // r3
+  Sexy::FontData *v25; // r6
+  _List_node_base *v26; // r6
+  std::_List_node_base *node; // r0
+  int v28; // r8
+  int v29; // r3
+  void *v30; // r0
+  void **v31; // r0
+  int v32; // r3
+  int v33; // r6
+  int v34; // r6
+  int v35; // r3
+  void *v36; // r0
+  int v37; // r3
+  int v38; // r3
+  void *v39; // r0
+  void **v40; // r0
+  int v41; // r3
+  std::string *v42; // r1
+  int v43; // r0
+  int v44; // r6
+  void *v45; // r0
+  int v46; // r3
+  int v47; // r3
+  void *v48; // r0
+  void **v49; // r0
+  int v50; // r3
+  std::string *v51; // r1
+  int v52; // r0
+  unsigned int v53; // r0
+  int v54; // r3
+  void **v55; // r1
+  void ***v56; // r10
+  unsigned int v57; // r2
+  int v58; // r6
+  void **v59; // r11
+  void *v60; // r0
+  int v61; // r3
+  int v62; // r0
+  int v63; // r10
+  int v64; // r0
+  int CharData; // r11
+  int v66; // r3
+  int v67; // r0
+  int v68; // r0
+  int v69; // r0
+  int v70; // r0
+  int v71; // r3
+  int v72; // r0
+  int v73; // r0
+  int v74; // r3
+  __int16 v75; // r0
+  int v76; // r3
+  __int16 v77; // r0
+  int v78; // r3
+  int v79; // r0
+  int v80; // r3
+  int v81; // r0
+  int v82; // r0
+  int v83; // r0
+  int v84; // r0
+  int v85; // r0
+  int v86; // r3
+  int v87; // r0
+  int v88; // r0
+  int v89; // r0
+  int v90; // r0
+  int v91; // r3
+  void *v92; // r0
+  void **v93; // r0
+  int v94; // r3
+  _BOOL4 v95; // r10
+  int v96; // r10
+  void (__fastcall *v97)(int *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD); // r11
+  int v98; // r1
+  bool v99; // zf
+  int v100; // r0
+  int v101; // r3
+  int v102; // r0
+  int v103; // r3
+  int v104; // r0
+  int v105; // r0
+  int v106; // r3
+  int v107; // r0
+  int v108; // r3
+  int v109; // r0
+  int v110; // r3
+  int v111; // r0
+  int v112; // r3
+  int v113; // r0
+  int v114; // r3
+  int v115; // r0
+  int v116; // r3
+  int v117; // r0
+  int v118; // r3
+  int v119; // r0
+  int v120; // r3
+  int v121; // r0
+  int v122; // r3
+  int v123; // r0
+  int v124; // r3
+  int v125; // r0
+  std::string *v126; // r6
+  void *v127; // r0
+  void **v128; // r0
+  int v129; // r3
+  int v130; // r3
+  void *v131; // r0
+  void **v132; // r0
+  int v133; // r3
+  int v134; // r4
+  int v135; // r3
+  int v136; // r0
+  int v137; // r3
+  int v138; // r0
+  int v139; // r3
+  int v140; // r5
+  int v141; // r3
+  void *v142; // r0
+  void **v143; // r0
+  int v144; // r3
+  std::string *v145; // r1
+  int v146; // r0
+  __int64 v147; // r0
+  int v148; // r3
+  int v149; // r3
+  int v151; // [sp+14h] [bp-24Ch]
+  int v152; // [sp+14h] [bp-24Ch]
+  int v153; // [sp+18h] [bp-248h]
+  _BYTE v155[8]; // [sp+20h] [bp-240h] BYREF
+  _BYTE v156[6]; // [sp+28h] [bp-238h] BYREF
+  void *v157[2]; // [sp+2Eh] [bp-232h] BYREF
+  _BYTE v158[8]; // [sp+38h] [bp-228h] BYREF
+  int v159[3]; // [sp+40h] [bp-220h] BYREF
+  void *v160; // [sp+4Ch] [bp-214h] BYREF
+  void *v161; // [sp+50h] [bp-210h] BYREF
+  void *i; // [sp+54h] [bp-20Ch] BYREF
+  void *v163; // [sp+58h] [bp-208h] BYREF
+  int j; // [sp+5Ch] [bp-204h] BYREF
+  char v165[4]; // [sp+60h] [bp-200h] BYREF
+  void *v166; // [sp+64h] [bp-1FCh] BYREF
+  void *__dst; // [sp+68h] [bp-1F8h] BYREF
+  void *v168; // [sp+6Ch] [bp-1F4h] BYREF
+  char v169[8]; // [sp+70h] [bp-1F0h] BYREF
+  _DWORD v170[2]; // [sp+78h] [bp-1E8h] BYREF
+  _BYTE v171[208]; // [sp+80h] [bp-1E0h] BYREF
+  char v172[8]; // [sp+150h] [bp-110h] BYREF
+  char v173[4]; // [sp+158h] [bp-108h] BYREF
+  int v174; // [sp+15Ch] [bp-104h]
+  int v175[4]; // [sp+160h] [bp-100h] BYREF
+  int v176[4]; // [sp+170h] [bp-F0h] BYREF
+  int v177[4]; // [sp+180h] [bp-E0h] BYREF
+  _BYTE v178[8]; // [sp+190h] [bp-D0h] BYREF
+  _BYTE v179[8]; // [sp+198h] [bp-C8h] BYREF
+  _BYTE v180[8]; // [sp+1A0h] [bp-C0h] BYREF
+  char v181[4]; // [sp+1A8h] [bp-B8h] BYREF
+  void *v182; // [sp+1ACh] [bp-B4h] BYREF
+  void *v183; // [sp+1B0h] [bp-B0h] BYREF
+  void *v184; // [sp+1B4h] [bp-ACh] BYREF
+  int v185; // [sp+1B8h] [bp-A8h] BYREF
+  void *v186; // [sp+1BCh] [bp-A4h] BYREF
+  void *v187; // [sp+1C0h] [bp-A0h] BYREF
+  void *v188; // [sp+1C4h] [bp-9Ch] BYREF
+  void *v189; // [sp+1C8h] [bp-98h] BYREF
+  std::string *v190; // [sp+1CCh] [bp-94h]
+
+  v151 = 0;
+  if ( a2 )
+  {
+    v168 = a2;
+    Sexy::SMemR((Sexy *)&v168, (void **)this + 1, (void *)4, a4);
+    EndianInt(*((_DWORD *)this + 1));
+    *((_DWORD *)this + 1) = v4;
+    Sexy::SMemR((Sexy *)&v168, (void **)this + 2, (void *)4, v5);
+    EndianInt(*((_DWORD *)this + 2));
+    *((_DWORD *)this + 2) = v6;
+    Sexy::SMemR((Sexy *)&v168, (void **)this + 3, (void *)4, v7);
+    EndianInt(*((_DWORD *)this + 3));
+    *((_DWORD *)this + 3) = v8;
+    Sexy::SMemR((Sexy *)&v168, (void **)this + 4, (void *)4, v9);
+    EndianInt(*((_DWORD *)this + 4));
+    *((_DWORD *)this + 4) = v10;
+    *(_DWORD *)(*((_DWORD *)this + 5) + 80) = Sexy::gSexyAppBase;
+    Sexy::SMemR((Sexy *)&v168, (void **)(*((_DWORD *)this + 5) + 72), (void *)1, v11);
+    Sexy::SMemR((Sexy *)&v168, (void **)(*((_DWORD *)this + 5) + 84), (void *)4, v12);
+    v13 = *((_DWORD *)this + 5);
+    EndianInt(*(_DWORD *)(v13 + 84));
+    *(_DWORD *)(v13 + 84) = v14;
+    Sexy::SMemR((Sexy *)&v168, &__dst, (void *)4, v15);
+    EndianInt((int)__dst);
+    __dst = (void *)v17;
+    if ( v17 >= 1 )
+    {
+      v18 = 0;
+      do
+      {
+        Sexy::SMemR((Sexy *)&v168, (void **)((char *)&v163 + 2), (void *)2, v16);
+        ++v18;
+        EndianUINT16(HIWORD(v163));
+        HIWORD(v163) = v19;
+        Sexy::SMemR((Sexy *)&v168, &v163, (void *)2, v20);
+        EndianUINT16((unsigned __int16)v163);
+        LOWORD(v163) = v21;
+        v22 = *((_DWORD *)this + 5);
+        v170[0] = HIWORD(v163);
+        v170[1] = v21;
+        std::_Rb_tree<wchar_t,std::pair<wchar_t const,wchar_t>,std::_Select1st<std::pair<wchar_t const,wchar_t>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,wchar_t>>>::_M_insert_unique(
+          v169,
+          v22 + 88,
+          v170);
+      }
+      while ( v18 < (int)__dst );
+    }
+    Sexy::SMemR((Sexy *)&v168, &v166, (void *)4, v16);
+    EndianInt((int)v166);
+    v190 = (std::string *)v173;
+    v166 = v23;
+    v152 = -1;
+    v153 = 0;
+    while ( 1 )
+    {
+      v25 = (Sexy::FontData *)*((_DWORD *)this + 5);
+      if ( ++v152 >= (int)v23 )
+        break;
+      Sexy::FontLayer::FontLayer((Sexy::FontLayer *)v171, v25);
+      v26 = (_List_node_base *)((char *)v25 + 112);
+      node = (std::_List_node_base *)std::list<Sexy::FontLayer>::_M_create_node(v26, v171);
+      std::_List_node_base::hook(node, v26);
+      Sexy::FontLayer::~FontLayer((Sexy::FontLayer *)v171);
+      v28 = *(_DWORD *)(*((_DWORD *)this + 5) + 116);
+      Sexy::SMemR((Sexy *)&v168, &v182, (void *)4, v29);
+      EndianInt((int)v182);
+      v182 = v30;
+      std::string::resize((std::string *)(v28 + 36), (unsigned int)v30);
+      v31 = (void **)std::string::c_str((std::string *)(v28 + 36));
+      Sexy::SMemR((Sexy *)&v168, v31, v182, v32);
+      v33 = *((_DWORD *)this + 5);
+      std::string::string(v190, (const std::string *)(v28 + 36));
+      v174 = v28 + 8;
+      std::_Rb_tree<std::string,std::pair<std::string const,Sexy::FontLayer *>,std::_Select1st<std::pair<std::string const,Sexy::FontLayer *>>,std::less<std::string>,std::allocator<std::pair<std::string const,Sexy::FontLayer *>>>::_M_insert_unique(
+        (int)v172,
+        v33 + 120,
+        (std::string *)v173);
+      v34 = -1;
+      std::string::~string(v190);
+      Sexy::SMemR((Sexy *)&v168, &i, (void *)4, v35);
+      EndianInt((int)i);
+      for ( i = v36; ++v34 < (int)v36; v36 = i )
+      {
+        std::string::string((std::string *)v158);
+        Sexy::SMemR((Sexy *)&v168, &v183, (void *)4, v38);
+        EndianInt((int)v183);
+        v183 = v39;
+        std::string::resize((std::string *)v158, (unsigned int)v39);
+        v40 = (void **)std::string::c_str((std::string *)v158);
+        Sexy::SMemR((Sexy *)&v168, v40, v183, v41);
+        v42 = *(std::string **)(v28 + 44);
+        if ( v42 == *(std::string **)(v28 + 48) )
+        {
+          std::vector<std::string>::_M_insert_aux((int *)(v28 + 40), (int)v42, (const std::string *)v158);
+        }
+        else
+        {
+          v43 = 0;
+          if ( v42 )
+          {
+            std::string::string(v42, (const std::string *)v158);
+            v43 = *(_DWORD *)(v28 + 44);
+          }
+          *(_DWORD *)(v28 + 44) = v43 + 4;
+        }
+        std::string::~string((std::string *)v158);
+      }
+      v44 = -1;
+      Sexy::SMemR((Sexy *)&v168, &i, (void *)4, v37);
+      EndianInt((int)i);
+      for ( i = v45; ++v44 < (int)v45; v45 = i )
+      {
+        std::string::string((std::string *)((char *)v157 + 2));
+        Sexy::SMemR((Sexy *)&v168, &v184, (void *)4, v47);
+        EndianInt((int)v184);
+        v184 = v48;
+        std::string::resize((std::string *)((char *)v157 + 2), (unsigned int)v48);
+        v49 = (void **)std::string::c_str((std::string *)((char *)v157 + 2));
+        Sexy::SMemR((Sexy *)&v168, v49, v184, v50);
+        v51 = *(std::string **)(v28 + 56);
+        if ( v51 == *(std::string **)(v28 + 60) )
+        {
+          std::vector<std::string>::_M_insert_aux((int *)(v28 + 52), (int)v51, (const std::string *)((char *)v157 + 2));
+        }
+        else
+        {
+          v52 = 0;
+          if ( v51 )
+          {
+            std::string::string(v51, (const std::string *)((char *)v157 + 2));
+            v52 = *(_DWORD *)(v28 + 56);
+          }
+          *(_DWORD *)(v28 + 56) = v52 + 4;
+        }
+        std::string::~string((std::string *)((char *)v157 + 2));
+      }
+      Sexy::SMemR((Sexy *)&v168, &v161, (void *)4, v46);
+      EndianInt((int)v161);
+      v161 = (void *)v53;
+      if ( v53 )
+      {
+        v185 = 0;
+        v56 = (void ***)(v28 + 64);
+        v55 = *(void ***)(v28 + 64);
+        v57 = (*(_DWORD *)(v28 + 68) - (int)v55) >> 2;
+        if ( v57 <= v53 )
+        {
+          std::vector<int>::_M_fill_insert((char *)(v28 + 64), *(char **)(v28 + 68), v53 - v57, &v185);
+          v55 = *v56;
+        }
+        else
+        {
+          *(_DWORD *)(v28 + 68) = &v55[v53];
+        }
+        v58 = 0;
+        Sexy::SMemR((Sexy *)&v168, v55, (void *)(4 * (_DWORD)v161), v54);
+        if ( (int)v161 >= 1 )
+        {
+          do
+          {
+            v59 = *v56;
+            EndianInt((int)(*v56)[v58]);
+            v59[v58++] = v60;
+          }
+          while ( v58 < (int)v161 );
+        }
+      }
+      Sexy::SMemR((Sexy *)&v168, &v160, (void *)4, v54);
+      EndianInt((int)v160);
+      v160 = (void *)v62;
+      if ( v62 >= 1 )
+      {
+        v63 = 0;
+        do
+        {
+          Sexy::SMemR((Sexy *)&v168, v157, (void *)2, v61);
+          ++v63;
+          EndianUINT16((unsigned __int16)v157[0]);
+          LOWORD(v157[0]) = v64;
+          CharData = Sexy::CharDataHashTable::GetCharData(v28 + 76, v64, 1);
+          Sexy::SMemR((Sexy *)&v168, (void **)CharData, (void *)0x10, v66);
+          EndianInt(*(_DWORD *)CharData);
+          *(_DWORD *)CharData = v67;
+          EndianInt(*(_DWORD *)(CharData + 4));
+          *(_DWORD *)(CharData + 4) = v68;
+          EndianInt(*(_DWORD *)(CharData + 8));
+          *(_DWORD *)(CharData + 8) = v69;
+          EndianInt(*(_DWORD *)(CharData + 12));
+          *(_DWORD *)(CharData + 12) = v70;
+          Sexy::SMemR((Sexy *)&v168, (void **)(CharData + 16), (void *)8, v71);
+          EndianInt(*(_DWORD *)(CharData + 16));
+          *(_DWORD *)(CharData + 16) = v72;
+          EndianInt(*(_DWORD *)(CharData + 20));
+          *(_DWORD *)(CharData + 20) = v73;
+          Sexy::SMemR((Sexy *)&v168, (void **)(CharData + 24), (void *)2, v74);
+          EndianUINT16(*(_WORD *)(CharData + 24));
+          *(_WORD *)(CharData + 24) = v75;
+          Sexy::SMemR((Sexy *)&v168, (void **)(CharData + 26), (void *)2, v76);
+          EndianUINT16(*(_WORD *)(CharData + 26));
+          *(_WORD *)(CharData + 26) = v77;
+          Sexy::SMemR((Sexy *)&v168, (void **)(CharData + 28), (void *)4, v78);
+          EndianInt(*(_DWORD *)(CharData + 28));
+          *(_DWORD *)(CharData + 28) = v79;
+          Sexy::SMemR((Sexy *)&v168, (void **)(CharData + 32), (void *)4, v80);
+          EndianInt(*(_DWORD *)(CharData + 32));
+          *(_DWORD *)(CharData + 32) = v81;
+        }
+        while ( v63 < (int)v160 );
+      }
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 104), (void *)0x10, v61);
+      EndianInt(*(_DWORD *)(v28 + 104));
+      *(_DWORD *)(v28 + 104) = v82;
+      EndianInt(*(_DWORD *)(v28 + 108));
+      *(_DWORD *)(v28 + 108) = v83;
+      EndianInt(*(_DWORD *)(v28 + 112));
+      *(_DWORD *)(v28 + 112) = v84;
+      EndianInt(*(_DWORD *)(v28 + 116));
+      *(_DWORD *)(v28 + 116) = v85;
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 120), (void *)0x10, v86);
+      EndianInt(*(_DWORD *)(v28 + 120));
+      *(_DWORD *)(v28 + 120) = v87;
+      EndianInt(*(_DWORD *)(v28 + 124));
+      *(_DWORD *)(v28 + 124) = v88;
+      EndianInt(*(_DWORD *)(v28 + 128));
+      *(_DWORD *)(v28 + 128) = v89;
+      EndianInt(*(_DWORD *)(v28 + 132));
+      *(_DWORD *)(v28 + 132) = v90;
+      Sexy::SMemR((Sexy *)&v168, &v186, (void *)4, v91);
+      EndianInt((int)v186);
+      v186 = v92;
+      std::string::resize((std::string *)(v28 + 152), (unsigned int)v92);
+      v93 = (void **)std::string::c_str((std::string *)(v28 + 152));
+      Sexy::SMemR((Sexy *)&v168, v93, v186, v94);
+      Sexy::SharedImageRef::SharedImageRef((int)v159);
+      if ( !*(_DWORD *)(Sexy::gSexyAppBase + 1652) || !std::string::empty((std::string *)(*((_DWORD *)this + 5) + 152)) )
+        goto LABEL_39;
+      Sexy::ResourceManager::GetIdByPath(
+        (Sexy::ResourceManager *)v156,
+        *(const std::string **)(Sexy::gSexyAppBase + 1652));
+      v95 = 0;
+      if ( !std::string::empty((std::string *)v156) )
+      {
+        Sexy::ResourceManager::GetImage(
+          (Sexy::ResourceManager *)v175,
+          *(const std::string **)(Sexy::gSexyAppBase + 1652));
+        Sexy::SharedImageRef::operator=((int)v159, v175);
+        Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v175);
+        if ( !Sexy::SharedImageRef::operator Sexy::DeviceImage *(v159) )
+        {
+          Sexy::ResourceManager::LoadImage(
+            (Sexy::ResourceManager *)v176,
+            *(const std::string **)(Sexy::gSexyAppBase + 1652));
+          Sexy::SharedImageRef::operator=((int)v159, v176);
+          Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v176);
+        }
+        v95 = Sexy::SharedImageRef::operator Sexy::DeviceImage *(v159) != 0;
+      }
+      std::string::~string((std::string *)v156);
+      if ( !v95 )
+      {
+LABEL_39:
+        v96 = Sexy::gSexyAppBase;
+        v97 = *(void (__fastcall **)(int *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD))(*(_DWORD *)Sexy::gSexyAppBase
+                                                                                       + 276);
+        std::string::string((std::string *)v178, (const std::string *)(*((_DWORD *)this + 5) + 152));
+        std::string::append((std::string *)v178, (const std::string *)(v28 + 152));
+        std::allocator<char>::allocator(v180, v98);
+        std::string::string(v179, "", v180);
+        v97(v177, v96, v178, v179, 0, 1, 0);
+        Sexy::SharedImageRef::operator=((int)v159, v177);
+        Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v177);
+        std::string::~string((std::string *)v179);
+        std::allocator<char>::~allocator(v180);
+        std::string::~string((std::string *)v178);
+      }
+      Sexy::SharedImageRef::operator=(v28 + 136, v159);
+      v99 = Sexy::SharedImageRef::operator Sexy::DeviceImage *((int *)(v28 + 136)) == 0;
+      v100 = v153;
+      if ( v99 )
+        v100 = 1;
+      v153 = v100;
+      *(_BYTE *)(Sexy::SharedImageRef::operator->((int *)(v28 + 136)) + 84) = 1;
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 156), (void *)4, v101);
+      EndianInt(*(_DWORD *)(v28 + 156));
+      *(_DWORD *)(v28 + 156) = v102;
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 160), (void *)8, v103);
+      EndianInt(*(_DWORD *)(v28 + 160));
+      *(_DWORD *)(v28 + 160) = v104;
+      EndianInt(*(_DWORD *)(v28 + 164));
+      *(_DWORD *)(v28 + 164) = v105;
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 168), (void *)4, v106);
+      EndianInt(*(_DWORD *)(v28 + 168));
+      *(_DWORD *)(v28 + 168) = v107;
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 172), (void *)4, v108);
+      EndianInt(*(_DWORD *)(v28 + 172));
+      *(_DWORD *)(v28 + 172) = v109;
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 176), (void *)4, v110);
+      EndianInt(*(_DWORD *)(v28 + 176));
+      *(_DWORD *)(v28 + 176) = v111;
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 180), (void *)4, v112);
+      EndianInt(*(_DWORD *)(v28 + 180));
+      *(_DWORD *)(v28 + 180) = v113;
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 184), (void *)4, v114);
+      EndianInt(*(_DWORD *)(v28 + 184));
+      *(_DWORD *)(v28 + 184) = v115;
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 188), (void *)4, v116);
+      EndianInt(*(_DWORD *)(v28 + 188));
+      *(_DWORD *)(v28 + 188) = v117;
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 192), (void *)4, v118);
+      EndianInt(*(_DWORD *)(v28 + 192));
+      *(_DWORD *)(v28 + 192) = v119;
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 196), (void *)4, v120);
+      EndianInt(*(_DWORD *)(v28 + 196));
+      *(_DWORD *)(v28 + 196) = v121;
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 200), (void *)4, v122);
+      EndianInt(*(_DWORD *)(v28 + 200));
+      *(_DWORD *)(v28 + 200) = v123;
+      Sexy::SMemR((Sexy *)&v168, (void **)(v28 + 204), (void *)4, v124);
+      EndianInt(*(_DWORD *)(v28 + 204));
+      *(_DWORD *)(v28 + 204) = v125;
+      Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v159);
+      v23 = v166;
+    }
+    Sexy::SMemR((Sexy *)&v168, &v187, (void *)4, v24);
+    v126 = (Sexy::FontData *)((char *)v25 + 144);
+    EndianInt((int)v187);
+    v187 = v127;
+    std::string::resize(v126, (unsigned int)v127);
+    v128 = (void **)std::string::c_str(v126);
+    Sexy::SMemR((Sexy *)&v168, v128, v187, v129);
+    std::string::string((std::string *)v165);
+    Sexy::SMemR((Sexy *)&v168, &v188, (void *)4, v130);
+    EndianInt((int)v188);
+    v188 = v131;
+    std::string::resize((std::string *)v165, (unsigned int)v131);
+    v132 = (void **)std::string::c_str((std::string *)v165);
+    Sexy::SMemR((Sexy *)&v168, v132, v188, v133);
+    v134 = *((_DWORD *)this + 5);
+    Sexy::ToSexyString((Sexy *)v181, (const std::string *)v165);
+    std::wstring::operator=(v134 + 148, v181);
+    std::wstring::~wstring(v181);
+    Sexy::SMemR((Sexy *)&v168, (void **)this + 6, (void *)4, v135);
+    EndianInt(*((_DWORD *)this + 6));
+    *((_DWORD *)this + 6) = v136;
+    Sexy::SMemR((Sexy *)&v168, (void **)&j, (void *)4, v137);
+    EndianInt(j);
+    v140 = -1;
+    for ( j = v138; ++v140 < v138; v138 = j )
+    {
+      std::string::string((std::string *)v155);
+      Sexy::SMemR((Sexy *)&v168, &v189, (void *)4, v141);
+      EndianInt((int)v189);
+      v189 = v142;
+      std::string::resize((std::string *)v155, (unsigned int)v142);
+      v143 = (void **)std::string::c_str((std::string *)v155);
+      Sexy::SMemR((Sexy *)&v168, v143, v189, v144);
+      v145 = (std::string *)*((_DWORD *)this + 8);
+      if ( v145 == *((std::string **)this + 9) )
+      {
+        std::vector<std::string>::_M_insert_aux((int *)this + 7, (int)v145, (const std::string *)v155);
+      }
+      else
+      {
+        v146 = 0;
+        if ( v145 )
+        {
+          std::string::string(v145, (const std::string *)v155);
+          v146 = *((_DWORD *)this + 8);
+        }
+        *((_DWORD *)this + 8) = v146 + 4;
+      }
+      std::string::~string((std::string *)v155);
+    }
+    Sexy::SMemR((Sexy *)&v168, (void **)this + 13, (void *)8, v139);
+    EndianDouble(*(double *)((char *)this + 52));
+    *(_QWORD *)((char *)this + 52) = v147;
+    Sexy::SMemR((Sexy *)&v168, (void **)this + 15, (void *)1, v148);
+    Sexy::SMemR((Sexy *)&v168, (void **)this + 10, (void *)1, v149);
+    *((_BYTE *)this + 41) = 0;
+    std::string::~string((std::string *)v165);
+    return (unsigned __int8)v153 == 0;
+  }
+  return v151;
+}
+
+
+7830. __ZN4Sexy9ImageFont24GenerateActiveFontLayersEv  (Address: 0x317db8)
+伪c代码:
+void __fastcall Sexy::ImageFont::GenerateActiveFontLayers(Sexy::ImageFont *this)
+{
+  _List_node_base *v1; // r4
+  _List_node_base *M_next; // r6
+  _List_node_base *v3; // r0
+  int v4; // r0
+  int v5; // r1
+  int v6; // r5
+  std::_List_node_base *node; // r0
+  double v8; // d9
+  int v9; // r1
+  int v10; // r1
+  _DWORD *v11; // r4
+  int v12; // r1
+  double v13; // d10
+  int v14; // r8
+  int v15; // r5
+  int v16; // r1
+  __int64 v17; // r0
+  int v18; // r12
+  char v19; // r3
+  int v20; // r4
+  int v21; // r5
+  int v22; // r6
+  int v23; // r1
+  int *v24; // r2
+  int v25; // r8
+  int v26; // r10
+  int v27; // lr
+  int *v28; // r9
+  int v29; // lr
+  int v30; // r9
+  Sexy::Image *v31; // r8
+  int v32; // r10
+  int v33; // r11
+  int *v34; // r8
+  int *v35; // r4
+  int v36; // r6
+  Sexy::Image *v37; // r1
+  int v38; // r1
+  int v39; // r4
+  int v40; // r6
+  int v41; // r5
+  float v42; // s0
+  int *v43; // r5
+  int v44; // r8
+  double v45; // d11
+  int v46; // r10
+  double v47; // kr00_8
+  double v48; // r0
+  int v49; // r11
+  unsigned int v50; // r10
+  double v51; // d14
+  double v52; // r0
+  int v53; // r12
+  int v54; // r10
+  int v55; // r11
+  int v56; // r8
+  int v57; // r4
+  int v58; // r10
+  int v59; // r6
+  int v60; // r11
+  _Rb_tree_node_base **p_M_left; // r2
+  int v62; // r0
+  _Rb_tree_node_base *v63; // r1
+  _Rb_tree_node_base *v64; // r3
+  int inserted; // r0
+  int v66; // r5
+  int v67; // r4
+  int v68; // r5
+  _DWORD *v69; // r0
+  int v70; // r1
+  float v71; // s0
+  double v72; // d17
+  double v73; // d16
+  double v74; // d18
+  double v75; // d16
+  int v76; // r0
+  double v77; // d16
+  double v78; // d18
+  double v79; // d16
+  double v80; // d16
+  double v81; // d18
+  int v82; // r0
+  double v83; // d16
+  double v84; // d17
+  int v85; // r0
+  int *v86; // r1
+  int v87; // r0
+  int v88; // r1
+  int v89; // r4
+  char v90; // r5
+  unsigned int v91; // r6
+  __int64 v92; // r2
+  int v93; // r1
+  std::string *v94; // r2
+  int v95; // r0
+  __int64 v96; // r2
+  int v97; // r4
+  unsigned int v98; // r6
+  int v99; // r1
+  std::string *v100; // r2
+  int v101; // r0
+  int v102; // [sp+0h] [bp-2E8h]
+  int v103; // [sp+4h] [bp-2E4h]
+  _DWORD *v104; // [sp+8h] [bp-2E0h]
+  _List_node_base *v105; // [sp+Ch] [bp-2DCh]
+  Sexy::Image *v106; // [sp+10h] [bp-2D8h]
+  int v107; // [sp+14h] [bp-2D4h]
+  int v108; // [sp+18h] [bp-2D0h]
+  Sexy::Image *v109; // [sp+18h] [bp-2D0h]
+  int v110; // [sp+20h] [bp-2C8h]
+  _Rb_tree_node_base **v111; // [sp+20h] [bp-2C8h]
+  unsigned int v112; // [sp+24h] [bp-2C4h]
+  int v113; // [sp+24h] [bp-2C4h]
+  int *v114; // [sp+28h] [bp-2C0h]
+  _Rb_tree_node_base *v115; // [sp+2Ch] [bp-2BCh]
+  Sexy::Image *v116; // [sp+30h] [bp-2B8h]
+  int *v117; // [sp+30h] [bp-2B8h]
+  int v118; // [sp+34h] [bp-2B4h]
+  int v119; // [sp+34h] [bp-2B4h]
+  int v120; // [sp+34h] [bp-2B4h]
+  int *v122; // [sp+3Ch] [bp-2ACh]
+  _BYTE v123[144]; // [sp+40h] [bp-2A8h] BYREF
+  _BYTE v124[144]; // [sp+D0h] [bp-218h] BYREF
+  _DWORD v125[2]; // [sp+160h] [bp-188h] BYREF
+  _BYTE v126[104]; // [sp+168h] [bp-180h] BYREF
+  _DWORD v127[8]; // [sp+1D0h] [bp-118h] BYREF
+  char v128[8]; // [sp+1F0h] [bp-F8h] BYREF
+  _DWORD v129[6]; // [sp+1F8h] [bp-F0h] BYREF
+  char v130[8]; // [sp+210h] [bp-D8h] BYREF
+  _DWORD v131[13]; // [sp+218h] [bp-D0h] BYREF
+  int v132; // [sp+24Ch] [bp-9Ch]
+  Sexy::Image *v133; // [sp+250h] [bp-98h]
+  Sexy::Image *v134; // [sp+254h] [bp-94h]
+
+  if ( *(_BYTE *)(*((_DWORD *)this + 5) + 72) )
+  {
+    v1 = (_List_node_base *)*((_DWORD *)this + 11);
+    v105 = (_List_node_base *)((char *)this + 44);
+    while ( v105 != v1 )
+    {
+      M_next = v1->_M_next;
+      ((void (__fastcall *)(_List_node_base *))v1[1]._M_next->_M_next)(&v1[1]);
+      v3 = v1;
+      v1 = M_next;
+      operator delete(v3);
+    }
+    *((_DWORD *)this + 11) = v105;
+    *((_DWORD *)this + 12) = v105;
+    *((_DWORD *)this + 1) = 0;
+    *((_DWORD *)this + 2) = 0;
+    *((_DWORD *)this + 3) = 0;
+    *((_DWORD *)this + 4) = 0;
+    v4 = *((_DWORD *)this + 5);
+    v104 = v127;
+    v122 = (int *)(v4 + 112);
+    v5 = 1;
+    v131[12] = v126;
+    while ( 1 )
+    {
+      v107 = v5;
+      v86 = (int *)*v122;
+      v122 = v86;
+      if ( v86 == (int *)(v4 + 112) )
+        return;
+      v87 = *((_DWORD *)this + 6);
+      if ( v87 < v86[43] )
+      {
+        v5 = v107;
+        goto LABEL_92;
+      }
+      v88 = v86[44];
+      if ( v87 > v88 && v88 != -1 )
+      {
+        v5 = v107;
+        goto LABEL_92;
+      }
+      v89 = 0;
+      v90 = 1;
+      v91 = 0;
+      LODWORD(v92) = v122[10];
+      v93 = *((_DWORD *)this + 8);
+      if ( v122[11] != (_DWORD)v92 )
+      {
+        do
+        {
+          v94 = (std::string *)(v92 + v89);
+          v89 += 4;
+          ++v91;
+          v95 = std::__find<__gnu_cxx::__normal_iterator<std::string *,std::vector<std::string>>,std::string>(
+                  *((std::string **)this + 7),
+                  v93,
+                  v94);
+          v93 = *((_DWORD *)this + 8);
+          v92 = *((_QWORD *)v122 + 5);
+          if ( v95 == v93 )
+            v90 = 0;
+        }
+        while ( (HIDWORD(v92) - (int)v92) >> 2 > v91 );
+      }
+      LODWORD(v96) = *((_DWORD *)this + 7);
+      if ( v93 != (_DWORD)v96 )
+      {
+        v97 = 0;
+        v98 = 0;
+        v99 = v122[14];
+        do
+        {
+          v100 = (std::string *)(v96 + v97);
+          v97 += 4;
+          ++v98;
+          v101 = std::__find<__gnu_cxx::__normal_iterator<std::string *,std::vector<std::string>>,std::string>(
+                   (std::string *)v122[13],
+                   v99,
+                   v100);
+          v99 = v122[14];
+          v96 = *(_QWORD *)((char *)this + 28);
+          if ( v101 != v99 )
+            v90 = 0;
+        }
+        while ( (HIDWORD(v96) - (int)v96) >> 2 > v98 );
+      }
+      v5 = 0;
+      if ( *((_BYTE *)this + 40) | (unsigned __int8)v90 )
+        break;
+LABEL_92:
+      v4 = *((_DWORD *)this + 5);
+    }
+    v6 = 0;
+    v125[0] = off_5458A8;
+    while ( 1 )
+    {
+      v132 = v6;
+      v6 += 12;
+      if ( v6 == 108 )
+        break;
+      Sexy::SharedImageRef::SharedImageRef((int)&v126[v132]);
+    }
+    *v104 = 0;
+    v104[1] = 0;
+    v104[2] = 0;
+    v104[3] = 0;
+    v104[4] = 0;
+    v127[2] = v104;
+    v127[3] = v104;
+    memset(&v127[5], 0, 12);
+    node = (std::_List_node_base *)std::list<Sexy::ActiveFontLayer>::_M_create_node(v105, v125);
+    std::_List_node_base::hook(node, v105);
+    Sexy::ActiveFontLayer::~ActiveFontLayer((Sexy::ActiveFontLayer *)v125);
+    v108 = *((_DWORD *)this + 12);
+    *(_DWORD *)(v108 + 12) = v122 + 2;
+    *(_BYTE *)(v108 + 112) = ((_BYTE)v122[37] & *((_BYTE *)this + 61)) != 0;
+    v8 = *(double *)((char *)this + 52);
+    v9 = v122[45];
+    if ( v8 == 1.0 )
+    {
+      if ( !v9 || *((_DWORD *)this + 6) == v9 )
+      {
+        Sexy::SharedImageRef::operator=(v108 + 100, v122 + 34);
+        v10 = *((_DWORD *)this + 16);
+        if ( v10 )
+          Sexy::SharedImageRef::operator=(v108 + 100, v10);
+        v11 = (_DWORD *)v122[20];
+        v12 = v122[21] - (_DWORD)v11;
+        if ( v12 >= 1 )
+        {
+          v14 = 0;
+          v15 = v12 / 40;
+          do
+          {
+            ++v14;
+            v129[0] = *(unsigned __int16 *)(v122[23] + 8 * v11[9]);
+            v129[1] = *v11;
+            v129[2] = v11[1];
+            v129[3] = v11[2];
+            v16 = v11[3];
+            v11 += 10;
+            v129[4] = v16;
+            std::_Rb_tree<wchar_t,std::pair<wchar_t const,Sexy::TRect<int>>,std::_Select1st<std::pair<wchar_t const,Sexy::TRect<int>>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,Sexy::TRect<int>>>>::_M_insert_unique(
+              v128,
+              v108 + 116,
+              v129);
+          }
+          while ( v14 < v15 );
+          v13 = 1.0;
+        }
+        else
+        {
+          v13 = 1.0;
+        }
+        goto LABEL_67;
+      }
+    }
+    else if ( !v9 )
+    {
+      v13 = 1.0;
+LABEL_21:
+      v133 = (Sexy::Image *)operator new(0x84u);
+      v106 = v133;
+      Sexy::MemoryImage::MemoryImage(v133, *(Sexy::SexyAppBase **)(*((_DWORD *)this + 5) + 80));
+      v17 = *((_QWORD *)v122 + 10);
+      v118 = HIDWORD(v17);
+      HIDWORD(v17) -= v17;
+      if ( SHIDWORD(v17) >= 1 )
+      {
+        v18 = 0;
+        v19 = 1;
+        v20 = 0;
+        v21 = 0;
+        v22 = 0;
+        v23 = SHIDWORD(v17) / 40;
+        v24 = (int *)(v17 + 12);
+        do
+        {
+          v25 = v24[2];
+          v26 = 0;
+          v27 = *v24;
+          v28 = v24 - 1;
+          v24 += 10;
+          v29 = v27 + v25;
+          v30 = *v28;
+          if ( v25 < v21 )
+            v21 = v25;
+          ++v18;
+          v22 += v30 + 2;
+          if ( v21 != v25 )
+            v26 = 1;
+          if ( v29 > v20 )
+            v20 = v29;
+          if ( v26 | (v20 != v29) )
+            v19 = 0;
+        }
+        while ( v18 < v23 );
+        if ( !v19 )
+        {
+          v134 = (Sexy::Image *)operator new(0x84u);
+          v116 = v134;
+          Sexy::MemoryImage::MemoryImage(v134, *(Sexy::SexyAppBase **)(*((_DWORD *)this + 5) + 80));
+          v31 = v134;
+          v32 = -1;
+          v33 = 0;
+          v119 = v20 - v21;
+          (*(void (__fastcall **)(Sexy::Image *, int))(*(_DWORD *)v134 + 76))(v116, v22);
+          (*(void (__fastcall **)(Sexy::Image *, int, int))(*(_DWORD *)v31 + 120))(v116, 1, 1);
+          Sexy::Graphics::Graphics((Sexy::Graphics *)v123, v134);
+          v34 = v122 + 34;
+          v35 = (int *)v122[20];
+          v36 = (v122[21] - (int)v35) / 40;
+          while ( ++v32 < v36 )
+          {
+            if ( Sexy::SharedImageRef::operator Sexy::Image *(v34) )
+            {
+              v37 = (Sexy::Image *)Sexy::SharedImageRef::operator Sexy::Image *(v34);
+              Sexy::Graphics::DrawImage((int)v123, v37, v33, v35[5] - v21, v35);
+            }
+            v35[5] = v21;
+            --v35[4];
+            v38 = v35[2];
+            *v35 = v33;
+            v38 += 2;
+            v35[1] = 0;
+            v33 += v38;
+            v35[2] = v38;
+            v35[3] = v119;
+            v35 += 10;
+          }
+          Sexy::SharedImageRef::operator=((int)v34, (int)v116);
+          *((_BYTE *)v122 + 144) = 1;
+          Sexy::Graphics::~Graphics((Sexy::Graphics *)v123);
+          v17 = *((_QWORD *)v122 + 10);
+          v118 = v122[21];
+        }
+      }
+      if ( v118 - (int)v17 > 0 )
+      {
+        v42 = v13;
+        v43 = (int *)(v17 + 20);
+        v44 = 0;
+        v40 = 0;
+        v45 = v42;
+        v110 = (v118 - (int)v17) / 40;
+        v120 = v108 + 116;
+        v39 = 0;
+        v117 = v122 + 23;
+        do
+        {
+          ++v44;
+          v46 = *(v43 - 1);
+          v47 = floor((double)v46 * v8 / v45);
+          v48 = ceil((double)(*(v43 - 3) + v46) * v8 / v45);
+          v49 = *v43;
+          v50 = HIDWORD(v48);
+          v112 = LODWORD(v48);
+          v51 = floor((double)*v43 * v8 / v45);
+          v52 = ceil((double)(*(v43 - 2) + v49) * v8 / v45);
+          v53 = v43[4];
+          v43 += 10;
+          v131[0] = *(unsigned __int16 *)(*v117 + 8 * v53);
+          v131[1] = v40;
+          v131[2] = 0;
+          v54 = (int)COERCE_DOUBLE(__PAIR64__(v50, v112)) - (int)v47 - 1;
+          v55 = (int)v52 - (int)v51 - 1;
+          if ( v54 < 0 )
+            v54 = 0;
+          v131[3] = v54;
+          if ( v55 < 0 )
+            v55 = 0;
+          v131[4] = v55;
+          v40 += v54;
+          std::_Rb_tree<wchar_t,std::pair<wchar_t const,Sexy::TRect<int>>,std::_Select1st<std::pair<wchar_t const,Sexy::TRect<int>>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,Sexy::TRect<int>>>>::_M_insert_unique(
+            v130,
+            v120,
+            v131);
+          if ( v55 > v39 )
+            v39 = v55;
+        }
+        while ( v44 < v110 );
+        v41 = v108 + 116;
+      }
+      else
+      {
+        v39 = 0;
+        v40 = 0;
+        v120 = v108 + 116;
+        v117 = v122 + 23;
+        v41 = v108 + 116;
+      }
+      v56 = -1;
+      Sexy::SharedImageRef::operator=(v108 + 100, (int)v106);
+      *(_BYTE *)(v108 + 108) = 1;
+      v109 = v133;
+      (*(void (__fastcall **)(Sexy::Image *, int, int))(*(_DWORD *)v133 + 76))(v106, v40, v39);
+      Sexy::Graphics::Graphics((Sexy::Graphics *)v124, v133);
+      v57 = v122[20];
+      v114 = v122 + 34;
+      v113 = (v122[21] - v57) / 40;
+      v115 = (_Rb_tree_node_base *)(v41 + 4);
+      v111 = (_Rb_tree_node_base **)(v41 + 8);
+      while ( 1 )
+      {
+        ++v56;
+        v66 = v57;
+        if ( v56 >= v113 )
+          break;
+        v57 += 40;
+        if ( Sexy::SharedImageRef::operator Sexy::Image *(v114) )
+        {
+          v58 = *(_DWORD *)(v66 + 36);
+          v59 = *v117;
+          v60 = Sexy::SharedImageRef::operator Sexy::Image *(v114);
+          p_M_left = v111;
+          v62 = *(unsigned __int16 *)(v59 + 8 * v58);
+          v63 = v115;
+          while ( 1 )
+          {
+            v64 = *p_M_left;
+            if ( !*p_M_left )
+              break;
+            if ( v64[1]._M_color >= v62 )
+            {
+              v63 = *p_M_left;
+              p_M_left = &v64->_M_left;
+            }
+            else
+            {
+              p_M_left = &v64->_M_right;
+            }
+          }
+          if ( v63 == v115 || v62 < v63[1]._M_color )
+          {
+            v131[6] = *(unsigned __int16 *)(v59 + 8 * v58);
+            memset(&v131[7], 0, 16);
+            inserted = std::_Rb_tree<wchar_t,std::pair<wchar_t const,Sexy::TRect<int>>,std::_Select1st<std::pair<wchar_t const,Sexy::TRect<int>>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,Sexy::TRect<int>>>>::_M_insert_unique(
+                         v120,
+                         v63);
+          }
+          else
+          {
+            inserted = (int)v63;
+          }
+          Sexy::Graphics::DrawImage(
+            (int)v124,
+            v60,
+            inserted + 20,
+            v66,
+            v102,
+            v103,
+            (int)v104,
+            (int)v105,
+            (int)v106,
+            v107);
+        }
+      }
+      if ( *((_BYTE *)this + 60) )
+      {
+        v67 = *((_DWORD *)v133 + 5);
+        v68 = *((_DWORD *)v133 + 6);
+        v69 = (_DWORD *)(*(int (__fastcall **)(Sexy::Image *))(*(_DWORD *)v109 + 80))(v106);
+        v70 = v68 * v67;
+        if ( v68 * v67 >= 1 )
+        {
+          do
+          {
+            --v70;
+            *v69++ |= 0xFFFFFFu;
+          }
+          while ( v70 );
+        }
+      }
+      *((_DWORD *)v133 + 1) |= 0x80u;
+      (*(void (__fastcall **)(Sexy::Image *))(*(_DWORD *)v109 + 128))(v106);
+      Sexy::Graphics::~Graphics((Sexy::Graphics *)v124);
+LABEL_67:
+      v71 = v13;
+      v72 = v71;
+      v73 = (double)v122[46] * v8 / v71;
+      if ( v73 >= 0.0 )
+        v74 = 0.501;
+      else
+        v74 = -0.501;
+      v75 = v73 + v74;
+      if ( *((_DWORD *)this + 1) < (int)v75 )
+        *((_DWORD *)this + 1) = (int)v75;
+      v76 = v122[48];
+      if ( v76 )
+      {
+        v77 = (double)v76 * v8 / v72;
+        if ( v77 >= 0.0 )
+        {
+          v78 = 0.501;
+LABEL_78:
+          v79 = v77 + v78;
+          if ( *((_DWORD *)this + 3) < (int)v79 )
+            *((_DWORD *)this + 3) = (int)v79;
+          v80 = (double)v122[47] * v8 / v72;
+          if ( v80 >= 0.0 )
+            v81 = 0.501;
+          else
+            v81 = -0.501;
+          v82 = (int)(v80 + v81);
+          if ( (_BYTE)v107 || *((_DWORD *)this + 2) > v82 )
+            *((_DWORD *)this + 2) = v82;
+          v83 = (double)v122[50] * v8 / v72;
+          if ( v83 >= 0.0 )
+            v84 = 0.501;
+          else
+            v84 = -0.501;
+          v85 = (int)(v83 + v84);
+          if ( (_BYTE)v107 || (v5 = 0, *((_DWORD *)this + 4) < v85) )
+          {
+            *((_DWORD *)this + 4) = v85;
+            v5 = 0;
+          }
+          goto LABEL_92;
+        }
+      }
+      else
+      {
+        v77 = (double)v122[49] * v8 / v72;
+        if ( v77 >= 0.0 )
+        {
+          v78 = 0.501;
+          goto LABEL_78;
+        }
+      }
+      v78 = -0.501;
+      goto LABEL_78;
+    }
+    v8 = (double)*((int *)this + 6) * v8;
+    v13 = (double)v9;
+    goto LABEL_21;
+  }
+}
+
+
+7831. __ZN4Sexy9ImageFontD0Ev  (Address: 0x318bdc)
+伪c代码:
+void __fastcall Sexy::ImageFont::~ImageFont(Sexy::ImageFont *this)
+{
+  int v1; // r4
+  _Rb_tree_node_base *v2; // r1
+  int *v3; // r0
+  int v4; // r2
+  _DWORD *v5; // r3
+  _Rb_tree_node_base *v6; // r0
+  void *v7; // r0
+  _DWORD *v8; // r0
+  int v9; // r1
+  void (__fastcall ***v10)(_DWORD); // r4
+  void (__fastcall ***v11)(_DWORD); // r8
+  void *v12; // r0
+  std::string *v13; // r4
+  std::string *v14; // r5
+  void *v15; // r0
+  pthread_mutex_t *v17; // [sp+Ch] [bp-9Ch]
+
+  *(_DWORD *)this = off_5458C8;
+  v17 = (pthread_mutex_t *)(Sexy::gSexyAppBase + 164);
+  pthread_mutex_lock((pthread_mutex_t *)(Sexy::gSexyAppBase + 164));
+  v1 = Sexy::gSexyAppBase;
+  v2 = (_Rb_tree_node_base *)(Sexy::gSexyAppBase + 1020);
+  v3 = (int *)(Sexy::gSexyAppBase + 1024);
+  v4 = Sexy::gSexyAppBase + 1020;
+  while ( 1 )
+  {
+    v5 = (_DWORD *)*v3;
+    if ( !*v3 )
+      break;
+    if ( v5[4] >= (unsigned int)this )
+    {
+      v4 = *v3;
+      v3 = v5 + 2;
+    }
+    else
+    {
+      v3 = v5 + 3;
+    }
+  }
+  v6 = (_Rb_tree_node_base *)(Sexy::gSexyAppBase + 1020);
+  if ( (_Rb_tree_node_base *)v4 != v2 )
+  {
+    v6 = (_Rb_tree_node_base *)(Sexy::gSexyAppBase + 1020);
+    if ( *(_DWORD *)(v4 + 16) <= (unsigned int)this )
+      v6 = (_Rb_tree_node_base *)v4;
+  }
+  v7 = (void *)std::_Rb_tree_rebalance_for_erase(v6, v2);
+  operator delete(v7);
+  --*(_DWORD *)(v1 + 1036);
+  pthread_mutex_unlock(v17);
+  v8 = (_DWORD *)*((_DWORD *)this + 5);
+  v9 = v8[19] - 1;
+  v8[19] = v9;
+  if ( !v9 && v8 )
+    (*(void (__fastcall **)(_DWORD *))(*v8 + 4))(v8);
+  v10 = (void (__fastcall ***)(_DWORD))*((_DWORD *)this + 11);
+  while ( (void (__fastcall ***)(_DWORD))((char *)this + 44) != v10 )
+  {
+    v11 = (void (__fastcall ***)(_DWORD))*v10;
+    (*v10[2])(v10 + 2);
+    v12 = v10;
+    v10 = v11;
+    operator delete(v12);
+  }
+  v13 = (std::string *)*((_DWORD *)this + 7);
+  v14 = (std::string *)*((_DWORD *)this + 8);
+  if ( v13 == v14 )
+  {
+    v15 = (void *)*((_DWORD *)this + 7);
+  }
+  else
+  {
+    do
+    {
+      std::string::~string(v13);
+      v13 = (std::string *)((char *)v13 + 4);
+    }
+    while ( v14 != v13 );
+    v15 = (void *)*((_DWORD *)this + 7);
+  }
+  if ( v15 )
+    operator delete(v15);
+  Sexy::Font::~Font(this);
+  operator delete(this);
+}
+
+
+7832. __ZN4Sexy9ImageFontD1Ev  (Address: 0x319058)
+伪c代码:
+void __fastcall Sexy::ImageFont::~ImageFont(Sexy::ImageFont *this)
+{
+  Sexy::ImageFont::~ImageFont(this);
+}
+
+
+7833. __ZN4Sexy9ImageFont9DuplicateEv  (Address: 0x319068)
+伪c代码:
+Sexy::ImageFont *__fastcall Sexy::ImageFont::Duplicate(Sexy::ImageFont *this)
+{
+  Sexy::ImageFont *v3; // [sp+Ch] [bp-94h]
+
+  v3 = (Sexy::ImageFont *)operator new(0x44u);
+  Sexy::ImageFont::ImageFont(v3, this);
+  return v3;
+}
+
+
+7834. __ZN4Sexy9ImageFontD2Ev  (Address: 0x319154)
+伪c代码:
+void __fastcall Sexy::ImageFont::~ImageFont(Sexy::ImageFont *this)
+{
+  int v1; // r4
+  _Rb_tree_node_base *v2; // r1
+  int *v3; // r0
+  int v4; // r2
+  _DWORD *v5; // r3
+  _Rb_tree_node_base *v6; // r0
+  void *v7; // r0
+  _DWORD *v8; // r0
+  int v9; // r1
+  void (__fastcall ***v10)(_DWORD); // r4
+  void (__fastcall ***v11)(_DWORD); // r8
+  void *v12; // r0
+  std::string *v13; // r4
+  std::string *v14; // r5
+  void *v15; // r0
+  pthread_mutex_t *v17; // [sp+Ch] [bp-9Ch]
+
+  *(_DWORD *)this = off_5458C8;
+  v17 = (pthread_mutex_t *)(Sexy::gSexyAppBase + 164);
+  pthread_mutex_lock((pthread_mutex_t *)(Sexy::gSexyAppBase + 164));
+  v1 = Sexy::gSexyAppBase;
+  v2 = (_Rb_tree_node_base *)(Sexy::gSexyAppBase + 1020);
+  v3 = (int *)(Sexy::gSexyAppBase + 1024);
+  v4 = Sexy::gSexyAppBase + 1020;
+  while ( 1 )
+  {
+    v5 = (_DWORD *)*v3;
+    if ( !*v3 )
+      break;
+    if ( v5[4] >= (unsigned int)this )
+    {
+      v4 = *v3;
+      v3 = v5 + 2;
+    }
+    else
+    {
+      v3 = v5 + 3;
+    }
+  }
+  v6 = (_Rb_tree_node_base *)(Sexy::gSexyAppBase + 1020);
+  if ( (_Rb_tree_node_base *)v4 != v2 )
+  {
+    v6 = (_Rb_tree_node_base *)(Sexy::gSexyAppBase + 1020);
+    if ( *(_DWORD *)(v4 + 16) <= (unsigned int)this )
+      v6 = (_Rb_tree_node_base *)v4;
+  }
+  v7 = (void *)std::_Rb_tree_rebalance_for_erase(v6, v2);
+  operator delete(v7);
+  --*(_DWORD *)(v1 + 1036);
+  pthread_mutex_unlock(v17);
+  v8 = (_DWORD *)*((_DWORD *)this + 5);
+  v9 = v8[19] - 1;
+  v8[19] = v9;
+  if ( !v9 && v8 )
+    (*(void (__fastcall **)(_DWORD *))(*v8 + 4))(v8);
+  v10 = (void (__fastcall ***)(_DWORD))*((_DWORD *)this + 11);
+  while ( (void (__fastcall ***)(_DWORD))((char *)this + 44) != v10 )
+  {
+    v11 = (void (__fastcall ***)(_DWORD))*v10;
+    (*v10[2])(v10 + 2);
+    v12 = v10;
+    v10 = v11;
+    operator delete(v12);
+  }
+  v13 = (std::string *)*((_DWORD *)this + 7);
+  v14 = (std::string *)*((_DWORD *)this + 8);
+  if ( v13 == v14 )
+  {
+    v15 = (void *)*((_DWORD *)this + 7);
+  }
+  else
+  {
+    do
+    {
+      std::string::~string(v13);
+      v13 = (std::string *)((char *)v13 + 4);
+    }
+    while ( v14 != v13 );
+    v15 = (void *)*((_DWORD *)this + 7);
+  }
+  if ( v15 )
+    operator delete(v15);
+  Sexy::Font::~Font(this);
+}
+
+
+7835. __ZN4Sexy9ImageFontC2ERKS0_  (Address: 0x3195c8)
+伪c代码:
+void __fastcall Sexy::ImageFont::ImageFont(Sexy::ImageFont *this, const Sexy::ImageFont *a2)
+{
+  Sexy::ImageFont *v3; // r4
+  Sexy::ImageFont *v4; // r5
+  char *v5; // r5
+  Sexy::ImageFont *v6; // [sp+4h] [bp-BCh]
+  Sexy::ImageFont *v8; // [sp+Ch] [bp-B4h] BYREF
+  char v9[8]; // [sp+10h] [bp-B0h] BYREF
+  Sexy::ImageFont *v10; // [sp+18h] [bp-A8h]
+  Sexy::Font *v11; // [sp+1Ch] [bp-A4h]
+  char *v12; // [sp+20h] [bp-A0h]
+  char *v13; // [sp+24h] [bp-9Ch]
+  #806 *v14; // [sp+28h] [bp-98h]
+
+  v10 = this;
+  v11 = this;
+  Sexy::Font::Font(this, a2);
+  *(_DWORD *)v10 = off_5458C8;
+  v6 = v10;
+  *((_DWORD *)v10 + 5) = *((_DWORD *)a2 + 5);
+  *((_DWORD *)v10 + 6) = *((_DWORD *)a2 + 6);
+  std::vector<std::string>::vector((_DWORD *)v10 + 7, (int *)a2 + 7);
+  *((_BYTE *)v10 + 40) = *((_BYTE *)a2 + 40);
+  v3 = v10;
+  *((_BYTE *)v10 + 41) = *((_BYTE *)a2 + 41);
+  v4 = v10;
+  *((_DWORD *)v10 + 12) = 0;
+  *((_DWORD *)v4 + 11) = 0;
+  v5 = (char *)v4 + 44;
+  v12 = (char *)v10 + 44;
+  v13 = (char *)v10 + 44;
+  *((_DWORD *)v10 + 11) = (char *)v10 + 44;
+  *((_DWORD *)v10 + 12) = v12;
+  *(_QWORD *)((char *)v10 + 52) = *(_QWORD *)((char *)a2 + 52);
+  *((_BYTE *)v10 + 60) = *((_BYTE *)a2 + 60);
+  *((_BYTE *)v10 + 61) = *((_BYTE *)a2 + 61);
+  *((_DWORD *)v10 + 16) = *((_DWORD *)a2 + 16);
+  v14 = (#806 *)(Sexy::gSexyAppBase + 164);
+  pthread_mutex_lock((pthread_mutex_t *)(Sexy::gSexyAppBase + 164));
+  v8 = v10;
+  std::_Rb_tree<Sexy::ImageFont *,Sexy::ImageFont *,std::_Identity<Sexy::ImageFont *>,std::less<Sexy::ImageFont *>,std::allocator<Sexy::ImageFont *>>::_M_insert_unique(
+    v9,
+    Sexy::gSexyAppBase + 1016,
+    &v8);
+  pthread_mutex_unlock(v14);
+  ++*(_DWORD *)(*((_DWORD *)v6 + 5) + 76);
+  if ( *((_BYTE *)v3 + 41) )
+    std::list<Sexy::ActiveFontLayer>::operator=(v5, (char *)a2 + 44);
+}
+
+
+7845. __ZN4Sexy9ImageFontC2EPNS_5ImageERKSs  (Address: 0x321170)
+伪c代码:
+void __fastcall Sexy::ImageFont::ImageFont(_List_node_base **this, Sexy::Image *a2, const std::string *a3)
+{
+  Sexy::FontData *v4; // r4
+  _List_node_base **v8; // [sp+14h] [bp-BCh] BYREF
+  _BYTE v9[12]; // [sp+18h] [bp-B8h] BYREF
+  Sexy::Font *v10; // [sp+24h] [bp-ACh]
+  char *v11; // [sp+28h] [bp-A8h]
+  char *v12; // [sp+2Ch] [bp-A4h]
+  _List_node_base *v13; // [sp+30h] [bp-A0h]
+  char *v14; // [sp+34h] [bp-9Ch]
+  #806 *v15; // [sp+38h] [bp-98h]
+  Sexy::FontData *v16; // [sp+3Ch] [bp-94h]
+
+  v10 = (Sexy::Font *)this;
+  Sexy::Font::Font(this);
+  *this = (_List_node_base *)off_5458C8;
+  v11 = (char *)(this + 7);
+  this[7] = 0;
+  v12 = (char *)(this + 8);
+  this[8] = 0;
+  this[9] = 0;
+  this[12] = 0;
+  this[11] = 0;
+  v13 = (_List_node_base *)(this + 11);
+  v14 = (char *)(this + 11);
+  this[11] = (_List_node_base *)(this + 11);
+  this[12] = v13;
+  v15 = (#806 *)(Sexy::gSexyAppBase + 164);
+  pthread_mutex_lock((pthread_mutex_t *)(Sexy::gSexyAppBase + 164));
+  v8 = this;
+  std::_Rb_tree<Sexy::ImageFont *,Sexy::ImageFont *,std::_Identity<Sexy::ImageFont *>,std::less<Sexy::ImageFont *>,std::allocator<Sexy::ImageFont *>>::_M_insert_unique(
+    v9,
+    Sexy::gSexyAppBase + 1016,
+    &v8);
+  pthread_mutex_unlock(v15);
+  this[13] = 0;
+  this[14] = (_List_node_base *)1072693248;
+  this[16] = 0;
+  v16 = (Sexy::FontData *)operator new(0x9Cu);
+  v4 = v16;
+  Sexy::FontData::FontData(v16);
+  this[5] = (_List_node_base *)v4;
+  ++*((_DWORD *)v16 + 19);
+  Sexy::FontData::LoadLegacy(this[5], a2, a3);
+  this[6] = this[5][10]._M_prev;
+  *((_BYTE *)this + 40) = 0;
+  Sexy::ImageFont::GenerateActiveFontLayers((Sexy::ImageFont *)this);
+  *((_BYTE *)this + 41) = 1;
+}
+
+
+7846. __ZN4Sexy9ImageFontC1EPNS_5ImageERKSs  (Address: 0x321548)
+伪c代码:
+void __fastcall Sexy::ImageFont::ImageFont(_List_node_base **this, Sexy::Image *a2, const std::string *a3)
+{
+  Sexy::ImageFont::ImageFont(this, a2, a3);
+}
+
+
+7847. __ZN4Sexy9ImageFontC2EPNS_5ImageE  (Address: 0x321558)
+伪c代码:
+void __fastcall Sexy::ImageFont::ImageFont(Sexy::ImageFont *this, Sexy::Image *a2)
+{
+  Sexy::FontData *v3; // r4
+  Sexy::FontData *v4; // r4
+  std::_List_node_base *node; // r0
+  int v6; // r4
+  int *v7; // r5
+  int v8; // r1
+  Sexy::Image *v9; // r0
+  Sexy::Image *v10; // r0
+  Sexy::ImageFont *v13; // [sp+14h] [bp-1ACh] BYREF
+  _BYTE v14[208]; // [sp+18h] [bp-1A8h] BYREF
+  _BYTE v15[8]; // [sp+E8h] [bp-D8h] BYREF
+  _BYTE v16[4]; // [sp+F0h] [bp-D0h] BYREF
+  int *v17; // [sp+F4h] [bp-CCh]
+  _BYTE v18[8]; // [sp+F8h] [bp-C8h] BYREF
+  _BYTE v19[8]; // [sp+100h] [bp-C0h] BYREF
+  _BYTE v20[8]; // [sp+108h] [bp-B8h] BYREF
+  Sexy::Font *v21; // [sp+110h] [bp-B0h]
+  char *v22; // [sp+114h] [bp-ACh]
+  char *v23; // [sp+118h] [bp-A8h]
+  char *v24; // [sp+11Ch] [bp-A4h]
+  char *v25; // [sp+120h] [bp-A0h]
+  #806 *v26; // [sp+124h] [bp-9Ch]
+  Sexy::FontData *v27; // [sp+128h] [bp-98h]
+  std::string *v28; // [sp+12Ch] [bp-94h]
+
+  v21 = this;
+  Sexy::Font::Font(this);
+  *(_DWORD *)this = off_5458C8;
+  v22 = (char *)this + 28;
+  *((_DWORD *)this + 7) = 0;
+  v23 = (char *)this + 32;
+  *((_DWORD *)this + 8) = 0;
+  *((_DWORD *)this + 9) = 0;
+  *((_DWORD *)this + 12) = 0;
+  *((_DWORD *)this + 11) = 0;
+  v24 = (char *)this + 44;
+  v25 = (char *)this + 44;
+  *((_DWORD *)this + 11) = (char *)this + 44;
+  *((_DWORD *)this + 12) = v24;
+  v26 = (#806 *)(Sexy::gSexyAppBase + 164);
+  pthread_mutex_lock((pthread_mutex_t *)(Sexy::gSexyAppBase + 164));
+  v13 = this;
+  std::_Rb_tree<Sexy::ImageFont *,Sexy::ImageFont *,std::_Identity<Sexy::ImageFont *>,std::less<Sexy::ImageFont *>,std::allocator<Sexy::ImageFont *>>::_M_insert_unique(
+    v20,
+    Sexy::gSexyAppBase + 1016,
+    &v13);
+  pthread_mutex_unlock(v26);
+  *(_QWORD *)((char *)this + 52) = 0x3FF0000000000000LL;
+  *((_BYTE *)this + 61) = 0;
+  v27 = (Sexy::FontData *)operator new(0x9Cu);
+  v3 = v27;
+  Sexy::FontData::FontData(v27);
+  *((_DWORD *)this + 5) = v3;
+  ++*((_DWORD *)v27 + 19);
+  *(_BYTE *)(*((_DWORD *)this + 5) + 72) = 1;
+  v4 = (Sexy::FontData *)*((_DWORD *)this + 5);
+  *((_DWORD *)this + 6) = *((_DWORD *)v4 + 21);
+  *((_BYTE *)this + 41) = 0;
+  *((_BYTE *)this + 60) = 0;
+  *((_BYTE *)this + 40) = 0;
+  Sexy::FontLayer::FontLayer((Sexy::FontLayer *)v14, v4);
+  v4 = (Sexy::FontData *)((char *)v4 + 112);
+  node = (std::_List_node_base *)std::list<Sexy::FontLayer>::_M_create_node(v4, v14);
+  std::_List_node_base::hook(node, (_List_node_base *)v4);
+  Sexy::FontLayer::~FontLayer((Sexy::FontLayer *)v14);
+  v6 = *((_DWORD *)this + 5);
+  v7 = *(int **)(v6 + 116);
+  std::allocator<char>::allocator(v19, v8);
+  std::string::string(v18, "", v19);
+  v28 = (std::string *)v16;
+  std::string::string((std::string *)v16, (const std::string *)v18);
+  v17 = v7 + 2;
+  std::_Rb_tree<std::string,std::pair<std::string const,Sexy::FontLayer *>,std::_Select1st<std::pair<std::string const,Sexy::FontLayer *>>,std::less<std::string>,std::allocator<std::pair<std::string const,Sexy::FontLayer *>>>::_M_insert_unique(
+    (int)v15,
+    v6 + 120,
+    (std::string *)v16);
+  std::string::~string(v28);
+  std::string::~string((std::string *)v18);
+  std::allocator<char>::~allocator(v19);
+  *((_DWORD *)this + 16) = a2;
+  Sexy::SharedImageRef::operator=((int)(v7 + 34), (int)a2);
+  v9 = (Sexy::Image *)Sexy::SharedImageRef::operator->(v7 + 34);
+  v7[49] = Sexy::Image::GetHeight(v9);
+  v10 = (Sexy::Image *)Sexy::SharedImageRef::operator->(v7 + 34);
+  v7[46] = Sexy::Image::GetHeight(v10);
+}
+
+
+7848. __ZN4Sexy9ImageFontC1EPNS_5ImageE  (Address: 0x321afc)
+伪c代码:
+void __fastcall Sexy::ImageFont::ImageFont(Sexy::ImageFont *this, Sexy::Image *a2)
+{
+  Sexy::ImageFont::ImageFont(this, a2);
+}
+
+
+7849. __ZN4Sexy9ImageFontC2EPNS_11SexyAppBaseERKSsS4_  (Address: 0x321b0c)
+伪c代码:
+void __fastcall Sexy::ImageFont::ImageFont(
+        Sexy::FontData **this,
+        Sexy::ResStreamsManager **a2,
+        const std::string *a3,
+        const std::string *a4)
+{
+  Sexy::FontData *v5; // r4
+  Sexy::ResStreamsManager *v6; // r0
+  int v7; // r4
+  char *v8; // r4
+  size_t DataLen; // r0
+  const void *v10; // r0
+  int v11; // r5
+  int v12; // r2
+  int v13; // r3
+  char *v14; // r4
+  size_t v15; // r0
+  __int64 v16; // r2
+  int v17; // r4
+  int v18; // r6
+  __int64 v19; // r2
+  int DataPtr; // r4
+  int v21; // r2
+  int v22; // r3
+  _BYTE __src[16]; // [sp+18h] [bp-210h] BYREF
+  unsigned int v28[22]; // [sp+28h] [bp-200h] BYREF
+  _DWORD v29[8]; // [sp+80h] [bp-1A8h] BYREF
+  _BYTE __s2[16]; // [sp+A0h] [bp-188h] BYREF
+  unsigned int v31[22]; // [sp+B0h] [bp-178h] BYREF
+  _DWORD v32[8]; // [sp+108h] [bp-120h] BYREF
+  _DWORD v33[8]; // [sp+128h] [bp-100h] BYREF
+  _BYTE v34[8]; // [sp+148h] [bp-E0h] BYREF
+  _BYTE v35[8]; // [sp+150h] [bp-D8h] BYREF
+  _BYTE v36[4]; // [sp+158h] [bp-D0h] BYREF
+  Sexy::FontData **v37; // [sp+15Ch] [bp-CCh] BYREF
+  _BYTE v38[8]; // [sp+160h] [bp-C8h] BYREF
+  _BYTE v39[8]; // [sp+168h] [bp-C0h] BYREF
+  _BYTE v40[12]; // [sp+170h] [bp-B8h] BYREF
+  Sexy::Font *v41; // [sp+17Ch] [bp-ACh]
+  char *v42; // [sp+180h] [bp-A8h]
+  char *v43; // [sp+184h] [bp-A4h]
+  Sexy::FontData *v44; // [sp+188h] [bp-A0h]
+  char *v45; // [sp+18Ch] [bp-9Ch]
+  #806 *v46; // [sp+190h] [bp-98h]
+  Sexy::FontData *v47; // [sp+194h] [bp-94h]
+
+  v41 = (Sexy::Font *)this;
+  Sexy::Font::Font(this);
+  *this = (Sexy::FontData *)off_5458C8;
+  v42 = (char *)(this + 7);
+  this[7] = 0;
+  v43 = (char *)(this + 8);
+  this[8] = 0;
+  this[9] = 0;
+  this[12] = 0;
+  this[11] = 0;
+  v44 = (Sexy::FontData *)(this + 11);
+  v45 = (char *)(this + 11);
+  this[11] = (Sexy::FontData *)(this + 11);
+  this[12] = v44;
+  v46 = (#806 *)(Sexy::gSexyAppBase + 164);
+  pthread_mutex_lock((pthread_mutex_t *)(Sexy::gSexyAppBase + 164));
+  v37 = this;
+  std::_Rb_tree<Sexy::ImageFont *,Sexy::ImageFont *,std::_Identity<Sexy::ImageFont *>,std::less<Sexy::ImageFont *>,std::allocator<Sexy::ImageFont *>>::_M_insert_unique(
+    v40,
+    Sexy::gSexyAppBase + 1016,
+    &v37);
+  pthread_mutex_unlock(v46);
+  this[16] = 0;
+  this[13] = 0;
+  this[14] = (Sexy::FontData *)1072693248;
+  *((_BYTE *)this + 61) = 0;
+  v47 = (Sexy::FontData *)operator new(0x9Cu);
+  v5 = v47;
+  Sexy::FontData::FontData(v47);
+  this[5] = v5;
+  ++*((_DWORD *)v47 + 19);
+  std::string::operator=((char *)this[5] + 152, a4);
+  std::string::string((std::string *)v36, a3);
+  std::string::append((std::string *)v36, ".cfw2");
+  std::operator+<char>((std::string *)v35, "cached\\", (std::string *)v36);
+  Sexy::GetAppDataFolder((Sexy *)v38);
+  std::string::string((std::string *)v34, (const std::string *)v38);
+  std::string::append((std::string *)v34, (const std::string *)v35);
+  std::string::~string((std::string *)v38);
+  Sexy::Buffer::Buffer(v33);
+  if ( (!Sexy::SexyAppBase::ReadBufferFromFile(
+           (Sexy::SexyAppBase *)a2,
+           (const std::string *)v36,
+           (Sexy::Buffer *)v33,
+           1)
+     || Sexy::Buffer::GetDataLen((Sexy::Buffer *)v33) <= 15)
+    && (!Sexy::SexyAppBase::ReadBufferFromFile(
+           (Sexy::SexyAppBase *)a2,
+           (const std::string *)v35,
+           (Sexy::Buffer *)v33,
+           1)
+     || Sexy::Buffer::GetDataLen((Sexy::Buffer *)v33) <= 15)
+    && (!Sexy::SexyAppBase::ReadBufferFromFile(
+           (Sexy::SexyAppBase *)a2,
+           (const std::string *)v34,
+           (Sexy::Buffer *)v33,
+           1)
+     || Sexy::Buffer::GetDataLen((Sexy::Buffer *)v33) < 16) )
+  {
+    goto LABEL_13;
+  }
+  v6 = a2[436];
+  if ( v6 && Sexy::ResStreamsManager::IsInitialized(v6) )
+  {
+    DataPtr = Sexy::Buffer::GetDataPtr((Sexy::Buffer *)v33);
+    Sexy::Buffer::GetDataLen((Sexy::Buffer *)v33);
+    Sexy::ImageFont::SerializeReadEndian((Sexy::ImageFont *)this, (void *)(DataPtr + 16), v21, v22);
+    goto LABEL_19;
+  }
+  Sexy::Buffer::Buffer(v32);
+  v7 = 0;
+  if ( Sexy::SexyAppBase::ReadBufferFromFile((Sexy::SexyAppBase *)a2, a3, (Sexy::Buffer *)v32, 1) )
+  {
+    MD5Init(v31);
+    v8 = (char *)Sexy::Buffer::GetDataPtr((Sexy::Buffer *)v32);
+    DataLen = Sexy::Buffer::GetDataLen((Sexy::Buffer *)v32);
+    MD5Update(v31, v8, DataLen);
+    MD5Final(__s2, v31);
+    v10 = (const void *)Sexy::Buffer::GetDataPtr((Sexy::Buffer *)v33);
+    v7 = 0;
+    if ( !memcmp(v10, __s2, 0x10u) )
+    {
+      v11 = Sexy::Buffer::GetDataPtr((Sexy::Buffer *)v33);
+      Sexy::Buffer::GetDataLen((Sexy::Buffer *)v33);
+      v7 = 1;
+      Sexy::ImageFont::SerializeRead((Sexy::ImageFont *)this, (void *)(v11 + 16), v12, v13);
+    }
+  }
+  Sexy::Buffer::~Buffer((Sexy::Buffer *)v32);
+  if ( !v7 )
+  {
+LABEL_13:
+    Sexy::FontData::Load(this[5], (Sexy::SexyAppBase *)a2, a3);
+    this[6] = (Sexy::FontData *)*((_DWORD *)this[5] + 21);
+    *((_BYTE *)this + 40) = 0;
+    Sexy::ImageFont::GenerateActiveFontLayers((Sexy::ImageFont *)this);
+    *((_BYTE *)this + 41) = 1;
+    *((_BYTE *)this + 60) = 0;
+    if ( *((_BYTE *)a2 + 1406) )
+    {
+      Sexy::Buffer::Buffer(v29);
+      if ( Sexy::SexyAppBase::ReadBufferFromFile((Sexy::SexyAppBase *)a2, a3, (Sexy::Buffer *)v29, 1) )
+      {
+        MD5Init(v28);
+        v14 = (char *)Sexy::Buffer::GetDataPtr((Sexy::Buffer *)v29);
+        v15 = Sexy::Buffer::GetDataLen((Sexy::Buffer *)v29);
+        MD5Update(v28, v14, v15);
+        MD5Final(__src, v28);
+        Sexy::GetFileDir((Sexy *)v39, (const std::string *)v34, 0);
+        Sexy::MkDir((int)v39);
+        std::string::~string((std::string *)v39);
+        LODWORD(v16) = 0;
+        v17 = Sexy::ImageFont::SerializeWrite((Sexy::ImageFont *)this, 0, v16);
+        v18 = operator new[](v17 + 16);
+        memcpy((void *)v18, __src, 0x10u);
+        LODWORD(v19) = v17;
+        Sexy::ImageFont::SerializeWrite((Sexy::ImageFont *)this, (void *)(v18 + 16), v19);
+        Sexy::SexyAppBase::WriteBytesToFile((int)a2);
+        if ( v18 )
+          operator delete[]((void *)v18);
+      }
+      Sexy::Buffer::~Buffer((Sexy::Buffer *)v29);
+    }
+  }
+LABEL_19:
+  Sexy::Buffer::~Buffer((Sexy::Buffer *)v33);
+  std::string::~string((std::string *)v34);
+  std::string::~string((std::string *)v35);
+  std::string::~string((std::string *)v36);
+}
+
+
+7850. __ZN4Sexy9ImageFontC1EPNS_11SexyAppBaseERKSsS4_  (Address: 0x3225e8)
+伪c代码:
+void __fastcall Sexy::ImageFont::ImageFont(
+        Sexy::FontData **this,
+        Sexy::ResStreamsManager **a2,
+        const std::string *a3,
+        const std::string *a4)
+{
+  Sexy::ImageFont::ImageFont(this, a2, a3, a4);
+}
+
+
+7851. __ZN4Sexy9ImageFont13ReadFromCacheERKSsS2_  (Address: 0x3225f8)
+伪c代码:
+int __fastcall Sexy::ImageFont::ReadFromCache(Sexy::ImageFont *this, const std::string *a2, const std::string *a3)
+{
+  _BYTE v4[8]; // [sp+0h] [bp-8h] BYREF
+
+  std::operator+<char>((std::string *)v4, "ImageFontWide2:", a2);
+  std::string::~string((std::string *)v4);
+  return 0;
+}
+
+
+7852. __ZN4Sexy9ImageFont11AsImageFontEv  (Address: 0x322638)
+伪c代码:
+void __fastcall Sexy::ImageFont::AsImageFont(Sexy::ImageFont *this)
+{
+  ;
+}
+

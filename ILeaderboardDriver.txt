@@ -1,0 +1,12 @@
+
+9557. __ZN4Sexy18ILeaderboardDriver23CreateLeaderboardDriverEv  (Address: 0x397cf8)
+伪c代码:
+_DWORD *__fastcall Sexy::ILeaderboardDriver::CreateLeaderboardDriver(Sexy::ILeaderboardDriver *this)
+{
+  _DWORD *result; // r0
+
+  result = (_DWORD *)operator new(4u);
+  *result = off_546A88;
+  return result;
+}
+

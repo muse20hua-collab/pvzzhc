@@ -1,0 +1,8 @@
+
+6760. __ZN16PakInterfaceBase5FGetSEPwiP5PFILE  (Address: 0x2b2e7c)
+伪c代码:
+int __fastcall PakInterfaceBase::FGetS(int a1, int a2)
+{
+  return a2;
+}
+

@@ -1,0 +1,17 @@
+
+8316. __ZN4Sexy11DataElementD1Ev  (Address: 0x33df24)
+伪c代码:
+void __fastcall Sexy::DataElement::~DataElement(Sexy::DataElement *this)
+{
+  *(_DWORD *)this = off_545E48;
+}
+
+
+8317. __ZN4Sexy11DataElementD0Ev  (Address: 0x33df3c)
+伪c代码:
+void __fastcall Sexy::DataElement::~DataElement(Sexy::DataElement *this)
+{
+  *(_DWORD *)this = off_545E48;
+  operator delete(this);
+}
+

@@ -1,0 +1,355 @@
+
+2544. __Z16CreateEditWidgetiPN4Sexy12EditListenerEPNS_6DialogE  (Address: 0x114360)
+伪c代码:
+Sexy::EditWidget *__fastcall CreateEditWidget(int a1, Sexy::EditListener *a2, Sexy::Dialog *a3)
+{
+  Sexy::EditWidget *v7; // [sp+14h] [bp-94h]
+
+  v7 = (Sexy::EditWidget *)operator new(0xD8u);
+  Sexy::EditWidget::EditWidget(v7, a1, a2);
+  *(_DWORD *)v7 = off_53F7E8;
+  *((_DWORD *)v7 + 38) = &off_53F964;
+  *((_DWORD *)v7 + 52) = a3;
+  *((_BYTE *)v7 + 212) = 1;
+  Sexy::EditWidget::SetFont(v7, (Sexy::Font *)Sexy::FONT_BRIANNETOD16);
+  (*(void (__fastcall **)(Sexy::EditWidget *, void *, int))(*(_DWORD *)v7 + 160))(v7, &gLawnEditWidgetColors, 5);
+  return v7;
+}
+
+
+2548. __ZN4Sexy10EditWidget6ResizeERKNS_5TRectIiEE  (Address: 0x11488c)
+伪c代码:
+int Sexy::EditWidget::Resize()
+{
+  return Sexy::Widget::Resize();
+}
+
+
+9167. __ZN4Sexy10EditWidgetC2EiPNS_12EditListenerE  (Address: 0x36e58c)
+伪c代码:
+void __fastcall Sexy::EditWidget::EditWidget(Sexy::EditWidget *this, int a2, Sexy::EditListener *a3)
+{
+  Sexy::Widget::Widget(this);
+  *(_DWORD *)this = off_546438;
+  *((_DWORD *)this + 38) = &off_5465B4;
+  std::wstring::basic_string((char *)this + 160);
+  std::wstring::basic_string((char *)this + 164);
+  *((_DWORD *)this + 39) = a2;
+  *((_DWORD *)this + 43) = a3;
+  *((_DWORD *)this + 42) = 0;
+  *((_DWORD *)this + 44) = -1;
+  *((_DWORD *)this + 45) = 0;
+  *((_BYTE *)this + 184) = 0;
+  *((_BYTE *)this + 185) = 0;
+  *((_DWORD *)this + 47) = 1;
+  *((_DWORD *)this + 48) = 0;
+  *((_DWORD *)this + 49) = 0;
+  *((_DWORD *)this + 50) = 0;
+  Sexy::Widget::SetColors(this, gEditWidgetColors, 5);
+  *((_BYTE *)this + 204) = 0;
+}
+
+
+9168. __ZN4Sexy10EditWidget10WantsFocusEv  (Address: 0x36e7a4)
+伪c代码:
+int __fastcall Sexy::EditWidget::WantsFocus(Sexy::EditWidget *this)
+{
+  return 1;
+}
+
+
+9169. __ZN4Sexy10EditWidget7SetFontEPNS_4FontE  (Address: 0x36e7ac)
+伪c代码:
+int __fastcall Sexy::EditWidget::SetFont(Sexy::EditWidget *this, Sexy::Font *a2)
+{
+  int v4; // r0
+  int result; // r0
+
+  v4 = *((_DWORD *)this + 42);
+  if ( v4 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v4 + 4))(v4);
+  result = (*(int (__fastcall **)(Sexy::Font *))(*(_DWORD *)a2 + 52))(a2);
+  *((_DWORD *)this + 42) = result;
+  return result;
+}
+
+
+9170. __ZN4Sexy10EditWidget4DrawEPNS_8GraphicsE  (Address: 0x36e7ec)
+伪c代码:
+void __fastcall Sexy::EditWidget::Draw(Sexy::EditWidget *this, Sexy::Graphics *a2)
+{
+  ;
+}
+
+
+9171. __ZThn152_N4Sexy10EditWidget11ShouldClearEv  (Address: 0x36e7f0)
+伪c代码:
+int __fastcall `non-virtual thunk to'Sexy::EditWidget::ShouldClear(Sexy::EditWidget *this)
+{
+  int v2; // r5
+
+  v2 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 5) + 16))(*((_DWORD *)this + 5));
+  if ( v2 )
+    std::wstring::operator=((char *)this + 8, &unk_4E9D00);
+  return v2;
+}
+
+
+9172. __ZN4Sexy10EditWidget11ShouldClearEv  (Address: 0x36e838)
+伪c代码:
+int __fastcall Sexy::EditWidget::ShouldClear(Sexy::EditWidget *this)
+{
+  int v2; // r5
+
+  v2 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 43) + 16))(*((_DWORD *)this + 43));
+  if ( v2 )
+    std::wstring::operator=((char *)this + 160, &unk_4E9D00);
+  return v2;
+}
+
+
+9173. __ZThn152_N4Sexy10EditWidget22ShouldChangeCharactersEiiPKw  (Address: 0x36e87c)
+伪c代码:
+int __fastcall `non-virtual thunk to'Sexy::EditWidget::ShouldChangeCharacters(int a1)
+{
+  return Sexy::EditWidget::ShouldChangeCharacters(a1 - 152);
+}
+
+
+9174. __ZN4Sexy10EditWidget22ShouldChangeCharactersEiiPKw  (Address: 0x36e890)
+伪c代码:
+int __fastcall Sexy::EditWidget::ShouldChangeCharacters(Sexy::EditManager *a1, int a2, int a3, _DWORD *a4)
+{
+  int v5; // r4
+  _DWORD *v6; // r5
+  int *v7; // r6
+  int v8; // r0
+  int (__fastcall *v9)(int *, int, _BYTE *); // r8
+  int v10; // r4
+  void *Text; // r10
+  Sexy::EditManager *Manager; // [sp+4h] [bp-D4h]
+  _BYTE v18[8]; // [sp+18h] [bp-C0h] BYREF
+  _BYTE v19[8]; // [sp+20h] [bp-B8h] BYREF
+  _BYTE v20[8]; // [sp+28h] [bp-B0h] BYREF
+  _BYTE v21[8]; // [sp+30h] [bp-A8h] BYREF
+  _BYTE v22[8]; // [sp+38h] [bp-A0h] BYREF
+  _BYTE v23[8]; // [sp+40h] [bp-98h] BYREF
+
+  Manager = (Sexy::EditManager *)Sexy::EditManager::GetManager(a1);
+  if ( *((int *)a1 + 44) < 1 || (int)Sexy::EditManager::GetTextLength(Manager) < *((_DWORD *)a1 + 44) || (v5 = 0, a3) )
+  {
+    v6 = (_DWORD *)((char *)a1 + 160);
+    std::wstring::basic_string(v18, (char *)a1 + 160);
+    std::wstring::substr(v20, v18, 0, a2);
+    std::wstring::basic_string(v19, v20);
+    std::wstring::append(v19, a4);
+    std::wstring::operator=((char *)a1 + 160, v19);
+    std::wstring::~wstring(v19);
+    std::wstring::~wstring(v20);
+    if ( a3 + a2 < (unsigned int)std::wstring::length(v18) )
+    {
+      std::wstring::substr(v21, v18, a3 + a2, 256);
+      std::wstring::operator+=(v6, v21);
+      std::wstring::~wstring(v21);
+    }
+    while ( 1 )
+    {
+      v7 = (int *)*((_DWORD *)a1 + 43);
+      v8 = *v7;
+      if ( !*a4 )
+        break;
+      if ( !(*(int (__fastcall **)(int *, _DWORD))(v8 + 8))(v7, *((_DWORD *)a1 + 39)) )
+      {
+        v5 = 0;
+        std::wstring::operator=(v6, v18);
+        goto LABEL_13;
+      }
+      ++a4;
+    }
+    v9 = *(int (__fastcall **)(int *, int, _BYTE *))(v8 + 12);
+    v10 = *((_DWORD *)a1 + 39);
+    Text = Sexy::EditManager::GetText(Manager);
+    std::allocator<wchar_t>::allocator(v23);
+    std::wstring::basic_string(v22, Text, v23);
+    v5 = v9(v7, v10, v22);
+    std::wstring::~wstring(v22);
+    std::allocator<wchar_t>::~allocator(v23);
+    if ( !v5 )
+      std::wstring::operator=(v6, v18);
+LABEL_13:
+    std::wstring::~wstring(v18);
+  }
+  return v5;
+}
+
+
+9175. __ZThn152_N4Sexy10EditWidget12EditingEndedEv  (Address: 0x36ed00)
+伪c代码:
+int __fastcall `non-virtual thunk to'Sexy::EditWidget::EditingEnded(Sexy::EditWidget *this)
+{
+  int *Manager; // r0
+  void *Text; // r0
+
+  *((_BYTE *)this + 32) = 0;
+  Manager = Sexy::EditManager::GetManager(0);
+  Text = Sexy::EditManager::GetText((Sexy::EditManager *)Manager);
+  std::wstring::operator=((char *)this + 8, Text);
+  return (***((int (__fastcall ****)(_DWORD, _DWORD, char *))this + 5))(
+           *((_DWORD *)this + 5),
+           *((_DWORD *)this + 1),
+           (char *)this + 8);
+}
+
+
+9176. __ZN4Sexy10EditWidget12EditingEndedEv  (Address: 0x36ed48)
+伪c代码:
+int __fastcall Sexy::EditWidget::EditingEnded(Sexy::EditWidget *this)
+{
+  int *Manager; // r0
+  void *Text; // r0
+
+  *((_BYTE *)this + 184) = 0;
+  Manager = Sexy::EditManager::GetManager(0);
+  Text = Sexy::EditManager::GetText((Sexy::EditManager *)Manager);
+  std::wstring::operator=((char *)this + 160, Text);
+  return (***((int (__fastcall ****)(_DWORD, _DWORD, char *))this + 43))(
+           *((_DWORD *)this + 43),
+           *((_DWORD *)this + 39),
+           (char *)this + 160);
+}
+
+
+9177. __ZN4Sexy10EditWidget6UpdateEv  (Address: 0x36ed90)
+伪c代码:
+int __fastcall Sexy::EditWidget::Update(Sexy::EditWidget *this)
+{
+  return Sexy::Widget::Update(this);
+}
+
+
+9178. __ZN4Sexy10EditWidget9LostFocusEv  (Address: 0x36eda0)
+伪c代码:
+int __fastcall Sexy::EditWidget::LostFocus(Sexy::EditWidget *this)
+{
+  int *Manager; // r0
+
+  Manager = Sexy::EditManager::GetManager(this);
+  Sexy::EditManager::EndEditing((Sexy::EditManager *)Manager);
+  *((_BYTE *)this + 184) = 0;
+  return Sexy::Widget::LostFocus((int)this);
+}
+
+
+9179. __ZN4Sexy10EditWidget7SetTextERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x36edc8)
+伪c代码:
+int __fastcall Sexy::EditWidget::SetText(unsigned __int8 *a1, int a2)
+{
+  int *Manager; // r0
+
+  std::wstring::operator=(a1 + 160, a2);
+  if ( a1[79] )
+  {
+    Manager = Sexy::EditManager::GetManager((Sexy::EditManager *)a1[79]);
+    Sexy::EditManager::SetText((int)Manager, a2);
+  }
+  return (*(int (__fastcall **)(unsigned __int8 *))(*(_DWORD *)a1 + 68))(a1);
+}
+
+
+9180. __ZN4Sexy10EditWidget8GotFocusEv  (Address: 0x36ee0c)
+伪c代码:
+id __fastcall Sexy::EditWidget::GotFocus(Sexy::EditWidget *this)
+{
+  Sexy::EditManager *v2; // r0
+  int *Manager; // r5
+  int v5[6]; // [sp+8h] [bp-18h] BYREF
+
+  Sexy::Widget::GotFocus((int)this);
+  *((_BYTE *)this + 184) = 1;
+  v2 = (Sexy::EditManager *)(*(int (__fastcall **)(int *, Sexy::EditWidget *))(*(_DWORD *)this + 64))(v5, this);
+  Manager = Sexy::EditManager::GetManager(v2);
+  Sexy::EditManager::SetBounds(
+    (Sexy::EditManager *)Manager,
+    v5[0],
+    v5[1],
+    *((_DWORD *)this + 12),
+    *((_DWORD *)this + 13),
+    *((unsigned __int8 *)this + 204));
+  Sexy::EditManager::SetText((int)Manager, (int)this + 160);
+  Sexy::EditManager::SetTextColor(
+    (int)Manager,
+    *(_DWORD *)(*((_DWORD *)this + 21) + 32),
+    *(_DWORD *)(*((_DWORD *)this + 21) + 36),
+    *(_DWORD *)(*((_DWORD *)this + 21) + 40),
+    *(float *)(*((_DWORD *)this + 21) + 44));
+  Sexy::EditManager::SetBackgroundColor(
+    (int)Manager,
+    **((_DWORD **)this + 21),
+    *(_DWORD *)(*((_DWORD *)this + 21) + 4),
+    *(_DWORD *)(*((_DWORD *)this + 21) + 8),
+    *(float *)(*((_DWORD *)this + 21) + 12));
+  Sexy::EditManager::SetDelegate(Manager, (int)this + 152);
+  Sexy::EditManager::SetEnablesReturnKeyAutomatically((Sexy::EditManager *)Manager, *((_BYTE *)this + 185) == 0);
+  Sexy::EditManager::SetKeyboardType((int)Manager, *((_DWORD *)this + 47));
+  Sexy::EditManager::SetAutoCapitalizationType((int)Manager, *((_DWORD *)this + 48));
+  Sexy::EditManager::SetBorderStyle((int)Manager, *((_DWORD *)this + 49));
+  Sexy::EditManager::SetReturnKeyType((int)Manager, *((_DWORD *)this + 50));
+  return Sexy::EditManager::BeginEditing((Sexy::EditManager *)Manager);
+}
+
+
+9181. __ZN4Sexy10EditWidget6ResizeEiiii  (Address: 0x36ef10)
+伪c代码:
+Sexy::WidgetManager *__fastcall Sexy::EditWidget::Resize(
+        Sexy::EditWidget *this,
+        int a2,
+        int a3,
+        int a4,
+        Sexy::WidgetManager *a5)
+{
+  return Sexy::Widget::Resize(this, a2, a3, a4, a5);
+}
+
+
+9182. __ZN4Sexy10EditWidgetD0Ev  (Address: 0x36ef30)
+伪c代码:
+void __fastcall Sexy::EditWidget::~EditWidget(Sexy::EditWidget *this)
+{
+  int v1; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_546438;
+  *((_DWORD *)this + 38) = &off_5465B4;
+  v1 = *((_DWORD *)this + 42);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  std::wstring::~wstring((char *)this + 164);
+  std::wstring::~wstring((char *)this + 160);
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+
+
+9183. __ZN4Sexy10EditWidgetD1Ev  (Address: 0x36f104)
+伪c代码:
+void __fastcall Sexy::EditWidget::~EditWidget(Sexy::EditWidget *this)
+{
+  Sexy::EditWidget::~EditWidget(this);
+}
+
+
+9184. __ZN4Sexy10EditWidgetD2Ev  (Address: 0x36f114)
+伪c代码:
+void __fastcall Sexy::EditWidget::~EditWidget(Sexy::EditWidget *this)
+{
+  int v1; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_546438;
+  *((_DWORD *)this + 38) = &off_5465B4;
+  v1 = *((_DWORD *)this + 42);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  std::wstring::~wstring((char *)this + 164);
+  std::wstring::~wstring((char *)this + 160);
+  Sexy::Widget::~Widget(this);
+}
+

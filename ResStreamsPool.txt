@@ -1,0 +1,91 @@
+
+8450. __ZN4Sexy14ResStreamsPool7DestroyEv  (Address: 0x347954)
+伪c代码:
+int __fastcall Sexy::ResStreamsPool::Destroy(Sexy::ResStreamsPool *this)
+{
+  int result; // r0
+  unsigned int v3; // r0
+  unsigned int i; // r6
+  unsigned int v5; // r1
+
+  result = *((unsigned __int8 *)this + 4);
+  if ( result )
+  {
+    v3 = *((_DWORD *)this + 2);
+    if ( v3 )
+    {
+      for ( i = 0; i < v3; ++i )
+      {
+        if ( *(_DWORD *)(*((_DWORD *)this + 7) + 4 * i) )
+        {
+          (*(void (__fastcall **)(_DWORD, Sexy::ResStreamsPool *, unsigned int))(**(_DWORD **)(Sexy::gSexyAppBase + 28)
+                                                                               + 24))(
+            *(_DWORD *)(Sexy::gSexyAppBase + 28),
+            this,
+            i);
+          v3 = *((_DWORD *)this + 2);
+        }
+      }
+    }
+    result = (*(int (__fastcall **)(_DWORD, Sexy::ResStreamsPool *))(**(_DWORD **)(Sexy::gSexyAppBase + 28) + 20))(
+               *(_DWORD *)(Sexy::gSexyAppBase + 28),
+               this);
+    if ( result )
+    {
+      if ( *((_DWORD *)this + 2) )
+      {
+        v5 = 0;
+        do
+        {
+          *(_DWORD *)(*((_DWORD *)this + 6) + 4 * v5) = 0;
+          *(_DWORD *)(*((_DWORD *)this + 7) + 4 * v5++) = 0;
+        }
+        while ( *((_DWORD *)this + 2) > v5 );
+      }
+      result = 0;
+      *((_BYTE *)this + 4) = 0;
+    }
+  }
+  return result;
+}
+
+
+8454. __ZN4Sexy14ResStreamsPool14InitDescriptorEPNS_23ResStreamPoolDescriptorE  (Address: 0x347db8)
+伪c代码:
+int __fastcall Sexy::ResStreamsPool::InitDescriptor(int a1, _DWORD *a2)
+{
+  int v4; // r0
+  int v5; // r1
+  unsigned int v6; // r4
+  int result; // r0
+  int v8; // r1
+
+  std::string::operator=(a1, a2);
+  *(_DWORD *)(a1 + 12) = a2[32];
+  *(_DWORD *)(a1 + 16) = a2[33];
+  v4 = a2[34];
+  *(_DWORD *)(a1 + 8) = v4;
+  v5 = a2[35];
+  v6 = 0;
+  *(_DWORD *)(a1 + 20) = v5;
+  *(_BYTE *)(a1 + 4) = 0;
+  *(_DWORD *)(a1 + 24) = operator new[](4 * v4);
+  *(_DWORD *)(a1 + 28) = operator new[](4 * *(_DWORD *)(a1 + 8));
+  *(_DWORD *)(a1 + 32) = operator new[](8 * *(_DWORD *)(a1 + 8));
+  result = *(_DWORD *)(a1 + 8);
+  if ( result )
+  {
+    result = 0;
+    do
+    {
+      *(_DWORD *)(*(_DWORD *)(a1 + 24) + 4 * v6) = 0;
+      *(_DWORD *)(*(_DWORD *)(a1 + 28) + 4 * v6) = 0;
+      *(_DWORD *)(*(_DWORD *)(a1 + 32) + 8 * v6) = 0;
+      v8 = *(_DWORD *)(a1 + 32) + 8 * v6++;
+      *(_DWORD *)(v8 + 4) = 0;
+    }
+    while ( *(_DWORD *)(a1 + 8) > v6 );
+  }
+  return result;
+}
+

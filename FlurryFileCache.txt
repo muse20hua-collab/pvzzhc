@@ -1,0 +1,278 @@
+4627. +[FlurryFileCache createInstanceWithApiKey:agentVersion:]  (Address: 0x233250)
+伪c代码:
+id __cdecl +[FlurryFileCache createInstanceWithApiKey:agentVersion:](id a1, SEL a2, id a3, id a4)
+{
+  id v4; // r0
+  id v6; // [sp+Ch] [bp-9Ch]
+
+  objc_sync_enter(a1);
+  if ( !gInstance )
+  {
+    v6 = objc_msgSend(a1, "alloc");
+    v4 = objc_msgSend(a4, "retain");
+    gInstance = (int)objc_msgSend(v6, "initWithApiKey:agentVersion:", a3, v4);
+    objc_msgSend(a4, "release");
+  }
+  objc_sync_exit(a1);
+  return (id)gInstance;
+}
+
+------------------------------
+
+4628. +[FlurryFileCache instance]  (Address: 0x233378)
+伪c代码:
+id __cdecl +[FlurryFileCache instance](id a1, SEL a2)
+{
+  return (id)gInstance;
+}
+
+------------------------------
+
+4629. -[FlurryFileCache initWithApiKey:agentVersion:]  (Address: 0x233388)
+伪c代码:
+FlurryFileCache *__cdecl -[FlurryFileCache initWithApiKey:agentVersion:](FlurryFileCache *self, SEL a2, id a3, id a4)
+{
+  FlurryFileCache *v6; // r0
+  FlurryFileCache *v7; // r6
+  objc_super v9; // [sp+0h] [bp-14h] BYREF
+
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___FlurryFileCache;
+  v6 = MEMORY[0x6217E8](&v9, "init");
+  v7 = v6;
+  if ( v6 )
+  {
+    -[FlurryFileCache setApiKey:](v6, "setApiKey:", a3);
+    -[FlurryFileCache setAgentVersion:](v7, "setAgentVersion:", a4);
+  }
+  return v7;
+}
+
+------------------------------
+
+4630. -[FlurryFileCache createDirectoryPath]  (Address: 0x2333e8)
+伪c代码:
+id __cdecl -[FlurryFileCache createDirectoryPath](FlurryFileCache *self, SEL a2)
+{
+  NSArray *v2; // r0
+  id v3; // r0
+  NSString *v4; // r4
+  NSFileManager *v5; // r0
+  NSFileManager *v6; // r0
+
+  v2 = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, 1u, 1);
+  v3 = MEMORY[0x621294](v2, "objectAtIndex:", 0);
+  v4 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@/Flurry"), v3);
+  v5 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  if ( !MEMORY[0x621310](v5, "fileExistsAtPath:", v4) )
+  {
+    v6 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+    MEMORY[0x6213E8](v6, "createDirectoryAtPath:withIntermediateDirectories:attributes:error:", v4, 1, 0, 0);
+  }
+  return v4;
+}
+
+------------------------------
+
+4631. -[FlurryFileCache createFilePath:forCurentAgentVersion:]  (Address: 0x2334a0)
+伪c代码:
+id __cdecl -[FlurryFileCache createFilePath:forCurentAgentVersion:](FlurryFileCache *self, SEL a2, id a3, bool a4)
+{
+  _BOOL4 v5; // r6
+  id v7; // r3
+  __CFString *agentVersion; // r4
+
+  v5 = a4;
+  v7 = -[FlurryFileCache createDirectoryPath](self, "createDirectoryPath");
+  agentVersion = &stru_5483C0;
+  if ( v5 )
+    agentVersion = (__CFString *)self->_agentVersion;
+  return MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("%@/flurryCache_%@_%@_%@.archive"),
+           v7,
+           a3,
+           self->_apiKey,
+           agentVersion);
+}
+
+------------------------------
+
+4632. -[FlurryFileCache save:prefix:]  (Address: 0x233524)
+伪c代码:
+id __cdecl -[FlurryFileCache save:prefix:](FlurryFileCache *self, SEL a2, id a3, id a4)
+{
+  id v5; // r5
+
+  v5 = -[FlurryFileCache createFilePath:forCurentAgentVersion:](self, "createFilePath:forCurentAgentVersion:", a4, 1);
+  if ( !MEMORY[0x6213C8](&OBJC_CLASS___NSKeyedArchiver, "archiveRootObject:toFile:", a3, v5) )
+  {
+    v5 = 0;
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    {
+      NSLog(&cfstr_Flurryfilecach.isa, a3);
+      return 0;
+    }
+  }
+  return v5;
+}
+
+------------------------------
+
+4633. -[FlurryFileCache save:prefix:forCurentAgentVersion:]  (Address: 0x2335a0)
+伪c代码:
+id __cdecl -[FlurryFileCache save:prefix:forCurentAgentVersion:](FlurryFileCache *self, SEL a2, id a3, id a4, bool a5)
+{
+  id v6; // r5
+
+  v6 = -[FlurryFileCache createFilePath:forCurentAgentVersion:](self, "createFilePath:forCurentAgentVersion:", a4, a5);
+  if ( !MEMORY[0x6213C8](&OBJC_CLASS___NSKeyedArchiver, "archiveRootObject:toFile:", a3, v6) )
+  {
+    v6 = 0;
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    {
+      NSLog(&cfstr_Flurryfilecach.isa, a3);
+      return 0;
+    }
+  }
+  return v6;
+}
+
+------------------------------
+
+4634. -[FlurryFileCache get:]  (Address: 0x233620)
+伪c代码:
+id __cdecl -[FlurryFileCache get:](FlurryFileCache *self, SEL a2, id a3)
+{
+  id v3; // r4
+  NSFileManager *v4; // r0
+  unsigned __int8 v5; // r1
+  id result; // r0
+
+  v3 = -[FlurryFileCache createFilePath:forCurentAgentVersion:](self, "createFilePath:forCurentAgentVersion:", a3, 1);
+  v4 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  v5 = MEMORY[0x621310](v4, "fileExistsAtPath:", v3);
+  result = 0;
+  if ( v5 )
+    return MEMORY[0x62137C](&OBJC_CLASS___NSKeyedUnarchiver, "unarchiveObjectWithFile:", v3);
+  return result;
+}
+
+------------------------------
+
+4635. -[FlurryFileCache get:forCurentAgentVersion:]  (Address: 0x233694)
+伪c代码:
+id __cdecl -[FlurryFileCache get:forCurentAgentVersion:](FlurryFileCache *self, SEL a2, id a3, bool a4)
+{
+  id v4; // r4
+  NSFileManager *v5; // r0
+  unsigned __int8 v6; // r1
+  id result; // r0
+
+  v4 = -[FlurryFileCache createFilePath:forCurentAgentVersion:](self, "createFilePath:forCurentAgentVersion:", a3, a4);
+  v5 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  v6 = MEMORY[0x621310](v5, "fileExistsAtPath:", v4);
+  result = 0;
+  if ( v6 )
+    return MEMORY[0x62137C](&OBJC_CLASS___NSKeyedUnarchiver, "unarchiveObjectWithFile:", v4);
+  return result;
+}
+
+------------------------------
+
+4636. -[FlurryFileCache remove:]  (Address: 0x233704)
+伪c代码:
+char __cdecl -[FlurryFileCache remove:](FlurryFileCache *self, SEL a2, id a3)
+{
+  id v3; // r4
+  NSFileManager *v4; // r0
+
+  v3 = -[FlurryFileCache createFilePath:forCurentAgentVersion:](self, "createFilePath:forCurentAgentVersion:", a3, 1);
+  v4 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  return MEMORY[0x621364](v4, "removeItemAtPath:error:", v3, 0);
+}
+
+------------------------------
+
+4637. -[FlurryFileCache remove:forCurentAgentVersion:]  (Address: 0x233750)
+伪c代码:
+char __cdecl -[FlurryFileCache remove:forCurentAgentVersion:](FlurryFileCache *self, SEL a2, id a3, bool a4)
+{
+  id v4; // r4
+  NSFileManager *v5; // r0
+
+  v4 = -[FlurryFileCache createFilePath:forCurentAgentVersion:](self, "createFilePath:forCurentAgentVersion:", a3, a4);
+  v5 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  return MEMORY[0x621364](v5, "removeItemAtPath:error:", v4, 0);
+}
+
+------------------------------
+
+4638. -[FlurryFileCache removeCache]  (Address: 0x233798)
+伪c代码:
+char __cdecl -[FlurryFileCache removeCache](FlurryFileCache *self, SEL a2)
+{
+  id v2; // r4
+  NSFileManager *v3; // r0
+
+  v2 = -[FlurryFileCache createDirectoryPath](self, "createDirectoryPath");
+  v3 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  return MEMORY[0x621364](v3, "removeItemAtPath:error:", v2, 0);
+}
+
+------------------------------
+
+4639. -[FlurryFileCache dealloc]  (Address: 0x2337e0)
+伪c代码:
+void __cdecl -[FlurryFileCache dealloc](FlurryFileCache *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-18h] BYREF
+
+  MEMORY[0x621264](self->_apiKey, "release");
+  self->_apiKey = 0;
+  MEMORY[0x621264](self->_agentVersion, "release");
+  self->_agentVersion = 0;
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___FlurryFileCache;
+  -[FlurryFileCache dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+4640. -[FlurryFileCache apiKey]  (Address: 0x233858)
+伪c代码:
+NSString *__cdecl -[FlurryFileCache apiKey](FlurryFileCache *self, SEL a2)
+{
+  return (NSString *)objc_getProperty(self, a2, 4, 0);
+}
+
+------------------------------
+
+4641. -[FlurryFileCache setApiKey:]  (Address: 0x233870)
+伪c代码:
+void __cdecl -[FlurryFileCache setApiKey:](FlurryFileCache *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 1);
+}
+
+------------------------------
+
+4642. -[FlurryFileCache agentVersion]  (Address: 0x233894)
+伪c代码:
+NSString *__cdecl -[FlurryFileCache agentVersion](FlurryFileCache *self, SEL a2)
+{
+  return (NSString *)objc_getProperty(self, a2, 8, 0);
+}
+
+------------------------------
+
+4643. -[FlurryFileCache setAgentVersion:]  (Address: 0x2338ac)
+伪c代码:
+void __cdecl -[FlurryFileCache setAgentVersion:](FlurryFileCache *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 1);
+}
+
+------------------------------
+

@@ -1,0 +1,288 @@
+10281. -[EBISU_UniversalUtilities isLandscape]  (Address: 0x408050)
+伪c代码:
+bool __cdecl -[EBISU_UniversalUtilities isLandscape](EBISU_UniversalUtilities *self, SEL a2)
+{
+  return (unsigned int)&(*(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mInterfaceOrientation))[-1].isa
+       + 1 <= 1;
+}
+
+------------------------------
+
+10282. -[EBISU_UniversalUtilities isPortrait]  (Address: 0x408068)
+伪c代码:
+bool __cdecl -[EBISU_UniversalUtilities isPortrait](EBISU_UniversalUtilities *self, SEL a2)
+{
+  return (unsigned int)&(*(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mInterfaceOrientation))[-1].isa
+       + 3 <= 1;
+}
+
+------------------------------
+
+10283. -[EBISU_UniversalUtilities setOrientation:]  (Address: 0x408080)
+伪c代码:
+void __cdecl -[EBISU_UniversalUtilities setOrientation:](EBISU_UniversalUtilities *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mInterfaceOrientation) = (Class)a3;
+}
+
+------------------------------
+
+10284. -[EBISU_UniversalUtilities getOrientation]  (Address: 0x408090)
+伪c代码:
+int __cdecl -[EBISU_UniversalUtilities getOrientation](EBISU_UniversalUtilities *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mInterfaceOrientation);
+}
+
+------------------------------
+
+10285. -[EBISU_UniversalUtilities copyWithZone:]  (Address: 0x4080a0)
+伪c代码:
+id __cdecl -[EBISU_UniversalUtilities copyWithZone:](EBISU_UniversalUtilities *self, SEL a2, _NSZone *a3)
+{
+  return self;
+}
+
+------------------------------
+
+10286. -[EBISU_UniversalUtilities retain]  (Address: 0x4080a4)
+伪c代码:
+EBISU_UniversalUtilities *__cdecl -[EBISU_UniversalUtilities retain](EBISU_UniversalUtilities *self, SEL a2)
+{
+  return self;
+}
+
+------------------------------
+
+10287. -[EBISU_UniversalUtilities retainCount]  (Address: 0x4080a8)
+伪c代码:
+unsigned int __cdecl -[EBISU_UniversalUtilities retainCount](EBISU_UniversalUtilities *self, SEL a2)
+{
+  return -1;
+}
+
+------------------------------
+
+10288. -[EBISU_UniversalUtilities release]  (Address: 0x4080b0)
+伪c代码:
+void __cdecl -[EBISU_UniversalUtilities release](EBISU_UniversalUtilities *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+10289. -[EBISU_UniversalUtilities autorelease]  (Address: 0x4080b4)
+伪c代码:
+EBISU_UniversalUtilities *__cdecl -[EBISU_UniversalUtilities autorelease](EBISU_UniversalUtilities *self, SEL a2)
+{
+  return self;
+}
+
+------------------------------
+
+10290. +[EBISU_UniversalUtilities allocWithZone:]  (Address: 0x4080b8)
+伪c代码:
+id __cdecl +[EBISU_UniversalUtilities allocWithZone:](id a1, SEL a2, _NSZone *a3)
+{
+  id v3; // r0
+
+  v3 = objc_msgSend(a1, "sharedInstance", a3);
+  return objc_msgSend(v3, "retain");
+}
+
+------------------------------
+
+10291. -[EBISU_UniversalUtilities isDeviceIpad]  (Address: 0x4080dc)
+伪c代码:
+bool __cdecl -[EBISU_UniversalUtilities isDeviceIpad](EBISU_UniversalUtilities *self, SEL a2)
+{
+  return -[EBISU_UniversalUtilities getUserInterfaceIdiom](self, "getUserInterfaceIdiom") == 1;
+}
+
+------------------------------
+
+10292. -[EBISU_UniversalUtilities isDeviceIphone]  (Address: 0x4080f8)
+伪c代码:
+bool __cdecl -[EBISU_UniversalUtilities isDeviceIphone](EBISU_UniversalUtilities *self, SEL a2)
+{
+  return -[EBISU_UniversalUtilities getUserInterfaceIdiom](self, "getUserInterfaceIdiom") == 0;
+}
+
+------------------------------
+
+10293. -[EBISU_UniversalUtilities hasRetinaDisplay]  (Address: 0x408114)
+伪c代码:
+bool __cdecl -[EBISU_UniversalUtilities hasRetinaDisplay](EBISU_UniversalUtilities *self, SEL a2)
+{
+  UIScreen *v3; // r0
+  objc_class *v4; // r0
+  int v5; // r4
+  UIScreen *v6; // r0
+
+  if ( *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mRetinaDisplay) == (Class)-1 )
+  {
+    v3 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+    v4 = (objc_class *)(unsigned __int8)MEMORY[0x6212DC](v3, "respondsToSelector:", "scale");
+    if ( (_BYTE)v4 )
+    {
+      v5 = OBJC_IVAR___EBISU_UniversalUtilities_mRetinaDisplay;
+      v6 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+      *(Class *)((char *)&self->super.isa + v5) = (Class)(COERCE_FLOAT(MEMORY[0x6212E0](v6, "scale")) == 2.0);
+    }
+    else
+    {
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mRetinaDisplay) = v4;
+    }
+  }
+  return *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mRetinaDisplay) != 0;
+}
+
+------------------------------
+
+10294. -[EBISU_UniversalUtilities getUserInterfaceIdiom]  (Address: 0x4081c0)
+伪c代码:
+int __cdecl -[EBISU_UniversalUtilities getUserInterfaceIdiom](EBISU_UniversalUtilities *self, SEL a2)
+{
+  UIDevice *v3; // r0
+  objc_class *v4; // r0
+  int v5; // r5
+  UIDevice *v6; // r0
+
+  if ( *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mDeviceUIIdiom) == (Class)-1 )
+  {
+    v3 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+    v4 = (objc_class *)(unsigned __int8)MEMORY[0x621630](v3, "respondsToSelector:", "userInterfaceIdiom");
+    if ( (_BYTE)v4 )
+    {
+      v5 = OBJC_IVAR___EBISU_UniversalUtilities_mDeviceUIIdiom;
+      v6 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+      *(Class *)((char *)&self->super.isa + v5) = (Class)MEMORY[0x621634](v6, "userInterfaceIdiom");
+    }
+    else
+    {
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mDeviceUIIdiom) = v4;
+    }
+  }
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mDeviceUIIdiom);
+}
+
+------------------------------
+
+10295. -[EBISU_UniversalUtilities getScreenHeight]  (Address: 0x408250)
+伪c代码:
+float __cdecl -[EBISU_UniversalUtilities getScreenHeight](EBISU_UniversalUtilities *self, SEL a2)
+{
+  UIScreen *v3; // r0
+  objc_class *v4; // r2
+  _DWORD v6[6]; // [sp+0h] [bp-18h] BYREF
+
+  if ( *(float *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mScreenHeight) == 0.0 )
+  {
+    v3 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+    objc_msgSend_stret(v6, (SEL)v3, "bounds");
+    if ( -[EBISU_UniversalUtilities isPortrait](self, "isPortrait") )
+      v4 = (objc_class *)v6[3];
+    else
+      v4 = (objc_class *)v6[2];
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mScreenHeight) = v4;
+  }
+  return *(float *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mScreenHeight);
+}
+
+------------------------------
+
+10296. -[EBISU_UniversalUtilities getScreenWidth]  (Address: 0x4082dc)
+伪c代码:
+float __cdecl -[EBISU_UniversalUtilities getScreenWidth](EBISU_UniversalUtilities *self, SEL a2)
+{
+  UIScreen *v3; // r0
+  objc_class *v4; // r2
+  _DWORD v6[6]; // [sp+0h] [bp-18h] BYREF
+
+  if ( *(float *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mScreenWidth) == 0.0 )
+  {
+    v3 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+    objc_msgSend_stret(v6, (SEL)v3, "bounds");
+    if ( -[EBISU_UniversalUtilities isPortrait](self, "isPortrait") )
+      v4 = (objc_class *)v6[2];
+    else
+      v4 = (objc_class *)v6[3];
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mScreenWidth) = v4;
+  }
+  return *(float *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mScreenWidth);
+}
+
+------------------------------
+
+10297. -[EBISU_UniversalUtilities updateScreenSize]  (Address: 0x408368)
+伪c代码:
+void __cdecl -[EBISU_UniversalUtilities updateScreenSize](EBISU_UniversalUtilities *self, SEL a2)
+{
+  UIScreen *v3; // r0
+  objc_class *v4; // r6
+  objc_class *v5; // r5
+  _DWORD v6[7]; // [sp+0h] [bp-1Ch] BYREF
+
+  v3 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+  objc_msgSend_stret(v6, (SEL)v3, "bounds");
+  v4 = (objc_class *)v6[3];
+  v5 = (objc_class *)v6[2];
+  if ( -[EBISU_UniversalUtilities isPortrait](self, "isPortrait") )
+  {
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mScreenWidth) = v5;
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mScreenHeight) = v4;
+  }
+  else
+  {
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mScreenWidth) = v4;
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mScreenHeight) = v5;
+  }
+}
+
+------------------------------
+
+10298. -[EBISU_UniversalUtilities init]  (Address: 0x4083f0)
+伪c代码:
+EBISU_UniversalUtilities *__cdecl -[EBISU_UniversalUtilities init](EBISU_UniversalUtilities *self, SEL a2)
+{
+  objc_super v2; // [sp+0h] [bp-8h] BYREF
+
+  if ( !instance )
+  {
+    v2.receiver = self;
+    v2.super_class = (Class)&OBJC_CLASS___EBISU_UniversalUtilities;
+    self = -[EBISU_UniversalUtilities init](&v2, "init");
+    if ( self )
+    {
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mDeviceUIIdiom) = (Class)-1;
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mRetinaDisplay) = (Class)-1;
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mScreenWidth) = 0;
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mScreenHeight) = 0;
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___EBISU_UniversalUtilities_mInterfaceOrientation) = (Class)1;
+    }
+  }
+  return self;
+}
+
+------------------------------
+
+10299. +[EBISU_UniversalUtilities sharedInstance]  (Address: 0x408470)
+伪c代码:
+id __cdecl +[EBISU_UniversalUtilities sharedInstance](id a1, SEL a2)
+{
+  id v2; // r0
+  objc_super v4; // [sp+0h] [bp-Ch] BYREF
+
+  if ( !instance )
+  {
+    v4.receiver = a1;
+    v4.super_class = (Class)&OBJC_METACLASS___EBISU_UniversalUtilities;
+    v2 = objc_msgSendSuper2(&v4, "allocWithZone:");
+    instance = (int)objc_msgSend(v2, "init");
+  }
+  return (id)instance;
+}
+
+------------------------------
+

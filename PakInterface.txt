@@ -1,0 +1,1164 @@
+
+6730. __ZN12PakInterface18SetFileSearchOrderEi  (Address: 0x2b0d58)
+伪c代码:
+int __fastcall PakInterface::SetFileSearchOrder(PakInterface *this, int a2)
+{
+  return a2;
+}
+
+
+6731. __ZN12PakInterface18GetFileSearchOrderEv  (Address: 0x2b0d60)
+伪c代码:
+int __fastcall PakInterface::GetFileSearchOrder(PakInterface *this)
+{
+  return *((_DWORD *)this + 9);
+}
+
+
+6732. __ZN12PakInterface11SetPassCodeEh  (Address: 0x2b0d68)
+伪c代码:
+int __fastcall PakInterface::SetPassCode(int this, unsigned __int8 a2)
+{
+  *(_BYTE *)(this + 40) = a2;
+  return this;
+}
+
+
+6733. __ZN12PakInterface5FTellEP5PFILE  (Address: 0x2b0d70)
+伪c代码:
+int __fastcall PakInterface::FTell(int a1, _DWORD *a2)
+{
+  int result; // r0
+
+  result = 0;
+  if ( *a2 )
+    return a2[1];
+  return result;
+}
+
+
+6734. __ZN12PakInterface5FGetCEP5PFILE  (Address: 0x2b0d84)
+伪c代码:
+int __fastcall PakInterface::FGetC(int a1, int a2)
+{
+  _DWORD *v2; // r3
+  int result; // r0
+  int v5; // r12
+  int v6; // lr
+  unsigned __int8 v7; // r12
+  char v8; // r0
+
+  v2 = *(_DWORD **)a2;
+  result = 0;
+  if ( *(_DWORD *)a2 )
+  {
+    v5 = *(_DWORD *)(a2 + 4);
+    do
+    {
+      result = -1;
+      if ( v5 >= v2[5] )
+        break;
+      v6 = v5 + 1;
+      v7 = *(_BYTE *)(*(_DWORD *)(*v2 + 4) + v2[4] + v5);
+      *(_DWORD *)(a2 + 4) = v6;
+      v8 = *(_BYTE *)(a1 + 40);
+      if ( v8 )
+      {
+        if ( !*(_BYTE *)(a1 + 41) )
+          v8 = 0;
+        v7 ^= v8;
+      }
+      result = v7;
+      v5 = v6;
+    }
+    while ( result == 13 );
+  }
+  return result;
+}
+
+
+6735. __ZN12PakInterface5FGetSEPciP5PFILE  (Address: 0x2b0e00)
+伪c代码:
+int __fastcall PakInterface::FGetS(int a1, int a2, int a3, _DWORD *a4)
+{
+  int result; // r0
+  int v6; // lr
+  int v7; // r4
+  int v8; // r5
+  char v9; // r0
+  char v10; // r5
+
+  result = 0;
+  if ( *a4 )
+  {
+    v6 = 0;
+LABEL_11:
+    if ( v6 < a3 )
+    {
+      v7 = v6 + 1;
+      while ( 1 )
+      {
+        v8 = a4[1];
+        if ( v8 >= *(_DWORD *)(*a4 + 20) )
+          break;
+        v9 = *(_BYTE *)(*(_DWORD *)(*(_DWORD *)*a4 + 4) + *(_DWORD *)(*a4 + 16) + v8);
+        a4[1] = v8 + 1;
+        v10 = *(_BYTE *)(a1 + 40);
+        if ( v10 )
+        {
+          if ( !*(_BYTE *)(a1 + 41) )
+            v10 = 0;
+          v9 ^= v10;
+        }
+        if ( v9 != 13 )
+        {
+          *(_BYTE *)(a2 + v6++) = v9;
+          if ( v9 == 10 )
+            goto LABEL_13;
+          goto LABEL_11;
+        }
+      }
+      result = 0;
+      v7 = v6;
+      if ( v6 )
+        goto LABEL_13;
+    }
+    else
+    {
+      v7 = v6;
+LABEL_13:
+      *(_BYTE *)(a2 + v7) = 0;
+      return a2;
+    }
+  }
+  return result;
+}
+
+
+6736. __ZN12PakInterface4FEofEP5PFILE  (Address: 0x2b0ebc)
+伪c代码:
+bool __fastcall PakInterface::FEof(int a1, _DWORD *a2)
+{
+  _BOOL4 result; // r0
+
+  result = 0;
+  if ( *a2 )
+    return a2[1] >= *(_DWORD *)(*a2 + 20);
+  return result;
+}
+
+
+6737. __ZN12PakInterface9FindCloseEPN4Sexy11IFileSearchE  (Address: 0x2b0ee4)
+伪c代码:
+int __fastcall PakInterface::FindClose(int a1, int a2)
+{
+  if ( a2 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)a2 + 4))(a2);
+  return 1;
+}
+
+
+6738. __ZN12PakInterface12DecryptFReadEPviiP5PFILE  (Address: 0x2b0f0c)
+伪c代码:
+int __fastcall PakInterface::DecryptFRead(int a1, _BYTE *a2, int a3, int a4, int a5)
+{
+  int result; // r0
+  _DWORD *v7; // r4
+  int v8; // r3
+  int v9; // r5
+  int v10; // r6
+  int v11; // r0
+  int v12; // r6
+  int v13; // r3
+  int v14; // r5
+  char *v15; // r5
+  int v16; // r3
+  char v17; // t1
+
+  result = 0;
+  v7 = *(_DWORD **)a5;
+  if ( *(_DWORD *)a5 )
+  {
+    v8 = a4 * a3;
+    v9 = *(_DWORD *)(a5 + 4);
+    v10 = v7[5];
+    v11 = v10 - v9;
+    if ( v8 < v10 - v9 )
+      v11 = v8;
+    if ( v11 >= 1 )
+    {
+      v12 = v9 - 1 - v10;
+      v13 = ~v8;
+      v14 = v9 + v7[4];
+      if ( v12 > v13 )
+        v13 = v12;
+      v15 = (char *)(*(_DWORD *)(*v7 + 4) + v14);
+      v16 = ~v13;
+      do
+      {
+        v17 = *v15++;
+        --v16;
+        *a2++ = *(_BYTE *)(a1 + 40) ^ v17;
+      }
+      while ( v16 );
+      v9 = *(_DWORD *)(a5 + 4);
+    }
+    *(_DWORD *)(a5 + 4) = v9 + v11;
+    return v11 / a3;
+  }
+  return result;
+}
+
+
+6739. __ZN12PakInterface6UnGetCEiP5PFILE  (Address: 0x2b0fb0)
+伪c代码:
+int __fastcall PakInterface::UnGetC(int a1, int a2, _DWORD *a3)
+{
+  int result; // r0
+  int v4; // r0
+
+  result = 0;
+  if ( *a3 )
+  {
+    v4 = a3[1] - 1;
+    if ( v4 <= 0 )
+      v4 = 0;
+    a3[1] = v4;
+    return a2;
+  }
+  return result;
+}
+
+
+6740. __ZN12PakInterface5FSeekEP5PFILEli  (Address: 0x2b0fdc)
+伪c代码:
+int __fastcall PakInterface::FSeek(int a1, int *a2, int a3, int a4)
+{
+  int v4; // r12
+  int result; // r0
+  int v6; // r0
+
+  v4 = *a2;
+  result = -1;
+  if ( !*a2 )
+    return result;
+  switch ( a4 )
+  {
+    case 0:
+      goto LABEL_8;
+    case 1:
+      a3 += a2[1];
+      goto LABEL_8;
+    case 2:
+      a3 = *(_DWORD *)(v4 + 20) - a3;
+LABEL_8:
+      a2[1] = a3;
+      goto LABEL_9;
+  }
+  a3 = a2[1];
+LABEL_9:
+  v6 = *(_DWORD *)(v4 + 20);
+  if ( a3 < v6 )
+    v6 = a3;
+  if ( v6 <= 0 )
+    v6 = 0;
+  a2[1] = v6;
+  return 0;
+}
+
+
+6741. __ZN12PakInterface6FCloseEP5PFILE  (Address: 0x2b1044)
+伪c代码:
+int __fastcall PakInterface::FClose(int a1, void *a2)
+{
+  operator delete(a2);
+  return 0;
+}
+
+
+6742. __ZN12PakInterface10FOpen_FileEPKcS1_  (Address: 0x2b105c)
+伪c代码:
+_DWORD *__fastcall PakInterface::FOpen_File(PakInterface *this, const char *a2, const char *a3)
+{
+  int v3; // r4
+  _DWORD *v4; // r5
+  int v5; // r5
+  int (__fastcall *v7)(int, _BYTE *); // [sp+4h] [bp-BCh]
+  int v8; // [sp+8h] [bp-B8h]
+  _BYTE v10[8]; // [sp+10h] [bp-B0h] BYREF
+  _BYTE v11[8]; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v12[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v13[8]; // [sp+28h] [bp-98h] BYREF
+
+  v8 = Sexy::gFileDriver;
+  v7 = *(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)Sexy::gFileDriver + 36);
+  std::allocator<char>::allocator(v12, a2);
+  std::string::string(v11, this, v12);
+  v3 = v7(v8, v11);
+  std::string::~string((std::string *)v11);
+  std::allocator<char>::~allocator(v12);
+  if ( v3
+    || ((*(void (__fastcall **)(_BYTE *))(*(_DWORD *)Sexy::gFileDriver + 32))(v13),
+        std::string::string((std::string *)v10, (const std::string *)v13),
+        std::string::append((std::string *)v10, (const char *)this),
+        std::string::~string((std::string *)v13),
+        v3 = (*(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)Sexy::gFileDriver + 36))(Sexy::gFileDriver, v10),
+        std::string::~string((std::string *)v10),
+        v4 = 0,
+        v3) )
+  {
+    v5 = (*(int (__fastcall **)(int))(*(_DWORD *)v3 + 20))(v3);
+    (*(void (__fastcall **)(int))(*(_DWORD *)v3 + 32))(v3);
+    if ( v5 )
+    {
+      v4 = (_DWORD *)operator new(0x1Cu);
+      *v4 = 0;
+      v4[1] = 0;
+      v4[2] = 0;
+      v4[3] = 0;
+      v4[4] = 0;
+      v4[5] = 0;
+      v4[6] = 0;
+      v4[5] = 0;
+      *v4 = 0;
+      v4[1] = 0;
+      v4[2] = v3;
+      v4[4] = (*(int (__fastcall **)(int))(*(_DWORD *)v3 + 28))(v3);
+      v4[3] = (*(int (__fastcall **)(int))(*(_DWORD *)v3 + 24))(v3);
+      *((_BYTE *)v4 + 24) = 0;
+    }
+    else
+    {
+      (*(void (__fastcall **)(int))(*(_DWORD *)v3 + 4))(v3);
+      return 0;
+    }
+  }
+  return v4;
+}
+
+
+6743. __ZN12PakInterface15FGetBuffer_FileEPKcPPhPjPP5PFILE  (Address: 0x2b13e0)
+伪c代码:
+int __fastcall PakInterface::FGetBuffer_File(PakInterface *a1, _DWORD *a2, char *a3, _DWORD *a4)
+{
+  _DWORD *v7; // r0
+  int v8; // r1
+
+  if ( gPakInterface )
+    v7 = (_DWORD *)(*(int (__fastcall **)(int, PakInterface *, const char *, int))(*(_DWORD *)gPakInterface + 4))(
+                     gPakInterface,
+                     a1,
+                     "rb",
+                     3);
+  else
+    v7 = PakInterface::FOpen_File(a1, (const char *)a1, a3);
+  v8 = 0;
+  if ( v7 )
+  {
+    if ( a2 && a3 )
+    {
+      *a2 = v7[3];
+      *(_DWORD *)a3 = v7[4];
+    }
+    v8 = 1;
+    if ( a4 )
+    {
+      v8 = 1;
+      *a4 = v7;
+    }
+  }
+  return v8;
+}
+
+
+6744. __ZN12PakInterface16GetFileTime_FileERyPKc  (Address: 0x2b1478)
+伪c代码:
+bool __fastcall PakInterface::GetFileTime_File(PakInterface *this, const char *a2, const char *a3)
+{
+  __int64 v3; // r4
+  __int64 (__fastcall *v5)(int, _BYTE *); // [sp+0h] [bp-C0h]
+  int v6; // [sp+4h] [bp-BCh]
+  _BYTE v9[8]; // [sp+10h] [bp-B0h] BYREF
+  _BYTE v10[8]; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v11[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v12[8]; // [sp+28h] [bp-98h] BYREF
+
+  v6 = Sexy::gFileDriver;
+  v5 = *(__int64 (__fastcall **)(int, _BYTE *))(*(_DWORD *)Sexy::gFileDriver + 80);
+  std::allocator<char>::allocator(v11, a2);
+  std::string::string(v10, a2, v11);
+  *(_QWORD *)this = v5(v6, v10);
+  std::string::~string((std::string *)v10);
+  std::allocator<char>::~allocator(v11);
+  v3 = *(_QWORD *)this;
+  if ( !*(_QWORD *)this )
+  {
+    (*(void (__fastcall **)(_BYTE *))(*(_DWORD *)Sexy::gFileDriver + 32))(v12);
+    std::string::string((std::string *)v9, (const std::string *)v12);
+    std::string::append((std::string *)v9, a2);
+    std::string::~string((std::string *)v12);
+    *(_QWORD *)this = ((__int64 (__fastcall *)(int, _BYTE *))*(_DWORD *)(*(_DWORD *)Sexy::gFileDriver + 80))(
+                        Sexy::gFileDriver,
+                        v9);
+    std::string::~string((std::string *)v9);
+    v3 = *(_QWORD *)this;
+  }
+  return v3 != 0;
+}
+
+
+6745. __ZN12PakInterface7CleanupEv  (Address: 0x2b1748)
+伪c代码:
+char *__fastcall PakInterface::Cleanup(PakInterface *this)
+{
+  char *v1; // r4
+  int v3; // r0
+  char *v4; // r8
+  int v5; // r0
+  char *v6; // r1
+  char *result; // r0
+
+  v1 = (char *)this + 4;
+  while ( 1 )
+  {
+    v4 = (char *)*((_DWORD *)this + 1);
+    v5 = 0;
+    v6 = v4;
+    if ( v4 == v1 )
+      break;
+    do
+    {
+      v6 = *(char **)v6;
+      --v5;
+    }
+    while ( v6 != v1 );
+    if ( !v5 )
+      break;
+    v3 = *((_DWORD *)v4 + 2);
+    if ( v3 )
+    {
+      (*(void (__fastcall **)(int))(*(_DWORD *)v3 + 4))(v3);
+      *((_DWORD *)v4 + 2) = 0;
+      v4 = (char *)*((_DWORD *)this + 1);
+    }
+    std::_List_node_base::unhook((std::_List_node_base *)v4);
+    operator delete(v4);
+  }
+  std::_Rb_tree<std::string,std::pair<std::string const,PakRecord>,std::_Select1st<std::pair<std::string const,PakRecord>>,std::less<std::string>,std::allocator<std::pair<std::string const,PakRecord>>>::_M_erase(
+    (char *)this + 12,
+    *((_DWORD *)this + 5));
+  result = (char *)this + 16;
+  *((_DWORD *)this + 5) = 0;
+  *((_DWORD *)this + 6) = (char *)this + 16;
+  *((_DWORD *)this + 7) = (char *)this + 16;
+  *((_DWORD *)this + 8) = 0;
+  return result;
+}
+
+
+6746. __ZN12PakInterface5FOpenEPKcS1_i  (Address: 0x2b17ec)
+伪c代码:
+_DWORD *__fastcall PakInterface::FOpen(PakInterface *this, char *a2, const char *a3, int a4)
+{
+  _DWORD *result; // r0
+
+  if ( a4 == -1 )
+    a4 = *((_DWORD *)this + 9);
+  if ( a4 == 2 )
+    return (_DWORD *)PakInterface::FOpen_Pak(this, a2, a3);
+  if ( a4 == 1 )
+  {
+    result = PakInterface::FOpen_File((PakInterface *)a2, a2, a3);
+    if ( result )
+      return result;
+    return (_DWORD *)PakInterface::FOpen_Pak(this, a2, a3);
+  }
+  if ( a4 )
+    return PakInterface::FOpen_File((PakInterface *)a2, a2, a3);
+  result = (_DWORD *)PakInterface::FOpen_Pak(this, a2, a3);
+  if ( !result )
+    return PakInterface::FOpen_File((PakInterface *)a2, a2, a3);
+  return result;
+}
+
+
+6747. __ZN12PakInterface5FReadEPviiP5PFILE  (Address: 0x2b1868)
+伪c代码:
+int __fastcall PakInterface::FRead(int a1, char *__dst, int a3, int a4, int a5)
+{
+  int result; // r0
+  _QWORD *v9; // r1
+  int v10; // r3
+  __int64 v11; // r8
+  int v12; // lr
+  int v13; // r6
+  signed __int32 v14; // r10
+  _BYTE *v15; // r1
+  bool v16; // zf
+  int v17; // r3
+  int i; // r0
+
+  result = 0;
+  v9 = *(_QWORD **)a5;
+  if ( *(_DWORD *)a5 )
+  {
+    v10 = a4 * a3;
+    v11 = v9[2];
+    v12 = *(_DWORD *)(a5 + 4);
+    v13 = *(unsigned __int8 *)(a1 + 40);
+    v14 = HIDWORD(v11) - v12;
+    v15 = (_BYTE *)(*(_DWORD *)(*(_DWORD *)v9 + 4) + v11 + v12);
+    if ( v10 < HIDWORD(v11) - v12 )
+      v14 = v10;
+    v16 = v13 == 0;
+    if ( *(_BYTE *)(a1 + 40) )
+      v16 = *(_BYTE *)(a1 + 41) == 0;
+    if ( v16 )
+    {
+      memcpy(__dst, v15, v14);
+    }
+    else if ( v14 >= 1 )
+    {
+      v17 = ~v10;
+      if ( v12 - 1 - HIDWORD(v11) > v17 )
+        v17 = v12 - 1 - HIDWORD(v11);
+      for ( i = -2 - v17; ; --i )
+      {
+        *__dst = v13 ^ *v15;
+        if ( !i )
+          break;
+        ++v15;
+        ++__dst;
+        LOBYTE(v13) = *(_BYTE *)(a1 + 40);
+      }
+    }
+    *(_DWORD *)(a5 + 4) += v14;
+    return v14 / a3;
+  }
+  return result;
+}
+
+
+6748. __ZN12PakInterface13FindFirstFileEPKcPN4Sexy14FileSearchInfoE  (Address: 0x2b1948)
+伪c代码:
+void *__fastcall PakInterface::FindFirstFile(int a1, const char *a2, int a3)
+{
+  char *v3; // r4
+  _DWORD *v4; // r5
+  void *v5; // r4
+  _DWORD *v7; // [sp+8h] [bp-8B0h]
+  void *v8; // [sp+Ch] [bp-8ACh]
+  char v12[2020]; // [sp+1Ch] [bp-89Ch] BYREF
+  void *v13; // [sp+81Ch] [bp-9Ch]
+  void *v14; // [sp+820h] [bp-98h]
+  std::string *v15; // [sp+824h] [bp-94h]
+
+  v13 = (void *)operator new(0x14u);
+  v8 = v13;
+  v14 = v13;
+  v7 = v13;
+  *((_DWORD *)v13 + 1) = 0;
+  *(_DWORD *)v14 = off_532B28;
+  v15 = (std::string *)((char *)v13 + 12);
+  std::string::string((std::string *)((char *)v13 + 12));
+  v3 = (char *)v13 + 16;
+  std::string::string((std::string *)((char *)v13 + 16));
+  v7[1] = 1;
+  v4 = v13;
+  *((_DWORD *)v13 + 2) = 0;
+  FixFileName(a2, v12);
+  std::string::operator=(v3, v12);
+  v4[2] = 0;
+  v5 = v13;
+  if ( !PakInterface::PFindNext(a1, v13, a3) )
+  {
+    v5 = 0;
+    if ( v13 )
+    {
+      (*(void (__fastcall **)(void *))(*(_DWORD *)v14 + 4))(v8);
+      return 0;
+    }
+  }
+  return v5;
+}
+
+
+6749. __ZN12PakInterface12FindNextFileEPN4Sexy11IFileSearchEPNS0_14FileSearchInfoE  (Address: 0x2b1ba8)
+伪c代码:
+bool __fastcall PakInterface::FindNextFile(int a1, int a2, int a3)
+{
+  int v3; // r3
+  int v5; // r0
+
+  v3 = 0;
+  if ( !*(_DWORD *)(a2 + 8) )
+  {
+    v5 = PakInterface::PFindNext(a1, a2, a3);
+    v3 = 1;
+    if ( !v5 )
+      return *(_DWORD *)(a2 + 8) != 0;
+  }
+  return v3;
+}
+
+
+6750. __ZN12PakInterface11GetFileTimeERyPKci  (Address: 0x2b1bec)
+伪c代码:
+int __fastcall PakInterface::GetFileTime(PakInterface *this, unsigned __int64 *a2, const char *a3, int a4)
+{
+  int result; // r0
+
+  if ( a4 == -1 )
+    a4 = *((_DWORD *)this + 9);
+  if ( a4 == 2 )
+    return PakInterface::GetFileTime_Pak(this, a2, a3);
+  if ( a4 == 1 )
+  {
+    result = PakInterface::GetFileTime_File((PakInterface *)a2, a3, a3);
+    if ( result )
+      return result;
+    return PakInterface::GetFileTime_Pak(this, a2, a3);
+  }
+  if ( a4 )
+    return PakInterface::GetFileTime_File((PakInterface *)a2, a3, a3);
+  result = PakInterface::GetFileTime_Pak(this, a2, a3);
+  if ( !result )
+    return PakInterface::GetFileTime_File((PakInterface *)a2, a3, a3);
+  return result;
+}
+
+
+6752. __ZN12PakInterface15GetFileTime_PakERyPKc  (Address: 0x2b1f88)
+伪c代码:
+int __fastcall PakInterface::GetFileTime_Pak(PakInterface *this, unsigned __int64 *a2, const char *a3)
+{
+  int v3; // r1
+  char *v4; // r4
+  _DWORD *v5; // r0
+  char *v6; // r8
+  _DWORD *v7; // r10
+  char *v8; // r5
+  int v9; // r6
+  int v10; // r0
+  char v14[256]; // [sp+10h] [bp-1A0h] BYREF
+  _BYTE v15[8]; // [sp+110h] [bp-A0h] BYREF
+  _BYTE v16[8]; // [sp+118h] [bp-98h] BYREF
+
+  *a2 = 0;
+  FixFileName(a3, v14);
+  std::allocator<char>::allocator(v16, v3);
+  std::string::string(v15, v14, v16);
+  v4 = (char *)this + 16;
+  v5 = (_DWORD *)((char *)this + 20);
+  v6 = (char *)this + 16;
+  while ( 1 )
+  {
+    v7 = (_DWORD *)*v5;
+    if ( !*v5 )
+      break;
+    if ( (int)std::string::compare((std::string *)(v7 + 4), (const std::string *)v15) >= 0 )
+    {
+      v6 = (char *)v7;
+      v5 = v7 + 2;
+    }
+    else
+    {
+      v5 = v7 + 3;
+    }
+  }
+  v8 = (char *)this + 16;
+  if ( v6 != v4 )
+  {
+    v8 = (char *)this + 16;
+    if ( (int)std::string::compare((std::string *)v15, (const std::string *)(v6 + 16)) >= 0 )
+      v8 = v6;
+  }
+  std::string::~string((std::string *)v15);
+  v9 = 0;
+  std::allocator<char>::~allocator(v16);
+  if ( v8 != v4 )
+  {
+    v10 = *((_DWORD *)v8 + 8);
+    *(_DWORD *)a2 = *((_DWORD *)v8 + 7);
+    v9 = 1;
+    *((_DWORD *)a2 + 1) = v10;
+  }
+  return v9;
+}
+
+
+6753. __ZN12PakInterface9PFindNextEPN4Sexy11IFileSearchEPNS0_14FileSearchInfoE  (Address: 0x2b2180)
+伪c代码:
+int __fastcall PakInterface::PFindNext(_Rb_tree_node_base *a1, int a2, int a3)
+{
+  _Rb_tree_node_base *M_left; // r0
+  std::string *v6; // r4
+  _Rb_tree_node_base **p_M_parent; // r1
+  _Rb_tree_node_base *v8; // r5
+  _Rb_tree_node_base *v9; // r6
+  _Rb_tree_node_base *M_right; // r4
+  int M_color; // r6
+  std::string *v12; // r0
+  char *v13; // r1
+  int v15; // r10
+  int v16; // r1
+  size_t v17; // r6
+  int v18; // r0
+  _Rb_tree_node_base *v19; // r4
+  int v20; // r1
+  size_t v21; // r6
+  const char *v22; // r0
+  const char *v23; // r8
+  size_t v24; // r0
+  size_t v25; // r6
+  int v26; // r0
+  const char *v27; // r0
+  int v28; // t1
+  const char *v29; // r8
+  size_t v30; // r11
+  int v31; // r0
+  _Rb_tree_node_base *v32; // r5
+  _Rb_tree_node_base *v34; // [sp+4h] [bp-24h]
+  char *__s; // [sp+8h] [bp-20h]
+  std::string *v36; // [sp+Ch] [bp-1Ch]
+
+  v36 = (std::string *)(a2 + 12);
+  if ( std::string::size((std::string *)(a2 + 12)) )
+  {
+    v34 = a1 + 1;
+    p_M_parent = &a1[1]._M_parent;
+    v8 = a1 + 1;
+    while ( 1 )
+    {
+      v9 = *p_M_parent;
+      if ( !*p_M_parent )
+        break;
+      if ( (int)std::string::compare((std::string *)&v9[1], v36) >= 0 )
+      {
+        v8 = v9;
+        p_M_parent = &v9->_M_left;
+      }
+      else
+      {
+        p_M_parent = &v9->_M_right;
+      }
+    }
+    if ( v8 == v34 )
+    {
+      M_left = v34;
+      v6 = (std::string *)(a2 + 16);
+    }
+    else if ( (int)std::string::compare(v36, (const std::string *)&v8[1]) >= 0 )
+    {
+      if ( v8 == v34 )
+        M_left = v8;
+      else
+        M_left = (_Rb_tree_node_base *)std::_Rb_tree_increment(v8);
+      v6 = (std::string *)(a2 + 16);
+    }
+    else
+    {
+      M_left = v34;
+      v6 = (std::string *)(a2 + 16);
+    }
+  }
+  else
+  {
+    v34 = a1 + 1;
+    M_left = a1[1]._M_left;
+    v6 = (std::string *)(a2 + 16);
+  }
+  while ( 1 )
+  {
+    v32 = M_left;
+    if ( M_left == v34 )
+      return 0;
+    __s = (char *)std::string::c_str((std::string *)&M_left[1]);
+    v21 = std::string::find(v6, 42, 0);
+    v22 = (const char *)std::string::c_str(v6);
+    v23 = v22;
+    if ( v21 == -1 )
+    {
+      v24 = std::string::length(v6);
+      if ( !strncmp(v23, __s, v24) )
+      {
+        *(_QWORD *)(a3 + 32) = (int)v32[2]._M_left;
+        M_right = v32[1]._M_right;
+        *(_DWORD *)(a3 + 12) = v32[2]._M_color;
+        *(_DWORD *)(a3 + 8) = M_right;
+        M_color = v32[2]._M_color;
+        *(_DWORD *)(a3 + 16) = v32[1]._M_right;
+        *(_DWORD *)(a3 + 20) = M_color;
+        *(_QWORD *)(a3 + 24) = *(_QWORD *)&v32[1]._M_right;
+        std::string::operator=(a3, __s);
+        *(_BYTE *)(a3 + 4) = 0;
+        v12 = v36;
+        v13 = __s;
+LABEL_17:
+        std::string::operator=(v12, v13);
+        return 1;
+      }
+    }
+    else if ( !strncmp(v22, __s, v21) )
+    {
+      v25 = v21 + 1;
+      v26 = std::string::c_str(v6);
+      v28 = *(unsigned __int8 *)(v26 + v25);
+      v27 = (const char *)(v26 + v25);
+      if ( !v28
+        || !strcmp(v27, ".*")
+        || (v29 = (const char *)(std::string::c_str(v6) + v25),
+            v30 = v25 + strlen(__s),
+            v31 = std::string::length(v6),
+            !strcmp(v29, &__s[v30 - v31])) )
+      {
+        v15 = std::string::rfind((std::string *)&v32[1]._M_left, 92, 0xFFFFFFFF);
+        v16 = std::string::c_str((std::string *)&v32[1]._M_left);
+        if ( v15 != -1 )
+          v16 += v15 + 1;
+        std::string::operator=(a3, v16);
+        v17 = v25 + strlen(__s);
+        v18 = std::string::length(v6);
+        *(_BYTE *)(a3 + 4) = strchr(&__s[v17 - v18], 92) != 0;
+        *(_QWORD *)(a3 + 32) = (int)v32[2]._M_left;
+        v19 = v32[1]._M_right;
+        *(_DWORD *)(a3 + 12) = v32[2]._M_color;
+        *(_DWORD *)(a3 + 8) = v19;
+        v20 = v32[2]._M_color;
+        *(_DWORD *)(a3 + 16) = v32[1]._M_right;
+        *(_DWORD *)(a3 + 20) = v20;
+        v13 = __s;
+        *(_QWORD *)(a3 + 24) = *(_QWORD *)&v32[1]._M_right;
+        v12 = v36;
+        goto LABEL_17;
+      }
+    }
+    M_left = (_Rb_tree_node_base *)std::_Rb_tree_increment(v32);
+  }
+}
+
+
+6754. __ZN12PakInterface14FGetBuffer_PakEPKcPPhPjPP5PFILE  (Address: 0x2b2484)
+伪c代码:
+int __fastcall PakInterface::FGetBuffer_Pak(int a1, char *a2, int *a3, _DWORD *a4, int *a5)
+{
+  int v5; // r1
+  _DWORD *v6; // r5
+  _DWORD *v7; // r0
+  _DWORD *v8; // r10
+  _DWORD *v9; // r11
+  _DWORD *v10; // r6
+  int v11; // r0
+  int v12; // r5
+  _DWORD *v13; // r0
+  int v14; // r10
+  char v15; // r4
+  int v16; // r1
+  int i; // r2
+  char v22[256]; // [sp+10h] [bp-1A0h] BYREF
+  _BYTE v23[8]; // [sp+110h] [bp-A0h] BYREF
+  _BYTE v24[8]; // [sp+118h] [bp-98h] BYREF
+
+  FixFileName(a2, v22);
+  std::allocator<char>::allocator(v24, v5);
+  std::string::string(v23, v22, v24);
+  v6 = (_DWORD *)(a1 + 16);
+  v7 = (_DWORD *)(a1 + 20);
+  v8 = (_DWORD *)(a1 + 16);
+  while ( 1 )
+  {
+    v9 = (_DWORD *)*v7;
+    if ( !*v7 )
+      break;
+    if ( (int)std::string::compare((std::string *)(v9 + 4), (const std::string *)v23) >= 0 )
+    {
+      v8 = v9;
+      v7 = v9 + 2;
+    }
+    else
+    {
+      v7 = v9 + 3;
+    }
+  }
+  v10 = (_DWORD *)(a1 + 16);
+  if ( v8 != v6 )
+  {
+    v10 = (_DWORD *)(a1 + 16);
+    if ( (int)std::string::compare((std::string *)v23, (const std::string *)(v8 + 4)) >= 0 )
+      v10 = v8;
+  }
+  std::string::~string((std::string *)v23);
+  std::allocator<char>::~allocator(v24);
+  if ( v10 == v6 )
+  {
+    if ( a3 )
+      *a3 = 0;
+    if ( a4 )
+      *a4 = 0;
+    v12 = 0;
+    if ( a5 )
+    {
+      v12 = 0;
+      *a5 = 0;
+    }
+  }
+  else
+  {
+    if ( *(_BYTE *)(a1 + 40) && *(_BYTE *)(a1 + 41) )
+    {
+      v13 = (_DWORD *)operator new(0x1Cu);
+      *a5 = (int)v13;
+      *v13 = 0;
+      *(_DWORD *)(*a5 + 4) = 0;
+      *(_DWORD *)(*a5 + 8) = 0;
+      v14 = *a5;
+      *(_DWORD *)(v14 + 12) = operator new[](v10[10]);
+      *(_DWORD *)(*a5 + 20) = 0;
+      *(_BYTE *)(*a5 + 24) = 1;
+      v15 = *(_BYTE *)(a1 + 40);
+      v11 = *(_DWORD *)(*a5 + 12);
+      if ( v15 && (int)v10[10] >= 1 )
+      {
+        v16 = *(_DWORD *)(v10[5] + 4) + v10[9];
+        for ( i = 1; ; ++i )
+        {
+          *(_BYTE *)(v11 + i - 1) = v15 ^ *(_BYTE *)(v16 + i - 1);
+          if ( v10[10] <= i )
+            break;
+          v15 = *(_BYTE *)(a1 + 40);
+        }
+      }
+    }
+    else
+    {
+      v11 = *(_DWORD *)(v10[5] + 4) + v10[9];
+      if ( a5 )
+        *a5 = 0;
+    }
+    v12 = 1;
+    if ( a3 )
+      *a3 = v11;
+    if ( a4 )
+    {
+      v12 = 1;
+      *a4 = v10[10];
+    }
+  }
+  return v12;
+}
+
+
+6755. __ZN12PakInterface10FGetBufferEPKcPPhPjPP5PFILEi  (Address: 0x2b27b8)
+伪c代码:
+int __fastcall PakInterface::FGetBuffer(int a1, char *a2, int *a3, _DWORD *a4, int *a5, int a6)
+{
+  int v6; // r12
+  int result; // r0
+  const char *v12; // r1
+  const char *v13; // r2
+  _DWORD *v14; // r0
+  _DWORD *v15; // r4
+  _DWORD *v16; // r0
+  _DWORD *v17; // r1
+  bool v18; // zf
+  _DWORD *v19; // r0
+
+  v6 = a6;
+  if ( a6 == -1 )
+    v6 = *(_DWORD *)(a1 + 36);
+  if ( v6 == 2 )
+    return PakInterface::FGetBuffer_Pak(a1, a2, a3, a4, a5);
+  if ( v6 == 1 )
+  {
+    if ( gPakInterface )
+      v16 = (_DWORD *)(*(int (__fastcall **)(int, char *, const char *, int))(*(_DWORD *)gPakInterface + 4))(
+                        gPakInterface,
+                        a2,
+                        "rb",
+                        3);
+    else
+      v16 = PakInterface::FOpen_File((PakInterface *)a2, a2, (const char *)a3);
+    v17 = v16;
+    if ( v16 )
+    {
+      v18 = a3 == 0;
+      if ( a3 )
+        v18 = a4 == 0;
+      if ( !v18 )
+      {
+        *a3 = v16[3];
+        *a4 = v16[4];
+      }
+      goto LABEL_32;
+    }
+    return PakInterface::FGetBuffer_Pak(a1, a2, a3, a4, a5);
+  }
+  if ( v6 )
+  {
+    if ( gPakInterface )
+      v19 = (_DWORD *)(*(int (__fastcall **)(int, char *, const char *, int))(*(_DWORD *)gPakInterface + 4))(
+                        gPakInterface,
+                        a2,
+                        "rb",
+                        3);
+    else
+      v19 = PakInterface::FOpen_File((PakInterface *)a2, a2, (const char *)a3);
+    v17 = v19;
+    result = 0;
+    if ( !v17 )
+      return result;
+    if ( a3 && a4 )
+    {
+      *a3 = v17[3];
+      *a4 = v17[4];
+    }
+LABEL_32:
+    result = 1;
+    if ( !a5 )
+      return result;
+    *a5 = (int)v17;
+    return 1;
+  }
+  result = PakInterface::FGetBuffer_Pak(a1, a2, a3, a4, a5);
+  if ( !result )
+  {
+    v14 = gPakInterface
+        ? (_DWORD *)(*(int (__fastcall **)(int, char *, const char *, int))(*(_DWORD *)gPakInterface + 4))(
+                      gPakInterface,
+                      a2,
+                      "rb",
+                      3)
+        : PakInterface::FOpen_File((PakInterface *)a2, v12, v13);
+    v15 = v14;
+    result = 0;
+    if ( v15 )
+    {
+      if ( a3 )
+      {
+        if ( a4 )
+        {
+          *a3 = v15[3];
+          *a4 = v15[4];
+        }
+      }
+      result = 1;
+      if ( a5 )
+      {
+        *a5 = (int)v15;
+        return 1;
+      }
+    }
+  }
+  return result;
+}
+
+
+6756. __ZN12PakInterface9FOpen_PakEPKcS1_  (Address: 0x2b29b4)
+伪c代码:
+int __fastcall PakInterface::FOpen_Pak(PakInterface *this, const char *a2, const char *a3)
+{
+  int v3; // r4
+  int v4; // r1
+  char *v5; // r5
+  _DWORD *v6; // r4
+  char *v7; // r10
+  _DWORD *v8; // r11
+  char *v9; // r6
+  int v10; // r0
+  char v15[256]; // [sp+18h] [bp-1A0h] BYREF
+  _BYTE v16[8]; // [sp+118h] [bp-A0h] BYREF
+  _BYTE v17[8]; // [sp+120h] [bp-98h] BYREF
+
+  if ( !strcasecmp(a3, "r") || !strcasecmp(a3, "rb") || (v3 = 0, !strcasecmp(a3, "rt")) )
+  {
+    FixFileName(a2, v15);
+    std::allocator<char>::allocator(v17, v4);
+    std::string::string(v16, v15, v17);
+    v5 = (char *)this + 16;
+    v6 = (_DWORD *)((char *)this + 20);
+    v7 = (char *)this + 16;
+    while ( 1 )
+    {
+      v8 = (_DWORD *)*v6;
+      if ( !*v6 )
+        break;
+      if ( (int)std::string::compare((std::string *)(v8 + 4), (const std::string *)v16) >= 0 )
+      {
+        v7 = (char *)v8;
+        v6 = v8 + 2;
+      }
+      else
+      {
+        v6 = v8 + 3;
+      }
+    }
+    v9 = (char *)this + 16;
+    if ( v7 != v5 )
+    {
+      v9 = (char *)this + 16;
+      if ( (int)std::string::compare((std::string *)v16, (const std::string *)(v7 + 16)) >= 0 )
+        v9 = v7;
+    }
+    std::string::~string((std::string *)v16);
+    v3 = 0;
+    std::allocator<char>::~allocator(v17);
+    if ( v9 != v5 )
+    {
+      v10 = operator new(0x1Cu);
+      *(_DWORD *)v10 = v9 + 20;
+      v3 = v10;
+      *(_DWORD *)(v10 + 4) = 0;
+      *(_DWORD *)(v10 + 12) = *(_DWORD *)(*((_DWORD *)v9 + 5) + 4) + *((_DWORD *)v9 + 9);
+      *(_DWORD *)(v10 + 8) = 0;
+      *(_BYTE *)(v10 + 24) = 0;
+    }
+  }
+  return v3;
+}
+
+
+6757. __ZN12PakInterfaceC2Ev  (Address: 0x2b2c3c)
+伪c代码:
+void __fastcall PakInterface::PakInterface(PakInterface *this)
+{
+  char *v3; // r0
+
+  *(_DWORD *)this = &off_544E08;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 1) = (char *)this + 4;
+  *((_DWORD *)this + 2) = (char *)this + 4;
+  v3 = (char *)this + 16;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = 0;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 0;
+  *((_DWORD *)this + 8) = 0;
+  *((_DWORD *)this + 6) = v3;
+  *((_DWORD *)this + 7) = v3;
+  Sexy::SexyAppBase::InitFileDriver((Sexy::SexyAppBase *)1);
+  *((_BYTE *)this + 41) = (*(int (__fastcall **)(int))(*(_DWORD *)Sexy::gFileDriver + 60))(Sexy::gFileDriver);
+  *((_BYTE *)this + 40) = -9;
+  *((_DWORD *)this + 9) = 0;
+}
+
+
+6761. __ZN12PakInterface5FOpenEPKwS1_i  (Address: 0x2b2e84)
+伪c代码:
+int PakInterface::FOpen()
+{
+  return 0;
+}
+
+
+6766. __GLOBAL__I_gPakInterface  (Address: 0x2b327c)
+伪c代码:
+void `global constructor keyed to'_gPakInterface()
+{
+  PakInterface *v0; // [sp+0h] [bp-98h]
+
+  v0 = (PakInterface *)operator new(0x2Cu);
+  PakInterface::PakInterface(v0);
+  gPakInterface = (int)v0;
+}
+

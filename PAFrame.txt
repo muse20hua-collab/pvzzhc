@@ -1,0 +1,100 @@
+
+7528. __ZN4Sexy7PAFrameC1ERKS0_  (Address: 0x2ff01c)
+伪c代码:
+void __fastcall Sexy::PAFrame::PAFrame(int a1, int a2)
+{
+  unsigned int v2; // r5
+  __int64 v3; // r0
+  size_t v4; // r5
+  int v5; // [sp+0h] [bp-A8h]
+  const void *v6; // [sp+4h] [bp-A4h]
+  char *__dst; // [sp+Ch] [bp-9Ch]
+
+  v5 = *(_DWORD *)(a2 + 4);
+  v6 = *(const void **)a2;
+  *(_DWORD *)a1 = 0;
+  *(_DWORD *)(a1 + 4) = 0;
+  *(_DWORD *)(a1 + 8) = 0;
+  __dst = 0;
+  v2 = (v5 - (int)v6) >> 2;
+  if ( v2 )
+  {
+    if ( v2 >= 0x40000000 )
+      std::__throw_bad_alloc();
+    LODWORD(v3) = operator new(v5 - (_DWORD)v6);
+    *(_DWORD *)a1 = v3;
+    HIDWORD(v3) = v3 + 4 * v2;
+    *(_QWORD *)(a1 + 4) = v3;
+    __dst = (char *)v3;
+  }
+  v4 = *(_DWORD *)(a2 + 4) - *(_DWORD *)a2;
+  memmove(__dst, *(const void **)a2, v4);
+  *(_DWORD *)(a1 + 4) = &__dst[v4 & 0xFFFFFFFC];
+  *(_BYTE *)(a1 + 12) = *(_BYTE *)(a2 + 12);
+  std::vector<Sexy::PACommand>::vector((_DWORD *)(a1 + 16), (int *)(a2 + 16));
+}
+
+
+7529. __ZSt24__uninitialized_copy_auxIN9__gnu_cxx17__normal_iteratorIPKN4Sexy7PAFrameESt6vectorIS3_SaIS3_EEEEPS3_ET0_T_SC_SB_St12__false_type  (Address: 0x2ff1d0)
+伪c代码:
+int __fastcall std::__uninitialized_copy_aux<__gnu_cxx::__normal_iterator<Sexy::PAFrame const*,std::vector<Sexy::PAFrame>>,Sexy::PAFrame*>(
+        int a1,
+        int a2,
+        int a3)
+{
+  int v3; // r0
+  int v8; // [sp+10h] [bp-98h]
+
+  v3 = 1;
+  while ( 1 )
+  {
+    v8 = v3;
+    if ( a2 == a1 )
+      break;
+    if ( a3 )
+      Sexy::PAFrame::PAFrame(a3, a1);
+    v3 = v8 + 1;
+    a1 += 28;
+    a3 += 28;
+  }
+  return a3;
+}
+
+
+7539. __ZSt24__uninitialized_copy_auxIPN4Sexy7PAFrameES2_ET0_T_S4_S3_St12__false_type  (Address: 0x300568)
+伪c代码:
+int __fastcall std::__uninitialized_copy_aux<Sexy::PAFrame *,Sexy::PAFrame *>(int a1, int a2, int a3)
+{
+  int v3; // r0
+  int v8; // [sp+10h] [bp-98h]
+
+  v3 = 1;
+  while ( 1 )
+  {
+    v8 = v3;
+    if ( a2 == a1 )
+      break;
+    if ( a3 )
+      Sexy::PAFrame::PAFrame(a3, a1);
+    v3 = v8 + 1;
+    a3 += 28;
+    a1 += 28;
+  }
+  return a3;
+}
+
+
+7554. __ZSt26__uninitialized_fill_n_auxIPN4Sexy7PAFrameEmS1_EvT_T0_RKT1_St12__false_type  (Address: 0x302a90)
+伪c代码:
+void __fastcall std::__uninitialized_fill_n_aux<Sexy::PAFrame *,unsigned long,Sexy::PAFrame>(int a1, int a2, int a3)
+{
+  int i; // [sp+8h] [bp-A8h]
+
+  for ( i = 0; a2 != i; ++i )
+  {
+    if ( a1 )
+      Sexy::PAFrame::PAFrame(a1, a3);
+    a1 += 28;
+  }
+}
+

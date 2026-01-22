@@ -1,0 +1,77 @@
+10251. -[CRIgnoreResponse isWaitingForResponseFromRequestId:event:]  (Address: 0x4051dc)
+伪c代码:
+bool __cdecl -[CRIgnoreResponse isWaitingForResponseFromRequestId:event:](
+        CRIgnoreResponse *self,
+        SEL a2,
+        int a3,
+        int a4)
+{
+  if ( *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___CRIgnoreResponse_m_PendingRequestId) != (Class)a3 )
+    return 0;
+  if ( *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___ChainedRequest_m_OriginalSuccessEvent) == (Class)a4 )
+    return 1;
+  return *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___ChainedRequest_m_OriginalErrorEvent) == (Class)a4;
+}
+
+------------------------------
+
+10252. -[CRIgnoreResponse handleResponseFromRequestId:event:data:]  (Address: 0x405224)
+伪c代码:
+void __cdecl -[CRIgnoreResponse handleResponseFromRequestId:event:data:](
+        CRIgnoreResponse *self,
+        SEL a2,
+        int a3,
+        int a4,
+        void *a5)
+{
+  *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___CRIgnoreResponse_m_State) = (Class)2;
+}
+
+------------------------------
+
+10253. -[CRIgnoreResponse isComplete]  (Address: 0x405234)
+伪c代码:
+bool __cdecl -[CRIgnoreResponse isComplete](CRIgnoreResponse *self, SEL a2)
+{
+  return *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___CRIgnoreResponse_m_State) == (Class)2;
+}
+
+------------------------------
+
+10254. -[CRIgnoreResponse init]  (Address: 0x40524c)
+伪c代码:
+CRIgnoreResponse *__cdecl -[CRIgnoreResponse init](CRIgnoreResponse *self, SEL a2)
+{
+  CRIgnoreResponse *result; // r0
+  objc_super v3; // [sp+0h] [bp-8h] BYREF
+
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___CRIgnoreResponse;
+  result = -[ChainedRequest init](&v3, "init");
+  if ( result )
+  {
+    *(Class *)((char *)&result->super.super.isa + OBJC_IVAR___CRIgnoreResponse_m_State) = 0;
+    *(Class *)((char *)&result->super.super.isa + OBJC_IVAR___CRIgnoreResponse_m_PendingRequestId) = (Class)-1;
+  }
+  return result;
+}
+
+------------------------------
+
+10255. -[CRIgnoreResponse initWithPendingRequestIdToIgnore:]  (Address: 0x405294)
+伪c代码:
+CRIgnoreResponse *__cdecl -[CRIgnoreResponse initWithPendingRequestIdToIgnore:](CRIgnoreResponse *self, SEL a2, int a3)
+{
+  CRIgnoreResponse *result; // r0
+
+  result = -[CRIgnoreResponse init](self, "init");
+  if ( result )
+  {
+    *(Class *)((char *)&result->super.super.isa + OBJC_IVAR___CRIgnoreResponse_m_PendingRequestId) = (Class)a3;
+    *(Class *)((char *)&result->super.super.isa + OBJC_IVAR___CRIgnoreResponse_m_State) = (Class)1;
+  }
+  return result;
+}
+
+------------------------------
+

@@ -1,0 +1,105 @@
+5443. -[GADWebAppWebViewDelegate postOnShowEvent]  (Address: 0x24f0a4)
+伪c代码:
+void __cdecl -[GADWebAppWebViewDelegate postOnShowEvent](GADWebAppWebViewDelegate *self, SEL a2)
+{
+  id v3; // r0
+
+  if ( BYTE1(self->webAppPrivate_) )
+  {
+    if ( !BYTE2(self->webAppPrivate_) )
+    {
+      v3 = objc_msgSend(*(id *)(&self->super.allowFileAccess + 1), "webView");
+      objc_msgSend(v3, "notifyOfSdkEvent:", CFSTR("onshow"));
+      BYTE1(self->webAppPrivate_) = 0;
+      BYTE2(self->webAppPrivate_) = 1;
+    }
+  }
+}
+
+------------------------------
+
+5444. -[GADWebAppWebViewDelegate setPendingOnShow:]  (Address: 0x24f114)
+伪c代码:
+void __cdecl -[GADWebAppWebViewDelegate setPendingOnShow:](GADWebAppWebViewDelegate *self, SEL a2, char a3)
+{
+  id v4; // r0
+
+  BYTE1(self->webAppPrivate_) = a3;
+  v4 = objc_msgSend(*(id *)(&self->super.allowFileAccess + 1), "webView");
+  if ( !(unsigned __int8)objc_msgSend(v4, "isLoading") )
+    -[GADWebAppWebViewDelegate postOnShowEvent](self, "postOnShowEvent");
+}
+
+------------------------------
+
+5445. -[GADWebAppWebViewDelegate initWithWebAppPrivate:]  (Address: 0x24f174)
+伪c代码:
+GADWebAppWebViewDelegate *__cdecl -[GADWebAppWebViewDelegate initWithWebAppPrivate:](
+        GADWebAppWebViewDelegate *self,
+        SEL a2,
+        id a3)
+{
+  GADWebAppWebViewDelegate *result; // r0
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADWebAppWebViewDelegate;
+  result = -[GADWebViewDelegate init](&v5, "init");
+  if ( result )
+    *(_DWORD *)(&result->super.allowFileAccess + 1) = a3;
+  return result;
+}
+
+------------------------------
+
+5446. -[GADWebAppWebViewDelegate webViewDidStartLoad:]  (Address: 0x24f1b4)
+伪c代码:
+void __cdecl -[GADWebAppWebViewDelegate webViewDidStartLoad:](GADWebAppWebViewDelegate *self, SEL a2, id a3)
+{
+  id v5; // r6
+  __CFString *v6; // r4
+  objc_super v7; // [sp+0h] [bp-18h] BYREF
+
+  v5 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+  v6 = kGADParameterPriorLandingPageLoad[0];
+  if ( !objc_msgSend(v5, "timingNamed:", kGADParameterPriorLandingPageLoad[0]) )
+    objc_msgSend(v5, "startTimingNamed:", v6);
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___GADWebAppWebViewDelegate;
+  -[GADWebViewDelegate webViewDidStartLoad:](&v7, "webViewDidStartLoad:", a3);
+}
+
+------------------------------
+
+5447. -[GADWebAppWebViewDelegate webViewDidFinishLoad:]  (Address: 0x24f244)
+伪c代码:
+void __cdecl -[GADWebAppWebViewDelegate webViewDidFinishLoad:](GADWebAppWebViewDelegate *self, SEL a2, id a3)
+{
+  id v5; // r6
+  __CFString *v6; // r5
+  objc_super v7; // [sp+0h] [bp-18h] BYREF
+
+  v5 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+  v6 = kGADParameterPriorLandingPageDuration[0];
+  if ( !objc_msgSend(v5, "timingNamed:", kGADParameterPriorLandingPageDuration[0]) )
+  {
+    objc_msgSend(v5, "endTimingNamed:", kGADParameterPriorLandingPageLoad[0]);
+    objc_msgSend(v5, "startTimingNamed:", v6);
+  }
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___GADWebAppWebViewDelegate;
+  -[GADWebViewDelegate webViewDidFinishLoad:](&v7, "webViewDidFinishLoad:", a3);
+  -[GADWebAppWebViewDelegate postOnShowEvent](self, "postOnShowEvent");
+}
+
+------------------------------
+
+5448. -[GADWebAppWebViewDelegate pendingOnShow]  (Address: 0x24f308)
+伪c代码:
+char __cdecl -[GADWebAppWebViewDelegate pendingOnShow](GADWebAppWebViewDelegate *self, SEL a2)
+{
+  return BYTE1(self->webAppPrivate_);
+}
+
+------------------------------
+

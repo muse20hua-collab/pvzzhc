@@ -1,0 +1,224 @@
+5978. +[GADClickTrackerCollection sharedInstance]  (Address: 0x25ed4c)
+伪c代码:
+id __cdecl +[GADClickTrackerCollection sharedInstance](id a1, SEL a2)
+{
+  GADClickTrackerCollection *v2; // r0
+
+  objc_sync_enter(a1);
+  if ( !+[GADClickTrackerCollection sharedInstance].sharedInstance )
+  {
+    v2 = MEMORY[0x622110](&OBJC_CLASS___GADClickTrackerCollection, "alloc");
+    +[GADClickTrackerCollection sharedInstance].sharedInstance = -[GADClickTrackerCollection init](v2, "init");
+  }
+  objc_sync_exit(a1);
+  return (id)+[GADClickTrackerCollection sharedInstance].sharedInstance;
+}
+
+------------------------------
+
+5979. -[GADClickTrackerCollection init]  (Address: 0x25ee34)
+伪c代码:
+GADClickTrackerCollection *__cdecl -[GADClickTrackerCollection init](GADClickTrackerCollection *self, SEL a2)
+{
+  GADClickTrackerCollection *v2; // r4
+  NSMutableSet *v3; // r0
+  objc_super v5; // [sp+0h] [bp-10h] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADClickTrackerCollection;
+  v2 = -[GADClickTrackerCollection init](&v5, "init");
+  if ( v2 )
+  {
+    v3 = MEMORY[0x62163C](&OBJC_CLASS___NSMutableSet, "alloc");
+    v2->trackers_ = MEMORY[0x621640](v3, "init");
+  }
+  return v2;
+}
+
+------------------------------
+
+5980. -[GADClickTrackerCollection dealloc]  (Address: 0x25ee98)
+伪c代码:
+void __cdecl -[GADClickTrackerCollection dealloc](GADClickTrackerCollection *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x622114](self->trackers_, "makeObjectsPerformSelector:", "reset");
+  MEMORY[0x622118](self->trackers_, "release");
+  self->trackers_ = 0;
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADClickTrackerCollection;
+  -[GADClickTrackerCollection dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5981. -[GADClickTrackerCollection trackURLs:]  (Address: 0x25ef0c)
+伪c代码:
+void __cdecl -[GADClickTrackerCollection trackURLs:](GADClickTrackerCollection *self, SEL a2, id a3)
+{
+  unsigned int i; // r6
+  NSURL *v4; // r4
+  id v5; // r0
+  id v6; // r0
+  GADClickTracker *v7; // r0
+  GADClickTracker *v8; // r0
+  GADClickTracker *v9; // r8
+  int v11; // [sp+Ch] [bp-A4h]
+  id v12; // [sp+2Ch] [bp-84h]
+  _BYTE v14[64]; // [sp+38h] [bp-78h] BYREF
+  __int64 v15; // [sp+78h] [bp-38h] BYREF
+  __int64 v16; // [sp+80h] [bp-30h]
+  __int64 v17; // [sp+88h] [bp-28h]
+  __int64 v18; // [sp+90h] [bp-20h]
+
+  v17 = 0;
+  v18 = 0;
+  v15 = 0;
+  v16 = 0;
+  v12 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v15, v14, 16);
+  if ( v12 )
+  {
+    v11 = *(_DWORD *)v16;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v12; ++i )
+      {
+        if ( *(_DWORD *)v16 != v11 )
+          objc_enumerationMutation(a3);
+        v4 = *(NSURL **)(HIDWORD(v15) + 4 * i);
+        v5 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+        if ( (unsigned __int8)MEMORY[0x622124](v4, "isKindOfClass:", v5) )
+          v4 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v4);
+        v6 = MEMORY[0x62211C](&OBJC_CLASS___NSURL, "class");
+        if ( (unsigned __int8)MEMORY[0x622124](v4, "isKindOfClass:", v6) )
+        {
+          v7 = MEMORY[0x622120](&OBJC_CLASS___GADClickTracker, "alloc");
+          v8 = MEMORY[0x622128](v7, "init");
+          v9 = MEMORY[0x62212C](v8, "autorelease");
+          -[GADClickTracker setDelegate:](v9, "setDelegate:", self);
+          -[GADClickTracker trackURL:](v9, "trackURL:", v4);
+          MEMORY[0x621624](self->trackers_, "addObject:", v9);
+        }
+      }
+      v12 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v15, v14, 16);
+    }
+    while ( v12 );
+  }
+}
+
+------------------------------
+
+5982. -[GADClickTrackerCollection trackURL:appendSpamSignals:]  (Address: 0x25f0b4)
+伪c代码:
+void __cdecl -[GADClickTrackerCollection trackURL:appendSpamSignals:](
+        GADClickTrackerCollection *self,
+        SEL a2,
+        id a3,
+        char a4)
+{
+  id v6; // r0
+  GADClickTracker *v7; // r0
+  GADClickTracker *v8; // r0
+  GADClickTracker *v9; // r6
+
+  if ( a4 )
+  {
+    v6 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+    a3 = objc_msgSend(v6, "urlForClick:", a3);
+  }
+  v7 = MEMORY[0x622120](&OBJC_CLASS___GADClickTracker, "alloc");
+  v8 = MEMORY[0x622128](v7, "init");
+  v9 = MEMORY[0x62212C](v8, "autorelease");
+  -[GADClickTracker trackURL:](v9, "trackURL:", a3);
+  -[GADClickTracker setDelegate:](v9, "setDelegate:", self);
+  MEMORY[0x621624](self->trackers_, "addObject:", v9);
+}
+
+------------------------------
+
+5983. -[GADClickTrackerCollection trackURLString:appendSpamSignals:]  (Address: 0x25f17c)
+伪c代码:
+void __cdecl -[GADClickTrackerCollection trackURLString:appendSpamSignals:](
+        GADClickTrackerCollection *self,
+        SEL a2,
+        id a3,
+        char a4)
+{
+  int v5; // r4
+  NSURL *v6; // r0
+
+  v5 = a4;
+  v6 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", a3);
+  -[GADClickTrackerCollection trackURL:appendSpamSignals:](self, "trackURL:appendSpamSignals:", v6, v5);
+}
+
+------------------------------
+
+5984. -[GADClickTrackerCollection cleanupTrackers]  (Address: 0x25f1b8)
+伪c代码:
+void __cdecl -[GADClickTrackerCollection cleanupTrackers](GADClickTrackerCollection *self, SEL a2)
+{
+  id v3; // r5
+  int v4; // r11
+  unsigned int i; // r4
+  void *v6; // r10
+  id v8; // [sp+Ch] [bp-80h]
+  NSMutableSet *obj; // [sp+10h] [bp-7Ch]
+  _BYTE v10[64]; // [sp+14h] [bp-78h] BYREF
+  __int64 v11; // [sp+54h] [bp-38h] BYREF
+  __int64 v12; // [sp+5Ch] [bp-30h]
+  __int64 v13; // [sp+64h] [bp-28h]
+  __int64 v14; // [sp+6Ch] [bp-20h]
+
+  v8 = MEMORY[0x622130](&OBJC_CLASS___NSMutableSet, "set");
+  v13 = 0;
+  v14 = 0;
+  v11 = 0;
+  v12 = 0;
+  obj = self->trackers_;
+  v3 = MEMORY[0x621658](obj, "countByEnumeratingWithState:objects:count:", &v11, v10, 16);
+  if ( v3 )
+  {
+    v4 = *(_DWORD *)v12;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v3; ++i )
+      {
+        if ( *(_DWORD *)v12 != v4 )
+          objc_enumerationMutation(obj);
+        v6 = *(void **)(HIDWORD(v11) + 4 * i);
+        if ( (unsigned __int8)objc_msgSend(v6, "hasTracked") )
+          objc_msgSend(v8, "addObject:", v6);
+      }
+      v3 = MEMORY[0x621658](obj, "countByEnumeratingWithState:objects:count:", &v11, v10, 16);
+    }
+    while ( v3 );
+  }
+  MEMORY[0x622134](self->trackers_, "minusSet:", v8);
+}
+
+------------------------------
+
+5985. -[GADClickTrackerCollection tracker:didRedirect:]  (Address: 0x25f2b8)
+伪c代码:
+void __cdecl -[GADClickTrackerCollection tracker:didRedirect:](GADClickTrackerCollection *self, SEL a2, id a3, id a4)
+{
+  MEMORY[0x622138](self, "performSelector:withObject:afterDelay:", "cleanupTrackers", 0, 0, 0);
+}
+
+------------------------------
+
+5986. -[GADClickTrackerCollection tracker:didFailWithError:]  (Address: 0x25f2e8)
+伪c代码:
+void __cdecl -[GADClickTrackerCollection tracker:didFailWithError:](
+        GADClickTrackerCollection *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  MEMORY[0x622138](self, "performSelector:withObject:afterDelay:", "cleanupTrackers", 0, 0, 0);
+}
+
+------------------------------
+

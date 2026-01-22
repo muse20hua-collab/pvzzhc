@@ -1,0 +1,4204 @@
+
+7322. __ZZN7xprintfL16wxprintf_processEPNS_13TBufferWriterIwEEPKwPvPSt6vectorINS_7CVaListESaIS7_EEbEN5Local28ReadNativeFormatSpecsArgSizeERS4_wS5_  (Address: 0x2dd1a8)
+伪c代码:
+int __fastcall xprintf::wxprintf_process(xprintf::TBufferWriter<wchar_t> *,wchar_t const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::ReadNativeFormatSpecsArgSize(
+        __int32 **a1,
+        int a2)
+{
+  int result; // r0
+  int v5; // r2
+  int v6; // r6
+  __int32 *v7; // r2
+  __int32 *v8; // r2
+  __int32 v9; // r0
+  __int32 *v10; // r0
+  __int32 *v11; // r2
+  __int32 *v12; // r1
+  __int32 *v13; // r3
+  __int32 v14; // t1
+  __int32 v15; // r1
+  __int32 *v16; // r2
+  __int32 v17; // r12
+  __int32 *v18; // r0
+  __int32 *v19; // r1
+  __int32 *v20; // r3
+  __int32 v21; // t1
+  int v22; // r1
+  bool v23; // zf
+  int v24; // r1
+  __int32 v25[261]; // [sp+Ch] [bp-414h] BYREF
+
+  result = 0;
+  if ( *a1 )
+  {
+    v6 = 0;
+    if ( wcschr((const __int32 *)"-", **a1) )
+    {
+      do
+        v7 = (*a1)++;
+      while ( wcschr((const __int32 *)"-", v7[1]) );
+    }
+    v8 = *a1;
+    v9 = **a1;
+    if ( v9 == 42 )
+    {
+      v6 = 4;
+      v10 = v8 + 1;
+      *a1 = v8 + 1;
+    }
+    else
+    {
+      if ( (unsigned int)(v9 - 48) <= 9 )
+      {
+        v12 = v8 + 1;
+        v11 = v25;
+        v13 = v25;
+        do
+        {
+          *v13++ = v9;
+          ++v11;
+          *a1 = v12;
+          v14 = *v12++;
+          v9 = v14;
+        }
+        while ( (unsigned int)(v14 - 48) < 0xA );
+      }
+      else
+      {
+        v11 = v25;
+      }
+      *v11 = 0;
+      wcstol(v25, 0, 10);
+      v10 = *a1;
+    }
+    if ( *v10 == 46 )
+    {
+      v16 = v10 + 1;
+      v15 = v10[1];
+      *a1 = v10 + 1;
+      v17 = v10[1];
+      if ( v15 == 42 )
+        v6 += 4;
+      if ( v17 == 42 )
+      {
+        v10 += 2;
+        *a1 = v10;
+      }
+      else
+      {
+        if ( (unsigned int)(v17 - 48) <= 9 )
+        {
+          v19 = v10 + 2;
+          v16 = v10 + 1;
+          v18 = v25;
+          v20 = v25;
+          do
+          {
+            *v20++ = v17;
+            ++v18;
+            *a1 = v19;
+            ++v16;
+            v21 = *v19++;
+            v17 = v21;
+          }
+          while ( (unsigned int)(v21 - 48) < 0xA );
+        }
+        else
+        {
+          v18 = v25;
+        }
+        *v18 = 0;
+        if ( v25[0] )
+        {
+          wcstol(v25, 0, 10);
+          v10 = *a1;
+        }
+        else
+        {
+          v10 = v16;
+        }
+      }
+    }
+    v5 = 0;
+    if ( *v10 == 73 )
+    {
+      v5 = 0;
+      if ( v10[1] == 54 )
+      {
+        v5 = 0;
+        if ( v10[2] == 52 )
+        {
+          v10 += 3;
+          v5 = 1;
+          *a1 = v10;
+        }
+      }
+    }
+    if ( !a2 )
+    {
+      v22 = *v10;
+      a2 = 0;
+      if ( *v10 )
+      {
+        *a1 = v10 + 1;
+        a2 = v22;
+      }
+    }
+    result = v6;
+  }
+  else
+  {
+    v5 = 0;
+  }
+  if ( a2 > 82 )
+  {
+    if ( a2 > 87 )
+    {
+      switch ( a2 )
+      {
+        case 'X':
+        case 'b':
+        case 'c':
+        case 'd':
+        case 'i':
+          goto LABEL_44;
+        case 'e':
+        case 'f':
+        case 'g':
+          goto LABEL_38;
+        default:
+          return result;
+      }
+    }
+    else if ( a2 == 83 )
+    {
+      result += 4;
+    }
+  }
+  else if ( (unsigned int)(a2 - 66) < 2 )
+  {
+LABEL_44:
+    v24 = 8;
+    if ( !v5 )
+      v24 = 4;
+    result += v24;
+  }
+  else
+  {
+    v23 = a2 == 69;
+    if ( a2 != 69 )
+      v23 = a2 == 71;
+    if ( v23 )
+LABEL_38:
+      result += 8;
+  }
+  return result;
+}
+
+
+7323. __ZZN7xprintfL16wxprintf_processEPNS_13TBufferWriterIwEEPKwPvPSt6vectorINS_7CVaListESaIS7_EEbEN5Local21ReadNativeFormatSpecsERS4_RS7_RmSE_RiRb  (Address: 0x2dd4c0)
+伪c代码:
+__int32 *__fastcall xprintf::wxprintf_process(xprintf::TBufferWriter<wchar_t> *,wchar_t const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::ReadNativeFormatSpecs(
+        __int32 **a1,
+        _DWORD **a2,
+        _DWORD *a3,
+        __int32 *a4,
+        __int32 *a5,
+        _BYTE *a6)
+{
+  int v9; // r10
+  __int32 *v11; // r0
+  int v12; // r1
+  __int32 v13; // r1
+  __int32 *v14; // r0
+  __int32 v15; // r0
+  __int32 *v16; // r0
+  __int32 *v17; // r2
+  __int32 *v18; // r3
+  __int32 v19; // t1
+  __int32 v20; // r0
+  __int32 *v21; // r1
+  __int32 v22; // r0
+  __int32 *v23; // r0
+  __int32 *v24; // r1
+  __int32 *v25; // r2
+  __int32 *v26; // r3
+  __int32 v27; // t1
+  __int32 *result; // r0
+  __int32 v29; // r1
+  bool v30; // zf
+  __int32 v31[263]; // [sp+0h] [bp-41Ch] BYREF
+
+  v9 = 0;
+  *a3 = 0;
+  *a4 = 0;
+  *a5 = -1;
+  *a6 = 0;
+  if ( wcschr((const __int32 *)"-", **a1) )
+  {
+    do
+    {
+      v11 = *a1;
+      v12 = **a1;
+      if ( v12 > 125 )
+      {
+        if ( v12 == 126 )
+          v9 |= 0x40u;
+      }
+      else if ( v12 > 93 )
+      {
+        if ( v12 == 94 )
+          v9 |= 0x20u;
+      }
+      else
+      {
+        switch ( v12 )
+        {
+          case ' ':
+            v9 |= 8u;
+            break;
+          case '#':
+            v9 |= 0x10u;
+            break;
+          case '\'':
+            v9 |= 0x80u;
+            break;
+          case '+':
+            v9 |= 2u;
+            break;
+          case ',':
+            v9 |= 0x100u;
+            break;
+          case '-':
+            v9 |= 1u;
+            break;
+          case '0':
+            v9 |= 4u;
+            break;
+          default:
+            break;
+        }
+      }
+      *a1 = v11 + 1;
+    }
+    while ( wcschr((const __int32 *)"-", v11[1]) );
+  }
+  *a3 = v9;
+  v13 = **a1;
+  if ( v13 == 42 )
+  {
+    v14 = (*a2)++;
+    v15 = *v14;
+    ++*a1;
+  }
+  else
+  {
+    if ( (unsigned int)(v13 - 48) <= 9 )
+    {
+      v17 = *a1 + 1;
+      v16 = v31;
+      v18 = v31;
+      do
+      {
+        *v18++ = v13;
+        ++v16;
+        *a1 = v17;
+        v19 = *v17++;
+        v13 = v19;
+      }
+      while ( (unsigned int)(v19 - 48) < 0xA );
+    }
+    else
+    {
+      v16 = v31;
+    }
+    *v16 = 0;
+    v15 = wcstol(v31, 0, 10);
+  }
+  *a4 = v15;
+  v20 = -1;
+  v21 = *a1;
+  if ( **a1 == 46 )
+  {
+    *a1 = v21 + 1;
+    v22 = v21[1];
+    if ( v22 == 42 )
+    {
+      v23 = (*a2)++;
+      v20 = *v23;
+      ++*a1;
+    }
+    else
+    {
+      if ( (unsigned int)(v22 - 48) <= 9 )
+      {
+        v25 = v21 + 2;
+        v24 = v31;
+        v26 = v31;
+        do
+        {
+          *v26++ = v22;
+          ++v24;
+          *a1 = v25;
+          v27 = *v25++;
+          v22 = v27;
+        }
+        while ( (unsigned int)(v27 - 48) < 0xA );
+      }
+      else
+      {
+        v24 = v31;
+      }
+      v20 = 0;
+      *v24 = 0;
+      if ( v31[0] )
+        v20 = wcstol(v31, 0, 10);
+    }
+  }
+  *a5 = v20;
+  result = *a1;
+  if ( **a1 == 73 )
+  {
+    v29 = result[1];
+    v30 = v29 == 54;
+    if ( v29 == 54 )
+    {
+      result = (__int32 *)result[2];
+      v30 = result == (__int32 *)52;
+    }
+    if ( v30 )
+    {
+      *a6 = 1;
+      result = *a1 + 3;
+      *a1 = result;
+    }
+  }
+  return result;
+}
+
+
+7324. __ZN7xprintfL12sexyswprintfEPwPKwz  (Address: 0x2dd790)
+伪c代码:
+int xprintf::sexyswprintf(__int32 *a1, __int32 *a2, ...)
+{
+  va_list va; // [sp+Ch] [bp-8h] BYREF
+
+  va_start(va, a2);
+  return vswprintf(a1, 0x3FFFFFFFu, a2, va);
+}
+
+
+7325. __ZZN7xprintfL16wxprintf_processEPNS_13TBufferWriterIwEEPKwPvPSt6vectorINS_7CVaListESaIS7_EEbEN5Local16HandleNativeTypeES2_RS7_cmmib  (Address: 0x2dd7d0)
+伪c代码:
+void __fastcall xprintf::wxprintf_process(xprintf::TBufferWriter<wchar_t> *,wchar_t const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::HandleNativeType(
+        int a1,
+        size_t a2,
+        const char *a3,
+        int a4,
+        int a5,
+        int a6,
+        int a7)
+{
+  int v7; // r4
+  const char *v8; // r1
+  int v9; // r1
+  const char **v10; // r0
+  char *v11; // r5
+  const __int32 **v12; // r1
+  const __int32 *v13; // r5
+  signed __int32 v14; // r0
+  const char **v15; // r0
+  const char *v16; // r5
+  const char *v17; // r0
+  size_t v18; // r4
+  int v19; // r4
+  int v20; // r0
+  int v21; // r8
+  signed __int32 v22; // r0
+  __int32 *v23; // r5
+  const char *v24; // r1
+  const __int32 **v25; // r0
+  const char **v26; // r1
+  __int64 v27; // r0
+  unsigned int v28; // r5
+  unsigned int v29; // r1
+  unsigned int v30; // r2
+  int v31; // r0
+  unsigned int v32; // r2
+  char v33; // r4
+  int v34; // r0
+  size_t v35; // r0
+  signed __int32 v36; // r1
+  const char *v37; // r1
+  const __int32 *v38; // r0
+  int v39; // r8
+  unsigned int v40; // r0
+  _DWORD *v41; // r5
+  int v42; // r4
+  unsigned __int64 v43; // r10
+  unsigned __int64 v44; // r0
+  int v45; // r8
+  int v46; // r0
+  int v47; // r5
+  int v48; // r1
+  int v49; // r4
+  __int32 *v50; // r5
+  int v51; // r8
+  __int32 *v52; // r10
+  int v53; // r11
+  unsigned int v54; // r0
+  int v55; // r4
+  int v56; // r4
+  __int32 v57; // r0
+  int v58; // r4
+  __int32 *v59; // r8
+  __int32 *v60; // r10
+  int v61; // r11
+  unsigned int v62; // r0
+  int v63; // r5
+  int v64; // r0
+  __int32 v65; // r2
+  int v66; // r4
+  __int32 *v67; // r5
+  __int32 *v68; // r8
+  unsigned __int64 v69; // r10
+  unsigned __int64 v70; // r0
+  int v71; // r8
+  __int32 v72; // r10
+  signed __int32 v73; // r0
+  signed __int32 v74; // r4
+  __int32 *v75; // r1
+  __int32 *v76; // r0
+  signed __int32 v77; // r4
+  __int32 *v78; // r4
+  size_t v79; // r5
+  __int32 *v80; // r8
+  __int32 v81; // r0
+  int v82; // r1
+  __int32 v83; // t1
+  __int32 *v84; // r3
+  int v85; // r4
+  int v86; // r5
+  int v87; // r10
+  int v88; // r8
+  bool v89; // zf
+  const char **v90; // r0
+  __int64 v91; // d8
+  int *v92; // r5
+  char v93; // r3
+  char v94; // r3
+  int *v95; // r0
+  int v96; // r1
+  unsigned int *v97; // r3
+  unsigned int v98; // r12
+  int v99; // r2
+  int v100; // r3
+  int v101; // r2
+  bool v102; // cc
+  unsigned int v103; // r12
+  int v104; // r4
+  int v105; // r1
+  double *v106; // r0
+  double v107; // d8
+  int v108; // r1
+  int v109; // r1
+  const __int32 *v110; // r5
+  char *v111; // r0
+  size_t v112; // r0
+  int v113; // r1
+  int v114; // r2
+  int v115; // r0
+  int v116; // r3
+  const __int32 *v117; // r5
+  __int32 *v118; // r0
+  int v119; // r3
+  signed __int32 v120; // r11
+  __int32 *i; // r8
+  int v122; // r0
+  int v123; // r4
+  int v124; // r8
+  int v125; // r5
+  int v126; // r4
+  __int32 v127; // [sp+4h] [bp-1CF8h] BYREF
+  int v128; // [sp+8h] [bp-1CF4h]
+  int v129; // [sp+Ch] [bp-1CF0h]
+  signed __int32 v130; // [sp+10h] [bp-1CECh]
+  signed __int32 v131; // [sp+14h] [bp-1CE8h]
+  _BOOL4 v132; // [sp+18h] [bp-1CE4h]
+  int v133; // [sp+1Ch] [bp-1CE0h]
+  unsigned int v134; // [sp+20h] [bp-1CDCh]
+  int v135; // [sp+24h] [bp-1CD8h]
+  const char *v136; // [sp+28h] [bp-1CD4h]
+  signed int v137; // [sp+2Ch] [bp-1CD0h]
+  __int32 *v138; // [sp+30h] [bp-1CCCh]
+  int v139; // [sp+34h] [bp-1CC8h]
+  int v140; // [sp+38h] [bp-1CC4h]
+  int v141; // [sp+3Ch] [bp-1CC0h]
+  int v142; // [sp+40h] [bp-1CBCh]
+  unsigned int v143; // [sp+44h] [bp-1CB8h]
+  size_t v144; // [sp+48h] [bp-1CB4h]
+  int v145; // [sp+4Ch] [bp-1CB0h]
+  __int32 v146[256]; // [sp+50h] [bp-1CACh] BYREF
+  __int32 v147[256]; // [sp+450h] [bp-18ACh] BYREF
+  int v148; // [sp+850h] [bp-14ACh] BYREF
+  int v149; // [sp+854h] [bp-14A8h] BYREF
+  __int32 v150[256]; // [sp+858h] [bp-14A4h] BYREF
+  __int32 v151; // [sp+C58h] [bp-10A4h] BYREF
+  int v152; // [sp+C5Ch] [bp-10A0h] BYREF
+  int v153; // [sp+C60h] [bp-109Ch] BYREF
+  __int32 v154[256]; // [sp+1058h] [bp-CA4h] BYREF
+  _BYTE v155[8]; // [sp+1458h] [bp-8A4h] BYREF
+  _BYTE v156[8]; // [sp+1460h] [bp-89Ch] BYREF
+  __int32 v157[256]; // [sp+1468h] [bp-894h] BYREF
+  unsigned int v158; // [sp+1868h] [bp-494h] BYREF
+  int v159; // [sp+186Ch] [bp-490h] BYREF
+  int v160; // [sp+1870h] [bp-48Ch]
+  unsigned int v161; // [sp+1874h] [bp-488h]
+  int v162; // [sp+1878h] [bp-484h]
+  int v163; // [sp+187Ch] [bp-480h]
+  int v164; // [sp+1880h] [bp-47Ch]
+  unsigned int v165; // [sp+1884h] [bp-478h]
+  int v166; // [sp+1888h] [bp-474h]
+
+  v144 = a2;
+  v143 = (unsigned int)a3;
+  v146[0] = a1;
+  v140 = 0;
+  v141 = a5;
+  v7 = a6;
+  if ( v142 > 82 )
+  {
+    v133 = 1;
+    v144 = 10;
+    v135 = v139;
+    v137 = v139;
+    v136 = (const char *)v139;
+    v132 = v139;
+    switch ( (char)v142 )
+    {
+      case 'S':
+        v15 = *(const char ***)v143;
+        *(_DWORD *)v143 += 4;
+        v16 = *v15;
+        if ( !*v15 )
+          v16 = "(null)";
+        v143 = (unsigned int)v16;
+        v17 = v16;
+        v13 = 0;
+        v14 = strlen(v17);
+        goto LABEL_20;
+      case 'X':
+      case 'x':
+        v8 = "0";
+        if ( (unsigned __int8)v142 == 88 )
+          v8 = "0";
+        v136 = v8;
+        v132 = (unsigned __int8)v142 == 88;
+        v139 = 0;
+        v9 = 16;
+        goto LABEL_49;
+      case 'b':
+LABEL_46:
+        v24 = "0";
+        if ( (unsigned __int8)v142 == 66 )
+          v24 = "0";
+        v136 = v24;
+        v132 = (unsigned __int8)v142 == 66;
+        v9 = 2;
+        v139 = 0;
+LABEL_49:
+        v144 = v9;
+        goto LABEL_50;
+      case 'c':
+      case 'm':
+LABEL_4:
+        v137 = (unsigned int)"'" & ((char)v140 >> 7);
+        v136 = (const char *)v137;
+        v139 = (unsigned __int8)v142 == 109;
+        v132 = 0;
+        v135 = 1;
+        v144 = 0;
+        v133 = 0;
+        v140 &= ~0x10u;
+        goto LABEL_52;
+      case 'd':
+      case 'i':
+        goto LABEL_52;
+      case 'e':
+LABEL_203:
+        v139 = 1;
+        goto LABEL_204;
+      case 'f':
+LABEL_204:
+        if ( a6 < 0 )
+          v7 = 6;
+        v106 = *(double **)v143;
+        *(_DWORD *)v143 += 8;
+        v107 = *v106;
+        if ( *v106 < 0.0 || (v143 = 0, (v140 & 0xA) != 0) )
+        {
+          v143 = 45;
+          if ( v107 >= 0.0 )
+          {
+            v108 = 43;
+            if ( (v140 & 2) == 0 )
+              v108 = 32;
+            v143 = v108;
+          }
+        }
+        v109 = 0;
+        if ( v143 )
+          v109 = -1;
+        v136 = (const char *)v109;
+        v144 = 1;
+        if ( v7 <= 0 )
+          v144 = (v140 & 0x10) != 0;
+        v148 = 0;
+        v149 = 0;
+        if ( v139 )
+        {
+          if ( v139 != 1 )
+          {
+            v110 = v147;
+            goto LABEL_222;
+          }
+          v111 = ecvt(fabs(v107), v7 + 1, &v149, &v148);
+        }
+        else
+        {
+          v111 = fcvt(fabs(v107), v7, &v149, &v148);
+        }
+        v110 = v147;
+        mbstowcs(v147, v111, 0x100u);
+LABEL_222:
+        v112 = wcslen(v147);
+        v113 = v149;
+        if ( (int)(v7 - v112 + v149) >= 1 )
+        {
+          v114 = v7 + v149;
+          v115 = -v112;
+          v116 = 1;
+          do
+          {
+            v147[-v115--] = 48;
+            v102 = v114 + v115 <= v116++;
+          }
+          while ( !v102 );
+          v112 = -v115;
+        }
+        v137 = 0;
+        v147[v112] = 0;
+        if ( v139 == 1 )
+        {
+          v149 = 1;
+          v117 = (const __int32 *)(v113 - 1);
+          if ( v107 == 0.0 )
+            v117 = (const __int32 *)v113;
+          v137 = (signed int)v117;
+          v113 = 1;
+        }
+        else
+        {
+          v118 = v146;
+          v138 = v146;
+          if ( v113 < 1 )
+            goto LABEL_235;
+        }
+        v119 = 0;
+        v138 = v146;
+        do
+        {
+          --v113;
+          v146[v119] = v147[v119];
+          ++v119;
+          v149 = v113;
+        }
+        while ( v113 > 0 );
+        v110 = &v147[v119];
+        v118 = &v146[v119];
+        if ( (char *)v146 - (char *)v138 + v119 * 4 )
+        {
+LABEL_236:
+          if ( v144 )
+            *v118++ = 46;
+          if ( !v139 && v7 >= 1 && v149 < 0 )
+          {
+            do
+            {
+              *v118++ = 48;
+              --v7;
+              ++v149;
+            }
+            while ( v149 < 0 && v7 > 0 );
+          }
+          wcscpy(v118, v110);
+          v144 = wcslen(v138);
+          if ( v139 == 1 )
+          {
+            if ( v137 >= 1 )
+            {
+              v120 = 0;
+              for ( i = &v146[v144 - 1]; (int)(wcslen(v110) - v7) > v120; i[v122] = 0 )
+              {
+                v122 = -v120;
+                if ( i[-v120] != 48 )
+                  break;
+                ++v120;
+              }
+              v144 -= v120;
+            }
+            xprintf::sexyswprintf(&v146[v144], (__int32 *)"%", v142, v137);
+            v144 = wcslen(v138);
+          }
+          v123 = (int)&v136[a5 - v144];
+          if ( v123 < 0 )
+            v123 = 0;
+          if ( (v140 & 5) == 0 && v123 >= 1 )
+          {
+            v124 = a5 + (((v143 == 0) + 1) << 31 >> 31) - v144;
+            if ( v124 <= 0 )
+              v124 = 0;
+            do
+            {
+              (**(void (__fastcall ***)(int, int))v145)(v145, 32);
+              --v124;
+            }
+            while ( v124 );
+          }
+          if ( v143 )
+            (**(void (__fastcall ***)(int, unsigned int))v145)(v145, v143);
+          if ( (v140 & 5) == 4 && v123 >= 1 )
+          {
+            v125 = a5 + (((v143 == 0) + 1) << 31 >> 31) - v144;
+            if ( v125 <= 0 )
+              v125 = 0;
+            do
+            {
+              (**(void (__fastcall ***)(int, int))v145)(v145, 48);
+              --v125;
+            }
+            while ( v125 );
+          }
+          (*(void (__fastcall **)(int, __int32 *, _DWORD))(*(_DWORD *)v145 + 4))(v145, v138, 0);
+          if ( (v140 & 1) != 0 && v123 >= 1 )
+          {
+            v126 = a5 + (((v143 == 0) + 1) << 31 >> 31) - v144;
+            if ( v126 <= 0 )
+              v126 = 0;
+            do
+            {
+              (**(void (__fastcall ***)(int, int))v145)(v145, 32);
+              --v126;
+            }
+            while ( v126 );
+          }
+          return;
+        }
+LABEL_235:
+        *v118++ = 48;
+        goto LABEL_236;
+      case 'g':
+LABEL_180:
+        v90 = *(const char ***)v143;
+        *(_DWORD *)v143 += 8;
+        v91 = *(_QWORD *)v90;
+        v151 = 37;
+        v92 = &v152;
+        if ( (v140 & 2) != 0 )
+        {
+          v152 = 43;
+          v92 = &v153;
+        }
+        v93 = v140;
+        if ( (v140 & 4) != 0 )
+          *v92++ = 48;
+        v89 = (v93 & 8) == 0;
+        v94 = v140;
+        if ( !v89 )
+          *v92++ = 32;
+        if ( (v94 & 0x10) != 0 )
+          *v92++ = 35;
+        if ( a5 )
+        {
+          v95 = v92;
+          if ( a5 < 0 )
+          {
+            *v92 = 45;
+            v95 = v92 + 1;
+            v141 = -a5;
+          }
+          v96 = -1;
+          v97 = (unsigned int *)v95;
+          do
+          {
+            v98 = v141;
+            ++v96;
+            v141 /= 0xAu;
+            *v97++ = (v98 - 10 * v141) | 0x30;
+          }
+          while ( v98 > 9 );
+          v99 = 0;
+          *v97 = 0;
+          do
+          {
+            v100 = v95[v96];
+            v95[v96--] = v95[v99];
+            v95[v99++] = v100;
+          }
+          while ( v99 < v96 );
+          v92 += wcslen(v92);
+        }
+        if ( a6 >= 0 )
+        {
+          *v92 = 46;
+          v101 = 0;
+          do
+          {
+            v102 = (unsigned int)v7 > 9;
+            v103 = v7 % 0xAu;
+            v7 /= 0xAu;
+            v92[++v101] = v103 | 0x30;
+          }
+          while ( v102 );
+          v92[v101 + 1] = 0;
+          v104 = 1;
+          do
+          {
+            v105 = v92[v101];
+            v92[v101] = v92[v104];
+            v92[v104] = v105;
+            v102 = v104 < v101 - 2;
+            --v101;
+            ++v104;
+          }
+          while ( v102 );
+          v92 += wcslen(v92 + 1) + 1;
+        }
+        *v92 = v142;
+        v92[1] = 0;
+        xprintf::sexyswprintf(v150, &v151, v91);
+        (*(void (__fastcall **)(int, __int32 *, _DWORD))(*(_DWORD *)v145 + 4))(v145, v150, 0);
+        return;
+      case 'n':
+        v10 = *(const char ***)v143;
+        *(_DWORD *)v143 += 4;
+        v11 = (char *)*v10;
+        if ( a7 )
+          *(_QWORD *)v11 = (*(int (__fastcall **)(int))(*(_DWORD *)v145 + 16))(v145);
+        else
+          *(_DWORD *)v11 = (*(int (__fastcall **)(int))(*(_DWORD *)v145 + 16))(v145);
+        return;
+      case 'o':
+        v136 = "0";
+        v144 = 8;
+        v139 = 0;
+        v135 = 0;
+        v137 = 0;
+        v132 = 0;
+        goto LABEL_51;
+      case 'p':
+        v144 = 16;
+        v136 = "0";
+        v7 = 8;
+        v132 = 1;
+        v139 = 0;
+LABEL_50:
+        v135 = 0;
+        v137 = 0;
+        goto LABEL_51;
+      case 's':
+        v12 = *(const __int32 ***)v143;
+        *(_DWORD *)v143 += 4;
+        v13 = *v12;
+        if ( !*v12 )
+          v13 = (const __int32 *)"(";
+        v14 = wcslen(v13);
+        v143 = 0;
+LABEL_20:
+        if ( a6 >= 0 && v14 > a6 )
+          v14 = a6;
+        v18 = v14 + 2;
+        v142 = v140 & 0x80;
+        if ( (v140 & 0x80) == 0 )
+          v18 = v14;
+        v144 = v18;
+        v19 = a5 - v18;
+        v20 = v19;
+        if ( v19 < 0 )
+          v20 = 0;
+        v141 = v20;
+        v139 = v140 & 1;
+        if ( (v140 & 1) == 0 && v141 >= 1 )
+        {
+          v21 = v19;
+          if ( v19 <= 0 )
+            v21 = 0;
+          do
+          {
+            (**(void (__fastcall ***)(int, int))v145)(v145, (4 * v140) & 0x10 | 0x20);
+            --v21;
+          }
+          while ( v21 );
+        }
+        if ( v142 )
+          (**(void (__fastcall ***)(int, int))v145)(v145, 34);
+        if ( v144 )
+        {
+          if ( v13 )
+          {
+            (*(void (__fastcall **)(int, const __int32 *, size_t))(*(_DWORD *)v145 + 4))(v145, v13, v144);
+          }
+          else
+          {
+            v22 = mbstowcs(0, (const char *)v143, 0x10000u);
+            if ( v22 >= 1 )
+            {
+              v23 = &v127 - v22 - 2;
+              mbstowcs(&v127, (const char *)v143, v22 + 2);
+              (*(void (__fastcall **)(int, __int32 *, size_t))(*(_DWORD *)v145 + 4))(v145, v23, v144);
+            }
+          }
+        }
+        if ( v142 )
+          (**(void (__fastcall ***)(int, int))v145)(v145, 34);
+        if ( v139 && v141 >= 1 )
+        {
+          if ( v19 <= 0 )
+            v19 = 0;
+          do
+          {
+            (**(void (__fastcall ***)(int, int))v145)(v145, 32);
+            --v19;
+          }
+          while ( v19 );
+        }
+        return;
+      case 'u':
+        v144 = 10;
+        v139 = 0;
+        v135 = 0;
+        v137 = 0;
+        v136 = 0;
+        v132 = 0;
+LABEL_51:
+        v133 = 0;
+LABEL_52:
+        v138 = 0;
+        v25 = *(const __int32 ***)v143;
+        if ( (v140 & 0x20) != 0 )
+        {
+          v26 = (const char **)(v25 + 1);
+          *(_DWORD *)v143 = v25 + 1;
+          v138 = (__int32 *)*v25;
+        }
+        else
+        {
+          v26 = *(const char ***)v143;
+        }
+        if ( a7 )
+        {
+          *(_DWORD *)v143 = v26 + 2;
+          v27 = *(_QWORD *)v26;
+          v143 = v27;
+          if ( (v140 & 0x40) != 0 )
+          {
+            v142 = (v143 >> 8) & 0xFF00
+                 | HIBYTE(v143)
+                 | (((v143 << 8) | ((unsigned __int16)(v143 & 0xFF00) >> 8)) << 16);
+            v143 = (HIDWORD(v27) >> 8) & 0xFF00 | HIBYTE(HIDWORD(v27)) | ((BYTE5(v27) | (HIDWORD(v27) << 8)) << 16);
+          }
+          else
+          {
+            v142 = HIDWORD(v27);
+          }
+          v28 = 0;
+          v29 = (unsigned int)v142 >> 31;
+        }
+        else
+        {
+          *(_DWORD *)v143 = v26 + 1;
+          v28 = (unsigned int)*v26;
+          if ( (v140 & 0x40) != 0 )
+            v28 = ((unsigned int)*v26 >> 8) & 0xFF00
+                | ((unsigned int)*v26 >> 24)
+                | ((((_DWORD)*v26 << 8) | (((unsigned int)*v26 & 0xFF00) >> 8)) << 16);
+          v29 = v28 >> 31;
+          v143 = 0;
+          v142 = 0;
+        }
+        if ( v135 )
+        {
+          v30 = v140 & 0xFFFFFFF5;
+          if ( v139 == 1 )
+            v30 = v140;
+          v31 = 0;
+          v134 = v30;
+          if ( !v139 )
+            goto LABEL_69;
+        }
+        else
+        {
+          v134 = v140;
+        }
+        v131 = 0;
+        v31 = v7;
+        if ( v7 < 0 )
+          goto LABEL_72;
+LABEL_69:
+        v131 = v31;
+        v32 = v134 & 0xFFFFFFFB;
+        if ( v135 == 1 )
+          v32 = v134;
+        v134 = v32;
+LABEL_72:
+        v33 = 0;
+        v140 = 0;
+        if ( v133 )
+        {
+          v140 = 45;
+          if ( !v29 )
+          {
+            v140 = 0;
+            if ( (v134 & 0xA) != 0 )
+            {
+              v34 = 43;
+              if ( (v134 & 2) == 0 )
+                v34 = 32;
+              v140 = v34;
+            }
+          }
+        }
+        v141 = a5 - (v140 != 0);
+        v129 = v134 & 0x10;
+        if ( v136 )
+          v33 = 1;
+        v128 = *(_DWORD *)&v33 & ((unsigned __int8)(v134 & 0x10) >> 4);
+        if ( v128 )
+        {
+          v35 = wcslen((const __int32 *)v136);
+          v36 = v131 - v35;
+          if ( v144 != 8 )
+            v36 = v131;
+          v141 -= v35;
+          v130 = v36;
+          if ( v137 )
+            v141 -= wcslen((const __int32 *)v137);
+        }
+        else
+        {
+          v130 = v131;
+        }
+        if ( (v134 & 0x100) != 0 )
+        {
+          v37 = (const char *)v28;
+          if ( a7 )
+            v37 = (const char *)v143;
+          Sexy::CommaSeperate((Sexy *)v156, (int)v37);
+          Sexy::SexyStringToWString((int)v155, (int)v156);
+          v38 = (const __int32 *)std::wstring::c_str(v155);
+          wcscpy((__int32 *)&v158, v38);
+          std::wstring::~wstring(v155);
+          std::wstring::~wstring(v156);
+        }
+        else if ( v135 )
+        {
+          if ( v139 == 1 )
+          {
+            if ( a7 )
+            {
+              v158 = (unsigned __int8)v143;
+              v159 = BYTE1(v143);
+              v160 = BYTE2(v143);
+              v161 = HIBYTE(v143);
+              v162 = (unsigned __int8)v142;
+              v163 = BYTE1(v142);
+              v164 = BYTE2(v142);
+              v165 = HIBYTE(v142);
+              v166 = 0;
+            }
+            else
+            {
+              v158 = (unsigned __int8)v28;
+              v159 = BYTE1(v28);
+              v160 = BYTE2(v28);
+              v161 = HIBYTE(v28);
+              v162 = 0;
+            }
+          }
+          else
+          {
+            if ( a7 )
+              v28 = v143;
+            v158 = v28;
+            v159 = 0;
+          }
+        }
+        else if ( v133 )
+        {
+          if ( a7 )
+          {
+            v39 = ((__PAIR64__(v142, v143) + __PAIR64__(v142 >> 31, v142 >> 31)) >> 32) ^ (v142 >> 31);
+            v143 = (v143 + (v142 >> 31)) ^ (v142 >> 31);
+            v142 = (int)&v158;
+            if ( v144 == 10 && v39 < 0 )
+            {
+              v40 = v143;
+              v158 = 45;
+              v143 = -v143;
+              v39 = (unsigned __int64)-__SPAIR64__(v39, v40) >> 32;
+              v142 = (int)&v159;
+            }
+            v41 = (_DWORD *)v142;
+            v42 = -1;
+            do
+            {
+              ++v42;
+              v43 = __PAIR64__(v39, v143) / v144;
+              v44 = __PAIR64__(v39, v143) % v144;
+              v45 = 48;
+              v143 = v43;
+              if ( (unsigned int)v44 > 9 )
+                v45 = 87;
+              *v41++ = v45 + v44;
+              v39 = HIDWORD(v43);
+            }
+            while ( v43 );
+            v46 = 0;
+            *v41 = 0;
+            v47 = v142;
+            do
+            {
+              v48 = *(_DWORD *)(v47 + 4 * v42);
+              *(_DWORD *)(v47 + 4 * v42--) = *(_DWORD *)(v47 + 4 * v46);
+              *(_DWORD *)(v47 + 4 * v46++) = v48;
+            }
+            while ( v46 < v42 );
+          }
+          else
+          {
+            v49 = (v28 + ((int)v28 >> 31)) ^ ((int)v28 >> 31);
+            v50 = (__int32 *)&v158;
+            if ( v144 == 10 && v49 < 0 )
+            {
+              v49 = -v49;
+              v158 = 45;
+              v50 = &v159;
+            }
+            v51 = -1;
+            v52 = v50;
+            do
+            {
+              ++v51;
+              v53 = v49 / v144;
+              v54 = v49 % v144;
+              v55 = 48;
+              if ( v54 > 9 )
+                v55 = 87;
+              *v52++ = v55 + v54;
+              v49 = v53;
+            }
+            while ( v53 );
+            v56 = 0;
+            *v52 = 0;
+            do
+            {
+              v57 = v50[v51];
+              v50[v51--] = v50[v56];
+              v50[v56++] = v57;
+            }
+            while ( v56 < v51 );
+          }
+        }
+        else if ( a7 )
+        {
+          v66 = -1;
+          v67 = (__int32 *)&v158;
+          v68 = (__int32 *)&v158;
+          do
+          {
+            ++v67;
+            ++v66;
+            v69 = __PAIR64__(v142, v143) / v144;
+            v70 = __PAIR64__(v142, v143) % v144;
+            v143 = v69;
+            HIDWORD(v70) = 48;
+            v142 = HIDWORD(v69);
+            if ( (unsigned int)v70 > 9 )
+              HIDWORD(v70) = 87;
+            *v68++ = HIDWORD(v70) + v70;
+          }
+          while ( v69 );
+          v71 = 0;
+          *v67 = 0;
+          do
+          {
+            v72 = *(&v158 + v66);
+            *(&v158 + v66--) = *(&v158 + v71);
+            *(&v158 + v71++) = v72;
+          }
+          while ( v71 < v66 );
+        }
+        else
+        {
+          v58 = -1;
+          v59 = (__int32 *)&v158;
+          v60 = (__int32 *)&v158;
+          do
+          {
+            ++v59;
+            ++v58;
+            v61 = v28 / v144;
+            v62 = v28 % v144;
+            v63 = 48;
+            if ( v62 > 9 )
+              v63 = 87;
+            *v60++ = v63 + v62;
+            v28 = v61;
+          }
+          while ( v61 );
+          v64 = 0;
+          *v59 = 0;
+          do
+          {
+            v65 = *(&v158 + v58);
+            *(&v158 + v58--) = *(&v158 + v64);
+            *(&v158 + v64++) = v65;
+          }
+          while ( v64 < v58 );
+        }
+        v73 = wcslen((const __int32 *)&v158);
+        if ( v132 && v73 >= 1 )
+        {
+          v74 = v73;
+          v75 = (__int32 *)&v158;
+          do
+          {
+            if ( (unsigned int)(*v75 - 97) <= 5 )
+              *v75 -= 32;
+            --v74;
+            ++v75;
+          }
+          while ( v74 );
+        }
+        if ( v73 < v130 )
+        {
+          v77 = v130 - v73;
+          memset_pattern16(v157, "0", 4 * (v130 - v73));
+          v76 = &v157[v77];
+        }
+        else
+        {
+          v76 = v157;
+        }
+        wcscpy(v76, (const __int32 *)&v158);
+        v78 = v157;
+        v79 = wcslen(v157);
+        if ( (int)v138 < 1 )
+          goto LABEL_154;
+        v80 = v154;
+        wcscpy(v154, v157);
+        v81 = v154[0];
+        if ( !v154[0] )
+          goto LABEL_153;
+        v82 = 0;
+        while ( 2 )
+        {
+          while ( 1 )
+          {
+            v84 = v78;
+            if ( v82 < (int)v138 )
+              break;
+            if ( !v81 )
+              goto LABEL_153;
+            v82 = 0;
+            *v78++ = 32;
+            v81 = *v80;
+            if ( !*v80 )
+            {
+              v78 = v84 + 1;
+              goto LABEL_153;
+            }
+          }
+          if ( v81 )
+          {
+            *v78 = v81;
+            ++v82;
+            v83 = v80[1];
+            ++v80;
+            v81 = v83;
+            ++v78;
+            continue;
+          }
+          break;
+        }
+LABEL_153:
+        *v78 = 0;
+LABEL_154:
+        v86 = v141 - v79;
+        v85 = v86;
+        if ( v86 < 0 )
+          v86 = 0;
+        if ( (v134 & 5) == 0 && v86 >= 1 )
+        {
+          v87 = v85;
+          if ( v85 <= 0 )
+            v87 = 0;
+          do
+          {
+            (**(void (__fastcall ***)(int, int))v145)(v145, 32);
+            --v87;
+          }
+          while ( v87 );
+        }
+        if ( v140 )
+          (**(void (__fastcall ***)(int, int))v145)(v145, v140);
+        if ( v128 == 1 )
+          (*(void (__fastcall **)(int, const char *, _DWORD))(*(_DWORD *)v145 + 4))(v145, v136, 0);
+        if ( (v134 & 5) == 4 && v86 >= 1 )
+        {
+          v88 = v85;
+          if ( v85 <= 0 )
+            v88 = 0;
+          do
+          {
+            (**(void (__fastcall ***)(int, int))v145)(v145, 48);
+            --v88;
+          }
+          while ( v88 );
+        }
+        (*(void (__fastcall **)(int, __int32 *, _DWORD))(*(_DWORD *)v145 + 4))(v145, v157, 0);
+        v89 = v129 == 0;
+        if ( v129 )
+          v89 = v137 == 0;
+        if ( !v89 )
+          (*(void (__fastcall **)(int, signed int, _DWORD))(*(_DWORD *)v145 + 4))(v145, v137, 0);
+        if ( (v134 & 1) != 0 && v86 >= 1 )
+        {
+          if ( v85 <= 0 )
+            v85 = 0;
+          do
+          {
+            (**(void (__fastcall ***)(int, int))v145)(v145, 32);
+            --v85;
+          }
+          while ( v85 );
+        }
+        return;
+      default:
+        return;
+    }
+  }
+  switch ( (char)v142 )
+  {
+    case 'B':
+      goto LABEL_46;
+    case 'C':
+      goto LABEL_4;
+    case 'E':
+      goto LABEL_203;
+    case 'G':
+      goto LABEL_180;
+    default:
+      return;
+  }
+}
+
+
+7326. __ZZN7xprintfL15xprintf_processEPNS_13TBufferWriterIcEEPKcPvPSt6vectorINS_7CVaListESaIS7_EEbEN5Local28ReadNativeFormatSpecsArgSizeERS4_cS5_  (Address: 0x2df028)
+伪c代码:
+int __fastcall xprintf::xprintf_process(xprintf::TBufferWriter<char> *,char const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::ReadNativeFormatSpecsArgSize(
+        char **a1,
+        char a2)
+{
+  int result; // r0
+  char *v4; // r5
+  int v5; // r5
+  int v6; // r6
+  int v7; // r8
+  char *v8; // r10
+  char *v9; // r5
+  _BYTE *v10; // r0
+  _BYTE *v11; // r1
+  char *v12; // r1
+  int v13; // r0
+  int v14; // r3
+  _BYTE *v15; // r5
+  char *v16; // r0
+  _BYTE *v17; // r2
+  char v18; // t1
+  bool v19; // zf
+  int v20; // r1
+  _BYTE v22[280]; // [sp+10h] [bp-118h] BYREF
+
+  result = 0;
+  v4 = *a1;
+  if ( *a1 )
+  {
+    v6 = 0;
+    LOBYTE(v7) = *v4;
+    if ( memchr("-+0 #^~',", *v4, 0xAu) )
+    {
+      do
+      {
+        v8 = v4 + 1;
+        *a1 = v4 + 1;
+        v7 = *++v4;
+      }
+      while ( memchr("-+0 #^~',", v7, 0xAu) );
+    }
+    else
+    {
+      v8 = v4;
+    }
+    if ( (unsigned __int8)v7 == 42 )
+    {
+      v6 = 4;
+      v9 = v8 + 1;
+      *a1 = v8 + 1;
+    }
+    else
+    {
+      v10 = v22;
+      if ( (unsigned __int8)(v7 - 48) <= 9u )
+      {
+        v11 = v22;
+        do
+        {
+          *v11++ = v7;
+          v9 = v8 + 1;
+          *a1 = v8 + 1;
+          ++v10;
+          LOBYTE(v7) = *++v8;
+        }
+        while ( (unsigned __int8)(v7 - 48) < 0xAu );
+      }
+      else
+      {
+        v9 = v8;
+      }
+      *v10 = 0;
+    }
+    if ( *v9 == 46 )
+    {
+      v12 = v9 + 1;
+      v13 = (unsigned __int8)v9[1];
+      *a1 = v9 + 1;
+      v14 = (unsigned __int8)v9[1];
+      if ( v13 == 42 )
+        v6 += 4;
+      if ( v14 == 42 )
+      {
+        v12 = v9 + 2;
+        *a1 = v9 + 2;
+      }
+      else
+      {
+        if ( (unsigned __int8)(v14 - 48) <= 9u )
+        {
+          v16 = v9 + 2;
+          v12 = v9 + 1;
+          v15 = v22;
+          v17 = v22;
+          do
+          {
+            *v17++ = v14;
+            ++v15;
+            *a1 = v16;
+            ++v12;
+            v18 = *v16++;
+            LOBYTE(v14) = v18;
+          }
+          while ( (unsigned __int8)(v18 - 48) < 0xAu );
+        }
+        else
+        {
+          v15 = v22;
+        }
+        *v15 = 0;
+      }
+      result = v6;
+    }
+    else
+    {
+      result = v6;
+      v12 = v9;
+    }
+    v5 = 0;
+    if ( *v12 == 73 )
+    {
+      v5 = 0;
+      if ( v12[1] == 54 )
+      {
+        v5 = 0;
+        if ( v12[2] == 52 )
+        {
+          v12 += 3;
+          v5 = 1;
+          *a1 = v12;
+        }
+      }
+    }
+    if ( !a2 )
+    {
+      a2 = 0;
+      if ( *v12 )
+      {
+        a2 = *v12;
+        *a1 = v12 + 1;
+      }
+    }
+  }
+  else
+  {
+    v5 = 0;
+  }
+  if ( a2 > 82 )
+  {
+    if ( a2 > 87 )
+    {
+      switch ( a2 )
+      {
+        case 'X':
+        case 'b':
+        case 'c':
+        case 'd':
+        case 'i':
+        case 'o':
+        case 'p':
+        case 'u':
+        case 'x':
+          goto LABEL_45;
+        case 'e':
+        case 'f':
+        case 'g':
+          goto LABEL_38;
+        case 'n':
+        case 's':
+          result += 4;
+          break;
+        default:
+          return result;
+      }
+    }
+    else if ( a2 == 83 )
+    {
+      result += 4;
+    }
+  }
+  else if ( (unsigned __int8)(a2 - 66) < 2u )
+  {
+LABEL_45:
+    v20 = 8;
+    if ( !v5 )
+      v20 = 4;
+    result += v20;
+  }
+  else
+  {
+    v19 = a2 == 69;
+    if ( a2 != 69 )
+      v19 = a2 == 71;
+    if ( v19 )
+LABEL_38:
+      result += 8;
+  }
+  return result;
+}
+
+
+7327. __ZZN7xprintfL15xprintf_processEPNS_13TBufferWriterIcEEPKcPvPSt6vectorINS_7CVaListESaIS7_EEbEN5Local21ReadNativeFormatSpecsERS4_RS7_RmSE_RiRb  (Address: 0x2df360)
+伪c代码:
+int __fastcall xprintf::xprintf_process(xprintf::TBufferWriter<char> *,char const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::ReadNativeFormatSpecs(
+        int *a1,
+        _DWORD **a2,
+        _DWORD *a3,
+        int *a4,
+        int *a5,
+        _BYTE *a6)
+{
+  int v6; // r6
+  unsigned __int8 *v9; // r8
+  int v10; // r10
+  char *v11; // r8
+  int v12; // t1
+  int v13; // r1
+  int *v14; // r0
+  int v15; // r0
+  char *v16; // r0
+  char *v17; // r2
+  char *v18; // r3
+  char v19; // t1
+  int v20; // r0
+  unsigned __int8 *v21; // r1
+  int v22; // r0
+  int *v23; // r0
+  char *v24; // r1
+  char *v25; // r2
+  char *v26; // r3
+  char v27; // t1
+  int result; // r0
+  int v29; // r1
+  bool v30; // zf
+  char v33[284]; // [sp+8h] [bp-11Ch] BYREF
+
+  v6 = 0;
+  *a3 = 0;
+  *a4 = 0;
+  *a5 = -1;
+  *a6 = 0;
+  v9 = (unsigned __int8 *)*a1;
+  v10 = *(char *)*a1;
+  if ( memchr("-+0 #^~',", v10, 0xAu) )
+  {
+    v11 = (char *)(v9 + 1);
+    v6 = 0;
+    do
+    {
+      if ( (char)v10 > 125 )
+      {
+        if ( (unsigned __int8)v10 == 126 )
+          v6 |= 0x40u;
+      }
+      else if ( (char)v10 > 93 )
+      {
+        if ( (unsigned __int8)v10 == 94 )
+          v6 |= 0x20u;
+      }
+      else
+      {
+        switch ( (char)v10 )
+        {
+          case ' ':
+            v6 |= 8u;
+            break;
+          case '#':
+            v6 |= 0x10u;
+            break;
+          case '\'':
+            v6 |= 0x80u;
+            break;
+          case '+':
+            v6 |= 2u;
+            break;
+          case ',':
+            v6 |= 0x100u;
+            break;
+          case '-':
+            v6 |= 1u;
+            break;
+          case '0':
+            v6 |= 4u;
+            break;
+          default:
+            break;
+        }
+      }
+      *a1 = (int)v11;
+      v12 = *v11++;
+      LOBYTE(v10) = v12;
+    }
+    while ( memchr("-+0 #^~',", v12, 0xAu) );
+  }
+  *a3 = v6;
+  v13 = *(unsigned __int8 *)*a1;
+  if ( v13 == 42 )
+  {
+    v14 = (*a2)++;
+    v15 = *v14;
+    ++*a1;
+  }
+  else
+  {
+    if ( (unsigned __int8)(v13 - 48) <= 9u )
+    {
+      v17 = (char *)(*a1 + 1);
+      v16 = v33;
+      v18 = v33;
+      do
+      {
+        *v18++ = v13;
+        ++v16;
+        *a1 = (int)v17;
+        v19 = *v17++;
+        LOBYTE(v13) = v19;
+      }
+      while ( (unsigned __int8)(v19 - 48) < 0xAu );
+    }
+    else
+    {
+      v16 = v33;
+    }
+    *v16 = 0;
+    v15 = atoi(v33);
+  }
+  *a4 = v15;
+  v20 = -1;
+  v21 = (unsigned __int8 *)*a1;
+  if ( *(_BYTE *)*a1 == 46 )
+  {
+    *a1 = (int)(v21 + 1);
+    v22 = v21[1];
+    if ( v22 == 42 )
+    {
+      v23 = (*a2)++;
+      v20 = *v23;
+      ++*a1;
+    }
+    else
+    {
+      if ( (unsigned __int8)(v22 - 48) <= 9u )
+      {
+        v25 = (char *)(v21 + 2);
+        v24 = v33;
+        v26 = v33;
+        do
+        {
+          *v26++ = v22;
+          ++v24;
+          *a1 = (int)v25;
+          v27 = *v25++;
+          LOBYTE(v22) = v27;
+        }
+        while ( (unsigned __int8)(v27 - 48) < 0xAu );
+      }
+      else
+      {
+        v24 = v33;
+      }
+      v20 = 0;
+      *v24 = 0;
+      if ( v33[0] )
+        v20 = atoi(v33);
+    }
+  }
+  *a5 = v20;
+  result = *a1;
+  if ( *(_BYTE *)*a1 == 73 )
+  {
+    v29 = *(unsigned __int8 *)(result + 1);
+    v30 = v29 == 54;
+    if ( v29 == 54 )
+    {
+      result = *(unsigned __int8 *)(result + 2);
+      v30 = result == 52;
+    }
+    if ( v30 )
+    {
+      *a6 = 1;
+      result = *a1 + 3;
+      *a1 = result;
+    }
+  }
+  return result;
+}
+
+
+7328. __ZZN7xprintfL15xprintf_processEPNS_13TBufferWriterIcEEPKcPvPSt6vectorINS_7CVaListESaIS7_EEbEN5Local16HandleNativeTypeES2_RS7_cmmib  (Address: 0x2df650)
+伪c代码:
+void __fastcall xprintf::xprintf_process(xprintf::TBufferWriter<char> *,char const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::HandleNativeType(
+        int a1,
+        int a2,
+        int a3,
+        int a4,
+        int a5,
+        int a6,
+        int a7)
+{
+  const char *v7; // r1
+  int v8; // r1
+  const __int32 **v9; // r1
+  __int32 *v10; // r4
+  const char **v11; // r1
+  const char *v12; // r4
+  signed __int32 v13; // r0
+  const __int32 **v14; // r0
+  const __int32 *v15; // r4
+  const __int32 *v16; // r0
+  signed __int32 v17; // r1
+  int v18; // r5
+  int v19; // r0
+  int v20; // r8
+  signed __int32 v21; // r10
+  signed __int32 v22; // r0
+  char *v23; // r4
+  const char *v24; // r1
+  const __int32 **v25; // r0
+  signed int *v26; // r1
+  unsigned __int64 v27; // r4
+  unsigned int v28; // r1
+  int v29; // r1
+  signed int v30; // r8
+  unsigned int v31; // r2
+  int v32; // r0
+  unsigned int v33; // r3
+  char v34; // r0
+  int v35; // r1
+  size_t v36; // r0
+  int v37; // r2
+  int v38; // r1
+  const char *v39; // r0
+  unsigned int v40; // kr0C_4
+  int v41; // r8
+  bool v42; // cf
+  unsigned __int64 v43; // r10
+  unsigned __int64 v44; // r0
+  int v45; // r8
+  _BYTE *v46; // r1
+  char v47; // r0
+  bool v48; // cc
+  char *v49; // r5
+  int v50; // r4
+  unsigned int v51; // r10
+  int v52; // r8
+  int v53; // r11
+  unsigned int v54; // r0
+  char v55; // r4
+  char *v56; // r1
+  int v57; // r4
+  char v58; // r0
+  char *v59; // r1
+  unsigned int v60; // r10
+  int v61; // r4
+  int v62; // r11
+  unsigned int v63; // r0
+  char v64; // r8
+  char *v65; // r1
+  int v66; // r0
+  char v67; // r2
+  _BYTE *v68; // r1
+  int v69; // r8
+  unsigned __int64 v70; // r10
+  unsigned __int64 v71; // r0
+  char v72; // r4
+  char *v73; // r5
+  int v74; // r4
+  _BYTE *v75; // r0
+  char v76; // r1
+  __int64 *v77; // r4
+  signed __int32 v78; // r0
+  signed __int32 v79; // r1
+  char *v80; // r0
+  signed __int32 v81; // r4
+  char *v82; // r4
+  size_t v83; // r5
+  char *v84; // r8
+  char v85; // r0
+  char *v86; // r3
+  int j; // r2
+  char *v88; // r4
+  int v89; // r4
+  int v90; // r5
+  int v91; // r10
+  int v92; // r8
+  bool v93; // zf
+  const __int32 **v94; // r4
+  __int64 v95; // d8
+  char *v96; // r4
+  char v97; // r3
+  char v98; // r3
+  char *v99; // r0
+  int v100; // r1
+  unsigned int v101; // r3
+  char *v102; // r5
+  unsigned int v103; // kr08_4
+  int v104; // r12
+  int v105; // r2
+  char v106; // r3
+  char *v107; // r12
+  int v108; // r2
+  unsigned int v109; // r3
+  int v110; // r5
+  unsigned int v111; // kr14_4
+  int v112; // r12
+  int v113; // r1
+  char *v114; // r12
+  char v115; // lr
+  double *v116; // r4
+  double v117; // d8
+  int v118; // r4
+  int v119; // r1
+  int v120; // r0
+  const char *v121; // r4
+  char *v122; // r0
+  size_t v123; // r0
+  int v124; // r1
+  int v125; // r0
+  int v126; // r3
+  int v127; // r2
+  char *v128; // r2
+  const char *v129; // r4
+  _BYTE *v130; // r0
+  _BYTE *v131; // r3
+  char *v132; // r5
+  const __int32 *v133; // r12
+  _DWORD *v134; // lr
+  char v135; // t1
+  char *v136; // r0
+  int v137; // r1
+  int v138; // r3
+  size_t v139; // r0
+  size_t v140; // r5
+  signed __int32 v141; // r11
+  char *i; // r8
+  int v143; // r4
+  int v144; // r10
+  int v145; // r8
+  int v146; // r4
+  int v147; // [sp+0h] [bp-7F0h] BYREF
+  int v148; // [sp+4h] [bp-7ECh]
+  signed __int32 v149; // [sp+8h] [bp-7E8h]
+  _BOOL4 v150; // [sp+Ch] [bp-7E4h]
+  int v151; // [sp+10h] [bp-7E0h]
+  int v152; // [sp+14h] [bp-7DCh]
+  int v153; // [sp+18h] [bp-7D8h]
+  const char *v154; // [sp+1Ch] [bp-7D4h]
+  signed int v155; // [sp+20h] [bp-7D0h]
+  int v156; // [sp+24h] [bp-7CCh]
+  int v157; // [sp+28h] [bp-7C8h]
+  int v158; // [sp+2Ch] [bp-7C4h]
+  int v159; // [sp+30h] [bp-7C0h]
+  int v160; // [sp+34h] [bp-7BCh]
+  unsigned int v161; // [sp+38h] [bp-7B8h]
+  int v162; // [sp+3Ch] [bp-7B4h]
+  int v163; // [sp+40h] [bp-7B0h]
+  _DWORD v164[64]; // [sp+44h] [bp-7ACh] BYREF
+  char v165[256]; // [sp+144h] [bp-6ACh] BYREF
+  int v166; // [sp+244h] [bp-5ACh] BYREF
+  int v167; // [sp+248h] [bp-5A8h] BYREF
+  char v168[256]; // [sp+24Ch] [bp-5A4h] BYREF
+  char v169; // [sp+34Ch] [bp-4A4h] BYREF
+  char v170; // [sp+34Dh] [bp-4A3h] BYREF
+  __int16 v171; // [sp+34Eh] [bp-4A2h] BYREF
+  char v172[256]; // [sp+44Ch] [bp-3A4h] BYREF
+  _BYTE v173[8]; // [sp+54Ch] [bp-2A4h] BYREF
+  _BYTE v174[8]; // [sp+554h] [bp-29Ch] BYREF
+  char v175[256]; // [sp+55Ch] [bp-294h] BYREF
+  unsigned __int64 v176; // [sp+65Ch] [bp-194h] BYREF
+  char v177; // [sp+664h] [bp-18Ch]
+
+  v157 = a2;
+  v152 = a3;
+  v164[0] = a1;
+  v158 = 0;
+  v160 = a6;
+  v159 = a5;
+  if ( v151 > 82 )
+  {
+    v152 = 1;
+    v161 = 10;
+    v153 = v157;
+    v155 = v157;
+    v154 = (const char *)v157;
+    v150 = v157;
+    switch ( (char)v151 )
+    {
+      case 'S':
+        v14 = *(const __int32 ***)v156;
+        *(_DWORD *)v156 += 4;
+        v15 = *v14;
+        if ( !*v14 )
+          v15 = (const __int32 *)"(";
+        v161 = (unsigned int)v15;
+        v16 = v15;
+        v12 = 0;
+        v13 = wcslen(v16);
+        goto LABEL_20;
+      case 'X':
+      case 'x':
+        v7 = "0x";
+        if ( (unsigned __int8)v151 == 88 )
+          v7 = "0X";
+        v154 = v7;
+        v150 = (unsigned __int8)v151 == 88;
+        v157 = 0;
+        v8 = 16;
+        goto LABEL_51;
+      case 'b':
+LABEL_48:
+        v24 = "0b";
+        if ( (unsigned __int8)v151 == 66 )
+          v24 = "0B";
+        v154 = v24;
+        v150 = (unsigned __int8)v151 == 66;
+        v8 = 2;
+        v157 = 0;
+LABEL_51:
+        v161 = v8;
+        goto LABEL_52;
+      case 'c':
+      case 'm':
+LABEL_4:
+        v155 = (unsigned int)"'" & ((char)v158 >> 7);
+        v154 = (const char *)v155;
+        v157 = (unsigned __int8)v151 == 109;
+        v150 = 0;
+        v153 = 1;
+        v161 = 0;
+        v152 = 0;
+        v158 &= ~0x10u;
+        goto LABEL_54;
+      case 'd':
+      case 'i':
+        goto LABEL_54;
+      case 'e':
+LABEL_206:
+        v157 = 1;
+        goto LABEL_207;
+      case 'f':
+LABEL_207:
+        v116 = *(double **)v156;
+        *(_DWORD *)v156 += 8;
+        v117 = *v116;
+        v118 = a6;
+        if ( a6 < 0 )
+          v118 = 6;
+        v160 = v118;
+        if ( v117 < 0.0 || (v162 = 0, (v158 & 0xA) != 0) )
+        {
+          v162 = 45;
+          if ( v117 >= 0.0 )
+          {
+            v119 = 43;
+            if ( (v158 & 2) == 0 )
+              v119 = 32;
+            v162 = v119;
+          }
+        }
+        v120 = 0;
+        if ( (_BYTE)v162 )
+          v120 = -1;
+        v154 = (const char *)v120;
+        v156 = 1;
+        if ( v160 <= 0 )
+          v156 = (v158 & 0x10) != 0;
+        v166 = 0;
+        v167 = 0;
+        if ( v157 )
+        {
+          if ( v157 != 1 )
+          {
+            v121 = v165;
+            goto LABEL_225;
+          }
+          v122 = ecvt(fabs(v117), v160 + 1, &v167, &v166);
+        }
+        else
+        {
+          v122 = fcvt(fabs(v117), v160, &v167, &v166);
+        }
+        v121 = v165;
+        strcpy(v165, v122);
+LABEL_225:
+        v123 = strlen(v165);
+        v124 = v167;
+        if ( (int)(v160 - v123 + v167) >= 1 )
+        {
+          v125 = -v123;
+          v126 = 1;
+          v127 = v160 + v167;
+          do
+          {
+            v165[-v125--] = 48;
+            v48 = v127 + v125 <= v126++;
+          }
+          while ( !v48 );
+          v123 = -v125;
+        }
+        v128 = v165;
+        v155 = 0;
+        v165[v123] = 0;
+        if ( v157 == 1 )
+        {
+          v167 = 1;
+          v129 = (const char *)(v124 - 1);
+          if ( v117 == 0.0 )
+            v129 = (const char *)v124;
+          v155 = (signed int)v129;
+          v124 = 1;
+        }
+        else
+        {
+          v130 = v164;
+          v161 = (unsigned int)v164;
+          if ( v124 < 1 )
+            goto LABEL_239;
+        }
+        v131 = v164;
+        v161 = (unsigned int)v164;
+        v121 = v165;
+        v132 = v165;
+        v133 = v164;
+        v134 = v164;
+        v130 = v164;
+        do
+        {
+          v135 = *v132++;
+          --v124;
+          *v131++ = v135;
+          v133 = (const __int32 *)((char *)v133 + 1);
+          v134 = (_DWORD *)((char *)v134 + 1);
+          ++v130;
+          ++v128;
+          ++v121;
+          v167 = v124;
+        }
+        while ( v124 > 0 );
+        if ( (const __int32 *)v161 != v133 )
+        {
+          v121 = v128;
+          v136 = (char *)v134;
+          goto LABEL_240;
+        }
+LABEL_239:
+        *v130 = 48;
+        v136 = v130 + 1;
+LABEL_240:
+        if ( v156 )
+          *v136++ = 46;
+        if ( !v157 && v160 >= 1 && v167 < 0 )
+        {
+          v137 = v160 - 1;
+          do
+          {
+            *v136++ = 48;
+            ++v167;
+            v138 = v137 - 1;
+            if ( v167 >= 0 )
+              break;
+            v48 = v137-- <= 0;
+          }
+          while ( !v48 );
+          v160 = v138 + 1;
+        }
+        strcpy(v136, v121);
+        v139 = strlen((const char *)v161);
+        v140 = v139;
+        if ( v157 == 1 )
+        {
+          if ( v155 >= 1 )
+          {
+            v141 = 0;
+            for ( i = (char *)v164 + v139 - 1; (int)(strlen(v121) - v160) > v141 && i[-v141] == 48; i[-v141++] = 0 )
+              ;
+            v140 -= v141;
+          }
+          sprintf((char *)v164 + v140, "%c%+.3d", v151, v155);
+          v140 = strlen((const char *)v161);
+        }
+        v143 = (int)&v154[a5 - v140];
+        if ( v143 < 0 )
+          v143 = 0;
+        if ( (v158 & 5) == 0 && v143 >= 1 )
+        {
+          v144 = a5 + ((((_BYTE)v162 == 0) + 1) << 31 >> 31) - v140;
+          if ( v144 <= 0 )
+            v144 = 0;
+          do
+          {
+            (**(void (__fastcall ***)(int, int))v163)(v163, 32);
+            --v144;
+          }
+          while ( v144 );
+        }
+        if ( (_BYTE)v162 )
+          (**(void (__fastcall ***)(int, int))v163)(v163, v162);
+        if ( (v158 & 5) == 4 && v143 >= 1 )
+        {
+          v145 = a5 + ((((_BYTE)v162 == 0) + 1) << 31 >> 31) - v140;
+          if ( v145 <= 0 )
+            v145 = 0;
+          do
+          {
+            (**(void (__fastcall ***)(int, int))v163)(v163, 48);
+            --v145;
+          }
+          while ( v145 );
+        }
+        (*(void (__fastcall **)(int, unsigned int, _DWORD))(*(_DWORD *)v163 + 4))(v163, v161, 0);
+        if ( (v158 & 1) != 0 && v143 >= 1 )
+        {
+          v146 = a5 + ((((_BYTE)v162 == 0) + 1) << 31 >> 31) - v140;
+          if ( v146 <= 0 )
+            v146 = 0;
+          do
+          {
+            (**(void (__fastcall ***)(int, int))v163)(v163, 32);
+            --v146;
+          }
+          while ( v146 );
+        }
+        return;
+      case 'g':
+LABEL_183:
+        v94 = *(const __int32 ***)v156;
+        *(_DWORD *)v156 += 8;
+        v95 = *(_QWORD *)v94;
+        v169 = 37;
+        v96 = &v170;
+        if ( (v158 & 2) != 0 )
+        {
+          v170 = 43;
+          v96 = (char *)&v171;
+        }
+        v97 = v158;
+        if ( (v158 & 4) != 0 )
+          *v96++ = 48;
+        v93 = (v97 & 8) == 0;
+        v98 = v158;
+        if ( !v93 )
+          *v96++ = 32;
+        if ( (v98 & 0x10) != 0 )
+          *v96++ = 35;
+        if ( a5 )
+        {
+          v99 = v96;
+          if ( a5 < 0 )
+          {
+            *v96 = 45;
+            v99 = v96 + 1;
+            v159 = -a5;
+          }
+          v100 = -1;
+          do
+          {
+            v101 = v159;
+            v102 = &v99[v100++];
+            v103 = v159;
+            v104 = (3435973837u * (unsigned __int64)(unsigned int)v159) >> 32;
+            v159 /= 0xAu;
+            v102[1] = (v101 - 2 * (v103 / 0xA + ((v104 & 0xFFFFFFF8) >> 1))) | 0x30;
+          }
+          while ( v101 > 9 );
+          v99[v100 + 1] = 0;
+          v105 = 1;
+          do
+          {
+            v106 = v99[v100];
+            v107 = &v99[v105 - 1];
+            v99[v100--] = *v107;
+            v48 = v105 < v100;
+            *v107 = v106;
+            ++v105;
+          }
+          while ( v48 );
+          v96 += strlen(v96);
+        }
+        if ( a6 >= 0 )
+        {
+          *v96 = 46;
+          v108 = -1;
+          do
+          {
+            v109 = v160;
+            v110 = (int)&v96[++v108];
+            v111 = v160;
+            v112 = (3435973837u * (unsigned __int64)(unsigned int)v160) >> 32;
+            v160 /= 0xAu;
+            *(_BYTE *)(v110 + 1) = (v109 - 2 * (v111 / 0xA + ((v112 & 0xFFFFFFF8) >> 1))) | 0x30;
+          }
+          while ( v109 > 9 );
+          v96[v108 + 2] = 0;
+          v113 = 1;
+          do
+          {
+            v114 = &v96[v108--];
+            v115 = v114[1];
+            v48 = v113 < v108;
+            v114[1] = v96[v113];
+            v96[v113++] = v115;
+          }
+          while ( v48 );
+          v96 += strlen(v96 + 1) + 1;
+        }
+        *v96 = v151;
+        v96[1] = 0;
+        sprintf(v168, &v169, v95);
+        (*(void (__fastcall **)(int, char *, _DWORD))(*(_DWORD *)v163 + 4))(v163, v168, 0);
+        return;
+      case 'n':
+        v9 = *(const __int32 ***)v156;
+        *(_DWORD *)v156 += 4;
+        v10 = (__int32 *)*v9;
+        if ( a7 )
+          *(_QWORD *)v10 = (*(int (__fastcall **)(int))(*(_DWORD *)v163 + 16))(v163);
+        else
+          *v10 = (*(int (__fastcall **)(int))(*(_DWORD *)v163 + 16))(v163);
+        return;
+      case 'o':
+        v154 = "0";
+        v161 = 8;
+        v157 = 0;
+        v153 = 0;
+        v155 = 0;
+        v150 = 0;
+        goto LABEL_53;
+      case 'p':
+        v154 = "0X";
+        v161 = 16;
+        v160 = 8;
+        v150 = 1;
+        v157 = 0;
+LABEL_52:
+        v153 = 0;
+        v155 = 0;
+        goto LABEL_53;
+      case 's':
+        v11 = *(const char ***)v156;
+        *(_DWORD *)v156 += 4;
+        v12 = *v11;
+        if ( !*v11 )
+          v12 = "(null)";
+        v13 = strlen(v12);
+        v161 = 0;
+LABEL_20:
+        if ( a6 >= 0 && v13 > a6 )
+          v13 = a6;
+        v17 = v13 + 2;
+        v160 = v158 & 0x80;
+        if ( (v158 & 0x80) == 0 )
+          v17 = v13;
+        v162 = v17;
+        v18 = a5 - v17;
+        v19 = a5 - v17;
+        if ( a5 - v17 < 0 )
+          v19 = 0;
+        v159 = v19;
+        v157 = v158 & 1;
+        if ( (v158 & 1) == 0 && v159 >= 1 )
+        {
+          v20 = 48;
+          v21 = a5 - v17;
+          if ( (v158 & 4) == 0 )
+            v20 = 32;
+          if ( v18 <= 0 )
+            v21 = 0;
+          do
+          {
+            (**(void (__fastcall ***)(int, int))v163)(v163, v20);
+            --v21;
+          }
+          while ( v21 );
+        }
+        if ( v160 )
+          (**(void (__fastcall ***)(int, int))v163)(v163, 34);
+        if ( v162 )
+        {
+          if ( v12 )
+          {
+            (*(void (__fastcall **)(int, const char *, int))(*(_DWORD *)v163 + 4))(v163, v12, v162);
+          }
+          else
+          {
+            v22 = wcstombs(0, (const __int32 *)v161, 0x10000u);
+            if ( v22 >= 1 )
+            {
+              v23 = (char *)&v147 - ((v22 + 5) & 0xFFFFFFFC);
+              wcstombs(v23, (const __int32 *)v161, v22 + 2);
+              (*(void (__fastcall **)(int, char *, int))(*(_DWORD *)v163 + 4))(v163, v23, v162);
+            }
+          }
+        }
+        if ( v160 )
+          (**(void (__fastcall ***)(int, int))v163)(v163, 34);
+        if ( v157 && v159 >= 1 )
+        {
+          if ( v18 <= 0 )
+            v18 = 0;
+          do
+          {
+            (**(void (__fastcall ***)(int, int))v163)(v163, 32);
+            --v18;
+          }
+          while ( v18 );
+        }
+        return;
+      case 'u':
+        v161 = 10;
+        v157 = 0;
+        v153 = 0;
+        v155 = 0;
+        v154 = 0;
+        v150 = 0;
+LABEL_53:
+        v152 = 0;
+LABEL_54:
+        v162 = 0;
+        v25 = *(const __int32 ***)v156;
+        if ( (v158 & 0x20) != 0 )
+        {
+          v26 = (signed int *)(v25 + 1);
+          *(_DWORD *)v156 = v25 + 1;
+          v162 = (int)*v25;
+        }
+        else
+        {
+          v26 = *(signed int **)v156;
+        }
+        if ( a7 )
+        {
+          *(_DWORD *)v156 = v26 + 2;
+          LODWORD(v27) = *v26;
+          v28 = v26[1];
+          if ( (v158 & 0x40) != 0 )
+          {
+            HIDWORD(v27) = ((unsigned int)v27 >> 8) & 0xFF00
+                         | BYTE3(v27)
+                         | ((((_DWORD)v27 << 8) | ((unsigned __int16)(v27 & 0xFF00) >> 8)) << 16);
+            LODWORD(v27) = (v28 >> 8) & 0xFF00 | HIBYTE(v28) | ((BYTE1(v28) | (v28 << 8)) << 16);
+          }
+          else
+          {
+            HIDWORD(v27) = v28;
+          }
+          v29 = HIDWORD(v27) >> 31;
+          v30 = 0;
+        }
+        else
+        {
+          *(_DWORD *)v156 = v26 + 1;
+          v30 = *v26;
+          if ( (v158 & 0x40) != 0 )
+            v30 = ((unsigned int)*v26 >> 8) & 0xFF00 | HIBYTE(*v26) | (((*v26 << 8) | ((*v26 & 0xFF00u) >> 8)) << 16);
+          v27 = 0;
+          v29 = (unsigned int)v30 >> 31;
+        }
+        if ( v153 )
+        {
+          v31 = v158 & 0xFFFFFFF5;
+          if ( v157 == 1 )
+            v31 = v158;
+          v32 = 0;
+          v156 = v31;
+          if ( !v157 )
+            goto LABEL_71;
+        }
+        else
+        {
+          v156 = v158;
+        }
+        v151 = 0;
+        v32 = v160;
+        if ( v160 < 0 )
+          goto LABEL_74;
+LABEL_71:
+        v151 = v32;
+        v33 = v156 & 0xFFFFFFFB;
+        if ( v153 == 1 )
+          v33 = v156;
+        v156 = v33;
+LABEL_74:
+        v34 = 0;
+        v158 = 0;
+        if ( v152 )
+        {
+          v158 = 45;
+          if ( !v29 )
+          {
+            v158 = 0;
+            if ( (v156 & 0xA) != 0 )
+            {
+              v35 = 43;
+              if ( (v156 & 2) == 0 )
+                v35 = 32;
+              v158 = v35;
+            }
+          }
+        }
+        v159 = a5 - ((_BYTE)v158 != 0);
+        v148 = v156 & 0x10;
+        if ( v154 )
+          v34 = 1;
+        v147 = *(_DWORD *)&v34 & ((unsigned __int8)(v156 & 0x10) >> 4);
+        if ( v147 )
+        {
+          v36 = strlen(v154);
+          v37 = v151 - v36;
+          if ( v161 != 8 )
+            v37 = v151;
+          v149 = v37;
+          v159 -= v36;
+          if ( v155 )
+            v159 -= strlen((const char *)v155);
+        }
+        else
+        {
+          v149 = v151;
+        }
+        if ( (v156 & 0x100) != 0 )
+        {
+          v38 = v30;
+          if ( a7 )
+            v38 = v27;
+          Sexy::CommaSeperate((Sexy *)v174, v38);
+          Sexy::SexyStringToString((std::string *)v173, (int)v174);
+          v39 = (const char *)std::string::c_str((std::string *)v173);
+          strcpy((char *)&v176, v39);
+          std::string::~string((std::string *)v173);
+          std::wstring::~wstring(v174);
+        }
+        else if ( v153 )
+        {
+          if ( v157 == 1 )
+          {
+            if ( a7 )
+            {
+              v176 = v27;
+              v177 = 0;
+            }
+            else
+            {
+              LODWORD(v176) = v30;
+              BYTE4(v176) = 0;
+            }
+          }
+          else
+          {
+            if ( !a7 )
+              LOBYTE(v27) = v30;
+            LOWORD(v176) = (unsigned __int8)v27;
+          }
+        }
+        else if ( v152 )
+        {
+          if ( a7 )
+          {
+            v40 = v27;
+            LODWORD(v27) = (v27 + (SHIDWORD(v27) >> 31)) ^ (SHIDWORD(v27) >> 31);
+            v160 = (int)&v176;
+            v41 = ((__PAIR64__(HIDWORD(v27), v40) + __PAIR64__(SHIDWORD(v27) >> 31, SHIDWORD(v27) >> 31)) >> 32)
+                ^ (SHIDWORD(v27) >> 31);
+            if ( v161 == 10 && v41 < 0 )
+            {
+              v42 = (_DWORD)v27 == 0;
+              LODWORD(v27) = -(int)v27;
+              v41 = -(v41 + !v42);
+              LOBYTE(v176) = 45;
+              v160 = (int)&v176 + 1;
+            }
+            HIDWORD(v27) = -1;
+            do
+            {
+              v43 = __PAIR64__(v41, v27) / v161;
+              v44 = __PAIR64__(v41, v27) % v161;
+              LOBYTE(v27) = 48;
+              v45 = v160 + HIDWORD(v27)++;
+              if ( (unsigned int)v44 > 9 )
+                LOBYTE(v27) = 87;
+              *(_BYTE *)(v45 + 1) = v27 + v44;
+              v41 = HIDWORD(v43);
+              LODWORD(v27) = v43;
+            }
+            while ( v43 );
+            *(_BYTE *)(v160 + HIDWORD(v27) + 1) = 0;
+            LODWORD(v27) = 1;
+            do
+            {
+              v46 = (_BYTE *)(v160 + v27 - 1);
+              v47 = *(_BYTE *)(v160 + HIDWORD(v27));
+              *(_BYTE *)(v160 + HIDWORD(v27)--) = *v46;
+              v48 = (int)v27 < SHIDWORD(v27);
+              *v46 = v47;
+              LODWORD(v27) = v27 + 1;
+            }
+            while ( v48 );
+          }
+          else
+          {
+            v49 = (char *)&v176;
+            v50 = (v30 + (v30 >> 31)) ^ (v30 >> 31);
+            if ( v161 == 10 && v50 < 0 )
+            {
+              v50 = -v50;
+              LOBYTE(v176) = 45;
+              v49 = (char *)&v176 + 1;
+            }
+            v51 = v161;
+            v52 = -1;
+            do
+            {
+              v53 = v50 / v51;
+              v54 = v50 % v51;
+              v55 = 48;
+              v56 = &v49[v52++];
+              if ( v54 > 9 )
+                v55 = 87;
+              v56[1] = v55 + v54;
+              v50 = v53;
+            }
+            while ( v53 );
+            v49[v52 + 1] = 0;
+            v57 = 1;
+            do
+            {
+              v58 = v49[v52];
+              v59 = &v49[v57 - 1];
+              v49[v52--] = *v59;
+              v48 = v57 < v52;
+              *v59 = v58;
+              ++v57;
+            }
+            while ( v48 );
+          }
+        }
+        else if ( a7 )
+        {
+          v69 = -1;
+          do
+          {
+            v70 = v27 / v161;
+            v71 = v27 % v161;
+            v72 = 48;
+            v73 = (char *)&v176 + v69++;
+            if ( (unsigned int)v71 > 9 )
+              v72 = 87;
+            v73[1] = v72 + v71;
+            v27 = v70;
+          }
+          while ( v70 );
+          *((_BYTE *)&v176 + v69 + 1) = 0;
+          v74 = 1;
+          do
+          {
+            v75 = (char *)&v176 + v74 - 1;
+            v76 = *((_BYTE *)&v176 + v69);
+            *((_BYTE *)&v176 + v69--) = *v75;
+            v48 = v74 < v69;
+            *v75 = v76;
+            ++v74;
+          }
+          while ( v48 );
+        }
+        else
+        {
+          v60 = v161;
+          v61 = -1;
+          do
+          {
+            v62 = v30 / v60;
+            v63 = v30 % v60;
+            v64 = 48;
+            v65 = (char *)&v176 + v61++;
+            if ( v63 > 9 )
+              v64 = 87;
+            v65[1] = v64 + v63;
+            v30 = v62;
+          }
+          while ( v62 );
+          *((_BYTE *)&v176 + v61 + 1) = 0;
+          v66 = 1;
+          do
+          {
+            v67 = *((_BYTE *)&v176 + v61);
+            v68 = (char *)&v176 + v66 - 1;
+            *((_BYTE *)&v176 + v61--) = *v68;
+            v48 = v66 < v61;
+            *v68 = v67;
+            ++v66;
+          }
+          while ( v48 );
+        }
+        v77 = (__int64 *)&v176;
+        v78 = strlen((const char *)&v176);
+        if ( v150 && v78 >= 1 )
+        {
+          v79 = v78;
+          do
+          {
+            if ( (unsigned __int8)(*(_BYTE *)v77 - 97) <= 5u )
+              *(_BYTE *)v77 -= 32;
+            --v79;
+            v77 = (__int64 *)((char *)v77 + 1);
+          }
+          while ( v79 );
+        }
+        if ( v78 < v149 )
+        {
+          v81 = v149 - v78;
+          memset(v175, 48, v149 - v78);
+          v80 = &v175[v81];
+        }
+        else
+        {
+          v80 = v175;
+        }
+        v82 = v175;
+        strcpy(v80, (const char *)&v176);
+        v83 = strlen(v175);
+        if ( v162 < 1 )
+          goto LABEL_156;
+        v84 = v172;
+        strcpy(v172, v175);
+        v85 = v172[0];
+        if ( !v172[0] )
+          goto LABEL_155;
+        break;
+      default:
+        return;
+    }
+    while ( 2 )
+    {
+      v86 = v82;
+      for ( j = 0; j < v162; ++j )
+      {
+        if ( !v85 )
+          goto LABEL_182;
+        v88 = &v84[j];
+        v86[j] = v85;
+        v85 = v88[1];
+      }
+      if ( !v85 )
+      {
+LABEL_182:
+        v82 = &v86[j];
+        goto LABEL_155;
+      }
+      v84 += j;
+      v86[j] = 32;
+      v85 = *v84;
+      v82 = &v86[j + 1];
+      if ( *v84 )
+        continue;
+      break;
+    }
+    v82 = &v86[j + 1];
+LABEL_155:
+    *v82 = 0;
+LABEL_156:
+    v90 = v159 - v83;
+    v89 = v90;
+    if ( v90 < 0 )
+      v90 = 0;
+    if ( (v156 & 5) == 0 && v90 >= 1 )
+    {
+      v91 = v89;
+      if ( v89 <= 0 )
+        v91 = 0;
+      do
+      {
+        (**(void (__fastcall ***)(int, int))v163)(v163, 32);
+        --v91;
+      }
+      while ( v91 );
+    }
+    if ( (_BYTE)v158 )
+      (**(void (__fastcall ***)(int, int))v163)(v163, v158);
+    if ( v147 == 1 )
+      (*(void (__fastcall **)(int, const char *, _DWORD))(*(_DWORD *)v163 + 4))(v163, v154, 0);
+    if ( (v156 & 5) == 4 && v90 >= 1 )
+    {
+      v92 = v89;
+      if ( v89 <= 0 )
+        v92 = 0;
+      do
+      {
+        (**(void (__fastcall ***)(int, int))v163)(v163, 48);
+        --v92;
+      }
+      while ( v92 );
+    }
+    (*(void (__fastcall **)(int, char *, _DWORD))(*(_DWORD *)v163 + 4))(v163, v175, 0);
+    v93 = v148 == 0;
+    if ( v148 )
+      v93 = v155 == 0;
+    if ( !v93 )
+      (*(void (__fastcall **)(int, signed int, _DWORD))(*(_DWORD *)v163 + 4))(v163, v155, 0);
+    if ( (v156 & 1) != 0 && v90 >= 1 )
+    {
+      if ( v89 <= 0 )
+        v89 = 0;
+      do
+      {
+        (**(void (__fastcall ***)(int, int))v163)(v163, 32);
+        --v89;
+      }
+      while ( v89 );
+    }
+  }
+  else
+  {
+    switch ( (char)v151 )
+    {
+      case 'B':
+        goto LABEL_48;
+      case 'C':
+        goto LABEL_4;
+      case 'E':
+        goto LABEL_206;
+      case 'G':
+        goto LABEL_183;
+      default:
+        return;
+    }
+  }
+}
+
+
+7329. __ZN7xprintfL16wxprintf_processEPNS_13TBufferWriterIwEEPKwPvPSt6vectorINS_7CVaListESaIS7_EEb  (Address: 0x2e0e00)
+伪c代码:
+int __fastcall xprintf::wxprintf_process(__int32 *a1, int *a2, __int32 *a3, int *a4, int a5)
+{
+  int *v5; // r0
+  __int32 v6; // r0
+  __int32 *v7; // r0
+  void (__fastcall *v8)(int *); // r3
+  __int32 v9; // r1
+  void (__fastcall *v10)(int *); // r3
+  __int32 *v11; // r1
+  __int32 *j; // r0
+  int v13; // r0
+  int v14; // r2
+  bool v15; // zf
+  __int32 *v16; // r0
+  int v17; // r0
+  unsigned int v18; // r2
+  __int32 *v19; // r5
+  size_t v20; // r8
+  __int32 v21; // r0
+  const __int32 *v22; // r0
+  int v23; // r4
+  __int32 *v24; // r0
+  __int32 *v25; // r5
+  int v26; // r0
+  int v27; // r1
+  int v28; // r2
+  bool v29; // zf
+  __int32 *v30; // r0
+  __int32 *v31; // r4
+  int *v32; // r5
+  const __int32 *v33; // r1
+  __darwin_ct_rune_t *v34; // r4
+  __darwin_ct_rune_t *v35; // r5
+  __darwin_ct_rune_t v36; // r8
+  int v37; // r0
+  int v38; // r3
+  int v39; // r0
+  int v40; // r1
+  unsigned __int8 v41; // r4
+  __int32 *v42; // r4
+  int v43; // r4
+  int v44; // r0
+  __darwin_ct_rune_t *v45; // r10
+  __darwin_ct_rune_t *i; // r8
+  __darwin_ct_rune_t v47; // r11
+  int v48; // r5
+  int v49; // r4
+  int v50; // r8
+  int v51; // r4
+  int v52; // r5
+  __int32 *v53; // r4
+  __int32 v54; // r1
+  __int32 v55; // r4
+  int v56; // r0
+  const char *v57; // r2
+  int v58; // r4
+  int v59; // r0
+  int v60; // r2
+  bool v61; // zf
+  bool v62; // zf
+  __int32 v63; // r4
+  __int32 **v64; // r1
+  int v65; // r0
+  __int32 *v66; // r3
+  int v67; // r1
+  int v68; // r0
+  _BOOL4 v69; // r4
+  int v70; // r5
+  __int32 *v72; // [sp+Ch] [bp-2A20h] BYREF
+  __int32 *v73; // [sp+10h] [bp-2A1Ch]
+  int v74; // [sp+14h] [bp-2A18h]
+  int *v75; // [sp+18h] [bp-2A14h]
+  int v76; // [sp+1Ch] [bp-2A10h]
+  int *v77; // [sp+20h] [bp-2A0Ch]
+  int v78; // [sp+24h] [bp-2A08h]
+  __int32 v79; // [sp+28h] [bp-2A04h]
+  int v80; // [sp+2Ch] [bp-2A00h]
+  __int32 v81; // [sp+30h] [bp-29FCh]
+  int *v82; // [sp+34h] [bp-29F8h]
+  __int32 *v83; // [sp+38h] [bp-29F4h] BYREF
+  __int32 *v84; // [sp+3Ch] [bp-29F0h] BYREF
+  unsigned __int8 v85; // [sp+43h] [bp-29E9h] BYREF
+  __int32 v86; // [sp+44h] [bp-29E8h] BYREF
+  __int32 v87; // [sp+48h] [bp-29E4h] BYREF
+  int v88; // [sp+4Ch] [bp-29E0h] BYREF
+  __int32 v89[1024]; // [sp+50h] [bp-29DCh] BYREF
+  int (**v90)(); // [sp+1050h] [bp-19DCh] BYREF
+  char *v91; // [sp+1054h] [bp-19D8h]
+  int v92; // [sp+1058h] [bp-19D4h]
+  int v93; // [sp+105Ch] [bp-19D0h]
+  char v94[1024]; // [sp+1060h] [bp-19CCh] BYREF
+  char v95[1024]; // [sp+1460h] [bp-15CCh] BYREF
+  char v96[936]; // [sp+1860h] [bp-11CCh] BYREF
+  int v97; // [sp+1C08h] [bp-E24h] BYREF
+  __int32 v98[59]; // [sp+1C60h] [bp-DCCh] BYREF
+  __int32 *v99; // [sp+1D4Ch] [bp-CE0h] BYREF
+  unsigned __int8 v100; // [sp+1D53h] [bp-CD9h] BYREF
+  __int32 v101; // [sp+1D54h] [bp-CD8h] BYREF
+  __int32 v102; // [sp+1D58h] [bp-CD4h] BYREF
+  int v103; // [sp+1D5Ch] [bp-CD0h] BYREF
+  __int32 *v104; // [sp+1D60h] [bp-CCCh] BYREF
+  __int32 v105[169]; // [sp+1D64h] [bp-CC8h] BYREF
+  int v106; // [sp+2008h] [bp-A24h] BYREF
+  __int32 v107[256]; // [sp+2164h] [bp-8C8h] BYREF
+  __int32 *v108; // [sp+2564h] [bp-4C8h] BYREF
+  __int32 *v109; // [sp+2568h] [bp-4C4h] BYREF
+  char v110; // [sp+256Ch] [bp-4C0h] BYREF
+  _DWORD v111[257]; // [sp+2574h] [bp-4B8h] BYREF
+  __int32 *v112; // [sp+2978h] [bp-B4h]
+  __int32 *v113; // [sp+297Ch] [bp-B0h]
+  __int32 *v114; // [sp+2980h] [bp-ACh]
+  __int32 *v115; // [sp+2984h] [bp-A8h]
+  char *v116; // [sp+2988h] [bp-A4h]
+  __int32 **v117; // [sp+298Ch] [bp-A0h]
+  int *v118; // [sp+2990h] [bp-9Ch]
+  __int32 **v119; // [sp+2994h] [bp-98h]
+
+  v82 = a2;
+  v73 = a3;
+  v75 = a4;
+  v83 = a1;
+  if ( a5 )
+    memset(v111, 255, 0x400u);
+  v116 = &v110;
+  v110 = 1;
+  v111[256] = v72;
+  v117 = &v109;
+  v109 = v72;
+  if ( !v82 )
+  {
+    v82 = &_MergedGlobals_97;
+    if ( !byte_5E8E68 )
+    {
+      v82 = &_MergedGlobals_97;
+      if ( __cxa_guard_acquire((__guard *)&byte_5E8E68) )
+      {
+        v82 = &_MergedGlobals_97;
+        _MergedGlobals_97 = (int)off_532FF8;
+        __cxa_guard_release((__guard *)&byte_5E8E68);
+      }
+    }
+  }
+  v108 = (__int32 *)v81;
+  if ( a5 )
+  {
+    v78 = 0;
+    v5 = (int *)v74;
+  }
+  else
+  {
+    v5 = (int *)v74;
+    v78 = (v5[1] - *v5) >> 3;
+  }
+  v77 = v5;
+  v81 = 0;
+  v6 = 0;
+LABEL_106:
+  v79 = v6;
+  v58 = 8 * v81;
+  while ( !(*(int (__fastcall **)(int *))(*v82 + 20))(v82) )
+  {
+    v7 = v108;
+    if ( !*v108 )
+      break;
+    if ( *v108 == 37 )
+    {
+      ++v108;
+      v9 = v7[1];
+      if ( v9 == 123 )
+      {
+        v108 = v7 + 2;
+        if ( v7[2] != 45 )
+        {
+          if ( !a5 )
+          {
+            if ( v81 >= v78 )
+            {
+              *v116 = 0;
+            }
+            else
+            {
+              v13 = *v77;
+              v14 = *(unsigned __int8 *)(*v77 + v58 + 4);
+              v15 = v14 == 0;
+              if ( *(_BYTE *)(*v77 + v58 + 4) )
+                v15 = v13 + v58 == 0;
+              *v116 = v14;
+              if ( !v15 )
+              {
+                v112 = *(__int32 **)(v13 + v58);
+                *v117 = v112;
+              }
+            }
+          }
+          v16 = wcschr(v108, 125);
+          if ( !v16 )
+            v16 = &v108[wcslen(v108)];
+          v73 = v16;
+          v17 = (char *)v16 - (char *)v108;
+          v18 = (v17 + 7) & 0xFFFFFFFC;
+          v19 = (__int32 *)((char *)&v72 - v18);
+          v20 = v17 >> 2;
+          v72 = 0;
+          if ( v17 >> 2 )
+            wcsncpy((__int32 *)((char *)&v72 - v18), v108, v20);
+          v19[v20] = 0;
+          v21 = *v19;
+          v108 = v19;
+          if ( (unsigned int)(v21 - 48) >= 0xA && v21 != 64 )
+            goto LABEL_32;
+          if ( v21 == 64 )
+          {
+            v22 = v19 + 1;
+            v108 = v19 + 1;
+            v23 = 1;
+          }
+          else
+          {
+            v22 = v19;
+            v23 = 0;
+          }
+          v24 = wcschr(v22, 58);
+          if ( v24 )
+          {
+            v25 = v24;
+            *v24 = 0;
+            v81 = wcstol(v108, 0, 10);
+            if ( !a5 )
+            {
+              if ( v81 >= v78 )
+              {
+                *v116 = 0;
+              }
+              else
+              {
+                v26 = *v77;
+                v27 = *v77 + 8 * v81;
+                v28 = *(unsigned __int8 *)(v27 + 4);
+                v29 = v28 == 0;
+                if ( *(_BYTE *)(v27 + 4) )
+                  v29 = v27 == 0;
+                *v116 = v28;
+                if ( !v29 )
+                {
+                  v113 = *(__int32 **)(v26 + 8 * v81);
+                  *v117 = v113;
+                }
+              }
+            }
+            *v25 = 58;
+          }
+          else
+          {
+            v25 = v108;
+          }
+          v108 = v25 + 1;
+          if ( v23 )
+          {
+            v75 = &_MergedGlobals_97;
+            if ( !byte_5E8E68 )
+            {
+              v75 = &_MergedGlobals_97;
+              if ( __cxa_guard_acquire((__guard *)&byte_5E8E68) )
+              {
+                v75 = &_MergedGlobals_97;
+                _MergedGlobals_97 = (int)off_532FF8;
+                __cxa_guard_release((__guard *)&byte_5E8E68);
+              }
+            }
+          }
+          else
+          {
+LABEL_32:
+            v75 = v82;
+          }
+          v107[0] = 0;
+          v105[0] = 0;
+          v30 = wcschr(v108, 58);
+          if ( v30 )
+          {
+            *v30 = 0;
+            v31 = v30 + 1;
+            wcscpy(v107, v108);
+            v108 = v31;
+            v32 = &v97;
+            v33 = v31;
+          }
+          else
+          {
+            v32 = &v106;
+            v33 = v108;
+          }
+          wcscpy(v32 + 87, v33);
+          if ( !v107[0] )
+          {
+            v34 = (__darwin_ct_rune_t *)"r";
+            v35 = v107;
+            goto LABEL_62;
+          }
+          if ( v107[1] )
+          {
+            v34 = (__darwin_ct_rune_t *)"r";
+LABEL_59:
+            v35 = v107;
+LABEL_62:
+            while ( 1 )
+            {
+              v36 = __tolower(*v35);
+              if ( v36 != __tolower(*v34) )
+                break;
+              if ( !v36 )
+              {
+                if ( a5 )
+                {
+                  v111[v81] = 8;
+                }
+                else
+                {
+                  wcscpy(v98, v105);
+                  v42 = v109++;
+                  v98[56] = *v42;
+                  v109 = v42 + 2;
+                  v98[57] = v42[1];
+                  v43 = dword_5965B4;
+                  if ( dword_5965B4 == dword_5965B8 )
+                  {
+                    std::vector<xprintf::THandlerEntry<wchar_t>>::_M_insert_aux(
+                      &xprintf::TTypeTraits<wchar_t>::sTypeHandlers,
+                      dword_5965B4,
+                      v98);
+                  }
+                  else
+                  {
+                    v44 = 0;
+                    if ( dword_5965B4 )
+                    {
+                      memcpy((void *)dword_5965B4, v98, 0xE8u);
+                      v44 = v43;
+                    }
+                    dword_5965B4 = v44 + 232;
+                  }
+                }
+                goto LABEL_98;
+              }
+              ++v35;
+              ++v34;
+            }
+            v48 = -1;
+            v49 = 0;
+            v76 = (dword_5965B4 - xprintf::TTypeTraits<wchar_t>::sTypeHandlers) / 232;
+LABEL_87:
+            if ( ++v48 < v76 )
+            {
+              v80 = v49 + 232;
+              v45 = v107;
+              for ( i = (__darwin_ct_rune_t *)(xprintf::TTypeTraits<wchar_t>::sTypeHandlers + v49); ; ++i )
+              {
+                v47 = __tolower(*i);
+                if ( v47 != __tolower(*v45) )
+                {
+                  v49 = v80;
+                  goto LABEL_87;
+                }
+                if ( !v47 )
+                  break;
+                ++v45;
+              }
+              if ( a5 )
+                v111[v81] = *(_DWORD *)(xprintf::TTypeTraits<wchar_t>::sTypeHandlers + v49 + 228);
+              else
+                (*(void (__fastcall **)(int *, __int32 *, __int32 **, __int32 *))(xprintf::TTypeTraits<wchar_t>::sTypeHandlers
+                                                                                + v49
+                                                                                + 224))(
+                  v75,
+                  v107,
+                  &v109,
+                  v105);
+            }
+            else
+            {
+              v50 = 0;
+              wcstombs(v96, v107, 0x400u);
+              wcstombs(v95, v105, 0x400u);
+              v51 = xprintf::TTypeTraits<char>::sTypeHandlers;
+              v52 = (dword_5965A4 - xprintf::TTypeTraits<char>::sTypeHandlers) >> 6;
+              while ( v50 < v52 )
+              {
+                if ( !strcasecmp((const char *)v51, v96) )
+                {
+                  if ( a5 )
+                  {
+                    v111[v81] = *(_DWORD *)(v51 + 60);
+                  }
+                  else
+                  {
+                    v90 = off_533028;
+                    v91 = v94;
+                    v92 = 1024;
+                    v93 = 0;
+                    (*(void (__fastcall **)(int (***)(), char *, __int32 **, char *))(v51 + 56))(&v90, v96, &v109, v95);
+                    if ( !v92 || v93 < v92 )
+                      v91[v93] = 0;
+                    mbstowcs(v89, v94, 0x400u);
+                    (*(void (__fastcall **)(int *, __int32 *, _DWORD))(*v75 + 4))(v75, v89, 0);
+                  }
+                  break;
+                }
+                v51 += 64;
+                ++v50;
+              }
+            }
+          }
+          else
+          {
+            if ( !wcschr((const __int32 *)"c", v107[0]) )
+            {
+              v34 = (__darwin_ct_rune_t *)"r";
+              goto LABEL_59;
+            }
+            if ( a5 )
+            {
+              v104 = 0;
+              if ( v105[0] )
+                v104 = v105;
+              v37 = xprintf::wxprintf_process(xprintf::TBufferWriter<wchar_t> *,wchar_t const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::ReadNativeFormatSpecsArgSize(
+                      &v104,
+                      v107[0]);
+              v111[v81] = v37;
+            }
+            else
+            {
+              v38 = 0;
+              v39 = -1;
+              v40 = 0;
+              v101 = -1;
+              v102 = 0;
+              v103 = 0;
+              v100 = 0;
+              v41 = 0;
+              if ( v105[0] )
+              {
+                v99 = v105;
+                xprintf::wxprintf_process(xprintf::TBufferWriter<wchar_t> *,wchar_t const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::ReadNativeFormatSpecs(
+                  &v99,
+                  &v109,
+                  &v103,
+                  &v102,
+                  &v101,
+                  &v100);
+                v41 = v100;
+                v39 = v101;
+                v40 = v102;
+                v38 = v103;
+              }
+              xprintf::wxprintf_process(xprintf::TBufferWriter<wchar_t> *,wchar_t const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::HandleNativeType(
+                (int)v75,
+                (size_t)&v109,
+                (const char *)SLOBYTE(v107[0]),
+                v38,
+                v40,
+                v39,
+                v41);
+            }
+          }
+LABEL_98:
+          v53 = v73 + 1;
+          v54 = v81;
+          if ( !*v73 )
+            v53 = v73;
+          v108 = v53;
+          v55 = v79;
+          ++v81;
+          if ( v79 < v54 + 1 )
+            v55 = v54 + 1;
+          v6 = v55;
+          goto LABEL_106;
+        }
+        v11 = v7 + 5;
+        for ( j = v7 + 3; ; ++j )
+        {
+          v108 = j;
+          v62 = *j == 45;
+          if ( *j == 45 )
+            v62 = j[1] == 125;
+          if ( v62 )
+            break;
+          ++v11;
+        }
+        v108 = v11;
+      }
+      else if ( v9 == 37 )
+      {
+        v10 = *(void (__fastcall **)(int *))*v82;
+        v108 = v7 + 2;
+        v10(v82);
+      }
+      else
+      {
+        if ( a5 )
+        {
+          v56 = xprintf::wxprintf_process(xprintf::TBufferWriter<wchar_t> *,wchar_t const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::ReadNativeFormatSpecsArgSize(
+                  &v108,
+                  0);
+          v111[v81] = v56;
+        }
+        else
+        {
+          if ( v81 >= v78 )
+          {
+            *v116 = 0;
+          }
+          else
+          {
+            v59 = *v77;
+            v60 = *(unsigned __int8 *)(*v77 + v58 + 4);
+            v61 = v60 == 0;
+            if ( *(_BYTE *)(*v77 + v58 + 4) )
+              v61 = v59 + v58 == 0;
+            *v116 = v60;
+            if ( !v61 )
+            {
+              v114 = *(__int32 **)(v59 + v58);
+              *v117 = v114;
+            }
+          }
+          v86 = -1;
+          v87 = 0;
+          v88 = 0;
+          v85 = 0;
+          xprintf::wxprintf_process(xprintf::TBufferWriter<wchar_t> *,wchar_t const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::ReadNativeFormatSpecs(
+            &v108,
+            &v109,
+            &v88,
+            &v87,
+            &v86,
+            &v85);
+          v57 = (const char *)*(char *)v108++;
+          xprintf::wxprintf_process(xprintf::TBufferWriter<wchar_t> *,wchar_t const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::HandleNativeType(
+            (int)v82,
+            (size_t)&v109,
+            v57,
+            v88,
+            v87,
+            v86,
+            v85);
+        }
+        v58 += 8;
+        v6 = v81 + 1;
+        v81 = v6;
+        if ( v79 < v6 )
+          goto LABEL_106;
+      }
+    }
+    else
+    {
+      v8 = *(void (__fastcall **)(int *))*v82;
+      ++v108;
+      v8(v82);
+    }
+  }
+  if ( !a5 )
+  {
+    v69 = (*(int (__fastcall **)(int *))(*v82 + 20))(v82) != 0;
+LABEL_138:
+    (*(void (__fastcall **)(int *))(*v82 + 8))(v82);
+    v70 = -1;
+    if ( !v69 )
+      return (*(int (__fastcall **)(int *))(*v82 + 16))(v82);
+    return v70;
+  }
+  v63 = 0;
+  v118 = (int *)&v84;
+  LOBYTE(v84) = 1;
+  v115 = v72;
+  v119 = &v83;
+  v83 = v72;
+  while ( v63 < v79 )
+  {
+    v64 = *(__int32 ***)(v74 + 4);
+    if ( v64 == *(__int32 ***)(v74 + 8) )
+    {
+      std::vector<xprintf::CVaList>::_M_insert_aux(v74);
+    }
+    else
+    {
+      v65 = 0;
+      if ( v64 )
+      {
+        v66 = v84;
+        *v64 = v83;
+        v64[1] = v66;
+        v65 = *(_DWORD *)(v74 + 4);
+      }
+      *(_DWORD *)(v74 + 4) = v65 + 8;
+    }
+    v67 = 0;
+    v68 = v111[v63];
+    if ( v68 == -1 )
+      goto LABEL_135;
+    if ( *(_BYTE *)v118 && v68 >> 2 >= 1 )
+      v83 = (__int32 *)((char *)v83 + (v68 & 0xFFFFFFFC));
+    ++v63;
+  }
+  v67 = 1;
+LABEL_135:
+  v69 = 0;
+  v70 = -1;
+  *(_BYTE *)v118 = 0;
+  if ( v67 )
+    goto LABEL_138;
+  return v70;
+}
+
+
+7330. __ZN7xprintf10wxviprintfEPNS_13TBufferWriterIwEEPKwPv  (Address: 0x2e1f74)
+伪c代码:
+int __fastcall xprintf::wxviprintf(__int32 *a1, int *a2, __int32 *a3)
+{
+  int v3; // r4
+  _BYTE *v4; // r0
+  _BYTE *v5; // r1
+  int v10; // [sp+10h] [bp-A8h] BYREF
+  _DWORD v11[3]; // [sp+14h] [bp-A4h] BYREF
+  int *v12; // [sp+20h] [bp-98h]
+  _DWORD *v13; // [sp+24h] [bp-94h]
+
+  v12 = &v10;
+  v10 = 0;
+  v13 = v11;
+  v11[0] = 0;
+  v11[1] = 0;
+  std::vector<xprintf::CVaList>::reserve(&v10, 16);
+  if ( xprintf::wxprintf_process(0, a2, a3, &v10, 1) >= 0 )
+  {
+    v3 = xprintf::wxprintf_process(a1, a2, a3, &v10, 0);
+  }
+  else
+  {
+    v3 = 0;
+    (*(void (__fastcall **)(__int32 *))(*a1 + 8))(a1);
+  }
+  v4 = (_BYTE *)*v12;
+  v5 = (_BYTE *)*v13;
+  if ( *v12 != *v13 )
+  {
+    do
+    {
+      v4[4] = 0;
+      v4 += 8;
+    }
+    while ( v5 != v4 );
+    v4 = (_BYTE *)*v12;
+  }
+  if ( v4 )
+    operator delete(v4);
+  return v3;
+}
+
+
+7331. __ZN7xprintf11wxvsnprintfEPwmPKwPv  (Address: 0x2e2168)
+伪c代码:
+int __fastcall xprintf::wxvsnprintf(int a1, int a2, int *a3, __int32 *a4)
+{
+  __int32 *v4; // r0
+  _DWORD v6[6]; // [sp+0h] [bp-18h] BYREF
+
+  if ( a1 )
+  {
+    v6[0] = off_533058;
+    v6[1] = a1;
+    v6[2] = a2;
+    v4 = v6;
+    v6[3] = 0;
+  }
+  else
+  {
+    v4 = 0;
+  }
+  return xprintf::wxviprintf(v4, a3, a4);
+}
+
+
+7332. __ZN7xprintf10wxsnprintfEPwmPKwz  (Address: 0x2e21c0)
+伪c代码:
+int xprintf::wxsnprintf(int a1, int a2, int *a3, ...)
+{
+  __int32 *v3; // r0
+  _DWORD v5[7]; // [sp+4h] [bp-20h] BYREF
+  va_list va; // [sp+20h] [bp-4h] BYREF
+
+  va_start(va, a3);
+  if ( a1 )
+  {
+    v5[0] = off_533058;
+    v5[1] = a1;
+    v3 = v5;
+    v5[2] = a2;
+    v5[3] = 0;
+  }
+  else
+  {
+    v3 = 0;
+  }
+  return xprintf::wxviprintf(v3, a3, (__int32 *)va);
+}
+
+
+7333. __ZN7xprintfL15xprintf_processEPNS_13TBufferWriterIcEEPKcPvPSt6vectorINS_7CVaListESaIS7_EEb  (Address: 0x2e2234)
+伪c代码:
+int __fastcall xprintf::xprintf_process(int *a1, int *a2, char *a3, int *a4, int a5)
+{
+  __guard *v5; // r4
+  int *v6; // r1
+  int *v7; // r0
+  int v8; // r4
+  char *v9; // r0
+  char *v10; // r0
+  int v11; // r1
+  void (__fastcall *v12)(_DWORD, _DWORD); // r3
+  int v13; // r1
+  void (__fastcall *v14)(_DWORD, _DWORD); // r3
+  char *v15; // r1
+  char *i; // r0
+  int v17; // r0
+  int v18; // r2
+  bool v19; // zf
+  const char *v20; // r5
+  char *v21; // r0
+  size_t v22; // r8
+  char *v23; // r10
+  char v24; // r0
+  int *v25; // r5
+  int v26; // r8
+  char *v27; // r0
+  int v28; // r0
+  int v29; // r5
+  int v30; // r0
+  int v31; // r1
+  bool v32; // zf
+  char *v33; // r8
+  char *v34; // r0
+  char *v35; // r0
+  char v36; // r8
+  int v37; // r0
+  int v38; // r3
+  int v39; // r0
+  int v40; // r2
+  unsigned __int8 v41; // r1
+  int *v42; // r0
+  _DWORD *v43; // r1
+  _DWORD *v44; // r5
+  int v45; // r0
+  int v46; // r2
+  int v47; // r3
+  int v48; // r12
+  int v49; // lr
+  int v50; // r0
+  int v51; // r2
+  int v52; // r3
+  int v53; // r12
+  int v54; // lr
+  int v55; // r2
+  int v56; // r3
+  int v57; // r5
+  int v58; // r11
+  int v59; // r8
+  int v60; // r10
+  char *v61; // r5
+  int v62; // r2
+  int v63; // r5
+  int v64; // r0
+  int v65; // r2
+  bool v66; // zf
+  int v67; // r2
+  bool v68; // zf
+  int v69; // r4
+  int **v70; // r1
+  int v71; // r0
+  int *v72; // r3
+  int v73; // r1
+  int v74; // r0
+  _BOOL4 v75; // r4
+  int v76; // r5
+  int *v78; // [sp+Ch] [bp-758h] BYREF
+  char *v79; // [sp+10h] [bp-754h]
+  int v80; // [sp+14h] [bp-750h]
+  int *v81; // [sp+18h] [bp-74Ch]
+  int v82; // [sp+1Ch] [bp-748h]
+  char *v83; // [sp+20h] [bp-744h]
+  int *v84; // [sp+24h] [bp-740h]
+  int *v85; // [sp+28h] [bp-73Ch] BYREF
+  int *v86; // [sp+2Ch] [bp-738h] BYREF
+  unsigned __int8 v87; // [sp+33h] [bp-731h] BYREF
+  int v88; // [sp+34h] [bp-730h] BYREF
+  int v89; // [sp+38h] [bp-72Ch] BYREF
+  int v90; // [sp+3Ch] [bp-728h] BYREF
+  _DWORD v91[14]; // [sp+40h] [bp-724h] BYREF
+  int v92; // [sp+78h] [bp-6ECh]
+  int v93; // [sp+7Ch] [bp-6E8h]
+  char *v94; // [sp+84h] [bp-6E0h] BYREF
+  unsigned __int8 v95; // [sp+8Bh] [bp-6D9h] BYREF
+  int v96; // [sp+8Ch] [bp-6D8h] BYREF
+  int v97; // [sp+90h] [bp-6D4h] BYREF
+  int v98; // [sp+94h] [bp-6D0h] BYREF
+  char *v99; // [sp+98h] [bp-6CCh] BYREF
+  char v100[256]; // [sp+9Ch] [bp-6C8h] BYREF
+  char v101[256]; // [sp+19Ch] [bp-5C8h] BYREF
+  char *v102; // [sp+29Ch] [bp-4C8h] BYREF
+  int *v103; // [sp+2A0h] [bp-4C4h] BYREF
+  char v104; // [sp+2A4h] [bp-4C0h] BYREF
+  _DWORD v105[257]; // [sp+2ACh] [bp-4B8h] BYREF
+  int *v106; // [sp+6B0h] [bp-B4h]
+  int *v107; // [sp+6B4h] [bp-B0h]
+  int *v108; // [sp+6B8h] [bp-ACh]
+  int *v109; // [sp+6BCh] [bp-A8h]
+  char *v110; // [sp+6C0h] [bp-A4h]
+  int **v111; // [sp+6C4h] [bp-A0h]
+  int *v112; // [sp+6C8h] [bp-9Ch]
+  int **v113; // [sp+6CCh] [bp-98h]
+
+  v84 = a2;
+  v79 = a3;
+  v81 = a4;
+  v85 = a1;
+  if ( a5 )
+    memset(v105, 255, 0x400u);
+  v110 = &v104;
+  v104 = 1;
+  v105[256] = v78;
+  v111 = &v103;
+  v103 = v78;
+  if ( !v84 )
+  {
+    v84 = &_MergedGlobals_97;
+    if ( byte_5E8E70 )
+    {
+      ++v84;
+    }
+    else
+    {
+      v5 = v84 + 4;
+      if ( __cxa_guard_acquire(v84 + 4) )
+      {
+        v6 = v84;
+        v84[1] = (int)off_532FB8;
+        v84 = v6 + 1;
+        __cxa_guard_release(v5);
+      }
+      else
+      {
+        ++v84;
+      }
+    }
+  }
+  v102 = v83;
+  if ( a5 )
+  {
+    v82 = 0;
+    v7 = (int *)v80;
+  }
+  else
+  {
+    v7 = (int *)v80;
+    v82 = (v7[1] - *v7) >> 3;
+  }
+  v81 = v7;
+  v8 = 0;
+  v9 = 0;
+LABEL_90:
+  v63 = 8 * v8;
+  v83 = v9;
+  while ( !(*(int (__fastcall **)(int *))(*v84 + 20))(v84) )
+  {
+    v10 = v102;
+    v11 = (unsigned __int8)*v102;
+    if ( !*v102 )
+      break;
+    if ( v11 == 37 )
+    {
+      ++v102;
+      v13 = (unsigned __int8)v10[1];
+      if ( v13 == 123 )
+      {
+        v102 = v10 + 2;
+        if ( v10[2] != 45 )
+        {
+          if ( !a5 )
+          {
+            if ( v8 >= v82 )
+            {
+              *v110 = 0;
+            }
+            else
+            {
+              v17 = *v81;
+              v18 = *(unsigned __int8 *)(*v81 + v63 + 4);
+              v19 = v18 == 0;
+              if ( *(_BYTE *)(*v81 + v63 + 4) )
+                v19 = *v81 + v63 == 0;
+              *v110 = v18;
+              if ( !v19 )
+              {
+                v106 = *(int **)(v17 + v63);
+                *v111 = v106;
+              }
+            }
+          }
+          v20 = v102;
+          v21 = strchr(v102, 125);
+          if ( !v21 )
+            v21 = (char *)&v20[strlen(v20)];
+          v22 = v21 - v20;
+          v79 = v21;
+          v23 = (char *)&v78 - ((v21 - v20 + 4) & 0xFFFFFFFC);
+          LOBYTE(v78) = 0;
+          if ( v21 != v20 )
+            strncpy((char *)&v78 - ((v21 - v20 + 4) & 0xFFFFFFFC), v20, v22);
+          v23[v22] = 0;
+          v24 = *v23;
+          v102 = v23;
+          if ( (unsigned __int8)(v24 - 48) < 0xAu || v24 == 64 )
+          {
+            v26 = 0;
+            if ( v24 == 64 )
+            {
+              ++v23;
+              v26 = 1;
+              v102 = v23;
+            }
+            v27 = strchr(v23, 58);
+            if ( v27 )
+            {
+              v23 = v27;
+              *v27 = 0;
+              v28 = atoi(v102);
+              v8 = v28;
+              if ( !a5 )
+              {
+                if ( v28 >= v82 )
+                {
+                  *v110 = 0;
+                }
+                else
+                {
+                  v29 = *v81;
+                  v30 = *v81 + 8 * v28;
+                  v31 = *(unsigned __int8 *)(v30 + 4);
+                  v32 = v31 == 0;
+                  if ( *(_BYTE *)(v30 + 4) )
+                    v32 = v30 == 0;
+                  *v110 = v31;
+                  if ( !v32 )
+                  {
+                    v107 = *(int **)(v29 + 8 * v8);
+                    *v111 = v107;
+                  }
+                }
+              }
+              *v23 = 58;
+            }
+            v102 = v23 + 1;
+            if ( v26 )
+            {
+              if ( byte_5E8E70 )
+              {
+                v25 = &dword_5E8E64;
+              }
+              else if ( __cxa_guard_acquire((__guard *)&byte_5E8E70) )
+              {
+                dword_5E8E64 = (int)off_532FB8;
+                v25 = &dword_5E8E64;
+                __cxa_guard_release((__guard *)&byte_5E8E70);
+              }
+              else
+              {
+                v25 = &dword_5E8E64;
+              }
+            }
+            else
+            {
+              v25 = v84;
+            }
+          }
+          else
+          {
+            v25 = v84;
+          }
+          v33 = v102;
+          v101[0] = 0;
+          v100[0] = 0;
+          v34 = strchr(v102, 58);
+          if ( v34 )
+          {
+            *v34 = 0;
+            v33 = v34 + 1;
+            strcpy(v101, v102);
+            v102 = v33;
+            v35 = v100;
+          }
+          else
+          {
+            v35 = v101;
+          }
+          strcpy(v35, v33);
+          v36 = v101[0];
+          if ( v101[0] && !v101[1] && memchr("cCdiouxXeEfgGnpsSbBm", v101[0], 0x15u) )
+          {
+            if ( a5 )
+            {
+              v99 = 0;
+              if ( v100[0] )
+                v99 = v100;
+              v37 = xprintf::xprintf_process(xprintf::TBufferWriter<char> *,char const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::ReadNativeFormatSpecsArgSize(
+                      &v99,
+                      v36);
+LABEL_63:
+              v105[v8] = v37;
+            }
+            else
+            {
+              v38 = 0;
+              v39 = -1;
+              v40 = 0;
+              v96 = -1;
+              v97 = 0;
+              v98 = 0;
+              v95 = 0;
+              v41 = 0;
+              if ( v100[0] )
+              {
+                v94 = v100;
+                xprintf::xprintf_process(xprintf::TBufferWriter<char> *,char const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::ReadNativeFormatSpecs(
+                  (int *)&v94,
+                  &v103,
+                  &v98,
+                  &v97,
+                  &v96,
+                  &v95);
+                v41 = v95;
+                v39 = v96;
+                v40 = v97;
+                v38 = v98;
+                v36 = v101[0];
+              }
+              xprintf::xprintf_process(xprintf::TBufferWriter<char> *,char const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::HandleNativeType(
+                (int)v25,
+                (int)&v103,
+                v36,
+                v38,
+                v40,
+                v39,
+                v41);
+            }
+          }
+          else if ( !strcasecmp(v101, "register") )
+          {
+            if ( a5 )
+            {
+              v37 = 8;
+              goto LABEL_63;
+            }
+            strcpy((char *)v91, v100);
+            v42 = v103++;
+            v92 = *v42;
+            v103 = v42 + 2;
+            v93 = v42[1];
+            v43 = (_DWORD *)dword_5965A4;
+            if ( dword_5965A4 == dword_5965A8 )
+            {
+              std::vector<xprintf::THandlerEntry<char>>::_M_insert_aux(&xprintf::TTypeTraits<char>::sTypeHandlers);
+            }
+            else
+            {
+              v44 = 0;
+              if ( dword_5965A4 )
+              {
+                v45 = v91[0];
+                v46 = v91[1];
+                v47 = v91[2];
+                v48 = v91[3];
+                v49 = v91[4];
+                *(_DWORD *)(dword_5965A4 + 20) = v91[5];
+                *v43 = v45;
+                v43[1] = v46;
+                v43[2] = v47;
+                v43[3] = v48;
+                v43[4] = v49;
+                v50 = v91[6];
+                v51 = v91[7];
+                v52 = v91[8];
+                v53 = v91[9];
+                v54 = v91[10];
+                v43[11] = v91[11];
+                v43[6] = v50;
+                v43[7] = v51;
+                v43[8] = v52;
+                v43[9] = v53;
+                v43[10] = v54;
+                v55 = v91[13];
+                v56 = v92;
+                v57 = v93;
+                v43[12] = v91[12];
+                v43[13] = v55;
+                v43[14] = v56;
+                v43[15] = v57;
+                v44 = v43;
+              }
+              dword_5965A4 = (int)(v44 + 16);
+            }
+          }
+          else
+          {
+            v58 = 0;
+            v59 = xprintf::TTypeTraits<char>::sTypeHandlers;
+            v60 = (dword_5965A4 - xprintf::TTypeTraits<char>::sTypeHandlers) >> 6;
+            while ( v58 < v60 )
+            {
+              if ( !strcasecmp((const char *)v59, v101) )
+              {
+                if ( a5 )
+                  v105[v8] = *(_DWORD *)(v59 + 60);
+                else
+                  (*(void (__fastcall **)(int *, char *, int **, char *))(v59 + 56))(v25, v101, &v103, v100);
+                break;
+              }
+              v59 += 64;
+              ++v58;
+            }
+          }
+          ++v8;
+          v61 = v79 + 1;
+          if ( !*v79 )
+            v61 = v79;
+          v9 = v83;
+          v102 = v61;
+          if ( (int)v83 < v8 )
+            v9 = (char *)v8;
+          goto LABEL_90;
+        }
+        v15 = v10 + 5;
+        for ( i = v10 + 3; ; ++i )
+        {
+          v102 = i;
+          v67 = (unsigned __int8)*i;
+          v68 = v67 == 45;
+          if ( v67 == 45 )
+            v68 = i[1] == 125;
+          if ( v68 )
+            break;
+          ++v15;
+        }
+        v102 = v15;
+      }
+      else if ( v13 == 37 )
+      {
+        v14 = *(void (__fastcall **)(_DWORD, _DWORD))*v84;
+        v102 = v10 + 2;
+        v14(v84, 37);
+      }
+      else
+      {
+        if ( a5 )
+        {
+          v105[v8] = xprintf::xprintf_process(xprintf::TBufferWriter<char> *,char const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::ReadNativeFormatSpecsArgSize(
+                       &v102,
+                       0);
+        }
+        else
+        {
+          if ( v8 >= v82 )
+          {
+            *v110 = 0;
+          }
+          else
+          {
+            v64 = *v81;
+            v65 = *(unsigned __int8 *)(*v81 + v63 + 4);
+            v66 = v65 == 0;
+            if ( *(_BYTE *)(*v81 + v63 + 4) )
+              v66 = *v81 + v63 == 0;
+            *v110 = v65;
+            if ( !v66 )
+            {
+              v108 = *(int **)(v64 + v63);
+              *v111 = v108;
+            }
+          }
+          v88 = -1;
+          v89 = 0;
+          v90 = 0;
+          v87 = 0;
+          xprintf::xprintf_process(xprintf::TBufferWriter<char> *,char const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::ReadNativeFormatSpecs(
+            (int *)&v102,
+            &v103,
+            &v90,
+            &v89,
+            &v88,
+            &v87);
+          v62 = *v102++;
+          xprintf::xprintf_process(xprintf::TBufferWriter<char> *,char const*,void *,std::vector<xprintf::CVaList> *,bool)::Local::HandleNativeType(
+            (int)v84,
+            (int)&v103,
+            v62,
+            v90,
+            v89,
+            v88,
+            v87);
+        }
+        ++v8;
+        v63 += 8;
+        v9 = (char *)v8;
+        if ( (int)v83 < v8 )
+          goto LABEL_90;
+      }
+    }
+    else
+    {
+      v12 = *(void (__fastcall **)(_DWORD, _DWORD))*v84;
+      ++v102;
+      v12(v84, (char)v11);
+    }
+  }
+  if ( !a5 )
+  {
+    v75 = (*(int (__fastcall **)(int *))(*v84 + 20))(v84) != 0;
+LABEL_122:
+    (*(void (__fastcall **)(int *))(*v84 + 8))(v84);
+    v76 = -1;
+    if ( !v75 )
+      return (*(int (__fastcall **)(int *))(*v84 + 16))(v84);
+    return v76;
+  }
+  v69 = 0;
+  v112 = (int *)&v86;
+  LOBYTE(v86) = 1;
+  v109 = v78;
+  v113 = &v85;
+  v85 = v78;
+  while ( v69 < (int)v83 )
+  {
+    v70 = *(int ***)(v80 + 4);
+    if ( v70 == *(int ***)(v80 + 8) )
+    {
+      std::vector<xprintf::CVaList>::_M_insert_aux(v80);
+    }
+    else
+    {
+      v71 = 0;
+      if ( v70 )
+      {
+        v72 = v86;
+        *v70 = v85;
+        v70[1] = v72;
+        v71 = *(_DWORD *)(v80 + 4);
+      }
+      *(_DWORD *)(v80 + 4) = v71 + 8;
+    }
+    v73 = 0;
+    v74 = v105[v69];
+    if ( v74 == -1 )
+      goto LABEL_119;
+    if ( *(_BYTE *)v112 && v74 >> 2 >= 1 )
+      v85 = (int *)((char *)v85 + (v74 & 0xFFFFFFFC));
+    ++v69;
+  }
+  v73 = 1;
+LABEL_119:
+  v75 = 0;
+  v76 = -1;
+  *(_BYTE *)v112 = 0;
+  if ( v73 )
+    goto LABEL_122;
+  return v76;
+}
+
+
+7334. __ZN7xprintf9xviprintfEPNS_13TBufferWriterIcEEPKcPv  (Address: 0x2e2f34)
+伪c代码:
+int __fastcall xprintf::xviprintf(int *a1, int *a2, char *a3)
+{
+  int v3; // r4
+  _BYTE *v4; // r0
+  _BYTE *v5; // r1
+  int v10; // [sp+10h] [bp-A8h] BYREF
+  _DWORD v11[3]; // [sp+14h] [bp-A4h] BYREF
+  int *v12; // [sp+20h] [bp-98h]
+  _DWORD *v13; // [sp+24h] [bp-94h]
+
+  v12 = &v10;
+  v10 = 0;
+  v13 = v11;
+  v11[0] = 0;
+  v11[1] = 0;
+  std::vector<xprintf::CVaList>::reserve(&v10, 16);
+  if ( xprintf::xprintf_process(0, a2, a3, &v10, 1) >= 0 )
+  {
+    v3 = xprintf::xprintf_process(a1, a2, a3, &v10, 0);
+  }
+  else
+  {
+    v3 = 0;
+    (*(void (__fastcall **)(int *))(*a1 + 8))(a1);
+  }
+  v4 = (_BYTE *)*v12;
+  v5 = (_BYTE *)*v13;
+  if ( *v12 != *v13 )
+  {
+    do
+    {
+      v4[4] = 0;
+      v4 += 8;
+    }
+    while ( v5 != v4 );
+    v4 = (_BYTE *)*v12;
+  }
+  if ( v4 )
+    operator delete(v4);
+  return v3;
+}
+
+
+7335. __ZN7xprintf10xvsnprintfEPcmPKcPv  (Address: 0x2e3128)
+伪c代码:
+int __fastcall xprintf::xvsnprintf(xprintf *this, char *a2, int *a3, char *a4, void *a5)
+{
+  int *v5; // r0
+  _DWORD v7[6]; // [sp+0h] [bp-18h] BYREF
+
+  if ( this )
+  {
+    v7[0] = off_533028;
+    v7[1] = this;
+    v7[2] = a2;
+    v5 = v7;
+    v7[3] = 0;
+  }
+  else
+  {
+    v5 = 0;
+  }
+  return xprintf::xviprintf(v5, a3, a4);
+}
+
+
+7336. __ZN7xprintf9xsnprintfEPcmPKcz  (Address: 0x2e3180)
+伪c代码:
+int xprintf::xsnprintf(xprintf *this, char *a2, int *a3, const char *a4, ...)
+{
+  int *v4; // r0
+  _DWORD v6[7]; // [sp+4h] [bp-20h] BYREF
+  char v7; // [sp+20h] [bp-4h] BYREF
+
+  if ( this )
+  {
+    v6[0] = off_533028;
+    v6[1] = this;
+    v4 = v6;
+    v6[2] = a2;
+    v6[3] = 0;
+  }
+  else
+  {
+    v4 = 0;
+  }
+  return xprintf::xviprintf(v4, a3, &v7);
+}
+

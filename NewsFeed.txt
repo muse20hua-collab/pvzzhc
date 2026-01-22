@@ -1,0 +1,69 @@
+8992. -[NewsFeed m_newsFeed]  (Address: 0x3660bc)
+伪c代码:
+NSMutableArray *__cdecl -[NewsFeed m_newsFeed](NewsFeed *self, SEL a2)
+{
+  return *(NSMutableArray **)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_m_newsFeed);
+}
+
+------------------------------
+
+8993. -[NewsFeed dealloc]  (Address: 0x3660cc)
+伪c代码:
+void __cdecl -[NewsFeed dealloc](NewsFeed *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_m_newsFeed), "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___NewsFeed;
+  -[NewsFeed dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+8994. -[NewsFeed encodeWithCoder:]  (Address: 0x366114)
+伪c代码:
+void __cdecl -[NewsFeed encodeWithCoder:](NewsFeed *self, SEL a2, id a3)
+{
+  if ( (unsigned __int8)objc_msgSend(a3, "allowsKeyedCoding") )
+    objc_msgSend(
+      a3,
+      "encodeObject:forKey:",
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_m_newsFeed),
+      CFSTR("m_newsFeed"));
+  else
+    objc_msgSend(a3, "encodeObject:", *(Class *)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_m_newsFeed));
+}
+
+------------------------------
+
+8995. -[NewsFeed initWithCoder:]  (Address: 0x366178)
+伪c代码:
+NewsFeed *__cdecl -[NewsFeed initWithCoder:](NewsFeed *self, SEL a2, id a3)
+{
+  NewsFeed *v4; // r4
+  id v5; // r0
+  objc_super v7; // [sp+0h] [bp-10h] BYREF
+
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___NewsFeed;
+  v4 = MEMORY[0x622538](&v7, "init");
+  if ( v4 )
+  {
+    v5 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("m_newsFeed"));
+    -[NewsFeed setM_newsFeed:](v4, "setM_newsFeed:", v5);
+  }
+  return v4;
+}
+
+------------------------------
+
+9003. -[NewsFeed setM_newsFeed:]  (Address: 0x366d9c)
+伪c代码:
+void __cdecl -[NewsFeed setM_newsFeed:](NewsFeed *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___NewsFeed_m_newsFeed, a3, 0, 0);
+}
+
+------------------------------
+

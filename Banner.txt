@@ -1,0 +1,206 @@
+8876. -[Banner m_Type]  (Address: 0x360a14)
+伪c代码:
+NSString *__cdecl -[Banner m_Type](Banner *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___Banner_m_Type);
+}
+
+------------------------------
+
+8877. -[Banner m_ImgData]  (Address: 0x360a24)
+伪c代码:
+NSData *__cdecl -[Banner m_ImgData](Banner *self, SEL a2)
+{
+  return *(NSData **)((char *)&self->super.isa + OBJC_IVAR___Banner_m_ImgData);
+}
+
+------------------------------
+
+8878. -[Banner m_URL]  (Address: 0x360a34)
+伪c代码:
+NSString *__cdecl -[Banner m_URL](Banner *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___Banner_m_URL);
+}
+
+------------------------------
+
+8879. -[Banner m_Title]  (Address: 0x360a44)
+伪c代码:
+NSString *__cdecl -[Banner m_Title](Banner *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___Banner_m_Title);
+}
+
+------------------------------
+
+8880. -[Banner m_iBannerId]  (Address: 0x360a54)
+伪c代码:
+int __cdecl -[Banner m_iBannerId](Banner *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___Banner_m_iBannerId);
+}
+
+------------------------------
+
+8881. -[Banner setM_iBannerId:]  (Address: 0x360a64)
+伪c代码:
+void __cdecl -[Banner setM_iBannerId:](Banner *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___Banner_m_iBannerId) = (Class)a3;
+}
+
+------------------------------
+
+8882. -[Banner dealloc]  (Address: 0x360a74)
+伪c代码:
+void __cdecl -[Banner dealloc](Banner *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___Banner_m_Title), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___Banner_m_URL), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___Banner_m_ImgData), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___Banner_m_Type), "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___Banner;
+  -[Banner dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+8883. -[Banner copyWithZone:]  (Address: 0x360af4)
+伪c代码:
+id __cdecl -[Banner copyWithZone:](Banner *self, SEL a2, _NSZone *a3)
+{
+  Banner *v4; // r0
+  Banner *v5; // r6
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+
+  v4 = MEMORY[0x622520](&OBJC_CLASS___Banner, "alloc", a3);
+  v5 = MEMORY[0x622524](v4, "init");
+  -[Banner setM_iBannerId:](
+    v5,
+    "setM_iBannerId:",
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___Banner_m_iBannerId));
+  v6 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___Banner_m_Title), "copy");
+  v7 = objc_msgSend(v6, "autorelease");
+  -[Banner setM_Title:](v5, "setM_Title:", v7);
+  v8 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___Banner_m_URL), "copy");
+  v9 = objc_msgSend(v8, "autorelease");
+  -[Banner setM_URL:](v5, "setM_URL:", v9);
+  v10 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___Banner_m_ImgData), "copy");
+  v11 = objc_msgSend(v10, "autorelease");
+  -[Banner setM_ImgData:](v5, "setM_ImgData:", v11);
+  v12 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___Banner_m_Type), "copy");
+  v13 = objc_msgSend(v12, "autorelease");
+  -[Banner setM_Type:](v5, "setM_Type:", v13);
+  return v5;
+}
+
+------------------------------
+
+8884. -[Banner encodeWithCoder:]  (Address: 0x360c10)
+伪c代码:
+void __cdecl -[Banner encodeWithCoder:](Banner *self, SEL a2, id a3)
+{
+  id v5; // r0
+  NSString *v6; // r0
+  NSString *v7; // r0
+  NSString *v8; // r0
+  NSData *v9; // r0
+  NSString *v10; // r0
+
+  v5 = -[Banner m_iBannerId](self, "m_iBannerId");
+  v6 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v5);
+  objc_msgSend(a3, "encodeObject:forKey:", v6, CFSTR("m_iBannerId"));
+  v7 = -[Banner m_Title](self, "m_Title");
+  objc_msgSend(a3, "encodeObject:forKey:", v7, CFSTR("m_Title"));
+  v8 = -[Banner m_URL](self, "m_URL");
+  objc_msgSend(a3, "encodeObject:forKey:", v8, CFSTR("m_URL"));
+  v9 = -[Banner m_ImgData](self, "m_ImgData");
+  objc_msgSend(a3, "encodeObject:forKey:", v9, CFSTR("m_ImgData"));
+  v10 = -[Banner m_Type](self, "m_Type");
+  objc_msgSend(a3, "encodeObject:forKey:", v10, CFSTR("m_Type"));
+}
+
+------------------------------
+
+8885. -[Banner initWithCoder:]  (Address: 0x360d04)
+伪c代码:
+Banner *__cdecl -[Banner initWithCoder:](Banner *self, SEL a2, id a3)
+{
+  Banner *v4; // r4
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  id v10; // r0
+  objc_super v12; // [sp+0h] [bp-14h] BYREF
+
+  v12.receiver = self;
+  v12.super_class = (Class)&OBJC_CLASS___Banner;
+  v4 = MEMORY[0x622524](&v12, "init");
+  if ( v4 )
+  {
+    v5 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("m_iBannerId"));
+    v6 = objc_msgSend(v5, "intValue");
+    -[Banner setM_iBannerId:](v4, "setM_iBannerId:", v6);
+    v7 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("m_Title"));
+    -[Banner setM_Title:](v4, "setM_Title:", v7);
+    v8 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("m_URL"));
+    -[Banner setM_URL:](v4, "setM_URL:", v8);
+    v9 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("m_ImgData"));
+    -[Banner setM_ImgData:](v4, "setM_ImgData:", v9);
+    v10 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("m_Type"));
+    -[Banner setM_Type:](v4, "setM_Type:", v10);
+  }
+  return v4;
+}
+
+------------------------------
+
+8886. -[Banner setM_Title:]  (Address: 0x360dfc)
+伪c代码:
+void __cdecl -[Banner setM_Title:](Banner *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___Banner_m_Title, a3, 0, 0);
+}
+
+------------------------------
+
+8887. -[Banner setM_URL:]  (Address: 0x360e24)
+伪c代码:
+void __cdecl -[Banner setM_URL:](Banner *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___Banner_m_URL, a3, 0, 0);
+}
+
+------------------------------
+
+8888. -[Banner setM_ImgData:]  (Address: 0x360e4c)
+伪c代码:
+void __cdecl -[Banner setM_ImgData:](Banner *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___Banner_m_ImgData, a3, 0, 0);
+}
+
+------------------------------
+
+8889. -[Banner setM_Type:]  (Address: 0x360e74)
+伪c代码:
+void __cdecl -[Banner setM_Type:](Banner *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___Banner_m_Type, a3, 0, 0);
+}
+
+------------------------------
+

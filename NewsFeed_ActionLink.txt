@@ -1,0 +1,133 @@
+8970. -[NewsFeed_ActionLink m_link]  (Address: 0x365f5c)
+伪c代码:
+NSString *__cdecl -[NewsFeed_ActionLink m_link](NewsFeed_ActionLink *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_ActionLink_m_link);
+}
+
+------------------------------
+
+8971. -[NewsFeed_ActionLink m_action]  (Address: 0x365f6c)
+伪c代码:
+NSString *__cdecl -[NewsFeed_ActionLink m_action](NewsFeed_ActionLink *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_ActionLink_m_action);
+}
+
+------------------------------
+
+8972. -[NewsFeed_ActionLink m_actionId]  (Address: 0x365f7c)
+伪c代码:
+int __cdecl -[NewsFeed_ActionLink m_actionId](NewsFeed_ActionLink *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_ActionLink_m_actionId);
+}
+
+------------------------------
+
+8973. -[NewsFeed_ActionLink setM_actionId:]  (Address: 0x365f8c)
+伪c代码:
+void __cdecl -[NewsFeed_ActionLink setM_actionId:](NewsFeed_ActionLink *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_ActionLink_m_actionId) = (Class)a3;
+}
+
+------------------------------
+
+9000. -[NewsFeed_ActionLink dealloc]  (Address: 0x366b94)
+伪c代码:
+void __cdecl -[NewsFeed_ActionLink dealloc](NewsFeed_ActionLink *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_ActionLink_m_action), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_ActionLink_m_link), "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___NewsFeed_ActionLink;
+  -[NewsFeed_ActionLink dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+9001. -[NewsFeed_ActionLink encodeWithCoder:]  (Address: 0x366bf0)
+伪c代码:
+void __cdecl -[NewsFeed_ActionLink encodeWithCoder:](NewsFeed_ActionLink *self, SEL a2, id a3)
+{
+  NSString *v5; // r0
+
+  if ( (unsigned __int8)objc_msgSend(a3, "allowsKeyedCoding") )
+  {
+    v5 = MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("%d"),
+           *(Class *)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_ActionLink_m_actionId));
+    objc_msgSend(a3, "encodeObject:forKey:", v5, CFSTR("m_actionId"));
+    objc_msgSend(
+      a3,
+      "encodeObject:forKey:",
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_ActionLink_m_action),
+      CFSTR("m_action"));
+    objc_msgSend(
+      a3,
+      "encodeObject:forKey:",
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_ActionLink_m_link),
+      CFSTR("m_link"));
+  }
+  else
+  {
+    objc_msgSend(a3, "encodeValueOfObjCType:at:", "i", (char *)self + OBJC_IVAR___NewsFeed_ActionLink_m_actionId);
+    objc_msgSend(a3, "encodeObject:", *(Class *)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_ActionLink_m_action));
+    objc_msgSend(a3, "encodeObject:", *(Class *)((char *)&self->super.isa + OBJC_IVAR___NewsFeed_ActionLink_m_link));
+  }
+}
+
+------------------------------
+
+9002. -[NewsFeed_ActionLink initWithCoder:]  (Address: 0x366ce8)
+伪c代码:
+NewsFeed_ActionLink *__cdecl -[NewsFeed_ActionLink initWithCoder:](NewsFeed_ActionLink *self, SEL a2, id a3)
+{
+  NewsFeed_ActionLink *v4; // r4
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  objc_super v10; // [sp+0h] [bp-14h] BYREF
+
+  v10.receiver = self;
+  v10.super_class = (Class)&OBJC_CLASS___NewsFeed_ActionLink;
+  v4 = MEMORY[0x622540](&v10, "init");
+  if ( v4 )
+  {
+    v5 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("m_actionId"));
+    v6 = objc_msgSend(v5, "intValue");
+    -[NewsFeed_ActionLink setM_actionId:](v4, "setM_actionId:", v6);
+    v7 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("m_action"));
+    -[NewsFeed_ActionLink setM_action:](v4, "setM_action:", v7);
+    v8 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("m_link"));
+    -[NewsFeed_ActionLink setM_link:](v4, "setM_link:", v8);
+  }
+  return v4;
+}
+
+------------------------------
+
+9016. -[NewsFeed_ActionLink setM_action:]  (Address: 0x366fa4)
+伪c代码:
+void __cdecl -[NewsFeed_ActionLink setM_action:](NewsFeed_ActionLink *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___NewsFeed_ActionLink_m_action, a3, 0, 0);
+}
+
+------------------------------
+
+9017. -[NewsFeed_ActionLink setM_link:]  (Address: 0x366fcc)
+伪c代码:
+void __cdecl -[NewsFeed_ActionLink setM_link:](NewsFeed_ActionLink *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___NewsFeed_ActionLink_m_link, a3, 0, 0);
+}
+
+------------------------------
+

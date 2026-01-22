@@ -1,0 +1,604 @@
+5243. -[GADViewController parent]  (Address: 0x2491d0)
+伪c代码:
+UIViewController *__cdecl -[GADViewController parent](GADViewController *self, SEL a2)
+{
+  if ( (unsigned __int8)MEMORY[0x621BB0](self, "respondsToSelector:", "presentingViewController") )
+    return (UIViewController *)MEMORY[0x621BA8](self, "performSelector:", "presentingViewController");
+  else
+    return (UIViewController *)MEMORY[0x621BAC](self, "parentViewController");
+}
+
+------------------------------
+
+5244. -[GADViewController private]  (Address: 0x249228)
+伪c代码:
+id __cdecl -[GADViewController private](GADViewController *self, SEL a2)
+{
+  return +[GADPrivateUtilities privateObjectForKey:](&OBJC_CLASS___GADPrivateUtilities, "privateObjectForKey:", self);
+}
+
+------------------------------
+
+5245. -[GADViewController delegateManager]  (Address: 0x24924c)
+伪c代码:
+GADDelegateManager *__cdecl -[GADViewController delegateManager](GADViewController *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADViewController private](self, "private");
+  return (GADDelegateManager *)objc_msgSend(v2, "delegateManager");
+}
+
+------------------------------
+
+5246. -[GADViewController setDelegateManager:]  (Address: 0x249274)
+伪c代码:
+void __cdecl -[GADViewController setDelegateManager:](GADViewController *self, SEL a2, id a3)
+{
+  id v4; // r0
+
+  v4 = -[GADViewController private](self, "private");
+  objc_msgSend(v4, "setDelegateManager:", a3);
+}
+
+------------------------------
+
+5247. -[GADViewController supportedOrientations]  (Address: 0x2492a0)
+伪c代码:
+int __cdecl -[GADViewController supportedOrientations](GADViewController *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADViewController private](self, "private");
+  return (int)objc_msgSend(v2, "supportedOrientations");
+}
+
+------------------------------
+
+5248. -[GADViewController setSupportedOrientations:]  (Address: 0x2492c8)
+伪c代码:
+void __cdecl -[GADViewController setSupportedOrientations:](GADViewController *self, SEL a2, int a3)
+{
+  id v4; // r0
+
+  if ( a3 )
+  {
+    v4 = -[GADViewController private](self, "private");
+    objc_msgSend(v4, "setSupportedOrientations:", a3);
+  }
+}
+
+------------------------------
+
+5249. -[GADViewController openingWebView]  (Address: 0x2492f8)
+伪c代码:
+UIWebView *__cdecl -[GADViewController openingWebView](GADViewController *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADViewController private](self, "private");
+  return (UIWebView *)objc_msgSend(v2, "openingWebView");
+}
+
+------------------------------
+
+5250. -[GADViewController setOpeningWebView:]  (Address: 0x249320)
+伪c代码:
+void __cdecl -[GADViewController setOpeningWebView:](GADViewController *self, SEL a2, id a3)
+{
+  id v4; // r0
+
+  v4 = -[GADViewController private](self, "private");
+  objc_msgSend(v4, "setOpeningWebView:", a3);
+}
+
+------------------------------
+
+5251. -[GADViewController statusBarWasHidden]  (Address: 0x24934c)
+伪c代码:
+char __cdecl -[GADViewController statusBarWasHidden](GADViewController *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADViewController private](self, "private");
+  return (unsigned __int8)objc_msgSend(v2, "statusBarWasHidden");
+}
+
+------------------------------
+
+5252. -[GADViewController setStatusBarWasHidden:]  (Address: 0x249374)
+伪c代码:
+void __cdecl -[GADViewController setStatusBarWasHidden:](GADViewController *self, SEL a2, char a3)
+{
+  int v3; // r4
+  id v4; // r0
+
+  v3 = a3;
+  v4 = -[GADViewController private](self, "private");
+  objc_msgSend(v4, "setStatusBarWasHidden:", v3);
+}
+
+------------------------------
+
+5253. -[GADViewController viewDidAppear]  (Address: 0x2493a0)
+伪c代码:
+char __cdecl -[GADViewController viewDidAppear](GADViewController *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADViewController private](self, "private");
+  return (unsigned __int8)objc_msgSend(v2, "viewDidAppear");
+}
+
+------------------------------
+
+5254. +[GADViewController orientationFromString:]  (Address: 0x2493c8)
+伪c代码:
+int __cdecl +[GADViewController orientationFromString:](id a1, SEL a2, id a3)
+{
+  id v4; // r1
+  int result; // r0
+  unsigned __int8 v6; // r1
+  unsigned __int8 v7; // r1
+  unsigned __int8 v8; // r1
+
+  v4 = objc_msgSend(a3, "length");
+  result = 0;
+  if ( v4 )
+  {
+    v6 = (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("any"));
+    result = 1;
+    if ( !v6 )
+    {
+      v7 = (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("portrait"));
+      result = 2;
+      if ( !v7 )
+      {
+        v8 = (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("landscape"));
+        result = 0;
+        if ( v8 )
+          return 3;
+      }
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+5255. -[GADViewController isFirstGADViewController]  (Address: 0x24944c)
+伪c代码:
+char __cdecl -[GADViewController isFirstGADViewController](GADViewController *self, SEL a2)
+{
+  UIViewController *v2; // r4
+  id v3; // r0
+
+  v2 = -[GADViewController parent](self, "parent");
+  v3 = MEMORY[0x621BB4](&OBJC_CLASS___GADViewController, "class");
+  return (unsigned __int8)MEMORY[0x621BB8](v2, "isKindOfClass:", v3) == 0;
+}
+
+------------------------------
+
+5256. -[GADViewController init]  (Address: 0x2494a0)
+伪c代码:
+GADViewController *__cdecl -[GADViewController init](GADViewController *self, SEL a2)
+{
+  GADViewController *v2; // r0
+  GADViewController *v3; // r4
+  id v4; // r0
+  id v5; // r0
+  id v6; // r0
+  id v7; // r6
+  UIColor *v8; // r0
+  id v9; // r0
+  NSNotificationCenter *v10; // r0
+  objc_super v12; // [sp+8h] [bp-14h] BYREF
+
+  v12.receiver = self;
+  v12.super_class = (Class)&OBJC_CLASS___GADViewController;
+  v2 = -[GADViewController init](&v12, "init");
+  v3 = v2;
+  if ( v2 )
+  {
+    v4 = -[GADViewController createPrivateData](v2, "createPrivateData");
+    +[GADPrivateUtilities setPrivateObject:forKey:](
+      &OBJC_CLASS___GADPrivateUtilities,
+      "setPrivateObject:forKey:",
+      v4,
+      v3);
+    -[GADViewController setSupportedOrientations:](v3, "setSupportedOrientations:", 1);
+    v5 = MEMORY[0x621BC0](v3, "view");
+    objc_msgSend(v5, "setAutoresizingMask:", 18);
+    v6 = MEMORY[0x621BC0](v3, "view");
+    objc_msgSend(v6, "setOpaque:", 1);
+    v7 = MEMORY[0x621BC0](v3, "view");
+    v8 = MEMORY[0x621BBC](&OBJC_CLASS___UIColor, "blackColor");
+    objc_msgSend(v7, "setBackgroundColor:", v8);
+    v9 = MEMORY[0x621BC0](v3, "view");
+    objc_msgSend(v9, "setClipsToBounds:", 1);
+    MEMORY[0x621BC4](v3, "setModalTransitionStyle:", 0);
+    if ( +[GADIdentifierUtilities isOSAtLeastMajor:minor:bug:](
+           &OBJC_CLASS___GADIdentifierUtilities,
+           "isOSAtLeastMajor:minor:bug:",
+           4,
+           0,
+           0) )
+    {
+      v10 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+      -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+        v10,
+        "addObserver:selector:name:object:",
+        v3,
+        "appDidEnterForeground:",
+        UIApplicationWillEnterForegroundNotification,
+        0);
+    }
+  }
+  return v3;
+}
+
+------------------------------
+
+5257. -[GADViewController dealloc]  (Address: 0x24963c)
+伪c代码:
+void __cdecl -[GADViewController dealloc](GADViewController *self, SEL a2)
+{
+  NSNotificationCenter *v3; // r0
+  GADDelegateManager *v4; // r0
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v3 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  MEMORY[0x621AA8](v3, "removeObserver:", self);
+  if ( -[GADViewController isFirstGADViewController](self, "isFirstGADViewController") )
+  {
+    v4 = -[GADViewController delegateManager](self, "delegateManager");
+    -[GADDelegateManager didDismissScreen](v4, "didDismissScreen");
+  }
+  +[GADPrivateUtilities removePrivateObjectForKey:](
+    &OBJC_CLASS___GADPrivateUtilities,
+    "removePrivateObjectForKey:",
+    self);
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADViewController;
+  -[GADViewController dealloc](&v5, "dealloc");
+}
+
+------------------------------
+
+5258. -[GADViewController viewDidAppear:]  (Address: 0x2496f0)
+伪c代码:
+void __cdecl -[GADViewController viewDidAppear:](GADViewController *self, SEL a2, char a3)
+{
+  int v4; // r6
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  objc_super v10; // [sp+0h] [bp-14h] BYREF
+
+  v4 = a3;
+  v5 = MEMORY[0x621BC0](self, "view");
+  if ( !(unsigned __int8)objc_msgSend(v5, "isUserInteractionEnabled") )
+  {
+    v10.receiver = self;
+    v10.super_class = (Class)&OBJC_CLASS___GADViewController;
+    -[GADViewController viewDidAppear:](&v10, "viewDidAppear:", v4);
+    v6 = MEMORY[0x621BC0](self, "view");
+    objc_msgSend(v6, "setUserInteractionEnabled:", 1);
+    if ( -[GADViewController isFirstGADViewController](self, "isFirstGADViewController") )
+    {
+      v7 = -[GADViewController private](self, "private");
+      if ( (unsigned __int8)objc_msgSend(v7, "interactingWithParent") )
+      {
+        v8 = -[GADViewController private](self, "private");
+        objc_msgSend(v8, "setInteractingWithParent:", 0);
+      }
+    }
+  }
+  v9 = -[GADViewController private](self, "private");
+  objc_msgSend(v9, "setViewDidAppear:", 1);
+}
+
+------------------------------
+
+5259. -[GADViewController viewDidDisappear:]  (Address: 0x2497e8)
+伪c代码:
+void __cdecl -[GADViewController viewDidDisappear:](GADViewController *self, SEL a2, char a3)
+{
+  id v4; // r5
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  GADDelegateManager *v8; // r0
+  id v9; // r0
+  objc_super v10; // [sp+0h] [bp-14h] BYREF
+
+  v10.receiver = self;
+  v10.super_class = (Class)&OBJC_CLASS___GADViewController;
+  -[GADViewController viewDidDisappear:](&v10, "viewDidDisappear:", a3);
+  v4 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+  objc_msgSend(v4, "endTimingNamed:", kGADParameterPriorLandingPageDuration[0]);
+  objc_msgSend(v4, "endTimingNamed:", kGADParameterPriorClickLatency[0]);
+  if ( -[GADViewController isFirstGADViewController](self, "isFirstGADViewController") )
+  {
+    v5 = -[GADViewController private](self, "private");
+    if ( (unsigned __int8)objc_msgSend(v5, "interactingWithParent") )
+    {
+      v6 = -[GADViewController private](self, "private");
+      objc_msgSend(v6, "setInteractingWithParent:", 0);
+      v7 = -[GADViewController private](self, "private");
+      if ( (unsigned __int8)objc_msgSend(v7, "appClosing") )
+      {
+        v8 = -[GADViewController delegateManager](self, "delegateManager");
+        -[GADDelegateManager willLeaveApplication](v8, "willLeaveApplication");
+      }
+    }
+  }
+  v9 = -[GADViewController private](self, "private");
+  objc_msgSend(v9, "setViewDidAppear:", 0);
+}
+
+------------------------------
+
+5260. -[GADViewController shouldAutorotateToInterfaceOrientation:]  (Address: 0x24992c)
+伪c代码:
+char __cdecl -[GADViewController shouldAutorotateToInterfaceOrientation:](GADViewController *self, SEL a2, int a3)
+{
+  id v4; // r1
+  char result; // r0
+
+  v4 = -[GADViewController supportedOrientations](self, "supportedOrientations");
+  result = 1;
+  if ( v4 == (id)3 )
+  {
+    if ( a3 != 4 )
+      return a3 == 3;
+  }
+  else if ( v4 == (id)2 )
+  {
+    if ( a3 != 1 )
+      LOBYTE(a3) = 0;
+    return a3;
+  }
+  return result;
+}
+
+------------------------------
+
+5261. -[GADViewController restoreStatusBar]  (Address: 0x249968)
+伪c代码:
+void __cdecl -[GADViewController restoreStatusBar](GADViewController *self, SEL a2)
+{
+  UIApplication *v3; // r5
+  char **v4; // r0
+
+  if ( !-[GADViewController statusBarWasHidden](self, "statusBarWasHidden") )
+  {
+    v3 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    if ( +[GADIdentifierUtilities isOSAtLeastMajor:minor:bug:](
+           &OBJC_CLASS___GADIdentifierUtilities,
+           "isOSAtLeastMajor:minor:bug:",
+           3,
+           2,
+           0) )
+    {
+      if ( MEMORY[0x621BC8](self, "modalPresentationStyle") )
+        return;
+      v4 = &selRef_setStatusBarHidden_withAnimation_;
+    }
+    else
+    {
+      v4 = &selRef_setStatusBarHidden_animated_;
+    }
+    objc_msgSend(v3, *v4, 0, 0);
+  }
+}
+
+------------------------------
+
+5262. -[GADViewController hideStatusBar]  (Address: 0x249a0c)
+伪c代码:
+void __cdecl -[GADViewController hideStatusBar](GADViewController *self, SEL a2)
+{
+  UIApplication *v3; // r4
+  id v4; // r0
+  char **v5; // r0
+  id v6; // r0
+
+  v3 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  if ( !+[GADIdentifierUtilities isOSAtLeastMajor:minor:bug:](
+          &OBJC_CLASS___GADIdentifierUtilities,
+          "isOSAtLeastMajor:minor:bug:",
+          3,
+          2,
+          0) )
+  {
+    v6 = (id)MEMORY[0x621BCC](v3, "isStatusBarHidden");
+    -[GADViewController setStatusBarWasHidden:](self, "setStatusBarWasHidden:", v6);
+    if ( -[GADViewController statusBarWasHidden](self, "statusBarWasHidden") )
+      return;
+    v5 = &selRef_setStatusBarHidden_animated_;
+    goto LABEL_7;
+  }
+  if ( !MEMORY[0x621BC8](self, "modalPresentationStyle") )
+  {
+    v4 = (id)MEMORY[0x621BCC](v3, "isStatusBarHidden");
+    -[GADViewController setStatusBarWasHidden:](self, "setStatusBarWasHidden:", v4);
+    if ( !-[GADViewController statusBarWasHidden](self, "statusBarWasHidden") )
+    {
+      v5 = &selRef_setStatusBarHidden_withAnimation_;
+LABEL_7:
+      objc_msgSend(v3, *v5, 1, 0);
+    }
+  }
+}
+
+------------------------------
+
+5263. -[GADViewController ensureStatusBarHidden]  (Address: 0x249b14)
+伪c代码:
+void __cdecl -[GADViewController ensureStatusBarHidden](GADViewController *self, SEL a2)
+{
+  id v3; // r5
+
+  v3 = (id)-[GADViewController statusBarWasHidden](self, "statusBarWasHidden");
+  -[GADViewController hideStatusBar](self, "hideStatusBar");
+  -[GADViewController setStatusBarWasHidden:](self, "setStatusBarWasHidden:", v3);
+}
+
+------------------------------
+
+5264. -[GADViewController appDidEnterForeground:]  (Address: 0x249b58)
+伪c代码:
+void __cdecl -[GADViewController appDidEnterForeground:](GADViewController *self, SEL a2, id a3)
+{
+  if ( -[GADViewController shouldDismissOnAppClose](self, "shouldDismissOnAppClose", a3) )
+    MEMORY[0x621BD0](self, "performSelector:withObject:afterDelay:", "relinquishScreen", 0, 0, 0);
+  else
+    -[GADViewController ensureStatusBarHidden](self, "ensureStatusBarHidden");
+}
+
+------------------------------
+
+5265. -[GADViewController presentSelfFrom:]  (Address: 0x249bb8)
+伪c代码:
+void __cdecl -[GADViewController presentSelfFrom:](GADViewController *self, SEL a2, id a3)
+{
+  if ( a3 )
+  {
+    if ( (unsigned __int8)objc_msgSend(a3, "respondsToSelector:", "presentViewController:animated:completion:") )
+      objc_msgSend(a3, "presentViewController:animated:completion:", self, 1, 0);
+    else
+      objc_msgSend(a3, "presentModalViewController:animated:", self, 1);
+    MEMORY[0x621BD0](self, "performSelector:withObject:afterDelay:", "viewDidAppear:", 0, 858993459, 1071854387);
+  }
+}
+
+------------------------------
+
+5266. -[GADViewController presentFromViewController:]  (Address: 0x249c3c)
+伪c代码:
+void __cdecl -[GADViewController presentFromViewController:](GADViewController *self, SEL a2, id a3)
+{
+  NSString *v5; // r2
+  id v6; // r0
+  NSNotificationCenter *v7; // r0
+  id v8; // r0
+  unsigned __int8 v9; // r5
+  id v10; // r0
+  GADDelegateManager *v11; // r0
+  UIApplication *v12; // r5
+  id v13; // r6
+  id v14; // r0
+
+  if ( a3 )
+  {
+    v6 = MEMORY[0x621BC0](self, "view");
+    objc_msgSend(v6, "setUserInteractionEnabled:", 0);
+    MEMORY[0x621BD4](self, "retain");
+    v7 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+    MEMORY[0x6215CC](v7, "postNotificationName:object:", CFSTR("GADViewControllerWillPresentFullScreen"), self);
+    v8 = MEMORY[0x621BB4](&OBJC_CLASS___GADViewController, "class");
+    v9 = (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v8);
+    v10 = -[GADViewController private](self, "private");
+    if ( v9 )
+    {
+      objc_msgSend(v10, "setInteractingWithParent:", 0);
+      if ( (unsigned __int8)objc_msgSend(a3, "respondsToSelector:", "presentViewController:animated:completion:") )
+        objc_msgSend(a3, "presentViewController:animated:completion:", self, 1, 0);
+      else
+        objc_msgSend(a3, "presentModalViewController:animated:", self, 1);
+    }
+    else
+    {
+      objc_msgSend(v10, "setInteractingWithParent:", 1);
+      v11 = -[GADViewController delegateManager](self, "delegateManager");
+      -[GADDelegateManager willPresentScreen](v11, "willPresentScreen");
+      -[GADViewController hideStatusBar](self, "hideStatusBar");
+      v12 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+      v13 = -[GADViewController private](self, "private");
+      v14 = (id)MEMORY[0x621BD8](v12, "isIdleTimerDisabled");
+      objc_msgSend(v13, "setPublisherIdleTimerDisabled:", v14);
+      MEMORY[0x621284](v12, "setIdleTimerDisabled:", 1);
+      -[GADViewController presentSelfFrom:](self, "presentSelfFrom:", a3);
+    }
+  }
+  else
+  {
+    v5 = MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("No UIViewController supplied to the ad.  Cannot continue."));
+    +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v5);
+  }
+}
+
+------------------------------
+
+5267. -[GADViewController relinquishScreen]  (Address: 0x249e5c)
+伪c代码:
+void __cdecl -[GADViewController relinquishScreen](GADViewController *self, SEL a2)
+{
+  id v3; // r0
+  unsigned __int8 v4; // r6
+  id v5; // r0
+  GADDelegateManager *v6; // r0
+  UIApplication *v7; // r6
+  id v8; // r0
+  id v9; // r2
+  UIViewController *v10; // r0
+  NSNotificationCenter *v11; // r0
+
+  v3 = MEMORY[0x621BC0](self, "view");
+  objc_msgSend(v3, "setUserInteractionEnabled:", 0);
+  MEMORY[0x621BDC](self, "autorelease");
+  v4 = -[GADViewController isFirstGADViewController](self, "isFirstGADViewController");
+  v5 = -[GADViewController private](self, "private");
+  if ( v4 )
+  {
+    objc_msgSend(v5, "setInteractingWithParent:", 1);
+    v6 = -[GADViewController delegateManager](self, "delegateManager");
+    -[GADDelegateManager willDismissScreen](v6, "willDismissScreen");
+    -[GADViewController restoreStatusBar](self, "restoreStatusBar");
+    v7 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    v8 = -[GADViewController private](self, "private");
+    v9 = objc_msgSend(v8, "publisherIdleTimerDisabled");
+    MEMORY[0x621284](v7, "setIdleTimerDisabled:", v9);
+  }
+  else
+  {
+    objc_msgSend(v5, "setInteractingWithParent:", 0);
+  }
+  v10 = -[GADViewController parent](self, "parent");
+  MEMORY[0x621BE0](v10, "dismissModalViewControllerAnimated:", 1);
+  v11 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  MEMORY[0x6215CC](v11, "postNotificationName:object:", CFSTR("GADViewControllerDidRelinquishFullScreen"), self);
+}
+
+------------------------------
+
+5268. -[GADViewController createPrivateData]  (Address: 0x249fb8)
+伪c代码:
+id __cdecl -[GADViewController createPrivateData](GADViewController *self, SEL a2)
+{
+  GADViewControllerPrivate *v2; // r0
+  GADViewControllerPrivate *v3; // r0
+
+  v2 = MEMORY[0x621BE4](&OBJC_CLASS___GADViewControllerPrivate, "alloc");
+  v3 = MEMORY[0x621BE8](v2, "init");
+  return MEMORY[0x621BEC](v3, "autorelease");
+}
+
+------------------------------
+
+5269. -[GADViewController shouldDismissOnAppClose]  (Address: 0x249ffc)
+伪c代码:
+char __cdecl -[GADViewController shouldDismissOnAppClose](GADViewController *self, SEL a2)
+{
+  return 1;
+}
+
+------------------------------
+

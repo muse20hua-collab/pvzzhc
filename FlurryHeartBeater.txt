@@ -1,0 +1,79 @@
+4644. +[FlurryHeartBeater createAndStartInstance:]  (Address: 0x2338d0)
+伪c代码:
+id __cdecl +[FlurryHeartBeater createAndStartInstance:](id a1, SEL a2, double a3)
+{
+  id v3; // r0
+
+  objc_sync_enter(a1);
+  if ( !gInstance_0 )
+  {
+    v3 = objc_msgSend(a1, "alloc");
+    gInstance_0 = (int)objc_msgSend(v3, "init");
+    objc_msgSend((id)gInstance_0, "start:", a3);
+  }
+  objc_sync_exit(a1);
+  return (id)gInstance_0;
+}
+
+------------------------------
+
+4645. +[FlurryHeartBeater instance]  (Address: 0x2339e4)
+伪c代码:
+id __cdecl +[FlurryHeartBeater instance](id a1, SEL a2)
+{
+  return (id)gInstance_0;
+}
+
+------------------------------
+
+4646. -[FlurryHeartBeater start:]  (Address: 0x2339f4)
+伪c代码:
+void __cdecl -[FlurryHeartBeater start:](FlurryHeartBeater *self, SEL a2, double a3)
+{
+  self->_timer = MEMORY[0x62136C](
+                   &OBJC_CLASS___NSTimer,
+                   "scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:",
+                   a3,
+                   self,
+                   "heartBeat",
+                   0,
+                   1);
+}
+
+------------------------------
+
+4647. -[FlurryHeartBeater heartBeat]  (Address: 0x233a4c)
+伪c代码:
+void __cdecl -[FlurryHeartBeater heartBeat](FlurryHeartBeater *self, SEL a2)
+{
+  NSNotificationCenter *v2; // r0
+
+  v2 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  MEMORY[0x6215CC](v2, "postNotificationName:object:", CFSTR("FlurryHeartBeatNotification"), 0);
+}
+
+------------------------------
+
+4648. -[FlurryHeartBeater dealloc]  (Address: 0x233a8c)
+伪c代码:
+void __cdecl -[FlurryHeartBeater dealloc](FlurryHeartBeater *self, SEL a2)
+{
+  NSTimer *timer; // r2
+  NSTimer *v4; // r0
+  objc_super v5; // [sp+0h] [bp-10h] BYREF
+
+  timer = self->_timer;
+  v4 = 0;
+  if ( timer )
+  {
+    MEMORY[0x62134C](timer, "invalidate");
+    v4 = self->_timer;
+  }
+  MEMORY[0x621350](v4, "release");
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___FlurryHeartBeater;
+  -[FlurryHeartBeater dealloc](&v5, "dealloc");
+}
+
+------------------------------
+

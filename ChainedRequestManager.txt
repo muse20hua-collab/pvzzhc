@@ -1,0 +1,1334 @@
+8754. -[ChainedRequestManager m_ParentRequestIdMap]  (Address: 0x35b0d0)
+伪c代码:
+NSMutableDictionary *__cdecl -[ChainedRequestManager m_ParentRequestIdMap](ChainedRequestManager *self, SEL a2)
+{
+  return *(NSMutableDictionary **)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ParentRequestIdMap);
+}
+
+------------------------------
+
+8755. -[ChainedRequestManager m_bIsBusy]  (Address: 0x35b0e0)
+伪c代码:
+bool __cdecl -[ChainedRequestManager m_bIsBusy](ChainedRequestManager *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_bIsBusy);
+}
+
+------------------------------
+
+8756. -[ChainedRequestManager setM_bIsBusy:]  (Address: 0x35b0f0)
+伪c代码:
+void __cdecl -[ChainedRequestManager setM_bIsBusy:](ChainedRequestManager *self, SEL a2, bool a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_bIsBusy) = a3;
+}
+
+------------------------------
+
+8757. -[ChainedRequestManager m_ChainedRequestsWaitingToAdd]  (Address: 0x35b100)
+伪c代码:
+NSMutableArray *__cdecl -[ChainedRequestManager m_ChainedRequestsWaitingToAdd](ChainedRequestManager *self, SEL a2)
+{
+  return *(NSMutableArray **)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequestsWaitingToAdd);
+}
+
+------------------------------
+
+8758. -[ChainedRequestManager m_SendCompletedEventDelayTimer]  (Address: 0x35b110)
+伪c代码:
+NSTimer *__cdecl -[ChainedRequestManager m_SendCompletedEventDelayTimer](ChainedRequestManager *self, SEL a2)
+{
+  return *(NSTimer **)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_SendCompletedEventDelayTimer);
+}
+
+------------------------------
+
+8759. -[ChainedRequestManager m_SendRequestDelayTimer]  (Address: 0x35b120)
+伪c代码:
+NSTimer *__cdecl -[ChainedRequestManager m_SendRequestDelayTimer](ChainedRequestManager *self, SEL a2)
+{
+  return *(NSTimer **)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_SendRequestDelayTimer);
+}
+
+------------------------------
+
+8761. -[ChainedRequestManager removeAllChildRequestMappingsWithParentId:]  (Address: 0x35b1ac)
+伪c代码:
+void __cdecl -[ChainedRequestManager removeAllChildRequestMappingsWithParentId:](
+        ChainedRequestManager *self,
+        SEL a2,
+        int a3)
+{
+  void *v4; // r6
+  NSNumber *v5; // r0
+  id v6; // r0
+  id v7; // r4
+
+  v4 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ParentRequestIdMap);
+  v5 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", a3);
+  v6 = objc_msgSend(v4, "allKeysForObject:", v5);
+  v7 = v6;
+  if ( v6 )
+  {
+    if ( objc_msgSend(v6, "count") )
+      objc_msgSend(
+        *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ParentRequestIdMap),
+        "removeObjectsForKeys:",
+        v7);
+  }
+}
+
+------------------------------
+
+8762. -[ChainedRequestManager removeParentChildRequestIdMappingWithChildId:parentId:]  (Address: 0x35b220)
+伪c代码:
+void __cdecl -[ChainedRequestManager removeParentChildRequestIdMappingWithChildId:parentId:](
+        ChainedRequestManager *self,
+        SEL a2,
+        int a3,
+        int a4)
+{
+  NSNumber *v5; // r4
+  id v6; // r0
+
+  v5 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", a3, a4);
+  v6 = objc_msgSend(
+         *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ParentRequestIdMap),
+         "objectForKey:",
+         v5);
+  if ( v6 )
+    objc_msgSend(v6, "intValue");
+  objc_msgSend(
+    *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ParentRequestIdMap),
+    "removeObjectForKey:",
+    v5);
+}
+
+------------------------------
+
+8763. -[ChainedRequestManager addParentChildRequestIdMappingWithParentId:childId:]  (Address: 0x35b28c)
+伪c代码:
+void __cdecl -[ChainedRequestManager addParentChildRequestIdMappingWithParentId:childId:](
+        ChainedRequestManager *self,
+        SEL a2,
+        int a3,
+        int a4)
+{
+  void *v5; // r10
+  NSNumber *v6; // r6
+  NSNumber *v7; // r0
+
+  v5 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ParentRequestIdMap);
+  v6 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", a3);
+  v7 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", a4);
+  objc_msgSend(v5, "setObject:forKey:", v6, v7);
+}
+
+------------------------------
+
+8764. -[ChainedRequestManager getParentRequestIdOfChildRequestId:]  (Address: 0x35b2ec)
+伪c代码:
+int __cdecl -[ChainedRequestManager getParentRequestIdOfChildRequestId:](ChainedRequestManager *self, SEL a2, int a3)
+{
+  NSNumber *v4; // r0
+  id v5; // r0
+  int result; // r0
+  id v7; // r4
+  int v8; // r0
+  bool v9; // cf
+
+  v4 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", a3);
+  v5 = objc_msgSend(
+         *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ParentRequestIdMap),
+         "objectForKey:",
+         v4);
+  if ( !v5 )
+    return -1;
+  v7 = objc_msgSend(v5, "intValue");
+  v8 = -[ChainedRequestManager getParentRequestIdOfChildRequestId:](self, "getParentRequestIdOfChildRequestId:", v7);
+  v9 = v8 < 0;
+  result = v8 & ~(v8 >> 31);
+  if ( v9 )
+    return (int)v7;
+  return result;
+}
+
+------------------------------
+
+8765. -[ChainedRequestManager checkNewCRsToAdd]  (Address: 0x35b358)
+伪c代码:
+void __cdecl -[ChainedRequestManager checkNewCRsToAdd](ChainedRequestManager *self, SEL a2)
+{
+  if ( !*(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_nIsIteratingOnCRs) )
+  {
+    if ( objc_msgSend(
+           *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequestsWaitingToAdd),
+           "count") )
+    {
+      objc_msgSend(
+        *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests),
+        "addObjectsFromArray:",
+        *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequestsWaitingToAdd));
+      objc_msgSend(
+        *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequestsWaitingToAdd),
+        "removeAllObjects");
+    }
+  }
+}
+
+------------------------------
+
+8766. -[ChainedRequestManager setBusy:]  (Address: 0x35b3bc)
+伪c代码:
+void __cdecl -[ChainedRequestManager setBusy:](ChainedRequestManager *self, SEL a2, bool a3)
+{
+  -[ChainedRequestManager setM_bIsBusy:](self, "setM_bIsBusy:", a3);
+}
+
+------------------------------
+
+8767. -[ChainedRequestManager sendCompletedEventDelayTimerExpired]  (Address: 0x35b3d4)
+伪c代码:
+void __cdecl -[ChainedRequestManager sendCompletedEventDelayTimerExpired](ChainedRequestManager *self, SEL a2)
+{
+  NSAutoreleasePool *v3; // r0
+  NSAutoreleasePool *v4; // r5
+  char **v5; // r1
+
+  v3 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+  v4 = MEMORY[0x6213D8](v3, "init");
+  objc_msgSend(
+    *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_SendCompletedEventDelayTimer),
+    "invalidate");
+  -[ChainedRequestManager setM_SendCompletedEventDelayTimer:](self, "setM_SendCompletedEventDelayTimer:", 0);
+  if ( -[ChainedRequestManager m_bIsBusy](self, "m_bIsBusy") )
+    v5 = &selRef_createSendCompletedEventDelayTimer;
+  else
+    v5 = &selRef_sendCompletedChainedRequestEvents;
+  objc_msgSend(self, *v5);
+  MEMORY[0x6213DC](v4, "drain");
+}
+
+------------------------------
+
+8768. -[ChainedRequestManager sendRequestDelayTimerExpired]  (Address: 0x35b46c)
+伪c代码:
+void __cdecl -[ChainedRequestManager sendRequestDelayTimerExpired](ChainedRequestManager *self, SEL a2)
+{
+  NSAutoreleasePool *v3; // r0
+  NSAutoreleasePool *v4; // r5
+  char **v5; // r1
+
+  v3 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+  v4 = MEMORY[0x6213D8](v3, "init");
+  objc_msgSend(
+    *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_SendRequestDelayTimer),
+    "invalidate");
+  -[ChainedRequestManager setM_SendRequestDelayTimer:](self, "setM_SendRequestDelayTimer:", 0);
+  if ( -[ChainedRequestManager m_bIsBusy](self, "m_bIsBusy") )
+    v5 = &selRef_createSendRequestDelayTimer;
+  else
+    v5 = &selRef_sendNextRequests;
+  objc_msgSend(self, *v5);
+  MEMORY[0x6213DC](v4, "drain");
+}
+
+------------------------------
+
+8769. -[ChainedRequestManager createSendCompletedEventDelayTimer]  (Address: 0x35b504)
+伪c代码:
+void __cdecl -[ChainedRequestManager createSendCompletedEventDelayTimer](ChainedRequestManager *self, SEL a2)
+{
+  NSTimer *v3; // r0
+
+  if ( !*(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_SendCompletedEventDelayTimer) )
+  {
+    v3 = MEMORY[0x62136C](
+           &OBJC_CLASS___NSTimer,
+           "scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:",
+           858993459,
+           1069757235,
+           self,
+           "sendCompletedEventDelayTimerExpired",
+           0,
+           0);
+    -[ChainedRequestManager setM_SendCompletedEventDelayTimer:](self, "setM_SendCompletedEventDelayTimer:", v3);
+  }
+}
+
+------------------------------
+
+8770. -[ChainedRequestManager createSendRequestDelayTimer]  (Address: 0x35b568)
+伪c代码:
+void __cdecl -[ChainedRequestManager createSendRequestDelayTimer](ChainedRequestManager *self, SEL a2)
+{
+  NSTimer *v3; // r0
+
+  if ( !*(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_SendRequestDelayTimer) )
+  {
+    v3 = MEMORY[0x62136C](
+           &OBJC_CLASS___NSTimer,
+           "scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:",
+           858993459,
+           1069757235,
+           self,
+           "sendRequestDelayTimerExpired",
+           0,
+           0);
+    -[ChainedRequestManager setM_SendRequestDelayTimer:](self, "setM_SendRequestDelayTimer:", v3);
+  }
+}
+
+------------------------------
+
+8771. -[ChainedRequestManager checkDelayTimerCreation]  (Address: 0x35b5cc)
+伪c代码:
+void __cdecl -[ChainedRequestManager checkDelayTimerCreation](ChainedRequestManager *self, SEL a2)
+{
+  if ( !*(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_SendRequestDelayTimer)
+    && -[ChainedRequestManager hasNextRequestsToSend](self, "hasNextRequestsToSend") )
+  {
+    -[ChainedRequestManager createSendRequestDelayTimer](self, "createSendRequestDelayTimer");
+  }
+  if ( !*(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_SendCompletedEventDelayTimer)
+    && -[ChainedRequestManager hasCompletedChainedRequests](self, "hasCompletedChainedRequests") )
+  {
+    -[ChainedRequestManager createSendCompletedEventDelayTimer](self, "createSendCompletedEventDelayTimer");
+  }
+}
+
+------------------------------
+
+8772. -[ChainedRequestManager addChainedRequest:]  (Address: 0x35b634)
+伪c代码:
+void __cdecl -[ChainedRequestManager addChainedRequest:](ChainedRequestManager *self, SEL a2, id a3)
+{
+  -[ChainedRequestManager setBusy:](self, "setBusy:", 1);
+  if ( *(int *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_nIsIteratingOnCRs) <= 0 )
+  {
+    objc_msgSend(
+      *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests),
+      "addObject:",
+      a3);
+    -[ChainedRequestManager checkDelayTimerCreation](self, "checkDelayTimerCreation");
+  }
+  else
+  {
+    objc_msgSend(
+      *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequestsWaitingToAdd),
+      "addObject:",
+      a3);
+  }
+  -[ChainedRequestManager setBusy:](self, "setBusy:", 0);
+}
+
+------------------------------
+
+8773. -[ChainedRequestManager isChainedRequestCancelled:]  (Address: 0x35b6b4)
+伪c代码:
+bool __cdecl -[ChainedRequestManager isChainedRequestCancelled:](ChainedRequestManager *self, SEL a2, id a3)
+{
+  id v4; // r0
+  NSString *v5; // r0
+
+  v4 = objc_msgSend(a3, "getOriginalRequestId");
+  v5 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v4);
+  return objc_msgSend(
+           *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_CancelledChainedRequests),
+           "objectForKey:",
+           v5) != 0;
+}
+
+------------------------------
+
+8774. -[ChainedRequestManager dealloc]  (Address: 0x35b720)
+伪c代码:
+void __cdecl -[ChainedRequestManager dealloc](ChainedRequestManager *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-18h] BYREF
+
+  objc_msgSend(
+    *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_SendRequestDelayTimer),
+    "invalidate");
+  objc_msgSend(
+    *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_SendCompletedEventDelayTimer),
+    "invalidate");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests), "release");
+  objc_msgSend(
+    *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequestsWaitingToAdd),
+    "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_SendRequestDelayTimer), "release");
+  objc_msgSend(
+    *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_SendCompletedEventDelayTimer),
+    "release");
+  objc_msgSend(
+    *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_CancelledChainedRequests),
+    "release");
+  -[ChainedRequestManager setM_ParentRequestIdMap:](self, "setM_ParentRequestIdMap:", 0);
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___ChainedRequestManager;
+  -[ChainedRequestManager dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+8775. -[ChainedRequestManager init]  (Address: 0x35b7f0)
+伪c代码:
+ChainedRequestManager *__cdecl -[ChainedRequestManager init](ChainedRequestManager *self, SEL a2)
+{
+  ChainedRequestManager *v2; // r4
+  int v3; // r5
+  NSMutableArray *v4; // r0
+  NSMutableArray *v5; // r0
+  NSMutableArray *v6; // r0
+  NSMutableArray *v7; // r0
+  NSMutableDictionary *v8; // r0
+  NSMutableDictionary *v9; // r0
+  NSMutableDictionary *v10; // r0
+  int v11; // r5
+  NSMutableDictionary *v12; // r0
+  objc_super v14; // [sp+0h] [bp-1Ch] BYREF
+
+  v14.receiver = self;
+  v14.super_class = (Class)&OBJC_CLASS___ChainedRequestManager;
+  v2 = -[ChainedRequestManager init](&v14, "init");
+  if ( v2 )
+  {
+    v3 = OBJC_IVAR___ChainedRequestManager_m_ChainedRequests;
+    v4 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+    *(Class *)((char *)&v2->super.isa + v3) = (Class)MEMORY[0x62184C](v4, "init");
+    -[ChainedRequestManager setM_SendRequestDelayTimer:](v2, "setM_SendRequestDelayTimer:", 0);
+    -[ChainedRequestManager setM_SendCompletedEventDelayTimer:](v2, "setM_SendCompletedEventDelayTimer:", 0);
+    v5 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+    v6 = MEMORY[0x62184C](v5, "init");
+    v7 = MEMORY[0x621FC0](v6, "autorelease");
+    -[ChainedRequestManager setM_ChainedRequestsWaitingToAdd:](v2, "setM_ChainedRequestsWaitingToAdd:", v7);
+    v8 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v9 = MEMORY[0x621848](v8, "init");
+    v10 = MEMORY[0x621874](v9, "autorelease");
+    -[ChainedRequestManager setM_ParentRequestIdMap:](v2, "setM_ParentRequestIdMap:", v10);
+    v11 = OBJC_IVAR___ChainedRequestManager_m_CancelledChainedRequests;
+    v12 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    *(Class *)((char *)&v2->super.isa + v11) = (Class)MEMORY[0x621848](v12, "init");
+  }
+  return v2;
+}
+
+------------------------------
+
+8776. +[ChainedRequestManager destroyInstance]  (Address: 0x35b900)
+伪c代码:
+void __cdecl +[ChainedRequestManager destroyInstance](id a1, SEL a2)
+{
+  objc_msgSend((id)g_ChainedRequestManager, "release");
+  g_ChainedRequestManager = 0;
+}
+
+------------------------------
+
+8777. +[ChainedRequestManager getInstance]  (Address: 0x35b924)
+伪c代码:
+id __cdecl +[ChainedRequestManager getInstance](id a1, SEL a2)
+{
+  ChainedRequestManager *v2; // r0
+
+  if ( !g_ChainedRequestManager )
+  {
+    v2 = MEMORY[0x622514](&OBJC_CLASS___ChainedRequestManager, "alloc");
+    g_ChainedRequestManager = -[ChainedRequestManager init](v2, "init");
+  }
+  return (id)g_ChainedRequestManager;
+}
+
+------------------------------
+
+8781. -[ChainedRequestManager setM_SendRequestDelayTimer:]  (Address: 0x35bafc)
+伪c代码:
+void __cdecl -[ChainedRequestManager setM_SendRequestDelayTimer:](ChainedRequestManager *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___ChainedRequestManager_m_SendRequestDelayTimer, a3, 0, 0);
+}
+
+------------------------------
+
+8782. -[ChainedRequestManager setM_SendCompletedEventDelayTimer:]  (Address: 0x35bb24)
+伪c代码:
+void __cdecl -[ChainedRequestManager setM_SendCompletedEventDelayTimer:](ChainedRequestManager *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___ChainedRequestManager_m_SendCompletedEventDelayTimer, a3, 0, 0);
+}
+
+------------------------------
+
+8783. -[ChainedRequestManager setM_ChainedRequestsWaitingToAdd:]  (Address: 0x35bb4c)
+伪c代码:
+void __cdecl -[ChainedRequestManager setM_ChainedRequestsWaitingToAdd:](ChainedRequestManager *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___ChainedRequestManager_m_ChainedRequestsWaitingToAdd, a3, 0, 0);
+}
+
+------------------------------
+
+8784. -[ChainedRequestManager setM_ParentRequestIdMap:]  (Address: 0x35bb74)
+伪c代码:
+void __cdecl -[ChainedRequestManager setM_ParentRequestIdMap:](ChainedRequestManager *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___ChainedRequestManager_m_ParentRequestIdMap, a3, 0, 0);
+}
+
+------------------------------
+
+8786. -[ChainedRequestManager sendCompletedChainedRequestEvents]  (Address: 0x35bbc4)
+伪c代码:
+void __cdecl -[ChainedRequestManager sendCompletedChainedRequestEvents](ChainedRequestManager *self, SEL a2)
+{
+  NSMutableArray *v3; // r0
+  NSMutableArray *v4; // r0
+  NSMutableArray *v5; // r0
+  id v6; // r0
+  _DWORD *v7; // r3
+  id v8; // r10
+  int v9; // r5
+  void *v10; // r4
+  id v11; // r0
+  NSString *v12; // r0
+  id v13; // r0
+  NSMutableArray *v14; // [sp+8h] [bp-A8h]
+  id v15; // [sp+Ch] [bp-A4h]
+  int v16; // [sp+34h] [bp-7Ch]
+  _BYTE v17[64]; // [sp+38h] [bp-78h] BYREF
+  int v18; // [sp+78h] [bp-38h] BYREF
+  int v19; // [sp+7Ch] [bp-34h]
+  _DWORD *v20; // [sp+80h] [bp-30h]
+  int v21; // [sp+84h] [bp-2Ch]
+  int v22; // [sp+88h] [bp-28h]
+  int v23; // [sp+8Ch] [bp-24h]
+  int v24; // [sp+90h] [bp-20h]
+  int v25; // [sp+94h] [bp-1Ch]
+
+  -[ChainedRequestManager setBusy:](self, "setBusy:", 1);
+  v3 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+  v4 = MEMORY[0x62184C](v3, "init");
+  v5 = MEMORY[0x621FC0](v4, "autorelease");
+  ++*(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_nIsIteratingOnCRs);
+  v18 = 0;
+  v19 = 0;
+  v20 = 0;
+  v21 = 0;
+  v22 = 0;
+  v23 = 0;
+  v24 = 0;
+  v25 = 0;
+  v14 = v5;
+  v15 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests);
+  v6 = objc_msgSend(v15, "countByEnumeratingWithState:objects:count:", &v18, v17, 16);
+  if ( v6 )
+  {
+    v7 = v20;
+    v8 = v6;
+    v16 = *v20;
+    while ( 1 )
+    {
+      v9 = 0;
+      while ( 1 )
+      {
+        if ( *v7 != v16 )
+          objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests));
+        v10 = *(void **)(v19 + 4 * v9);
+        if ( objc_msgSend(v10, "isComplete") )
+        {
+          if ( -[ChainedRequestManager isChainedRequestCancelled:](self, "isChainedRequestCancelled:", v10) )
+          {
+            v11 = objc_msgSend(v10, "getOriginalRequestId");
+            v12 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v11);
+            objc_msgSend(
+              *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_CancelledChainedRequests),
+              "removeObjectForKey:",
+              v12);
+          }
+          else
+          {
+            objc_msgSend(v10, "sendCompleteEvent");
+          }
+          v13 = objc_msgSend(v10, "getOriginalRequestId");
+          -[ChainedRequestManager removeAllChildRequestMappingsWithParentId:](
+            self,
+            "removeAllChildRequestMappingsWithParentId:",
+            v13);
+          MEMORY[0x6212D0](v14, "addObject:", v10);
+        }
+        if ( (unsigned int)v8 <= ++v9 )
+          break;
+        v7 = v20;
+      }
+      v8 = objc_msgSend(v15, "countByEnumeratingWithState:objects:count:", &v18, v17, 16);
+      if ( !v8 )
+        break;
+      v7 = v20;
+    }
+  }
+  --*(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_nIsIteratingOnCRs);
+  objc_msgSend(
+    *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests),
+    "removeObjectsInArray:",
+    v14);
+  -[ChainedRequestManager checkNewCRsToAdd](self, "checkNewCRsToAdd");
+  -[ChainedRequestManager checkDelayTimerCreation](self, "checkDelayTimerCreation");
+  -[ChainedRequestManager setBusy:](self, "setBusy:", 0);
+}
+
+------------------------------
+
+8787. -[ChainedRequestManager hasCompletedChainedRequests]  (Address: 0x35bdfc)
+伪c代码:
+bool __cdecl -[ChainedRequestManager hasCompletedChainedRequests](ChainedRequestManager *self, SEL a2)
+{
+  id v3; // r0
+  _DWORD *v4; // r3
+  id v5; // r5
+  int v6; // r8
+  int v7; // r4
+  id v9; // [sp+4h] [bp-7Ch]
+  _BYTE v10[64]; // [sp+8h] [bp-78h] BYREF
+  int v11; // [sp+48h] [bp-38h] BYREF
+  int v12; // [sp+4Ch] [bp-34h]
+  _DWORD *v13; // [sp+50h] [bp-30h]
+  int v14; // [sp+54h] [bp-2Ch]
+  int v15; // [sp+58h] [bp-28h]
+  int v16; // [sp+5Ch] [bp-24h]
+  int v17; // [sp+60h] [bp-20h]
+  int v18; // [sp+64h] [bp-1Ch]
+
+  v11 = 0;
+  v12 = 0;
+  v13 = 0;
+  v14 = 0;
+  v15 = 0;
+  v16 = 0;
+  v17 = 0;
+  v18 = 0;
+  v9 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests);
+  v3 = objc_msgSend(v9, "countByEnumeratingWithState:objects:count:", &v11, v10, 16);
+  if ( v3 )
+  {
+    v4 = v13;
+    v5 = v3;
+    v6 = *v13;
+    while ( 2 )
+    {
+      v7 = 0;
+      while ( 1 )
+      {
+        if ( *v4 != v6 )
+          objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests));
+        if ( objc_msgSend(*(id *)(v12 + 4 * v7), "isComplete") )
+          return 1;
+        if ( (unsigned int)v5 <= ++v7 )
+          break;
+        v4 = v13;
+      }
+      v5 = objc_msgSend(v9, "countByEnumeratingWithState:objects:count:", &v11, v10, 16);
+      if ( v5 )
+      {
+        v4 = v13;
+        continue;
+      }
+      break;
+    }
+  }
+  return 0;
+}
+
+------------------------------
+
+8788. -[ChainedRequestManager hasNextRequestsToSend]  (Address: 0x35beb8)
+伪c代码:
+bool __cdecl -[ChainedRequestManager hasNextRequestsToSend](ChainedRequestManager *self, SEL a2)
+{
+  id v3; // r0
+  _DWORD *v4; // r3
+  id v5; // r5
+  int v6; // r8
+  int v7; // r4
+  id v9; // [sp+4h] [bp-7Ch]
+  _BYTE v10[64]; // [sp+8h] [bp-78h] BYREF
+  int v11; // [sp+48h] [bp-38h] BYREF
+  int v12; // [sp+4Ch] [bp-34h]
+  _DWORD *v13; // [sp+50h] [bp-30h]
+  int v14; // [sp+54h] [bp-2Ch]
+  int v15; // [sp+58h] [bp-28h]
+  int v16; // [sp+5Ch] [bp-24h]
+  int v17; // [sp+60h] [bp-20h]
+  int v18; // [sp+64h] [bp-1Ch]
+
+  v11 = 0;
+  v12 = 0;
+  v13 = 0;
+  v14 = 0;
+  v15 = 0;
+  v16 = 0;
+  v17 = 0;
+  v18 = 0;
+  v9 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests);
+  v3 = objc_msgSend(v9, "countByEnumeratingWithState:objects:count:", &v11, v10, 16);
+  if ( v3 )
+  {
+    v4 = v13;
+    v5 = v3;
+    v6 = *v13;
+    while ( 2 )
+    {
+      v7 = 0;
+      while ( 1 )
+      {
+        if ( *v4 != v6 )
+          objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests));
+        if ( objc_msgSend(*(id *)(v12 + 4 * v7), "isWaitingToSendNextRequest") )
+          return 1;
+        if ( (unsigned int)v5 <= ++v7 )
+          break;
+        v4 = v13;
+      }
+      v5 = objc_msgSend(v9, "countByEnumeratingWithState:objects:count:", &v11, v10, 16);
+      if ( v5 )
+      {
+        v4 = v13;
+        continue;
+      }
+      break;
+    }
+  }
+  return 0;
+}
+
+------------------------------
+
+8789. -[ChainedRequestManager sendNextRequests]  (Address: 0x35bf74)
+伪c代码:
+void __cdecl -[ChainedRequestManager sendNextRequests](ChainedRequestManager *self, SEL a2)
+{
+  id v2; // r0
+  _DWORD *v3; // r3
+  void *v4; // r10
+  id v5; // r0
+  id v6; // r0
+  _DWORD *v7; // r3
+  id v8; // r8
+  int v9; // r11
+  unsigned int v10; // r6
+  void *v11; // r4
+  id v12; // r5
+  id v13; // r0
+  id v16; // [sp+Ch] [bp-108h]
+  id v17; // [sp+2Ch] [bp-E8h]
+  int v18; // [sp+30h] [bp-E4h]
+  id obj; // [sp+34h] [bp-E0h]
+  int v20; // [sp+38h] [bp-DCh]
+  _BYTE v21[64]; // [sp+3Ch] [bp-D8h] BYREF
+  _BYTE v22[64]; // [sp+7Ch] [bp-98h] BYREF
+  int v23; // [sp+BCh] [bp-58h] BYREF
+  int v24; // [sp+C0h] [bp-54h]
+  _DWORD *v25; // [sp+C4h] [bp-50h]
+  int v26; // [sp+C8h] [bp-4Ch]
+  int v27; // [sp+CCh] [bp-48h]
+  int v28; // [sp+D0h] [bp-44h]
+  int v29; // [sp+D4h] [bp-40h]
+  int v30; // [sp+D8h] [bp-3Ch]
+  int v31; // [sp+DCh] [bp-38h] BYREF
+  int v32; // [sp+E0h] [bp-34h]
+  _DWORD *v33; // [sp+E4h] [bp-30h]
+  int v34; // [sp+E8h] [bp-2Ch]
+  int v35; // [sp+ECh] [bp-28h]
+  int v36; // [sp+F0h] [bp-24h]
+  int v37; // [sp+F4h] [bp-20h]
+  int v38; // [sp+F8h] [bp-1Ch]
+
+  -[ChainedRequestManager setBusy:](self, "setBusy:", 1);
+  ++*(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_nIsIteratingOnCRs);
+  v31 = 0;
+  v32 = 0;
+  v33 = 0;
+  v34 = 0;
+  v35 = 0;
+  v36 = 0;
+  v37 = 0;
+  v38 = 0;
+  v16 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests);
+  v2 = objc_msgSend(v16, "countByEnumeratingWithState:objects:count:", &v31, v22, 16);
+  if ( v2 )
+  {
+    v3 = v33;
+    v17 = v2;
+    v18 = *v33;
+    while ( 1 )
+    {
+      v20 = 0;
+      while ( 1 )
+      {
+        if ( *v3 != v18 )
+          objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests));
+        v4 = *(void **)(v32 + 4 * v20);
+        if ( objc_msgSend(v4, "isWaitingToSendNextRequest") )
+        {
+          objc_msgSend(v4, "sendNextRequest");
+          v5 = objc_msgSend(v4, "getSubRequestIds");
+          v23 = 0;
+          v24 = 0;
+          v25 = 0;
+          v26 = 0;
+          v27 = 0;
+          v28 = 0;
+          v29 = 0;
+          v30 = 0;
+          obj = v5;
+          v6 = objc_msgSend(v5, "countByEnumeratingWithState:objects:count:", &v23, v21, 16);
+          if ( v6 )
+          {
+            v7 = v25;
+            v8 = v6;
+            v9 = *v25;
+            while ( 1 )
+            {
+              v10 = 0;
+              while ( 1 )
+              {
+                if ( *v7 != v9 )
+                  objc_enumerationMutation(obj);
+                v11 = *(void **)(v24 + 4 * v10++);
+                v12 = objc_msgSend(v4, "getOriginalRequestId");
+                v13 = objc_msgSend(v11, "intValue");
+                -[ChainedRequestManager addParentChildRequestIdMappingWithParentId:childId:](
+                  self,
+                  "addParentChildRequestIdMappingWithParentId:childId:",
+                  v12,
+                  v13);
+                if ( (unsigned int)v8 <= v10 )
+                  break;
+                v7 = v25;
+              }
+              v8 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v23, v21, 16);
+              if ( !v8 )
+                break;
+              v7 = v25;
+            }
+          }
+        }
+        if ( (unsigned int)v17 <= ++v20 )
+          break;
+        v3 = v33;
+      }
+      v17 = objc_msgSend(v16, "countByEnumeratingWithState:objects:count:", &v31, v22, 16);
+      if ( !v17 )
+        break;
+      v3 = v33;
+    }
+  }
+  --*(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_nIsIteratingOnCRs);
+  -[ChainedRequestManager checkNewCRsToAdd](self, "checkNewCRsToAdd");
+  -[ChainedRequestManager checkDelayTimerCreation](self, "checkDelayTimerCreation");
+  -[ChainedRequestManager setBusy:](self, "setBusy:", 0);
+}
+
+------------------------------
+
+8790. -[ChainedRequestManager handleNotificationEvent:data:]  (Address: 0x35c16c)
+伪c代码:
+void __cdecl -[ChainedRequestManager handleNotificationEvent:data:](
+        ChainedRequestManager *self,
+        SEL a2,
+        int a3,
+        void *a4)
+{
+  id v5; // r0
+  _DWORD *v6; // r3
+  id v7; // r6
+  int v8; // r10
+  int v9; // r5
+  void *v10; // r4
+  id v12; // [sp+Ch] [bp-84h]
+  _BYTE v13[64]; // [sp+18h] [bp-78h] BYREF
+  int v14; // [sp+58h] [bp-38h] BYREF
+  int v15; // [sp+5Ch] [bp-34h]
+  _DWORD *v16; // [sp+60h] [bp-30h]
+  int v17; // [sp+64h] [bp-2Ch]
+  int v18; // [sp+68h] [bp-28h]
+  int v19; // [sp+6Ch] [bp-24h]
+  int v20; // [sp+70h] [bp-20h]
+  int v21; // [sp+74h] [bp-1Ch]
+
+  -[ChainedRequestManager setBusy:](self, "setBusy:", 1, a4);
+  v14 = 0;
+  v15 = 0;
+  v16 = 0;
+  v17 = 0;
+  v18 = 0;
+  v19 = 0;
+  v20 = 0;
+  v21 = 0;
+  v12 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests);
+  v5 = objc_msgSend(v12, "countByEnumeratingWithState:objects:count:", &v14, v13, 16);
+  if ( v5 )
+  {
+    v6 = v16;
+    v7 = v5;
+    v8 = *v16;
+    while ( 1 )
+    {
+      v9 = 0;
+      while ( 1 )
+      {
+        if ( *v6 != v8 )
+          objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests));
+        v10 = *(void **)(v15 + 4 * v9);
+        if ( objc_msgSend(v10, "isWaitingForNotificationEvent:", a3) )
+          objc_msgSend(v10, "handleNotificationEvent:", a3);
+        if ( (unsigned int)v7 <= ++v9 )
+          break;
+        v6 = v16;
+      }
+      v7 = objc_msgSend(v12, "countByEnumeratingWithState:objects:count:", &v14, v13, 16);
+      if ( !v7 )
+        break;
+      v6 = v16;
+    }
+  }
+  -[ChainedRequestManager checkDelayTimerCreation](self, "checkDelayTimerCreation");
+  -[ChainedRequestManager setBusy:](self, "setBusy:", 0);
+}
+
+------------------------------
+
+8791. -[ChainedRequestManager handleResponseFromRequestId:event:data:]  (Address: 0x35c268)
+伪c代码:
+void __cdecl -[ChainedRequestManager handleResponseFromRequestId:event:data:](
+        ChainedRequestManager *self,
+        SEL a2,
+        int a3,
+        int a4,
+        void *a5)
+{
+  id v7; // r0
+  _DWORD *v8; // r3
+  id v9; // r8
+  int v10; // r5
+  void *v11; // r4
+  id v12; // r0
+  id v14; // [sp+Ch] [bp-90h]
+  int v15; // [sp+20h] [bp-7Ch]
+  _BYTE v16[64]; // [sp+24h] [bp-78h] BYREF
+  int v17; // [sp+64h] [bp-38h] BYREF
+  int v18; // [sp+68h] [bp-34h]
+  _DWORD *v19; // [sp+6Ch] [bp-30h]
+  int v20; // [sp+70h] [bp-2Ch]
+  int v21; // [sp+74h] [bp-28h]
+  int v22; // [sp+78h] [bp-24h]
+  int v23; // [sp+7Ch] [bp-20h]
+  int v24; // [sp+80h] [bp-1Ch]
+
+  -[ChainedRequestManager setBusy:](self, "setBusy:", 1);
+  ++*(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_nIsIteratingOnCRs);
+  v17 = 0;
+  v18 = 0;
+  v19 = 0;
+  v20 = 0;
+  v21 = 0;
+  v22 = 0;
+  v23 = 0;
+  v24 = 0;
+  v14 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests);
+  v7 = objc_msgSend(v14, "countByEnumeratingWithState:objects:count:", &v17, v16, 16);
+  if ( v7 )
+  {
+    v8 = v19;
+    v9 = v7;
+    v15 = *v19;
+    while ( 1 )
+    {
+      v10 = 0;
+      while ( 1 )
+      {
+        if ( *v8 != v15 )
+          objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests));
+        v11 = *(void **)(v18 + 4 * v10);
+        if ( objc_msgSend(v11, "isWaitingForResponseFromRequestId:event:", a3, a4) )
+        {
+          objc_msgSend(v11, "handleResponseFromRequestId:event:data:", a3, a4, a5);
+          v12 = objc_msgSend(v11, "getOriginalRequestId");
+          -[ChainedRequestManager removeParentChildRequestIdMappingWithChildId:parentId:](
+            self,
+            "removeParentChildRequestIdMappingWithChildId:parentId:",
+            a3,
+            v12);
+        }
+        if ( (unsigned int)v9 <= ++v10 )
+          break;
+        v8 = v19;
+      }
+      v9 = objc_msgSend(v14, "countByEnumeratingWithState:objects:count:", &v17, v16, 16);
+      if ( !v9 )
+        break;
+      v8 = v19;
+    }
+  }
+  --*(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_nIsIteratingOnCRs);
+  -[ChainedRequestManager checkNewCRsToAdd](self, "checkNewCRsToAdd");
+  -[ChainedRequestManager checkDelayTimerCreation](self, "checkDelayTimerCreation");
+  -[ChainedRequestManager setBusy:](self, "setBusy:", 0);
+}
+
+------------------------------
+
+8792. -[ChainedRequestManager handleResponseFromRequestId:state:data:]  (Address: 0x35c3d4)
+伪c代码:
+void __cdecl -[ChainedRequestManager handleResponseFromRequestId:state:data:](
+        ChainedRequestManager *self,
+        SEL a2,
+        int a3,
+        int a4,
+        void *a5)
+{
+  id v7; // r0
+  _DWORD *v8; // r3
+  id v9; // r8
+  int v10; // r5
+  void *v11; // r4
+  id v12; // r0
+  id v14; // [sp+Ch] [bp-90h]
+  int v15; // [sp+20h] [bp-7Ch]
+  _BYTE v16[64]; // [sp+24h] [bp-78h] BYREF
+  int v17; // [sp+64h] [bp-38h] BYREF
+  int v18; // [sp+68h] [bp-34h]
+  _DWORD *v19; // [sp+6Ch] [bp-30h]
+  int v20; // [sp+70h] [bp-2Ch]
+  int v21; // [sp+74h] [bp-28h]
+  int v22; // [sp+78h] [bp-24h]
+  int v23; // [sp+7Ch] [bp-20h]
+  int v24; // [sp+80h] [bp-1Ch]
+
+  -[ChainedRequestManager setBusy:](self, "setBusy:", 1);
+  ++*(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_nIsIteratingOnCRs);
+  v17 = 0;
+  v18 = 0;
+  v19 = 0;
+  v20 = 0;
+  v21 = 0;
+  v22 = 0;
+  v23 = 0;
+  v24 = 0;
+  v14 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests);
+  v7 = objc_msgSend(v14, "countByEnumeratingWithState:objects:count:", &v17, v16, 16);
+  if ( v7 )
+  {
+    v8 = v19;
+    v9 = v7;
+    v15 = *v19;
+    while ( 1 )
+    {
+      v10 = 0;
+      while ( 1 )
+      {
+        if ( *v8 != v15 )
+          objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests));
+        v11 = *(void **)(v18 + 4 * v10);
+        if ( objc_msgSend(v11, "isWaitingForResponseFromRequestId:state:", a3, a4) )
+        {
+          objc_msgSend(v11, "handleResponseFromRequestId:state:data:", a3, a4, a5);
+          v12 = objc_msgSend(v11, "getOriginalRequestId");
+          -[ChainedRequestManager removeParentChildRequestIdMappingWithChildId:parentId:](
+            self,
+            "removeParentChildRequestIdMappingWithChildId:parentId:",
+            a3,
+            v12);
+        }
+        if ( (unsigned int)v9 <= ++v10 )
+          break;
+        v8 = v19;
+      }
+      v9 = objc_msgSend(v14, "countByEnumeratingWithState:objects:count:", &v17, v16, 16);
+      if ( !v9 )
+        break;
+      v8 = v19;
+    }
+  }
+  --*(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_nIsIteratingOnCRs);
+  -[ChainedRequestManager checkNewCRsToAdd](self, "checkNewCRsToAdd");
+  -[ChainedRequestManager checkDelayTimerCreation](self, "checkDelayTimerCreation");
+  -[ChainedRequestManager setBusy:](self, "setBusy:", 0);
+}
+
+------------------------------
+
+8793. -[ChainedRequestManager isChainedRequestWaitingforNotificationEvent:]  (Address: 0x35c540)
+伪c代码:
+bool __cdecl -[ChainedRequestManager isChainedRequestWaitingforNotificationEvent:](
+        ChainedRequestManager *self,
+        SEL a2,
+        int a3)
+{
+  id v5; // r0
+  _DWORD *v6; // r3
+  id v7; // r5
+  int v8; // r8
+  int v9; // r4
+  id v11; // [sp+4h] [bp-80h]
+  _BYTE v12[64]; // [sp+Ch] [bp-78h] BYREF
+  int v13; // [sp+4Ch] [bp-38h] BYREF
+  int v14; // [sp+50h] [bp-34h]
+  _DWORD *v15; // [sp+54h] [bp-30h]
+  int v16; // [sp+58h] [bp-2Ch]
+  int v17; // [sp+5Ch] [bp-28h]
+  int v18; // [sp+60h] [bp-24h]
+  int v19; // [sp+64h] [bp-20h]
+  int v20; // [sp+68h] [bp-1Ch]
+
+  v13 = 0;
+  v14 = 0;
+  v15 = 0;
+  v16 = 0;
+  v17 = 0;
+  v18 = 0;
+  v19 = 0;
+  v20 = 0;
+  v11 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests);
+  v5 = objc_msgSend(v11, "countByEnumeratingWithState:objects:count:", &v13, v12, 16);
+  if ( v5 )
+  {
+    v6 = v15;
+    v7 = v5;
+    v8 = *v15;
+    while ( 2 )
+    {
+      v9 = 0;
+      while ( 1 )
+      {
+        if ( *v6 != v8 )
+          objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests));
+        if ( objc_msgSend(*(id *)(v14 + 4 * v9), "isWaitingForNotificationEvent:", a3) )
+          return 1;
+        if ( (unsigned int)v7 <= ++v9 )
+          break;
+        v6 = v15;
+      }
+      v7 = objc_msgSend(v11, "countByEnumeratingWithState:objects:count:", &v13, v12, 16);
+      if ( v7 )
+      {
+        v6 = v15;
+        continue;
+      }
+      break;
+    }
+  }
+  return 0;
+}
+
+------------------------------
+
+8794. -[ChainedRequestManager isChainedRequestWaitingforResponseFromRequestId:event:]  (Address: 0x35c5fc)
+伪c代码:
+bool __cdecl -[ChainedRequestManager isChainedRequestWaitingforResponseFromRequestId:event:](
+        ChainedRequestManager *self,
+        SEL a2,
+        int a3,
+        int a4)
+{
+  id v6; // r0
+  _DWORD *v7; // r3
+  id v8; // r5
+  int v9; // r8
+  int v10; // r4
+  id v13; // [sp+8h] [bp-80h]
+  _BYTE v14[64]; // [sp+10h] [bp-78h] BYREF
+  int v15; // [sp+50h] [bp-38h] BYREF
+  int v16; // [sp+54h] [bp-34h]
+  _DWORD *v17; // [sp+58h] [bp-30h]
+  int v18; // [sp+5Ch] [bp-2Ch]
+  int v19; // [sp+60h] [bp-28h]
+  int v20; // [sp+64h] [bp-24h]
+  int v21; // [sp+68h] [bp-20h]
+  int v22; // [sp+6Ch] [bp-1Ch]
+
+  v15 = 0;
+  v16 = 0;
+  v17 = 0;
+  v18 = 0;
+  v19 = 0;
+  v20 = 0;
+  v21 = 0;
+  v22 = 0;
+  v13 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests);
+  v6 = objc_msgSend(v13, "countByEnumeratingWithState:objects:count:", &v15, v14, 16);
+  if ( v6 )
+  {
+    v7 = v17;
+    v8 = v6;
+    v9 = *v17;
+    while ( 2 )
+    {
+      v10 = 0;
+      while ( 1 )
+      {
+        if ( *v7 != v9 )
+          objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests));
+        if ( objc_msgSend(*(id *)(v16 + 4 * v10), "isWaitingForResponseFromRequestId:event:", a3, a4) )
+          return 1;
+        if ( (unsigned int)v8 <= ++v10 )
+          break;
+        v7 = v17;
+      }
+      v8 = objc_msgSend(v13, "countByEnumeratingWithState:objects:count:", &v15, v14, 16);
+      if ( v8 )
+      {
+        v7 = v17;
+        continue;
+      }
+      break;
+    }
+  }
+  return 0;
+}
+
+------------------------------
+
+8795. -[ChainedRequestManager isChainedRequestWaitingforResponseFromRequestId:state:]  (Address: 0x35c6bc)
+伪c代码:
+bool __cdecl -[ChainedRequestManager isChainedRequestWaitingforResponseFromRequestId:state:](
+        ChainedRequestManager *self,
+        SEL a2,
+        int a3,
+        int a4)
+{
+  id v6; // r0
+  _DWORD *v7; // r3
+  id v8; // r5
+  int v9; // r8
+  int v10; // r4
+  id v13; // [sp+8h] [bp-80h]
+  _BYTE v14[64]; // [sp+10h] [bp-78h] BYREF
+  int v15; // [sp+50h] [bp-38h] BYREF
+  int v16; // [sp+54h] [bp-34h]
+  _DWORD *v17; // [sp+58h] [bp-30h]
+  int v18; // [sp+5Ch] [bp-2Ch]
+  int v19; // [sp+60h] [bp-28h]
+  int v20; // [sp+64h] [bp-24h]
+  int v21; // [sp+68h] [bp-20h]
+  int v22; // [sp+6Ch] [bp-1Ch]
+
+  v15 = 0;
+  v16 = 0;
+  v17 = 0;
+  v18 = 0;
+  v19 = 0;
+  v20 = 0;
+  v21 = 0;
+  v22 = 0;
+  v13 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests);
+  v6 = objc_msgSend(v13, "countByEnumeratingWithState:objects:count:", &v15, v14, 16);
+  if ( v6 )
+  {
+    v7 = v17;
+    v8 = v6;
+    v9 = *v17;
+    while ( 2 )
+    {
+      v10 = 0;
+      while ( 1 )
+      {
+        if ( *v7 != v9 )
+          objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests));
+        if ( objc_msgSend(*(id *)(v16 + 4 * v10), "isWaitingForResponseFromRequestId:state:", a3, a4) )
+          return 1;
+        if ( (unsigned int)v8 <= ++v10 )
+          break;
+        v7 = v17;
+      }
+      v8 = objc_msgSend(v13, "countByEnumeratingWithState:objects:count:", &v15, v14, 16);
+      if ( v8 )
+      {
+        v7 = v17;
+        continue;
+      }
+      break;
+    }
+  }
+  return 0;
+}
+
+------------------------------
+
+8796. -[ChainedRequestManager cancelChainedRequest:]  (Address: 0x35c77c)
+伪c代码:
+void __cdecl -[ChainedRequestManager cancelChainedRequest:](ChainedRequestManager *self, SEL a2, int a3)
+{
+  id v4; // r0
+  _DWORD *v5; // r3
+  id v6; // r6
+  int v7; // r10
+  int v8; // r5
+  void *v9; // r4
+  NSString *v10; // r0
+  id v12; // [sp+8h] [bp-80h]
+  _BYTE v13[64]; // [sp+10h] [bp-78h] BYREF
+  int v14; // [sp+50h] [bp-38h] BYREF
+  int v15; // [sp+54h] [bp-34h]
+  _DWORD *v16; // [sp+58h] [bp-30h]
+  int v17; // [sp+5Ch] [bp-2Ch]
+  int v18; // [sp+60h] [bp-28h]
+  int v19; // [sp+64h] [bp-24h]
+  int v20; // [sp+68h] [bp-20h]
+  int v21; // [sp+6Ch] [bp-1Ch]
+
+  v14 = 0;
+  v15 = 0;
+  v16 = 0;
+  v17 = 0;
+  v18 = 0;
+  v19 = 0;
+  v20 = 0;
+  v21 = 0;
+  v12 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests);
+  v4 = objc_msgSend(v12, "countByEnumeratingWithState:objects:count:", &v14, v13, 16);
+  if ( v4 )
+  {
+    v5 = v16;
+    v6 = v4;
+    v7 = *v16;
+    while ( 2 )
+    {
+      v8 = 0;
+      while ( 1 )
+      {
+        if ( *v5 != v7 )
+          objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_ChainedRequests));
+        v9 = *(void **)(v15 + 4 * v8);
+        if ( objc_msgSend(v9, "getOriginalRequestId") == (id)a3 )
+        {
+          if ( !objc_msgSend(v9, "cancel") )
+          {
+            v10 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), a3);
+            objc_msgSend(
+              *(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequestManager_m_CancelledChainedRequests),
+              "setObject:forKey:",
+              v10,
+              v10);
+          }
+          goto LABEL_13;
+        }
+        if ( (unsigned int)v6 <= ++v8 )
+          break;
+        v5 = v16;
+      }
+      v6 = objc_msgSend(v12, "countByEnumeratingWithState:objects:count:", &v14, v13, 16);
+      if ( v6 )
+      {
+        v5 = v16;
+        continue;
+      }
+      break;
+    }
+  }
+LABEL_13:
+  -[ChainedRequestManager checkDelayTimerCreation](self, "checkDelayTimerCreation");
+}
+
+------------------------------
+

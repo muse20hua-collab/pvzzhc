@@ -1,0 +1,60 @@
+
+2536. __ZN14LawnEditWidget7KeyCharEw  (Address: 0x113ca8)
+伪c代码:
+int __fastcall LawnEditWidget::KeyChar(int a1, unsigned int a2)
+{
+  __darwin_ct_rune_t v2; // r4
+  __uint32_t v4; // r1
+  __darwin_ct_rune_t v5; // r0
+
+  v2 = a2;
+  if ( *(_BYTE *)(a1 + 212) )
+  {
+    if ( a2 > 0x7F )
+      v4 = __maskrune(a2, 0x100u) != 0;
+    else
+      v4 = (_DefaultRuneLocale.__runetype[a2] >> 8) & 1;
+    if ( v4 )
+    {
+      v5 = __toupper(v2);
+      *(_BYTE *)(a1 + 212) = 0;
+      v2 = v5;
+    }
+  }
+  return Sexy::Widget::KeyChar(a1, v2);
+}
+
+
+2537. __ZN14LawnEditWidget7KeyDownEN4Sexy7KeyCodeE  (Address: 0x113d2c)
+伪c代码:
+int __fastcall LawnEditWidget::KeyDown(int a1, int a2)
+{
+  int result; // r0
+
+  result = Sexy::Widget::KeyDown();
+  if ( a2 == 27 )
+    return (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(a1 + 208) + 220))(*(_DWORD *)(a1 + 208), 27);
+  return result;
+}
+
+
+2549. __ZN14LawnEditWidgetD0Ev  (Address: 0x11489c)
+伪c代码:
+void __fastcall LawnEditWidget::~LawnEditWidget(LawnEditWidget *this)
+{
+  *(_DWORD *)this = off_53F7E8;
+  *((_DWORD *)this + 38) = &off_53F964;
+  Sexy::EditWidget::~EditWidget(this);
+  operator delete(this);
+}
+
+
+2550. __ZN14LawnEditWidgetD1Ev  (Address: 0x1148d4)
+伪c代码:
+void __fastcall LawnEditWidget::~LawnEditWidget(LawnEditWidget *this)
+{
+  *(_DWORD *)this = off_53F7E8;
+  *((_DWORD *)this + 38) = &off_53F964;
+  Sexy::EditWidget::~EditWidget(this);
+}
+

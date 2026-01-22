@@ -1,0 +1,276 @@
+
+1525. __ZN6TodLib9DataArrayI10ProjectileE14DataArrayAllocEv  (Address: 0x973d8)
+伪c代码:
+int __fastcall TodLib::DataArray<Projectile>::DataArrayAlloc(int *a1)
+{
+  int v1; // r0
+  int v2; // r4
+  int v3; // r8
+  int v4; // r6
+  int v5; // r0
+  void *v6; // r0
+  GameObject *v7; // r0
+  int v9; // [sp+4h] [bp-9Ch]
+  int v11; // [sp+Ch] [bp-94h]
+
+  v9 = a1[3];
+  v11 = a1[1];
+  if ( v9 == v11 )
+  {
+    v1 = v11 + 1;
+    a1[1] = v11 + 1;
+    v2 = *a1;
+  }
+  else
+  {
+    v11 = a1[3];
+    v2 = *a1;
+    v1 = *(_DWORD *)(*a1 + 8 * v9 + 4);
+  }
+  v3 = 0;
+  a1[3] = v1;
+  v4 = v2 + 8 * v11;
+  *(_DWORD *)(v4 + 4) = v11 | (a1[5] << 16);
+  v5 = a1[5] + 1;
+  if ( a1[5] == 0xFFFF )
+    v5 = 1;
+  a1[5] = v5;
+  ++a1[4];
+  v6 = malloc(0xA0u);
+  *(_DWORD *)(v2 + 8 * v11) = v6;
+  memset(v6, 0, 0xA0u);
+  v7 = *(GameObject **)(v2 + 8 * v11);
+  if ( v7 )
+  {
+    GameObject::GameObject(v7);
+    v3 = *(_DWORD *)(v2 + 8 * v11);
+  }
+  *(_DWORD *)(v3 + 156) = v4;
+  return *(_DWORD *)(v2 + 8 * v11);
+}
+
+
+1526. __ZN6TodLib9DataArrayI5PlantE14DataArrayAllocEv  (Address: 0x97560)
+伪c代码:
+int __fastcall TodLib::DataArray<Plant>::DataArrayAlloc(int *a1)
+{
+  int v1; // r0
+  int v2; // r4
+  int v3; // r8
+  int v4; // r6
+  int v5; // r0
+  void *v6; // r0
+  GameObject *v7; // r5
+  int v9; // [sp+4h] [bp-9Ch]
+  int v11; // [sp+Ch] [bp-94h]
+
+  v9 = a1[3];
+  v11 = a1[1];
+  if ( v9 == v11 )
+  {
+    v1 = v11 + 1;
+    a1[1] = v11 + 1;
+    v2 = *a1;
+  }
+  else
+  {
+    v11 = a1[3];
+    v2 = *a1;
+    v1 = *(_DWORD *)(*a1 + 8 * v9 + 4);
+  }
+  v3 = 0;
+  a1[3] = v1;
+  v4 = v2 + 8 * v11;
+  *(_DWORD *)(v4 + 4) = v11 | (a1[5] << 16);
+  v5 = a1[5] + 1;
+  if ( a1[5] == 0xFFFF )
+    v5 = 1;
+  a1[5] = v5;
+  ++a1[4];
+  v6 = malloc(0x164u);
+  *(_DWORD *)(v2 + 8 * v11) = v6;
+  memset(v6, 0, 0x164u);
+  v7 = *(GameObject **)(v2 + 8 * v11);
+  if ( v7 )
+  {
+    GameObject::GameObject(v7);
+    *((_DWORD *)v7 + 27) = 0;
+    *((_DWORD *)v7 + 28) = 0;
+    *((_DWORD *)v7 + 29) = 0;
+    *((_DWORD *)v7 + 30) = 0;
+    *((_DWORD *)v7 + 31) = 0;
+    *((_DWORD *)v7 + 32) = 0;
+    *((_DWORD *)v7 + 33) = 0;
+    *((_DWORD *)v7 + 34) = 0;
+    v3 = *(_DWORD *)(v2 + 8 * v11);
+  }
+  *(_DWORD *)(v3 + 352) = v4;
+  return *(_DWORD *)(v2 + 8 * v11);
+}
+
+
+1527. __ZN6TodLib9DataArrayI4CoinE14DataArrayAllocEv  (Address: 0x97710)
+伪c代码:
+int __fastcall TodLib::DataArray<Coin>::DataArrayAlloc(int *a1)
+{
+  int v1; // r0
+  int v2; // r4
+  int v3; // r8
+  int v4; // r6
+  int v5; // r0
+  void *v6; // r0
+  GameObject *v7; // r5
+  int v9; // [sp+4h] [bp-9Ch]
+  int v11; // [sp+Ch] [bp-94h]
+
+  v9 = a1[3];
+  v11 = a1[1];
+  if ( v9 == v11 )
+  {
+    v1 = v11 + 1;
+    a1[1] = v11 + 1;
+    v2 = *a1;
+  }
+  else
+  {
+    v11 = a1[3];
+    v2 = *a1;
+    v1 = *(_DWORD *)(*a1 + 8 * v9 + 4);
+  }
+  v3 = 0;
+  a1[3] = v1;
+  v4 = v2 + 8 * v11;
+  *(_DWORD *)(v4 + 4) = v11 | (a1[5] << 16);
+  v5 = a1[5] + 1;
+  if ( a1[5] == 0xFFFF )
+    v5 = 1;
+  a1[5] = v5;
+  ++a1[4];
+  v6 = malloc(0xE0u);
+  *(_DWORD *)(v2 + 8 * v11) = v6;
+  memset(v6, 0, 0xE0u);
+  v7 = *(GameObject **)(v2 + 8 * v11);
+  if ( v7 )
+  {
+    GameObject::GameObject(v7);
+    *((_BYTE *)v7 + 212) = 0;
+    v3 = *(_DWORD *)(v2 + 8 * v11);
+  }
+  *(_DWORD *)(v3 + 220) = v4;
+  return *(_DWORD *)(v2 + 8 * v11);
+}
+
+
+2055. __ZN10GameObjectC2Ev  (Address: 0xdbd04)
+伪c代码:
+void __fastcall GameObject::GameObject(GameObject *this)
+{
+  __int64 v1; // r4
+  int v2; // r1
+
+  HIDWORD(v1) = &loc_61A80;
+  LODWORD(v1) = -1;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = 0;
+  *((_BYTE *)this + 24) = 1;
+  *(_QWORD *)((char *)this + 28) = v1;
+  v2 = Sexy::gSexyAppBase;
+  *(_DWORD *)this = Sexy::gSexyAppBase;
+  *((_DWORD *)this + 1) = *(_DWORD *)(v2 + 1828);
+  *((_BYTE *)this + 44) = 1;
+}
+
+
+2056. __ZN10GameObject7EndDrawEPN4Sexy8GraphicsE  (Address: 0xdbd5c)
+伪c代码:
+int __fastcall GameObject::EndDraw(int a1, int a2)
+{
+  int result; // r0
+
+  *(_DWORD *)(a2 + 8) = *(_DWORD *)(a1 + 36);
+  result = *(_DWORD *)(a1 + 40);
+  *(_DWORD *)(a2 + 12) = result;
+  return result;
+}
+
+
+2083. __ZN10GameObject23MakeParentGraphicsFrameEPN4Sexy8GraphicsE  (Address: 0xdc11c)
+伪c代码:
+__int32 __fastcall GameObject::MakeParentGraphicsFrame(Sexy **this, Sexy::Graphics *a2)
+{
+  int32x2_t v2; // d0
+  float32x2_t v3; // d8
+  int32x2_t v6; // d0
+  int v7; // r1
+  __int32 result; // r0
+
+  v3.i32[0] = *((_DWORD *)a2 + 2);
+  v2.i32[0] = Sexy::Scale(this[2], (int)a2);
+  v6 = (int32x2_t)vsub_f32(v3, vcvt_f32_s32(v2));
+  *((_DWORD *)a2 + 2) = v6.i32[0];
+  v3.i32[0] = *((_DWORD *)a2 + 3);
+  result = Sexy::Scale(this[3], v7);
+  v6.i32[0] = result;
+  *((_DWORD *)a2 + 3) = vsub_f32(v3, vcvt_f32_s32(v6)).u32[0];
+  return result;
+}
+
+
+2084. __ZN10GameObject9BeginDrawEPN4Sexy8GraphicsE  (Address: 0xdc178)
+伪c代码:
+int __fastcall GameObject::BeginDraw(GameObject *this, Sexy::Graphics *a2)
+{
+  int32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d8
+  int v5; // r2
+  float32x2_t v8; // d0
+  int32x2_t v9; // d0
+  float32x2_t v10; // d0
+  float v11; // r1
+  unsigned __int32 v12; // s0
+  int32x2_t v13; // d0
+
+  v5 = 0;
+  if ( *((_BYTE *)this + 24) )
+  {
+    *((_DWORD *)this + 9) = *((_DWORD *)a2 + 2);
+    *((_DWORD *)this + 10) = *((_DWORD *)a2 + 3);
+    v2.i32[0] = *((_DWORD *)this + 2);
+    v8 = vcvt_f32_s32(v2);
+    v4.i32[0] = *((_DWORD *)a2 + 2);
+    if ( *((_BYTE *)this + 44) )
+    {
+      v8.i32[0] = Sexy::Scale((Sexy *)v8.i32[0], *(float *)&a2);
+      v9 = (int32x2_t)vadd_f32(v4, v8);
+      *((_DWORD *)a2 + 2) = v9.i32[0];
+      v9.i32[0] = *((_DWORD *)this + 3);
+      v10 = vcvt_f32_s32(v9);
+      v4.i32[0] = *((_DWORD *)a2 + 3);
+      v10.i32[0] = Sexy::Scale((Sexy *)v10.i32[0], v11);
+      v12 = vadd_f32(v4, v10).u32[0];
+    }
+    else
+    {
+      v13 = (int32x2_t)vadd_f32(v4, v8);
+      *((_DWORD *)a2 + 2) = v13.i32[0];
+      v13.i32[0] = *((_DWORD *)this + 3);
+      v3.i32[0] = *((_DWORD *)a2 + 3);
+      v12 = vadd_f32(v3, vcvt_f32_s32(v13)).u32[0];
+    }
+    v5 = 1;
+    *((_DWORD *)a2 + 3) = v12;
+  }
+  return v5;
+}
+
+
+2085. __GLOBAL__I__ZN10GameObjectC2Ev  (Address: 0xdc230)
+伪c代码:
+int __fastcall `global constructor keyed to'GameObject::GameObject(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

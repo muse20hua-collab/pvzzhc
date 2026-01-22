@@ -1,0 +1,540 @@
+
+7469. __ZN4Sexy16PopAnimModParser5ErrorERKSs  (Address: 0x2ecce0)
+伪c代码:
+int Sexy::PopAnimModParser::Error()
+{
+  return 0;
+}
+
+
+7477. __ZN4Sexy16PopAnimModParser13HandleCommandERKNS_15ListDataElementE  (Address: 0x2ecff4)
+伪c代码:
+int __fastcall Sexy::PopAnimModParser::HandleCommand(Sexy::PopAnimModParser *this, const Sexy::ListDataElement *a2)
+{
+  unsigned __int8 v3; // r5
+  int (__fastcall *v4)(Sexy::PopAnimModParser *, _BYTE *); // r4
+  _BYTE *v5; // r0
+  int v6; // r1
+  void (__fastcall *v7)(Sexy::PopAnimModParser *, _BYTE *); // r4
+  int v8; // r4
+  int v9; // r1
+  int (__fastcall *v10)(Sexy::PopAnimModParser *, _BYTE *); // r4
+  int v11; // r1
+  void (__fastcall *v12)(Sexy::PopAnimModParser *, _BYTE *); // r4
+  int v13; // r1
+  void (__fastcall *v14)(Sexy::PopAnimModParser *, _BYTE *); // r4
+  int v15; // r4
+  void (__fastcall *v16)(int, _BYTE *, _BYTE *); // r5
+  int v17; // r1
+  int (__fastcall *v18)(Sexy::PopAnimModParser *, _BYTE *); // r5
+  int v19; // r1
+  void (__fastcall *v20)(Sexy::PopAnimModParser *, _BYTE *); // r4
+  int v21; // r4
+  int v22; // r11
+  int v23; // r1
+  void (__fastcall *v24)(Sexy::PopAnimModParser *, _BYTE *); // r5
+  int v25; // r1
+  int v26; // r2
+  int v27; // r3
+  int v28; // r5
+  char *v29; // r2
+  int v30; // r0
+  int v31; // r1
+  int v32; // r2
+  Sexy::SexyAppBase *v33; // r5
+  Sexy::Image *v34; // r0
+  int v35; // r11
+  Sexy::SexyAppBase *v36; // r11
+  Sexy::MemoryImage *v37; // r0
+  _DWORD *v38; // r8
+  int v39; // r4
+  int v40; // r10
+  int v41; // r6
+  int v42; // r10
+  int v43; // r6
+  const std::string *v44; // r6
+  int (__fastcall *v45)(Sexy::PopAnimModParser *, _BYTE *); // r4
+  int v46; // r1
+  void (__fastcall *v47)(Sexy::PopAnimModParser *, _BYTE *); // r5
+  int v48; // r1
+  void (__fastcall *v49)(Sexy::PopAnimModParser *, _BYTE *); // r5
+  int v50; // r5
+  __int32 v51; // r4
+  int v52; // r0
+  int v53; // r5
+  int v54; // r10
+  int i; // r11
+  const std::string *v56; // r5
+  int v57; // r5
+  int v58; // r6
+  int v59; // r4
+  int v60; // r6
+  int v61; // r10
+  int k; // r11
+  const std::string *v63; // r4
+  int v64; // r4
+  int v65; // r8
+  __int64 v66; // r0
+  void (__fastcall *v67)(Sexy::PopAnimModParser *, _BYTE *); // r5
+  int v69; // [sp+8h] [bp-238h]
+  int v70; // [sp+10h] [bp-230h]
+  int v71; // [sp+14h] [bp-22Ch]
+  int v72; // [sp+14h] [bp-22Ch]
+  int j; // [sp+14h] [bp-22Ch]
+  int v74; // [sp+18h] [bp-228h]
+  int v75; // [sp+18h] [bp-228h]
+  int v77; // [sp+1Ch] [bp-224h]
+  int v78; // [sp+1Ch] [bp-224h]
+  int v80; // [sp+24h] [bp-21Ch]
+  int v81; // [sp+24h] [bp-21Ch]
+  int v82; // [sp+24h] [bp-21Ch]
+  _BYTE v83[8]; // [sp+28h] [bp-218h] BYREF
+  _BYTE v84[4]; // [sp+30h] [bp-210h] BYREF
+  int v85; // [sp+34h] [bp-20Ch] BYREF
+  _DWORD v86[4]; // [sp+38h] [bp-208h] BYREF
+  _BYTE v87[4]; // [sp+48h] [bp-1F8h] BYREF
+  int v88; // [sp+4Ch] [bp-1F4h]
+  int v89; // [sp+50h] [bp-1F0h]
+  _BYTE v90[8]; // [sp+58h] [bp-1E8h] BYREF
+  _BYTE v91[8]; // [sp+60h] [bp-1E0h] BYREF
+  _BYTE v92[8]; // [sp+68h] [bp-1D8h] BYREF
+  _BYTE v93[8]; // [sp+70h] [bp-1D0h] BYREF
+  _BYTE v94[8]; // [sp+78h] [bp-1C8h] BYREF
+  _BYTE v95[8]; // [sp+80h] [bp-1C0h] BYREF
+  _BYTE v96[8]; // [sp+88h] [bp-1B8h] BYREF
+  _BYTE v97[8]; // [sp+90h] [bp-1B0h] BYREF
+  _BYTE v98[8]; // [sp+98h] [bp-1A8h] BYREF
+  _BYTE v99[8]; // [sp+A0h] [bp-1A0h] BYREF
+  _BYTE v100[8]; // [sp+A8h] [bp-198h] BYREF
+  _BYTE v101[8]; // [sp+B0h] [bp-190h] BYREF
+  _BYTE v102[8]; // [sp+B8h] [bp-188h] BYREF
+  _BYTE v103[8]; // [sp+C0h] [bp-180h] BYREF
+  _BYTE v104[8]; // [sp+C8h] [bp-178h] BYREF
+  _BYTE v105[8]; // [sp+D0h] [bp-170h] BYREF
+  _BYTE v106[8]; // [sp+D8h] [bp-168h] BYREF
+  _BYTE v107[8]; // [sp+E0h] [bp-160h] BYREF
+  _BYTE v108[8]; // [sp+E8h] [bp-158h] BYREF
+  _BYTE v109[8]; // [sp+F0h] [bp-150h] BYREF
+  _BYTE v110[8]; // [sp+F8h] [bp-148h] BYREF
+  _BYTE v111[8]; // [sp+100h] [bp-140h] BYREF
+  _BYTE v112[8]; // [sp+108h] [bp-138h] BYREF
+  _BYTE v113[8]; // [sp+110h] [bp-130h] BYREF
+  int v114; // [sp+118h] [bp-128h] BYREF
+  char v115; // [sp+11Ch] [bp-124h] BYREF
+  int v116; // [sp+128h] [bp-118h] BYREF
+  char v117; // [sp+12Ch] [bp-114h] BYREF
+  _BYTE v118[8]; // [sp+138h] [bp-108h] BYREF
+  _BYTE v119[8]; // [sp+140h] [bp-100h] BYREF
+  _BYTE v120[8]; // [sp+148h] [bp-F8h] BYREF
+  _BYTE v121[8]; // [sp+150h] [bp-F0h] BYREF
+  _BYTE v122[8]; // [sp+158h] [bp-E8h] BYREF
+  _BYTE v123[8]; // [sp+160h] [bp-E0h] BYREF
+  _BYTE v124[8]; // [sp+168h] [bp-D8h] BYREF
+  _BYTE v125[8]; // [sp+170h] [bp-D0h] BYREF
+  _BYTE v126[8]; // [sp+178h] [bp-C8h] BYREF
+  _BYTE v127[8]; // [sp+180h] [bp-C0h] BYREF
+  _BYTE v128[8]; // [sp+188h] [bp-B8h] BYREF
+  _BYTE v129[8]; // [sp+190h] [bp-B0h] BYREF
+  _BYTE v130[8]; // [sp+198h] [bp-A8h] BYREF
+  _BYTE v131[8]; // [sp+1A0h] [bp-A0h] BYREF
+  _BYTE v132[4]; // [sp+1A8h] [bp-98h] BYREF
+  int **v133; // [sp+1ACh] [bp-94h]
+
+  std::wstring::basic_string(v94, **((_DWORD **)a2 + 2) + 8);
+  v74 = *((_DWORD *)a2 + 3);
+  v80 = *((_DWORD *)a2 + 2);
+  if ( std::wstring::compare(v94, &unk_4E8340) )
+  {
+    if ( std::wstring::compare(v94, &unk_4E836C) )
+    {
+      if ( std::wstring::compare(v94, &unk_4E8384) && std::wstring::compare(v94, &unk_4E83A8) )
+      {
+        if ( std::wstring::compare(v94, &unk_4E83CC) )
+        {
+          v67 = *(void (__fastcall **)(Sexy::PopAnimModParser *, _BYTE *))(*(_DWORD *)this + 60);
+          std::allocator<char>::allocator(v132, v17);
+          std::string::string(v131, "Unknown Command", v132);
+          v67(this, v131);
+          std::string::~string((std::string *)v131);
+          v5 = v132;
+          v3 = 0;
+          goto LABEL_86;
+        }
+        v3 = 1;
+        if ( *((_DWORD *)this + 18) == 2 )
+        {
+          if ( (v74 - v80) >> 2 != 3 )
+          {
+            v18 = *(int (__fastcall **)(Sexy::PopAnimModParser *, _BYTE *))(*(_DWORD *)this + 60);
+            std::allocator<char>::allocator(v121, v17);
+            std::string::string(v120, "Invalid Number of Parameters", v121);
+            v3 = v18(this, v120);
+            std::string::~string((std::string *)v120);
+            v5 = v121;
+            goto LABEL_86;
+          }
+          std::wstring::basic_string(v84);
+          if ( !Sexy::DescParser::DataToString(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 4), v84) )
+          {
+            v47 = *(void (__fastcall **)(Sexy::PopAnimModParser *, _BYTE *))(*(_DWORD *)this + 60);
+            std::allocator<char>::allocator(v123, v46);
+            std::string::string(v122, "Invalid Paramater Type", v123);
+            v47(this, v122);
+            std::string::~string((std::string *)v122);
+            std::allocator<char>::~allocator(v123);
+          }
+          std::wstring::basic_string(v83);
+          if ( !Sexy::DescParser::DataToString(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), v83) )
+          {
+            v49 = *(void (__fastcall **)(Sexy::PopAnimModParser *, _BYTE *))(*(_DWORD *)this + 60);
+            std::allocator<char>::allocator(v125, v48);
+            std::string::string(v124, "Invalid Paramater Type", v125);
+            v49(this, v124);
+            std::string::~string((std::string *)v124);
+            std::allocator<char>::~allocator(v125);
+          }
+          v50 = std::wstring::find(v84, 91, 0);
+          v51 = -1;
+          if ( v50 != -1 )
+          {
+            v52 = std::wstring::c_str(v84);
+            v51 = wcstol((const __int32 *)(v52 + 4 * v50 + 4), 0, 10);
+            std::wstring::substr(v126, v84, 0, v50);
+            std::wstring::operator=(v84, v126);
+            std::wstring::~wstring(v126);
+          }
+          v72 = *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 19) + 280) + 40);
+          Sexy::ToString((std::string *)v127, (int)v84);
+          Sexy::ToString((std::string *)v128, (int)v83);
+          v53 = 0;
+          if ( v51 )
+          {
+            v82 = 20;
+            v77 = -1;
+            while ( 1 )
+            {
+              v58 = *(_DWORD *)(v72 + 4);
+              if ( (*(_DWORD *)(v72 + 8) - v58) / 28 <= ++v77 )
+                break;
+              v54 = 0;
+              for ( i = 0; ; ++i )
+              {
+                v57 = *(_DWORD *)(v58 + v82 - 4);
+                if ( (*(_DWORD *)(v58 + v82) - v57) >> 3 <= i )
+                  break;
+                v56 = (const std::string *)(v57 + v54);
+                if ( WildcardMatches(v56, (const std::string *)v127) )
+                {
+                  if ( v51 > 1 || (std::string::operator=((char *)v56 + 4, v128), v51 >= 0) )
+                  {
+                    --v51;
+                    v53 = 0;
+                    if ( !v51 )
+                      goto LABEL_68;
+                  }
+                }
+                v54 += 8;
+              }
+              v82 += 28;
+            }
+            v53 = v51;
+          }
+LABEL_68:
+          std::string::~string((std::string *)v128);
+          std::string::~string((std::string *)v127);
+          v69 = 0;
+          for ( j = 8; ; j += 64 )
+          {
+            v66 = *(_QWORD *)(*(_DWORD *)(*((_DWORD *)this + 19) + 280) + 44);
+            v70 = v66;
+            if ( (HIDWORD(v66) - (int)v66) >> 6 <= v69 )
+              break;
+            Sexy::ToString((std::string *)v129, (int)v84);
+            Sexy::ToString((std::string *)v130, (int)v83);
+            v59 = 0;
+            if ( v53 )
+            {
+              v60 = 20;
+              v78 = -1;
+              while ( 1 )
+              {
+                v65 = *(_DWORD *)(v70 + j - 4);
+                if ( (*(_DWORD *)(v70 + j) - v65) / 28 <= ++v78 )
+                  break;
+                v61 = 0;
+                for ( k = 0; ; ++k )
+                {
+                  v64 = *(_DWORD *)(v65 + v60 - 4);
+                  if ( (*(_DWORD *)(v65 + v60) - v64) >> 3 <= k )
+                    break;
+                  v63 = (const std::string *)(v64 + v61);
+                  if ( WildcardMatches(v63, (const std::string *)v129) )
+                  {
+                    if ( v53 > 1 || (std::string::operator=((char *)v63 + 4, v130), v53 >= 0) )
+                    {
+                      --v53;
+                      v59 = 0;
+                      if ( !v53 )
+                        goto LABEL_81;
+                    }
+                  }
+                  v61 += 8;
+                }
+                v60 += 28;
+              }
+              v59 = v53;
+            }
+LABEL_81:
+            std::string::~string((std::string *)v130);
+            std::string::~string((std::string *)v129);
+            ++v69;
+            v53 = v59;
+          }
+          std::wstring::~wstring(v83);
+          std::wstring::~wstring(v84);
+LABEL_84:
+          v3 = 1;
+        }
+      }
+      else
+      {
+        v3 = 1;
+        if ( *((_DWORD *)this + 18) == 2 )
+        {
+          std::wstring::basic_string(v90);
+          if ( !Sexy::DescParser::DataToString(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 4), v90) )
+          {
+            v20 = *(void (__fastcall **)(Sexy::PopAnimModParser *, _BYTE *))(*(_DWORD *)this + 60);
+            std::allocator<char>::allocator(v109, v19);
+            std::string::string(v108, "Invalid Paramater Type", v109);
+            v20(this, v108);
+            std::string::~string((std::string *)v108);
+            std::allocator<char>::~allocator(v109);
+          }
+          v75 = -1;
+          v21 = 40;
+          v133 = (int **)v87;
+          v3 = 0;
+          while ( 1 )
+          {
+            v41 = *((_DWORD *)this + 19);
+            v42 = *(_DWORD *)(v41 + 264);
+            v43 = (unsigned __int64)(818089009LL * (*(_DWORD *)(v41 + 268) - v42)) >> 32;
+            if ( (int)((v43 >> 4) + ((unsigned int)v43 >> 31)) <= ++v75 )
+              break;
+            v71 = v21 + 84;
+            v44 = (const std::string *)(v42 + v21);
+            v81 = 0;
+            v40 = -1;
+            while ( 1 )
+            {
+              v38 = (_DWORD *)((char *)v44 - 28);
+              v19 = 715827883;
+              v39 = v81;
+              if ( (*((_DWORD *)v44 - 6) - *((_DWORD *)v44 - 7)) / 12 <= ++v40 )
+                break;
+              Sexy::ToString((Sexy *)v110, v44);
+              Sexy::ToString((std::string *)v111, (int)v90);
+              v22 = WildcardMatches((const std::string *)v110, (const std::string *)v111);
+              std::string::~string((std::string *)v111);
+              std::string::~string((std::string *)v110);
+              v81 += 12;
+              if ( v22 )
+              {
+                if ( std::wstring::compare(v94, &unk_4E8384) )
+                {
+                  v85 = 0;
+                  v35 = 0;
+                  v3 = 0;
+                  if ( !Sexy::DescParser::DataToInt(this, *(Sexy::DataElement **)(*((_DWORD *)a2 + 2) + 8), &v85) )
+                    goto LABEL_47;
+                  v36 = (Sexy::SexyAppBase *)Sexy::gSexyAppBase;
+                  v37 = (Sexy::MemoryImage *)Sexy::SharedImageRef::operator Sexy::MemoryImage *(*v38 + v39);
+                  v3 = 1;
+                  Sexy::SexyAppBase::RotateImageHue(v36, v37, v85);
+                }
+                else
+                {
+                  *v133 = 0;
+                  v88 = 0;
+                  v89 = 0;
+                  if ( !Sexy::DescParser::DataToIntVector(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), v87)
+                    || (unsigned int)(((v88 - (int)*v133) >> 2) - 3) >= 2 )
+                  {
+                    v24 = *(void (__fastcall **)(Sexy::PopAnimModParser *, _BYTE *))(*(_DWORD *)this + 60);
+                    std::allocator<char>::allocator(v113, v23);
+                    std::string::string(v112, "Invalid Paramater Type", v113);
+                    v24(this, v112);
+                    std::string::~string((std::string *)v112);
+                    std::allocator<char>::~allocator(v113);
+                  }
+                  Sexy::Color::Color((Sexy::Color *)v86);
+                  v25 = **v133;
+                  v26 = (*v133)[1];
+                  v27 = (*v133)[2];
+                  if ( v88 - (_DWORD)*v133 == 12 )
+                  {
+                    Sexy::Color::Color((Sexy::Color *)&v114, v25, v26, v27);
+                    v28 = v114;
+                    v29 = &v115;
+                  }
+                  else
+                  {
+                    Sexy::Color::Color((Sexy::Color *)&v116, v25, v26, v27, (*v133)[3]);
+                    v28 = v116;
+                    v29 = &v117;
+                  }
+                  v30 = *(_DWORD *)v29;
+                  v31 = *((_DWORD *)v29 + 1);
+                  v32 = *((_DWORD *)v29 + 2);
+                  v86[1] = v30;
+                  v86[2] = v31;
+                  v86[3] = v32;
+                  v86[0] = v28;
+                  v33 = (Sexy::SexyAppBase *)Sexy::gSexyAppBase;
+                  v34 = (Sexy::Image *)Sexy::SharedImageRef::operator Sexy::Image *(*v38 + v39);
+                  Sexy::SexyAppBase::ColorizeImage(v33, v34, (const Sexy::Color *)v86);
+                  v3 = 1;
+                  if ( *v133 )
+                  {
+                    operator delete(*v133);
+                    v3 = 1;
+                  }
+                }
+              }
+            }
+            v21 = v71;
+          }
+          if ( v3 )
+          {
+            v35 = 1;
+          }
+          else
+          {
+            v45 = *(int (__fastcall **)(Sexy::PopAnimModParser *, _BYTE *))(*(_DWORD *)this + 60);
+            std::allocator<char>::allocator(v119, v19);
+            std::string::string(v118, "Unable to locate specified element", v119);
+            v3 = v45(this, v118);
+            std::string::~string((std::string *)v118);
+            v35 = 0;
+            std::allocator<char>::~allocator(v119);
+          }
+LABEL_47:
+          std::wstring::~wstring(v90);
+          if ( v35 )
+            v3 = 1;
+        }
+      }
+    }
+    else
+    {
+      v3 = 1;
+      if ( *((_DWORD *)this + 18) == 1 )
+      {
+        if ( (v74 - v80) >> 2 != 3 )
+        {
+          v10 = *(int (__fastcall **)(Sexy::PopAnimModParser *, _BYTE *))(*(_DWORD *)this + 60);
+          std::allocator<char>::allocator(v101, v9);
+          std::string::string(v100, "Invalid Number of Parameters", v101);
+          v3 = v10(this, v100);
+          std::string::~string((std::string *)v100);
+          v5 = v101;
+          goto LABEL_86;
+        }
+        std::wstring::basic_string(v92);
+        if ( !Sexy::DescParser::DataToString(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 4), v92) )
+        {
+          v12 = *(void (__fastcall **)(Sexy::PopAnimModParser *, _BYTE *))(*(_DWORD *)this + 60);
+          std::allocator<char>::allocator(v103, v11);
+          std::string::string(v102, "Invalid Paramater Type", v103);
+          v12(this, v102);
+          std::string::~string((std::string *)v102);
+          std::allocator<char>::~allocator(v103);
+        }
+        std::wstring::basic_string(v91);
+        if ( !Sexy::DescParser::DataToString(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 8), v91) )
+        {
+          v14 = *(void (__fastcall **)(Sexy::PopAnimModParser *, _BYTE *))(*(_DWORD *)this + 60);
+          std::allocator<char>::allocator(v105, v13);
+          std::string::string(v104, "Invalid Paramater Type", v105);
+          v14(this, v104);
+          std::string::~string((std::string *)v104);
+          std::allocator<char>::~allocator(v105);
+        }
+        v15 = *((_DWORD *)this + 19);
+        v16 = *(void (__fastcall **)(int, _BYTE *, _BYTE *))(*(_DWORD *)v15 + 372);
+        Sexy::ToString((std::string *)v106, (int)v92);
+        Sexy::ToString((std::string *)v107, (int)v91);
+        v16(v15, v106, v107);
+        std::string::~string((std::string *)v107);
+        std::string::~string((std::string *)v106);
+        std::wstring::~wstring(v91);
+        std::wstring::~wstring(v92);
+        goto LABEL_84;
+      }
+    }
+  }
+  else
+  {
+    v3 = 1;
+    if ( *((_DWORD *)this + 18) == 1 )
+    {
+      if ( (v74 - v80) >> 2 != 2 )
+      {
+        v4 = *(int (__fastcall **)(Sexy::PopAnimModParser *, _BYTE *))(*(_DWORD *)this + 60);
+        std::allocator<char>::allocator(v96, v74 - v80);
+        std::string::string(v95, "Invalid Number of Parameters", v96);
+        v3 = v4(this, v95);
+        std::string::~string((std::string *)v95);
+        v5 = v96;
+LABEL_86:
+        std::allocator<char>::~allocator(v5);
+        goto LABEL_87;
+      }
+      if ( !std::string::length((std::string *)(*((_DWORD *)this + 19) + 220)) )
+      {
+        std::wstring::basic_string(v93);
+        if ( !Sexy::DescParser::DataToString(this, *(_DWORD *)(*((_DWORD *)a2 + 2) + 4), v93) )
+        {
+          v7 = *(void (__fastcall **)(Sexy::PopAnimModParser *, _BYTE *))(*(_DWORD *)this + 60);
+          std::allocator<char>::allocator(v98, v6);
+          std::string::string(v97, "Invalid Paramater Type", v98);
+          v7(this, v97);
+          std::string::~string((std::string *)v97);
+          std::allocator<char>::~allocator(v98);
+        }
+        v8 = *((_DWORD *)this + 19);
+        Sexy::ToString((std::string *)v99, (int)v93);
+        std::string::operator=(v8 + 220, v99);
+        std::string::~string((std::string *)v99);
+        std::wstring::~wstring(v93);
+      }
+      goto LABEL_84;
+    }
+  }
+LABEL_87:
+  std::wstring::~wstring(v94);
+  return v3;
+}
+
+
+7516. __ZN4Sexy16PopAnimModParserD0Ev  (Address: 0x2fdd28)
+伪c代码:
+void __fastcall Sexy::PopAnimModParser::~PopAnimModParser(Sexy::PopAnimModParser *this)
+{
+  *(_DWORD *)this = off_545398;
+  std::string::~string((Sexy::PopAnimModParser *)((char *)this + 80));
+  Sexy::DescParser::~DescParser(this);
+  operator delete(this);
+}
+
+
+7517. __ZN4Sexy16PopAnimModParserD1Ev  (Address: 0x2fde54)
+伪c代码:
+void __fastcall Sexy::PopAnimModParser::~PopAnimModParser(Sexy::PopAnimModParser *this)
+{
+  *(_DWORD *)this = off_545398;
+  std::string::~string((Sexy::PopAnimModParser *)((char *)this + 80));
+  Sexy::DescParser::~DescParser(this);
+}
+

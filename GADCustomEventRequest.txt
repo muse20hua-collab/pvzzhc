@@ -1,0 +1,149 @@
+6125. -[GADCustomEventRequest dealloc]  (Address: 0x263a10)
+伪c代码:
+void __cdecl -[GADCustomEventRequest dealloc](GADCustomEventRequest *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621654](self->userBirthday_, "release");
+  MEMORY[0x621264](self->userLocationDescription_, "release");
+  MEMORY[0x6218A4](self->userKeywords_, "release");
+  MEMORY[0x621460](self->additionalParameters_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADCustomEventRequest;
+  -[GADCustomEventRequest dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+6126. -[GADCustomEventRequest userGender]  (Address: 0x263a9c)
+伪c代码:
+int __cdecl -[GADCustomEventRequest userGender](GADCustomEventRequest *self, SEL a2)
+{
+  return self->userGender_;
+}
+
+------------------------------
+
+6127. -[GADCustomEventRequest userBirthday]  (Address: 0x263aac)
+伪c代码:
+NSDate *__cdecl -[GADCustomEventRequest userBirthday](GADCustomEventRequest *self, SEL a2)
+{
+  return self->userBirthday_;
+}
+
+------------------------------
+
+6128. -[GADCustomEventRequest userHasLocation]  (Address: 0x263abc)
+伪c代码:
+char __cdecl -[GADCustomEventRequest userHasLocation](GADCustomEventRequest *self, SEL a2)
+{
+  return self->userHasLocation_;
+}
+
+------------------------------
+
+6129. -[GADCustomEventRequest userLongitude]  (Address: 0x263acc)
+伪c代码:
+float __cdecl -[GADCustomEventRequest userLongitude](GADCustomEventRequest *self, SEL a2)
+{
+  return self->userLongitude_;
+}
+
+------------------------------
+
+6130. -[GADCustomEventRequest userLatitude]  (Address: 0x263adc)
+伪c代码:
+float __cdecl -[GADCustomEventRequest userLatitude](GADCustomEventRequest *self, SEL a2)
+{
+  return self->userLatitude_;
+}
+
+------------------------------
+
+6131. -[GADCustomEventRequest userLocationAccuracyInMeters]  (Address: 0x263aec)
+伪c代码:
+float __cdecl -[GADCustomEventRequest userLocationAccuracyInMeters](GADCustomEventRequest *self, SEL a2)
+{
+  return self->userLocationAccuracyInMeters_;
+}
+
+------------------------------
+
+6132. -[GADCustomEventRequest userLocationDescription]  (Address: 0x263afc)
+伪c代码:
+NSString *__cdecl -[GADCustomEventRequest userLocationDescription](GADCustomEventRequest *self, SEL a2)
+{
+  return self->userLocationDescription_;
+}
+
+------------------------------
+
+6133. -[GADCustomEventRequest userKeywords]  (Address: 0x263b0c)
+伪c代码:
+NSArray *__cdecl -[GADCustomEventRequest userKeywords](GADCustomEventRequest *self, SEL a2)
+{
+  return self->userKeywords_;
+}
+
+------------------------------
+
+6134. -[GADCustomEventRequest additionalParameters]  (Address: 0x263b1c)
+伪c代码:
+NSDictionary *__cdecl -[GADCustomEventRequest additionalParameters](GADCustomEventRequest *self, SEL a2)
+{
+  return self->additionalParameters_;
+}
+
+------------------------------
+
+6135. -[GADCustomEventRequest isTesting]  (Address: 0x263b2c)
+伪c代码:
+char __cdecl -[GADCustomEventRequest isTesting](GADCustomEventRequest *self, SEL a2)
+{
+  return self->isTesting_;
+}
+
+------------------------------
+
+6136. -[GADCustomEventRequest initWithConnector:]  (Address: 0x263b3c)
+伪c代码:
+GADCustomEventRequest *__cdecl -[GADCustomEventRequest initWithConnector:](GADCustomEventRequest *self, SEL a2, id a3)
+{
+  GADCustomEventRequest *v4; // r5
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r6
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  objc_super v13; // [sp+0h] [bp-18h] BYREF
+
+  v13.receiver = self;
+  v13.super_class = (Class)&OBJC_CLASS___GADCustomEventRequest;
+  v4 = MEMORY[0x622238](&v13, "init");
+  if ( v4 )
+  {
+    v4->userGender_ = (int)objc_msgSend(a3, "userGender");
+    v5 = objc_msgSend(a3, "userBirthday");
+    v4->userBirthday_ = (NSDate *)objc_msgSend(v5, "retain");
+    v4->userHasLocation_ = (unsigned __int8)objc_msgSend(a3, "userHasLocation");
+    LODWORD(v4->userLatitude_) = objc_msgSend(a3, "userLatitude");
+    LODWORD(v4->userLongitude_) = objc_msgSend(a3, "userLongitude");
+    LODWORD(v4->userLocationAccuracyInMeters_) = objc_msgSend(a3, "userLocationAccuracyInMeters");
+    v6 = objc_msgSend(a3, "userLocationDescription");
+    v4->userLocationDescription_ = (NSString *)objc_msgSend(v6, "retain");
+    v7 = objc_msgSend(a3, "userKeywords");
+    v4->userKeywords_ = (NSArray *)objc_msgSend(v7, "retain");
+    v8 = objc_msgSend(a3, "networkExtras");
+    v9 = objc_msgSend(a3, "credentials");
+    v10 = objc_msgSend(v9, "objectForKey:", CFSTR("label"));
+    v11 = objc_msgSend(v8, "extrasForLabel:", v10);
+    v4->additionalParameters_ = (NSDictionary *)objc_msgSend(v11, "retain");
+    v4->isTesting_ = (unsigned __int8)objc_msgSend(a3, "testMode");
+  }
+  return v4;
+}
+
+------------------------------
+

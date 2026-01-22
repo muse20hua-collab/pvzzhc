@@ -1,0 +1,31 @@
+
+9910. __GLOBAL__I__ZN4Sexy18PIParticleInstance6mCountE  (Address: 0x3eda98)
+伪c代码:
+int *`global constructor keyed to'Sexy::PIParticleInstance::mCount()
+{
+  int v0; // r2
+  int *result; // r0
+  int *v2; // r3
+
+  dword_596798 = 0;
+  dword_5967A4 = 0;
+  dword_596794 = 0;
+  dword_59679C = (int)&dword_596794;
+  dword_5967A0 = (int)&dword_596794;
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_0_87, 0, (void *)&_mh_execute_header);
+  v0 = 0;
+  result = Sexy::gDrawBatcher;
+  do
+  {
+    v2 = &Sexy::gDrawBatcher[v0];
+    v0 += 8;
+    v2[3] = 0;
+    v2[4] = 1065353216;
+    v2[5] = 0;
+    v2[6] = 0;
+  }
+  while ( v0 != 0x2000 );
+  dword_59E7B4 = 0;
+  return result;
+}
+

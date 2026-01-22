@@ -1,0 +1,58 @@
+
+58. __ZN16AttachmentHolderC1Ev  (Address: 0x6ffc)
+伪c代码:
+void __fastcall AttachmentHolder::AttachmentHolder(AttachmentHolder *this)
+{
+  *(_DWORD *)this = 0;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = 1;
+  *((_DWORD *)this + 6) = 0;
+}
+
+
+91. __ZN16AttachmentHolder13DisposeHolderEv  (Address: 0x792c)
+伪c代码:
+_DWORD *__fastcall AttachmentHolder::DisposeHolder(_DWORD *this)
+{
+  if ( *this )
+    return (_DWORD *)TodLib::DataArray<Attachment>::DataArrayDispose();
+  return this;
+}
+
+
+92. __ZN16AttachmentHolderD1Ev  (Address: 0x7948)
+伪c代码:
+void __fastcall AttachmentHolder::~AttachmentHolder(AttachmentHolder *this)
+{
+  AttachmentHolder *v1; // [sp+8h] [bp-98h]
+
+  v1 = this;
+  if ( *(_DWORD *)this )
+  {
+    TodLib::DataArray<Attachment>::DataArrayDispose(this);
+    v1 = this;
+  }
+  TodLib::DataArray<Attachment>::DataArrayDispose(v1);
+}
+
+
+93. __ZN16AttachmentHolder16InitializeHolderEv  (Address: 0x7a68)
+伪c代码:
+int __fastcall AttachmentHolder::InitializeHolder(AttachmentHolder *this)
+{
+  void *v2; // r0
+  __int64 v3; // r0
+
+  v2 = (void *)operator new[](0x2000u);
+  *(_DWORD *)this = v2;
+  memset(v2, 0, 0x2000u);
+  *((_DWORD *)this + 2) = 1024;
+  HIDWORD(v3) = "attachments";
+  LODWORD(v3) = 54388;
+  *(_QWORD *)((char *)this + 20) = v3;
+  return v3;
+}
+

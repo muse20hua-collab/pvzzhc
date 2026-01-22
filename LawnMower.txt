@@ -1,0 +1,1026 @@
+
+2646. __ZN9LawnMower19LawnMowerInitializeEi  (Address: 0x11dc1c)
+伪c代码:
+int __fastcall LawnMower::LawnMowerInitialize(LawnMower *this, int a2)
+{
+  int32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  int v7; // r0
+  float32x2_t v8; // d0
+  float32x2_t v9; // d1
+  int v10; // r1
+  LawnApp *v11; // r0
+  _BOOL4 IsChineseLevel; // r0
+  int *v13; // r8
+  int v14; // r0
+  int result; // r0
+  int v16; // r0
+
+  v7 = Sexy::gSexyAppBase;
+  *(_DWORD *)this = Sexy::gSexyAppBase;
+  *((_DWORD *)this + 1) = *(_DWORD *)(v7 + 1828);
+  *((_DWORD *)this + 5) = a2;
+  v3.i32[0] = -1021313024;
+  v4.i32[0] = 1109393408;
+  *((_DWORD *)this + 4) = Board::MakeRenderOrder(306000, a2, 0);
+  *(float *)v2.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v8 = vadd_f32(vcvt_f32_s32(v2), v3);
+  v9 = vadd_f32(v8, v4);
+  *((_DWORD *)this + 2) = v8.i32[0];
+  v8.i32[0] = 23.0;
+  v9.i32[0] = Board::GetPosYBasedOnRow(*((Board **)this + 1), v9.f32[0], a2);
+  *((_DWORD *)this + 3) = vadd_f32(v9, v8).u32[0];
+  *((_BYTE *)this + 48) = 0;
+  *((_DWORD *)this + 11) = 1;
+  *((_BYTE *)this + 49) = 1;
+  *((_DWORD *)this + 8) = 0;
+  *((_DWORD *)this + 9) = 0;
+  *((_DWORD *)this + 10) = 0;
+  *((_QWORD *)this + 8) = 0xFFFFFFFFLL;
+  if ( Board::StageHasRoof(*((Board **)this + 1)) )
+  {
+    v10 = 91;
+    *((_DWORD *)this + 13) = 2;
+    goto LABEL_14;
+  }
+  if ( *(_DWORD *)(*((_DWORD *)this + 1) + 4 * *((_DWORD *)this + 5) + 1824) == 2 )
+  {
+    if ( *(_DWORD *)(*(_DWORD *)(*(_DWORD *)this + 1936) + 912) && *(_DWORD *)(*(_DWORD *)this + 1888) != 125 )
+    {
+      *((_DWORD *)this + 13) = 1;
+      v10 = 90;
+      goto LABEL_14;
+    }
+    v11 = *(LawnApp **)this;
+    if ( *(_DWORD *)(*(_DWORD *)this + 1888) == 125 )
+    {
+      *((_DWORD *)this + 13) = 0;
+      goto LABEL_13;
+    }
+  }
+  else
+  {
+    v11 = *(LawnApp **)this;
+  }
+  *((_DWORD *)this + 13) = 0;
+  IsChineseLevel = LawnApp::IsChineseLevel(v11);
+  v10 = 8;
+  if ( !IsChineseLevel )
+    goto LABEL_14;
+  *((_DWORD *)this + 18) = 70;
+LABEL_13:
+  v10 = 122;
+LABEL_14:
+  v13 = LawnApp::AddReanimation(*(_DWORD *)this, 0, (Sexy *)0x41900000, *((_DWORD *)this + 4), v10, 1);
+  v13[4] = 0;
+  v13[2] = 0;
+  *((_BYTE *)v13 + 100) = 1;
+  if ( !LawnApp::IsChineseLevel(*(LawnApp **)this) )
+    Reanimation::OverrideScale((int)v13, 0.85, 0.85);
+  *((_DWORD *)this + 7) = LawnApp::ReanimationGetID(*(LawnApp **)this, (Reanimation *)v13);
+  v14 = *((_DWORD *)this + 13);
+  if ( v14 == 1 )
+  {
+    Reanimation::OverrideScale((int)v13, 0.8, 0.8);
+    Reanimation::SetFramesForLayer((int)v13, (const char *)ReanimTrackId_anim_land);
+    Reanimation::SetTruncateDisappearingFrames((int)v13, 0, 0);
+  }
+  else if ( !v14 )
+  {
+    Reanimation::SetFramesForLayer((int)v13, (const char *)ReanimTrackId_anim_normal);
+    if ( LawnApp::IsChineseLevel(*(LawnApp **)this) )
+    {
+      Reanimation::OverrideScale((int)v13, 0.7, 0.7);
+      v13[4] = 0;
+      v13[2] = RandRangeFloat(7.0, 12.0);
+      if ( Reanimation::TrackExists((Reanimation *)v13, (const char *)ReanimTrackId_anim_idle) )
+        Reanimation::SetFramesForLayer((int)v13, (const char *)ReanimTrackId_anim_idle);
+      *((_BYTE *)v13 + 100) = 1;
+    }
+  }
+  result = *(unsigned __int8 *)(*((_DWORD *)this + 1) + 22706);
+  if ( *(_BYTE *)(*((_DWORD *)this + 1) + 22706) )
+  {
+    result = *((_DWORD *)this + 13);
+    if ( !result )
+    {
+      v16 = LawnApp::ReanimationGet(*(_DWORD *)this, *((_DWORD *)this + 7));
+      return Reanimation::SetFramesForLayer(v16, (const char *)ReanimTrackId_anim_tricked);
+    }
+  }
+  return result;
+}
+
+
+2673. __ZN9LawnMower7BurnRowEi  (Address: 0x11e2e0)
+伪c代码:
+Zombie *__fastcall LawnMower::BurnRow(LawnMower *this, int a2)
+{
+  int v4; // r1
+  bool v5; // zf
+  Zombie *result; // r0
+  GridItem *v7; // [sp+0h] [bp-18h] BYREF
+  Zombie *v8[5]; // [sp+4h] [bp-14h] BYREF
+
+  v8[0] = 0;
+  while ( Board::IterateZombies(*((_DWORD *)this + 1), (int)v8) )
+  {
+    if ( (*((_DWORD *)v8[0] + 12) == 25 || *((_DWORD *)v8[0] + 7) == *((_DWORD *)this + 5))
+      && Zombie::EffectedByDamage(v8[0], 0x7Fu)
+      && *((_DWORD *)v8[0] + 12) != 25 )
+    {
+      Zombie::RemoveColdEffects(v8[0]);
+      Zombie::ApplyBurn(v8[0]);
+      Zombie::DieNoLoot(v8[0], 1);
+    }
+  }
+  v7 = 0;
+  while ( Board::IterateGridItems(*((_DWORD *)this + 1), (int)&v7) )
+  {
+    v4 = *((_DWORD *)v7 + 5);
+    v5 = v4 == a2;
+    if ( v4 == a2 )
+      v5 = *((_DWORD *)v7 + 2) == 3;
+    if ( v5 )
+      GridItem::GridItemDie(v7);
+  }
+  result = (Zombie *)Board::GetBossZombie(*((Board **)this + 1));
+  if ( result )
+    return (Zombie *)Zombie::BossDestroyIceballInRow(result, a2);
+  return result;
+}
+
+
+2674. __ZN9LawnMower16EnableSuperMowerEb  (Address: 0x11e3fc)
+伪c代码:
+int *__fastcall LawnMower::EnableSuperMower(int *this, bool a2)
+{
+  int v2; // r0
+
+  if ( !this[13] )
+  {
+    v2 = LawnApp::ReanimationGet(*this, this[7]);
+    return (int *)Reanimation::SetFramesForLayer(v2, (const char *)ReanimTrackId_anim_tricked);
+  }
+  return this;
+}
+
+
+2675. __ZN9LawnMower11SquishMowerEv  (Address: 0x11e438)
+伪c代码:
+int __fastcall LawnMower::SquishMower(LawnMower *this)
+{
+  int v2; // r5
+  float v3; // r1
+  float v4; // r6
+  float v5; // r1
+  float v6; // r0
+
+  v2 = LawnApp::ReanimationGet(*(_DWORD *)this, *((_DWORD *)this + 7));
+  Reanimation::OverrideScale(v2, 0.85, 0.22);
+  v4 = COERCE_FLOAT(Sexy::Scale((Sexy *)0xC1300000, v3));
+  v6 = COERCE_FLOAT(Sexy::Scale((Sexy *)0x42820000, v5));
+  Reanimation::SetPosition(v2, v4, v6);
+  *((_QWORD *)this + 5) = 0x3000001F4LL;
+  return LawnApp::PlayFoley(*(_DWORD *)this, 20);
+}
+
+
+2676. __ZN9LawnMower10StartMowerEv  (Address: 0x11e4b0)
+伪c代码:
+int __fastcall LawnMower::StartMower(int this)
+{
+  int *v1; // r4
+  int v2; // r4
+  int v3; // r0
+  int v4; // r1
+
+  if ( *(_DWORD *)(this + 44) != 2 )
+  {
+    v1 = (int *)this;
+    if ( LawnApp::IsChineseLevel((LawnApp *)gLawnApp) )
+    {
+      *(_DWORD *)(v1[1] + 4 * v1[5] + 1848) = *(_DWORD *)(v1[1] + 22212);
+      ++*(_DWORD *)(v1[1] + 22716);
+      v1[11] = 2;
+      this = LawnApp::ReanimationGet(*v1, v1[7]);
+      if ( this )
+      {
+        v2 = this;
+        Reanimation::SetFramesForLayer(this, (const char *)ReanimTrackId_anim_explode);
+        this = 3;
+        *(_DWORD *)(v2 + 16) = 3;
+        *(_DWORD *)(v2 + 8) = 1097859072;
+      }
+    }
+    else
+    {
+      v3 = LawnApp::ReanimationGet(*v1, v1[7]);
+      if ( v1[13] == 1 )
+      {
+        *(_DWORD *)(v3 + 8) = 1108082688;
+        v4 = 35;
+      }
+      else
+      {
+        *(_DWORD *)(v3 + 8) = 1116471296;
+        v4 = 2;
+      }
+      LawnApp::PlayFoley(*v1, v4);
+      *(_DWORD *)(v1[1] + 4 * v1[5] + 1848) = *(_DWORD *)(v1[1] + 22212);
+      this = v1[1];
+      ++*(_DWORD *)(this + 22716);
+      v1[11] = 2;
+    }
+  }
+  return this;
+}
+
+
+2677. __ZN9LawnMower4DrawEPN4Sexy8GraphicsE  (Address: 0x11e5d8)
+伪c代码:
+int __fastcall LawnMower::Draw(int this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d3
+  float32x2_t v6; // d4
+  float32x2_t v7; // d8
+  float32x2_t v8; // d9
+  float32x2_t v9; // d10
+  int v10; // r5
+  float v12; // r1
+  _BOOL4 IsNight; // r0
+  int v14; // r1
+  float32x2_t v15; // d0
+  float v16; // s18
+  Sexy::Image *v17; // r6
+  __int32 v18; // r8
+  int v19; // r1
+  __int32 v20; // r10
+  float v21; // r1
+  __int32 v22; // r11
+  int v23; // r1
+  float32x2_t v24; // d0
+  Sexy *v25; // r8
+  Sexy *v26; // r11
+  __int32 v27; // r6
+  int v28; // r1
+  __int32 v29; // r8
+  float v30; // r1
+  __int32 v31; // r10
+  int v32; // r1
+  float32x2_t v33; // d0
+  float32x2_t v34; // d0
+  float32x2_t v35; // d0
+  float32x2_t v36; // d0
+  float v37; // r1
+  float32x2_t v38; // d0
+  float v39; // r1
+  float32x2_t v40; // d0
+  float v41; // r1
+  int v42; // r0
+  int32x2_t v43; // d9
+  int32x2_t v44; // d8
+  float32x2_t v45; // d10
+  float v46; // r1
+  int v47; // r1
+  int v48; // r6
+  int v49; // r1
+  int v50; // r8
+  int v51; // r1
+  int v52; // r0
+  int v53; // r10
+  float32x2_t v54; // d0
+  float v55; // r1
+  float32x2_t v56; // d10
+  float v57; // r1
+  LawnApp *v58; // r0
+  Reanimation *v59; // r0
+  int v60; // r2
+  int v61; // r3
+  int v62; // r1
+  int v63; // r0
+  Image *ImageById; // r5
+  float v65; // r1
+  float v66; // r1
+  Sexy::Image *v67; // [sp+Ch] [bp-34h]
+
+  if ( *(_BYTE *)(this + 49) )
+  {
+    v10 = this;
+    if ( LawnApp::OptimizeSurvival(*(LawnApp **)this, 0)
+      || (unsigned int)(*(_DWORD *)(v10 + 60) - 1) < 3
+      || *(_DWORD *)(v10 + 44) == 3 )
+    {
+LABEL_19:
+      v2.i32[0] = 6.0;
+      v3.i32[0] = *(_DWORD *)(v10 + 8);
+      v7.i32[0] = *((_DWORD *)a2 + 2);
+      v8.i32[0] = *((_DWORD *)a2 + 3);
+      v34 = vadd_f32(v3, v2);
+      v4.i32[0] = -14.0;
+      v34.i32[0] = Sexy::Scale((Sexy *)v34.i32[0], v12);
+      v35 = vadd_f32(v7, v34);
+      *((_DWORD *)a2 + 2) = v35.i32[0];
+      v35.i32[0] = *(_DWORD *)(v10 + 12);
+      v3.i32[0] = *(_DWORD *)(v10 + 56);
+      v9.i32[0] = *((_DWORD *)a2 + 3);
+      v36 = vadd_f32(vsub_f32(v35, v3), v4);
+      v36.i32[0] = Sexy::Scale((Sexy *)v36.i32[0], v37);
+      v38 = vadd_f32(v9, v36);
+      *((_DWORD *)a2 + 3) = v38.i32[0];
+      if ( LawnApp::IsChineseLevel(*(LawnApp **)v10) )
+      {
+        v9.i32[0] = *((_DWORD *)a2 + 2);
+        v38.i32[0] = Sexy::Scale((Sexy *)0x41F00000, v39);
+        v40 = vsub_f32(v9, v38);
+        *((_DWORD *)a2 + 2) = v40.i32[0];
+        v9.i32[0] = *((_DWORD *)a2 + 3);
+        v40.i32[0] = Sexy::Scale((Sexy *)0x42180000, v41);
+        v38 = vsub_f32(v9, v40);
+        *((_DWORD *)a2 + 3) = v38.i32[0];
+      }
+      v42 = *(_DWORD *)(v10 + 52);
+      v43 = vcvt_s32_f32(v8);
+      v44 = vcvt_s32_f32(v7);
+      if ( v42 )
+      {
+        if ( v42 == 2 )
+        {
+          v9.i32[0] = *((_DWORD *)a2 + 3);
+          if ( *(_DWORD *)(v10 + 44) == 2 )
+          {
+            v38.i32[0] = Sexy::Scale((Sexy *)0x40800000, v39);
+            v56 = vsub_f32(v9, v38);
+            *((_DWORD *)a2 + 3) = v56.i32[0];
+            v56.i32[0] = *((_DWORD *)a2 + 2);
+            v38.i32[0] = Sexy::Scale((Sexy *)0x41200000, v57);
+            v9 = vsub_f32(v56, v38);
+            *((_DWORD *)a2 + 2) = v9.i32[0];
+          }
+          else
+          {
+            v38.i32[0] = Sexy::Scale((Sexy *)0x42200000, v39);
+            v38 = vsub_f32(v9, v38);
+            *((_DWORD *)a2 + 3) = v38.i32[0];
+          }
+        }
+        else if ( v42 == 1 )
+        {
+          v9.i32[0] = *((_DWORD *)a2 + 3);
+          if ( *(_DWORD *)(v10 + 44) == 2 )
+          {
+            v38.i32[0] = Sexy::Scale((Sexy *)0x40E00000, v39);
+            v45 = vsub_f32(v9, v38);
+            *((_DWORD *)a2 + 3) = v45.i32[0];
+            v45.i32[0] = *((_DWORD *)a2 + 2);
+            v38.i32[0] = Sexy::Scale((Sexy *)0x41200000, v46);
+            v9 = vsub_f32(v45, v38);
+            *((_DWORD *)a2 + 2) = v9.i32[0];
+          }
+          else
+          {
+            v38.i32[0] = Sexy::Scale((Sexy *)0x42040000, v39);
+            v38 = vsub_f32(v9, v38);
+            *((_DWORD *)a2 + 3) = v38.i32[0];
+          }
+          if ( (*(_DWORD *)(v10 + 60) | 2) == 3 )
+          {
+            v48 = Sexy::Scale((Sexy *)0xFFFFFFCE, v47);
+            v50 = Sexy::Scale((Sexy *)0xFFFFFFCE, v49);
+            v52 = Sexy::Scale((Sexy *)0x96, v51);
+            v38.i32[0] = 1124335616;
+            v3.i32[0] = *(_DWORD *)(v10 + 56);
+            v53 = v52;
+            v54 = vadd_f32(v3, v38);
+            v54.i32[0] = Sexy::Scale((Sexy *)v54.i32[0], v55);
+            v38 = (float32x2_t)vcvt_s32_f32(v54);
+            Sexy::Graphics::SetClipRect(a2, v48, v50, v53, v38.i32[0]);
+          }
+        }
+      }
+      else
+      {
+        v38.i32[0] = -8.0;
+        v3.i32[0] = *((_DWORD *)a2 + 2);
+        v38 = vadd_f32(v3, v38);
+        *((_DWORD *)a2 + 2) = v38.i32[0];
+      }
+      v58 = *(LawnApp **)v10;
+      if ( (unsigned int)(*(_DWORD *)(v10 + 44) - 2) > 1 )
+      {
+        if ( !LawnApp::IsChineseLevel(v58) )
+        {
+          v63 = *(_DWORD *)(v10 + 52);
+          if ( !v63 )
+          {
+            v62 = *(unsigned __int8 *)(*(_DWORD *)(v10 + 4) + 22706);
+            v63 = 0;
+            if ( *(_BYTE *)(*(_DWORD *)(v10 + 4) + 22706) )
+              v63 = 3;
+          }
+          ImageById = (Image *)Sexy::GetImageById((Sexy *)(v63 + 148), v62);
+          v9.i32[0] = Sexy::Scale((Sexy *)0xC1A00000, v65);
+          v38.i32[0] = Sexy::Scale((Sexy *)0x41980000, v66);
+          TodDrawImageScaledF(
+            a2,
+            ImageById,
+            vcvt_f32_s32(vcvt_s32_f32(v9)).f32[0],
+            vcvt_f32_s32(vcvt_s32_f32(v38)).f32[0],
+            *((float *)a2 + 4),
+            *((float *)a2 + 5));
+          goto LABEL_41;
+        }
+        v58 = *(LawnApp **)v10;
+      }
+      v59 = (Reanimation *)LawnApp::ReanimationGet((int)v58, *(_DWORD *)(v10 + 28));
+      Reanimation::Draw(v59, a2, v60, v61);
+LABEL_41:
+      *((_DWORD *)a2 + 2) = vcvt_f32_s32(v44).u32[0];
+      *((_DWORD *)a2 + 3) = vcvt_f32_s32(v43).u32[0];
+      return Sexy::Graphics::ClearClipRect(a2);
+    }
+    IsNight = Board::StageIsNight(*(Board **)(v10 + 4));
+    v5.i32[0] = -7.0;
+    v3.i32[0] = *(_DWORD *)(v10 + 12);
+    v4.i32[0] = *(_DWORD *)(v10 + 56);
+    v3 = vsub_f32(v3, v4);
+    v2.i32[0] = *(_DWORD *)(v10 + 8);
+    v6.i32[0] = 1111228416;
+    v14 = *(_DWORD *)(v10 + 52);
+    v15 = vadd_f32(v2, v5);
+    v7 = vadd_f32(v3, v6);
+    if ( v14 == 2 )
+    {
+      v4.i32[0] = -9.0;
+      v3.i32[0] = -1039138816;
+      v7 = vadd_f32(v7, v3);
+      v15 = vadd_f32(v15, v4);
+      if ( *(_DWORD *)(v10 + 44) == 2 )
+      {
+        v3.i32[0] = 1108344832;
+        v7 = vadd_f32(v7, v3);
+        v16 = 1.2;
+LABEL_12:
+        if ( !v14 )
+        {
+          if ( *(_DWORD *)(v10 + 44) != 2 )
+          {
+            v3.i32[0] = -8.0;
+            v15 = vadd_f32(v15, v3);
+          }
+          v3.i32[0] = -9.0;
+          v7 = vadd_f32(v7, v3);
+        }
+        goto LABEL_16;
+      }
+      v16 = 1.2;
+    }
+    else
+    {
+      if ( v14 != 1 )
+      {
+        v16 = 1.0;
+        goto LABEL_12;
+      }
+      v3.i32[0] = -8.0;
+      v4.i32[0] = -17.0;
+      v16 = 1.0;
+      v7 = vadd_f32(v7, v3);
+      v15 = vadd_f32(v15, v4);
+    }
+LABEL_16:
+    if ( IsNight )
+    {
+      v25 = (Sexy *)Sexy::LawnMower_PlantShadow_Shift;
+      v26 = (Sexy *)dword_59256C;
+      v67 = (Sexy::Image *)Sexy::IMAGE_PLANTSHADOW2;
+      v27 = Sexy::Scale((Sexy *)v15.i32[0], *(float *)&Sexy::IMAGE_PLANTSHADOW2);
+      v29 = Sexy::Inverse(v25, v28);
+      v31 = Sexy::Scale((Sexy *)v7.i32[0], v30);
+      v15.i32[0] = v29;
+      v3.i32[0] = Sexy::Inverse(v26, v32);
+      v4.i32[0] = v27;
+      v33 = vadd_f32(v4, vcvt_f32_s32((int32x2_t)v15));
+      v6.i32[0] = -17.0;
+      v4.i32[0] = -8.0;
+      v5.i32[0] = v31;
+      v2 = vadd_f32(v33, v6);
+      v3 = vadd_f32(vadd_f32(v5, vcvt_f32_s32((int32x2_t)v3)), v4);
+      TodDrawImageCelCenterScaledF(a2, v67, v2.f32[0], v3.f32[0], 0, 1.0, v16);
+    }
+    else
+    {
+      v17 = (Sexy::Image *)Sexy::IMAGE_PLANTSHADOW;
+      v18 = Sexy::Scale((Sexy *)v15.i32[0], COERCE_FLOAT(&Sexy::IMAGE_PLANTSHADOW));
+      v20 = Sexy::Inverse((Sexy *)2, v19);
+      v22 = Sexy::Scale((Sexy *)v7.i32[0], v21);
+      v15.i32[0] = v20;
+      v7.i32[0] = Sexy::Inverse((Sexy *)0xFFFFFFFE, v23);
+      v3.i32[0] = v18;
+      v24 = vadd_f32(v3, vcvt_f32_s32((int32x2_t)v15));
+      v5.i32[0] = -17.0;
+      v3.i32[0] = -8.0;
+      v4.i32[0] = v22;
+      v2 = vadd_f32(v24, v5);
+      v7 = vadd_f32(vadd_f32(v4, vcvt_f32_s32((int32x2_t)v7)), v3);
+      TodDrawImageCelCenterScaledF(a2, v17, v2.f32[0], v7.f32[0], 0, 1.0, v16);
+    }
+    goto LABEL_19;
+  }
+  return this;
+}
+
+
+2678. __ZN9LawnMower10UpdatePoolEv  (Address: 0x11eb60)
+伪c代码:
+int __fastcall LawnMower::UpdatePool(LawnMower *this)
+{
+  float32x2_t v1; // d0
+  int32x2_t v2; // d1
+  float32x2_t v3; // d2
+  float32x2_t v4; // d3
+  float32x2_t v5; // d8
+  _BOOL4 v6; // r4
+  float v7; // s0
+  float32x2_t v8; // d1
+  int v10; // r0
+  int v11; // r1
+  Reanimation *v12; // r6
+  float32x2_t v13; // d1
+  float32x2_t v14; // d0
+  int *v15; // r0
+  float v16; // s2
+  int v17; // r1
+  float32x2_t v18; // d1
+  float32x2_t v19; // d0
+  int *v20; // r0
+  float v21; // s0
+  int result; // r0
+  bool v23; // zf
+
+  v6 = 1;
+  v7 = *((float *)this + 2);
+  *(float *)v2.i32 = Sexy::LawnMower_PoolMinX;
+  v8 = vcvt_f32_s32(v2);
+  if ( v7 > v8.f32[0] )
+  {
+    v8.f32[0] = Sexy::LawnMower_PoolMaxX;
+    v8 = vcvt_f32_s32((int32x2_t)v8);
+    v6 = v7 >= v8.f32[0];
+  }
+  v10 = LawnApp::ReanimationGet(*(_DWORD *)this, *((_DWORD *)this + 7));
+  v11 = *((_DWORD *)this + 15);
+  v12 = (Reanimation *)v10;
+  if ( !v6 && !v11 )
+  {
+    v1.i32[0] = 25.0;
+    v3.i32[0] = *((_DWORD *)this + 3);
+    v5.i32[0] = 0;
+    v8.i32[0] = *((_DWORD *)this + 2);
+    v13 = vadd_f32(v8, v5);
+    v14 = vadd_f32(v3, v1);
+    v15 = LawnApp::AddReanimation(
+            *(_DWORD *)this,
+            (Sexy *)v13.i32[0],
+            (Sexy *)v14.i32[0],
+            *((_DWORD *)this + 4) + 1,
+            32,
+            1);
+    Reanimation::OverrideScale((int)v15, 1.2, 0.8);
+    v4.i32[0] = 1109917696;
+    v14.i32[0] = *((_DWORD *)this + 2);
+    v13.i32[0] = *((_DWORD *)this + 3);
+    v3.f32[0] = Sexy::LawnMower_SplashParticle_Offset_X;
+    LawnApp::AddTodParticle(
+      *(_DWORD *)this,
+      vadd_f32(vadd_f32(v14, v5), vcvt_f32_s32((int32x2_t)v3)).i32[0],
+      vadd_f32(vadd_f32(v13, v5), v4).i32[0],
+      *((_DWORD *)this + 4) + 1,
+      22);
+    LawnApp::PlayFoley(*(_DWORD *)this, 18);
+    *((_DWORD *)this + 15) = 1;
+    goto LABEL_16;
+  }
+  switch ( v11 )
+  {
+    case 3:
+      v1.i32[0] = 2.0;
+      v8.i32[0] = *((_DWORD *)this + 14);
+      v21 = vadd_f32(v8, v1).f32[0];
+      *((float *)this + 14) = v21;
+      if ( v21 >= 0.0 )
+      {
+        *((_DWORD *)this + 14) = 0;
+        *((_DWORD *)this + 15) = 0;
+      }
+      break;
+    case 2:
+      if ( v6 )
+      {
+        v1.i32[0] = 25.0;
+        *((_QWORD *)this + 7) = 0x3C1E00000LL;
+        v3.i32[0] = *((_DWORD *)this + 3);
+        v5.i32[0] = 0;
+        v8.i32[0] = *((_DWORD *)this + 2);
+        v18 = vadd_f32(v8, v5);
+        v19 = vadd_f32(v3, v1);
+        v20 = LawnApp::AddReanimation(
+                *(_DWORD *)this,
+                (Sexy *)v18.i32[0],
+                (Sexy *)v19.i32[0],
+                *((_DWORD *)this + 4) + 1,
+                32,
+                1);
+        Reanimation::OverrideScale((int)v20, 1.2, 0.8);
+        v4.i32[0] = 1109917696;
+        v19.i32[0] = *((_DWORD *)this + 2);
+        v18.i32[0] = *((_DWORD *)this + 3);
+        v3.f32[0] = Sexy::LawnMower_SplashParticle_Offset_X;
+        LawnApp::AddTodParticle(
+          *(_DWORD *)this,
+          vadd_f32(vadd_f32(v19, v5), vcvt_f32_s32((int32x2_t)v3)).i32[0],
+          vadd_f32(vadd_f32(v18, v5), v4).i32[0],
+          *((_DWORD *)this + 4) + 1,
+          22);
+        LawnApp::PlayFoley(*(_DWORD *)this, 51);
+        v17 = ReanimTrackId_anim_land;
+        goto LABEL_11;
+      }
+      break;
+    case 1:
+      v8.i32[0] = -2.0;
+      v3.i32[0] = *((_DWORD *)this + 14);
+      v16 = vadd_f32(v3, v8).f32[0];
+      *((float *)this + 14) = v16;
+      if ( v16 <= -28.0 )
+      {
+        *((_QWORD *)this + 7) = 0x200000000LL;
+        v17 = ReanimTrackId_anim_water;
+LABEL_11:
+        Reanimation::PlayReanim(v12, v17, 0, 0, 0.0);
+      }
+      break;
+  }
+LABEL_16:
+  result = *((_DWORD *)this + 15);
+  v23 = result == 2;
+  if ( result == 2 )
+  {
+    result = *((_DWORD *)v12 + 4);
+    v23 = result == 3;
+  }
+  if ( v23 )
+  {
+    result = *((_DWORD *)v12 + 23);
+    if ( result >= 1 )
+      return Reanimation::PlayReanim(v12, ReanimTrackId_anim_water, 0, 10, 35.0);
+  }
+  return result;
+}
+
+
+2679. __ZN9LawnMower9MowZombieEP6Zombie  (Address: 0x11ee70)
+伪c代码:
+int __fastcall LawnMower::MowZombie(LawnMower *this, Zombie *a2)
+{
+  int v2; // r2
+  int v5; // r0
+  int v6; // r0
+  int v7; // r6
+  Reanimation *v8; // r0
+  int *v9; // r1
+  int result; // r0
+
+  v2 = *((_DWORD *)this + 11);
+  if ( v2 == 2 )
+  {
+    v5 = 50;
+  }
+  else
+  {
+    if ( v2 != 1 )
+      goto LABEL_6;
+    LawnMower::StartMower((int)this);
+    v5 = 25;
+  }
+  *((_DWORD *)this + 8) = v5;
+LABEL_6:
+  v6 = *(_DWORD *)this;
+  if ( *((_DWORD *)this + 13) == 1 )
+  {
+    LawnApp::PlayFoley(v6, 63);
+    v7 = *((_DWORD *)this + 15);
+    v8 = (Reanimation *)LawnApp::ReanimationGet(*(_DWORD *)this, *((_DWORD *)this + 7));
+    if ( v7 == 2 )
+      v9 = &ReanimTrackId_anim_suck;
+    else
+      v9 = &ReanimTrackId_anim_landsuck;
+    Reanimation::PlayReanim(v8, *v9, 3, 10, 35.0);
+    Zombie::DieWithLoot(a2);
+  }
+  else
+  {
+    LawnApp::PlayFoley(v6, 1);
+    if ( LawnApp::IsChineseLevel(*(LawnApp **)this) )
+      *((_BYTE *)a2 + 358) = 1;
+    else
+      Zombie::MowDown(a2);
+  }
+  if ( !LawnApp::IsChineseLevel(*(LawnApp **)this) )
+    ++*((_DWORD *)this + 17);
+  *(_BYTE *)(*((_DWORD *)this + 1) + 22816) = 0;
+  result = *((_DWORD *)this + 17);
+  if ( result >= 10 )
+    return Board::GrantAchievement(*((int **)this + 1), 21, 1);
+  return result;
+}
+
+
+2680. __ZN9LawnMower3DieEv  (Address: 0x11ef9c)
+伪c代码:
+Board *__fastcall LawnMower::Die(LawnMower *this)
+{
+  Board *result; // r0
+  _DWORD *v3; // r0
+  int v4; // r5
+  int v5; // r1
+  int v6; // r2
+  int v7; // r6
+  int v8; // r8
+  int v9; // r1
+  void *v10; // r0
+  LawnMower *v11; // r5
+
+  *((_BYTE *)this + 48) = 1;
+  LawnApp::RemoveReanimation(*(_DWORD *)this, *((_DWORD *)this + 7));
+  result = (Board *)*((_DWORD *)this + 1);
+  if ( *((int *)result + 468) >= 1 )
+  {
+    result = (Board *)Board::HasLevelAwardDropped(result);
+    if ( !result )
+    {
+      v3 = (_DWORD *)*((_DWORD *)this + 1);
+      v4 = v3[69];
+      v5 = v3[71];
+      if ( v5 == v4 )
+      {
+        v6 = v4 + 1;
+        v3[69] = v4 + 1;
+        v7 = v3[68];
+      }
+      else
+      {
+        v7 = v3[68];
+        v4 = v3[71];
+        v6 = *(_DWORD *)(v7 + 8 * v5 + 4);
+      }
+      v3[71] = v6;
+      v8 = v7 + 8 * v4;
+      *(_DWORD *)(v8 + 4) = v4 | (v3[73] << 16);
+      v9 = v3[73] + 1;
+      if ( v3[73] == 0xFFFF )
+        v9 = 1;
+      v3[73] = v9;
+      ++v3[72];
+      v10 = malloc(0x50u);
+      *(_DWORD *)(v7 + 8 * v4) = v10;
+      memset(v10, 0, 0x50u);
+      *(_DWORD *)(*(_DWORD *)(v7 + 8 * v4) + 76) = v8;
+      v11 = *(LawnMower **)(v7 + 8 * v4);
+      LawnMower::LawnMowerInitialize(v11, *((_DWORD *)this + 5));
+      *((_DWORD *)v11 + 11) = 0;
+      result = (Board *)*((_DWORD *)this + 1);
+      --*((_DWORD *)result + 468);
+    }
+  }
+  return result;
+}
+
+
+2681. __ZN9LawnMower6UpdateEv  (Address: 0x11f094)
+伪c代码:
+int __fastcall LawnMower::Update(LawnMower *this)
+{
+  float32x2_t v1; // d0
+  float32x2_t v2; // d1
+  float32x2_t v3; // d2
+  float32x2_t v4; // d8
+  int AdaptiveFrames; // r0
+  int v7; // r1
+  int v8; // r5
+  int result; // r0
+  int v10; // r5
+  int v11; // r2
+  float32x2_t v12; // d0
+  int32x2_t v13; // d1
+  int RectOverlap; // r0
+  int v15; // r3
+  int v16; // r2
+  bool v17; // zf
+  _BOOL4 IsChineseLevel; // r0
+  int v19; // r1
+  int v20; // r1
+  int v21; // r1
+  int v22; // r1
+  _DWORD *v23; // r1
+  int v24; // t1
+  unsigned int v25; // r2
+  int v26; // r0
+  float32x2_t v27; // d1
+  float32x2_t v28; // d0
+  float32x2_t v29; // d0
+  float32x2_t v30; // d1
+  float32x2_t v31; // d0
+  int v32; // r0
+  float32x2_t v33; // d1
+  int *v34; // r0
+  int v35; // r0
+  int v36[5]; // [sp+8h] [bp-48h] BYREF
+  Zombie *v37; // [sp+1Ch] [bp-34h] BYREF
+  int v38[12]; // [sp+20h] [bp-30h] BYREF
+
+  AdaptiveFrames = LawnApp::GetAdaptiveFrames(*(LawnApp **)this, 1);
+  v7 = *((_DWORD *)this + 11);
+  v8 = AdaptiveFrames;
+  if ( v7 )
+  {
+    if ( v7 == 3 )
+    {
+      result = *((_DWORD *)this + 10);
+      v10 = result - v8;
+      *((_DWORD *)this + 10) = v10;
+      if ( v10 <= 0 )
+        return (int)LawnMower::Die(this);
+      return result;
+    }
+    if ( *(_DWORD *)(*(_DWORD *)this + 1892) == 3
+      || (result = CutScene::ShouldRunUpsellBoard(*(CutScene **)(*((_DWORD *)this + 1) + 668))) != 0 )
+    {
+      v1.i32[0] = *((_DWORD *)this + 2);
+      v2.i32[0] = *((_DWORD *)this + 3);
+      v12 = (float32x2_t)vcvt_s32_f32(v1);
+      v13 = vcvt_s32_f32(v2);
+      v37 = 0;
+      v38[0] = v12.i32[0];
+      v38[1] = v13.i32[0];
+      v38[2] = 50;
+      v38[3] = 80;
+      while ( Board::IterateZombies(*((_DWORD *)this + 1), (int)&v37) )
+      {
+        if ( *((_DWORD *)v37 + 12) != 25
+          && *((_DWORD *)v37 + 7) == *((_DWORD *)this + 5)
+          && *((_DWORD *)v37 + 13) != 3
+          && !Zombie::IsTangleKelpTarget(v37)
+          && Zombie::EffectedByDamage(v37, 0x7Fu) )
+        {
+          Zombie::GetZombieRect((Zombie *)v36);
+          RectOverlap = GetRectOverlap(v38, v36);
+          v15 = 0;
+          v16 = *((_DWORD *)v37 + 12);
+          if ( v16 == 16 )
+            v15 = 20;
+          if ( RectOverlap > v15 )
+          {
+            if ( *((_DWORD *)this + 11) != 1 )
+              goto LABEL_25;
+            v17 = v16 == 20;
+            if ( v16 != 20 )
+              v17 = *((_BYTE *)v37 + 198) == 0;
+            if ( !v17 )
+LABEL_25:
+              LawnMower::MowZombie(this, v37);
+          }
+        }
+      }
+      IsChineseLevel = LawnApp::IsChineseLevel((LawnApp *)gLawnApp);
+      v19 = *((_DWORD *)this + 11);
+      if ( IsChineseLevel )
+      {
+        if ( v19 != 2 )
+          goto LABEL_48;
+        v20 = *((_DWORD *)this + 18);
+        if ( v20 >= 1 )
+        {
+          v21 = v20 - 1;
+          *((_DWORD *)this + 18) = v21;
+          if ( v21 == 25 )
+            LawnApp::AddTodParticle(*(_DWORD *)this, *((_DWORD *)this + 2), *((_DWORD *)this + 3), (int)&loc_61A80, 4);
+          goto LABEL_48;
+        }
+        if ( v20 )
+        {
+LABEL_48:
+          v35 = LawnApp::ReanimationGet(*(_DWORD *)this, *((_DWORD *)this + 7));
+          return Reanimation::Update(v35, 1);
+        }
+        LawnApp::PlayFoley(*(_DWORD *)this, 55);
+        Board::DoFwoosh(*((Board **)this + 1), *((_DWORD *)this + 5));
+        Board::ShakeBoard(*((_DWORD **)this + 1), 3, -4);
+        LawnApp::Vibrate(*(LawnApp **)this);
+        LawnMower::BurnRow(this, *((_DWORD *)this + 5));
+        v22 = *((_DWORD *)this + 1) + 4 * *((_DWORD *)this + 5);
+        v24 = *(_DWORD *)(v22 + 1900);
+        v23 = (_DWORD *)(v22 + 1900);
+        if ( v24 )
+          *v23 = 20;
+      }
+      else
+      {
+        result = v19 - 2;
+        if ( (unsigned int)(v19 - 2) > 1 )
+          return result;
+        v25 = 0;
+        v26 = *((_DWORD *)this + 8);
+        if ( *((_DWORD *)this + 13) == 1 )
+          v25 = 1u;
+        v12.f32[0] = flt_11F574[v25];
+        if ( v26 >= 1 )
+        {
+          *((_DWORD *)this + 8) = v26 - v8;
+          v12.i32[0] = TodAnimateCurveFloat(50, 0, v26 - v8, v12.i32[0], 1065353216, 11);
+        }
+        v13.i32[0] = v8;
+        v3.i32[0] = *((_DWORD *)this + 2);
+        v27 = vcvt_f32_s32(v13);
+        v28 = vmul_f32(v27, v12);
+        v27.i32[0] = 1109393408;
+        v29 = vadd_f32(v3, v28);
+        v30 = vadd_f32(v29, v27);
+        *((_DWORD *)this + 2) = v29.i32[0];
+        v29.i32[0] = 23.0;
+        v30.i32[0] = Board::GetPosYBasedOnRow(*((Board **)this + 1), v30.f32[0], *((_DWORD *)this + 5));
+        v31 = vadd_f32(v30, v29);
+        *((_DWORD *)this + 3) = v31.i32[0];
+        v32 = *((_DWORD *)this + 13);
+        if ( v32 == 1 )
+        {
+          LawnMower::UpdatePool(this);
+          v32 = *((_DWORD *)this + 13);
+        }
+        if ( !v32 && *(_DWORD *)(*((_DWORD *)this + 1) + 4 * *((_DWORD *)this + 5) + 1824) == 2 )
+        {
+          v4.i32[0] = 1112014848;
+          if ( *((float *)this + 2) > 50.0 )
+          {
+            v30.i32[0] = 25.0;
+            v3.i32[0] = *((_DWORD *)this + 3);
+            v33 = vadd_f32(v3, v30);
+            v34 = LawnApp::AddReanimation(
+                    *(_DWORD *)this,
+                    *((Sexy **)this + 2),
+                    (Sexy *)v33.i32[0],
+                    *((_DWORD *)this + 4) + 1,
+                    32,
+                    1);
+            Reanimation::OverrideScale((int)v34, 1.2, 0.8);
+            v33.i32[0] = *((_DWORD *)this + 2);
+            v31.i32[0] = 1116078080;
+            v30 = vadd_f32(v33, v4);
+            v3.i32[0] = *((_DWORD *)this + 3);
+            LawnApp::AddTodParticle(
+              *(_DWORD *)this,
+              v30.i32[0],
+              vadd_f32(v3, v31).i32[0],
+              *((_DWORD *)this + 4) + 1,
+              22);
+            (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)this + 216))(
+              *(_DWORD *)this,
+              Sexy::SOUND_ZOMBIE_ENTERING_WATER);
+            TodFoley::StopFoley(*(_DWORD *)(*(_DWORD *)this + 1852), 2);
+            LawnMower::Die(this);
+          }
+        }
+        v30.i32[0] = LODWORD(Sexy::BOARD_EXTRA_ROOM) + Sexy::Global_PcScreen_Width;
+        if ( *((float *)this + 2) <= vcvt_f32_s32((int32x2_t)v30).f32[0] )
+          goto LABEL_48;
+      }
+      LawnMower::Die(this);
+      goto LABEL_48;
+    }
+  }
+  else
+  {
+    v11 = *((_DWORD *)this + 9) + AdaptiveFrames;
+    *((_DWORD *)this + 9) = v11;
+    result = TodAnimateCurveFloat(0, 100, v11, -1021313024, -1045954560, 4);
+    v2.i32[0] = result;
+    v1.f32[0] = Sexy::BOARD_EXTRA_ROOM;
+    *((_DWORD *)this + 2) = vadd_f32(v2, vcvt_f32_s32((int32x2_t)v1)).u32[0];
+    if ( *((int *)this + 9) >= 100 )
+      *((_DWORD *)this + 11) = 1;
+  }
+  return result;
+}
+
+
+2682. __GLOBAL__I__ZN9LawnMower19LawnMowerInitializeEi  (Address: 0x11f588)
+伪c代码:
+int __fastcall `global constructor keyed to'LawnMower::LawnMowerInitialize(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

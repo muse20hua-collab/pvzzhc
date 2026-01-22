@@ -1,0 +1,651 @@
+5409. -[GADOpener dealloc]  (Address: 0x24dc78)
+伪c代码:
+void __cdecl -[GADOpener dealloc](GADOpener *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621BF8](self->delegateManager_, "release");
+  MEMORY[0x621A50](self->referringURL_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADOpener;
+  -[GADOpener dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5410. -[GADOpener checkStateWithParamter:]  (Address: 0x24dcdc)
+伪c代码:
+char __cdecl -[GADOpener checkStateWithParamter:](GADOpener *self, SEL a2, id a3)
+{
+  UIViewController *v4; // r1
+  char result; // r0
+
+  v4 = -[GADOpener viewController](self, "viewController");
+  result = 0;
+  if ( v4 )
+    return a3 != 0;
+  return result;
+}
+
+------------------------------
+
+5411. -[GADOpener didOpen]  (Address: 0x24dd08)
+伪c代码:
+void __cdecl -[GADOpener didOpen](GADOpener *self, SEL a2)
+{
+  NSArray *v2; // r4
+  GADClickTrackerCollection *v3; // r0
+
+  v2 = -[GADObjectPrivate pendingClickURLs](self->adController_, "pendingClickURLs");
+  v3 = +[GADClickTrackerCollection sharedInstance](&OBJC_CLASS___GADClickTrackerCollection, "sharedInstance");
+  -[GADClickTrackerCollection trackURLs:](v3, "trackURLs:", v2);
+}
+
+------------------------------
+
+5412. -[GADOpener openNotification:]  (Address: 0x24dd5c)
+伪c代码:
+void __cdecl -[GADOpener openNotification:](GADOpener *self, SEL a2, id a3)
+{
+  id v3; // r0
+  NSURL *v4; // r5
+  NSURL *v5; // r0
+  NSURL *v6; // r4
+  NSURL *v7; // r6
+  char v8; // r0
+  char **v9; // r0
+  const char *v10; // r1
+  GADOpener *v11; // r0
+  NSURL *v12; // r2
+  int v13; // r4
+  id v14; // [sp+4h] [bp-B0h]
+  id v16; // [sp+10h] [bp-A4h]
+  id v17; // [sp+14h] [bp-A0h]
+  char v18; // [sp+18h] [bp-9Ch]
+  NSURL *v19; // [sp+1Ch] [bp-98h]
+
+  v16 = objc_msgSend(a3, "parameters");
+  v17 = objc_msgSend(v16, "objectForKey:", CFSTR("a"));
+  v3 = objc_msgSend(v16, "objectForKey:", CFSTR("u"));
+  v4 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v3);
+  v5 = (NSURL *)objc_msgSend(v16, "objectForKey:", CFSTR("html"));
+  v6 = v5;
+  if ( v4 )
+  {
+    v8 = 0;
+    v7 = v6;
+  }
+  else
+  {
+    v7 = v5;
+    if ( (!v5 || !(unsigned __int8)objc_msgSend(v17, "isEqualToString:", CFSTR("webapp")))
+      && !(unsigned __int8)objc_msgSend(v17, "isEqualToString:", CFSTR("expand")) )
+    {
+      return;
+    }
+    v8 = 1;
+    v4 = 0;
+  }
+  v19 = v6;
+  v18 = v8;
+  v14 = objc_msgSend(v16, "objectForKey:", CFSTR("o"));
+  v13 = 2;
+  if ( !(unsigned __int8)objc_msgSend(v14, "isEqualToString:", CFSTR("p")) )
+  {
+    v13 = 3;
+    if ( !(unsigned __int8)objc_msgSend(v14, "isEqualToString:", CFSTR("l")) )
+      v13 = 1;
+  }
+  if ( (unsigned __int8)objc_msgSend(v17, "isEqualToString:", CFSTR("browser")) )
+  {
+    -[GADOpener openBrowserToURL:supportedOrientations:](self, "openBrowserToURL:supportedOrientations:", v4, v13);
+    return;
+  }
+  if ( (unsigned __int8)objc_msgSend(v17, "isEqualToString:", CFSTR("webapp")) )
+  {
+    if ( !v18 )
+    {
+      v9 = &selRef_openWebApp_supportedOrientations_;
+LABEL_11:
+      v10 = *v9;
+      v11 = self;
+      v12 = v4;
+LABEL_12:
+      objc_msgSend(v11, v10, v12, v13);
+      return;
+    }
+    if ( v7 )
+    {
+      v10 = "openWebAppWithHTML:supportedOrientations:";
+      v11 = self;
+      v12 = v19;
+      goto LABEL_12;
+    }
+  }
+  else if ( (unsigned __int8)objc_msgSend(v17, "isEqualToString:", CFSTR("expand")) )
+  {
+    -[GADOpener expandToWebAppWithSupportedOrientations:](self, "expandToWebAppWithSupportedOrientations:", v13);
+  }
+  else
+  {
+    if ( (unsigned __int8)objc_msgSend(v17, "isEqualToString:", CFSTR("video")) )
+    {
+      v9 = &selRef_openBrowserToURL_supportedOrientations_;
+      goto LABEL_11;
+    }
+    if ( !(unsigned __int8)objc_msgSend(v17, "isEqualToString:", CFSTR("call")) )
+      objc_msgSend(v17, "isEqualToString:", CFSTR("app"));
+    -[GADOpener openApp:](self, "openApp:", v4);
+  }
+}
+
+------------------------------
+
+5413. -[GADOpener openBrowserToURL:supportedOrientations:]  (Address: 0x24e0d8)
+伪c代码:
+void __cdecl -[GADOpener openBrowserToURL:supportedOrientations:](GADOpener *self, SEL a2, id a3, int a4)
+{
+  GADBrowserController *v7; // r0
+  GADBrowserController *v8; // r5
+  GADDelegateManager *v9; // r0
+  UIViewController *v10; // r0
+
+  if ( -[GADOpener checkStateWithParamter:](self, "checkStateWithParamter:", a3) )
+  {
+    v7 = MEMORY[0x621CE4](&OBJC_CLASS___GADBrowserController, "alloc");
+    v8 = -[GADBrowserController init](v7, "init");
+    -[GADViewController setSupportedOrientations:](v8, "setSupportedOrientations:", a4);
+    -[GADViewController setOpeningWebView:](v8, "setOpeningWebView:", self->openingWebView_);
+    -[GADBrowserController load:referringURL:](v8, "load:referringURL:", a3, self->referringURL_);
+    v9 = -[GADOpener delegateManager](self, "delegateManager");
+    -[GADViewController setDelegateManager:](v8, "setDelegateManager:", v9);
+    v10 = -[GADOpener viewController](self, "viewController");
+    -[GADViewController presentFromViewController:](v8, "presentFromViewController:", v10);
+    MEMORY[0x621CE8](v8, "release");
+    -[GADOpener didOpen](self, "didOpen");
+  }
+}
+
+------------------------------
+
+5414. -[GADOpener overlayWithWebView:orientations:]  (Address: 0x24e1fc)
+伪c代码:
+id __cdecl -[GADOpener overlayWithWebView:orientations:](GADOpener *self, SEL a2, id a3, int a4)
+{
+  GADWebAppViewController *v7; // r0
+  GADWebAppViewController *v8; // r5
+  GADDelegateManager *v9; // r0
+  GADObjectPrivate *v10; // r0
+
+  v7 = MEMORY[0x621CEC](&OBJC_CLASS___GADWebAppViewController, "alloc");
+  v8 = -[GADWebAppViewController initWithWebView:](v7, "initWithWebView:", a3);
+  -[GADViewController setSupportedOrientations:](v8, "setSupportedOrientations:", a4);
+  -[GADViewController setOpeningWebView:](v8, "setOpeningWebView:", self->openingWebView_);
+  v9 = -[GADOpener delegateManager](self, "delegateManager");
+  -[GADViewController setDelegateManager:](v8, "setDelegateManager:", v9);
+  v10 = -[GADOpener adController](self, "adController");
+  -[GADWebAppViewController setAdController:](v8, "setAdController:", v10);
+  return MEMORY[0x621CF0](v8, "autorelease");
+}
+
+------------------------------
+
+5415. -[GADOpener openWebApp:supportedOrientations:]  (Address: 0x24e2cc)
+伪c代码:
+void __cdecl -[GADOpener openWebApp:supportedOrientations:](GADOpener *self, SEL a2, id a3, int a4)
+{
+  id v7; // r6
+  UIViewController *v8; // r0
+
+  if ( -[GADOpener checkStateWithParamter:](self, "checkStateWithParamter:", a3) )
+  {
+    v7 = -[GADOpener overlayWithWebView:orientations:](self, "overlayWithWebView:orientations:", 0, a4);
+    objc_msgSend(v7, "load:", a3);
+    v8 = -[GADOpener viewController](self, "viewController");
+    objc_msgSend(v7, "presentFromViewController:", v8);
+    -[GADOpener didOpen](self, "didOpen");
+  }
+}
+
+------------------------------
+
+5416. -[GADOpener openWebAppWithHTML:supportedOrientations:]  (Address: 0x24e358)
+伪c代码:
+void __cdecl -[GADOpener openWebAppWithHTML:supportedOrientations:](GADOpener *self, SEL a2, id a3, int a4)
+{
+  id v7; // r6
+  UIViewController *v8; // r0
+
+  if ( -[GADOpener checkStateWithParamter:](self, "checkStateWithParamter:", a3) )
+  {
+    v7 = -[GADOpener overlayWithWebView:orientations:](self, "overlayWithWebView:orientations:", 0, a4);
+    objc_msgSend(v7, "loadHTML:baseURL:", a3, 0);
+    v8 = -[GADOpener viewController](self, "viewController");
+    objc_msgSend(v7, "presentFromViewController:", v8);
+    -[GADOpener didOpen](self, "didOpen");
+  }
+}
+
+------------------------------
+
+5417. -[GADOpener expandToWebAppWithSupportedOrientations:]  (Address: 0x24e3e8)
+伪c代码:
+void __cdecl -[GADOpener expandToWebAppWithSupportedOrientations:](GADOpener *self, SEL a2, int a3)
+{
+  UIViewController *v5; // r5
+  id v6; // r0
+  id v7; // r5
+  UIViewController *v8; // r0
+
+  if ( -[GADOpener checkStateWithParamter:](self, "checkStateWithParamter:", self->webView_) )
+  {
+    v5 = -[GADOpener viewController](self, "viewController");
+    v6 = MEMORY[0x621BB4](&OBJC_CLASS___GADViewController, "class");
+    if ( !(unsigned __int8)MEMORY[0x621BB8](v5, "isKindOfClass:", v6) )
+    {
+      v7 = -[GADOpener overlayWithWebView:orientations:](self, "overlayWithWebView:orientations:", self->webView_, a3);
+      v8 = -[GADOpener viewController](self, "viewController");
+      objc_msgSend(v7, "presentFromViewController:", v8);
+      -[GADOpener didOpen](self, "didOpen");
+    }
+  }
+}
+
+------------------------------
+
+5418. -[GADOpener openApp:]  (Address: 0x24e4b8)
+伪c代码:
+void __cdecl -[GADOpener openApp:](GADOpener *self, SEL a2, id a3)
+{
+  int v5; // r0
+  GADDelegateManager *v6; // r0
+  UIApplication *v7; // r0
+
+  if ( a3 )
+  {
+    -[GADOpener didOpen](self, "didOpen");
+    if ( +[GADClickTracker activeTrackings](&OBJC_CLASS___GADClickTracker, "activeTrackings")
+      && (v5 = -[GADOpener openApp:].repeatCount, ++-[GADOpener openApp:].repeatCount, v5 <= 2) )
+    {
+      MEMORY[0x621CF4](self, "performSelector:withObject:afterDelay:", "openApp:", a3, 858993459, 1070805811);
+    }
+    else
+    {
+      -[GADOpener openApp:].repeatCount = 0;
+      v6 = -[GADOpener delegateManager](self, "delegateManager");
+      -[GADDelegateManager willLeaveApplication](v6, "willLeaveApplication");
+      self->didOpenAnotherApplication_ = 1;
+      v7 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+      MEMORY[0x621CF8](v7, "performSelector:withObject:afterDelay:", "openURL:", a3, 0, 0);
+    }
+  }
+}
+
+------------------------------
+
+5419. -[GADOpener presentComposerController:]  (Address: 0x24e5bc)
+伪c代码:
+void __cdecl -[GADOpener presentComposerController:](GADOpener *self, SEL a2, id a3)
+{
+  id v5; // r6
+  id v6; // r0
+  int v7; // r4
+  UIApplication *v8; // r0
+  unsigned __int8 v9; // r0
+  unsigned __int8 v10; // r1
+  UIViewController *viewController; // r0
+  UIApplication *v12; // r0
+  int v13; // [sp+0h] [bp-20h]
+
+  if ( a3 )
+  {
+    v5 = MEMORY[0x621CFC](self->viewController_, "class");
+    v6 = MEMORY[0x621BB4](&OBJC_CLASS___GADViewController, "class");
+    if ( !(unsigned __int8)objc_msgSend(v5, "isSubclassOfClass:", v6)
+      || (unsigned __int8)MEMORY[0x621D00](self->viewController_, "viewDidAppear") )
+    {
+      v7 = 0;
+      v8 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+      if ( MEMORY[0x621BCC](v8, "isStatusBarHidden") )
+      {
+        v9 = +[GADIdentifierUtilities isOSAtLeastMajor:minor:bug:](
+               &OBJC_CLASS___GADIdentifierUtilities,
+               "isOSAtLeastMajor:minor:bug:",
+               5,
+               0,
+               0);
+        v7 = v9;
+        if ( v9 )
+          v7 = 1;
+      }
+      v10 = (unsigned __int8)MEMORY[0x621CD8](
+                               self->viewController_,
+                               "respondsToSelector:",
+                               "presentViewController:animated:completion:");
+      viewController = self->viewController_;
+      if ( v10 )
+        MEMORY[0x621D04](viewController, "presentViewController:animated:completion:", a3, 1, 0);
+      else
+        MEMORY[0x621D08](viewController, "presentModalViewController:animated:", a3, 1, v13);
+      if ( v7 )
+      {
+        v12 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+        MEMORY[0x621D0C](v12, "setStatusBarHidden:", 1);
+      }
+    }
+    else
+    {
+      MEMORY[0x621CF4](self, "performSelector:withObject:afterDelay:", "presentComposerController:", a3, 0, 1070596096);
+    }
+  }
+}
+
+------------------------------
+
+5420. -[GADOpener openEmailComposer:]  (Address: 0x24e74c)
+伪c代码:
+void __cdecl -[GADOpener openEmailComposer:](GADOpener *self, SEL a2, id a3)
+{
+  id v5; // r4
+  id v6; // r0
+  const char *v7; // r0
+  char *v8; // r4
+  int v9; // r6
+  char *v10; // r0
+  id v11; // r11
+  char *v12; // r5
+  id v13; // r0
+  MFMailComposeViewController *v14; // r0
+  MFMailComposeViewController *v15; // r5
+  NSArray *v16; // r0
+  id v17; // r0
+  id v18; // r0
+  id v19; // r0
+  id v20; // r0
+  id v21; // r0
+  id v22; // r0
+  _DWORD v23[8]; // [sp+0h] [bp-20h] BYREF
+
+  if ( !-[GADOpener checkStateWithParamter:](self, "checkStateWithParamter:", a3) )
+    return;
+  v5 = objc_msgSend(a3, "absoluteString");
+  v6 = objc_msgSend(CFSTR("mailto:"), "length");
+  v7 = (const char *)objc_msgSend(v5, "substringFromIndex:", v6);
+  v8 = (char *)v7;
+  if ( !v7 )
+  {
+    v9 = 0;
+    v23[1] = 0;
+    v23[0] = 0;
+    v10 = (char *)objc_msgSend(0, "substringToIndex:", 0);
+LABEL_6:
+    v12 = v10;
+    v13 = objc_msgSend(v8, "substringFromIndex:", v9 + 1);
+    v8 = v12;
+    v11 = +[GADNetworkUtilities dictionaryFromQueryString:withLowercaseKeys:](
+            &OBJC_CLASS___GADNetworkUtilities,
+            "dictionaryFromQueryString:withLowercaseKeys:",
+            v13,
+            1);
+    goto LABEL_7;
+  }
+  v11 = 0;
+  objc_msgSend_stret(v23, v7, "rangeOfString:", CFSTR("?"));
+  v9 = v23[0];
+  if ( v23[0] != 0x7FFFFFFF )
+  {
+    v10 = (char *)objc_msgSend(v8, "substringToIndex:", v23[0]);
+    goto LABEL_6;
+  }
+LABEL_7:
+  v14 = MEMORY[0x621D10](&OBJC_CLASS___MFMailComposeViewController, "alloc");
+  v15 = MEMORY[0x621D14](v14, "init");
+  MEMORY[0x621D18](v15, "setMailComposeDelegate:", self);
+  v16 = MEMORY[0x621380](&OBJC_CLASS___NSArray, "arrayWithObject:", v8);
+  MEMORY[0x621D1C](v15, "setToRecipients:", v16);
+  v17 = objc_msgSend(v11, "objectForKey:", CFSTR("cc"));
+  v18 = objc_msgSend(v17, "componentsSeparatedByString:", CFSTR(","));
+  MEMORY[0x621D20](v15, "setCcRecipients:", v18);
+  v19 = objc_msgSend(v11, "objectForKey:", CFSTR("bcc"));
+  v20 = objc_msgSend(v19, "componentsSeparatedByString:", CFSTR(","));
+  MEMORY[0x621D24](v15, "setBccRecipients:", v20);
+  v21 = objc_msgSend(v11, "objectForKey:", CFSTR("subject"));
+  MEMORY[0x621D28](v15, "setSubject:", v21);
+  v22 = objc_msgSend(v11, "objectForKey:", CFSTR("body"));
+  MEMORY[0x621D2C](v15, "setMessageBody:isHTML:", v22, 0);
+  MEMORY[0x621D30](v15, "setModalTransitionStyle:", 0);
+  if ( v15 )
+    -[GADOpener presentComposerController:](self, "presentComposerController:", v15);
+  MEMORY[0x621D34](v15, "release");
+  -[GADOpener didOpen](self, "didOpen");
+}
+
+------------------------------
+
+5421. -[GADOpener openSmsComposer:]  (Address: 0x24e9d0)
+伪c代码:
+void __cdecl -[GADOpener openSmsComposer:](GADOpener *self, SEL a2, id a3)
+{
+  id v5; // r4
+  id v6; // r0
+  const char *v7; // r0
+  char *v8; // r5
+  int v9; // r4
+  char *v10; // r0
+  id v11; // r10
+  char *v12; // r6
+  id v13; // r0
+  MFMessageComposeViewController *v14; // r0
+  MFMessageComposeViewController *v15; // r6
+  id v16; // r0
+  id v17; // r0
+  _DWORD v18[8]; // [sp+4h] [bp-20h] BYREF
+
+  if ( -[GADOpener checkStateWithParamter:](self, "checkStateWithParamter:", a3)
+    && +[GADIdentifierUtilities isOSAtLeastMajor:minor:bug:](
+         &OBJC_CLASS___GADIdentifierUtilities,
+         "isOSAtLeastMajor:minor:bug:",
+         4,
+         0,
+         0)
+    && MEMORY[0x621D3C](&OBJC_CLASS___MFMessageComposeViewController, "canSendText") )
+  {
+    v5 = objc_msgSend(a3, "absoluteString");
+    v6 = objc_msgSend(CFSTR("sms:"), "length");
+    v7 = (const char *)objc_msgSend(v5, "substringFromIndex:", v6);
+    v8 = (char *)v7;
+    if ( v7 )
+    {
+      v11 = 0;
+      objc_msgSend_stret(v18, v7, "rangeOfString:", CFSTR("?"));
+      v9 = v18[0];
+      if ( v18[0] == 0x7FFFFFFF )
+      {
+LABEL_9:
+        v14 = MEMORY[0x621D38](&OBJC_CLASS___MFMessageComposeViewController, "alloc");
+        v15 = MEMORY[0x621D40](v14, "init");
+        MEMORY[0x621D44](v15, "setMessageComposeDelegate:", self);
+        v16 = objc_msgSend(v8, "componentsSeparatedByString:", CFSTR(","));
+        MEMORY[0x621D48](v15, "setRecipients:", v16);
+        v17 = objc_msgSend(v11, "objectForKey:", CFSTR("body"));
+        MEMORY[0x621D4C](v15, "setBody:", v17);
+        MEMORY[0x621D50](v15, "setModalTransitionStyle:", 0);
+        -[GADOpener presentComposerController:](self, "presentComposerController:", v15);
+        MEMORY[0x621D54](v15, "release");
+        -[GADOpener didOpen](self, "didOpen");
+        return;
+      }
+      v10 = (char *)objc_msgSend(v8, "substringToIndex:", v18[0]);
+    }
+    else
+    {
+      v9 = 0;
+      v18[1] = 0;
+      v18[0] = 0;
+      v10 = (char *)objc_msgSend(0, "substringToIndex:", 0);
+    }
+    v12 = v10;
+    v13 = objc_msgSend(v8, "substringFromIndex:", v9 + 1);
+    v8 = v12;
+    v11 = +[GADNetworkUtilities dictionaryFromQueryString:withLowercaseKeys:](
+            &OBJC_CLASS___GADNetworkUtilities,
+            "dictionaryFromQueryString:withLowercaseKeys:",
+            v13,
+            1);
+    goto LABEL_9;
+  }
+}
+
+------------------------------
+
+5422. -[GADOpener mailComposeController:didFinishWithResult:error:]  (Address: 0x24ec04)
+伪c代码:
+void __cdecl -[GADOpener mailComposeController:didFinishWithResult:error:](
+        GADOpener *self,
+        SEL a2,
+        id a3,
+        int a4,
+        id a5)
+{
+  MEMORY[0x621BE0](self->viewController_, "dismissModalViewControllerAnimated:", 1, a4);
+  MEMORY[0x621D58](self->viewController_, "becomeFirstResponder");
+}
+
+------------------------------
+
+5423. -[GADOpener messageComposeViewController:didFinishWithResult:]  (Address: 0x24ec40)
+伪c代码:
+void __cdecl -[GADOpener messageComposeViewController:didFinishWithResult:](GADOpener *self, SEL a2, id a3, int a4)
+{
+  MEMORY[0x621BE0](self->viewController_, "dismissModalViewControllerAnimated:", 1, a4);
+  MEMORY[0x621D58](self->viewController_, "becomeFirstResponder");
+}
+
+------------------------------
+
+5424. -[GADOpener delegateManager]  (Address: 0x24ec7c)
+伪c代码:
+GADDelegateManager *__cdecl -[GADOpener delegateManager](GADOpener *self, SEL a2)
+{
+  return self->delegateManager_;
+}
+
+------------------------------
+
+5425. -[GADOpener setDelegateManager:]  (Address: 0x24ec8c)
+伪c代码:
+void __cdecl -[GADOpener setDelegateManager:](GADOpener *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 0);
+}
+
+------------------------------
+
+5426. -[GADOpener viewController]  (Address: 0x24ecb0)
+伪c代码:
+UIViewController *__cdecl -[GADOpener viewController](GADOpener *self, SEL a2)
+{
+  return self->viewController_;
+}
+
+------------------------------
+
+5427. -[GADOpener setViewController:]  (Address: 0x24ecc0)
+伪c代码:
+void __cdecl -[GADOpener setViewController:](GADOpener *self, SEL a2, id a3)
+{
+  self->viewController_ = (UIViewController *)a3;
+}
+
+------------------------------
+
+5428. -[GADOpener referringURL]  (Address: 0x24ecd0)
+伪c代码:
+NSURL *__cdecl -[GADOpener referringURL](GADOpener *self, SEL a2)
+{
+  return self->referringURL_;
+}
+
+------------------------------
+
+5429. -[GADOpener setReferringURL:]  (Address: 0x24ece0)
+伪c代码:
+void __cdecl -[GADOpener setReferringURL:](GADOpener *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 12, a3, 0, 0);
+}
+
+------------------------------
+
+5430. -[GADOpener webView]  (Address: 0x24ed04)
+伪c代码:
+GADWebView *__cdecl -[GADOpener webView](GADOpener *self, SEL a2)
+{
+  return self->webView_;
+}
+
+------------------------------
+
+5431. -[GADOpener setWebView:]  (Address: 0x24ed14)
+伪c代码:
+void __cdecl -[GADOpener setWebView:](GADOpener *self, SEL a2, id a3)
+{
+  self->webView_ = (GADWebView *)a3;
+}
+
+------------------------------
+
+5432. -[GADOpener openingWebView]  (Address: 0x24ed24)
+伪c代码:
+GADWebView *__cdecl -[GADOpener openingWebView](GADOpener *self, SEL a2)
+{
+  return self->openingWebView_;
+}
+
+------------------------------
+
+5433. -[GADOpener setOpeningWebView:]  (Address: 0x24ed34)
+伪c代码:
+void __cdecl -[GADOpener setOpeningWebView:](GADOpener *self, SEL a2, id a3)
+{
+  self->openingWebView_ = (GADWebView *)a3;
+}
+
+------------------------------
+
+5434. -[GADOpener adController]  (Address: 0x24ed44)
+伪c代码:
+GADObjectPrivate *__cdecl -[GADOpener adController](GADOpener *self, SEL a2)
+{
+  return self->adController_;
+}
+
+------------------------------
+
+5435. -[GADOpener setAdController:]  (Address: 0x24ed54)
+伪c代码:
+void __cdecl -[GADOpener setAdController:](GADOpener *self, SEL a2, id a3)
+{
+  self->adController_ = (GADObjectPrivate *)a3;
+}
+
+------------------------------
+
+5436. -[GADOpener didOpenAnotherApplication]  (Address: 0x24ed64)
+伪c代码:
+char __cdecl -[GADOpener didOpenAnotherApplication](GADOpener *self, SEL a2)
+{
+  return self->didOpenAnotherApplication_;
+}
+
+------------------------------
+
+5437. -[GADOpener setDidOpenAnotherApplication:]  (Address: 0x24ed74)
+伪c代码:
+void __cdecl -[GADOpener setDidOpenAnotherApplication:](GADOpener *self, SEL a2, char a3)
+{
+  self->didOpenAnotherApplication_ = a3;
+}
+
+------------------------------
+

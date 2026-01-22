@@ -1,0 +1,354 @@
+
+6299. __ZN4Sexy8DataSync8SyncLongERl  (Address: 0x285798)
+伪c代码:
+_DWORD *__fastcall Sexy::DataSync::SyncLong(Sexy::DataWriter **this, unsigned int *a2)
+{
+  _DWORD *result; // r0
+
+  if ( !this[1] )
+    return Sexy::DataWriter::WriteLong(this[2], *a2);
+  result = (_DWORD *)Sexy::DataReader::ReadLong(this[1]);
+  *a2 = (unsigned int)result;
+  return result;
+}
+
+
+6300. __ZN4Sexy8DataSync8SyncLongERm  (Address: 0x2857d0)
+伪c代码:
+_DWORD *__fastcall Sexy::DataSync::SyncLong(Sexy::DataWriter **this, unsigned int *a2)
+{
+  _DWORD *result; // r0
+
+  if ( !this[1] )
+    return Sexy::DataWriter::WriteLong(this[2], *a2);
+  result = (_DWORD *)Sexy::DataReader::ReadLong(this[1]);
+  *a2 = (unsigned int)result;
+  return result;
+}
+
+
+6301. __ZN4Sexy8DataSync8SyncLongERi  (Address: 0x285808)
+伪c代码:
+_DWORD *__fastcall Sexy::DataSync::SyncLong(Sexy::DataWriter **this, unsigned int *a2)
+{
+  _DWORD *result; // r0
+
+  if ( !this[1] )
+    return Sexy::DataWriter::WriteLong(this[2], *a2);
+  result = (_DWORD *)Sexy::DataReader::ReadLong(this[1]);
+  *a2 = (unsigned int)result;
+  return result;
+}
+
+
+6302. __ZN4Sexy8DataSync17ResetPointerTableEv  (Address: 0x285840)
+伪c代码:
+int __fastcall Sexy::DataSync::ResetPointerTable(Sexy::DataSync *this)
+{
+  _Rb_tree_node_base **p_M_left; // r5
+  _Rb_tree_node_base *v3; // r0
+  _Rb_tree_node_base *v4; // r1
+  int inserted; // r0
+  _Rb_tree_node_base *v6; // r1
+  _Rb_tree_node_base *v7; // r0
+  int result; // r0
+  char *v9; // [sp+4h] [bp-2Ch]
+
+  v9 = (char *)this + 104;
+  p_M_left = (_Rb_tree_node_base **)((char *)this + 112);
+  ((void (*)(void))std::_Rb_tree<int,std::pair<int const,void *>,std::_Select1st<std::pair<int const,void *>>,std::less<int>,std::allocator<std::pair<int const,void *>>>::_M_erase)();
+  *((_DWORD *)this + 29) = (char *)this + 108;
+  *p_M_left = 0;
+  *((_DWORD *)this + 30) = (char *)this + 108;
+  *((_DWORD *)this + 31) = 0;
+  std::_Rb_tree<void *,std::pair<void * const,int>,std::_Select1st<std::pair<void * const,int>>,std::less<void *>,std::allocator<std::pair<void * const,int>>>::_M_erase(
+    (char *)this + 80,
+    *((_DWORD *)this + 22));
+  *((_DWORD *)this + 23) = (char *)this + 84;
+  *((_DWORD *)this + 22) = 0;
+  *((_DWORD *)this + 24) = (char *)this + 84;
+  *((_DWORD *)this + 25) = 0;
+  *((_DWORD *)this + 45) = *((_DWORD *)this + 44);
+  std::_Rb_tree<void *,std::pair<void * const,int>,std::_Select1st<std::pair<void * const,int>>,std::less<void *>,std::allocator<std::pair<void * const,int>>>::_M_erase(
+    (char *)this + 128,
+    *((_DWORD *)this + 34));
+  *((_DWORD *)this + 34) = 0;
+  *((_DWORD *)this + 35) = (char *)this + 132;
+  *((_DWORD *)this + 36) = (char *)this + 132;
+  *((_DWORD *)this + 37) = 0;
+  std::_Rb_tree<int,std::pair<int const,void *>,std::_Select1st<std::pair<int const,void *>>,std::less<int>,std::allocator<std::pair<int const,void *>>>::_M_erase(
+    (char *)this + 152,
+    *((_DWORD *)this + 40));
+  *((_DWORD *)this + 41) = (char *)this + 156;
+  *((_DWORD *)this + 40) = 0;
+  *((_DWORD *)this + 42) = (char *)this + 156;
+  *((_DWORD *)this + 43) = 0;
+  *((_DWORD *)this + 47) = 2;
+  v3 = (_Rb_tree_node_base *)*((_DWORD *)this + 22);
+  if ( v3 )
+  {
+    do
+    {
+      v4 = v3;
+      v3 = v3->_M_left;
+    }
+    while ( v3 );
+    if ( v4 != (_Rb_tree_node_base *)((char *)this + 84) )
+    {
+      inserted = (int)v4;
+      if ( !v4[1]._M_color )
+        goto LABEL_7;
+    }
+  }
+  else
+  {
+    v4 = (_Rb_tree_node_base *)((char *)this + 84);
+  }
+  inserted = std::_Rb_tree<void *,std::pair<void * const,int>,std::_Select1st<std::pair<void * const,int>>,std::less<void *>,std::allocator<std::pair<void * const,int>>>::_M_insert_unique(
+               (int)this + 80,
+               v4);
+LABEL_7:
+  *(_DWORD *)(inserted + 20) = 0;
+  v6 = (_Rb_tree_node_base *)((char *)this + 108);
+  while ( 1 )
+  {
+    v7 = *p_M_left;
+    if ( !*p_M_left )
+      break;
+    if ( v7[1]._M_color >= 0 )
+    {
+      v6 = *p_M_left;
+      p_M_left = &v7->_M_left;
+    }
+    else
+    {
+      p_M_left = &v7->_M_right;
+    }
+  }
+  if ( v6 == (_Rb_tree_node_base *)((char *)this + 108) || v6[1]._M_color >= 1 )
+    result = std::_Rb_tree<int,std::pair<int const,void *>,std::_Select1st<std::pair<int const,void *>>,std::less<int>,std::allocator<std::pair<int const,void *>>>::_M_insert_unique(
+               (int)v9,
+               v6);
+  else
+    result = (int)v6;
+  *(_DWORD *)(result + 20) = 0;
+  return result;
+}
+
+
+6303. __ZN4Sexy8DataSync10SyncStringERSs  (Address: 0x2859c0)
+伪c代码:
+_DWORD *__fastcall Sexy::DataSync::SyncString(Sexy::DataReader **this, std::string *a2)
+{
+  if ( this[1] )
+    return (_DWORD *)Sexy::DataReader::ReadString(this[1], a2);
+  else
+    return Sexy::DataWriter::WriteString(this[2], a2);
+}
+
+
+6304. __ZN4Sexy8DataSync8SyncBoolERb  (Address: 0x2859ec)
+伪c代码:
+_DWORD *__fastcall Sexy::DataSync::SyncBool(Sexy::DataWriter **this, bool *a2)
+{
+  _DWORD *result; // r0
+
+  if ( !this[1] )
+    return Sexy::DataWriter::WriteBool(this[2], *a2);
+  result = (_DWORD *)Sexy::DataReader::ReadBool(this[1]);
+  *a2 = (char)result;
+  return result;
+}
+
+
+6305. __ZN4Sexy8DataSync9SyncBytesEPvm  (Address: 0x285a24)
+伪c代码:
+_DWORD *__fastcall Sexy::DataSync::SyncBytes(Sexy::DataReader **this, void *a2, unsigned int a3)
+{
+  if ( this[1] )
+    return (_DWORD *)Sexy::DataReader::ReadBytes(this[1], a2, a3);
+  else
+    return Sexy::DataWriter::WriteBytes(this[2], a2, a3);
+}
+
+
+6306. __ZN4Sexy8DataSyncD0Ev  (Address: 0x285a50)
+伪c代码:
+void __fastcall Sexy::DataSync::~DataSync(Sexy::DataSync *this)
+{
+  void *v1; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_544BA0;
+  v1 = (void *)*((_DWORD *)this + 44);
+  if ( v1 )
+    operator delete(v1);
+  std::_Rb_tree<int,std::pair<int const,void *>,std::_Select1st<std::pair<int const,void *>>,std::less<int>,std::allocator<std::pair<int const,void *>>>::_M_erase(
+    (char *)this + 152,
+    *((_DWORD *)this + 40));
+  std::_Rb_tree<void *,std::pair<void * const,int>,std::_Select1st<std::pair<void * const,int>>,std::less<void *>,std::allocator<std::pair<void * const,int>>>::_M_erase(
+    (char *)this + 128,
+    *((_DWORD *)this + 34));
+  std::_Rb_tree<int,std::pair<int const,void *>,std::_Select1st<std::pair<int const,void *>>,std::less<int>,std::allocator<std::pair<int const,void *>>>::_M_erase(
+    (char *)this + 104,
+    *((_DWORD *)this + 28));
+  std::_Rb_tree<void *,std::pair<void * const,int>,std::_Select1st<std::pair<void * const,int>>,std::less<void *>,std::allocator<std::pair<void * const,int>>>::_M_erase(
+    (char *)this + 80,
+    *((_DWORD *)this + 22));
+  Sexy::DataWriter::~DataWriter((Sexy::DataSync *)((char *)this + 44));
+  Sexy::DataReader::~DataReader((Sexy::DataSync *)((char *)this + 12));
+  operator delete(this);
+}
+
+
+6307. __ZN4Sexy8DataSyncD1Ev  (Address: 0x285be4)
+伪c代码:
+void __fastcall Sexy::DataSync::~DataSync(Sexy::DataSync *this)
+{
+  Sexy::DataSync::~DataSync(this);
+}
+
+
+6308. __ZN4Sexy8DataSyncD2Ev  (Address: 0x285bf4)
+伪c代码:
+void __fastcall Sexy::DataSync::~DataSync(Sexy::DataSync *this)
+{
+  void *v1; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_544BA0;
+  v1 = (void *)*((_DWORD *)this + 44);
+  if ( v1 )
+    operator delete(v1);
+  std::_Rb_tree<int,std::pair<int const,void *>,std::_Select1st<std::pair<int const,void *>>,std::less<int>,std::allocator<std::pair<int const,void *>>>::_M_erase(
+    (char *)this + 152,
+    *((_DWORD *)this + 40));
+  std::_Rb_tree<void *,std::pair<void * const,int>,std::_Select1st<std::pair<void * const,int>>,std::less<void *>,std::allocator<std::pair<void * const,int>>>::_M_erase(
+    (char *)this + 128,
+    *((_DWORD *)this + 34));
+  std::_Rb_tree<int,std::pair<int const,void *>,std::_Select1st<std::pair<int const,void *>>,std::less<int>,std::allocator<std::pair<int const,void *>>>::_M_erase(
+    (char *)this + 104,
+    *((_DWORD *)this + 28));
+  std::_Rb_tree<void *,std::pair<void * const,int>,std::_Select1st<std::pair<void * const,int>>,std::less<void *>,std::allocator<std::pair<void * const,int>>>::_M_erase(
+    (char *)this + 80,
+    *((_DWORD *)this + 22));
+  Sexy::DataWriter::~DataWriter((Sexy::DataSync *)((char *)this + 44));
+  Sexy::DataReader::~DataReader((Sexy::DataSync *)((char *)this + 12));
+}
+
+
+6309. __ZN4Sexy8DataSyncC2ERNS_10DataWriterE  (Address: 0x285d80)
+伪c代码:
+void __fastcall Sexy::DataSync::DataSync(Sexy::DataSync *this, Sexy::DataWriter *a2)
+{
+  Sexy::DataReader *v4; // [sp+Ch] [bp-9Ch]
+
+  *(_DWORD *)this = off_544BA0;
+  v4 = (Sexy::DataSync *)((char *)this + 12);
+  Sexy::DataReader::DataReader((Sexy::DataSync *)((char *)this + 12));
+  Sexy::DataWriter::DataWriter((_DWORD *)this + 11);
+  *((_DWORD *)this + 21) = 0;
+  *((_DWORD *)this + 22) = 0;
+  *((_DWORD *)this + 23) = 0;
+  *((_DWORD *)this + 24) = 0;
+  *((_DWORD *)this + 25) = 0;
+  *((_DWORD *)this + 23) = (char *)this + 84;
+  *((_DWORD *)this + 24) = (char *)this + 84;
+  *((_DWORD *)this + 27) = 0;
+  *((_DWORD *)this + 28) = 0;
+  *((_DWORD *)this + 29) = 0;
+  *((_DWORD *)this + 30) = 0;
+  *((_DWORD *)this + 31) = 0;
+  *((_DWORD *)this + 29) = (char *)this + 108;
+  *((_DWORD *)this + 30) = (char *)this + 108;
+  *((_DWORD *)this + 33) = 0;
+  *((_DWORD *)this + 34) = 0;
+  *((_DWORD *)this + 35) = 0;
+  *((_DWORD *)this + 36) = 0;
+  *((_DWORD *)this + 37) = 0;
+  *((_DWORD *)this + 35) = (char *)this + 132;
+  *((_DWORD *)this + 36) = (char *)this + 132;
+  *((_DWORD *)this + 39) = 0;
+  *((_DWORD *)this + 40) = 0;
+  *((_DWORD *)this + 41) = 0;
+  *((_DWORD *)this + 42) = 0;
+  *((_DWORD *)this + 43) = 0;
+  *((_DWORD *)this + 41) = (char *)this + 156;
+  *((_DWORD *)this + 42) = (char *)this + 156;
+  *((_DWORD *)this + 44) = 0;
+  *((_DWORD *)this + 45) = 0;
+  *((_DWORD *)this + 46) = 0;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 0;
+  Sexy::DataReader::Close(v4);
+  Sexy::DataWriter::Close((Sexy::DataSync *)((char *)this + 44));
+  *((_BYTE *)this + 76) = 1;
+  Sexy::DataSync::ResetPointerTable(this);
+  *((_DWORD *)this + 2) = a2;
+}
+
+
+6310. __ZN4Sexy8DataSyncC1ERNS_10DataWriterE  (Address: 0x286094)
+伪c代码:
+void __fastcall Sexy::DataSync::DataSync(Sexy::DataSync *this, Sexy::DataWriter *a2)
+{
+  Sexy::DataSync::DataSync(this, a2);
+}
+
+
+6311. __ZN4Sexy8DataSyncC2ERNS_10DataReaderE  (Address: 0x2860a4)
+伪c代码:
+void __fastcall Sexy::DataSync::DataSync(Sexy::DataSync *this, Sexy::DataReader *a2)
+{
+  Sexy::DataReader *v4; // [sp+Ch] [bp-9Ch]
+
+  *(_DWORD *)this = off_544BA0;
+  v4 = (Sexy::DataSync *)((char *)this + 12);
+  Sexy::DataReader::DataReader((Sexy::DataSync *)((char *)this + 12));
+  Sexy::DataWriter::DataWriter((_DWORD *)this + 11);
+  *((_DWORD *)this + 21) = 0;
+  *((_DWORD *)this + 22) = 0;
+  *((_DWORD *)this + 23) = 0;
+  *((_DWORD *)this + 24) = 0;
+  *((_DWORD *)this + 25) = 0;
+  *((_DWORD *)this + 23) = (char *)this + 84;
+  *((_DWORD *)this + 24) = (char *)this + 84;
+  *((_DWORD *)this + 27) = 0;
+  *((_DWORD *)this + 28) = 0;
+  *((_DWORD *)this + 29) = 0;
+  *((_DWORD *)this + 30) = 0;
+  *((_DWORD *)this + 31) = 0;
+  *((_DWORD *)this + 29) = (char *)this + 108;
+  *((_DWORD *)this + 30) = (char *)this + 108;
+  *((_DWORD *)this + 33) = 0;
+  *((_DWORD *)this + 34) = 0;
+  *((_DWORD *)this + 35) = 0;
+  *((_DWORD *)this + 36) = 0;
+  *((_DWORD *)this + 37) = 0;
+  *((_DWORD *)this + 35) = (char *)this + 132;
+  *((_DWORD *)this + 36) = (char *)this + 132;
+  *((_DWORD *)this + 39) = 0;
+  *((_DWORD *)this + 40) = 0;
+  *((_DWORD *)this + 41) = 0;
+  *((_DWORD *)this + 42) = 0;
+  *((_DWORD *)this + 43) = 0;
+  *((_DWORD *)this + 41) = (char *)this + 156;
+  *((_DWORD *)this + 42) = (char *)this + 156;
+  *((_DWORD *)this + 44) = 0;
+  *((_DWORD *)this + 45) = 0;
+  *((_DWORD *)this + 46) = 0;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 0;
+  Sexy::DataReader::Close(v4);
+  Sexy::DataWriter::Close((Sexy::DataSync *)((char *)this + 44));
+  *((_BYTE *)this + 76) = 1;
+  Sexy::DataSync::ResetPointerTable(this);
+  *((_DWORD *)this + 1) = a2;
+}
+
+
+6312. __ZN4Sexy8DataSyncC1ERNS_10DataReaderE  (Address: 0x2863b8)
+伪c代码:
+void __fastcall Sexy::DataSync::DataSync(Sexy::DataSync *this, Sexy::DataReader *a2)
+{
+  Sexy::DataSync::DataSync(this, a2);
+}
+

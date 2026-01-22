@@ -1,0 +1,2495 @@
+
+6597. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL11VertexENS_22BaseOpenGLStateManagerILNS_14OPENGL_VERSIONE1EEENS_24iPhoneOSRenderDeviceES11EE9PushStateEv  (Address: 0x29d66c)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>,Sexy::iPhoneOSRenderDeviceES11>::PushState(
+        int a1)
+{
+  return Sexy::RenderStateManager::Context::PushState(*(Sexy::RenderStateManager::Context **)(*(_DWORD *)(a1 + 32888)
+                                                                                            + 252));
+}
+
+
+6627. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL11VertexENS_22BaseOpenGLStateManagerILNS_14OPENGL_VERSIONE1EEENS_24iPhoneOSRenderDeviceES11EE10RenderMeshEPNS_4MeshERKNS_11SexyMatrix4ERKNS_5ColorEb  (Address: 0x29f458)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>,Sexy::iPhoneOSRenderDeviceES11>::RenderMesh(
+        int *a1,
+        int a2,
+        int *a3,
+        int a4,
+        int a5)
+{
+  int v6; // r0
+  _DWORD *v7; // r0
+  int v8; // r0
+  int *v9; // r6
+  int v10; // r2
+  int v11; // r0
+  int v12; // r10
+  int v13; // r0
+  int v14; // r0
+  int v15; // r0
+  int v16; // r0
+  int v17; // r0
+  int v18; // r0
+  int v19; // r0
+  int v20; // r0
+  int v21; // r0
+  _DWORD *v22; // r1
+  int v23; // r1
+  int v24; // r0
+  int v25; // r4
+  int v26; // r0
+  int v27; // r0
+  int v28; // r0
+  int v29; // r1
+  int v30; // r0
+  int v31; // r5
+  int v32; // r0
+  int v33; // r0
+  _DWORD *i; // r4
+  int v35; // r5
+  unsigned int v36; // r8
+  int v37; // r6
+  int VertexSize; // r0
+  _DWORD *v39; // r1
+  int v40; // r10
+  int v41; // r0
+  int v42; // r0
+  void (__fastcall *v43)(int *, _DWORD, int); // r8
+  int v44; // r0
+  void (__fastcall *v45)(int *, int, int); // r10
+  int v46; // r0
+  int v47; // r8
+  void (__fastcall *v48)(int, int, int, int, bool); // r10
+  int v49; // r0
+  int v50; // r1
+  int v51; // r0
+  int v52; // r8
+  int v53; // r0
+  int v54; // r0
+  int v55; // r0
+  int v56; // r0
+  Sexy::RenderStateManager::Context *v59; // [sp+10h] [bp-208h]
+  int *v61; // [sp+18h] [bp-200h]
+  char v63[16]; // [sp+20h] [bp-1F8h] BYREF
+  char v64[16]; // [sp+30h] [bp-1E8h] BYREF
+  char v65[16]; // [sp+40h] [bp-1D8h] BYREF
+  _DWORD v66[6]; // [sp+50h] [bp-1C8h] BYREF
+  _DWORD v67[6]; // [sp+68h] [bp-1B0h] BYREF
+  _DWORD v68[6]; // [sp+80h] [bp-198h] BYREF
+  _DWORD v69[6]; // [sp+98h] [bp-180h] BYREF
+  _DWORD v70[6]; // [sp+B0h] [bp-168h] BYREF
+  _DWORD v71[6]; // [sp+C8h] [bp-150h] BYREF
+  _DWORD v72[6]; // [sp+E0h] [bp-138h] BYREF
+  _DWORD v73[6]; // [sp+F8h] [bp-120h] BYREF
+  _DWORD v74[6]; // [sp+110h] [bp-108h] BYREF
+  _DWORD v75[6]; // [sp+128h] [bp-F0h] BYREF
+  _DWORD v76[6]; // [sp+140h] [bp-D8h] BYREF
+  _DWORD v77[6]; // [sp+158h] [bp-C0h] BYREF
+  _DWORD v78[6]; // [sp+170h] [bp-A8h] BYREF
+  _DWORD v79[6]; // [sp+188h] [bp-90h] BYREF
+  _DWORD v80[6]; // [sp+1A0h] [bp-78h] BYREF
+  _DWORD v81[6]; // [sp+1B8h] [bp-60h] BYREF
+  _DWORD v82[6]; // [sp+1D0h] [bp-48h] BYREF
+  _DWORD v83[12]; // [sp+1E8h] [bp-30h] BYREF
+
+  (*(void (__fastcall **)(int *))(*a1 + 340))(a1);
+  v61 = a1 + 8222;
+  Sexy::RenderStateManager::Context::PushState(*(Sexy::RenderStateManager::Context **)(a1[8222] + 252));
+  v6 = *(_DWORD *)(*(_DWORD *)(a1[8222] + 412) + 132);
+  v66[0] = 0;
+  v66[1] = 1;
+  Sexy::RenderStateManager::State::SetValue(v6, v66);
+  v7 = (_DWORD *)a1[8222];
+  if ( a5 )
+  {
+    (*(void (__fastcall **)(_DWORD *, _DWORD, _DWORD, int))(*v7 + 36))(v7, 0, 0, 3553);
+    v8 = *(_DWORD *)(*(_DWORD *)(*v61 + 412) + 240);
+    v67[0] = 3;
+    v67[1] = 1065353216;
+    v67[2] = 1065353216;
+    v67[3] = 1065353216;
+    v67[4] = 1065353216;
+    Sexy::RenderStateManager::State::SetValue(v8, v67);
+    v9 = a1;
+    (*(void (__fastcall **)(int *, int, _DWORD))(*a1 + 184))(a1, 8, 0);
+    (*(void (__fastcall **)(int *, int, _DWORD))(*v9 + 180))(v9, 8, 0);
+    (*(void (__fastcall **)(int *, int, int))(*v9 + 196))(v9, 0xFFFF, 0xFFFF);
+    (*(void (__fastcall **)(int *, int))(*v9 + 156))(v9, 1056964608);
+    v10 = *(_DWORD *)(*v61 + 316);
+    v11 = *(_DWORD *)(*v61 + 412);
+    v12 = *(_DWORD *)(*(_DWORD *)(v11 + 108) + 32);
+    v13 = *(_DWORD *)(*(_DWORD *)(v11 + 96) + 32);
+    v69[0] = 0;
+    if ( v13 == 0xFFFF )
+      v13 = 5;
+    v69[1] = v13;
+    Sexy::RenderStateManager::State::SetValue(v10 + 2356, v69);
+    if ( v12 == 0xFFFF )
+      v12 = 6;
+    v14 = *(_DWORD *)(*v61 + 316);
+    v68[0] = 0;
+    v68[1] = v12;
+    Sexy::RenderStateManager::State::SetValue(v14 + 2480, v68);
+    (*(void (__fastcall **)(int *, _DWORD, int))(*a1 + 268))(a1, 0, 1);
+    v15 = *(_DWORD *)(*v61 + 316);
+    v70[0] = 0;
+    v70[1] = 1;
+    Sexy::RenderStateManager::State::SetValue(v15 + 16988, v70);
+    v16 = *(_DWORD *)(*v61 + 316);
+    v71[0] = 0;
+    v71[1] = 1;
+    Sexy::RenderStateManager::State::SetValue(v16 + 1736, v71);
+    v17 = *(_DWORD *)(*v61 + 316);
+    v72[0] = 0;
+    v72[1] = 1;
+    Sexy::RenderStateManager::State::SetValue(v17 + 868, v72);
+    v18 = *(_DWORD *)(*v61 + 316);
+    v73[0] = 0;
+    v73[1] = 4;
+    Sexy::RenderStateManager::State::SetValue(v18 + 2852, v73);
+    v19 = *(_DWORD *)(*v61 + 316);
+    v74[0] = 0;
+    v74[1] = 3;
+    Sexy::RenderStateManager::State::SetValue(v19 + 2728, v74);
+    Sexy::Color::Color((Sexy::Color *)v63, -1);
+    Sexy::Color::Color((Sexy::Color *)v64, 0);
+    Sexy::Color::Color((Sexy::Color *)v65, 0);
+    v20 = *(_DWORD *)(*v61 + 316);
+    v75[0] = 0;
+    v75[1] = 1077952576;
+    v21 = v20 + 17236;
+    v22 = v75;
+  }
+  else
+  {
+    v23 = v7[79];
+    v24 = v7[103];
+    v25 = *(_DWORD *)(*(_DWORD *)(v24 + 108) + 32);
+    v26 = *(_DWORD *)(*(_DWORD *)(v24 + 96) + 32);
+    v77[0] = 0;
+    if ( v26 == 0xFFFF )
+      v26 = 5;
+    v77[1] = v26;
+    Sexy::RenderStateManager::State::SetValue(v23 + 2356, v77);
+    v22 = v76;
+    if ( v25 == 0xFFFF )
+      v25 = 6;
+    v27 = *(_DWORD *)(*v61 + 316);
+    v76[0] = 0;
+    v21 = v27 + 2480;
+    v76[1] = v25;
+  }
+  Sexy::RenderStateManager::State::SetValue(v21, v22);
+  Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>::SetTransform(*v61, 0, a3);
+  v59 = *(Sexy::RenderStateManager::Context **)(*v61 + 252);
+  Sexy::RenderStateManager::Context::PushState(v59);
+  v28 = *(_DWORD *)(a2 + 8);
+  if ( v28 )
+  {
+    (*(void (__fastcall **)(int, int))(*(_DWORD *)v28 + 12))(v28, a2);
+    Sexy::RenderStateManager::SetContext((Sexy::RenderStateManager *)*v61, v59);
+    v29 = *(_DWORD *)(*v61 + 316);
+    v30 = *(_DWORD *)(*v61 + 412);
+    v31 = *(_DWORD *)(*(_DWORD *)(v30 + 108) + 32);
+    v32 = *(_DWORD *)(*(_DWORD *)(v30 + 96) + 32);
+    v79[0] = 0;
+    if ( v32 == 0xFFFF )
+      v32 = 5;
+    v79[1] = v32;
+    Sexy::RenderStateManager::State::SetValue(v29 + 2356, v79);
+    v33 = *(_DWORD *)(*v61 + 316);
+    if ( v31 == 0xFFFF )
+      v31 = 6;
+    v78[0] = 0;
+    v78[1] = v31;
+    Sexy::RenderStateManager::State::SetValue(v33 + 2480, v78);
+  }
+  for ( i = *(_DWORD **)(a2 + 16); i != (_DWORD *)(a2 + 16); i = (_DWORD *)*i )
+  {
+    v35 = i[2];
+    v36 = *(_DWORD *)(v35 + 36);
+    v37 = *v61;
+    VertexSize = Sexy::iPhoneOSRenderDeviceES11::GetVertexSize((Sexy::iPhoneOSRenderDeviceES11 *)v61, v36);
+    v39 = *(_DWORD **)(v37 + 412);
+    v40 = VertexSize;
+    v41 = *v39;
+    if ( *(_DWORD *)(*v39 + 32) != v36 )
+    {
+      v81[0] = 0;
+      v81[1] = v36;
+      Sexy::RenderStateManager::State::SetValue(v41, v81);
+      v39 = *(_DWORD **)(v37 + 412);
+    }
+    v42 = v39[3];
+    if ( *(_DWORD *)(v42 + 32) != v40 )
+    {
+      v80[0] = 0;
+      v80[1] = v40;
+      Sexy::RenderStateManager::State::SetValue(v42, v80);
+    }
+    v43 = *(void (__fastcall **)(int *, _DWORD, int))(*a1 + 260);
+    v44 = Sexy::SharedImageRef::operator Sexy::Image *(v35 + 12);
+    v43(a1, 0, v44);
+    if ( Sexy::SharedImageRef::operator Sexy::Image *(v35 + 24) )
+    {
+      v45 = *(void (__fastcall **)(int *, int, int))(*a1 + 260);
+      v46 = Sexy::SharedImageRef::operator Sexy::Image *(v35 + 24);
+      v45(a1, 1, v46);
+    }
+    v47 = *(_DWORD *)(a2 + 8);
+    if ( v47 )
+    {
+      v48 = *(void (__fastcall **)(int, int, int, int, bool))(*(_DWORD *)v47 + 20);
+      v49 = Sexy::SharedImageRef::operator Sexy::Image *(v35 + 24);
+      v48(v47, a2, v35 + 4, v35 + 8, v49 != 0);
+      Sexy::RenderStateManager::SetContext((Sexy::RenderStateManager *)*v61, v59);
+      v50 = *(_DWORD *)(*v61 + 316);
+      v51 = *(_DWORD *)(*v61 + 412);
+      v52 = *(_DWORD *)(*(_DWORD *)(v51 + 108) + 32);
+      v53 = *(_DWORD *)(*(_DWORD *)(v51 + 96) + 32);
+      v83[0] = 0;
+      if ( v53 == 0xFFFF )
+        v53 = 5;
+      v83[1] = v53;
+      Sexy::RenderStateManager::State::SetValue(v50 + 2356, v83);
+      if ( v52 == 0xFFFF )
+        v52 = 6;
+      v54 = *(_DWORD *)(*v61 + 316);
+      v82[0] = 0;
+      v82[1] = v52;
+      Sexy::RenderStateManager::State::SetValue(v54 + 2480, v82);
+    }
+    Sexy::RenderStateManager::CommitState((Sexy::RenderStateManager *)*v61);
+    (*(void (__fastcall **)(int *, _DWORD))(*a1 + 360))(a1, *(_DWORD *)(v35 + 52));
+    glDrawElements(4u, *(_DWORD *)(v35 + 48), 0x1403u, *(const GLvoid **)(v35 + 56));
+    (*(void (__fastcall **)(int *))(*a1 + 364))(a1);
+    v55 = *(_DWORD *)(a2 + 8);
+    if ( v55 )
+    {
+      (*(void (__fastcall **)(int, int, int, int))(*(_DWORD *)v55 + 24))(v55, a2, v35 + 4, v35 + 8);
+      Sexy::RenderStateManager::SetContext((Sexy::RenderStateManager *)*v61, v59);
+    }
+  }
+  v56 = *(_DWORD *)(a2 + 8);
+  if ( v56 )
+  {
+    (*(void (__fastcall **)(int, int))(*(_DWORD *)v56 + 16))(v56, a2);
+    Sexy::RenderStateManager::SetContext((Sexy::RenderStateManager *)*v61, v59);
+  }
+  Sexy::RenderStateManager::Context::PopState(*(Sexy::RenderStateManager::Context **)(*v61 + 252));
+  return Sexy::RenderStateManager::Context::PopState(*(Sexy::RenderStateManager::Context **)(*v61 + 252));
+}
+
+
+6629. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL11VertexENS_22BaseOpenGLStateManagerILNS_14OPENGL_VERSIONE1EEENS_24iPhoneOSRenderDeviceES11EE8PopStateEv  (Address: 0x29fb74)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>,Sexy::iPhoneOSRenderDeviceES11>::PopState(
+        int a1)
+{
+  return Sexy::RenderStateManager::Context::PopState(*(Sexy::RenderStateManager::Context **)(*(_DWORD *)(a1 + 32888)
+                                                                                           + 252));
+}
+
+
+6639. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL11VertexENS_22BaseOpenGLStateManagerILNS_14OPENGL_VERSIONE1EEENS_24iPhoneOSRenderDeviceES11EE15DrawPrimitiveExEmNS_10Graphics3D14EPrimitiveTypeEPKNS_10SexyVertexEiRKNS_5ColorEiffbj  (Address: 0x2a26c8)
+伪c代码:
+GLsizei __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>,Sexy::iPhoneOSRenderDeviceES11>::DrawPrimitiveEx(
+        Sexy::iPhoneOSRenderDeviceES11 *a1,
+        unsigned int a2,
+        GLsizei a3,
+        char *a4,
+        GLsizei a5,
+        _DWORD *a6,
+        int a7,
+        float32_t a8,
+        float32_t a9,
+        int a10,
+        char a11)
+{
+  float32x2_t v11; // d0
+  float32x2_t v12; // d1
+  float32x2_t v13; // d2
+  float32x2_t v14; // d3
+  float32x2_t v15; // d4
+  float32x2_t v16; // d5
+  float32x2_t v17; // d6
+  float32x2_t v18; // d8
+  float32x2_t v19; // d9
+  int v21; // r0
+  GLsizei result; // r0
+  int v24; // r0
+  int v25; // r6
+  int v26; // r1
+  int v27; // r2
+  int v28; // r8
+  int v29; // r0
+  int v30; // r0
+  Sexy::iPhoneOSRenderDeviceES11 *v31; // r0
+  Sexy::RenderStateManager *v32; // r8
+  int VertexSize; // r0
+  _DWORD *v34; // r1
+  int v35; // r11
+  int v36; // r0
+  int v37; // r0
+  int v38; // r0
+  int v39; // r4
+  unsigned int v45; // r6
+  int v46; // r0
+  int v47; // r2
+  int v48; // r0
+  int v49; // r2
+  _DWORD *v50; // r3
+  int v51; // r0
+  int v52; // r1
+  int v53; // r2
+  GLsizei v54; // r3
+  __int32 *v55; // r2
+  unsigned int v56; // lr
+  float32x2_t v57; // d1
+  float32x2_t v58; // d1
+  __int32 v59; // r12
+  __int32 *v60; // r12
+  float32x2_t v61; // d1
+  GLsizei v64; // r1
+  __int32 *v65; // r2
+  unsigned int v66; // r12
+  float32x2_t v67; // d2
+  __int32 v68; // r3
+  GLsizei v71; // r3
+  __int32 *v72; // r0
+  __int32 *v73; // r12
+  float32x2_t v74; // d3
+  unsigned int v75; // lr
+  float32x2_t v76; // d3
+  float32x2_t v77; // d3
+  __int32 v78; // r12
+  GLsizei v81; // r12
+  __int32 *v82; // r0
+  unsigned int v83; // r8
+  float32x2_t v84; // d5
+  float32x2_t v85; // d5
+  __int32 v86; // lr
+  __int32 *v89; // lr
+  __int32 *v90; // r9
+  float32x2_t v91; // d5
+  float32x2_t v92; // d5
+  float32x2_t v93; // d5
+  GLsizei v94; // r1
+  int v95; // r0
+  bool v96; // zf
+  int v97; // r6
+  _QWORD *v98; // r8
+  GLsizei v99; // r11
+  char *v100; // r1
+  int v101; // r0
+  GLenum v102; // r0
+  int v103; // [sp+Ch] [bp-CCh]
+  int v104; // [sp+10h] [bp-C8h]
+  int v105; // [sp+14h] [bp-C4h]
+  Sexy::RenderStateManager **v108; // [sp+20h] [bp-B8h]
+  char *v110; // [sp+28h] [bp-B0h]
+  GLsizei count; // [sp+2Ch] [bp-ACh]
+  __int64 v112; // [sp+30h] [bp-A8h] BYREF
+  _DWORD v113[6]; // [sp+38h] [bp-A0h] BYREF
+  _DWORD v114[6]; // [sp+50h] [bp-88h] BYREF
+  _DWORD v115[6]; // [sp+68h] [bp-70h] BYREF
+  _DWORD v116[6]; // [sp+80h] [bp-58h] BYREF
+  _DWORD v117[16]; // [sp+98h] [bp-40h] BYREF
+
+  v18.f32[0] = a9;
+  v19.f32[0] = a8;
+  if ( a3 == 4 )
+  {
+    v21 = 3 * a5;
+  }
+  else if ( (unsigned int)(a3 - 5) > 1 )
+  {
+    count = a5;
+    if ( a3 == 1 )
+      goto LABEL_11;
+    if ( a3 == 2 )
+    {
+      v21 = 2 * a5;
+    }
+    else
+    {
+      result = a3;
+      if ( a3 != 3 )
+        return result;
+      v21 = a5 + 1;
+    }
+  }
+  else
+  {
+    v21 = a5 + 2;
+  }
+  count = v21;
+LABEL_11:
+  result = count;
+  _ZF = count == 0;
+  if ( count )
+    _ZF = a5 == 0;
+  if ( !_ZF )
+  {
+    result = Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>,Sexy::iPhoneOSRenderDeviceES11>::PreDraw((int)a1);
+    if ( result )
+    {
+      (*(void (__fastcall **)(Sexy::iPhoneOSRenderDeviceES11 *))(*(_DWORD *)a1 + 340))(a1);
+      v108 = (Sexy::RenderStateManager **)((char *)a1 + 32888);
+      Sexy::RenderStateManager::Context::PushState(*(Sexy::RenderStateManager::Context **)(*((_DWORD *)a1 + 8222) + 252));
+      v24 = *((_DWORD *)a1 + 8222);
+      v25 = *(unsigned __int8 *)a6;
+      v26 = *(_DWORD *)(v24 + 412);
+      v27 = *(_DWORD *)(*(_DWORD *)(v26 + 96) + 32);
+      v28 = *(_DWORD *)(*(_DWORD *)(v26 + 108) + 32);
+      v105 = a6[1];
+      if ( v27 == 0xFFFF )
+        v27 = 5;
+      v104 = a6[2];
+      v103 = a6[3];
+      if ( v28 == 0xFFFF )
+      {
+        v28 = 2;
+        if ( !a7 )
+          v28 = 6;
+      }
+      v29 = *(_DWORD *)(v24 + 316) + 2356;
+      v114[0] = 0;
+      v114[1] = v27;
+      Sexy::RenderStateManager::State::SetValue(v29, v114);
+      v30 = *((_DWORD *)*v108 + 79);
+      v113[0] = 0;
+      v113[1] = v28;
+      Sexy::RenderStateManager::State::SetValue(v30 + 2480, v113);
+      v31 = (Sexy::iPhoneOSRenderDeviceES11 *)(*(int (__fastcall **)(Sexy::iPhoneOSRenderDeviceES11 *, _DWORD, int))(*(_DWORD *)a1 + 268))(
+                                                a1,
+                                                0,
+                                                a10);
+      v32 = *v108;
+      VertexSize = Sexy::iPhoneOSRenderDeviceES11::GetVertexSize(v31, a2);
+      v34 = (_DWORD *)*((_DWORD *)v32 + 103);
+      v35 = VertexSize;
+      v36 = *v34;
+      if ( *(_DWORD *)(*v34 + 32) != a2 )
+      {
+        v116[0] = 0;
+        v116[1] = a2;
+        Sexy::RenderStateManager::State::SetValue(v36, v116);
+        v34 = (_DWORD *)*((_DWORD *)v32 + 103);
+      }
+      v37 = v34[3];
+      if ( *(_DWORD *)(v37 + 32) != v35 )
+      {
+        v115[0] = 0;
+        v115[1] = v35;
+        Sexy::RenderStateManager::State::SetValue(v37, v115);
+      }
+      v38 = *(_DWORD *)(*((_DWORD *)*v108 + 103) + 132);
+      v117[0] = 0;
+      v117[1] = (a2 & 4) == 0;
+      Sexy::RenderStateManager::State::SetValue(v38, v117);
+      Sexy::RenderStateManager::CommitState(*v108);
+      v110 = a4;
+      v39 = *(_DWORD *)(*(_DWORD *)(*((_DWORD *)*v108 + 103) + 12) + 32);
+      if ( (a2 & 4) == 0 )
+        goto LABEL_66;
+      _R1 = v104 << 16;
+      __asm { UXTB16          R1, R1 }
+      v45 = v25 & 0xFFFF00FF | ((unsigned __int8)v105 << 8) | (v103 << 24) | _R1;
+      v110 = (char *)a1 + 120;
+      memcpy((char *)a1 + 120, a4, v39 * count);
+      v46 = 28;
+      if ( (a2 & 2) == 0 )
+        v46 = 16;
+      v47 = v46 + 8;
+      if ( (a2 & 0x1000) == 0 )
+        v47 = v46;
+      v48 = v47 + 12;
+      if ( (a2 & 0x10) == 0 )
+        v48 = v47;
+      v49 = v48 + 4;
+      v50 = *(_DWORD **)(*((_DWORD *)*v108 + 103) + 240);
+      if ( (a2 & 0x40) == 0 )
+        v49 = v48;
+      v51 = v49 + 4;
+      v11.i32[0] = v50[9];
+      if ( (a2 & 0x80) == 0 )
+        v51 = v49;
+      v12.i32[0] = v50[8];
+      v13.i32[0] = v50[39];
+      v14.i32[0] = v50[40];
+      if ( (a2 & 0x200) != 0 )
+      {
+        v52 = v51 + 8;
+      }
+      else
+      {
+        v53 = 0;
+        v52 = 0;
+        if ( (a2 & 0x100) == 0 )
+        {
+LABEL_40:
+          if ( count )
+          {
+            if ( v52 )
+            {
+              if ( v53 )
+              {
+                v15.i32[0] = 0.5;
+                v81 = count;
+                v82 = (__int32 *)((char *)a1 + 120);
+                do
+                {
+                  v16.i32[0] = *((_DWORD *)a1 + 1);
+                  v83 = v45;
+                  v17.i32[0] = *v82;
+                  v84 = vadd_f32(v17, vadd_f32(vadd_f32(v16, v19), v15));
+                  *v82 = v84.i32[0];
+                  v84.i32[0] = *((_DWORD *)a1 + 1);
+                  v17.i32[0] = v82[1];
+                  v85 = vadd_f32(v17, vadd_f32(vadd_f32(v84, v18), v15));
+                  v82[1] = v85.i32[0];
+                  v86 = v82[4];
+                  if ( v86 )
+                  {
+                    _R9 = v86 << 16;
+                    __asm { UXTB16          R9, R9 }
+                    v83 = v86 & 0xFF00FF00 | _R9 | BYTE2(v86);
+                  }
+                  v89 = (__int32 *)((char *)v82 + v53);
+                  v82[4] = v83;
+                  v90 = (__int32 *)((char *)v82 + v52);
+                  v82 = (__int32 *)((char *)v82 + v39);
+                  v85.i32[0] = *v89;
+                  --v81;
+                  v91 = vmul_f32(v85, v12);
+                  *v89 = v91.i32[0];
+                  v91.i32[0] = v89[1];
+                  v92 = vmul_f32(v91, v11);
+                  v89[1] = v92.i32[0];
+                  v92.i32[0] = *v90;
+                  v93 = vmul_f32(v92, v13);
+                  *v90 = v93.i32[0];
+                  v93.i32[0] = v90[1];
+                  v16 = vmul_f32(v93, v14);
+                  v90[1] = v16.i32[0];
+                }
+                while ( v81 );
+              }
+              else
+              {
+                v11.i32[0] = 0.5;
+                v54 = count;
+                v55 = (__int32 *)((char *)a1 + 120);
+                do
+                {
+                  v12.i32[0] = *((_DWORD *)a1 + 1);
+                  v56 = v45;
+                  v15.i32[0] = *v55;
+                  v57 = vadd_f32(v15, vadd_f32(vadd_f32(v12, v19), v11));
+                  *v55 = v57.i32[0];
+                  v57.i32[0] = *((_DWORD *)a1 + 1);
+                  v15.i32[0] = v55[1];
+                  v58 = vadd_f32(v15, vadd_f32(vadd_f32(v57, v18), v11));
+                  v55[1] = v58.i32[0];
+                  v59 = v55[4];
+                  if ( v59 )
+                  {
+                    _R8 = v59 << 16;
+                    __asm { UXTB16          R8, R8 }
+                    v56 = v59 & 0xFF00FF00 | _R8 | BYTE2(v59);
+                  }
+                  v60 = (__int32 *)((char *)v55 + v52);
+                  v55[4] = v56;
+                  v55 = (__int32 *)((char *)v55 + v39);
+                  --v54;
+                  v58.i32[0] = *v60;
+                  v61 = vmul_f32(v58, v13);
+                  *v60 = v61.i32[0];
+                  v61.i32[0] = v60[1];
+                  v12 = vmul_f32(v61, v14);
+                  v60[1] = v12.i32[0];
+                }
+                while ( v54 );
+              }
+            }
+            else if ( v53 )
+            {
+              v13.i32[0] = 0.5;
+              v71 = count;
+              v72 = (__int32 *)((char *)a1 + 120);
+              do
+              {
+                v14.i32[0] = *((_DWORD *)a1 + 1);
+                v75 = v45;
+                v15.i32[0] = *v72;
+                v76 = vadd_f32(v15, vadd_f32(vadd_f32(v14, v19), v13));
+                *v72 = v76.i32[0];
+                v76.i32[0] = *((_DWORD *)a1 + 1);
+                v15.i32[0] = v72[1];
+                v77 = vadd_f32(v15, vadd_f32(vadd_f32(v76, v18), v13));
+                v72[1] = v77.i32[0];
+                v78 = v72[4];
+                if ( v78 )
+                {
+                  _R8 = v78 << 16;
+                  __asm { UXTB16          R8, R8 }
+                  v75 = v78 & 0xFF00FF00 | _R8 | BYTE2(v78);
+                }
+                v73 = (__int32 *)((char *)v72 + v53);
+                v72[4] = v75;
+                v72 = (__int32 *)((char *)v72 + v39);
+                --v71;
+                v77.i32[0] = *v73;
+                v74 = vmul_f32(v77, v12);
+                *v73 = v74.i32[0];
+                v74.i32[0] = v73[1];
+                v14 = vmul_f32(v74, v11);
+                v73[1] = v14.i32[0];
+              }
+              while ( v71 );
+            }
+            else
+            {
+              v11.i32[0] = 0.5;
+              v64 = count;
+              v65 = (__int32 *)((char *)a1 + 120);
+              do
+              {
+                v13.i32[0] = *((_DWORD *)a1 + 1);
+                v66 = v45;
+                v12.i32[0] = *v65;
+                v67 = vadd_f32(v12, vadd_f32(vadd_f32(v13, v19), v11));
+                *v65 = v67.i32[0];
+                v67.i32[0] = *((_DWORD *)a1 + 1);
+                v12.i32[0] = v65[1];
+                v13 = vadd_f32(v12, vadd_f32(vadd_f32(v67, v18), v11));
+                v65[1] = v13.i32[0];
+                v68 = v65[4];
+                if ( v68 )
+                {
+                  _LR = v68 << 16;
+                  __asm { UXTB16          LR, LR }
+                  v66 = v68 & 0xFF00FF00 | _LR | BYTE2(v68);
+                }
+                v65[4] = v66;
+                v65 = (__int32 *)((char *)v65 + v39);
+                --v64;
+              }
+              while ( v64 );
+            }
+          }
+          v94 = *((_DWORD *)a1 + 17);
+          v95 = *((_DWORD *)a1 + 18);
+          v96 = v94 == v95;
+          if ( v94 != v95 )
+          {
+            v94 = count;
+            v96 = count == 0;
+          }
+          if ( !v96 )
+          {
+            v97 = v95 - 36;
+            v98 = (_QWORD *)((char *)a1 + 120);
+            v99 = v94;
+            do
+            {
+              Sexy::SexyMatrix3::operator*(&v112, v97, v98);
+              --v99;
+              *v98 = v112;
+              v98 = (_QWORD *)((char *)v98 + v39);
+            }
+            while ( v99 );
+          }
+LABEL_66:
+          if ( (a11 & 1) != 0 )
+          {
+            v100 = v110;
+          }
+          else
+          {
+            if ( (char *)a1 + 120 != v110 )
+            {
+              memcpy((char *)a1 + 120, a4, v39 * count);
+              v110 = (char *)a1 + 120;
+            }
+            v101 = (*(int (__fastcall **)(Sexy::iPhoneOSRenderDeviceES11 *, unsigned int, _DWORD))(*(_DWORD *)a1 + 356))(
+                     a1,
+                     a2,
+                     0);
+            if ( v101 >= 0 )
+              Sexy::iPhoneOSRenderDeviceES11::AdjustVertsForAtlas(a1, 0, v110, count, a2, v39, v101);
+            v100 = v110;
+          }
+          (*(void (__fastcall **)(Sexy::iPhoneOSRenderDeviceES11 *, char *))(*(_DWORD *)a1 + 360))(a1, v100);
+          v102 = 4;
+          switch ( a3 )
+          {
+            case 1:
+              v102 = 0;
+              break;
+            case 2:
+              v102 = 1;
+              break;
+            case 3:
+              v102 = 3;
+              break;
+            case 5:
+              v102 = 5;
+              break;
+            case 6:
+              v102 = 6;
+              break;
+            default:
+              break;
+          }
+          glDrawArrays(v102, 0, count);
+          (*(void (__fastcall **)(Sexy::iPhoneOSRenderDeviceES11 *))(*(_DWORD *)a1 + 364))(a1);
+          return Sexy::RenderStateManager::Context::PopState(*((Sexy::RenderStateManager::Context **)*v108 + 63));
+        }
+        v52 = 0;
+      }
+      v53 = v51;
+      goto LABEL_40;
+    }
+  }
+  return result;
+}
+
+
+6640. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL11VertexENS_22BaseOpenGLStateManagerILNS_14OPENGL_VERSIONE1EEENS_24iPhoneOSRenderDeviceES11EE16ClearColorBufferERKNS_5ColorE  (Address: 0x2a2e14)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>,Sexy::iPhoneOSRenderDeviceES11>::ClearColorBuffer(
+        Sexy::RenderStateManager **a1,
+        Sexy::Color *a2)
+{
+  int32x2_t v2; // d0
+  int32x2_t v3; // d10
+  Sexy::RenderStateManager **v7; // r6
+  Sexy::RenderStateManager *v8; // t1
+  Sexy::RenderStateManager *v9; // r0
+  Sexy::RenderStateManager *v10; // r5
+  int v11; // r1
+  int v12; // r0
+  int v13; // r1
+  int v14; // r0
+  int v15; // r1
+  int v16; // r0
+  int v17; // r1
+  int v18; // r0
+  int v19; // r0
+  float v20; // s16
+  float v21; // s18
+  Sexy::RenderStateManager *v23; // [sp+8h] [bp-B0h] BYREF
+  Sexy::RenderStateManager *v24; // [sp+Ch] [bp-ACh] BYREF
+  __int64 v25; // [sp+10h] [bp-A8h] BYREF
+  _DWORD v26[6]; // [sp+18h] [bp-A0h] BYREF
+  _DWORD v27[6]; // [sp+30h] [bp-88h] BYREF
+  _DWORD v28[6]; // [sp+48h] [bp-70h] BYREF
+  _DWORD v29[6]; // [sp+60h] [bp-58h] BYREF
+  _DWORD v30[16]; // [sp+78h] [bp-40h] BYREF
+
+  (*((void (__fastcall **)(Sexy::RenderStateManager **))*a1 + 85))(a1);
+  v8 = a1[8222];
+  v7 = a1 + 8222;
+  Sexy::RenderStateManager::Context::PushState(*((Sexy::RenderStateManager::Context **)v8 + 63));
+  (*(void (__fastcall **)(Sexy::RenderStateManager *, char *, __int64 *, Sexy::RenderStateManager **, Sexy::RenderStateManager **))(*(_DWORD *)*v7 + 40))(
+    *v7,
+    (char *)&v25 + 4,
+    &v25,
+    &v24,
+    &v23);
+  if ( v25 )
+    goto LABEL_8;
+  v9 = a1[8224];
+  if ( v9 )
+  {
+    if ( *((Sexy::RenderStateManager **)v9 + 5) == v24 && *((Sexy::RenderStateManager **)v9 + 6) == v23 )
+      goto LABEL_9;
+LABEL_8:
+    v10 = *v7;
+    v11 = *((_DWORD *)*v7 + 106);
+    v12 = *(_DWORD *)(*((_DWORD *)*v7 + 100) + 32);
+    v29[0] = 0;
+    v29[1] = v12;
+    Sexy::RenderStateManager::State::SetValue(v11 + 124, v29);
+    v13 = *((_DWORD *)v10 + 106);
+    v14 = *(_DWORD *)(*((_DWORD *)v10 + 100) + 156);
+    v30[0] = 0;
+    v30[1] = v14;
+    Sexy::RenderStateManager::State::SetValue(v13 + 248, v30);
+    v15 = *((_DWORD *)v10 + 106);
+    v16 = *(_DWORD *)(*((_DWORD *)v10 + 100) + 280);
+    v28[0] = 0;
+    v28[1] = v16;
+    Sexy::RenderStateManager::State::SetValue(v15 + 372, v28);
+    v17 = *((_DWORD *)v10 + 106);
+    v18 = *(_DWORD *)(*((_DWORD *)v10 + 100) + 404);
+    v27[0] = 0;
+    v27[1] = v18;
+    Sexy::RenderStateManager::State::SetValue(v17 + 496, v27);
+    v19 = *((_DWORD *)v10 + 106);
+    v26[0] = 0;
+    v26[1] = 1;
+    Sexy::RenderStateManager::State::SetValue(v19, v26);
+    goto LABEL_9;
+  }
+  if ( a1[12] != v24 || a1[13] != v23 )
+    goto LABEL_8;
+LABEL_9:
+  Sexy::RenderStateManager::CommitState(*v7);
+  v2.i32[0] = Sexy::Color::GetRed(a2);
+  v20 = vcvt_f32_s32(v2).f32[0];
+  v2.i32[0] = Sexy::Color::GetGreen(a2);
+  v21 = vcvt_f32_s32(v2).f32[0];
+  v3.i32[0] = Sexy::Color::GetBlue(a2);
+  v2.i32[0] = Sexy::Color::GetAlpha(a2);
+  pc_glClearColor(v20 / 255.0, v21 / 255.0, vcvt_f32_s32(v3).f32[0] / 255.0, vcvt_f32_s32(v2).f32[0] / 255.0);
+  glClear(0x4000u);
+  return Sexy::RenderStateManager::Context::PopState(*((Sexy::RenderStateManager::Context **)*v7 + 63));
+}
+
+
+6641. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL11VertexENS_22BaseOpenGLStateManagerILNS_14OPENGL_VERSIONE1EEENS_24iPhoneOSRenderDeviceES11EE16ClearDepthBufferEv  (Address: 0x2a3018)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>,Sexy::iPhoneOSRenderDeviceES11>::ClearDepthBuffer(
+        Sexy::RenderStateManager **a1)
+{
+  Sexy::RenderStateManager **v3; // r5
+  Sexy::RenderStateManager *v4; // t1
+  Sexy::RenderStateManager *v5; // r0
+  Sexy::RenderStateManager *v6; // r4
+  int v7; // r1
+  int v8; // r0
+  int v9; // r1
+  int v10; // r0
+  int v11; // r1
+  int v12; // r0
+  int v13; // r1
+  int v14; // r0
+  int v15; // r0
+  int v16; // r0
+  Sexy::RenderStateManager *v18; // [sp+8h] [bp-A8h] BYREF
+  Sexy::RenderStateManager *v19; // [sp+Ch] [bp-A4h] BYREF
+  __int64 v20; // [sp+10h] [bp-A0h] BYREF
+  _DWORD v21[6]; // [sp+18h] [bp-98h] BYREF
+  _DWORD v22[6]; // [sp+30h] [bp-80h] BYREF
+  _DWORD v23[6]; // [sp+48h] [bp-68h] BYREF
+  _DWORD v24[6]; // [sp+60h] [bp-50h] BYREF
+  _DWORD v25[6]; // [sp+78h] [bp-38h] BYREF
+  _DWORD v26[8]; // [sp+90h] [bp-20h] BYREF
+
+  (*((void (__fastcall **)(Sexy::RenderStateManager **))*a1 + 85))(a1);
+  v4 = a1[8222];
+  v3 = a1 + 8222;
+  Sexy::RenderStateManager::Context::PushState(*((Sexy::RenderStateManager::Context **)v4 + 63));
+  (*(void (__fastcall **)(Sexy::RenderStateManager *, char *, __int64 *, Sexy::RenderStateManager **, Sexy::RenderStateManager **))(*(_DWORD *)*v3 + 40))(
+    *v3,
+    (char *)&v20 + 4,
+    &v20,
+    &v19,
+    &v18);
+  if ( v20 )
+    goto LABEL_8;
+  v5 = a1[8224];
+  if ( v5 )
+  {
+    if ( *((Sexy::RenderStateManager **)v5 + 5) == v19 && *((Sexy::RenderStateManager **)v5 + 6) == v18 )
+      goto LABEL_9;
+LABEL_8:
+    v6 = *v3;
+    v7 = *((_DWORD *)*v3 + 106);
+    v8 = *(_DWORD *)(*((_DWORD *)*v3 + 100) + 32);
+    v24[0] = 0;
+    v24[1] = v8;
+    Sexy::RenderStateManager::State::SetValue(v7 + 124, v24);
+    v9 = *((_DWORD *)v6 + 106);
+    v10 = *(_DWORD *)(*((_DWORD *)v6 + 100) + 156);
+    v25[0] = 0;
+    v25[1] = v10;
+    Sexy::RenderStateManager::State::SetValue(v9 + 248, v25);
+    v11 = *((_DWORD *)v6 + 106);
+    v12 = *(_DWORD *)(*((_DWORD *)v6 + 100) + 280);
+    v23[0] = 0;
+    v23[1] = v12;
+    Sexy::RenderStateManager::State::SetValue(v11 + 372, v23);
+    v13 = *((_DWORD *)v6 + 106);
+    v14 = *(_DWORD *)(*((_DWORD *)v6 + 100) + 404);
+    v22[0] = 0;
+    v22[1] = v14;
+    Sexy::RenderStateManager::State::SetValue(v13 + 496, v22);
+    v15 = *((_DWORD *)v6 + 106);
+    v21[0] = 0;
+    v21[1] = 1;
+    Sexy::RenderStateManager::State::SetValue(v15, v21);
+    goto LABEL_9;
+  }
+  if ( a1[12] != v19 || a1[13] != v18 )
+    goto LABEL_8;
+LABEL_9:
+  v16 = *((_DWORD *)*v3 + 79);
+  v26[0] = 0;
+  v26[1] = 1;
+  Sexy::RenderStateManager::State::SetValue(v16 + 1736, v26);
+  Sexy::RenderStateManager::CommitState(*v3);
+  glClearDepthf(1.0);
+  glClear(0x100u);
+  return Sexy::RenderStateManager::Context::PopState(*((Sexy::RenderStateManager::Context **)*v3 + 63));
+}
+
+
+7422. __ZN4Sexy18RenderStateManager7Context9ReacquireEb  (Address: 0x2e7120)
+伪c代码:
+int __fastcall Sexy::RenderStateManager::Context::Reacquire(Sexy::RenderStateManager::Context *this, int a2)
+{
+  Sexy::RenderStateManager::Context *v3; // r0
+  int v4; // r5
+  int result; // r0
+  int v6; // r8
+  int v7; // r6
+  int v8; // r11
+  _DWORD *v9; // r2
+  _DWORD *v10; // r5
+  int v11; // t1
+  int v12; // r12
+  int v13; // lr
+  int v14; // r9
+  int v15; // r5
+  _DWORD *v16; // r5
+  int v17; // r1
+  int v18; // r2
+
+  v3 = (Sexy::RenderStateManager::Context *)*((_DWORD *)this + 9);
+  if ( v3 && !a2 )
+    Sexy::RenderStateManager::Context::Reacquire(v3, 0);
+  v4 = *((_DWORD *)this + 1);
+  result = *((_DWORD *)this + 2) - v4;
+  if ( result >= 1 )
+  {
+    v6 = 24;
+    v7 = result / 44;
+    result = 0;
+    if ( v7 <= 1 )
+      v7 = 1;
+    while ( 1 )
+    {
+      v8 = v4 + v6;
+      if ( !(_BYTE)result )
+      {
+        (*(void (__fastcall **)(_DWORD))(***(_DWORD ***)(v8 - 24) + 24))(**(_DWORD **)(v8 - 24));
+        result = 1;
+      }
+      v9 = *(_DWORD **)(v8 - 24);
+      v11 = *(_DWORD *)(v4 + v6);
+      v10 = (_DWORD *)(v4 + v6);
+      v12 = v10[1];
+      v13 = v10[2];
+      v14 = v10[3];
+      v15 = v10[4];
+      v9[7] = v11;
+      v9[8] = v12;
+      v9[9] = v13;
+      v9[10] = v14;
+      v9[11] = v15;
+      v16 = *(_DWORD **)(v8 - 24);
+      if ( (_DWORD *)v16[5] == v16 )
+      {
+        v17 = *v16;
+        v16[5] = *v16 + 4;
+        v18 = *(_DWORD *)(v17 + 28);
+        v16[6] = v18;
+        *(_DWORD *)(v18 + 20) = v16;
+        *(_DWORD *)(v17 + 28) = v16;
+        *(_BYTE *)(*v16 + 312) = 1;
+      }
+      if ( !--v7 )
+        break;
+      v6 += 44;
+      v4 = *((_DWORD *)this + 1);
+    }
+  }
+  return result;
+}
+
+
+7423. __ZN4Sexy18RenderStateManager7Context9UnacquireEb  (Address: 0x2e7224)
+伪c代码:
+int __fastcall Sexy::RenderStateManager::Context::Unacquire(Sexy::RenderStateManager::Context *this, bool a2)
+{
+  int v4; // r1
+  int result; // r0
+  int v6; // r0
+  int v7; // r2
+  int v8; // r8
+  int v9; // r10
+  int v10; // r11
+  int v11; // r3
+  _DWORD *v12; // r12
+  int v13; // lr
+  int v14; // r2
+  int v15; // r9
+  int v16; // r1
+  int v17; // r11
+  _DWORD *v18; // r1
+  int v19; // r2
+  int v20; // r3
+  bool v21; // zf
+
+  do
+  {
+    v4 = *((_DWORD *)this + 1);
+    result = *((_DWORD *)this + 2) - v4;
+    if ( result >= 1 )
+    {
+      v6 = result / 44;
+      v7 = -v6;
+      v8 = 44 * v6;
+      if ( v6 > 0 )
+        v7 = -1;
+      v9 = v6 + v7 + 1;
+      result = 0;
+      while ( 1 )
+      {
+        v10 = v4 + v8;
+        if ( !(_BYTE)result )
+        {
+          (*(void (__fastcall **)(_DWORD))(***(_DWORD ***)(v10 - 44) + 24))(**(_DWORD **)(v10 - 44));
+          result = 1;
+        }
+        v11 = v10 - 44;
+        v12 = *(_DWORD **)(v10 - 44);
+        v13 = *(_DWORD *)(v10 - 40);
+        v14 = *(_DWORD *)(v10 - 36);
+        v15 = *(_DWORD *)(v10 - 32);
+        v16 = *(_DWORD *)(v10 - 28);
+        v17 = *(_DWORD *)(v10 - 24);
+        v12[7] = v13;
+        v12[8] = v14;
+        v12[9] = v15;
+        v12[10] = v16;
+        v12[11] = v17;
+        v18 = *(_DWORD **)v11;
+        if ( *(_DWORD *)(*(_DWORD *)v11 + 20) == *(_DWORD *)v11 )
+        {
+          v19 = *v18;
+          v18[5] = *v18 + 4;
+          v20 = *(_DWORD *)(v19 + 28);
+          v18[6] = v20;
+          *(_DWORD *)(v20 + 20) = v18;
+          *(_DWORD *)(v19 + 28) = v18;
+          *(_BYTE *)(*v18 + 312) = 1;
+        }
+        if ( !--v9 )
+          break;
+        v8 -= 44;
+        v4 = *((_DWORD *)this + 1);
+      }
+    }
+    this = (Sexy::RenderStateManager::Context *)*((_DWORD *)this + 9);
+    if ( !this )
+      break;
+    v21 = !a2;
+    a2 = 0;
+  }
+  while ( v21 );
+  return result;
+}
+
+
+7428. __ZN4Sexy18RenderStateManager7ContextC2Ev  (Address: 0x2e7434)
+伪c代码:
+void __fastcall Sexy::RenderStateManager::Context::Context(Sexy::RenderStateManager::Context *this)
+{
+  *(_DWORD *)this = &Sexy::RenderStateManager::Context::msJournalEntryPool;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = &Sexy::RenderStateManager::Context::msFloorPool;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 0;
+  *((_DWORD *)this + 8) = 0;
+  *((_DWORD *)this + 9) = 0;
+  *((_DWORD *)this + 10) = &Sexy::RenderStateManager::Context::msChildPool;
+  *((_DWORD *)this + 11) = 0;
+  *((_DWORD *)this + 12) = 0;
+  *((_DWORD *)this + 13) = 0;
+  std::vector<Sexy::RenderStateManager::Context::JournalEntry,PooledAllocator<Sexy::RenderStateManager::Context::JournalEntry,Sexy::SimpleMemPool>>::reserve(
+    this,
+    128);
+}
+
+
+7429. __ZN4Sexy18RenderStateManager7ContextC1Ev  (Address: 0x2e770c)
+伪c代码:
+void __fastcall Sexy::RenderStateManager::Context::Context(Sexy::RenderStateManager::Context *this)
+{
+  Sexy::RenderStateManager::Context::Context(this);
+}
+
+
+7430. __ZN4Sexy18RenderStateManager7Context13SplitChildrenEv  (Address: 0x2e771c)
+伪c代码:
+void __fastcall Sexy::RenderStateManager::Context::SplitChildren(Sexy::RenderStateManager::Context *this)
+{
+  __int64 v1; // r0
+  int v2; // r4
+  int i; // r0
+  int v4; // r5
+  int v5; // r8
+  int v6; // r6
+  int v7; // r11
+  __int64 v8; // r0
+  unsigned int v9; // r2
+  __int64 v10; // r0
+  int v11; // r0
+  _DWORD *v12; // r1
+  int v13; // r2
+  size_t __n; // [sp+4h] [bp-11Ch]
+  int v15; // [sp+8h] [bp-118h]
+  int v16; // [sp+Ch] [bp-114h]
+  int v17; // [sp+10h] [bp-110h]
+  int v18; // [sp+14h] [bp-10Ch]
+  int v19; // [sp+18h] [bp-108h]
+  int v20; // [sp+18h] [bp-108h]
+  char v22[4]; // [sp+20h] [bp-100h] BYREF
+  int v23; // [sp+24h] [bp-FCh]
+  int v24; // [sp+28h] [bp-F8h]
+  int v25; // [sp+2Ch] [bp-F4h]
+  _DWORD v26[23]; // [sp+30h] [bp-F0h] BYREF
+  void **v27; // [sp+8Ch] [bp-94h]
+
+  v18 = *((_DWORD *)this + 11);
+  v19 = *((_DWORD *)this + 12);
+  if ( v18 != v19 )
+  {
+    v1 = *(_QWORD *)((char *)this + 4);
+    v16 = v1;
+    __n = HIDWORD(v1) - v1;
+    v15 = *((_DWORD *)this + 2);
+    v27 = (void **)v22;
+    v2 = (HIDWORD(v1) - (int)v1) / 44;
+    v17 = (v19 - v18) >> 2;
+    for ( i = 0; ; i = v20 + 1 )
+    {
+      v20 = i;
+      if ( i >= v17 )
+        break;
+      v4 = *(_DWORD *)(v18 + 4 * i);
+      v25 = v4;
+      if ( v15 != v16 )
+      {
+        v5 = *(_DWORD *)(v4 + 4);
+        v6 = *(_DWORD *)(v4 + 8);
+        *v27 = 0;
+        v23 = 0;
+        v24 = 0;
+        v7 = (v6 - v5) / 44;
+        if ( v6 != v5 )
+        {
+          memset(v26, 0, 12);
+          v26[6] = 0;
+          v26[7] = 0;
+          std::vector<Sexy::RenderStateManager::Context::JournalEntry>::_M_fill_insert(v22, 0, v7, v26);
+          memcpy(*v27, *(const void **)(v4 + 4), v6 - v5);
+        }
+        memset(&v26[12], 0, 12);
+        v26[18] = 0;
+        v26[19] = 0;
+        v8 = *(_QWORD *)(v4 + 4);
+        if ( (HIDWORD(v8) - (int)v8) / 44 <= (unsigned int)(v7 + v2) )
+        {
+          std::vector<Sexy::RenderStateManager::Context::JournalEntry,PooledAllocator<Sexy::RenderStateManager::Context::JournalEntry,Sexy::SimpleMemPool>>::_M_fill_insert(v4);
+          LODWORD(v8) = *(_DWORD *)(v4 + 4);
+        }
+        else
+        {
+          *(_DWORD *)(v4 + 8) = v8 + 44 * (v7 + v2);
+        }
+        memcpy((void *)v8, *((const void **)this + 1), __n);
+        if ( v6 != v5 )
+          memcpy((void *)(*(_DWORD *)(v4 + 4) + 44 * v2), *v27, v6 - v5);
+        v9 = 0;
+        *(_DWORD *)(v4 + 16) += v2;
+        v4 = v25;
+        v10 = *(_QWORD *)(v25 + 24);
+        if ( HIDWORD(v10) != (_DWORD)v10 )
+        {
+          do
+          {
+            *(_DWORD *)(v10 + 4 * v9++) += v2;
+            v10 = *(_QWORD *)(v4 + 24);
+          }
+          while ( (HIDWORD(v10) - (int)v10) >> 2 > v9 );
+        }
+        if ( *v27 )
+          operator delete(*v27);
+      }
+      *(_DWORD *)(v4 + 36) = *((_DWORD *)this + 9);
+      v11 = *((_DWORD *)this + 9);
+      if ( v11 )
+      {
+        v12 = *(_DWORD **)(v11 + 48);
+        if ( v12 == *(_DWORD **)(v11 + 52) )
+        {
+          std::vector<Sexy::RenderStateManager::Context *,PooledAllocator<Sexy::RenderStateManager::Context *,Sexy::SimpleMemPool>>::_M_insert_aux(v11 + 40);
+        }
+        else
+        {
+          v13 = 0;
+          if ( v12 )
+          {
+            *v12 = v25;
+            v13 = *(_DWORD *)(v11 + 48);
+          }
+          *(_DWORD *)(v11 + 48) = v13 + 4;
+        }
+      }
+      v18 = *((_DWORD *)this + 11);
+    }
+    *((_DWORD *)this + 12) = v18;
+  }
+}
+
+
+7431. __ZN4Sexy18RenderStateManager7Context11RevertStateEv  (Address: 0x2e7a84)
+伪c代码:
+int __fastcall Sexy::RenderStateManager::Context::RevertState(Sexy::RenderStateManager::Context *this)
+{
+  int v2; // r5
+  int v3; // r1
+  int result; // r0
+  int v5; // r6
+  int v6; // r3
+  _DWORD *v7; // r12
+  int v8; // lr
+  int v9; // r2
+  int v10; // r9
+  int v11; // r1
+  int v12; // r5
+  _DWORD *v13; // r5
+  int v14; // r1
+  int v15; // r2
+
+  Sexy::RenderStateManager::Context::SplitChildren(this);
+  v2 = *((_DWORD *)this + 2);
+  v3 = *((_DWORD *)this + 4);
+  result = (v2 - *((_DWORD *)this + 1)) / 44;
+  if ( result != v3 )
+  {
+    v5 = result - v3;
+    result = 0;
+    do
+    {
+      if ( !(_BYTE)result )
+      {
+        (*(void (__fastcall **)(_DWORD))(***(_DWORD ***)(v2 - 44) + 24))(**(_DWORD **)(v2 - 44));
+        result = 1;
+      }
+      v6 = v2 - 44;
+      v7 = *(_DWORD **)(v2 - 44);
+      v8 = *(_DWORD *)(v2 - 40);
+      v9 = *(_DWORD *)(v2 - 36);
+      v10 = *(_DWORD *)(v2 - 32);
+      v11 = *(_DWORD *)(v2 - 28);
+      v12 = *(_DWORD *)(v2 - 24);
+      v7[7] = v8;
+      v7[8] = v9;
+      v7[9] = v10;
+      v7[10] = v11;
+      v7[11] = v12;
+      v13 = *(_DWORD **)v6;
+      if ( *(_DWORD *)(*(_DWORD *)v6 + 20) == *(_DWORD *)v6 )
+      {
+        v14 = *v13;
+        v13[5] = *v13 + 4;
+        v15 = *(_DWORD *)(v14 + 28);
+        v13[6] = v15;
+        *(_DWORD *)(v15 + 20) = v13;
+        *(_DWORD *)(v14 + 28) = v13;
+        *(_BYTE *)(*v13 + 312) = 1;
+      }
+      --v5;
+      v2 = *((_DWORD *)this + 2) - 44;
+      *((_DWORD *)this + 2) = v2;
+    }
+    while ( v5 );
+  }
+  return result;
+}
+
+
+7432. __ZN4Sexy18RenderStateManager7Context8PopStateEv  (Address: 0x2e7b88)
+伪c代码:
+int __fastcall Sexy::RenderStateManager::Context::PopState(Sexy::RenderStateManager::Context *this)
+{
+  int v2; // r5
+  int v3; // r1
+  int v4; // r0
+  int v5; // r6
+  char v6; // r0
+  int v7; // r3
+  _DWORD *v8; // r12
+  int v9; // lr
+  int v10; // r2
+  int v11; // r9
+  int v12; // r1
+  int v13; // r5
+  _DWORD *v14; // r5
+  int v15; // r1
+  int v16; // r2
+  int v17; // r0
+  int result; // r0
+  int v19; // t1
+
+  Sexy::RenderStateManager::Context::SplitChildren(this);
+  Sexy::RenderStateManager::Context::SplitChildren(this);
+  v2 = *((_DWORD *)this + 2);
+  v3 = *((_DWORD *)this + 4);
+  v4 = (v2 - *((_DWORD *)this + 1)) / 44;
+  if ( v4 != v3 )
+  {
+    v5 = v4 - v3;
+    v6 = 0;
+    do
+    {
+      if ( !v6 )
+      {
+        (*(void (__fastcall **)(_DWORD))(***(_DWORD ***)(v2 - 44) + 24))(**(_DWORD **)(v2 - 44));
+        v6 = 1;
+      }
+      v7 = v2 - 44;
+      v8 = *(_DWORD **)(v2 - 44);
+      v9 = *(_DWORD *)(v2 - 40);
+      v10 = *(_DWORD *)(v2 - 36);
+      v11 = *(_DWORD *)(v2 - 32);
+      v12 = *(_DWORD *)(v2 - 28);
+      v13 = *(_DWORD *)(v2 - 24);
+      v8[7] = v9;
+      v8[8] = v10;
+      v8[9] = v11;
+      v8[10] = v12;
+      v8[11] = v13;
+      v14 = *(_DWORD **)v7;
+      if ( *(_DWORD *)(*(_DWORD *)v7 + 20) == *(_DWORD *)v7 )
+      {
+        v15 = *v14;
+        v14[5] = *v14 + 4;
+        v16 = *(_DWORD *)(v15 + 28);
+        v14[6] = v16;
+        *(_DWORD *)(v16 + 20) = v14;
+        *(_DWORD *)(v15 + 28) = v14;
+        *(_BYTE *)(*v14 + 312) = 1;
+      }
+      --v5;
+      v2 = *((_DWORD *)this + 2) - 44;
+      *((_DWORD *)this + 2) = v2;
+    }
+    while ( v5 );
+  }
+  v17 = *((_DWORD *)this + 7);
+  v19 = *(_DWORD *)(v17 - 4);
+  result = v17 - 4;
+  *((_DWORD *)this + 4) = v19;
+  *((_DWORD *)this + 7) = result;
+  return result;
+}
+
+
+7434. __ZN4Sexy18RenderStateManager7ContextC2ERKS1_  (Address: 0x2e7ec8)
+伪c代码:
+void __fastcall Sexy::RenderStateManager::Context::Context(
+        Sexy::RenderStateManager::Context *this,
+        const Sexy::RenderStateManager::Context *a2)
+{
+  int v2; // r2
+  _DWORD *v3; // r1
+  int v4; // r0
+
+  *(_DWORD *)this = &Sexy::RenderStateManager::Context::msJournalEntryPool;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = &Sexy::RenderStateManager::Context::msFloorPool;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 0;
+  *((_DWORD *)this + 8) = 0;
+  *((_DWORD *)this + 9) = a2;
+  *((_DWORD *)this + 10) = &Sexy::RenderStateManager::Context::msChildPool;
+  *((_DWORD *)this + 11) = 0;
+  *((_DWORD *)this + 12) = 0;
+  *((_DWORD *)this + 13) = 0;
+  std::vector<Sexy::RenderStateManager::Context::JournalEntry,PooledAllocator<Sexy::RenderStateManager::Context::JournalEntry,Sexy::SimpleMemPool>>::reserve(
+    this,
+    128);
+  v2 = *((_DWORD *)this + 9);
+  v3 = *(_DWORD **)(v2 + 48);
+  if ( v3 == *(_DWORD **)(v2 + 52) )
+  {
+    std::vector<Sexy::RenderStateManager::Context *,PooledAllocator<Sexy::RenderStateManager::Context *,Sexy::SimpleMemPool>>::_M_insert_aux(v2 + 40);
+  }
+  else
+  {
+    v4 = 0;
+    if ( v3 )
+    {
+      *v3 = this;
+      v4 = *(_DWORD *)(v2 + 48);
+    }
+    *(_DWORD *)(v2 + 48) = v4 + 4;
+  }
+}
+
+
+7435. __ZN4Sexy18RenderStateManager7ContextC1ERKS1_  (Address: 0x2e81f4)
+伪c代码:
+void __fastcall Sexy::RenderStateManager::Context::Context(
+        Sexy::RenderStateManager::Context *this,
+        const Sexy::RenderStateManager::Context *a2)
+{
+  Sexy::RenderStateManager::Context::Context(this, a2);
+}
+
+
+7436. __ZN4Sexy18RenderStateManager7Context9PushStateEv  (Address: 0x2e8204)
+伪c代码:
+int __fastcall Sexy::RenderStateManager::Context::PushState(Sexy::RenderStateManager::Context *this)
+{
+  _DWORD *v2; // r1
+  int v3; // r0
+  int result; // r0
+
+  Sexy::RenderStateManager::Context::SplitChildren(this);
+  v2 = (_DWORD *)*((_DWORD *)this + 7);
+  if ( v2 == *((_DWORD **)this + 8) )
+  {
+    std::vector<unsigned long,PooledAllocator<unsigned long,Sexy::SimpleMemPool>>::_M_insert_aux((char *)this + 20);
+  }
+  else
+  {
+    v3 = 0;
+    if ( v2 )
+    {
+      *v2 = *((_DWORD *)this + 4);
+      v3 = *((_DWORD *)this + 7);
+    }
+    *((_DWORD *)this + 7) = v3 + 4;
+  }
+  result = (*((_DWORD *)this + 2) - *((_DWORD *)this + 1)) / 44;
+  *((_DWORD *)this + 4) = result;
+  return result;
+}
+
+
+7437. __ZN4Sexy18RenderStateManager7ContextD2Ev  (Address: 0x2e8274)
+伪c代码:
+void __fastcall Sexy::RenderStateManager::Context::~Context(void **this)
+{
+  void *v1; // r4
+  Sexy::RenderStateManager::Context **v2; // r1
+  int v3; // r3
+  Sexy::RenderStateManager::Context **v4; // r0
+  int v5; // r2
+  Sexy::RenderStateManager::Context *v6; // t1
+  unsigned __int8 *v7; // r1
+  Sexy::SimpleMemPool *v8; // r0
+  unsigned __int8 *v9; // r1
+  Sexy::SimpleMemPool *v10; // r0
+  unsigned __int8 *v11; // r1
+  Sexy::SimpleMemPool *v12; // r0
+
+  Sexy::RenderStateManager::Context::SplitChildren((Sexy::RenderStateManager::Context *)this);
+  v1 = this[9];
+  if ( v1 )
+  {
+    v2 = (Sexy::RenderStateManager::Context **)*((_DWORD *)v1 + 11);
+    v3 = 0;
+    v4 = (Sexy::RenderStateManager::Context **)*((_DWORD *)v1 + 12);
+    v5 = v4 - v2;
+    while ( v3 < v5 )
+    {
+      v6 = *v2++;
+      ++v3;
+      if ( v6 == (Sexy::RenderStateManager::Context *)this )
+      {
+        if ( v4 != v2 )
+        {
+          memmove(v2 - 1, v2, (char *)v4 - (char *)v2);
+          v4 = (Sexy::RenderStateManager::Context **)*((_DWORD *)v1 + 12);
+        }
+        *((_DWORD *)v1 + 12) = v4 - 1;
+        break;
+      }
+    }
+  }
+  v7 = (unsigned __int8 *)this[11];
+  if ( v7 )
+  {
+    v8 = (Sexy::SimpleMemPool *)this[10];
+    if ( v8 && (unsigned int)((_BYTE *)this[13] - v7) <= *((_DWORD *)v8 + 1) )
+      Sexy::SimpleMemPool::ReturnMemory(v8, v7);
+    else
+      operator delete[](this[11]);
+  }
+  v9 = (unsigned __int8 *)this[6];
+  if ( v9 )
+  {
+    v10 = (Sexy::SimpleMemPool *)this[5];
+    if ( v10 && (unsigned int)((_BYTE *)this[8] - v9) <= *((_DWORD *)v10 + 1) )
+      Sexy::SimpleMemPool::ReturnMemory(v10, v9);
+    else
+      operator delete[](this[6]);
+  }
+  v11 = (unsigned __int8 *)this[1];
+  if ( v11 )
+  {
+    v12 = (Sexy::SimpleMemPool *)*this;
+    if ( *this && (unsigned int)((_BYTE *)this[3] - v11) <= *((_DWORD *)v12 + 1) )
+      Sexy::SimpleMemPool::ReturnMemory(v12, v11);
+    else
+      operator delete[](this[1]);
+  }
+}
+
+
+7438. __ZN4Sexy18RenderStateManager7ContextD1Ev  (Address: 0x2e860c)
+伪c代码:
+void __fastcall Sexy::RenderStateManager::Context::~Context(void **this)
+{
+  Sexy::RenderStateManager::Context::~Context(this);
+}
+
+
+10121. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL20VertexENS_24iPhoneOSGL20StateManagerENS_24iPhoneOSRenderDeviceES20EE9PushStateEv  (Address: 0x3f8798)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::PushState(
+        int a1)
+{
+  return Sexy::RenderStateManager::Context::PushState(*(Sexy::RenderStateManager::Context **)(*(_DWORD *)(a1 + 32888)
+                                                                                            + 252));
+}
+
+
+10146. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL20VertexENS_24iPhoneOSGL20StateManagerENS_24iPhoneOSRenderDeviceES20EE10RenderMeshEPNS_4MeshERKNS_11SexyMatrix4ERKNS_5ColorEb  (Address: 0x3f9ed8)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::RenderMesh(
+        int *a1,
+        int a2,
+        int a3,
+        int a4,
+        int a5)
+{
+  int *v6; // r4
+  int v7; // t1
+  float *v8; // r0
+  _DWORD *v9; // r0
+  float *v10; // r0
+  int *v11; // r6
+  int v12; // r2
+  int v13; // r0
+  int v14; // r10
+  int v15; // r0
+  int v16; // r0
+  int v17; // r0
+  int v18; // r0
+  int v19; // r0
+  int v20; // r0
+  int v21; // r0
+  int v22; // r0
+  float *v23; // r0
+  float **v24; // r1
+  int v25; // r1
+  int v26; // r0
+  int v27; // r6
+  int v28; // r0
+  int v29; // r0
+  int v30; // r0
+  int v31; // r1
+  int v32; // r0
+  int v33; // r5
+  int v34; // r0
+  int v35; // r0
+  _DWORD *v36; // r0
+  _DWORD *v37; // r5
+  int v38; // r6
+  int *v39; // r8
+  float **v40; // r1
+  float *v41; // r2
+  float *v42; // r0
+  float *v43; // r0
+  void (__fastcall *v44)(int *, _DWORD, int); // r10
+  int v45; // r0
+  void (__fastcall *v46)(int *, int, int); // r11
+  int v47; // r0
+  int v48; // r10
+  void (__fastcall *v49)(int, int, int *, int *, bool); // r11
+  int v50; // r0
+  int v51; // r1
+  int v52; // r0
+  int v53; // r6
+  int v54; // r0
+  int v55; // r0
+  int v56; // r0
+  int v57; // r0
+  Sexy::RenderStateManager::Context *v61; // [sp+10h] [bp-200h]
+  char v63[16]; // [sp+18h] [bp-1F8h] BYREF
+  char v64[16]; // [sp+28h] [bp-1E8h] BYREF
+  char v65[16]; // [sp+38h] [bp-1D8h] BYREF
+  float *v66[6]; // [sp+48h] [bp-1C8h] BYREF
+  float *v67[6]; // [sp+60h] [bp-1B0h] BYREF
+  float *v68[6]; // [sp+78h] [bp-198h] BYREF
+  float *v69[6]; // [sp+90h] [bp-180h] BYREF
+  float *v70[6]; // [sp+A8h] [bp-168h] BYREF
+  float *v71[6]; // [sp+C0h] [bp-150h] BYREF
+  float *v72[6]; // [sp+D8h] [bp-138h] BYREF
+  float *v73[6]; // [sp+F0h] [bp-120h] BYREF
+  float *v74[6]; // [sp+108h] [bp-108h] BYREF
+  _DWORD v75[6]; // [sp+120h] [bp-F0h] BYREF
+  _DWORD v76[6]; // [sp+138h] [bp-D8h] BYREF
+  float *v77[6]; // [sp+150h] [bp-C0h] BYREF
+  float *v78[6]; // [sp+168h] [bp-A8h] BYREF
+  float *v79[6]; // [sp+180h] [bp-90h] BYREF
+  float *v80[6]; // [sp+198h] [bp-78h] BYREF
+  float *v81[6]; // [sp+1B0h] [bp-60h] BYREF
+  float *v82[6]; // [sp+1C8h] [bp-48h] BYREF
+  float *v83[12]; // [sp+1E0h] [bp-30h] BYREF
+
+  (*(void (__fastcall **)(int *))(*a1 + 340))(a1);
+  v7 = a1[8222];
+  v6 = a1 + 8222;
+  Sexy::RenderStateManager::Context::PushState(*(Sexy::RenderStateManager::Context **)(v7 + 252));
+  v8 = *(float **)(*(_DWORD *)(*v6 + 412) + 132);
+  v66[0] = 0;
+  v66[1] = (float *)1;
+  Sexy::RenderStateManager::State::SetValue(v8, v66);
+  v9 = (_DWORD *)*v6;
+  if ( a5 )
+  {
+    (*(void (__fastcall **)(_DWORD *, _DWORD, _DWORD, int))(*v9 + 36))(v9, 0, 0, 3553);
+    v10 = *(float **)(*(_DWORD *)(*v6 + 412) + 240);
+    v67[0] = (float *)3;
+    v67[1] = (float *)1065353216;
+    v67[2] = (float *)1065353216;
+    v67[3] = (float *)1065353216;
+    v67[4] = (float *)1065353216;
+    Sexy::RenderStateManager::State::SetValue(v10, v67);
+    v11 = a1;
+    (*(void (__fastcall **)(int *, int, _DWORD))(*a1 + 184))(a1, 8, 0);
+    (*(void (__fastcall **)(int *, int, _DWORD))(*v11 + 180))(v11, 8, 0);
+    (*(void (__fastcall **)(int *, int, int))(*v11 + 196))(v11, 0xFFFF, 0xFFFF);
+    (*(void (__fastcall **)(int *, int))(*v11 + 156))(v11, 1056964608);
+    v12 = *(_DWORD *)(*v6 + 316);
+    v13 = *(_DWORD *)(*v6 + 412);
+    v14 = *(_DWORD *)(*(_DWORD *)(v13 + 108) + 32);
+    v15 = *(_DWORD *)(*(_DWORD *)(v13 + 96) + 32);
+    v69[0] = 0;
+    if ( v15 == 0xFFFF )
+      v15 = 5;
+    v69[1] = (float *)v15;
+    Sexy::RenderStateManager::State::SetValue((float *)(v12 + 2356), v69);
+    if ( v14 == 0xFFFF )
+      v14 = 6;
+    v16 = *(_DWORD *)(*v6 + 316);
+    v68[0] = 0;
+    v68[1] = (float *)v14;
+    Sexy::RenderStateManager::State::SetValue((float *)(v16 + 2480), v68);
+    (*(void (__fastcall **)(int *, _DWORD, int))(*a1 + 268))(a1, 0, 1);
+    v17 = *(_DWORD *)(*v6 + 316);
+    v70[0] = 0;
+    v70[1] = (float *)1;
+    Sexy::RenderStateManager::State::SetValue((float *)(v17 + 16988), v70);
+    v18 = *(_DWORD *)(*v6 + 316);
+    v71[0] = 0;
+    v71[1] = (float *)1;
+    Sexy::RenderStateManager::State::SetValue((float *)(v18 + 1736), v71);
+    v19 = *(_DWORD *)(*v6 + 316);
+    v72[0] = 0;
+    v72[1] = (float *)1;
+    Sexy::RenderStateManager::State::SetValue((float *)(v19 + 868), v72);
+    v20 = *(_DWORD *)(*v6 + 316);
+    v73[0] = 0;
+    v73[1] = (float *)4;
+    Sexy::RenderStateManager::State::SetValue((float *)(v20 + 2852), v73);
+    v21 = *(_DWORD *)(*v6 + 316);
+    v74[0] = 0;
+    v74[1] = (float *)3;
+    Sexy::RenderStateManager::State::SetValue((float *)(v21 + 2728), v74);
+    Sexy::Color::Color((Sexy::Color *)v63, -1);
+    Sexy::Color::Color((Sexy::Color *)v64, 0);
+    Sexy::Color::Color((Sexy::Color *)v65, 0);
+    v22 = *(_DWORD *)(*v6 + 316);
+    v75[0] = 0;
+    v75[1] = 1077952576;
+    v23 = (float *)(v22 + 17236);
+    v24 = (float **)v75;
+  }
+  else
+  {
+    v25 = v9[79];
+    v26 = v9[103];
+    v27 = *(_DWORD *)(*(_DWORD *)(v26 + 108) + 32);
+    v28 = *(_DWORD *)(*(_DWORD *)(v26 + 96) + 32);
+    v77[0] = 0;
+    if ( v28 == 0xFFFF )
+      v28 = 5;
+    v77[1] = (float *)v28;
+    Sexy::RenderStateManager::State::SetValue((float *)(v25 + 2356), v77);
+    v24 = (float **)v76;
+    if ( v27 == 0xFFFF )
+      v27 = 6;
+    v29 = *(_DWORD *)(*v6 + 316);
+    v76[0] = 0;
+    v23 = (float *)(v29 + 2480);
+    v76[1] = v27;
+  }
+  Sexy::RenderStateManager::State::SetValue(v23, v24);
+  Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)2>::SetTransform(*v6, 0, a3);
+  v61 = *(Sexy::RenderStateManager::Context **)(*v6 + 252);
+  Sexy::RenderStateManager::Context::PushState(v61);
+  v30 = *(_DWORD *)(a2 + 8);
+  if ( v30 )
+  {
+    (*(void (__fastcall **)(int, int))(*(_DWORD *)v30 + 12))(v30, a2);
+    Sexy::RenderStateManager::SetContext(*v6, v61);
+    v31 = *(_DWORD *)(*v6 + 316);
+    v32 = *(_DWORD *)(*v6 + 412);
+    v33 = *(_DWORD *)(*(_DWORD *)(v32 + 108) + 32);
+    v34 = *(_DWORD *)(*(_DWORD *)(v32 + 96) + 32);
+    v79[0] = 0;
+    if ( v34 == 0xFFFF )
+      v34 = 5;
+    v79[1] = (float *)v34;
+    Sexy::RenderStateManager::State::SetValue((float *)(v31 + 2356), v79);
+    v35 = *(_DWORD *)(*v6 + 316);
+    if ( v33 == 0xFFFF )
+      v33 = 6;
+    v78[0] = 0;
+    v78[1] = (float *)v33;
+    Sexy::RenderStateManager::State::SetValue((float *)(v35 + 2480), v78);
+  }
+  v36 = (_DWORD *)(a2 + 16);
+  v37 = *(_DWORD **)(a2 + 16);
+  while ( v37 != v36 )
+  {
+    v38 = *v6;
+    v39 = (int *)v37[2];
+    v40 = *(float ***)(*v6 + 412);
+    v41 = (float *)v39[9];
+    v42 = *v40;
+    if ( *((float **)*v40 + 8) != v41 )
+    {
+      v81[0] = 0;
+      v81[1] = v41;
+      Sexy::RenderStateManager::State::SetValue(v42, v81);
+      v40 = *(float ***)(v38 + 412);
+    }
+    v43 = v40[3];
+    if ( *((_DWORD *)v43 + 8) != 20 )
+    {
+      v80[0] = 0;
+      v80[1] = (float *)20;
+      Sexy::RenderStateManager::State::SetValue(v43, v80);
+    }
+    v44 = *(void (__fastcall **)(int *, _DWORD, int))(*a1 + 260);
+    v45 = Sexy::SharedImageRef::operator Sexy::Image *(v39 + 3);
+    v44(a1, 0, v45);
+    if ( Sexy::SharedImageRef::operator Sexy::Image *(v39 + 6) )
+    {
+      v46 = *(void (__fastcall **)(int *, int, int))(*a1 + 260);
+      v47 = Sexy::SharedImageRef::operator Sexy::Image *(v39 + 6);
+      v46(a1, 1, v47);
+    }
+    v48 = *(_DWORD *)(a2 + 8);
+    if ( v48 )
+    {
+      v49 = *(void (__fastcall **)(int, int, int *, int *, bool))(*(_DWORD *)v48 + 20);
+      v50 = Sexy::SharedImageRef::operator Sexy::Image *(v39 + 6);
+      v49(v48, a2, v39 + 1, v39 + 2, v50 != 0);
+      Sexy::RenderStateManager::SetContext(*v6, v61);
+      v51 = *(_DWORD *)(*v6 + 316);
+      v52 = *(_DWORD *)(*v6 + 412);
+      v53 = *(_DWORD *)(*(_DWORD *)(v52 + 108) + 32);
+      v54 = *(_DWORD *)(*(_DWORD *)(v52 + 96) + 32);
+      v83[0] = 0;
+      if ( v54 == 0xFFFF )
+        v54 = 5;
+      v83[1] = (float *)v54;
+      Sexy::RenderStateManager::State::SetValue((float *)(v51 + 2356), v83);
+      if ( v53 == 0xFFFF )
+        v53 = 6;
+      v55 = *(_DWORD *)(*v6 + 316);
+      v82[0] = 0;
+      v82[1] = (float *)v53;
+      Sexy::RenderStateManager::State::SetValue((float *)(v55 + 2480), v82);
+    }
+    Sexy::RenderStateManager::CommitState((Sexy::RenderStateManager *)*v6);
+    v56 = *(_DWORD *)(a2 + 8);
+    if ( v56 )
+    {
+      (*(void (__fastcall **)(int, int, int *, int *))(*(_DWORD *)v56 + 24))(v56, a2, v39 + 1, v39 + 2);
+      Sexy::RenderStateManager::SetContext(*v6, v61);
+    }
+    v37 = (_DWORD *)*v37;
+    v36 = (_DWORD *)(a2 + 16);
+  }
+  v57 = *(_DWORD *)(a2 + 8);
+  if ( v57 )
+  {
+    (*(void (__fastcall **)(int, int))(*(_DWORD *)v57 + 16))(v57, a2);
+    Sexy::RenderStateManager::SetContext(*v6, v61);
+  }
+  Sexy::RenderStateManager::Context::PopState(*(Sexy::RenderStateManager::Context **)(*v6 + 252));
+  return Sexy::RenderStateManager::Context::PopState(*(Sexy::RenderStateManager::Context **)(*v6 + 252));
+}
+
+
+10148. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL20VertexENS_24iPhoneOSGL20StateManagerENS_24iPhoneOSRenderDeviceES20EE8PopStateEv  (Address: 0x3fa584)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::PopState(
+        int a1)
+{
+  return Sexy::RenderStateManager::Context::PopState(*(Sexy::RenderStateManager::Context **)(*(_DWORD *)(a1 + 32888)
+                                                                                           + 252));
+}
+
+
+10158. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL20VertexENS_24iPhoneOSGL20StateManagerENS_24iPhoneOSRenderDeviceES20EE15DrawPrimitiveExEmNS_10Graphics3D14EPrimitiveTypeEPKNS_10SexyVertexEiRKNS_5ColorEiffbj  (Address: 0x3fcf8c)
+伪c代码:
+GLsizei __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::DrawPrimitiveEx(
+        Sexy::iPhoneOSRenderDeviceES20 *a1,
+        float *a2,
+        GLsizei a3,
+        char *a4,
+        GLsizei a5,
+        _DWORD *a6,
+        int a7,
+        float32_t a8,
+        float32_t a9,
+        int a10,
+        char a11)
+{
+  float32x2_t v11; // d0
+  float32x2_t v12; // d1
+  float32x2_t v13; // d2
+  float32x2_t v14; // d3
+  float32x2_t v15; // d4
+  float32x2_t v16; // d5
+  float32x2_t v17; // d6
+  float32x2_t v18; // d8
+  float32x2_t v19; // d9
+  int v21; // r0
+  GLsizei result; // r0
+  int v24; // r0
+  int v25; // r6
+  int v26; // r1
+  int v27; // r2
+  int v28; // r8
+  float *v29; // r0
+  int v30; // r0
+  Sexy::RenderStateManager *v31; // r8
+  float **v32; // r1
+  float *v33; // r0
+  float *v34; // r0
+  float *v35; // r0
+  int v36; // r4
+  unsigned int v42; // r6
+  int v43; // r0
+  int v44; // r2
+  int v45; // r0
+  int v46; // r2
+  _DWORD *v47; // r3
+  int v48; // r0
+  int v49; // r1
+  int v50; // r2
+  GLsizei v51; // r3
+  __int32 *v52; // r2
+  unsigned int v53; // lr
+  float32x2_t v54; // d1
+  float32x2_t v55; // d1
+  __int32 v56; // r12
+  __int32 *v57; // r12
+  float32x2_t v58; // d1
+  GLsizei v61; // r1
+  __int32 *v62; // r2
+  unsigned int v63; // r12
+  float32x2_t v64; // d2
+  __int32 v65; // r3
+  GLsizei v68; // r3
+  __int32 *v69; // r0
+  __int32 *v70; // r12
+  float32x2_t v71; // d3
+  unsigned int v72; // lr
+  float32x2_t v73; // d3
+  float32x2_t v74; // d3
+  __int32 v75; // r12
+  GLsizei v78; // r12
+  __int32 *v79; // r0
+  unsigned int v80; // r8
+  float32x2_t v81; // d5
+  float32x2_t v82; // d5
+  __int32 v83; // lr
+  __int32 *v86; // lr
+  __int32 *v87; // r9
+  float32x2_t v88; // d5
+  float32x2_t v89; // d5
+  float32x2_t v90; // d5
+  GLsizei v91; // r1
+  int v92; // r0
+  bool v93; // zf
+  __int32 *v94; // r6
+  __int32 *v95; // r8
+  GLsizei v96; // r11
+  char *v97; // r1
+  int v98; // r0
+  GLenum v99; // r0
+  int v100; // [sp+Ch] [bp-CCh]
+  int v101; // [sp+10h] [bp-C8h]
+  int v102; // [sp+14h] [bp-C4h]
+  Sexy::RenderStateManager **v105; // [sp+20h] [bp-B8h]
+  char *v107; // [sp+28h] [bp-B0h]
+  GLsizei count; // [sp+2Ch] [bp-ACh]
+  __int64 v109; // [sp+30h] [bp-A8h] BYREF
+  float *v110[6]; // [sp+38h] [bp-A0h] BYREF
+  float *v111[6]; // [sp+50h] [bp-88h] BYREF
+  float *v112[6]; // [sp+68h] [bp-70h] BYREF
+  float *v113[6]; // [sp+80h] [bp-58h] BYREF
+  float *v114[16]; // [sp+98h] [bp-40h] BYREF
+
+  v18.f32[0] = a9;
+  v19.f32[0] = a8;
+  if ( a3 == 4 )
+  {
+    v21 = 3 * a5;
+  }
+  else if ( (unsigned int)(a3 - 5) > 1 )
+  {
+    count = a5;
+    if ( a3 == 1 )
+      goto LABEL_11;
+    if ( a3 == 2 )
+    {
+      v21 = 2 * a5;
+    }
+    else
+    {
+      result = a3;
+      if ( a3 != 3 )
+        return result;
+      v21 = a5 + 1;
+    }
+  }
+  else
+  {
+    v21 = a5 + 2;
+  }
+  count = v21;
+LABEL_11:
+  result = count;
+  _ZF = count == 0;
+  if ( count )
+    _ZF = a5 == 0;
+  if ( !_ZF )
+  {
+    result = Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::PreDraw((int)a1);
+    if ( result )
+    {
+      (*(void (__fastcall **)(Sexy::iPhoneOSRenderDeviceES20 *))(*(_DWORD *)a1 + 340))(a1);
+      v105 = (Sexy::RenderStateManager **)((char *)a1 + 32888);
+      Sexy::RenderStateManager::Context::PushState(*(Sexy::RenderStateManager::Context **)(*((_DWORD *)a1 + 8222) + 252));
+      v24 = *((_DWORD *)a1 + 8222);
+      v25 = *(unsigned __int8 *)a6;
+      v26 = *(_DWORD *)(v24 + 412);
+      v27 = *(_DWORD *)(*(_DWORD *)(v26 + 96) + 32);
+      v28 = *(_DWORD *)(*(_DWORD *)(v26 + 108) + 32);
+      v102 = a6[1];
+      if ( v27 == 0xFFFF )
+        v27 = 5;
+      v101 = a6[2];
+      v100 = a6[3];
+      if ( v28 == 0xFFFF )
+      {
+        v28 = 2;
+        if ( !a7 )
+          v28 = 6;
+      }
+      v29 = (float *)(*(_DWORD *)(v24 + 316) + 2356);
+      v111[0] = 0;
+      v111[1] = (float *)v27;
+      Sexy::RenderStateManager::State::SetValue(v29, v111);
+      v30 = *((_DWORD *)*v105 + 79);
+      v110[0] = 0;
+      v110[1] = (float *)v28;
+      Sexy::RenderStateManager::State::SetValue((float *)(v30 + 2480), v110);
+      (*(void (__fastcall **)(Sexy::iPhoneOSRenderDeviceES20 *, _DWORD, int))(*(_DWORD *)a1 + 268))(a1, 0, a10);
+      v31 = *v105;
+      v32 = (float **)*((_DWORD *)*v105 + 103);
+      v33 = *v32;
+      if ( *((float **)*v32 + 8) != a2 )
+      {
+        v113[0] = 0;
+        v113[1] = a2;
+        Sexy::RenderStateManager::State::SetValue(v33, v113);
+        v32 = (float **)*((_DWORD *)v31 + 103);
+      }
+      v34 = v32[3];
+      if ( *((_DWORD *)v34 + 8) != 20 )
+      {
+        v112[0] = 0;
+        v112[1] = (float *)20;
+        Sexy::RenderStateManager::State::SetValue(v34, v112);
+      }
+      v35 = *(float **)(*((_DWORD *)*v105 + 103) + 132);
+      v114[0] = 0;
+      v114[1] = (float *)(((unsigned __int8)a2 & 4) == 0);
+      Sexy::RenderStateManager::State::SetValue(v35, v114);
+      Sexy::RenderStateManager::CommitState(*v105);
+      v36 = *(_DWORD *)(*(_DWORD *)(*((_DWORD *)*v105 + 103) + 12) + 32);
+      v107 = a4;
+      if ( ((unsigned __int8)a2 & 4) == 0 )
+        goto LABEL_66;
+      _R1 = v101 << 16;
+      __asm { UXTB16          R1, R1 }
+      v42 = v25 & 0xFFFF00FF | ((unsigned __int8)v102 << 8) | (v100 << 24) | _R1;
+      v107 = (char *)a1 + 120;
+      memcpy((char *)a1 + 120, a4, v36 * count);
+      v43 = 28;
+      if ( ((unsigned __int8)a2 & 2) == 0 )
+        v43 = 16;
+      v44 = v43 + 8;
+      if ( ((unsigned __int16)a2 & 0x1000) == 0 )
+        v44 = v43;
+      v45 = v44 + 12;
+      if ( ((unsigned __int8)a2 & 0x10) == 0 )
+        v45 = v44;
+      v46 = v45 + 4;
+      v47 = *(_DWORD **)(*((_DWORD *)*v105 + 103) + 240);
+      if ( ((unsigned __int8)a2 & 0x40) == 0 )
+        v46 = v45;
+      v48 = v46 + 4;
+      v11.i32[0] = v47[9];
+      if ( ((unsigned __int8)a2 & 0x80) == 0 )
+        v48 = v46;
+      v12.i32[0] = v47[8];
+      v13.i32[0] = v47[39];
+      v14.i32[0] = v47[40];
+      if ( ((unsigned __int16)a2 & 0x200) != 0 )
+      {
+        v49 = v48 + 8;
+      }
+      else
+      {
+        v50 = 0;
+        v49 = 0;
+        if ( ((unsigned __int16)a2 & 0x100) == 0 )
+        {
+LABEL_40:
+          if ( count )
+          {
+            if ( v49 )
+            {
+              if ( v50 )
+              {
+                v15.i32[0] = 0.5;
+                v78 = count;
+                v79 = (__int32 *)((char *)a1 + 120);
+                do
+                {
+                  v16.i32[0] = *((_DWORD *)a1 + 1);
+                  v80 = v42;
+                  v17.i32[0] = *v79;
+                  v81 = vadd_f32(v17, vadd_f32(vadd_f32(v16, v19), v15));
+                  *v79 = v81.i32[0];
+                  v81.i32[0] = *((_DWORD *)a1 + 1);
+                  v17.i32[0] = v79[1];
+                  v82 = vadd_f32(v17, vadd_f32(vadd_f32(v81, v18), v15));
+                  v79[1] = v82.i32[0];
+                  v83 = v79[4];
+                  if ( v83 )
+                  {
+                    _R9 = v83 << 16;
+                    __asm { UXTB16          R9, R9 }
+                    v80 = v83 & 0xFF00FF00 | _R9 | BYTE2(v83);
+                  }
+                  v86 = (__int32 *)((char *)v79 + v50);
+                  v79[4] = v80;
+                  v87 = (__int32 *)((char *)v79 + v49);
+                  v79 = (__int32 *)((char *)v79 + v36);
+                  v82.i32[0] = *v86;
+                  --v78;
+                  v88 = vmul_f32(v82, v12);
+                  *v86 = v88.i32[0];
+                  v88.i32[0] = v86[1];
+                  v89 = vmul_f32(v88, v11);
+                  v86[1] = v89.i32[0];
+                  v89.i32[0] = *v87;
+                  v90 = vmul_f32(v89, v13);
+                  *v87 = v90.i32[0];
+                  v90.i32[0] = v87[1];
+                  v16 = vmul_f32(v90, v14);
+                  v87[1] = v16.i32[0];
+                }
+                while ( v78 );
+              }
+              else
+              {
+                v11.i32[0] = 0.5;
+                v51 = count;
+                v52 = (__int32 *)((char *)a1 + 120);
+                do
+                {
+                  v12.i32[0] = *((_DWORD *)a1 + 1);
+                  v53 = v42;
+                  v15.i32[0] = *v52;
+                  v54 = vadd_f32(v15, vadd_f32(vadd_f32(v12, v19), v11));
+                  *v52 = v54.i32[0];
+                  v54.i32[0] = *((_DWORD *)a1 + 1);
+                  v15.i32[0] = v52[1];
+                  v55 = vadd_f32(v15, vadd_f32(vadd_f32(v54, v18), v11));
+                  v52[1] = v55.i32[0];
+                  v56 = v52[4];
+                  if ( v56 )
+                  {
+                    _R8 = v56 << 16;
+                    __asm { UXTB16          R8, R8 }
+                    v53 = v56 & 0xFF00FF00 | _R8 | BYTE2(v56);
+                  }
+                  v57 = (__int32 *)((char *)v52 + v49);
+                  v52[4] = v53;
+                  v52 = (__int32 *)((char *)v52 + v36);
+                  --v51;
+                  v55.i32[0] = *v57;
+                  v58 = vmul_f32(v55, v13);
+                  *v57 = v58.i32[0];
+                  v58.i32[0] = v57[1];
+                  v12 = vmul_f32(v58, v14);
+                  v57[1] = v12.i32[0];
+                }
+                while ( v51 );
+              }
+            }
+            else if ( v50 )
+            {
+              v13.i32[0] = 0.5;
+              v68 = count;
+              v69 = (__int32 *)((char *)a1 + 120);
+              do
+              {
+                v14.i32[0] = *((_DWORD *)a1 + 1);
+                v72 = v42;
+                v15.i32[0] = *v69;
+                v73 = vadd_f32(v15, vadd_f32(vadd_f32(v14, v19), v13));
+                *v69 = v73.i32[0];
+                v73.i32[0] = *((_DWORD *)a1 + 1);
+                v15.i32[0] = v69[1];
+                v74 = vadd_f32(v15, vadd_f32(vadd_f32(v73, v18), v13));
+                v69[1] = v74.i32[0];
+                v75 = v69[4];
+                if ( v75 )
+                {
+                  _R8 = v75 << 16;
+                  __asm { UXTB16          R8, R8 }
+                  v72 = v75 & 0xFF00FF00 | _R8 | BYTE2(v75);
+                }
+                v70 = (__int32 *)((char *)v69 + v50);
+                v69[4] = v72;
+                v69 = (__int32 *)((char *)v69 + v36);
+                --v68;
+                v74.i32[0] = *v70;
+                v71 = vmul_f32(v74, v12);
+                *v70 = v71.i32[0];
+                v71.i32[0] = v70[1];
+                v14 = vmul_f32(v71, v11);
+                v70[1] = v14.i32[0];
+              }
+              while ( v68 );
+            }
+            else
+            {
+              v11.i32[0] = 0.5;
+              v61 = count;
+              v62 = (__int32 *)((char *)a1 + 120);
+              do
+              {
+                v13.i32[0] = *((_DWORD *)a1 + 1);
+                v63 = v42;
+                v12.i32[0] = *v62;
+                v64 = vadd_f32(v12, vadd_f32(vadd_f32(v13, v19), v11));
+                *v62 = v64.i32[0];
+                v64.i32[0] = *((_DWORD *)a1 + 1);
+                v12.i32[0] = v62[1];
+                v13 = vadd_f32(v12, vadd_f32(vadd_f32(v64, v18), v11));
+                v62[1] = v13.i32[0];
+                v65 = v62[4];
+                if ( v65 )
+                {
+                  _LR = v65 << 16;
+                  __asm { UXTB16          LR, LR }
+                  v63 = v65 & 0xFF00FF00 | _LR | BYTE2(v65);
+                }
+                v62[4] = v63;
+                v62 = (__int32 *)((char *)v62 + v36);
+                --v61;
+              }
+              while ( v61 );
+            }
+          }
+          v91 = *((_DWORD *)a1 + 17);
+          v92 = *((_DWORD *)a1 + 18);
+          v93 = v91 == v92;
+          if ( v91 != v92 )
+          {
+            v91 = count;
+            v93 = count == 0;
+          }
+          if ( !v93 )
+          {
+            v94 = (__int32 *)(v92 - 36);
+            v95 = (__int32 *)((char *)a1 + 120);
+            v96 = v91;
+            do
+            {
+              Sexy::SexyMatrix3::operator*(&v109, v94, v95);
+              --v96;
+              *(_QWORD *)v95 = v109;
+              v95 = (__int32 *)((char *)v95 + v36);
+            }
+            while ( v96 );
+          }
+LABEL_66:
+          if ( (a11 & 1) != 0 )
+          {
+            v97 = v107;
+          }
+          else
+          {
+            if ( (char *)a1 + 120 != v107 )
+            {
+              memcpy((char *)a1 + 120, a4, v36 * count);
+              v107 = (char *)a1 + 120;
+            }
+            v98 = (*(int (__fastcall **)(Sexy::iPhoneOSRenderDeviceES20 *, float *, _DWORD))(*(_DWORD *)a1 + 356))(
+                    a1,
+                    a2,
+                    0);
+            if ( v98 >= 0 )
+              Sexy::iPhoneOSRenderDeviceES20::AdjustVertsForAtlas(a1, 0, v107, count, (char)a2, v36, v98);
+            v97 = v107;
+          }
+          (*(void (__fastcall **)(Sexy::iPhoneOSRenderDeviceES20 *, char *))(*(_DWORD *)a1 + 360))(a1, v97);
+          v99 = 4;
+          switch ( a3 )
+          {
+            case 1:
+              v99 = 0;
+              break;
+            case 2:
+              v99 = 1;
+              break;
+            case 3:
+              v99 = 3;
+              break;
+            case 5:
+              v99 = 5;
+              break;
+            case 6:
+              v99 = 6;
+              break;
+            default:
+              break;
+          }
+          glDrawArrays(v99, 0, count);
+          (*(void (__fastcall **)(Sexy::iPhoneOSRenderDeviceES20 *))(*(_DWORD *)a1 + 364))(a1);
+          return Sexy::RenderStateManager::Context::PopState(*((Sexy::RenderStateManager::Context **)*v105 + 63));
+        }
+        v49 = 0;
+      }
+      v50 = v48;
+      goto LABEL_40;
+    }
+  }
+  return result;
+}
+
+
+10159. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL20VertexENS_24iPhoneOSGL20StateManagerENS_24iPhoneOSRenderDeviceES20EE16ClearColorBufferERKNS_5ColorE  (Address: 0x3fd6cc)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::ClearColorBuffer(
+        Sexy::RenderStateManager **a1,
+        Sexy::Color *a2)
+{
+  int32x2_t v2; // d0
+  int32x2_t v3; // d10
+  Sexy::RenderStateManager **v7; // r6
+  Sexy::RenderStateManager *v8; // t1
+  Sexy::RenderStateManager *v9; // r0
+  Sexy::RenderStateManager *v10; // r5
+  int v11; // r1
+  float *v12; // r0
+  int v13; // r1
+  float *v14; // r0
+  int v15; // r1
+  float *v16; // r0
+  int v17; // r1
+  float *v18; // r0
+  float *v19; // r0
+  float v20; // s16
+  float v21; // s18
+  Sexy::RenderStateManager *v23; // [sp+8h] [bp-B0h] BYREF
+  Sexy::RenderStateManager *v24; // [sp+Ch] [bp-ACh] BYREF
+  __int64 v25; // [sp+10h] [bp-A8h] BYREF
+  float *v26[6]; // [sp+18h] [bp-A0h] BYREF
+  float *v27[6]; // [sp+30h] [bp-88h] BYREF
+  float *v28[6]; // [sp+48h] [bp-70h] BYREF
+  float *v29[6]; // [sp+60h] [bp-58h] BYREF
+  float *v30[16]; // [sp+78h] [bp-40h] BYREF
+
+  (*((void (__fastcall **)(Sexy::RenderStateManager **))*a1 + 85))(a1);
+  v8 = a1[8222];
+  v7 = a1 + 8222;
+  Sexy::RenderStateManager::Context::PushState(*((Sexy::RenderStateManager::Context **)v8 + 63));
+  (*(void (__fastcall **)(Sexy::RenderStateManager *, char *, __int64 *, Sexy::RenderStateManager **, Sexy::RenderStateManager **))(*(_DWORD *)*v7 + 40))(
+    *v7,
+    (char *)&v25 + 4,
+    &v25,
+    &v24,
+    &v23);
+  if ( v25 )
+    goto LABEL_8;
+  v9 = a1[8224];
+  if ( v9 )
+  {
+    if ( *((Sexy::RenderStateManager **)v9 + 5) == v24 && *((Sexy::RenderStateManager **)v9 + 6) == v23 )
+      goto LABEL_9;
+LABEL_8:
+    v10 = *v7;
+    v11 = *((_DWORD *)*v7 + 106);
+    v12 = *(float **)(*((_DWORD *)*v7 + 100) + 32);
+    v29[0] = 0;
+    v29[1] = v12;
+    Sexy::RenderStateManager::State::SetValue((float *)(v11 + 124), v29);
+    v13 = *((_DWORD *)v10 + 106);
+    v14 = *(float **)(*((_DWORD *)v10 + 100) + 156);
+    v30[0] = 0;
+    v30[1] = v14;
+    Sexy::RenderStateManager::State::SetValue((float *)(v13 + 248), v30);
+    v15 = *((_DWORD *)v10 + 106);
+    v16 = *(float **)(*((_DWORD *)v10 + 100) + 280);
+    v28[0] = 0;
+    v28[1] = v16;
+    Sexy::RenderStateManager::State::SetValue((float *)(v15 + 372), v28);
+    v17 = *((_DWORD *)v10 + 106);
+    v18 = *(float **)(*((_DWORD *)v10 + 100) + 404);
+    v27[0] = 0;
+    v27[1] = v18;
+    Sexy::RenderStateManager::State::SetValue((float *)(v17 + 496), v27);
+    v19 = (float *)*((_DWORD *)v10 + 106);
+    v26[0] = 0;
+    v26[1] = (float *)1;
+    Sexy::RenderStateManager::State::SetValue(v19, v26);
+    goto LABEL_9;
+  }
+  if ( a1[12] != v24 || a1[13] != v23 )
+    goto LABEL_8;
+LABEL_9:
+  Sexy::RenderStateManager::CommitState(*v7);
+  v2.i32[0] = Sexy::Color::GetRed(a2);
+  v20 = vcvt_f32_s32(v2).f32[0];
+  v2.i32[0] = Sexy::Color::GetGreen(a2);
+  v21 = vcvt_f32_s32(v2).f32[0];
+  v3.i32[0] = Sexy::Color::GetBlue(a2);
+  v2.i32[0] = Sexy::Color::GetAlpha(a2);
+  pc_glClearColor(v20 / 255.0, v21 / 255.0, vcvt_f32_s32(v3).f32[0] / 255.0, vcvt_f32_s32(v2).f32[0] / 255.0);
+  glClear(0x4000u);
+  return Sexy::RenderStateManager::Context::PopState(*((Sexy::RenderStateManager::Context **)*v7 + 63));
+}
+
+
+10160. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL20VertexENS_24iPhoneOSGL20StateManagerENS_24iPhoneOSRenderDeviceES20EE16ClearDepthBufferEv  (Address: 0x3fd8d0)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::ClearDepthBuffer(
+        Sexy::RenderStateManager **a1)
+{
+  Sexy::RenderStateManager **v3; // r5
+  Sexy::RenderStateManager *v4; // t1
+  Sexy::RenderStateManager *v5; // r0
+  Sexy::RenderStateManager *v6; // r4
+  int v7; // r1
+  float *v8; // r0
+  int v9; // r1
+  float *v10; // r0
+  int v11; // r1
+  float *v12; // r0
+  int v13; // r1
+  float *v14; // r0
+  float *v15; // r0
+  int v16; // r0
+  Sexy::RenderStateManager *v18; // [sp+8h] [bp-A8h] BYREF
+  Sexy::RenderStateManager *v19; // [sp+Ch] [bp-A4h] BYREF
+  __int64 v20; // [sp+10h] [bp-A0h] BYREF
+  float *v21[6]; // [sp+18h] [bp-98h] BYREF
+  float *v22[6]; // [sp+30h] [bp-80h] BYREF
+  float *v23[6]; // [sp+48h] [bp-68h] BYREF
+  float *v24[6]; // [sp+60h] [bp-50h] BYREF
+  float *v25[6]; // [sp+78h] [bp-38h] BYREF
+  float *v26[8]; // [sp+90h] [bp-20h] BYREF
+
+  (*((void (__fastcall **)(Sexy::RenderStateManager **))*a1 + 85))(a1);
+  v4 = a1[8222];
+  v3 = a1 + 8222;
+  Sexy::RenderStateManager::Context::PushState(*((Sexy::RenderStateManager::Context **)v4 + 63));
+  (*(void (__fastcall **)(Sexy::RenderStateManager *, char *, __int64 *, Sexy::RenderStateManager **, Sexy::RenderStateManager **))(*(_DWORD *)*v3 + 40))(
+    *v3,
+    (char *)&v20 + 4,
+    &v20,
+    &v19,
+    &v18);
+  if ( v20 )
+    goto LABEL_8;
+  v5 = a1[8224];
+  if ( v5 )
+  {
+    if ( *((Sexy::RenderStateManager **)v5 + 5) == v19 && *((Sexy::RenderStateManager **)v5 + 6) == v18 )
+      goto LABEL_9;
+LABEL_8:
+    v6 = *v3;
+    v7 = *((_DWORD *)*v3 + 106);
+    v8 = *(float **)(*((_DWORD *)*v3 + 100) + 32);
+    v24[0] = 0;
+    v24[1] = v8;
+    Sexy::RenderStateManager::State::SetValue((float *)(v7 + 124), v24);
+    v9 = *((_DWORD *)v6 + 106);
+    v10 = *(float **)(*((_DWORD *)v6 + 100) + 156);
+    v25[0] = 0;
+    v25[1] = v10;
+    Sexy::RenderStateManager::State::SetValue((float *)(v9 + 248), v25);
+    v11 = *((_DWORD *)v6 + 106);
+    v12 = *(float **)(*((_DWORD *)v6 + 100) + 280);
+    v23[0] = 0;
+    v23[1] = v12;
+    Sexy::RenderStateManager::State::SetValue((float *)(v11 + 372), v23);
+    v13 = *((_DWORD *)v6 + 106);
+    v14 = *(float **)(*((_DWORD *)v6 + 100) + 404);
+    v22[0] = 0;
+    v22[1] = v14;
+    Sexy::RenderStateManager::State::SetValue((float *)(v13 + 496), v22);
+    v15 = (float *)*((_DWORD *)v6 + 106);
+    v21[0] = 0;
+    v21[1] = (float *)1;
+    Sexy::RenderStateManager::State::SetValue(v15, v21);
+    goto LABEL_9;
+  }
+  if ( a1[12] != v19 || a1[13] != v18 )
+    goto LABEL_8;
+LABEL_9:
+  v16 = *((_DWORD *)*v3 + 79);
+  v26[0] = 0;
+  v26[1] = (float *)1;
+  Sexy::RenderStateManager::State::SetValue((float *)(v16 + 1736), v26);
+  Sexy::RenderStateManager::CommitState(*v3);
+  glClearDepthf(1.0);
+  glClear(0x100u);
+  return Sexy::RenderStateManager::Context::PopState(*((Sexy::RenderStateManager::Context **)*v3 + 63));
+}
+

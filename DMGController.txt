@@ -1,0 +1,705 @@
+8170. -[DMGController showDictItems:]  (Address: 0x339894)
+伪c代码:
+void __cdecl -[DMGController showDictItems:](DMGController *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+8171. -[DMGController alertPresent]  (Address: 0x339898)
+伪c代码:
+char __cdecl -[DMGController alertPresent](DMGController *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGController_alertPresent);
+}
+
+------------------------------
+
+8172. -[DMGController setAlertPresent:]  (Address: 0x3398a8)
+伪c代码:
+void __cdecl -[DMGController setAlertPresent:](DMGController *self, SEL a2, char a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGController_alertPresent) = a3;
+}
+
+------------------------------
+
+8173. -[DMGController openingBrowser]  (Address: 0x3398b8)
+伪c代码:
+char __cdecl -[DMGController openingBrowser](DMGController *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGController_openingBrowser);
+}
+
+------------------------------
+
+8174. -[DMGController setOpeningBrowser:]  (Address: 0x3398c8)
+伪c代码:
+void __cdecl -[DMGController setOpeningBrowser:](DMGController *self, SEL a2, char a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGController_openingBrowser) = a3;
+}
+
+------------------------------
+
+8175. -[DMGController mGameId]  (Address: 0x3398d8)
+伪c代码:
+int __cdecl -[DMGController mGameId](DMGController *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mGameId);
+}
+
+------------------------------
+
+8176. -[DMGController setMGameId:]  (Address: 0x3398e8)
+伪c代码:
+void __cdecl -[DMGController setMGameId:](DMGController *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mGameId) = (Class)a3;
+}
+
+------------------------------
+
+8177. -[DMGController mClientType]  (Address: 0x3398f8)
+伪c代码:
+int __cdecl -[DMGController mClientType](DMGController *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mClientType);
+}
+
+------------------------------
+
+8178. -[DMGController setMClientType:]  (Address: 0x339908)
+伪c代码:
+void __cdecl -[DMGController setMClientType:](DMGController *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mClientType) = (Class)a3;
+}
+
+------------------------------
+
+8179. -[DMGController exitedDMG]  (Address: 0x339918)
+伪c代码:
+char __cdecl -[DMGController exitedDMG](DMGController *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGController_exitedDMG);
+}
+
+------------------------------
+
+8180. -[DMGController setExitedDMG:]  (Address: 0x339928)
+伪c代码:
+void __cdecl -[DMGController setExitedDMG:](DMGController *self, SEL a2, char a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGController_exitedDMG) = a3;
+}
+
+------------------------------
+
+8181. -[DMGController mTargetURL]  (Address: 0x339938)
+伪c代码:
+NSURL *__cdecl -[DMGController mTargetURL](DMGController *self, SEL a2)
+{
+  return *(NSURL **)((char *)&self->super.isa + OBJC_IVAR___DMGController_mTargetURL);
+}
+
+------------------------------
+
+8182. -[DMGController mContext]  (Address: 0x339948)
+伪c代码:
+NSString *__cdecl -[DMGController mContext](DMGController *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___DMGController_mContext);
+}
+
+------------------------------
+
+8183. -[DMGController mApplicationVersion]  (Address: 0x339958)
+伪c代码:
+NSString *__cdecl -[DMGController mApplicationVersion](DMGController *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___DMGController_mApplicationVersion);
+}
+
+------------------------------
+
+8184. -[DMGController mLangCode]  (Address: 0x339968)
+伪c代码:
+NSString *__cdecl -[DMGController mLangCode](DMGController *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___DMGController_mLangCode);
+}
+
+------------------------------
+
+8185. -[DMGController mApplicationSellID]  (Address: 0x339978)
+伪c代码:
+int __cdecl -[DMGController mApplicationSellID](DMGController *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mApplicationSellID);
+}
+
+------------------------------
+
+8186. -[DMGController setMApplicationSellID:]  (Address: 0x339988)
+伪c代码:
+void __cdecl -[DMGController setMApplicationSellID:](DMGController *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mApplicationSellID) = (Class)a3;
+}
+
+------------------------------
+
+8187. -[DMGController mProductID]  (Address: 0x339998)
+伪c代码:
+int __cdecl -[DMGController mProductID](DMGController *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mProductID);
+}
+
+------------------------------
+
+8188. -[DMGController setMProductID:]  (Address: 0x3399a8)
+伪c代码:
+void __cdecl -[DMGController setMProductID:](DMGController *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mProductID) = (Class)a3;
+}
+
+------------------------------
+
+8189. -[DMGController mHardwareID]  (Address: 0x3399b8)
+伪c代码:
+int __cdecl -[DMGController mHardwareID](DMGController *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mHardwareID);
+}
+
+------------------------------
+
+8190. -[DMGController setMHardwareID:]  (Address: 0x3399c8)
+伪c代码:
+void __cdecl -[DMGController setMHardwareID:](DMGController *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mHardwareID) = (Class)a3;
+}
+
+------------------------------
+
+8191. -[DMGController dmgView]  (Address: 0x3399d8)
+伪c代码:
+DMGViewController *__cdecl -[DMGController dmgView](DMGController *self, SEL a2)
+{
+  return *(DMGViewController **)((char *)&self->super.isa + OBJC_IVAR___DMGController_dmgView);
+}
+
+------------------------------
+
+8192. -[DMGController window]  (Address: 0x3399e8)
+伪c代码:
+UIWindow *__cdecl -[DMGController window](DMGController *self, SEL a2)
+{
+  return *(UIWindow **)((char *)&self->super.isa + OBJC_IVAR___DMGController_window);
+}
+
+------------------------------
+
+8193. -[DMGController refreshViewAgain]  (Address: 0x3399f8)
+伪c代码:
+void __cdecl -[DMGController refreshViewAgain](DMGController *self, SEL a2)
+{
+  -[DMGController refreshViewPrivate](self, "refreshViewPrivate");
+}
+
+------------------------------
+
+8194. -[DMGController refreshViewPrivate]  (Address: 0x339a0c)
+伪c代码:
+void __cdecl -[DMGController refreshViewPrivate](DMGController *self, SEL a2)
+{
+  id v3; // r0
+  void *v4; // r10
+  id v5; // r0
+
+  v3 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGController_dmgView), "view");
+  objc_msgSend(v3, "removeFromSuperview");
+  v4 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_window);
+  v5 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGController_dmgView), "view");
+  objc_msgSend(v4, "addSubview:", v5);
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGController_window), "makeKeyAndVisible");
+  while ( !(unsigned __int8)objc_msgSend(
+                              *(id *)((char *)&self->super.isa + OBJC_IVAR___DMGController_window),
+                              "isKeyWindow") )
+    objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGController_window), "makeKeyWindow");
+}
+
+------------------------------
+
+8195. -[DMGController dealloc]  (Address: 0x339acc)
+伪c代码:
+void __cdecl -[DMGController dealloc](DMGController *self, SEL a2)
+{
+  void *v3; // r0
+  void *v4; // r0
+  void *v5; // r0
+  void *v6; // r0
+  objc_super v7; // [sp+0h] [bp-10h] BYREF
+
+  v3 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mTargetURL);
+  if ( v3 )
+  {
+    objc_msgSend(v3, "release");
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mTargetURL) = 0;
+  }
+  v4 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mLangCode);
+  if ( v4 )
+  {
+    objc_msgSend(v4, "release");
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mLangCode) = 0;
+  }
+  v5 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_strings);
+  if ( v5 )
+  {
+    objc_msgSend(v5, "release");
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_strings) = 0;
+  }
+  v6 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_dmgView);
+  if ( v6 )
+  {
+    objc_msgSend(v6, "release");
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_dmgView) = 0;
+  }
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___DMGController;
+  -[DMGController dealloc](&v7, "dealloc");
+}
+
+------------------------------
+
+8196. -[DMGController onPostEventsDone]  (Address: 0x339b80)
+伪c代码:
+void __cdecl -[DMGController onPostEventsDone](DMGController *self, SEL a2)
+{
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGController_dmgView), "openTargetURL");
+}
+
+------------------------------
+
+8197. -[DMGController getString:]  (Address: 0x339ba0)
+伪c代码:
+id __cdecl -[DMGController getString:](DMGController *self, SEL a2, id a3)
+{
+  id result; // r0
+
+  result = *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_strings);
+  if ( result )
+    return objc_msgSend(result, "valueForKey:", a3);
+  return result;
+}
+
+------------------------------
+
+8198. -[DMGController getFileContents:keyName:]  (Address: 0x339bc4)
+伪c代码:
+id __cdecl -[DMGController getFileContents:keyName:](DMGController *self, SEL a2, id a3, id a4)
+{
+  SBJSON *v7; // r0
+  unsigned int v8; // r4
+  NSString *v9; // r0
+  id v10; // r0
+  id v11; // r5
+  id i; // r0
+  id v13; // r0
+  id v14; // r0
+  id v15; // r0
+  unsigned int j; // r4
+  id v17; // r0
+  id v18; // r0
+  void *v19; // r10
+  SBJSON *v21; // [sp+4h] [bp-20h]
+  NSString *v22; // [sp+8h] [bp-1Ch]
+
+  v7 = MEMORY[0x621794](&OBJC_CLASS___SBJSON, "alloc");
+  v8 = 0;
+  v21 = -[SBJSON init](v7, "init");
+  v9 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v22 = MEMORY[0x622398](v9, "initWithContentsOfFile:encoding:error:", a3, 10, 0);
+  v10 = -[SBJSON objectWithString:](v21, "objectWithString:", v22);
+  v11 = objc_msgSend(v10, "valueForKey:", a4);
+  for ( i = objc_msgSend(v11, "count"); (unsigned int)i > v8; i = objc_msgSend(v11, "count") )
+  {
+    v13 = objc_msgSend(v11, "objectAtIndex:", v8);
+    v14 = objc_msgSend(v13, "valueForKey:", *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mLangCode));
+    if ( v14 )
+    {
+      v15 = objc_msgSend(v14, "objectAtIndex:", 0);
+      if ( v15 )
+      {
+LABEL_10:
+        v19 = v15;
+        goto LABEL_14;
+      }
+      break;
+    }
+    ++v8;
+  }
+  for ( j = 0; (unsigned int)objc_msgSend(v11, "count") > j; ++j )
+  {
+    v17 = objc_msgSend(v11, "objectAtIndex:", j);
+    v18 = objc_msgSend(v17, "valueForKey:", CFSTR("en"));
+    if ( v18 )
+    {
+      v15 = objc_msgSend(v18, "objectAtIndex:", 0);
+      goto LABEL_10;
+    }
+  }
+  v19 = 0;
+LABEL_14:
+  MEMORY[0x621264](v22, "release");
+  MEMORY[0x62179C](v21, "release");
+  return v19;
+}
+
+------------------------------
+
+8199. +[DMGController serverAddress]  (Address: 0x339d04)
+伪c代码:
+id __cdecl +[DMGController serverAddress](id a1, SEL a2)
+{
+  NSBundle *v2; // r0
+  NSDictionary *v3; // r0
+  id result; // r0
+
+  v2 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v3 = MEMORY[0x62127C](v2, "infoDictionary");
+  result = MEMORY[0x6217A4](v3, "valueForKey:", CFSTR("MGServerAddr"));
+  if ( !result )
+    return CFSTR("http://gamecloud.j2play.net");
+  return result;
+}
+
+------------------------------
+
+8200. -[DMGController exitDMG]  (Address: 0x339d50)
+伪c代码:
+void __cdecl -[DMGController exitDMG](DMGController *self, SEL a2)
+{
+  id v3; // r0
+  UIApplication *v4; // r0
+
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGController_exitedDMG) = 1;
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGController_dmgView), "saveCachedPage");
+  v3 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGController_dmgView), "view");
+  objc_msgSend(v3, "removeFromSuperview");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGController_window), "release");
+  if ( *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mClientType) != (Class)1 )
+  {
+    v4 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    MEMORY[0x62239C](
+      v4,
+      "setStatusBarOrientation:",
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_prevOrientation));
+  }
+}
+
+------------------------------
+
+8201. -[DMGController refreshView]  (Address: 0x339dfc)
+伪c代码:
+void __cdecl -[DMGController refreshView](DMGController *self, SEL a2)
+{
+  -[DMGController refreshViewPrivate](self, "refreshViewPrivate");
+}
+
+------------------------------
+
+8202. -[DMGController enterDMG]  (Address: 0x339e10)
+伪c代码:
+void __cdecl -[DMGController enterDMG](DMGController *self, SEL a2)
+{
+  -[DMGController loadJSONFiles](self, "loadJSONFiles");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGController_dmgView), "initDMGView:", self);
+  -[DMGController refreshView](self, "refreshView");
+  -[DMGController logServer:::::](
+    self,
+    "logServer:::::",
+    30001,
+    4,
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mContext),
+    0,
+    0);
+}
+
+------------------------------
+
+8203. -[DMGController init]  (Address: 0x339e84)
+伪c代码:
+DMGController *__cdecl -[DMGController init](DMGController *self, SEL a2)
+{
+  DMGController *v2; // r4
+  int v3; // r5
+  UIApplication *v4; // r0
+  EBISU_UniversalUtilities *v5; // r0
+  int v6; // r6
+  DMGViewController *v7; // r0
+  int v8; // r11
+  UIWindow *v9; // r10
+  UIScreen *v10; // r0
+  UIColor *v11; // r0
+  _DWORD v13[4]; // [sp+8h] [bp-30h] BYREF
+  objc_super v14; // [sp+18h] [bp-20h] BYREF
+
+  v14.receiver = self;
+  v14.super_class = (Class)&OBJC_CLASS___DMGController;
+  v2 = -[DMGController init](&v14, "init");
+  if ( v2 )
+  {
+    v3 = OBJC_IVAR___DMGController_prevOrientation;
+    v4 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    *(Class *)((char *)&v2->super.isa + v3) = (Class)MEMORY[0x621660](v4, "statusBarOrientation");
+    v5 = +[EBISU_UniversalUtilities sharedInstance](&OBJC_CLASS___EBISU_UniversalUtilities, "sharedInstance");
+    if ( -[EBISU_UniversalUtilities isDeviceIpad](v5, "isDeviceIpad") )
+      *(Class *)((char *)&v2->super.isa + OBJC_IVAR___DMGController_mClientType) = (Class)1;
+    v6 = OBJC_IVAR___DMGController_dmgView;
+    v7 = MEMORY[0x6223A0](&OBJC_CLASS___DMGViewController, "alloc");
+    *(Class *)((char *)&v2->super.isa + v6) = (Class)MEMORY[0x6223A8](v7, "init");
+    v8 = OBJC_IVAR___DMGController_window;
+    v9 = MEMORY[0x6223A4](&OBJC_CLASS___UIWindow, "alloc");
+    v10 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+    objc_msgSend_stret(v13, (SEL)v10, "bounds");
+    *(Class *)((char *)&v2->super.isa + v8) = (Class)MEMORY[0x6223AC](
+                                                       v9,
+                                                       "initWithFrame:",
+                                                       v13[0],
+                                                       v13[1],
+                                                       v13[2],
+                                                       v13[3]);
+    v11 = MEMORY[0x621698](&OBJC_CLASS___UIColor, "whiteColor");
+    objc_msgSend(*(id *)((char *)&v2->super.isa + OBJC_IVAR___DMGController_window), "setBackgroundColor:", v11);
+  }
+  return v2;
+}
+
+------------------------------
+
+8204. -[DMGController loadWeb:]  (Address: 0x339ff0)
+伪c代码:
+void __cdecl -[DMGController loadWeb:](DMGController *self, SEL a2, id a3)
+{
+  id v4; // r0
+  int v5; // r11
+  int v6; // r6
+  NSLocale *v7; // r0
+  id v8; // r4
+  int DeviceId; // r0
+  NSString *v10; // r0
+  NSString *v11; // r6
+  NSString *v12; // r4
+  NSString *v13; // r0
+  NSString *v14; // r0
+  id v16; // [sp+30h] [bp-1Ch]
+
+  v4 = +[DMGController serverAddress](&OBJC_CLASS___DMGController, "serverAddress");
+  v5 = *(int *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mGameId);
+  v6 = *(int *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mLangCode);
+  v16 = v4;
+  v7 = MEMORY[0x621840](&OBJC_CLASS___NSLocale, "currentLocale");
+  v8 = MEMORY[0x6223B0](v7, "objectForKey:", NSLocaleCountryCode);
+  DeviceId = GetDeviceId();
+  v10 = MEMORY[0x621344](
+          &OBJC_CLASS___NSString,
+          "stringWithFormat:",
+          CFSTR("%@/j2play-iphone-gameframe/moregames.jsp?gameid=%d&gamelocale=%@&country=%@&udid=%@&sellid=%d&width=%.0f&height=%.0f&deviceId=%d"),
+          v16,
+          v5,
+          v6,
+          v8,
+          DeviceId,
+          *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mApplicationSellID),
+          DMG_MAIN_SCREEN_WIDTH,
+          DMG_MAIN_SCREEN_HEIGHT,
+          *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mHardwareID));
+  v11 = v10;
+  if ( *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mClientType) == (Class)1 )
+  {
+    v12 = v10;
+    v13 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: Load Web: URL: %@"), v10);
+  }
+  else
+  {
+    v14 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("&cat=%@"), a3);
+    v12 = MEMORY[0x6223B4](v11, "stringByAppendingString:", v14);
+    v13 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: Load Web: URL: %@"), v12);
+  }
+  PrintLog(v13);
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGController_dmgView), "displayWebView:", v12);
+}
+
+------------------------------
+
+8205. -[DMGController loadJSONFiles]  (Address: 0x33a164)
+伪c代码:
+void __cdecl -[DMGController loadJSONFiles](DMGController *self, SEL a2)
+{
+  NSBundle *v3; // r0
+  NSString *v4; // r0
+  NSString *v5; // r5
+  NSString *v6; // r4
+  NSDictionary *v7; // r0
+  NSDictionary *v8; // r6
+  id v9; // r0
+  id v10; // r0
+  NSString *v11; // r0
+  int v12; // r5
+  NSString *v13; // r8
+  id v14; // [sp+0h] [bp-24h]
+  const char *v15; // [sp+4h] [bp-20h]
+  NSString *v16; // [sp+8h] [bp-1Ch]
+
+  v3 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v16 = MEMORY[0x62186C](v3, "bundlePath");
+  if ( *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGController_mClientType) == (Class)1 )
+    v4 = MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("/dmgconfig%@.plist"),
+           CFSTR("_ipad"),
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:");
+  else
+    v4 = MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("/dmgconfig%@.plist"),
+           CFSTR("_iphone"),
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:");
+  v5 = v4;
+  v6 = MEMORY[0x6223B4](v16, "stringByAppendingString:", v4);
+  v7 = MEMORY[0x62146C](&OBJC_CLASS___NSDictionary, "alloc");
+  v8 = MEMORY[0x6214D4](v7, "initWithContentsOfFile:", v6);
+  if ( !MEMORY[0x621458](v8, "count") )
+    NSLog(&cfstr_ErrorDefaultAs.isa, v5);
+  v9 = MEMORY[0x6217A4](v8, "valueForKey:", CFSTR("StringsFile"));
+  v10 = objc_msgSend(v14, v15, CFSTR("/%@"), v9);
+  v11 = MEMORY[0x6223B4](v16, "stringByAppendingString:", v10);
+  v12 = OBJC_IVAR___DMGController_strings;
+  v13 = v11;
+  *(Class *)((char *)&self->super.isa + v12) = (Class)-[DMGController getFileContents:keyName:](
+                                                        self,
+                                                        "getFileContents:keyName:",
+                                                        v11,
+                                                        CFSTR("strings"));
+  if ( !objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGController_strings), "count") )
+    NSLog(&cfstr_ErrorErrorMess.isa, v13);
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGController_strings), "retain");
+  MEMORY[0x621460](v8, "release");
+}
+
+------------------------------
+
+8206. -[DMGController getNetworkConnectionType]  (Address: 0x33a2f8)
+伪c代码:
+id __cdecl -[DMGController getNetworkConnectionType](DMGController *self, SEL a2)
+{
+  const __SCNetworkReachability *v2; // r4
+  int v3; // r5
+  sockaddr v5; // [sp+0h] [bp-1Ch] BYREF
+  SCNetworkReachabilityFlags flags[3]; // [sp+10h] [bp-Ch] BYREF
+
+  memset(&v5.sa_data[2], 0, 12);
+  *(_DWORD *)&v5.sa_len = 528;
+  v2 = SCNetworkReachabilityCreateWithAddress(0, &v5);
+  v3 = SCNetworkReachabilityGetFlags(v2, flags);
+  CFRelease(v2);
+  if ( v3 )
+  {
+    if ( ((LOBYTE(flags[0]) >> 1) & flags[0] & 1) != 0 )
+    {
+      return CFSTR("G");
+    }
+    else if ( (flags[0] & 2) != 0 && !(flags[0] & 1) )
+    {
+      return CFSTR("W");
+    }
+    else
+    {
+      return CFSTR("N");
+    }
+  }
+  else
+  {
+    PRINT_LOG(&cfstr_ErrorCouldNotR.isa);
+    return CFSTR("N");
+  }
+}
+
+------------------------------
+
+8207. -[DMGController logServer:::::]  (Address: 0x33a384)
+伪c代码:
+void __cdecl -[DMGController logServer:::::](DMGController *self, SEL a2, int a3, int a4, id a5, int a6, id a7)
+{
+  NSDate *v9; // r0
+
+  v9 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+  LogEAServer(a3, a4, (NSString *)a5, a6, (NSString *)a7, v9);
+}
+
+------------------------------
+
+8208. -[DMGController setWindow:]  (Address: 0x33a3c0)
+伪c代码:
+void __cdecl -[DMGController setWindow:](DMGController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___DMGController_window, a3, 0, 0);
+}
+
+------------------------------
+
+8209. -[DMGController setDmgView:]  (Address: 0x33a3e8)
+伪c代码:
+void __cdecl -[DMGController setDmgView:](DMGController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___DMGController_dmgView, a3, 0, 0);
+}
+
+------------------------------
+
+8210. -[DMGController setMLangCode:]  (Address: 0x33a410)
+伪c代码:
+void __cdecl -[DMGController setMLangCode:](DMGController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___DMGController_mLangCode, a3, 0, 0);
+}
+
+------------------------------
+
+8211. -[DMGController setMApplicationVersion:]  (Address: 0x33a438)
+伪c代码:
+void __cdecl -[DMGController setMApplicationVersion:](DMGController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___DMGController_mApplicationVersion, a3, 0, 0);
+}
+
+------------------------------
+
+8212. -[DMGController setMContext:]  (Address: 0x33a460)
+伪c代码:
+void __cdecl -[DMGController setMContext:](DMGController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___DMGController_mContext, a3, 0, 0);
+}
+
+------------------------------
+
+8213. -[DMGController setMTargetURL:]  (Address: 0x33a488)
+伪c代码:
+void __cdecl -[DMGController setMTargetURL:](DMGController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___DMGController_mTargetURL, a3, 0, 0);
+}
+
+------------------------------
+

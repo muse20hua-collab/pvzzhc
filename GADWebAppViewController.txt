@@ -1,0 +1,657 @@
+5347. -[GADWebAppViewController createPrivateData]  (Address: 0x24bc7c)
+伪c代码:
+id __cdecl -[GADWebAppViewController createPrivateData](GADWebAppViewController *self, SEL a2)
+{
+  GADWebAppViewControllerPrivate *v2; // r0
+  GADWebAppViewControllerPrivate *v3; // r0
+
+  v2 = MEMORY[0x621C7C](&OBJC_CLASS___GADWebAppViewControllerPrivate, "alloc");
+  v3 = MEMORY[0x621C80](v2, "init");
+  return MEMORY[0x621C84](v3, "autorelease");
+}
+
+------------------------------
+
+5348. -[GADWebAppViewController vars]  (Address: 0x24bcc0)
+伪c代码:
+id __cdecl -[GADWebAppViewController vars](GADWebAppViewController *self, SEL a2)
+{
+  return +[GADPrivateUtilities privateObjectForKey:](&OBJC_CLASS___GADPrivateUtilities, "privateObjectForKey:", self);
+}
+
+------------------------------
+
+5349. -[GADWebAppViewController webView]  (Address: 0x24bce4)
+伪c代码:
+GADWebView *__cdecl -[GADWebAppViewController webView](GADWebAppViewController *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADWebAppViewController vars](self, "vars");
+  return (GADWebView *)objc_msgSend(v2, "webView");
+}
+
+------------------------------
+
+5350. -[GADWebAppViewController setWebView:]  (Address: 0x24bd0c)
+伪c代码:
+void __cdecl -[GADWebAppViewController setWebView:](GADWebAppViewController *self, SEL a2, id a3)
+{
+  id v4; // r0
+
+  v4 = -[GADWebAppViewController vars](self, "vars");
+  objc_msgSend(v4, "setWebView:", a3);
+}
+
+------------------------------
+
+5351. -[GADWebAppViewController adController]  (Address: 0x24bd38)
+伪c代码:
+GADObjectPrivate *__cdecl -[GADWebAppViewController adController](GADWebAppViewController *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADWebAppViewController vars](self, "vars");
+  return (GADObjectPrivate *)objc_msgSend(v2, "adController");
+}
+
+------------------------------
+
+5352. -[GADWebAppViewController setAdController:]  (Address: 0x24bd60)
+伪c代码:
+void __cdecl -[GADWebAppViewController setAdController:](GADWebAppViewController *self, SEL a2, id a3)
+{
+  id v4; // r0
+
+  v4 = -[GADWebAppViewController vars](self, "vars");
+  objc_msgSend(v4, "setAdController:", a3);
+}
+
+------------------------------
+
+5353. -[GADWebAppViewController allowFileAccess]  (Address: 0x24bd8c)
+伪c代码:
+char __cdecl -[GADWebAppViewController allowFileAccess](GADWebAppViewController *self, SEL a2)
+{
+  GADWebView *v2; // r0
+  id v3; // r0
+
+  v2 = -[GADWebAppViewController webView](self, "webView");
+  v3 = MEMORY[0x621C88](v2, "delegate");
+  return (unsigned __int8)objc_msgSend(v3, "allowFileAccess");
+}
+
+------------------------------
+
+5354. -[GADWebAppViewController setAllowFileAccess:]  (Address: 0x24bdc4)
+伪c代码:
+void __cdecl -[GADWebAppViewController setAllowFileAccess:](GADWebAppViewController *self, SEL a2, char a3)
+{
+  int v4; // r4
+  id v5; // r0
+  GADWebView *v6; // r0
+  id v7; // r0
+
+  v4 = a3;
+  v5 = -[GADWebAppViewController vars](self, "vars");
+  objc_msgSend(v5, "setAllowFileAccess:", v4);
+  v6 = -[GADWebAppViewController webView](self, "webView");
+  v7 = MEMORY[0x621C88](v6, "delegate");
+  objc_msgSend(v7, "setAllowFileAccess:", v4);
+}
+
+------------------------------
+
+5355. -[GADWebAppViewController shouldDismissOnAppClose]  (Address: 0x24be20)
+伪c代码:
+char __cdecl -[GADWebAppViewController shouldDismissOnAppClose](GADWebAppViewController *self, SEL a2)
+{
+  id v3; // r0
+  id v4; // r0
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  char v10; // r4
+  id v11; // r0
+  id v12; // r0
+  objc_super v14; // [sp+0h] [bp-18h] BYREF
+
+  v3 = -[GADWebAppViewController vars](self, "vars");
+  v4 = objc_msgSend(v3, "webViewDelegate");
+  if ( ((unsigned __int8)objc_msgSend(v4, "hasLoadedAtLeastOnce")
+     || (v5 = -[GADWebAppViewController vars](self, "vars"), (unsigned __int8)objc_msgSend(v5, "isExpandable")))
+    && (v6 = -[GADWebAppViewController vars](self, "vars"),
+        v7 = objc_msgSend(v6, "webViewDelegate"),
+        v8 = objc_msgSend(v7, "opener"),
+        (unsigned __int8)objc_msgSend(v8, "didOpenAnotherApplication")) )
+  {
+    v9 = -[GADWebAppViewController vars](self, "vars");
+    v10 = 0;
+    v11 = objc_msgSend(v9, "webViewDelegate");
+    v12 = objc_msgSend(v11, "opener");
+    objc_msgSend(v12, "setDidOpenAnotherApplication:", 0);
+  }
+  else
+  {
+    v14.receiver = self;
+    v14.super_class = (Class)&OBJC_CLASS___GADWebAppViewController;
+    return -[GADViewController shouldDismissOnAppClose](&v14, "shouldDismissOnAppClose");
+  }
+  return v10;
+}
+
+------------------------------
+
+5356. -[GADWebAppViewController relinquishScreen]  (Address: 0x24bf18)
+伪c代码:
+void __cdecl -[GADWebAppViewController relinquishScreen](GADWebAppViewController *self, SEL a2)
+{
+  GADWebView *v3; // r0
+  id v4; // r0
+  id v5; // r0
+  GADWebView *v6; // r0
+  objc_super v7; // [sp+0h] [bp-14h] BYREF
+
+  v3 = -[GADWebAppViewController webView](self, "webView");
+  -[GADWebView notifyOfSdkEvent:](v3, "notifyOfSdkEvent:", CFSTR("onhide"));
+  v4 = -[GADWebAppViewController vars](self, "vars");
+  if ( (unsigned __int8)objc_msgSend(v4, "isExpandable") )
+  {
+    v5 = -[GADWebAppViewController vars](self, "vars");
+    objc_msgSend(v5, "setIsCollapsing:", 1);
+    v6 = -[GADWebAppViewController webView](self, "webView");
+    -[GADWebView restoreState](v6, "restoreState");
+  }
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___GADWebAppViewController;
+  -[GADViewController relinquishScreen](&v7, "relinquishScreen");
+}
+
+------------------------------
+
+5357. -[GADWebAppViewController init]  (Address: 0x24bfd0)
+伪c代码:
+GADWebAppViewController *__cdecl -[GADWebAppViewController init](GADWebAppViewController *self, SEL a2)
+{
+  return -[GADWebAppViewController initWithWebView:](self, "initWithWebView:", 0);
+}
+
+------------------------------
+
+5358. -[GADWebAppViewController initWithWebView:]  (Address: 0x24bfe8)
+伪c代码:
+GADWebAppViewController *__cdecl -[GADWebAppViewController initWithWebView:](
+        GADWebAppViewController *self,
+        SEL a2,
+        id a3)
+{
+  GADWebAppViewController *v4; // r0
+  GADWebAppViewController *v5; // r4
+  id v6; // r0
+  char **v7; // r0
+  GADWebView *v8; // r6
+  const char *v9; // r1
+  __int64 v11; // [sp+8h] [bp-24h] BYREF
+  __int64 v12; // [sp+10h] [bp-1Ch]
+  objc_super v13; // [sp+18h] [bp-14h] BYREF
+
+  v13.receiver = self;
+  v13.super_class = (Class)&OBJC_CLASS___GADWebAppViewController;
+  v4 = -[GADViewController init](&v13, "init");
+  v5 = v4;
+  if ( v4 )
+  {
+    if ( a3 )
+    {
+      v6 = -[GADWebAppViewController vars](v4, "vars");
+      objc_msgSend(v6, "setIsExpandable:", 1);
+      v7 = &selRef_saveState;
+    }
+    else
+    {
+      v8 = MEMORY[0x621C0C](&OBJC_CLASS___GADWebView, "alloc");
+      v9 = (const char *)MEMORY[0x621C8C](v5, "view");
+      if ( v9 )
+      {
+        objc_msgSend_stret(&v11, v9, "bounds");
+      }
+      else
+      {
+        v11 = 0;
+        v12 = 0;
+      }
+      a3 = -[GADWebView initWithFrame:](v8, "initWithFrame:", (_DWORD)v11, HIDWORD(v11), (_DWORD)v12, HIDWORD(v12));
+      v7 = &selRef_autorelease;
+    }
+    objc_msgSend(a3, *v7);
+    -[GADWebAppViewController setWebView:](v5, "setWebView:", a3);
+  }
+  return v5;
+}
+
+------------------------------
+
+5359. -[GADWebAppViewController viewWillAppear:]  (Address: 0x24c0e8)
+伪c代码:
+void __cdecl -[GADWebAppViewController viewWillAppear:](GADWebAppViewController *self, SEL a2, char a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r8
+  UIImageView *v10; // r5
+  GADWebView *v11; // r1
+  UIImageView *v12; // r0
+  UIImageView *v13; // r0
+  id v14; // r0
+  id v15; // r6
+  GADWebView *v16; // r0
+  id v17; // r0
+  GADWebView *v18; // r0
+  id v19; // r6
+  id v20; // r0
+  id v21; // r0
+  GADWebView *v22; // r0
+  GADWebView *v23; // r0
+  GADWebView *v24; // r0
+  const char *v25; // r1
+  GADWebView *v26; // r0
+  GADWebView *v27; // r0
+  id v28; // r5
+  GADWebView *v29; // r0
+  id v30; // r5
+  GADWebAppWebViewDelegate *v31; // r6
+  id v32; // r0
+  GADWebAppWebViewDelegate *v33; // r0
+  GADWebAppWebViewDelegate *v34; // r0
+  id v35; // r0
+  id v36; // r0
+  id v37; // r0
+  id v38; // r0
+  id v39; // r5
+  GADObjectPrivate *v40; // r0
+  id v41; // r0
+  id v42; // r5
+  id v43; // r0
+  id v44; // r0
+  GADWebView *v45; // r5
+  id v46; // r0
+  id v47; // r0
+  id v48; // r0
+  id v49; // r0
+  id v50; // r0
+  NSURLRequest *v51; // r5
+  GADWebView *v52; // r0
+  id v53; // r0
+  char **v54; // r1
+  id v55; // r0
+  GADWebView *v56; // r5
+  id v57; // r0
+  id v58; // r6
+  id v59; // r0
+  id v60; // r0
+  id v61; // r0
+  GADIntrinsicImages *v62; // r0
+  id v63; // r5
+  UIButton *v64; // r6
+  GADObjectPrivate *v65; // r0
+  id v66; // r0
+  id v67; // r0
+  __int64 v68; // [sp+14h] [bp-40h] BYREF
+  __int64 v69; // [sp+1Ch] [bp-38h]
+  __int64 v70; // [sp+24h] [bp-30h] BYREF
+  __int64 v71; // [sp+2Ch] [bp-28h]
+  objc_super v72; // [sp+34h] [bp-20h] BYREF
+
+  v72.receiver = self;
+  v72.super_class = (Class)&OBJC_CLASS___GADWebAppViewController;
+  -[GADWebAppViewController viewWillAppear:](&v72, "viewWillAppear:", a3);
+  v6 = -[GADWebAppViewController vars](self, "vars");
+  if ( (unsigned __int8)objc_msgSend(v6, "viewHasAppeared") )
+    return;
+  v7 = -[GADWebAppViewController vars](self, "vars");
+  objc_msgSend(v7, "setViewHasAppeared:", 1);
+  v8 = -[GADWebAppViewController vars](self, "vars");
+  if ( (unsigned __int8)objc_msgSend(v8, "isExpandable") )
+  {
+    v9 = -[GADWebAppViewController vars](self, "vars");
+    v10 = MEMORY[0x621C90](&OBJC_CLASS___UIImageView, "alloc");
+    v11 = -[GADWebAppViewController webView](self, "webView");
+    if ( v11 )
+    {
+      objc_msgSend_stret(&v70, (SEL)v11, "frame");
+    }
+    else
+    {
+      v70 = 0;
+      v71 = 0;
+    }
+    v12 = MEMORY[0x621C98](v10, "initWithFrame:", (_DWORD)v70, HIDWORD(v70), (_DWORD)v71, HIDWORD(v71));
+    v13 = MEMORY[0x621CB8](v12, "autorelease");
+    objc_msgSend(v9, "setBannerScreenshot:", v13);
+    v14 = -[GADWebAppViewController vars](self, "vars");
+    v15 = objc_msgSend(v14, "bannerScreenshot");
+    v16 = -[GADWebAppViewController webView](self, "webView");
+    v17 = +[GADIntrinsicImages screenshotOfView:](&OBJC_CLASS___GADIntrinsicImages, "screenshotOfView:", v16);
+    objc_msgSend(v15, "setImage:", v17);
+    v18 = -[GADWebAppViewController webView](self, "webView");
+    v19 = MEMORY[0x621C9C](v18, "superview");
+    v20 = -[GADWebAppViewController vars](self, "vars");
+    v21 = objc_msgSend(v20, "bannerScreenshot");
+    objc_msgSend(v19, "addSubview:", v21);
+    v22 = -[GADWebAppViewController webView](self, "webView");
+    MEMORY[0x621CA0](v22, "removeFromSuperview");
+    v23 = -[GADWebAppViewController webView](self, "webView");
+    -[GADWebView reset](v23, "reset");
+    v24 = -[GADWebAppViewController webView](self, "webView");
+    -[GADWebView notifyOfSdkEvent:](v24, "notifyOfSdkEvent:", CFSTR("expanding"));
+  }
+  v25 = (const char *)MEMORY[0x621C8C](self, "view");
+  if ( v25 )
+  {
+    objc_msgSend_stret(&v68, v25, "bounds");
+  }
+  else
+  {
+    v68 = 0;
+    v69 = 0;
+  }
+  v26 = -[GADWebAppViewController webView](self, "webView");
+  MEMORY[0x621CA4](v26, "setFrame:", v68, v69);
+  v27 = -[GADWebAppViewController webView](self, "webView");
+  MEMORY[0x621CA8](v27, "setHidden:", 0);
+  v28 = MEMORY[0x621C8C](self, "view");
+  v29 = -[GADWebAppViewController webView](self, "webView");
+  objc_msgSend(v28, "addSubview:", v29);
+  v30 = -[GADWebAppViewController vars](self, "vars");
+  v31 = MEMORY[0x621C94](&OBJC_CLASS___GADWebAppWebViewDelegate, "alloc");
+  v32 = -[GADWebAppViewController vars](self, "vars");
+  v33 = -[GADWebAppWebViewDelegate initWithWebAppPrivate:](v31, "initWithWebAppPrivate:", v32);
+  v34 = MEMORY[0x621CBC](v33, "autorelease");
+  objc_msgSend(v30, "setWebViewDelegate:", v34);
+  v35 = -[GADWebAppViewController vars](self, "vars");
+  v36 = objc_msgSend(v35, "webViewDelegate");
+  objc_msgSend(v36, "setViewController:", self);
+  v37 = -[GADWebAppViewController vars](self, "vars");
+  v38 = objc_msgSend(v37, "webViewDelegate");
+  v39 = objc_msgSend(v38, "opener");
+  v40 = -[GADWebAppViewController adController](self, "adController");
+  objc_msgSend(v39, "setAdController:", v40);
+  v41 = -[GADWebAppViewController vars](self, "vars");
+  v42 = objc_msgSend(v41, "webViewDelegate");
+  v43 = -[GADWebAppViewController vars](self, "vars");
+  v44 = objc_msgSend(v43, "allowFileAccess");
+  objc_msgSend(v42, "setAllowFileAccess:", v44);
+  v45 = -[GADWebAppViewController webView](self, "webView");
+  v46 = -[GADWebAppViewController vars](self, "vars");
+  v47 = objc_msgSend(v46, "webViewDelegate");
+  MEMORY[0x621CAC](v45, "setDelegate:", v47);
+  v48 = -[GADWebAppViewController vars](self, "vars");
+  if ( objc_msgSend(v48, "urlToLoad") )
+  {
+    v49 = -[GADWebAppViewController vars](self, "vars");
+    v50 = objc_msgSend(v49, "urlToLoad");
+    v51 = MEMORY[0x621374](&OBJC_CLASS___NSURLRequest, "requestWithURL:", v50);
+    v52 = -[GADWebAppViewController webView](self, "webView");
+    MEMORY[0x621CB0](v52, "loadRequest:", v51);
+    v53 = -[GADWebAppViewController vars](self, "vars");
+    v54 = &selRef_setUrlToLoad_;
+LABEL_14:
+    objc_msgSend(v53, *v54, 0);
+    goto LABEL_15;
+  }
+  v55 = -[GADWebAppViewController vars](self, "vars");
+  if ( objc_msgSend(v55, "htmlToLoad") )
+  {
+    v56 = -[GADWebAppViewController webView](self, "webView");
+    v57 = -[GADWebAppViewController vars](self, "vars");
+    v58 = objc_msgSend(v57, "htmlToLoad");
+    v59 = -[GADWebAppViewController vars](self, "vars");
+    v60 = objc_msgSend(v59, "htmlBaseURLToLoad");
+    -[GADWebView loadHTMLString:baseURL:](v56, "loadHTMLString:baseURL:", v58, v60);
+    v61 = -[GADWebAppViewController vars](self, "vars");
+    objc_msgSend(v61, "setHtmlToLoad:", 0);
+    v53 = -[GADWebAppViewController vars](self, "vars");
+    v54 = &selRef_setHtmlBaseURLToLoad_;
+    goto LABEL_14;
+  }
+LABEL_15:
+  v62 = +[GADIntrinsicImages sharedInstance](&OBJC_CLASS___GADIntrinsicImages, "sharedInstance");
+  v63 = -[GADIntrinsicImages closeButton](v62, "closeButton");
+  v64 = MEMORY[0x621694](&OBJC_CLASS___UIButton, "buttonWithType:", 0);
+  MEMORY[0x6216CC](v64, "setImage:forState:", v63, 0);
+  MEMORY[0x6216DC](v64, "setShowsTouchWhenHighlighted:", 1);
+  MEMORY[0x621CB4](v64, "setEnabled:", 1);
+  v65 = -[GADWebAppViewController adController](self, "adController");
+  if ( -[GADObjectPrivate isMRAID](v65, "isMRAID") )
+  {
+    v3.i32[0] = -1035468800;
+    v4.i32[0] = v69;
+    MEMORY[0x621700](v64, "setFrame:", vadd_f32(v4, v3).u32[0], 0, 1112014848, 1112014848);
+  }
+  else
+  {
+    MEMORY[0x621700](v64, "setFrame:", 0, 0, 1107296256, 1107296256);
+  }
+  MEMORY[0x6216D4](v64, "addTarget:action:forControlEvents:", self, "relinquishScreen", 64);
+  v66 = MEMORY[0x621C8C](self, "view");
+  objc_msgSend(v66, "addSubview:", v64);
+  v67 = -[GADWebAppViewController vars](self, "vars");
+  objc_msgSend(v67, "setCloseButton:", v64);
+}
+
+------------------------------
+
+5360. -[GADWebAppViewController viewDidAppear:]  (Address: 0x24c740)
+伪c代码:
+void __cdecl -[GADWebAppViewController viewDidAppear:](GADWebAppViewController *self, SEL a2, char a3)
+{
+  GADWebView *v4; // r5
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  objc_super v8; // [sp+0h] [bp-10h] BYREF
+
+  v8.receiver = self;
+  v8.super_class = (Class)&OBJC_CLASS___GADWebAppViewController;
+  -[GADViewController viewDidAppear:](&v8, "viewDidAppear:", a3);
+  v4 = -[GADWebAppViewController webView](self, "webView");
+  v5 = MEMORY[0x621CC0](self, "interfaceOrientation");
+  -[GADWebView didRotateToOrientation:](v4, "didRotateToOrientation:", v5);
+  v6 = -[GADWebAppViewController vars](self, "vars");
+  v7 = objc_msgSend(v6, "webViewDelegate");
+  objc_msgSend(v7, "setPendingOnShow:", 1);
+}
+
+------------------------------
+
+5361. -[GADWebAppViewController viewDidDisappear:]  (Address: 0x24c7dc)
+伪c代码:
+void __cdecl -[GADWebAppViewController viewDidDisappear:](GADWebAppViewController *self, SEL a2, char a3)
+{
+  id v4; // r0
+  GADWebView *v5; // r0
+  objc_super v6; // [sp+0h] [bp-Ch] BYREF
+
+  v6.receiver = self;
+  v6.super_class = (Class)&OBJC_CLASS___GADWebAppViewController;
+  -[GADViewController viewDidDisappear:](&v6, "viewDidDisappear:", a3);
+  v4 = -[GADWebAppViewController vars](self, "vars");
+  if ( (unsigned __int8)objc_msgSend(v4, "isCollapsing") )
+  {
+    v5 = -[GADWebAppViewController webView](self, "webView");
+    -[GADWebView notifyOfSdkEvent:](v5, "notifyOfSdkEvent:", CFSTR("collapsed"));
+  }
+}
+
+------------------------------
+
+5362. -[GADWebAppViewController willRotateToInterfaceOrientation:duration:]  (Address: 0x24c860)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[GADWebAppViewController willRotateToInterfaceOrientation:duration:](
+        GADWebAppViewController *self,
+        SEL a2,
+        int a3,
+        double a4)
+{
+  GADObjectPrivate *v5; // r0
+  id v6; // r0
+  id v7; // r0
+  objc_super v8; // [sp+4h] [bp-10h] BYREF
+
+  v8.receiver = self;
+  v8.super_class = (Class)&OBJC_CLASS___GADWebAppViewController;
+  -[GADWebAppViewController willRotateToInterfaceOrientation:duration:](
+    &v8,
+    "willRotateToInterfaceOrientation:duration:",
+    a3,
+    LODWORD(a4),
+    HIDWORD(a4));
+  v5 = -[GADWebAppViewController adController](self, "adController");
+  if ( -[GADObjectPrivate isMRAID](v5, "isMRAID") )
+  {
+    MEMORY[0x621534](&OBJC_CLASS___UIView, "beginAnimations:context:", 0, 0);
+    MEMORY[0x621538](&OBJC_CLASS___UIView, "setAnimationDuration:", -1717986918, 1070176665);
+    MEMORY[0x621540](&OBJC_CLASS___UIView, "setAnimationDelegate:", self);
+    v6 = -[GADWebAppViewController vars](self, "vars");
+    v7 = objc_msgSend(v6, "closeButton");
+    objc_msgSend(v7, "setHidden:", 1);
+    MEMORY[0x621550](&OBJC_CLASS___UIView, "commitAnimations");
+  }
+}
+
+------------------------------
+
+5363. -[GADWebAppViewController didRotateFromInterfaceOrientation:]  (Address: 0x24c95c)
+伪c代码:
+void __cdecl -[GADWebAppViewController didRotateFromInterfaceOrientation:](
+        GADWebAppViewController *self,
+        SEL a2,
+        int a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  GADObjectPrivate *v6; // r0
+  id v7; // r0
+  const char *v8; // r1
+  GADWebView *v9; // r1
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  GADWebView *v14; // r5
+  id v15; // r0
+  __int64 v16; // [sp+8h] [bp-3Ch] BYREF
+  __int64 v17; // [sp+10h] [bp-34h]
+  __int64 v18; // [sp+18h] [bp-2Ch] BYREF
+  __int64 v19; // [sp+20h] [bp-24h]
+  objc_super v20; // [sp+28h] [bp-1Ch] BYREF
+
+  v20.receiver = self;
+  v20.super_class = (Class)&OBJC_CLASS___GADWebAppViewController;
+  -[GADWebAppViewController didRotateFromInterfaceOrientation:](&v20, "didRotateFromInterfaceOrientation:", a3);
+  v6 = -[GADWebAppViewController adController](self, "adController");
+  if ( -[GADObjectPrivate isMRAID](v6, "isMRAID") )
+  {
+    v7 = -[GADWebAppViewController vars](self, "vars");
+    v8 = (const char *)objc_msgSend(v7, "closeButton");
+    if ( v8 )
+    {
+      objc_msgSend_stret(&v18, v8, "frame");
+    }
+    else
+    {
+      v18 = 0;
+      v19 = 0;
+    }
+    v9 = -[GADWebAppViewController webView](self, "webView");
+    if ( v9 )
+    {
+      objc_msgSend_stret(&v16, (SEL)v9, "frame");
+      v3.i32[0] = -1035468800;
+      v4.i32[0] = v17;
+      v3.i32[0] = vadd_f32(v4, v3).u32[0];
+    }
+    else
+    {
+      v3.i32[0] = -1035468800;
+      v16 = 0;
+      v17 = 0;
+    }
+    LODWORD(v18) = v3.i32[0];
+    v10 = -[GADWebAppViewController vars](self, "vars");
+    v11 = objc_msgSend(v10, "closeButton");
+    objc_msgSend(v11, "setFrame:", v18, v19);
+    MEMORY[0x621534](&OBJC_CLASS___UIView, "beginAnimations:context:", 0, 0);
+    MEMORY[0x621538](&OBJC_CLASS___UIView, "setAnimationDuration:", -1717986918, 1070176665);
+    MEMORY[0x621540](&OBJC_CLASS___UIView, "setAnimationDelegate:", self);
+    v12 = -[GADWebAppViewController vars](self, "vars");
+    v13 = objc_msgSend(v12, "closeButton");
+    objc_msgSend(v13, "setHidden:", 0);
+    MEMORY[0x621550](&OBJC_CLASS___UIView, "commitAnimations");
+  }
+  v14 = -[GADWebAppViewController webView](self, "webView");
+  v15 = MEMORY[0x621CC0](self, "interfaceOrientation");
+  -[GADWebView didRotateToOrientation:](v14, "didRotateToOrientation:", v15);
+}
+
+------------------------------
+
+5364. -[GADWebAppViewController load:]  (Address: 0x24cb40)
+伪c代码:
+void __cdecl -[GADWebAppViewController load:](GADWebAppViewController *self, SEL a2, id a3)
+{
+  GADWebView *v5; // r5
+  NSURLRequest *v6; // r2
+  id v7; // r0
+
+  if ( a3 )
+  {
+    if ( -[GADWebAppViewController webView](self, "webView") )
+    {
+      v5 = -[GADWebAppViewController webView](self, "webView");
+      v6 = MEMORY[0x621374](&OBJC_CLASS___NSURLRequest, "requestWithURL:", a3);
+      MEMORY[0x621CB0](v5, "loadRequest:", v6);
+    }
+    else
+    {
+      v7 = -[GADWebAppViewController vars](self, "vars");
+      objc_msgSend(v7, "setUrlToLoad:", a3);
+    }
+  }
+}
+
+------------------------------
+
+5365. -[GADWebAppViewController loadHTML:baseURL:]  (Address: 0x24cbc4)
+伪c代码:
+void __cdecl -[GADWebAppViewController loadHTML:baseURL:](GADWebAppViewController *self, SEL a2, id a3, id a4)
+{
+  GADWebView *v7; // r0
+  id v8; // r0
+  id v9; // r0
+
+  if ( a3 )
+  {
+    if ( -[GADWebAppViewController webView](self, "webView") )
+    {
+      v7 = -[GADWebAppViewController webView](self, "webView");
+      -[GADWebView loadHTMLString:baseURL:](v7, "loadHTMLString:baseURL:", a3, a4);
+    }
+    else
+    {
+      v8 = -[GADWebAppViewController vars](self, "vars");
+      objc_msgSend(v8, "setHtmlToLoad:", a3);
+      v9 = -[GADWebAppViewController vars](self, "vars");
+      objc_msgSend(v9, "setHtmlBaseURLToLoad:", a4);
+    }
+  }
+}
+
+------------------------------
+

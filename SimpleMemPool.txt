@@ -1,0 +1,403 @@
+
+6488. ___tcf_0_72  (Address: 0x2965ac)
+伪c代码:
+void __tcf_0_72()
+{
+  Sexy::SimpleMemPool::~SimpleMemPool((Sexy::SimpleMemPool *)&Sexy::GLContext::msPool);
+}
+
+
+6489. ___tcf_1_75  (Address: 0x2965c8)
+伪c代码:
+void __tcf_1_75()
+{
+  Sexy::SimpleMemPool::~SimpleMemPool((Sexy::SimpleMemPool *)&Sexy::GLContext::msChildrenPool);
+}
+
+
+6635. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL11VertexENS_22BaseOpenGLStateManagerILNS_14OPENGL_VERSIONE1EEENS_24iPhoneOSRenderDeviceES11EE13CreateContextEPNS_5ImageERKNS_14HRenderContextE  (Address: 0x2a1b2c)
+伪c代码:
+Sexy::GLContext *__fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>,Sexy::iPhoneOSRenderDeviceES11>::CreateContext(
+        int a1,
+        int a2,
+        const Sexy::GLContext **a3)
+{
+  const Sexy::GLContext *v3; // r5
+  int v6; // [sp+4h] [bp-A4h]
+  Sexy::GLContext *Memory; // [sp+Ch] [bp-9Ch]
+  unsigned __int8 *v9; // [sp+14h] [bp-94h]
+
+  v6 = (*(int (__fastcall **)(int))(*(_DWORD *)a2 + 12))(a2);
+  Memory = 0;
+  if ( v6 )
+  {
+    Memory = 0;
+    if ( (*(_BYTE *)(v6 + 4) & 0x10) != 0 )
+    {
+      if ( *a3 )
+      {
+        (*(void (__fastcall **)(int, const Sexy::GLContext **))(*(_DWORD *)a1 + 16))(a1, a3);
+        v3 = *a3;
+        Memory = (Sexy::GLContext *)Sexy::SimpleMemPool::GetMemory(
+                                      (Sexy::SimpleMemPool *)&Sexy::GLContext::msPool,
+                                      0x54u);
+        Sexy::GLContext::GLContext(Memory, v3);
+      }
+      else
+      {
+        v9 = (unsigned __int8 *)Sexy::SimpleMemPool::GetMemory((Sexy::SimpleMemPool *)&Sexy::GLContext::msPool, 0x54u);
+        *(_DWORD *)v9 = v6;
+        Sexy::RenderStateManager::Context::Context((Sexy::RenderStateManager::Context *)(v9 + 4));
+        Memory = (Sexy::GLContext *)v9;
+        v9[60] = 0;
+        *((_DWORD *)v9 + 16) = 0;
+        *((_DWORD *)v9 + 17) = &Sexy::GLContext::msChildrenPool;
+        *((_DWORD *)v9 + 18) = 0;
+        *((_DWORD *)v9 + 19) = 0;
+        *((_DWORD *)v9 + 20) = 0;
+      }
+    }
+  }
+  return Memory;
+}
+
+
+6983. ___tcf_0_75  (Address: 0x2c0200)
+伪c代码:
+void __tcf_0_75()
+{
+  Sexy::SimpleMemPool::~SimpleMemPool((Sexy::SimpleMemPool *)&Sexy::Graphics::msPool);
+}
+
+
+6984. ___tcf_1_77  (Address: 0x2c021c)
+伪c代码:
+void __tcf_1_77()
+{
+  Sexy::SimpleMemPool::~SimpleMemPool((Sexy::SimpleMemPool *)&Sexy::Graphics3D::msPool);
+}
+
+
+6986. ___tcf_3_75  (Address: 0x2c0254)
+伪c代码:
+void __tcf_3_75()
+{
+  Sexy::SimpleMemPool::~SimpleMemPool((Sexy::SimpleMemPool *)&Sexy::GraphicsState::msGraphicsStatePoolAllocator);
+}
+
+
+7047. __ZNSt4listIN4Sexy13GraphicsStateE15PooledAllocatorIS1_NS0_13SimpleMemPoolEEE14_M_create_nodeERKS1_  (Address: 0x2c5af0)
+伪c代码:
+int __fastcall std::list<Sexy::GraphicsState,PooledAllocator<Sexy::GraphicsState,Sexy::SimpleMemPool>>::_M_create_node(
+        Sexy::SimpleMemPool **a1,
+        int a2)
+{
+  bool v2; // cc
+  int Memory; // r0
+  int v4; // r4
+  int v5; // r0
+  Sexy::SimpleMemPool *v8; // [sp+4h] [bp-9Ch]
+
+  v8 = *a1;
+  v2 = *a1 != 0;
+  if ( *a1 )
+    v2 = *((_DWORD *)v8 + 1) > 0x6Fu;
+  if ( v2 )
+    Memory = Sexy::SimpleMemPool::GetMemory(v8, 0x70u);
+  else
+    Memory = operator new[](0x70u);
+  v4 = Memory;
+  v5 = Memory + 8;
+  if ( v5 )
+    Sexy::GraphicsState::GraphicsState(v5, a2);
+  return v4;
+}
+
+
+7111. ___tcf_0_77  (Address: 0x2cdc00)
+伪c代码:
+void __tcf_0_77()
+{
+  Sexy::SimpleMemPool::~SimpleMemPool((Sexy::SimpleMemPool *)&BaseReadIntoBufferTask::msPool);
+}
+
+
+7112. ___tcf_1_78  (Address: 0x2cdc1c)
+伪c代码:
+void __tcf_1_78()
+{
+  Sexy::SimpleMemPool::~SimpleMemPool((Sexy::SimpleMemPool *)&BaseReadWithoutBufferTask::msPool);
+}
+
+
+7113. ___tcf_2_76  (Address: 0x2cdc38)
+伪c代码:
+void __tcf_2_76()
+{
+  Sexy::SimpleMemPool::~SimpleMemPool((Sexy::SimpleMemPool *)&BaseDecompressionTask::msPool);
+}
+
+
+7425. ___tcf_0_79  (Address: 0x2e73e0)
+伪c代码:
+void __tcf_0_79()
+{
+  Sexy::SimpleMemPool::~SimpleMemPool((Sexy::SimpleMemPool *)&Sexy::RenderStateManager::Context::msJournalEntryPool);
+}
+
+
+7426. ___tcf_1_80  (Address: 0x2e73fc)
+伪c代码:
+void __tcf_1_80()
+{
+  Sexy::SimpleMemPool::~SimpleMemPool((Sexy::SimpleMemPool *)&Sexy::RenderStateManager::Context::msFloorPool);
+}
+
+
+7427. ___tcf_2_77  (Address: 0x2e7418)
+伪c代码:
+void __tcf_2_77()
+{
+  Sexy::SimpleMemPool::~SimpleMemPool((Sexy::SimpleMemPool *)&Sexy::RenderStateManager::Context::msChildPool);
+}
+
+
+7441. __ZNSt6vectorIN4Sexy18RenderStateManager7Context12JournalEntryE15PooledAllocatorIS3_NS0_13SimpleMemPoolEEE20_M_allocate_and_copyIPS3_EES9_mT_SA_  (Address: 0x2e95d4)
+伪c代码:
+int __fastcall std::vector<Sexy::RenderStateManager::Context::JournalEntry,PooledAllocator<Sexy::RenderStateManager::Context::JournalEntry,Sexy::SimpleMemPool>>::_M_allocate_and_copy<Sexy::RenderStateManager::Context::JournalEntry*>(
+        Sexy::SimpleMemPool **a1,
+        int a2,
+        int a3,
+        int a4)
+{
+  Sexy::SimpleMemPool *v4; // r0
+  unsigned int v5; // r1
+  int result; // r0
+  int v9; // r2
+  _DWORD *v10; // lr
+
+  v4 = *a1;
+  v5 = 44 * a2;
+  if ( v4 && v5 <= *((_DWORD *)v4 + 1) )
+    result = Sexy::SimpleMemPool::GetMemory(v4, v5);
+  else
+    result = operator new[](v5);
+  if ( a3 != a4 )
+  {
+    v9 = 0;
+    do
+    {
+      if ( result + v9 )
+      {
+        *(_DWORD *)(result + v9) = *(_DWORD *)(a3 + v9);
+        v10 = (_DWORD *)(result + v9);
+        v10[1] = *(_DWORD *)(a3 + v9 + 4);
+        v10[2] = *(_DWORD *)(a3 + v9 + 8);
+        v10[3] = *(_DWORD *)(a3 + v9 + 12);
+        v10[4] = *(_DWORD *)(a3 + v9 + 16);
+        v10[5] = *(_DWORD *)(a3 + v9 + 20);
+        v10[6] = *(_DWORD *)(a3 + v9 + 24);
+        v10[7] = *(_DWORD *)(a3 + v9 + 28);
+        v10[8] = *(_DWORD *)(a3 + v9 + 32);
+        v10[9] = *(_DWORD *)(a3 + v9 + 36);
+        v10[10] = *(_DWORD *)(a3 + v9 + 40);
+      }
+      v9 += 44;
+    }
+    while ( a3 - a4 + v9 );
+  }
+  return result;
+}
+
+
+7442. __ZNSt6vectorIN4Sexy18RenderStateManager7Context12JournalEntryE15PooledAllocatorIS3_NS0_13SimpleMemPoolEEE7reserveEm  (Address: 0x2e969c)
+伪c代码:
+void __fastcall std::vector<Sexy::RenderStateManager::Context::JournalEntry,PooledAllocator<Sexy::RenderStateManager::Context::JournalEntry,Sexy::SimpleMemPool>>::reserve(
+        int a1,
+        unsigned int a2)
+{
+  int v2; // r0
+  int v3; // r6
+  int v4; // r0
+  unsigned __int8 *v5; // r1
+  int v6; // r8
+  Sexy::SimpleMemPool *v7; // r0
+  int v9; // [sp+8h] [bp-98h]
+
+  v9 = *(_DWORD *)(a1 + 4);
+  v2 = (unsigned __int64)(780903145LL * (*(_DWORD *)(a1 + 12) - v9)) >> 32;
+  if ( (v2 >> 3) + ((unsigned int)v2 >> 31) < a2 )
+  {
+    v3 = *(_DWORD *)(a1 + 8);
+    v4 = std::vector<Sexy::RenderStateManager::Context::JournalEntry,PooledAllocator<Sexy::RenderStateManager::Context::JournalEntry,Sexy::SimpleMemPool>>::_M_allocate_and_copy<Sexy::RenderStateManager::Context::JournalEntry*>(
+           (Sexy::SimpleMemPool **)a1,
+           a2,
+           v9,
+           v3);
+    v5 = *(unsigned __int8 **)(a1 + 4);
+    v6 = v4;
+    if ( v5 )
+    {
+      v7 = *(Sexy::SimpleMemPool **)a1;
+      if ( *(_DWORD *)a1 && (unsigned int)(*(_DWORD *)(a1 + 12) - (_DWORD)v5) <= *((_DWORD *)v7 + 1) )
+        Sexy::SimpleMemPool::ReturnMemory(v7, v5);
+      else
+        operator delete[](*(void **)(a1 + 4));
+    }
+    *(_DWORD *)(a1 + 4) = v6;
+    *(_DWORD *)(a1 + 8) = v6 + 44 * ((v3 - v9) / 44);
+    *(_DWORD *)(a1 + 12) = v6 + 44 * a2;
+  }
+}
+
+
+10154. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL20VertexENS_24iPhoneOSGL20StateManagerENS_24iPhoneOSRenderDeviceES20EE13CreateContextEPNS_5ImageERKNS_14HRenderContextE  (Address: 0x3fc3f0)
+伪c代码:
+Sexy::GLContext *__fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::CreateContext(
+        int a1,
+        int a2,
+        const Sexy::GLContext **a3)
+{
+  const Sexy::GLContext *v3; // r5
+  int v6; // [sp+4h] [bp-A4h]
+  Sexy::GLContext *Memory; // [sp+Ch] [bp-9Ch]
+  unsigned __int8 *v9; // [sp+14h] [bp-94h]
+
+  v6 = (*(int (__fastcall **)(int))(*(_DWORD *)a2 + 12))(a2);
+  Memory = 0;
+  if ( v6 )
+  {
+    Memory = 0;
+    if ( (*(_BYTE *)(v6 + 4) & 0x10) != 0 )
+    {
+      if ( *a3 )
+      {
+        (*(void (__fastcall **)(int, const Sexy::GLContext **))(*(_DWORD *)a1 + 16))(a1, a3);
+        v3 = *a3;
+        Memory = (Sexy::GLContext *)Sexy::SimpleMemPool::GetMemory(
+                                      (Sexy::SimpleMemPool *)&Sexy::GLContext::msPool,
+                                      0x54u);
+        Sexy::GLContext::GLContext(Memory, v3);
+      }
+      else
+      {
+        v9 = (unsigned __int8 *)Sexy::SimpleMemPool::GetMemory((Sexy::SimpleMemPool *)&Sexy::GLContext::msPool, 0x54u);
+        *(_DWORD *)v9 = v6;
+        Sexy::RenderStateManager::Context::Context((Sexy::RenderStateManager::Context *)(v9 + 4));
+        Memory = (Sexy::GLContext *)v9;
+        v9[60] = 0;
+        *((_DWORD *)v9 + 16) = 0;
+        *((_DWORD *)v9 + 17) = &Sexy::GLContext::msChildrenPool;
+        *((_DWORD *)v9 + 18) = 0;
+        *((_DWORD *)v9 + 19) = 0;
+        *((_DWORD *)v9 + 20) = 0;
+      }
+    }
+  }
+  return Memory;
+}
+
+
+10959. __ZN4Sexy13SimpleMemPoolC1Ejj  (Address: 0x44a7a0)
+伪c代码:
+_DWORD *__fastcall Sexy::SimpleMemPool::SimpleMemPool(_DWORD *this, unsigned int a2, unsigned int a3)
+{
+  unsigned int v3; // r3
+
+  v3 = a2 + 16 - (a2 & 0xF);
+  if ( (a2 & 0xF) == 0 )
+    v3 = a2;
+  *this = 0;
+  this[1] = v3;
+  this[2] = a3;
+  this[3] = 0;
+  this[4] = 0;
+  return this;
+}
+
+
+10960. __ZN4Sexy13SimpleMemPool12ReturnMemoryEPh  (Address: 0x44a7c8)
+伪c代码:
+int __fastcall Sexy::SimpleMemPool::ReturnMemory(Sexy::SimpleMemPool *this, unsigned __int8 *a2)
+{
+  int result; // r0
+
+  *(_BYTE *)(*((_DWORD *)this + 4) + (unsigned int)&a2[-*(_DWORD *)this] / *((_DWORD *)this + 1)) = 0;
+  result = *((_DWORD *)this + 3) - 1;
+  *((_DWORD *)this + 3) = result;
+  return result;
+}
+
+
+10961. __ZN4Sexy13SimpleMemPool9GetMemoryEj  (Address: 0x44a800)
+伪c代码:
+int __fastcall Sexy::SimpleMemPool::GetMemory(Sexy::SimpleMemPool *this, unsigned int a2)
+{
+  unsigned int v3; // r2
+  int *v4; // r1
+  int result; // r0
+  unsigned int j; // r3
+  int v7; // r0
+  __int64 v8; // r2
+  int v9; // r0
+  unsigned int i; // r3
+
+  if ( *(_DWORD *)this )
+  {
+    v3 = *((_DWORD *)this + 2);
+    v4 = (int *)((char *)this + 16);
+  }
+  else
+  {
+    v7 = operator new[]((*((_DWORD *)this + 1) + 1) * *((_DWORD *)this + 2));
+    *(_DWORD *)this = v7;
+    v4 = (int *)((char *)this + 16);
+    v8 = *(_QWORD *)((char *)this + 4);
+    v9 = v7 + HIDWORD(v8) * v8;
+    v3 = 0;
+    *((_DWORD *)this + 4) = v9;
+    if ( HIDWORD(v8) )
+    {
+      for ( i = 1; ; ++i )
+      {
+        *(_BYTE *)(v9 + i - 1) = 0;
+        v3 = *((_DWORD *)this + 2);
+        if ( v3 <= i )
+          break;
+        v9 = *v4;
+      }
+    }
+  }
+  result = 0;
+  for ( j = 0; v3 > j; ++j )
+  {
+    if ( !*(_BYTE *)(*v4 + j) )
+    {
+      *(_BYTE *)(*v4 + j) = 1;
+      ++*((_DWORD *)this + 3);
+      return *(_DWORD *)this + j * *((_DWORD *)this + 1);
+    }
+  }
+  return result;
+}
+
+
+10962. __ZN4Sexy13SimpleMemPoolD1Ev  (Address: 0x44a8c4)
+伪c代码:
+void __fastcall Sexy::SimpleMemPool::~SimpleMemPool(void **this)
+{
+  void *v1; // r0
+
+  v1 = *this;
+  if ( v1 )
+    operator delete[](v1);
+}
+
+
+10969. ___tcf_0_94  (Address: 0x44ad30)
+伪c代码:
+void __tcf_0_94()
+{
+  Sexy::SimpleMemPool::~SimpleMemPool((void **)&iPhoneOSDecodeTask::msPool);
+}
+

@@ -1,0 +1,8 @@
+
+7319. __ZN4Sexy13NativeDisplayC2Ev  (Address: 0x2dd148)
+伪c代码:
+void *__fastcall Sexy::NativeDisplay::NativeDisplay(Sexy::NativeDisplay *this)
+{
+  return memset(this, 0, 0x34u);
+}
+

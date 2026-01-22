@@ -1,0 +1,2339 @@
+9071. -[CoreController mSessionStartedTime]  (Address: 0x368f54)
+伪c代码:
+NSDate *__cdecl -[CoreController mSessionStartedTime](CoreController *self, SEL a2)
+{
+  return *(NSDate **)((char *)&self->super.isa + OBJC_IVAR___CoreController_mSessionStartedTime);
+}
+
+------------------------------
+
+9072. -[CoreController mFreeSpace]  (Address: 0x368f64)
+伪c代码:
+unsigned __int64 __cdecl -[CoreController mFreeSpace](CoreController *self, SEL a2)
+{
+  return *(_QWORD *)((char *)&self->super.isa + OBJC_IVAR___CoreController_mFreeSpace);
+}
+
+------------------------------
+
+9073. -[CoreController setMFreeSpace:]  (Address: 0x368f74)
+伪c代码:
+void __cdecl -[CoreController setMFreeSpace:](CoreController *self, SEL a2, unsigned __int64 a3)
+{
+  *(_QWORD *)((char *)&self->super.isa + OBJC_IVAR___CoreController_mFreeSpace) = a3;
+}
+
+------------------------------
+
+9074. -[CoreController processTimer]  (Address: 0x368f88)
+伪c代码:
+NSTimer *__cdecl -[CoreController processTimer](CoreController *self, SEL a2)
+{
+  return *(NSTimer **)((char *)&self->super.isa + OBJC_IVAR___CoreController_processTimer);
+}
+
+------------------------------
+
+9075. -[CoreController networkObjsDict]  (Address: 0x368f98)
+伪c代码:
+NSMutableDictionary *__cdecl -[CoreController networkObjsDict](CoreController *self, SEL a2)
+{
+  return *(NSMutableDictionary **)((char *)&self->super.isa + OBJC_IVAR___CoreController_networkObjsDict);
+}
+
+------------------------------
+
+9076. -[CoreController networkRequests]  (Address: 0x368fa8)
+伪c代码:
+NSMutableDictionary *__cdecl -[CoreController networkRequests](CoreController *self, SEL a2)
+{
+  return *(NSMutableDictionary **)((char *)&self->super.isa + OBJC_IVAR___CoreController_networkRequests);
+}
+
+------------------------------
+
+9077. -[CoreController bProcessStarted]  (Address: 0x368fb8)
+伪c代码:
+bool __cdecl -[CoreController bProcessStarted](CoreController *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bProcessStarted);
+}
+
+------------------------------
+
+9078. -[CoreController setBProcessStarted:]  (Address: 0x368fc8)
+伪c代码:
+void __cdecl -[CoreController setBProcessStarted:](CoreController *self, SEL a2, bool a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bProcessStarted) = a3;
+}
+
+------------------------------
+
+9079. -[CoreController bReceivedResponse]  (Address: 0x368fd8)
+伪c代码:
+bool __cdecl -[CoreController bReceivedResponse](CoreController *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bReceivedResponse);
+}
+
+------------------------------
+
+9080. -[CoreController setBReceivedResponse:]  (Address: 0x368fe8)
+伪c代码:
+void __cdecl -[CoreController setBReceivedResponse:](CoreController *self, SEL a2, bool a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bReceivedResponse) = a3;
+}
+
+------------------------------
+
+9081. -[CoreController requestStartTime]  (Address: 0x368ff8)
+伪c代码:
+NSDate *__cdecl -[CoreController requestStartTime](CoreController *self, SEL a2)
+{
+  return *(NSDate **)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestStartTime);
+}
+
+------------------------------
+
+9082. -[CoreController bForcePostEventsData]  (Address: 0x369008)
+伪c代码:
+bool __cdecl -[CoreController bForcePostEventsData](CoreController *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bForcePostEventsData);
+}
+
+------------------------------
+
+9083. -[CoreController setBForcePostEventsData:]  (Address: 0x369018)
+伪c代码:
+void __cdecl -[CoreController setBForcePostEventsData:](CoreController *self, SEL a2, bool a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bForcePostEventsData) = a3;
+}
+
+------------------------------
+
+9084. -[CoreController dTimeIntervalForEventsSending]  (Address: 0x369028)
+伪c代码:
+double __cdecl -[CoreController dTimeIntervalForEventsSending](CoreController *self, SEL a2)
+{
+  return *(double *)((char *)&self->super.isa + OBJC_IVAR___CoreController_dTimeIntervalForEventsSending);
+}
+
+------------------------------
+
+9085. -[CoreController setDTimeIntervalForEventsSending:]  (Address: 0x369038)
+伪c代码:
+void __cdecl -[CoreController setDTimeIntervalForEventsSending:](CoreController *self, SEL a2, double a3)
+{
+  *(double *)((char *)&self->super.isa + OBJC_IVAR___CoreController_dTimeIntervalForEventsSending) = a3;
+}
+
+------------------------------
+
+9086. -[CoreController dEventsSendStartTime]  (Address: 0x36904c)
+伪c代码:
+double __cdecl -[CoreController dEventsSendStartTime](CoreController *self, SEL a2)
+{
+  return *(double *)((char *)&self->super.isa + OBJC_IVAR___CoreController_dEventsSendStartTime);
+}
+
+------------------------------
+
+9087. -[CoreController setDEventsSendStartTime:]  (Address: 0x36905c)
+伪c代码:
+void __cdecl -[CoreController setDEventsSendStartTime:](CoreController *self, SEL a2, double a3)
+{
+  *(double *)((char *)&self->super.isa + OBJC_IVAR___CoreController_dEventsSendStartTime) = a3;
+}
+
+------------------------------
+
+9088. -[CoreController dMaxEventsCache]  (Address: 0x369070)
+伪c代码:
+double __cdecl -[CoreController dMaxEventsCache](CoreController *self, SEL a2)
+{
+  return *(double *)((char *)&self->super.isa + OBJC_IVAR___CoreController_dMaxEventsCache);
+}
+
+------------------------------
+
+9089. -[CoreController setDMaxEventsCache:]  (Address: 0x369080)
+伪c代码:
+void __cdecl -[CoreController setDMaxEventsCache:](CoreController *self, SEL a2, double a3)
+{
+  *(double *)((char *)&self->super.isa + OBJC_IVAR___CoreController_dMaxEventsCache) = a3;
+}
+
+------------------------------
+
+9090. -[CoreController iTotalRestoredItems]  (Address: 0x369094)
+伪c代码:
+int __cdecl -[CoreController iTotalRestoredItems](CoreController *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iTotalRestoredItems);
+}
+
+------------------------------
+
+9091. -[CoreController setITotalRestoredItems:]  (Address: 0x3690a4)
+伪c代码:
+void __cdecl -[CoreController setITotalRestoredItems:](CoreController *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iTotalRestoredItems) = (Class)a3;
+}
+
+------------------------------
+
+9092. -[CoreController bResponseInPending]  (Address: 0x3690b4)
+伪c代码:
+bool __cdecl -[CoreController bResponseInPending](CoreController *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bResponseInPending);
+}
+
+------------------------------
+
+9093. -[CoreController setBResponseInPending:]  (Address: 0x3690c4)
+伪c代码:
+void __cdecl -[CoreController setBResponseInPending:](CoreController *self, SEL a2, bool a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bResponseInPending) = a3;
+}
+
+------------------------------
+
+9094. -[CoreController bRequestInPending]  (Address: 0x3690d4)
+伪c代码:
+bool __cdecl -[CoreController bRequestInPending](CoreController *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bRequestInPending);
+}
+
+------------------------------
+
+9095. -[CoreController setBRequestInPending:]  (Address: 0x3690e4)
+伪c代码:
+void __cdecl -[CoreController setBRequestInPending:](CoreController *self, SEL a2, bool a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bRequestInPending) = a3;
+}
+
+------------------------------
+
+9096. -[CoreController responseQ]  (Address: 0x3690f4)
+伪c代码:
+NSMutableArray *__cdecl -[CoreController responseQ](CoreController *self, SEL a2)
+{
+  return *(NSMutableArray **)((char *)&self->super.isa + OBJC_IVAR___CoreController_responseQ);
+}
+
+------------------------------
+
+9097. -[CoreController requestsQ]  (Address: 0x369104)
+伪c代码:
+NSMutableArray *__cdecl -[CoreController requestsQ](CoreController *self, SEL a2)
+{
+  return *(NSMutableArray **)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ);
+}
+
+------------------------------
+
+9098. -[CoreController iReturnState]  (Address: 0x369114)
+伪c代码:
+int __cdecl -[CoreController iReturnState](CoreController *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iReturnState);
+}
+
+------------------------------
+
+9099. -[CoreController setIReturnState:]  (Address: 0x369124)
+伪c代码:
+void __cdecl -[CoreController setIReturnState:](CoreController *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iReturnState) = (Class)a3;
+}
+
+------------------------------
+
+9100. -[CoreController iCurrState]  (Address: 0x369134)
+伪c代码:
+int __cdecl -[CoreController iCurrState](CoreController *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iCurrState);
+}
+
+------------------------------
+
+9101. -[CoreController setICurrState:]  (Address: 0x369144)
+伪c代码:
+void __cdecl -[CoreController setICurrState:](CoreController *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iCurrState) = (Class)a3;
+}
+
+------------------------------
+
+9102. -[CoreController stringURLEncode:ignoreChars:]  (Address: 0x369154)
+伪c代码:
+id __cdecl -[CoreController stringURLEncode:ignoreChars:](CoreController *self, SEL a2, id a3, id a4)
+{
+  id v8; // r0
+  NSMutableString *v9; // r6
+
+  if ( !a4 || !objc_msgSend(a4, "length") )
+    return -[CoreController stringURLEncode:](self, "stringURLEncode:", a3);
+  v8 = objc_msgSend(a3, "stringByAddingPercentEscapesUsingEncoding:", 4);
+  v9 = MEMORY[0x6212A4](&OBJC_CLASS___NSMutableString, "stringWithString:", v8);
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR("$"),
+    CFSTR("%24"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR("&"),
+    CFSTR("%26"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR("+"),
+    CFSTR("%2B"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR(","),
+    CFSTR("%2C"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR("/"),
+    CFSTR("%2F"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR(":"),
+    CFSTR("%3A"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR(";"),
+    CFSTR("%3B"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR("="),
+    CFSTR("%3D"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR("?"),
+    CFSTR("%3F"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR("@"),
+    CFSTR("%40"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR(" "),
+    CFSTR("%20"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR("\t"),
+    CFSTR("%09"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR("#"),
+    CFSTR("%23"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR("<"),
+    CFSTR("%3C"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR(">"),
+    CFSTR("%3E"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR("\""),
+    CFSTR("%22"));
+  -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+    self,
+    "stringURLEncode:ignoreChars:charToReplace:replaceWith:",
+    v9,
+    a4,
+    CFSTR("\n"),
+    CFSTR("%0A"));
+  return v9;
+}
+
+------------------------------
+
+9103. -[CoreController base64DataFromString:]  (Address: 0x3693f4)
+伪c代码:
+id __cdecl -[CoreController base64DataFromString:](CoreController *self, SEL a2, id a3)
+{
+  id v5; // r0
+  int v6; // r4
+  void *v7; // r11
+  NSMutableData *v8; // r8
+  int v9; // r2
+  unsigned int v10; // r1
+  char v11; // r3
+  __int16 v12; // r12
+  __int16 v13; // r3
+  int v14; // r10
+  int v15; // r4
+  int v16; // r5
+  id v17; // [sp+0h] [bp-2Ch]
+  int v18; // [sp+4h] [bp-28h]
+  _BYTE *v19; // [sp+8h] [bp-24h]
+  char v20; // [sp+Dh] [bp-1Fh]
+  char v21; // [sp+Eh] [bp-1Eh]
+  char v22; // [sp+Fh] [bp-1Dh]
+  char v23; // [sp+10h] [bp-1Ch]
+  _BYTE v24[3]; // [sp+11h] [bp-1Bh] BYREF
+
+  if ( !a3 )
+    return MEMORY[0x62254C](&OBJC_CLASS___NSData, "data");
+  v19 = objc_msgSend(a3, "UTF8String");
+  v5 = objc_msgSend(a3, "length");
+  v6 = 0;
+  v7 = 0;
+  v17 = v5;
+  v18 = 0;
+  v8 = MEMORY[0x622550](&OBJC_CLASS___NSMutableData, "dataWithCapacity:", v5);
+  while ( v7 != v17 )
+  {
+    v9 = (unsigned __int8)v19[(_DWORD)v7];
+    v10 = (unsigned __int8)(v9 - 65);
+    if ( v10 <= 0x19 )
+      goto LABEL_19;
+    if ( (unsigned __int8)(v9 - 97) <= 0x19u )
+    {
+      v11 = v9 - 71;
+LABEL_12:
+      LOBYTE(v10) = v11;
+      goto LABEL_19;
+    }
+    if ( (unsigned __int8)(v9 - 48) <= 9u )
+    {
+      v11 = v9 + 4;
+      goto LABEL_12;
+    }
+    if ( v9 == 43 )
+    {
+      LOBYTE(v10) = 62;
+    }
+    else
+    {
+      if ( (char)v9 == 61 )
+      {
+        LOBYTE(v10) = v19[(_DWORD)v7];
+        v18 = 1;
+LABEL_20:
+        if ( !v6 )
+          return v8;
+        if ( (unsigned __int16)(v6 - 1) > 1u )
+          v12 = 2;
+        else
+          v12 = 1;
+        v23 = v10;
+        v14 = 1;
+        goto LABEL_26;
+      }
+      if ( (char)v9 != 47 )
+        goto LABEL_5;
+      LOBYTE(v10) = 63;
+    }
+LABEL_19:
+    if ( v18 )
+      goto LABEL_20;
+    *(&v20 + (__int16)v6) = v10;
+    v13 = v6 + 1;
+    v6 = (unsigned __int16)(v6 + 1);
+    if ( v13 != 4 )
+      goto LABEL_5;
+    v14 = 0;
+    v12 = 3;
+LABEL_26:
+    v15 = 0;
+    v24[0] = (4 * v20) | ((unsigned __int8)(v21 & 0x30) >> 4);
+    v24[1] = (16 * (v21 & 0xF)) | ((unsigned __int8)(v22 & 0x3C) >> 2);
+    v16 = v12;
+    v24[2] = v23 & 0x3F | ((v22 & 3) << 6);
+    while ( v16 > (__int16)v15 )
+      MEMORY[0x622554](v8, "appendBytes:length:", &v24[v15++], 1);
+    if ( v14 )
+      return v8;
+    v6 = 0;
+LABEL_5:
+    v7 = (char *)v7 + 1;
+  }
+  return v8;
+}
+
+------------------------------
+
+9104. -[CoreController getNextRequestId]  (Address: 0x369580)
+伪c代码:
+int __cdecl -[CoreController getNextRequestId](CoreController *self, SEL a2)
+{
+  char *v3; // r6
+  void *v4; // r5
+  NSString *v5; // r0
+  NSString *v6; // r5
+  NSString *v7; // r0
+  char *v9; // [sp+0h] [bp-34h]
+  id v10; // [sp+18h] [bp-1Ch]
+
+  v9 = (char *)&loc_1DFC14;
+  do
+  {
+    if ( ++*(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iNextRequestId) > (Class)&unk_270F )
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iNextRequestId) = 0;
+    v3 = v9 + 3577308;
+    v4 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_networkRequests);
+    v5 = MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           v9 + 3577308,
+           *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iNextRequestId),
+           v9);
+  }
+  while ( objc_msgSend(v4, "valueForKey:", v5) );
+  v10 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_networkRequests);
+  v6 = MEMORY[0x621344](
+         &OBJC_CLASS___NSString,
+         "stringWithFormat:",
+         v3,
+         *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iNextRequestId));
+  v7 = MEMORY[0x621344](
+         &OBJC_CLASS___NSString,
+         "stringWithFormat:",
+         v3,
+         *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iNextRequestId));
+  objc_msgSend(v10, "setValue:forKey:", v6, v7);
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iNextRequestId);
+}
+
+------------------------------
+
+9105. -[CoreController removeRequestFromQ:]  (Address: 0x369670)
+伪c代码:
+void __cdecl -[CoreController removeRequestFromQ:](CoreController *self, SEL a2, int a3)
+{
+  void *v4; // r0
+  id v5; // r0
+  id v6; // r0
+  char *i; // r4
+
+  v4 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ);
+  if ( v4 && objc_msgSend(v4, "count") )
+  {
+    for ( i = (char *)objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ), "count")
+            - 1; (int)i >= 0; --i )
+    {
+      v5 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ), "objectAtIndex:", i);
+      if ( v5 )
+      {
+        v6 = objc_msgSend(v5, "valueForKey:", CFSTR("requestId"));
+        if ( objc_msgSend(v6, "intValue") == (id)a3 )
+          objc_msgSend(
+            *(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ),
+            "removeObjectAtIndex:",
+            i);
+      }
+    }
+  }
+}
+
+------------------------------
+
+9106. -[CoreController removeHWIDReqInQ]  (Address: 0x369738)
+伪c代码:
+void __cdecl -[CoreController removeHWIDReqInQ](CoreController *self, SEL a2)
+{
+  void *v3; // r0
+  id v4; // r0
+  void *v5; // r4
+  id v6; // r0
+  char *i; // r5
+  id v8; // r0
+
+  v3 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ);
+  if ( v3 && objc_msgSend(v3, "count") )
+  {
+    for ( i = (char *)objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ), "count")
+            - 1; (int)i >= 0; --i )
+    {
+      v4 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ), "objectAtIndex:", i);
+      v5 = v4;
+      if ( v4 )
+      {
+        v6 = objc_msgSend(v4, "valueForKey:", CFSTR("moduleId"));
+        if ( (int)objc_msgSend(v6, "intValue") <= 0 )
+        {
+          v8 = objc_msgSend(v5, "valueForKey:", CFSTR("currState"));
+          if ( objc_msgSend(v8, "intValue") == (id)8 )
+            objc_msgSend(
+              *(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ),
+              "removeObjectAtIndex:",
+              i);
+        }
+      }
+    }
+  }
+}
+
+------------------------------
+
+9107. -[CoreController isHWIDReqInQ]  (Address: 0x369824)
+伪c代码:
+bool __cdecl -[CoreController isHWIDReqInQ](CoreController *self, SEL a2)
+{
+  void *v3; // r0
+  unsigned int i; // r5
+  id v5; // r0
+  void *v6; // r4
+  id v7; // r0
+  id v9; // r0
+
+  v3 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ);
+  if ( v3 && objc_msgSend(v3, "count") )
+  {
+    for ( i = 0;
+          (unsigned int)objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ), "count") > i;
+          ++i )
+    {
+      v5 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ), "objectAtIndex:", i);
+      v6 = v5;
+      if ( v5 )
+      {
+        v7 = objc_msgSend(v5, "valueForKey:", CFSTR("moduleId"));
+        if ( (int)objc_msgSend(v7, "intValue") <= 0 )
+        {
+          v9 = objc_msgSend(v6, "valueForKey:", CFSTR("currState"));
+          if ( objc_msgSend(v9, "intValue") == (id)8 )
+            return 1;
+        }
+      }
+    }
+  }
+  return 0;
+}
+
+------------------------------
+
+9108. -[CoreController isUIDReqInQ]  (Address: 0x3698ec)
+伪c代码:
+bool __cdecl -[CoreController isUIDReqInQ](CoreController *self, SEL a2)
+{
+  void *v3; // r0
+  unsigned int i; // r5
+  id v5; // r0
+  void *v6; // r4
+  id v7; // r0
+  id v9; // r0
+
+  v3 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ);
+  if ( v3 && objc_msgSend(v3, "count") )
+  {
+    for ( i = 0;
+          (unsigned int)objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ), "count") > i;
+          ++i )
+    {
+      v5 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ), "objectAtIndex:", i);
+      v6 = v5;
+      if ( v5 )
+      {
+        v7 = objc_msgSend(v5, "valueForKey:", CFSTR("moduleId"));
+        if ( (int)objc_msgSend(v7, "intValue") <= 0 )
+        {
+          v9 = objc_msgSend(v6, "valueForKey:", CFSTR("currState"));
+          if ( objc_msgSend(v9, "intValue") == (id)3 )
+            return 1;
+        }
+      }
+    }
+  }
+  return 0;
+}
+
+------------------------------
+
+9109. -[CoreController StartTimer]  (Address: 0x3699b4)
+伪c代码:
+void __cdecl -[CoreController StartTimer](CoreController *self, SEL a2)
+{
+  -[CoreController StartMTXTimer](self, "StartMTXTimer");
+}
+
+------------------------------
+
+9110. -[CoreController Start]  (Address: 0x3699c8)
+伪c代码:
+void __cdecl -[CoreController Start](CoreController *self, SEL a2)
+{
+  int v3; // r8
+  NSMutableArray *v4; // r0
+  int v5; // r8
+  NSMutableArray *v6; // r0
+  int v7; // r10
+  NSMutableDictionary *v8; // r0
+  int v9; // r10
+  NSMutableDictionary *v10; // r0
+  _DWORD *v11; // r4
+  int v12; // r1
+
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iCurrState) = 0;
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iReturnState) = 0;
+  connectionType = MTX_GetNetworkConnectionType();
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bRequestInPending) = 0;
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bReceivedResponse) = 1;
+  bDBCreated = 0;
+  appStartTime = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+  objc_msgSend((id)appStartTime, "retain");
+  LoadProductsData();
+  objc_msgSend((id)mtxUserInfo, "setM_ItemsLastUpdatedTime:", 0);
+  v3 = OBJC_IVAR___CoreController_requestsQ;
+  v4 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+  *(Class *)((char *)&self->super.isa + v3) = (Class)MEMORY[0x62184C](v4, "init");
+  v5 = OBJC_IVAR___CoreController_responseQ;
+  v6 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+  *(Class *)((char *)&self->super.isa + v5) = (Class)MEMORY[0x62184C](v6, "init");
+  v7 = OBJC_IVAR___CoreController_networkRequests;
+  v8 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+  *(Class *)((char *)&self->super.isa + v7) = (Class)MEMORY[0x621848](v8, "init");
+  v9 = OBJC_IVAR___CoreController_networkObjsDict;
+  v10 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+  *(Class *)((char *)&self->super.isa + v9) = (Class)MEMORY[0x621848](v10, "init");
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bProcessStarted) = 0;
+  v11 = (Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_mFreeSpace);
+  *v11 = getFreeSpace();
+  v11[1] = v12;
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iNextRequestId) = 0;
+}
+
+------------------------------
+
+9111. -[CoreController getCarrierName]  (Address: 0x369b58)
+伪c代码:
+id __cdecl -[CoreController getCarrierName](CoreController *self, SEL a2)
+{
+  CTTelephonyNetworkInfo *v2; // r0
+  CTTelephonyNetworkInfo *v3; // r0
+  CTTelephonyNetworkInfo *v4; // r0
+  CTCarrier *v5; // r6
+  __CFString *v6; // r5
+  NSString *v7; // r4
+  NSString *v8; // r11
+  NSString *v9; // r0
+  NSString *v10; // r0
+  NSString *v11; // r4
+  NSString *v12; // r0
+
+  v2 = MEMORY[0x622558](&OBJC_CLASS___CTTelephonyNetworkInfo, "alloc");
+  v3 = MEMORY[0x62255C](v2, "init");
+  v4 = MEMORY[0x622564](v3, "autorelease");
+  v5 = MEMORY[0x622568](v4, "subscriberCellularProvider");
+  v6 = MEMORY[0x62256C](v5, "mobileCountryCode");
+  v7 = MEMORY[0x622570](v5, "mobileNetworkCode");
+  v8 = MEMORY[0x622574](v5, "carrierName");
+  v9 = MEMORY[0x621344](
+         &OBJC_CLASS___NSString,
+         "stringWithFormat:",
+         CFSTR("MCC Code: %@\nMNC Code: %@\nCarrier Name: %@"),
+         v6,
+         v7,
+         v8);
+  PrintLog(v9);
+  if ( v6 )
+  {
+    while ( (int)MEMORY[0x622560](v6, "length") <= 2 )
+      v6 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("0%@"), v6);
+  }
+  else
+  {
+    v6 = CFSTR("000");
+  }
+  if ( !v7 || !MEMORY[0x6218E8](v7, "length") )
+  {
+    if ( v8 && MEMORY[0x62156C](v8, "compare:", CFSTR("Verizon")) == NSOrderedSame )
+    {
+      v10 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@%@"), v6, CFSTR("012"));
+      goto LABEL_18;
+    }
+    if ( !v7 )
+    {
+      v10 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@%@"), v6, CFSTR("000"));
+      goto LABEL_18;
+    }
+  }
+  while ( (int)MEMORY[0x6218E8](v7, "length") <= 2 )
+    v7 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("0%@"), v7);
+  v10 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@%@"), v6, v7);
+LABEL_18:
+  v11 = v10;
+  v12 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Returning Carrier Name: %@"), v10);
+  PrintLog(v12);
+  return v11;
+}
+
+------------------------------
+
+9112. -[CoreController StopMTXTimer]  (Address: 0x369cfc)
+伪c代码:
+void __cdecl -[CoreController StopMTXTimer](CoreController *self, SEL a2)
+{
+  NSTimer *v3; // r0
+  NSTimer *v4; // r0
+
+  if ( -[CoreController processTimer](self, "processTimer") )
+  {
+    v3 = -[CoreController processTimer](self, "processTimer");
+    if ( MEMORY[0x621368](v3, "isValid") )
+    {
+      PrintLog(&cfstr_StoppingMtxTim.isa);
+      v4 = -[CoreController processTimer](self, "processTimer");
+      MEMORY[0x62134C](v4, "invalidate");
+      *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bProcessStarted) = 0;
+    }
+  }
+}
+
+------------------------------
+
+9113. -[CoreController StartMTXTimer]  (Address: 0x369d64)
+伪c代码:
+void __cdecl -[CoreController StartMTXTimer](CoreController *self, SEL a2)
+{
+  NSTimer *v3; // r0
+  NSTimer *v4; // r0
+
+  if ( !-[CoreController processTimer](self, "processTimer")
+    || (v3 = -[CoreController processTimer](self, "processTimer"), !MEMORY[0x621368](v3, "isValid")) )
+  {
+    PrintLog(&cfstr_StartingMtxTim.isa);
+    v4 = MEMORY[0x62136C](
+           &OBJC_CLASS___NSTimer,
+           "scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:",
+           1431655765,
+           1069897045,
+           self,
+           "Run:",
+           0,
+           1);
+    -[CoreController setProcessTimer:](self, "setProcessTimer:", v4);
+  }
+}
+
+------------------------------
+
+9114. -[CoreController Run:]  (Address: 0x369df8)
+伪c代码:
+void __cdecl -[CoreController Run:](CoreController *self, SEL a2, id a3)
+{
+  NSAutoreleasePool *v5; // r0
+  NSAutoreleasePool *v6; // r0
+  NSAutoreleasePool *v7; // r10
+  int v8; // r4
+  int v9; // r6
+  NSString *v10; // r0
+  NSMutableDictionary *v11; // r0
+  int v12; // r4
+  NSMutableDictionary *v13; // r0
+  double v14; // r0
+  double v15; // r0
+  id v16; // r0
+  id v17; // r0
+  id v18; // r0
+  id v19; // r0
+  id v20; // r0
+  int v21; // r3
+  _DWORD *v22; // r3
+  int v23; // r3
+  int v24; // r6
+  double v25; // r0
+
+  v5 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+  v6 = MEMORY[0x6213D8](v5, "init");
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bProcessStarted) = 1;
+  v7 = v6;
+  if ( !bAppMinimized )
+  {
+    v8 = *((unsigned __int8 *)&self->super.isa + OBJC_IVAR___CoreController_bRequestInPending);
+    if ( !*((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bRequestInPending)
+      && objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ), "count") )
+    {
+      v9 = *(int *)((char *)&self->super.isa + OBJC_IVAR___CoreController_mFreeSpace)
+         | *(int *)((char *)&self->iCurrState + OBJC_IVAR___CoreController_mFreeSpace);
+      if ( !*(_QWORD *)((char *)&self->super.isa + OBJC_IVAR___CoreController_mFreeSpace) )
+      {
+        v10 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), -8888);
+        MTX_Events_Send(65, v9, v10);
+        objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ), "removeAllObjects");
+        return;
+      }
+      v11 = (NSMutableDictionary *)objc_msgSend(
+                                     *(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ),
+                                     "objectAtIndex:",
+                                     v8);
+      if ( SendQueuedRequest(v11) )
+        objc_msgSend(
+          *(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ),
+          "removeObjectAtIndex:",
+          v8);
+    }
+    v12 = *((unsigned __int8 *)&self->super.isa + OBJC_IVAR___CoreController_bResponseInPending);
+    if ( !*((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bResponseInPending) )
+    {
+      if ( objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_responseQ), "count") )
+      {
+        v13 = (NSMutableDictionary *)objc_msgSend(
+                                       *(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_responseQ),
+                                       "objectAtIndex:",
+                                       v12);
+        if ( SendQueuedResponse(v13) )
+          objc_msgSend(
+            *(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_responseQ),
+            "removeObjectAtIndex:",
+            v12);
+      }
+    }
+    if ( *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bForcePostEventsData)
+      || *(double *)((char *)&self->super.isa + OBJC_IVAR___CoreController_dEventsSendStartTime) > 0.0
+      && (LODWORD(v14) = objc_msgSend((id)appStartTime, "timeIntervalSinceNow"),
+          v14 < -*(double *)((char *)&self->super.isa + OBJC_IVAR___CoreController_dEventsSendStartTime))
+      || *(double *)((char *)&self->super.isa + OBJC_IVAR___CoreController_dTimeIntervalForEventsSending) != -1.0
+      && lastEventsSentTime
+      && (LODWORD(v15) = objc_msgSend((id)lastEventsSentTime, "timeIntervalSinceNow"),
+          v15 < -*(double *)((char *)&self->super.isa + OBJC_IVAR___CoreController_dTimeIntervalForEventsSending)) )
+    {
+      v16 = objc_msgSend((id)mtxUserInfo, "m_TrackingData");
+      if ( objc_msgSend(v16, "count") )
+      {
+        v17 = objc_msgSend((id)mtxUserInfo, "m_TrackingData");
+        v18 = objc_msgSend(v17, "allValues");
+        -[CoreController InsertEvents:](self, "InsertEvents:", v18);
+        v19 = objc_msgSend((id)mtxUserInfo, "m_TrackingData");
+        objc_msgSend(v19, "removeAllObjects");
+        v20 = objc_msgSend((id)mtxUserInfo, "m_EventsCounter");
+        objc_msgSend(v20, "removeAllObjects");
+      }
+      if ( !*((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bForcePostEventsData) )
+      {
+        if ( (__CFString *)connectionType == CFSTR("W") || (__CFString *)connectionType == CFSTR("G") )
+          v21 = 200;
+        else
+          v21 = 100;
+        eventsToPost = v21;
+      }
+      *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bForcePostEventsData) = 0;
+      v22 = (Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_dEventsSendStartTime);
+      *v22 = 0;
+      v22[1] = -1074790400;
+      if ( lastEventsSentTime )
+        objc_msgSend((id)lastEventsSentTime, "release");
+      lastEventsSentTime = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+      objc_msgSend((id)lastEventsSentTime, "retain");
+      if ( -[CoreController GetCount](self, "GetCount") > 0
+        && *(_QWORD *)((char *)&self->super.isa + OBJC_IVAR___CoreController_mFreeSpace) )
+      {
+        -[CoreController addState::](self, "addState::", 1, 0);
+      }
+    }
+    v23 = *(int *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iCurrState);
+    switch ( v23 )
+    {
+      case 2:
+        goto LABEL_34;
+      case 7:
+        PRINT_LOG(&cfstr_Stopping.isa);
+        objc_msgSend(a3, "invalidate");
+        break;
+      case 0:
+LABEL_34:
+        v24 = *((unsigned __int8 *)&self->super.isa + OBJC_IVAR___CoreController_bReceivedResponse);
+        if ( !*((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bReceivedResponse) )
+        {
+          LODWORD(v25) = objc_msgSend(
+                           *(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestStartTime),
+                           "timeIntervalSinceNow");
+          if ( v25 < -40.0 )
+          {
+            *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreController_bReceivedResponse) = 1;
+            MTX_Events_Send(36, v24, v24);
+          }
+        }
+        break;
+    }
+    MEMORY[0x6213DC](v7, "drain");
+  }
+}
+
+------------------------------
+
+9115. -[CoreController addState::]  (Address: 0x36a24c)
+伪c代码:
+void __cdecl -[CoreController addState::](CoreController *self, SEL a2, int a3, int a4)
+{
+  _BOOL4 v6; // r2
+  objc_class *v7; // r8
+
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iCurrState) = (Class)a3;
+  if ( (unsigned int)(a3 - 1) <= 0x1F && ((1 << (a3 - 1)) & 0xD3FFFEBD) != 0 )
+  {
+    v6 = a3 != 8 && a3 != 13;
+    if ( v6
+      && !-[CoreController isHWIDReqInQ](self, "isHWIDReqInQ")
+      && ((int)objc_msgSend((id)mtxUserInfo, "m_iHWID") <= 0 || objc_msgSend((id)mtxUserInfo, "m_iHWID") == &unk_2697) )
+    {
+      v7 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iCurrState);
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iCurrState) = (Class)8;
+      PrepareAndQueueRequest(a4);
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_iCurrState) = v7;
+    }
+    PrepareAndQueueRequest(a4);
+  }
+}
+
+------------------------------
+
+9116. -[CoreController replaceServerURLInPendingRequests:::]  (Address: 0x36a300)
+伪c代码:
+void __cdecl -[CoreController replaceServerURLInPendingRequests:::](CoreController *self, SEL a2, id a3, id a4, id a5)
+{
+  _DWORD *v5; // r0
+  id v6; // r0
+  _DWORD *v7; // r3
+  id v8; // r10
+  unsigned int v9; // r8
+  void *v10; // r5
+  char *v11; // r4
+  id v12; // r2
+  id v16; // [sp+14h] [bp-98h]
+  int v17; // [sp+28h] [bp-84h]
+  char v18[4]; // [sp+2Ch] [bp-80h] BYREF
+  int v19; // [sp+30h] [bp-7Ch]
+  _BYTE v20[64]; // [sp+34h] [bp-78h] BYREF
+  _DWORD *v21; // [sp+74h] [bp-38h] BYREF
+  _DWORD *v22; // [sp+78h] [bp-34h]
+  _DWORD *v23; // [sp+7Ch] [bp-30h]
+  _DWORD *v24; // [sp+80h] [bp-2Ch]
+  _DWORD *v25; // [sp+84h] [bp-28h]
+  _DWORD *v26; // [sp+88h] [bp-24h]
+  _DWORD *v27; // [sp+8Ch] [bp-20h]
+  _DWORD *v28; // [sp+90h] [bp-1Ch]
+
+  v5 = (_DWORD *)(unsigned __int8)objc_msgSend(a3, "isEqual:", a4);
+  if ( !(_BYTE)v5 )
+  {
+    v21 = v5;
+    v22 = v5;
+    v23 = v5;
+    v24 = v5;
+    v25 = v5;
+    v26 = v5;
+    v27 = v5;
+    v28 = v5;
+    v16 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ);
+    v6 = objc_msgSend(v16, "countByEnumeratingWithState:objects:count:", &v21, v20, 16);
+    if ( v6 )
+    {
+      v7 = v23;
+      v8 = v6;
+      v17 = *v23;
+      while ( 1 )
+      {
+        v9 = 0;
+        while ( 1 )
+        {
+          if ( *v7 != v17 )
+            objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ));
+          v10 = (void *)v22[v9];
+          v11 = (char *)objc_msgSend(v10, "objectForKey:", CFSTR("url"));
+          objc_msgSend_stret(v18, v11, "rangeOfString:", a5);
+          v12 = v19 ? objc_msgSend(v11, "stringByReplacingOccurrencesOfString:withString:", a3, a4) : v11;
+          ++v9;
+          objc_msgSend(v10, "setObject:forKey:", v12, CFSTR("url"));
+          if ( (unsigned int)v8 <= v9 )
+            break;
+          v7 = v23;
+        }
+        v8 = objc_msgSend(v16, "countByEnumeratingWithState:objects:count:", &v21, v20, 16);
+        if ( !v8 )
+          break;
+        v7 = v23;
+      }
+    }
+  }
+}
+
+------------------------------
+
+9117. -[CoreController replaceAppSellIdInPendingRequests]  (Address: 0x36a434)
+伪c代码:
+void __cdecl -[CoreController replaceAppSellIdInPendingRequests](CoreController *self, SEL a2)
+{
+  id v2; // r0
+  _DWORD *v3; // r3
+  int v4; // r8
+  void *v5; // r10
+  char *v6; // r4
+  id v7; // r0
+  NSString *v8; // r0
+  id v9; // r0
+  NSString *v10; // r0
+  id v12; // [sp+14h] [bp-ACh]
+  id v13; // [sp+38h] [bp-88h]
+  int v14; // [sp+3Ch] [bp-84h]
+  _BYTE v15[4]; // [sp+40h] [bp-80h] BYREF
+  int v16; // [sp+44h] [bp-7Ch]
+  _BYTE v17[64]; // [sp+48h] [bp-78h] BYREF
+  int v18; // [sp+88h] [bp-38h] BYREF
+  int v19; // [sp+8Ch] [bp-34h]
+  _DWORD *v20; // [sp+90h] [bp-30h]
+  int v21; // [sp+94h] [bp-2Ch]
+  int v22; // [sp+98h] [bp-28h]
+  int v23; // [sp+9Ch] [bp-24h]
+  int v24; // [sp+A0h] [bp-20h]
+  int v25; // [sp+A4h] [bp-1Ch]
+
+  v18 = 0;
+  v19 = 0;
+  v20 = 0;
+  v21 = 0;
+  v22 = 0;
+  v23 = 0;
+  v24 = 0;
+  v25 = 0;
+  v12 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ);
+  v2 = objc_msgSend(v12, "countByEnumeratingWithState:objects:count:", &v18, v17, 16);
+  if ( v2 )
+  {
+    v3 = v20;
+    v13 = v2;
+    v14 = *v20;
+    while ( 1 )
+    {
+      v4 = 0;
+      while ( 1 )
+      {
+        if ( *v3 != v14 )
+          objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ));
+        v5 = *(void **)(v19 + 4 * v4);
+        v6 = (char *)objc_msgSend(v5, "objectForKey:", CFSTR("url"));
+        objc_msgSend_stret(v15, v6, "rangeOfString:", CFSTR("sellId=0"));
+        if ( v16 )
+        {
+          v7 = objc_msgSend((id)mtxUserInfo, "m_iAppSellId");
+          v8 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("sellId=%d"), v7);
+          v6 = (char *)objc_msgSend(v6, "stringByReplacingOccurrencesOfString:withString:", CFSTR("sellId=0"), v8);
+        }
+        objc_msgSend_stret(v15, v6, "rangeOfString:", CFSTR("masterSellId=0"));
+        if ( v16 )
+        {
+          v9 = objc_msgSend((id)mtxUserInfo, "m_iAppSellId");
+          v10 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("masterSellId=%d"), v9);
+          v6 = (char *)objc_msgSend(
+                         v6,
+                         "stringByReplacingOccurrencesOfString:withString:",
+                         CFSTR("masterSellId=0"),
+                         v10);
+        }
+        objc_msgSend(v5, "setObject:forKey:", v6, CFSTR("url"));
+        if ( (unsigned int)v13 <= ++v4 )
+          break;
+        v3 = v20;
+      }
+      v13 = objc_msgSend(v12, "countByEnumeratingWithState:objects:count:", &v18, v17, 16);
+      if ( !v13 )
+        break;
+      v3 = v20;
+    }
+  }
+}
+
+------------------------------
+
+9118. -[CoreController replaceEAUIdInPendingRequests]  (Address: 0x36a5fc)
+伪c代码:
+void __cdecl -[CoreController replaceEAUIdInPendingRequests](CoreController *self, SEL a2)
+{
+  id v2; // r0
+  _DWORD *v3; // r3
+  int v4; // r8
+  void *v5; // r10
+  char *v6; // r5
+  id v7; // r0
+  NSString *v8; // r0
+  id v9; // r0
+  id v10; // r0
+  NSString *v11; // r0
+  id v13; // [sp+10h] [bp-ACh]
+  id v14; // [sp+34h] [bp-88h]
+  int v15; // [sp+38h] [bp-84h]
+  _BYTE v16[4]; // [sp+3Ch] [bp-80h] BYREF
+  int v17; // [sp+40h] [bp-7Ch]
+  _BYTE v18[64]; // [sp+44h] [bp-78h] BYREF
+  int v19; // [sp+84h] [bp-38h] BYREF
+  int v20; // [sp+88h] [bp-34h]
+  _DWORD *v21; // [sp+8Ch] [bp-30h]
+  int v22; // [sp+90h] [bp-2Ch]
+  int v23; // [sp+94h] [bp-28h]
+  int v24; // [sp+98h] [bp-24h]
+  int v25; // [sp+9Ch] [bp-20h]
+  int v26; // [sp+A0h] [bp-1Ch]
+
+  v19 = 0;
+  v20 = 0;
+  v21 = 0;
+  v22 = 0;
+  v23 = 0;
+  v24 = 0;
+  v25 = 0;
+  v26 = 0;
+  v13 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ);
+  v2 = objc_msgSend(v13, "countByEnumeratingWithState:objects:count:", &v19, v18, 16);
+  if ( !v2 )
+    return;
+  v3 = v21;
+  v14 = v2;
+  v15 = *v21;
+  while ( 2 )
+  {
+    v4 = 0;
+    while ( 1 )
+    {
+      if ( *v3 != v15 )
+        objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ));
+      v5 = *(void **)(v20 + 4 * v4);
+      v6 = (char *)objc_msgSend(v5, "objectForKey:", CFSTR("url"));
+      objc_msgSend_stret(v16, v6, "rangeOfString:", CFSTR("uid=(null)"));
+      if ( v17 )
+      {
+        v7 = objc_msgSend((id)mtxUserInfo, "m_EAUID");
+        v8 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("uid=%@"), v7);
+        v9 = objc_msgSend(v6, "stringByReplacingOccurrencesOfString:withString:", CFSTR("uid=(null)"), v8);
+      }
+      else
+      {
+        objc_msgSend_stret(v16, v6, "rangeOfString:", CFSTR("uid=0"));
+        if ( !v17 )
+        {
+          objc_msgSend(v5, "setObject:forKey:", v6, CFSTR("url"));
+          goto LABEL_14;
+        }
+        v10 = objc_msgSend((id)mtxUserInfo, "m_EAUID");
+        v11 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("uid=%@"), v10);
+        v9 = objc_msgSend(v6, "stringByReplacingOccurrencesOfString:withString:", CFSTR("uid=0"), v11);
+      }
+      objc_msgSend(v5, "setObject:forKey:", v9, CFSTR("url"));
+LABEL_14:
+      if ( (unsigned int)v14 <= ++v4 )
+        break;
+      v3 = v21;
+    }
+    v14 = objc_msgSend(v13, "countByEnumeratingWithState:objects:count:", &v19, v18, 16);
+    if ( v14 )
+    {
+      v3 = v21;
+      continue;
+    }
+    break;
+  }
+}
+
+------------------------------
+
+9119. -[CoreController replaceHWIdInPendingRequests]  (Address: 0x36a7c0)
+伪c代码:
+void __cdecl -[CoreController replaceHWIdInPendingRequests](CoreController *self, SEL a2)
+{
+  id v2; // r0
+  _DWORD *v3; // r3
+  int v4; // r8
+  void *v5; // r10
+  char *v6; // r5
+  id v7; // r0
+  NSString *v8; // r0
+  id v9; // r0
+  __CFString *v10; // r4
+  id v11; // r0
+  NSString *v12; // r0
+  id v14; // [sp+10h] [bp-ACh]
+  id v15; // [sp+34h] [bp-88h]
+  int v16; // [sp+38h] [bp-84h]
+  _BYTE v17[4]; // [sp+3Ch] [bp-80h] BYREF
+  int v18; // [sp+40h] [bp-7Ch]
+  _BYTE v19[64]; // [sp+44h] [bp-78h] BYREF
+  int v20; // [sp+84h] [bp-38h] BYREF
+  int v21; // [sp+88h] [bp-34h]
+  _DWORD *v22; // [sp+8Ch] [bp-30h]
+  int v23; // [sp+90h] [bp-2Ch]
+  int v24; // [sp+94h] [bp-28h]
+  int v25; // [sp+98h] [bp-24h]
+  int v26; // [sp+9Ch] [bp-20h]
+  int v27; // [sp+A0h] [bp-1Ch]
+
+  v20 = 0;
+  v21 = 0;
+  v22 = 0;
+  v23 = 0;
+  v24 = 0;
+  v25 = 0;
+  v26 = 0;
+  v27 = 0;
+  v14 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ);
+  v2 = objc_msgSend(v14, "countByEnumeratingWithState:objects:count:", &v20, v19, 16);
+  if ( !v2 )
+    return;
+  v3 = v22;
+  v15 = v2;
+  v16 = *v22;
+  while ( 2 )
+  {
+    v4 = 0;
+    while ( 1 )
+    {
+      if ( *v3 != v16 )
+        objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ));
+      v5 = *(void **)(v21 + 4 * v4);
+      v6 = (char *)objc_msgSend(v5, "objectForKey:", CFSTR("url"));
+      objc_msgSend_stret(v17, v6, "rangeOfString:", CFSTR("hwId=-1"));
+      if ( v18 )
+      {
+        v7 = objc_msgSend((id)mtxUserInfo, "m_iHWID");
+        v8 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("hwId=%d"), v7);
+        v9 = objc_msgSend(v6, "stringByReplacingOccurrencesOfString:withString:", CFSTR("hwId=-1"), v8);
+      }
+      else
+      {
+        v10 = CFSTR("hwId=9879");
+        objc_msgSend_stret(v17, v6, "rangeOfString:", CFSTR("hwId=9879"));
+        if ( !v18 )
+        {
+          v10 = CFSTR("hwId=0");
+          objc_msgSend_stret(v17, v6, "rangeOfString:", CFSTR("hwId=0"));
+          if ( !v18 )
+          {
+            objc_msgSend(v5, "setObject:forKey:", v6, CFSTR("url"));
+            goto LABEL_15;
+          }
+        }
+        v11 = objc_msgSend((id)mtxUserInfo, "m_iHWID");
+        v12 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("hwId=%d"), v11);
+        v9 = objc_msgSend(v6, "stringByReplacingOccurrencesOfString:withString:", v10, v12);
+      }
+      objc_msgSend(v5, "setObject:forKey:", v9, CFSTR("url"));
+LABEL_15:
+      if ( (unsigned int)v15 <= ++v4 )
+        break;
+      v3 = v22;
+    }
+    v15 = objc_msgSend(v14, "countByEnumeratingWithState:objects:count:", &v20, v19, 16);
+    if ( v15 )
+    {
+      v3 = v22;
+      continue;
+    }
+    break;
+  }
+}
+
+------------------------------
+
+9120. -[CoreController CreateDB]  (Address: 0x36a9b0)
+伪c代码:
+void __cdecl -[CoreController CreateDB](CoreController *self, SEL a2)
+{
+  id v2; // r0
+  NSString *v3; // r0
+  NSString *v4; // r5
+  NSFileManager *v5; // r11
+  NSArray *v6; // r0
+  id v7; // r4
+  id v8; // r0
+  NSString *v9; // r0
+  NSData *v10; // r0
+  NSString *v11; // r0
+  NSBundle *v12; // r0
+  NSString *v13; // r5
+  NSString *v14; // r0
+  NSString *v15; // r4
+  NSString *v16; // r0
+  NSString *v17; // r0
+  unsigned __int8 v18; // r0
+  int v19; // r4
+  int v20[7]; // [sp+4h] [bp-1Ch] BYREF
+
+  if ( !mtxUserInfo || objc_msgSend((id)mtxUserInfo, "m_iAppSellId") == (id)-1 )
+  {
+    NSLog(&cfstr_WarningCreatin.isa, a2);
+    v3 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("/%@"), CFSTR("trackingdb.sqlite"));
+  }
+  else
+  {
+    v2 = objc_msgSend((id)mtxUserInfo, "m_iAppSellId");
+    v3 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("/%d_%@"), v2, CFSTR("trackingdb.sqlite"));
+  }
+  v4 = v3;
+  v5 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  v6 = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, 1u, 1);
+  v7 = MEMORY[0x621294](v6, "objectAtIndex:", 0);
+  if ( dbPath )
+    objc_msgSend((id)dbPath, "release");
+  v8 = objc_msgSend(v7, "stringByAppendingString:", v4);
+  dbPath = (int)objc_msgSend(v8, "retain");
+  v9 = MEMORY[0x621344](
+         &OBJC_CLASS___NSString,
+         "stringWithFormat:",
+         CFSTR("Checking DB file exists at path: %@"),
+         dbPath);
+  PRINT_LOG(v9);
+  if ( MEMORY[0x621310](v5, "fileExistsAtPath:", dbPath) )
+  {
+    v10 = MEMORY[0x622578](v5, "contentsAtPath:", dbPath);
+    if ( MEMORY[0x6220A0](v10, "length") )
+    {
+      PRINT_LOG(&cfstr_DbFileExistsAn.isa);
+      return;
+    }
+    PRINT_LOG(&cfstr_DbFileExistsBu.isa);
+    MEMORY[0x621364](v5, "removeItemAtPath:error:", dbPath, 0);
+  }
+  v11 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DB File Not exists at path: %@"), dbPath);
+  PRINT_LOG(v11);
+  v12 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v13 = MEMORY[0x62257C](v12, "resourcePath");
+  v14 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("/%@"), CFSTR("trackingdb.sqlite"));
+  v15 = MEMORY[0x621378](v13, "stringByAppendingPathComponent:", v14);
+  v16 = MEMORY[0x621344](
+          &OBJC_CLASS___NSString,
+          "stringWithFormat:",
+          CFSTR("Testing DB Path: %@ File Path: %@"),
+          dbPath,
+          v15);
+  PRINT_LOG(v16);
+  v17 = MEMORY[0x621344](
+          &OBJC_CLASS___NSString,
+          "stringWithFormat:",
+          CFSTR("DB File Copying From: %@ to: %@"),
+          v15,
+          dbPath);
+  PRINT_LOG(v17);
+  v18 = MEMORY[0x622580](v5, "copyItemAtPath:toPath:error:", v15, dbPath, v20);
+  v19 = v18;
+  if ( !v18 )
+  {
+    NSLog(&cfstr_ErrorNotAbleTo.isa, v20[0]);
+    MEMORY[0x621364](v5, "removeItemAtPath:error:", dbPath, v19);
+  }
+}
+
+------------------------------
+
+9121. -[CoreController InsertEvents:]  (Address: 0x36ac64)
+伪c代码:
+void __cdecl -[CoreController InsertEvents:](CoreController *self, SEL a2, id a3)
+{
+  id v4; // r4
+  NSString *v5; // r0
+  id v6; // r0
+  NSString *v7; // r0
+  const char *v8; // r0
+  NSString *v9; // r0
+  id i; // r0
+  id v11; // r0
+  sqlite3_stmt *v12; // r5
+  void *v13; // r4
+  id v14; // r0
+  const char *v15; // r0
+  sqlite3_stmt *v16; // r5
+  id v17; // r0
+  id v18; // r0
+  sqlite3_stmt *v19; // r5
+  id v20; // r0
+  id v21; // r0
+  sqlite3_stmt *v22; // r5
+  id v23; // r0
+  id v24; // r0
+  sqlite3_stmt *v25; // r5
+  id v26; // r0
+  id v27; // r0
+  sqlite3_stmt *v28; // r5
+  id v29; // r0
+  const char *v30; // r0
+  sqlite3_stmt *v31; // r5
+  id v32; // r0
+  id v33; // r0
+  sqlite3_stmt *v34; // r5
+  id v35; // r0
+  const char *v36; // r0
+  sqlite3_stmt *v37; // r5
+  id v38; // r0
+  const char *v39; // r0
+  const char *v40; // r0
+  NSString *v41; // r0
+  NSString *v42; // r0
+  const char *v43; // r0
+  NSString *v44; // r0
+  const char *v45; // r0
+  int insert_rowid; // [sp+14h] [bp-2Ch]
+  unsigned int v48; // [sp+18h] [bp-28h]
+  sqlite3_stmt *ppStmt; // [sp+20h] [bp-20h] BYREF
+  sqlite3 *db; // [sp+24h] [bp-1Ch] BYREF
+
+  if ( !bDBCreated )
+  {
+    bDBCreated = 1;
+    -[CoreController CreateDB](self, "CreateDB");
+  }
+  v4 = -[CoreController GetCount](self, "GetCount");
+  v5 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Events in DB Store: %d"), v4);
+  PRINT_LOG(v5);
+  if ( (int)v4 <= 9999 && (!a3 || objc_msgSend(a3, "count")) )
+  {
+    v45 = (const char *)objc_msgSend((id)dbPath, "UTF8String");
+    if ( sqlite3_open(v45, &db) )
+    {
+      v43 = sqlite3_errmsg(db);
+      v44 = MEMORY[0x621344](
+              &OBJC_CLASS___NSString,
+              "stringWithFormat:",
+              CFSTR("Error while opening Database: '%s'"),
+              v43);
+      PRINT_LOG(v44);
+    }
+    else
+    {
+      if ( sqlite3_prepare(
+             db,
+             "insert into trackingdb (session, eventType, step, priority, eventKeyType01, eventValue01, eventKeyType02, e"
+             "ventValue02, timestamp) values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+             -1,
+             &ppStmt,
+             0) )
+      {
+        v8 = sqlite3_errmsg(db);
+        v9 = MEMORY[0x621344](
+               &OBJC_CLASS___NSString,
+               "stringWithFormat:",
+               CFSTR("Failed to create insert statement '%s'"),
+               v8);
+        PRINT_LOG(v9);
+      }
+      v48 = 0;
+      insert_rowid = -1;
+      for ( i = objc_msgSend(a3, "count"); (unsigned int)i > v48; i = objc_msgSend(a3, "count") )
+      {
+        v11 = objc_msgSend(a3, "objectAtIndex:", v48);
+        v12 = ppStmt;
+        v13 = v11;
+        v14 = objc_msgSend(v11, "valueForKey:", CFSTR("session"));
+        v15 = (const char *)objc_msgSend(v14, "UTF8String");
+        sqlite3_bind_text(v12, 1, v15, -1, (void (__cdecl *)(void *))0xFFFFFFFF);
+        v16 = ppStmt;
+        v17 = objc_msgSend(v13, "valueForKey:", CFSTR("eventType"));
+        v18 = objc_msgSend(v17, "intValue");
+        sqlite3_bind_int(v16, 2, (int)v18);
+        v19 = ppStmt;
+        v20 = objc_msgSend(v13, "valueForKey:", CFSTR("step"));
+        v21 = objc_msgSend(v20, "intValue");
+        sqlite3_bind_int(v19, 3, (int)v21);
+        v22 = ppStmt;
+        v23 = objc_msgSend(v13, "valueForKey:", CFSTR("priority"));
+        v24 = objc_msgSend(v23, "intValue");
+        sqlite3_bind_int(v22, 4, (int)v24);
+        v25 = ppStmt;
+        v26 = objc_msgSend(v13, "valueForKey:", CFSTR("eventKeyType01"));
+        v27 = objc_msgSend(v26, "intValue");
+        sqlite3_bind_int(v25, 5, (int)v27);
+        v28 = ppStmt;
+        v29 = objc_msgSend(v13, "valueForKey:", CFSTR("eventValue01"));
+        v30 = (const char *)objc_msgSend(v29, "UTF8String");
+        sqlite3_bind_text(v28, 6, v30, -1, (void (__cdecl *)(void *))0xFFFFFFFF);
+        v31 = ppStmt;
+        v32 = objc_msgSend(v13, "valueForKey:", CFSTR("eventKeyType02"));
+        v33 = objc_msgSend(v32, "intValue");
+        sqlite3_bind_int(v31, 7, (int)v33);
+        v34 = ppStmt;
+        v35 = objc_msgSend(v13, "valueForKey:", CFSTR("eventValue02"));
+        v36 = (const char *)objc_msgSend(v35, "UTF8String");
+        sqlite3_bind_text(v34, 8, v36, -1, (void (__cdecl *)(void *))0xFFFFFFFF);
+        v37 = ppStmt;
+        v38 = objc_msgSend(v13, "valueForKey:", CFSTR("timestamp"));
+        v39 = (const char *)objc_msgSend(v38, "UTF8String");
+        sqlite3_bind_text(v37, 9, v39, -1, (void (__cdecl *)(void *))0xFFFFFFFF);
+        if ( sqlite3_step(ppStmt) == 101 )
+        {
+          insert_rowid = sqlite3_last_insert_rowid(db);
+        }
+        else
+        {
+          v40 = sqlite3_errmsg(db);
+          v41 = MEMORY[0x621344](
+                  &OBJC_CLASS___NSString,
+                  "stringWithFormat:",
+                  CFSTR("Error while inserting data '%s'"),
+                  v40);
+          PRINT_LOG(v41);
+        }
+        sqlite3_reset(ppStmt);
+        sqlite3_clear_bindings(ppStmt);
+        if ( insert_rowid > 10000 )
+          break;
+        ++v48;
+      }
+      v42 = MEMORY[0x621344](
+              &OBJC_CLASS___NSString,
+              "stringWithFormat:",
+              CFSTR("Last ROW Inserted at '%d'"),
+              insert_rowid);
+      PRINT_LOG(v42);
+      sqlite3_finalize(ppStmt);
+    }
+    sqlite3_close(db);
+  }
+  else
+  {
+    v6 = objc_msgSend(a3, "count");
+    v7 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Events Array Count: %d"), v6);
+    PRINT_LOG(v7);
+  }
+}
+
+------------------------------
+
+9122. -[CoreController GetCount]  (Address: 0x36afc0)
+伪c代码:
+int __cdecl -[CoreController GetCount](CoreController *self, SEL a2)
+{
+  const char *v2; // r0
+  int v3; // r4
+  const char *v4; // r0
+  NSString *v5; // r0
+  sqlite3_stmt *ppStmt; // [sp+4h] [bp-14h] BYREF
+  sqlite3 *ppDb; // [sp+8h] [bp-10h] BYREF
+
+  if ( !bDBCreated )
+  {
+    bDBCreated = 1;
+    -[CoreController CreateDB](self, "CreateDB");
+  }
+  v2 = (const char *)objc_msgSend((id)dbPath, "UTF8String");
+  if ( sqlite3_open(v2, &ppDb) )
+  {
+    v4 = sqlite3_errmsg(ppDb);
+    v3 = 0;
+    v5 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Error while opening Database: '%s'"), v4);
+    PRINT_LOG(v5);
+  }
+  else
+  {
+    if ( sqlite3_prepare_v2(ppDb, "select count(*) from trackingdb", -1, &ppStmt, 0) || sqlite3_step(ppStmt) != 100 )
+      v3 = 0;
+    else
+      v3 = sqlite3_column_int(ppStmt, 0);
+    sqlite3_finalize(ppStmt);
+  }
+  sqlite3_close(ppDb);
+  return v3;
+}
+
+------------------------------
+
+9123. -[CoreController SelectEvents:]  (Address: 0x36b080)
+伪c代码:
+id __cdecl -[CoreController SelectEvents:](CoreController *self, SEL a2, int a3)
+{
+  NSString *v4; // r0
+  NSMutableArray *v5; // r0
+  const char *v6; // r0
+  NSMutableDictionary *v7; // r0
+  NSMutableDictionary *v8; // r4
+  const unsigned __int8 *v9; // r0
+  NSString *v10; // r0
+  int v11; // r0
+  NSString *v12; // r0
+  int v13; // r0
+  NSString *v14; // r0
+  int v15; // r0
+  NSString *v16; // r0
+  const unsigned __int8 *v17; // r0
+  NSString *v18; // r0
+  int v19; // r0
+  NSString *v20; // r0
+  const unsigned __int8 *v21; // r0
+  NSString *v22; // r0
+  const unsigned __int8 *v23; // r0
+  NSString *v24; // r0
+  const char *v25; // r0
+  NSString *v26; // r0
+  id v27; // r0
+  NSString *v28; // r0
+  NSMutableArray *v30; // [sp+Ch] [bp-30h]
+  sqlite3_stmt *ppStmt; // [sp+1Ch] [bp-20h] BYREF
+  sqlite3 *ppDb; // [sp+20h] [bp-1Ch] BYREF
+
+  if ( !bDBCreated )
+  {
+    bDBCreated = 1;
+    -[CoreController CreateDB](self, "CreateDB");
+  }
+  v4 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Selecting Events Count '%d'"), a3);
+  PRINT_LOG(v4);
+  v5 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+  v30 = MEMORY[0x62184C](v5, "init");
+  v6 = (const char *)objc_msgSend((id)dbPath, "UTF8String");
+  if ( sqlite3_open(v6, &ppDb) )
+  {
+    v25 = sqlite3_errmsg(ppDb);
+    v26 = MEMORY[0x621344](
+            &OBJC_CLASS___NSString,
+            "stringWithFormat:",
+            CFSTR("Error while opening Database: '%s'"),
+            v25);
+    PRINT_LOG(v26);
+  }
+  else
+  {
+    if ( !sqlite3_prepare_v2(
+            ppDb,
+            "select * from trackingdb order by priority asc, session asc, step asc, rowid asc limit ?",
+            -1,
+            &ppStmt,
+            0) )
+    {
+      sqlite3_bind_int(ppStmt, 1, a3);
+      while ( sqlite3_step(ppStmt) == 100 )
+      {
+        v7 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+        v8 = MEMORY[0x621848](v7, "init");
+        v9 = sqlite3_column_text(ppStmt, 0);
+        v10 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", v9);
+        MEMORY[0x6213CC](v8, "setObject:forKey:", v10, CFSTR("session"));
+        v11 = sqlite3_column_int(ppStmt, 1);
+        v12 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v11);
+        MEMORY[0x6213CC](v8, "setObject:forKey:", v12, CFSTR("eventType"));
+        v13 = sqlite3_column_int(ppStmt, 2);
+        v14 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v13);
+        MEMORY[0x6213CC](v8, "setObject:forKey:", v14, CFSTR("step"));
+        v15 = sqlite3_column_int(ppStmt, 4);
+        v16 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v15);
+        MEMORY[0x6213CC](v8, "setObject:forKey:", v16, CFSTR("eventKeyType01"));
+        v17 = sqlite3_column_text(ppStmt, 5);
+        v18 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", v17);
+        MEMORY[0x6213CC](v8, "setObject:forKey:", v18, CFSTR("eventValue01"));
+        v19 = sqlite3_column_int(ppStmt, 6);
+        v20 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v19);
+        MEMORY[0x6213CC](v8, "setObject:forKey:", v20, CFSTR("eventKeyType02"));
+        v21 = sqlite3_column_text(ppStmt, 7);
+        v22 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", v21);
+        MEMORY[0x6213CC](v8, "setObject:forKey:", v22, CFSTR("eventValue02"));
+        v23 = sqlite3_column_text(ppStmt, 8);
+        v24 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", v23);
+        MEMORY[0x6213CC](v8, "setObject:forKey:", v24, CFSTR("timestamp"));
+        MEMORY[0x6212D0](v30, "addObject:", v8);
+        MEMORY[0x621358](v8, "release");
+      }
+    }
+    sqlite3_finalize(ppStmt);
+  }
+  sqlite3_close(ppDb);
+  if ( v30 )
+  {
+    v27 = MEMORY[0x6214F0](v30, "count");
+    v28 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Selected Events Count '%d'"), v27);
+    PRINT_LOG(v28);
+  }
+  return v30;
+}
+
+------------------------------
+
+9124. -[CoreController DeleteEvents:]  (Address: 0x36b354)
+伪c代码:
+void __cdecl -[CoreController DeleteEvents:](CoreController *self, SEL a2, int a3)
+{
+  const char *v4; // r0
+  __CFString *v5; // r4
+  const char *v6; // r0
+  NSString *v7; // r0
+  const char *v8; // r0
+  NSString *v9; // r0
+  sqlite3_stmt *ppStmt; // [sp+4h] [bp-14h] BYREF
+  sqlite3 *ppDb; // [sp+8h] [bp-10h] BYREF
+
+  if ( !bDBCreated )
+  {
+    bDBCreated = 1;
+    -[CoreController CreateDB](self, "CreateDB");
+  }
+  v4 = (const char *)objc_msgSend((id)dbPath, "UTF8String");
+  if ( sqlite3_open(v4, &ppDb) )
+  {
+    v8 = sqlite3_errmsg(ppDb);
+    v9 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Error while opening Database: '%s'"), v8);
+    PRINT_LOG(v9);
+  }
+  else
+  {
+    if ( !sqlite3_prepare_v2(
+            ppDb,
+            "delete from trackingdb where rowid in ( select rowid from trackingdb order by priority desc, session desc, s"
+            "tep desc, rowid desc limit ?)",
+            -1,
+            &ppStmt,
+            0) )
+    {
+      sqlite3_bind_int(ppStmt, 1, a3);
+      if ( sqlite3_step(ppStmt) == 101 )
+      {
+        v5 = CFSTR("'%d' events deleted");
+        v6 = (const char *)sqlite3_changes(ppDb);
+      }
+      else
+      {
+        v5 = CFSTR("Error while deleting data '%s'");
+        v6 = sqlite3_errmsg(ppDb);
+      }
+      v7 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", v5, v6);
+      PRINT_LOG(v7);
+    }
+    sqlite3_finalize(ppStmt);
+  }
+  sqlite3_close(ppDb);
+}
+
+------------------------------
+
+9125. -[CoreController RemoveDisabledEvents]  (Address: 0x36b464)
+伪c代码:
+void __cdecl -[CoreController RemoveDisabledEvents](CoreController *self, SEL a2)
+{
+  NSMutableSet *v2; // r0
+  NSMutableSet *v3; // r8
+  const char *v4; // r0
+  int v5; // r0
+  NSNumber *v6; // r4
+  id v7; // r0
+  id v8; // r0
+  NSString *v9; // r0
+  id v10; // r0
+  _DWORD *v11; // r3
+  id v12; // r10
+  unsigned int v13; // r6
+  void *v14; // r5
+  sqlite3_stmt *v15; // r4
+  id v16; // r0
+  __CFString *v17; // r0
+  const char *v18; // r0
+  int v19; // [sp+Ch] [bp-84h]
+  _BYTE v20[64]; // [sp+10h] [bp-80h] BYREF
+  int v21; // [sp+50h] [bp-40h] BYREF
+  int v22; // [sp+54h] [bp-3Ch]
+  _DWORD *v23; // [sp+58h] [bp-38h]
+  int v24; // [sp+5Ch] [bp-34h]
+  int v25; // [sp+60h] [bp-30h]
+  int v26; // [sp+64h] [bp-2Ch]
+  int v27; // [sp+68h] [bp-28h]
+  int v28; // [sp+6Ch] [bp-24h]
+  sqlite3_stmt *ppStmt; // [sp+70h] [bp-20h] BYREF
+  sqlite3 *ppDb; // [sp+74h] [bp-1Ch] BYREF
+
+  if ( bDBCreated )
+  {
+    v2 = MEMORY[0x62163C](&OBJC_CLASS___NSMutableSet, "alloc");
+    v3 = MEMORY[0x621640](v2, "init");
+    v4 = (const char *)objc_msgSend((id)dbPath, "UTF8String");
+    if ( sqlite3_open(v4, &ppDb) )
+    {
+      v18 = sqlite3_errmsg(ppDb);
+      v17 = MEMORY[0x621344](
+              &OBJC_CLASS___NSString,
+              "stringWithFormat:",
+              CFSTR("Error while opening Database: '%s'"),
+              v18);
+LABEL_24:
+      PRINT_LOG(&v17->isa);
+    }
+    else
+    {
+      ppStmt = 0;
+      if ( !sqlite3_prepare_v2(
+              ppDb,
+              "select * from trackingdb order by priority asc, session asc, step asc, rowid asc limit ?",
+              -1,
+              &ppStmt,
+              0) )
+      {
+        sqlite3_bind_int(ppStmt, 1, 1000);
+        while ( sqlite3_step(ppStmt) == 100 )
+        {
+          v5 = sqlite3_column_int(ppStmt, 1);
+          v6 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", v5);
+          v7 = MEMORY[0x6219A0](v6, "intValue");
+          if ( !AllowEvent((int)v7) )
+            MEMORY[0x621624](v3, "addObject:", v6);
+        }
+      }
+      sqlite3_finalize(ppStmt);
+      ppStmt = 0;
+      if ( MEMORY[0x622584](v3, "count") )
+      {
+        v8 = MEMORY[0x622584](v3, "count");
+        v9 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Removing %d Disabled Events"), v8);
+        PRINT_LOG(v9);
+        v21 = 0;
+        v22 = 0;
+        v23 = 0;
+        v24 = 0;
+        v25 = 0;
+        v26 = 0;
+        v27 = 0;
+        v28 = 0;
+        v10 = MEMORY[0x621658](v3, "countByEnumeratingWithState:objects:count:", &v21, v20, 16);
+        if ( v10 )
+        {
+          v11 = v23;
+          v12 = v10;
+          v19 = *v23;
+          while ( 2 )
+          {
+            v13 = 0;
+            while ( 1 )
+            {
+              if ( *v11 != v19 )
+                objc_enumerationMutation(v3);
+              v14 = *(void **)(v22 + 4 * v13);
+              if ( sqlite3_prepare_v2(ppDb, "delete from trackingdb where eventType=?", -1, &ppStmt, 0) )
+              {
+                v17 = CFSTR("Remove Disabled Events : Unable to prepare statement.");
+                goto LABEL_24;
+              }
+              v15 = ppStmt;
+              v16 = objc_msgSend(v14, "intValue");
+              sqlite3_bind_int(v15, 1, (int)v16);
+              if ( sqlite3_step(ppStmt) != 101 )
+              {
+                v17 = CFSTR("Remove Disabled Events : Unable to execute statement.");
+                goto LABEL_24;
+              }
+              ++v13;
+              sqlite3_finalize(ppStmt);
+              if ( (unsigned int)v12 <= v13 )
+                break;
+              v11 = v23;
+            }
+            v12 = MEMORY[0x621658](v3, "countByEnumeratingWithState:objects:count:", &v21, v20, 16);
+            if ( v12 )
+            {
+              v11 = v23;
+              continue;
+            }
+            break;
+          }
+        }
+      }
+    }
+    sqlite3_close(ppDb);
+    MEMORY[0x622118](v3, "release");
+  }
+}
+
+------------------------------
+
+9126. -[CoreController checkURLSchemes:sellId:]  (Address: 0x36b6dc)
+伪c代码:
+void __cdecl -[CoreController checkURLSchemes:sellId:](CoreController *self, SEL a2, int a3, int a4)
+{
+  NSBundle *v4; // r0
+  NSDictionary *v5; // r0
+  id v6; // r0
+  void *v7; // r4
+  id v8; // r0
+  id v9; // r0
+  _DWORD *v10; // r3
+  id v11; // r8
+  int v12; // r6
+  void *v13; // r5
+  NSString *v14; // r0
+  NSString *v15; // r0
+  unsigned __int8 v16; // r0
+  int v17; // r3
+  int v18; // r2
+  id obj; // [sp+10h] [bp-90h]
+  int v22; // [sp+1Ch] [bp-84h]
+  int v23; // [sp+20h] [bp-80h]
+  int v24; // [sp+24h] [bp-7Ch]
+  _BYTE v25[64]; // [sp+28h] [bp-78h] BYREF
+  int v26; // [sp+68h] [bp-38h] BYREF
+  int v27; // [sp+6Ch] [bp-34h]
+  _DWORD *v28; // [sp+70h] [bp-30h]
+  int v29; // [sp+74h] [bp-2Ch]
+  int v30; // [sp+78h] [bp-28h]
+  int v31; // [sp+7Ch] [bp-24h]
+  int v32; // [sp+80h] [bp-20h]
+  int v33; // [sp+84h] [bp-1Ch]
+
+  v4 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v5 = MEMORY[0x62127C](v4, "infoDictionary");
+  v6 = MEMORY[0x6217A4](v5, "valueForKey:", CFSTR("CFBundleURLTypes"));
+  v7 = v6;
+  if ( !v6 )
+    goto LABEL_18;
+  if ( !objc_msgSend(v6, "count") )
+    goto LABEL_18;
+  v8 = objc_msgSend(v7, "objectAtIndex:", 0);
+  v26 = 0;
+  v27 = 0;
+  v28 = 0;
+  v29 = 0;
+  v30 = 0;
+  v31 = 0;
+  v32 = 0;
+  v33 = 0;
+  obj = objc_msgSend(v8, "valueForKey:", CFSTR("CFBundleURLSchemes"));
+  v9 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v26, v25, 16);
+  if ( !v9 )
+    goto LABEL_18;
+  v10 = v28;
+  v11 = v9;
+  v23 = 0;
+  v24 = *v28;
+  v22 = 0;
+  while ( 1 )
+  {
+    v12 = 0;
+    while ( 1 )
+    {
+      if ( *v10 != v24 )
+        objc_enumerationMutation(obj);
+      v13 = *(void **)(v27 + 4 * v12);
+      v14 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("ea%d"), a3);
+      if ( (unsigned __int8)objc_msgSend(v13, "isEqual:", v14) )
+      {
+        v22 = 1;
+      }
+      else
+      {
+        v15 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("ea%d"), a4);
+        v16 = (unsigned __int8)objc_msgSend(v13, "isEqual:", v15);
+        v17 = v23;
+        if ( v16 )
+          v17 = 1;
+        v23 = v17;
+      }
+      if ( (unsigned int)v11 <= ++v12 )
+        break;
+      v10 = v28;
+    }
+    v11 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v26, v25, 16);
+    if ( !v11 )
+      break;
+    v10 = v28;
+  }
+  if ( !v22 )
+  {
+LABEL_18:
+    PRINT_LOG(&cfstr_EaProductIdUrl.isa);
+    v18 = 1019;
+    goto LABEL_21;
+  }
+  if ( !v23 )
+  {
+    PRINT_LOG(&cfstr_EaSellIdUrlSch.isa);
+    v18 = 1024;
+LABEL_21:
+    __assert_rtn(
+      "-[CoreController checkURLSchemes:sellId:]",
+      "/Users/smodug-7512153/Development/Perforce/eamtx_iphone/DL/main/Source/App/CoreController.mm",
+      v18,
+      "0");
+  }
+}
+
+------------------------------
+
+9127. -[CoreController dealloc]  (Address: 0x36b8b8)
+伪c代码:
+void __cdecl -[CoreController dealloc](CoreController *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestStartTime), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_requestsQ), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_responseQ), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_networkRequests), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_networkObjsDict), "release");
+  objc_msgSend((id)dbPath, "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_processTimer), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreController_mSessionStartedTime), "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___CoreController;
+  -[CoreController dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+9128. -[CoreController setRequestsQ:]  (Address: 0x36b97c)
+伪c代码:
+void __cdecl -[CoreController setRequestsQ:](CoreController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreController_requestsQ, a3, 0, 0);
+}
+
+------------------------------
+
+9129. -[CoreController setResponseQ:]  (Address: 0x36b9a4)
+伪c代码:
+void __cdecl -[CoreController setResponseQ:](CoreController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreController_responseQ, a3, 0, 0);
+}
+
+------------------------------
+
+9130. -[CoreController setRequestStartTime:]  (Address: 0x36b9cc)
+伪c代码:
+void __cdecl -[CoreController setRequestStartTime:](CoreController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreController_requestStartTime, a3, 0, 0);
+}
+
+------------------------------
+
+9131. -[CoreController setNetworkRequests:]  (Address: 0x36b9f4)
+伪c代码:
+void __cdecl -[CoreController setNetworkRequests:](CoreController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreController_networkRequests, a3, 0, 0);
+}
+
+------------------------------
+
+9132. -[CoreController setNetworkObjsDict:]  (Address: 0x36ba1c)
+伪c代码:
+void __cdecl -[CoreController setNetworkObjsDict:](CoreController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreController_networkObjsDict, a3, 0, 0);
+}
+
+------------------------------
+
+9133. -[CoreController setProcessTimer:]  (Address: 0x36ba44)
+伪c代码:
+void __cdecl -[CoreController setProcessTimer:](CoreController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreController_processTimer, a3, 0, 0);
+}
+
+------------------------------
+
+9134. -[CoreController setMSessionStartedTime:]  (Address: 0x36ba6c)
+伪c代码:
+void __cdecl -[CoreController setMSessionStartedTime:](CoreController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreController_mSessionStartedTime, a3, 0, 0);
+}
+
+------------------------------
+
+9135. -[CoreController stringURLEncode:]  (Address: 0x36ba94)
+伪c代码:
+id __cdecl -[CoreController stringURLEncode:](CoreController *self, SEL a2, id a3)
+{
+  id v3; // r0
+  NSMutableString *v4; // r4
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v10; // [sp+14h] [bp-7Ch]
+  id v11; // [sp+1Ch] [bp-74h]
+  id v12; // [sp+24h] [bp-6Ch]
+  id v13; // [sp+2Ch] [bp-64h]
+  id v14; // [sp+34h] [bp-5Ch]
+  id v15; // [sp+3Ch] [bp-54h]
+  id v16; // [sp+44h] [bp-4Ch]
+  id v17; // [sp+4Ch] [bp-44h]
+  id v18; // [sp+54h] [bp-3Ch]
+  id v19; // [sp+5Ch] [bp-34h]
+  id v20; // [sp+64h] [bp-2Ch]
+  id v21; // [sp+6Ch] [bp-24h]
+  id v22; // [sp+74h] [bp-1Ch]
+
+  v3 = objc_msgSend(a3, "stringByAddingPercentEscapesUsingEncoding:", 4);
+  v4 = MEMORY[0x6212A4](&OBJC_CLASS___NSMutableString, "stringWithString:", v3);
+  v5 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("$"), CFSTR("%24"), 1, 0, v5);
+  v6 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("&"), CFSTR("%26"), 1, 0, v6);
+  v7 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("+"), CFSTR("%2B"), 1, 0, v7);
+  v10 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR(","), CFSTR("%2C"), 1, 0, v10);
+  v11 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("/"), CFSTR("%2F"), 1, 0, v11);
+  v12 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR(":"), CFSTR("%3A"), 1, 0, v12);
+  v13 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR(";"), CFSTR("%3B"), 1, 0, v13);
+  v14 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("="), CFSTR("%3D"), 1, 0, v14);
+  v15 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("?"), CFSTR("%3F"), 1, 0, v15);
+  v16 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("@"), CFSTR("%40"), 1, 0, v16);
+  v17 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR(" "), CFSTR("%20"), 1, 0, v17);
+  v18 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("\t"), CFSTR("%09"), 1, 0, v18);
+  v19 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("#"), CFSTR("%23"), 1, 0, v19);
+  v20 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("<"), CFSTR("%3C"), 1, 0, v20);
+  v21 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR(">"), CFSTR("%3E"), 1, 0, v21);
+  v22 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("\""), CFSTR("%22"), 1, 0, v22);
+  v8 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("\n"), CFSTR("%0A"), 1, 0, v8);
+  return v4;
+}
+
+------------------------------
+
+9136. -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:]  (Address: 0x36be7c)
+伪c代码:
+void __cdecl -[CoreController stringURLEncode:ignoreChars:charToReplace:replaceWith:](
+        CoreController *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5,
+        id a6)
+{
+  id v7; // r0
+  _DWORD v8[7]; // [sp+Ch] [bp-1Ch] BYREF
+
+  objc_msgSend_stret(v8, (SEL)a4, "rangeOfString:", a5);
+  if ( v8[0] == 0x7FFFFFFF && !v8[1] )
+  {
+    v7 = objc_msgSend(a3, "length");
+    objc_msgSend(a3, "replaceOccurrencesOfString:withString:options:range:", a5, a6, 1, 0, v7);
+  }
+}
+
+------------------------------
+
+9137. -[CoreController stringURLDecode:]  (Address: 0x36beec)
+伪c代码:
+id __cdecl -[CoreController stringURLDecode:](CoreController *self, SEL a2, id a3)
+{
+  id v3; // r0
+  NSMutableString *v4; // r4
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v10; // [sp+14h] [bp-7Ch]
+  id v11; // [sp+1Ch] [bp-74h]
+  id v12; // [sp+24h] [bp-6Ch]
+  id v13; // [sp+2Ch] [bp-64h]
+  id v14; // [sp+34h] [bp-5Ch]
+  id v15; // [sp+3Ch] [bp-54h]
+  id v16; // [sp+44h] [bp-4Ch]
+  id v17; // [sp+4Ch] [bp-44h]
+  id v18; // [sp+54h] [bp-3Ch]
+  id v19; // [sp+5Ch] [bp-34h]
+  id v20; // [sp+64h] [bp-2Ch]
+  id v21; // [sp+6Ch] [bp-24h]
+  id v22; // [sp+74h] [bp-1Ch]
+
+  v3 = objc_msgSend(a3, "stringByReplacingPercentEscapesUsingEncoding:", 4);
+  v4 = MEMORY[0x6212A4](&OBJC_CLASS___NSMutableString, "stringWithString:", v3);
+  v5 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%24"), CFSTR("$"), 1, 0, v5);
+  v6 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%26"), CFSTR("&"), 1, 0, v6);
+  v7 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%2B"), CFSTR("+"), 1, 0, v7);
+  v10 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%2C"), CFSTR(","), 1, 0, v10);
+  v11 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%2F"), CFSTR("/"), 1, 0, v11);
+  v12 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%3A"), CFSTR(":"), 1, 0, v12);
+  v13 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%3B"), CFSTR(";"), 1, 0, v13);
+  v14 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%3D"), CFSTR("="), 1, 0, v14);
+  v15 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%3F"), CFSTR("?"), 1, 0, v15);
+  v16 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%40"), CFSTR("@"), 1, 0, v16);
+  v17 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%20"), CFSTR(" "), 1, 0, v17);
+  v18 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%09"), CFSTR("\t"), 1, 0, v18);
+  v19 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%23"), CFSTR("#"), 1, 0, v19);
+  v20 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%3C"), CFSTR("<"), 1, 0, v20);
+  v21 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%3E"), CFSTR(">"), 1, 0, v21);
+  v22 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%22"), CFSTR("\""), 1, 0, v22);
+  v8 = MEMORY[0x621E3C](v4, "length");
+  MEMORY[0x622588](v4, "replaceOccurrencesOfString:withString:options:range:", CFSTR("%0A"), CFSTR("\n"), 1, 0, v8);
+  return v4;
+}
+
+------------------------------
+

@@ -1,0 +1,125 @@
+
+6494. __ZN4Sexy24iPhoneOSGL11RenderEffect9GetDeviceEv  (Address: 0x297338)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL11RenderEffect::GetDevice(Sexy::iPhoneOSGL11RenderEffect *this)
+{
+  return *((_DWORD *)this + 1);
+}
+
+
+6495. __ZN4Sexy24iPhoneOSGL11RenderEffect13GetDefinitionEv  (Address: 0x297340)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL11RenderEffect::GetDefinition(Sexy::iPhoneOSGL11RenderEffect *this)
+{
+  return *((_DWORD *)this + 2);
+}
+
+
+6496. __ZN4Sexy24iPhoneOSGL11RenderEffect12SetParameterERKSsPKfm  (Address: 0x297348)
+伪c代码:
+void Sexy::iPhoneOSGL11RenderEffect::SetParameter()
+{
+  ;
+}
+
+
+6497. __ZN4Sexy24iPhoneOSGL11RenderEffect22GetParameterBySemanticEmPfm  (Address: 0x29734c)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGL11RenderEffect::GetParameterBySemantic(
+        Sexy::iPhoneOSGL11RenderEffect *this,
+        unsigned int a2,
+        float *a3,
+        unsigned int a4)
+{
+  ;
+}
+
+
+6498. __ZN4Sexy24iPhoneOSGL11RenderEffect5BeginERPvRKNS_14HRenderContextE  (Address: 0x297350)
+伪c代码:
+int Sexy::iPhoneOSGL11RenderEffect::Begin()
+{
+  return 1;
+}
+
+
+6499. __ZN4Sexy24iPhoneOSGL11RenderEffect9BeginPassERKPvi  (Address: 0x297358)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGL11RenderEffect::BeginPass(
+        Sexy::iPhoneOSGL11RenderEffect *this,
+        void *const *a2,
+        int a3)
+{
+  ;
+}
+
+
+6500. __ZN4Sexy24iPhoneOSGL11RenderEffect7EndPassERKPvi  (Address: 0x29735c)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGL11RenderEffect::EndPass(Sexy::iPhoneOSGL11RenderEffect *this, void *const *a2, int a3)
+{
+  ;
+}
+
+
+6501. __ZN4Sexy24iPhoneOSGL11RenderEffect3EndERKPv  (Address: 0x297360)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGL11RenderEffect::End(Sexy::iPhoneOSGL11RenderEffect *this, void *const *a2)
+{
+  ;
+}
+
+
+6502. __ZN4Sexy24iPhoneOSGL11RenderEffect20PassUsesVertexShaderEi  (Address: 0x297364)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL11RenderEffect::PassUsesVertexShader(Sexy::iPhoneOSGL11RenderEffect *this, int a2)
+{
+  return 0;
+}
+
+
+6503. __ZN4Sexy24iPhoneOSGL11RenderEffect19PassUsesPixelShaderEi  (Address: 0x29736c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL11RenderEffect::PassUsesPixelShader(Sexy::iPhoneOSGL11RenderEffect *this, int a2)
+{
+  return 0;
+}
+
+
+6508. __ZN4Sexy24iPhoneOSGL11RenderEffect23GetCurrentTechniqueNameEv  (Address: 0x2975a8)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL11RenderEffect::GetCurrentTechniqueName(Sexy::iPhoneOSGL11RenderEffect *this, int a2)
+{
+  return std::string::string(this, (const std::string *)(a2 + 12));
+}
+
+
+6509. __ZN4Sexy24iPhoneOSGL11RenderEffect19SetCurrentTechniqueERKSsb  (Address: 0x2975bc)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL11RenderEffect::SetCurrentTechnique(
+        Sexy::iPhoneOSGL11RenderEffect *this,
+        const std::string *a2,
+        bool a3)
+{
+  return std::string::operator=((char *)this + 12, a2);
+}
+
+
+6568. __ZN4Sexy24iPhoneOSGL11RenderEffectD0Ev  (Address: 0x299930)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGL11RenderEffect::~iPhoneOSGL11RenderEffect(Sexy::iPhoneOSGL11RenderEffect *this)
+{
+  *(_DWORD *)this = off_5325A8;
+  std::string::~string((Sexy::iPhoneOSGL11RenderEffect *)((char *)this + 12));
+  operator delete(this);
+}
+
+
+6569. __ZN4Sexy24iPhoneOSGL11RenderEffectD1Ev  (Address: 0x299960)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGL11RenderEffect::~iPhoneOSGL11RenderEffect(Sexy::iPhoneOSGL11RenderEffect *this)
+{
+  *(_DWORD *)this = off_5325A8;
+  std::string::~string((Sexy::iPhoneOSGL11RenderEffect *)((char *)this + 12));
+}
+

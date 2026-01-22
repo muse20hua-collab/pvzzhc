@@ -1,0 +1,54 @@
+674. -[MovieViewController shouldAutorotateToInterfaceOrientation:]  (Address: 0x382dc)
+伪c代码:
+char __cdecl -[MovieViewController shouldAutorotateToInterfaceOrientation:](MovieViewController *self, SEL a2, int a3)
+{
+  int v3; // r0
+
+  v3 = 1;
+  switch ( a3 )
+  {
+    case 1:
+      return Sexy::Bridge_IsUIOrientationAllowed((Sexy *)v3, a3 - 1) != 0;
+    case 2:
+      v3 = 2;
+      break;
+    case 3:
+      v3 = 3;
+      break;
+    case 4:
+      v3 = 4;
+      break;
+    default:
+      v3 = 0;
+      break;
+  }
+  return Sexy::Bridge_IsUIOrientationAllowed((Sexy *)v3, a3 - 1) != 0;
+}
+
+------------------------------
+
+675. -[MovieViewController viewWillDisappear:]  (Address: 0x38344)
+伪c代码:
+void __cdecl -[MovieViewController viewWillDisappear:](MovieViewController *self, SEL a2, char a3)
+{
+  id v3; // r0
+
+  objc_msgSend((id)dword_5DA2D8, "moviePlayBackDidFinish:", 0);
+  v3 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  objc_msgSend(v3, "resumeVsync");
+}
+
+------------------------------
+
+676. -[MovieViewController viewDidDisappear:]  (Address: 0x383a0)
+伪c代码:
+void __cdecl -[MovieViewController viewDidDisappear:](MovieViewController *self, SEL a2, char a3)
+{
+  id v3; // r0
+
+  v3 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate", a3);
+  objc_msgSend(v3, "ApplyOrientationFix");
+}
+
+------------------------------
+

@@ -1,0 +1,2962 @@
+
+87. __Z23AttachmentReanimTypeDieR12AttachmentID15ReanimationType  (Address: 0x75f0)
+伪c代码:
+Reanimation *__fastcall AttachmentReanimTypeDie(Reanimation **a1, int a2)
+{
+  Reanimation *result; // r0
+  int *v3; // r3
+  int v4; // r3
+  int v5; // r4
+  int v6; // r3
+  _DWORD *v7; // r6
+  Reanimation **v8; // r8
+  int i; // r10
+
+  result = *a1;
+  if ( result )
+  {
+    v3 = *(int **)(gEffectSystem + 12);
+    if ( v3[2] > (unsigned int)(unsigned __int16)result )
+    {
+      v4 = *v3;
+      if ( *(Reanimation **)(v4 + 8 * (unsigned __int16)result + 4) == result )
+      {
+        v5 = *(_DWORD *)(v4 + 8 * (unsigned __int16)result);
+        if ( v5 )
+        {
+          v6 = *(_DWORD *)(v5 + 768);
+          if ( v6 >= 1 )
+          {
+            v7 = *(_DWORD **)(gEffectSystem + 8);
+            v8 = (Reanimation **)(v5 + 4);
+            for ( i = 0; i < v6; ++i )
+            {
+              result = *v8;
+              if ( *v8 == (Reanimation *)2 )
+              {
+                result = *(v8 - 1);
+                if ( result )
+                {
+                  if ( v7[2] > (unsigned int)(unsigned __int16)result
+                    && *(Reanimation **)(*v7 + 8 * (unsigned __int16)result + 4) == result )
+                  {
+                    result = *(Reanimation **)(*v7 + 8 * (unsigned __int16)result);
+                    if ( result )
+                    {
+                      if ( *(_DWORD *)result == a2 )
+                      {
+                        result = (Reanimation *)Reanimation::ReanimationDie(result);
+                        v6 = *(_DWORD *)(v5 + 768);
+                      }
+                    }
+                  }
+                }
+              }
+              v8 += 12;
+            }
+          }
+        }
+      }
+    }
+  }
+  return result;
+}
+
+
+232. __ZN11Reanimation18GetTransformAtTimeEiP19ReanimatorTransformPK19ReanimatorFrameTime  (Address: 0x14168)
+伪c代码:
+int __fastcall Reanimation::GetTransformAtTime(int result, int a2, _DWORD *a3, int a4)
+{
+  float32x2_t v4; // d0
+  float32x2_t v5; // d1
+  float32x2_t v6; // d2
+  int v7; // r12
+  __int64 v8; // r4
+  int v9; // r12
+  int v10; // r12
+  float32x2_t v11; // d1
+  float32x2_t v12; // d0
+  float32x2_t v13; // d1
+  float32x2_t v14; // d0
+  float32x2_t v15; // d1
+  float32x2_t v16; // d0
+  float32x2_t v17; // d1
+  float32x2_t v18; // d0
+  float32x2_t v19; // d1
+  float32x2_t v20; // d0
+  float32x2_t v21; // d1
+  float32x2_t v22; // d0
+
+  v7 = **(_DWORD **)(result + 12);
+  if ( v7 )
+  {
+    v8 = *(_QWORD *)(a4 + 4);
+    v6.i32[0] = *(_DWORD *)a4;
+    v9 = *(_DWORD *)(v7 + 16 * a2 + 8);
+    LODWORD(v8) = v9 + 44 * v8;
+    result = *(_DWORD *)(result + 88);
+    v10 = v9 + 44 * HIDWORD(v8);
+    v4.i32[0] = *(_DWORD *)v8;
+    v5.i32[0] = *(_DWORD *)v10;
+    v11 = vmul_f32(vsub_f32(v5, v4), v6);
+    v12 = vadd_f32(v4, v11);
+    *a3 = v12.i32[0];
+    v12.i32[0] = *(_DWORD *)(v8 + 4);
+    v11.i32[0] = *(_DWORD *)(v10 + 4);
+    v6.i32[0] = *(_DWORD *)a4;
+    v13 = vmul_f32(vsub_f32(v11, v12), v6);
+    v14 = vadd_f32(v12, v13);
+    a3[1] = v14.i32[0];
+    v14.i32[0] = *(_DWORD *)(v8 + 8);
+    v13.i32[0] = *(_DWORD *)(v10 + 8);
+    v6.i32[0] = *(_DWORD *)a4;
+    v15 = vmul_f32(vsub_f32(v13, v14), v6);
+    v16 = vadd_f32(v14, v15);
+    a3[2] = v16.i32[0];
+    v16.i32[0] = *(_DWORD *)(v8 + 12);
+    v15.i32[0] = *(_DWORD *)(v10 + 12);
+    v6.i32[0] = *(_DWORD *)a4;
+    v17 = vmul_f32(vsub_f32(v15, v16), v6);
+    v18 = vadd_f32(v16, v17);
+    a3[3] = v18.i32[0];
+    v18.i32[0] = *(_DWORD *)(v8 + 16);
+    v17.i32[0] = *(_DWORD *)(v10 + 16);
+    v6.i32[0] = *(_DWORD *)a4;
+    v19 = vmul_f32(vsub_f32(v17, v18), v6);
+    v20 = vadd_f32(v18, v19);
+    a3[4] = v20.i32[0];
+    v20.i32[0] = *(_DWORD *)(v8 + 20);
+    v19.i32[0] = *(_DWORD *)(v10 + 20);
+    v6.i32[0] = *(_DWORD *)a4;
+    v21 = vmul_f32(vsub_f32(v19, v20), v6);
+    v22 = vadd_f32(v20, v21);
+    a3[5] = v22.i32[0];
+    a3[6] = *(_DWORD *)(v8 + 24);
+    v22.i32[0] = *(_DWORD *)(v8 + 28);
+    v21.i32[0] = *(_DWORD *)(v10 + 28);
+    v6.i32[0] = *(_DWORD *)a4;
+    a3[7] = vadd_f32(v22, vmul_f32(vsub_f32(v21, v22), v6)).u32[0];
+    a3[8] = *(_DWORD *)(v8 + 32);
+    a3[9] = *(_DWORD *)(v8 + 36);
+    a3[10] = *(_DWORD *)(v8 + 40);
+    if ( *(float *)(v8 + 24) != -1.0 && *(float *)(v10 + 24) == -1.0 && *(float *)a4 > 0.0 )
+    {
+      result = *(unsigned __int8 *)(result + 96 * a2 + 93);
+      if ( result )
+      {
+        result = -1082130432;
+        a3[6] = -1082130432;
+      }
+    }
+  }
+  return result;
+}
+
+
+233. __ZN11Reanimation14FindTrackIndexEPKc  (Address: 0x142d8)
+伪c代码:
+int __fastcall Reanimation::FindTrackIndex(Reanimation *this, const char *a2)
+{
+  _DWORD *v2; // r2
+  int result; // r0
+  int i; // r12
+
+  v2 = (_DWORD *)*((_DWORD *)this + 3);
+  result = 0;
+  for ( i = 0; v2[1] > i; ++i )
+  {
+    if ( *(const char **)(*v2 + 16 * i) == a2 )
+      return i;
+  }
+  return result;
+}
+
+
+234. __ZN11Reanimation17SetFramesForLayerEPKc  (Address: 0x14318)
+伪c代码:
+int __fastcall Reanimation::SetFramesForLayer(int this, const char *a2)
+{
+  unsigned int v2; // r3
+  int v3; // r2
+  int *v4; // r3
+  int v5; // r12
+  int v6; // r3
+  int v7; // lr
+  int v8; // r2
+  char v9; // r1
+  int *v10; // r3
+  int v11; // r12
+  int v12; // lr
+  _DWORD *v13; // r2
+  int v14; // r4
+  int i; // r5
+
+  v2 = 0;
+  v3 = 0;
+  if ( *(float *)(this + 8) < 0.0 )
+    v2 = 1u;
+  *(float *)(this + 4) = flt_14420[v2];
+  *(_DWORD *)(this + 148) = -1082130432;
+  v4 = *(int **)(this + 12);
+  v5 = v4[1];
+  if ( v5 )
+  {
+    v6 = *v4;
+    while ( 1 )
+    {
+      v7 = 0;
+      if ( v5 <= v3 )
+        break;
+      if ( *(const char **)(v6 + 16 * v3) == a2 )
+      {
+        v7 = v3;
+        break;
+      }
+      ++v3;
+    }
+    v8 = v6 + 16 * v7;
+    v9 = 1;
+    *(_DWORD *)(this + 24) = 0;
+    *(_DWORD *)(this + 28) = 1;
+    v10 = (int *)(v8 + 12);
+    v11 = *(_DWORD *)(v8 + 12);
+    if ( v11 >= 1 )
+    {
+      v12 = 0;
+      v13 = (_DWORD *)(v8 + 8);
+      v14 = 24;
+      for ( i = 0; i < v11; ++i )
+      {
+        if ( *(float *)(*v13 + v14) >= 0.0 )
+        {
+          if ( v9 )
+          {
+            v12 = i;
+            *(_DWORD *)(this + 24) = i;
+          }
+          *(_DWORD *)(this + 28) = i - v12 + 1;
+          v9 = 0;
+          v11 = *v10;
+        }
+        v14 += 44;
+      }
+    }
+  }
+  else
+  {
+    *(_DWORD *)(this + 24) = 0;
+    *(_DWORD *)(this + 28) = 0;
+  }
+  return this;
+}
+
+
+235. __ZN11Reanimation11TrackExistsEPKc  (Address: 0x14428)
+伪c代码:
+int __fastcall Reanimation::TrackExists(Reanimation *this, const char *a2)
+{
+  _DWORD *v2; // r2
+  int i; // r3
+  int result; // r0
+
+  v2 = (_DWORD *)*((_DWORD *)this + 3);
+  for ( i = 0; v2[1] > i; ++i )
+  {
+    result = 1;
+    if ( *(const char **)(*v2 + 16 * i) == a2 )
+      return result;
+  }
+  return 0;
+}
+
+
+236. __ZN11Reanimation16SetShakeOverrideEPKcf  (Address: 0x14468)
+伪c代码:
+int __fastcall Reanimation::SetShakeOverride(Reanimation *this, const char *a2, float a3)
+{
+  _DWORD *v3; // r3
+  int v4; // r12
+  int i; // lr
+  int result; // r0
+
+  v3 = (_DWORD *)*((_DWORD *)this + 3);
+  v4 = 0;
+  for ( i = 0; v3[1] > i; ++i )
+  {
+    if ( *(const char **)(*v3 + 16 * i) == a2 )
+    {
+      v4 = i;
+      break;
+    }
+  }
+  result = *((_DWORD *)this + 22) + 96 * v4;
+  *(float *)(result + 52) = a3;
+  return result;
+}
+
+
+237. __ZN11Reanimation16GetImageOverrideEPKc  (Address: 0x144c4)
+伪c代码:
+int __fastcall Reanimation::GetImageOverride(Reanimation *this, const char *a2)
+{
+  _DWORD *v2; // r2
+  int v3; // r3
+  int i; // lr
+
+  v2 = (_DWORD *)*((_DWORD *)this + 3);
+  v3 = 0;
+  for ( i = 0; v2[1] > i; ++i )
+  {
+    if ( *(const char **)(*v2 + 16 * i) == a2 )
+    {
+      v3 = i;
+      return *(_DWORD *)(*((_DWORD *)this + 22) + 96 * v3 + 68);
+    }
+  }
+  return *(_DWORD *)(*((_DWORD *)this + 22) + 96 * v3 + 68);
+}
+
+
+238. __ZN11Reanimation16SetImageOverrideEPKcPN4Sexy5ImageE  (Address: 0x14518)
+伪c代码:
+int __fastcall Reanimation::SetImageOverride(Reanimation *this, const char *a2, Image *a3)
+{
+  _DWORD *v3; // r3
+  int v4; // r12
+  int i; // r4
+  int result; // r0
+
+  v3 = (_DWORD *)*((_DWORD *)this + 3);
+  v4 = 0;
+  for ( i = 0; v3[1] > i; ++i )
+  {
+    if ( *(const char **)(*v3 + 16 * i) == a2 )
+    {
+      v4 = i;
+      break;
+    }
+  }
+  result = *((_DWORD *)this + 22) + 96 * v4;
+  *(_DWORD *)(result + 68) = a3;
+  return result;
+}
+
+
+239. __ZN11Reanimation29SetTruncateDisappearingFramesEPKcb  (Address: 0x1456c)
+伪c代码:
+int __fastcall Reanimation::SetTruncateDisappearingFrames(int this, const char *a2, bool a3)
+{
+  _DWORD *v3; // r3
+  int v4; // r12
+  int v5; // r3
+  int v6; // r12
+  int v7; // lr
+  int i; // r4
+
+  v3 = *(_DWORD **)(this + 12);
+  v4 = v3[1];
+  if ( a2 )
+  {
+    v7 = 0;
+    for ( i = 0; v4 > i; ++i )
+    {
+      if ( *(const char **)(*v3 + 16 * i) == a2 )
+      {
+        v7 = i;
+        break;
+      }
+    }
+    this = *(_DWORD *)(this + 88) + 96 * v7;
+    *(_BYTE *)(this + 93) = a3;
+  }
+  else if ( v4 >= 1 )
+  {
+    v5 = 0;
+    v6 = 93;
+    do
+    {
+      ++v5;
+      *(_BYTE *)(*(_DWORD *)(this + 88) + v6) = a3;
+      v6 += 96;
+    }
+    while ( *(_DWORD *)(*(_DWORD *)(this + 12) + 4) > v5 );
+  }
+  return this;
+}
+
+
+240. __ZN11Reanimation11SetPositionEff  (Address: 0x145fc)
+伪c代码:
+int __fastcall Reanimation::SetPosition(int this, float a2, float a3)
+{
+  *(float *)(this + 44) = a2;
+  *(float *)(this + 56) = a3;
+  return this;
+}
+
+
+241. __ZN11Reanimation13OverrideScaleEff  (Address: 0x14608)
+伪c代码:
+int __fastcall Reanimation::OverrideScale(int this, float a2, float a3)
+{
+  *(float *)(this + 36) = a2;
+  *(float *)(this + 52) = a3;
+  return this;
+}
+
+
+242. __ZN11Reanimation13ShowOnlyTrackEPKc  (Address: 0x14614)
+伪c代码:
+int __fastcall Reanimation::ShowOnlyTrack(int this, const char *a2)
+{
+  _DWORD *v2; // r2
+  int v3; // r3
+  int v4; // r12
+  const char *v5; // r2
+  bool v6; // zf
+  int v7; // r2
+
+  v2 = *(_DWORD **)(this + 12);
+  if ( (int)v2[1] >= 1 )
+  {
+    v3 = 0;
+    v4 = 72;
+    do
+    {
+      v5 = *(const char **)(*v2 + 16 * v3++);
+      v6 = v5 == a2;
+      v7 = 0;
+      if ( !v6 )
+        v7 = -1;
+      *(_DWORD *)(*(_DWORD *)(this + 88) + v4) = v7;
+      v4 += 96;
+      v2 = *(_DWORD **)(this + 12);
+    }
+    while ( v2[1] > v3 );
+  }
+  return this;
+}
+
+
+243. __ZN11Reanimation24AssignRenderGroupToTrackEPKci  (Address: 0x1466c)
+伪c代码:
+int __fastcall Reanimation::AssignRenderGroupToTrack(int this, const char *a2, int a3)
+{
+  _DWORD *v3; // r12
+  int v4; // r3
+  int v5; // lr
+
+  v3 = *(_DWORD **)(this + 12);
+  v4 = 0;
+  v5 = 72;
+  while ( v3[1] > v4 )
+  {
+    if ( *(const char **)(*v3 + 16 * v4) == a2 )
+    {
+      *(_DWORD *)(*(_DWORD *)(this + 88) + v5) = a3;
+      return this;
+    }
+    v5 += 96;
+    ++v4;
+  }
+  return this;
+}
+
+
+244. __ZN11Reanimation23ShouldTriggerTimedEventEf  (Address: 0x146b4)
+伪c代码:
+int __fastcall Reanimation::ShouldTriggerTimedEvent(Reanimation *this, float a2)
+{
+  int v2; // r2
+  float v3; // s0
+  float v4; // s4
+  int v5; // r1
+
+  v2 = 0;
+  if ( !*((_DWORD *)this + 7) )
+    return v2;
+  v3 = *((float *)this + 37);
+  v2 = 0;
+  if ( v3 < 0.0 )
+    return v2;
+  v2 = 0;
+  if ( *((float *)this + 2) <= 0.0 )
+    return v2;
+  v4 = *((float *)this + 1);
+  if ( v4 >= v3 )
+  {
+    v2 = 0;
+    if ( v3 > a2 )
+      return v2;
+LABEL_9:
+    if ( v4 <= a2 )
+      return v2;
+    goto LABEL_10;
+  }
+  if ( v3 > a2 )
+  {
+    v2 = 0;
+    goto LABEL_9;
+  }
+LABEL_10:
+  v5 = *((_DWORD *)this + 39);
+  v2 = 0;
+  if ( v5 )
+  {
+    v2 = 1;
+    if ( v5 >= 1 )
+    {
+      *((_DWORD *)this + 39) = v5 - 1;
+      return 1;
+    }
+  }
+  return v2;
+}
+
+
+245. __ZN11Reanimation22GetTrackInstanceByNameEPKc  (Address: 0x1475c)
+伪c代码:
+int __fastcall Reanimation::GetTrackInstanceByName(Reanimation *this, const char *a2)
+{
+  _DWORD *v2; // r2
+  int v3; // r3
+  int i; // lr
+
+  v2 = (_DWORD *)*((_DWORD *)this + 3);
+  v3 = 0;
+  for ( i = 0; v2[1] > i; ++i )
+  {
+    if ( *(const char **)(*v2 + 16 * i) == a2 )
+    {
+      v3 = i;
+      return *((_DWORD *)this + 22) + 96 * v3;
+    }
+  }
+  return *((_DWORD *)this + 22) + 96 * v3;
+}
+
+
+246. __ZN11Reanimation13IsAnimPlayingEPKc  (Address: 0x147ac)
+伪c代码:
+bool __fastcall Reanimation::IsAnimPlaying(Reanimation *this, const char *a2)
+{
+  int *v2; // r2
+  int v3; // r3
+  int v4; // lr
+  int v5; // r12
+  int v6; // r3
+  int v7; // lr
+  int i; // r2
+  int v9; // r3
+  int v10; // r1
+  int v11; // r4
+  float *v12; // r2
+  char v13; // r12
+  bool v14; // zf
+  int v15; // r5
+
+  v2 = (int *)*((_DWORD *)this + 3);
+  v3 = 0;
+  v4 = 0;
+  v5 = v2[1];
+  if ( v5 )
+  {
+    v6 = *v2;
+    v7 = 0;
+    for ( i = 0; v5 > i; ++i )
+    {
+      if ( *(const char **)(v6 + 16 * i) == a2 )
+      {
+        v7 = i;
+        break;
+      }
+    }
+    v9 = v6 + 16 * v7;
+    v10 = *(_DWORD *)(v9 + 12);
+    if ( v10 >= 1 )
+    {
+      v4 = 0;
+      v11 = 0;
+      v12 = (float *)(*(_DWORD *)(v9 + 8) + 24);
+      v3 = 1;
+      v13 = 1;
+      do
+      {
+        if ( *v12 >= 0.0 )
+        {
+          v14 = v13 == 0;
+          v15 = v11;
+          v13 = 0;
+          if ( v14 )
+            v15 = v4;
+          v3 = v11 - v15 + 1;
+          v4 = v15;
+        }
+        ++v11;
+        v12 += 11;
+      }
+      while ( v10 > v11 );
+    }
+    else
+    {
+      v3 = 1;
+      v4 = 0;
+    }
+  }
+  return *((_DWORD *)this + 6) == v4 && *((_DWORD *)this + 7) == v3;
+}
+
+
+247. __ZN11Reanimation19SetBasePoseFromAnimEPKc  (Address: 0x14894)
+伪c代码:
+int __fastcall Reanimation::SetBasePoseFromAnim(int this, const char *a2)
+{
+  int *v2; // r2
+  int v3; // r3
+  int v4; // r12
+  int v5; // r3
+  int v6; // r2
+  int i; // lr
+  int v8; // r1
+  int v9; // r2
+  char v10; // r12
+  float *v11; // r1
+  int j; // lr
+  bool v13; // zf
+  int v14; // r4
+
+  v2 = *(int **)(this + 12);
+  v3 = 0;
+  v4 = v2[1];
+  if ( v4 )
+  {
+    v5 = *v2;
+    v6 = 0;
+    for ( i = 0; v4 > i; ++i )
+    {
+      if ( *(const char **)(v5 + 16 * i) == a2 )
+      {
+        v6 = i;
+        break;
+      }
+    }
+    v8 = v5 + 16 * v6;
+    v3 = 0;
+    v9 = *(_DWORD *)(v8 + 12);
+    if ( v9 >= 1 )
+    {
+      v10 = 1;
+      v11 = (float *)(*(_DWORD *)(v8 + 8) + 24);
+      v3 = 0;
+      for ( j = 0; j < v9; ++j )
+      {
+        if ( *v11 >= 0.0 )
+        {
+          v13 = v10 == 0;
+          v14 = j;
+          v10 = 0;
+          if ( v13 )
+            v14 = v3;
+          v3 = v14;
+        }
+        v11 += 11;
+      }
+    }
+  }
+  *(_DWORD *)(this + 32) = v3;
+  return this;
+}
+
+
+278. __ZN11Reanimation14ReanimationDieEv  (Address: 0x14e80)
+伪c代码:
+int __fastcall Reanimation::ReanimationDie(Reanimation *this)
+{
+  int result; // r0
+  int v3; // r5
+  int v4; // r6
+  int *v5; // r0
+
+  result = *((unsigned __int8 *)this + 20);
+  if ( !result )
+  {
+    *((_BYTE *)this + 20) = 1;
+    result = *(_DWORD *)(*((_DWORD *)this + 3) + 4);
+    if ( result >= 1 )
+    {
+      v3 = 0;
+      v4 = 64;
+      do
+      {
+        ++v3;
+        v5 = (int *)(*((_DWORD *)this + 22) + v4);
+        v4 += 96;
+        AttachmentDie(v5);
+        result = *(_DWORD *)(*((_DWORD *)this + 3) + 4);
+      }
+      while ( result > v3 );
+    }
+  }
+  return result;
+}
+
+
+279. __ZN11Reanimation26AttachToAnotherReanimationEPS_PKc  (Address: 0x14ee0)
+伪c代码:
+_DWORD *__fastcall Reanimation::AttachToAnotherReanimation(Reanimation *this, Reanimation *a2, const char *a3)
+{
+  _DWORD *result; // r0
+  int v6; // r12
+  int v7; // r4
+  int v8; // lr
+
+  result = (_DWORD *)*((_DWORD *)a2 + 3);
+  v6 = result[1];
+  if ( v6 )
+  {
+    v7 = 0;
+    v8 = 0;
+    if ( *((_DWORD *)a2 + 8) == -1 )
+    {
+      *((_DWORD *)a2 + 8) = *((_DWORD *)a2 + 6);
+      v6 = result[1];
+    }
+    while ( v6 > v7 )
+    {
+      if ( *(const char **)(*result + 16 * v7) == a3 )
+      {
+        v8 = v7;
+        return (_DWORD *)AttachReanim((int *)(*((_DWORD *)a2 + 22) + 96 * v8 + 64), (int)this, 0, 0);
+      }
+      ++v7;
+    }
+    return (_DWORD *)AttachReanim((int *)(*((_DWORD *)a2 + 22) + 96 * v8 + 64), (int)this, 0, 0);
+  }
+  return result;
+}
+
+
+280. __ZN11Reanimation27PropogateColorToAttachmentsEv  (Address: 0x14f64)
+伪c代码:
+_DWORD *__fastcall Reanimation::PropogateColorToAttachments(_DWORD *this)
+{
+  _DWORD *v1; // r4
+  const Sexy::Color *v2; // r5
+  const Sexy::Color *v3; // r6
+  const Sexy::Color *v4; // r8
+  int v5; // r10
+  int v6; // r11
+  int *v7; // r0
+
+  if ( *(int *)(this[3] + 4) >= 1 )
+  {
+    v1 = this;
+    v2 = (const Sexy::Color *)(this + 32);
+    v3 = (const Sexy::Color *)(this + 27);
+    v4 = (const Sexy::Color *)(this + 18);
+    v5 = 0;
+    v6 = 64;
+    do
+    {
+      ++v5;
+      v7 = *(int **)(v1[22] + v6);
+      v6 += 96;
+      AttachmentPropogateColor(v7, v4, *((_BYTE *)v1 + 124), v3, *((_BYTE *)v1 + 144), v2);
+      this = *(_DWORD **)(v1[3] + 4);
+    }
+    while ( (int)this > v5 );
+  }
+  return this;
+}
+
+
+281. __ZN11Reanimation25AssignRenderGroupToPrefixEPKci  (Address: 0x14fe0)
+伪c代码:
+signed __int32 __fastcall Reanimation::AssignRenderGroupToPrefix(Reanimation *this, const char *__s, int a3)
+{
+  signed __int32 result; // r0
+  _DWORD *v5; // r5
+  size_t v6; // r6
+  signed __int32 v7; // r8
+  int v8; // r10
+
+  result = strlen(__s);
+  v5 = (_DWORD *)*((_DWORD *)this + 3);
+  if ( (int)v5[1] >= 1 )
+  {
+    v6 = result;
+    v7 = 0;
+    v8 = 72;
+    do
+    {
+      if ( strlen(*(const char **)(*v5 + 16 * v7 + 4)) >= v6
+        && !strncasecmp(*(const char **)(*v5 + 16 * v7 + 4), __s, v6) )
+      {
+        *(_DWORD *)(*((_DWORD *)this + 22) + v8) = a3;
+        v5 = (_DWORD *)*((_DWORD *)this + 3);
+      }
+      result = v5[1];
+      ++v7;
+      v8 += 96;
+    }
+    while ( result > v7 );
+  }
+  return result;
+}
+
+
+284. __ZN11ReanimationD1Ev  (Address: 0x15264)
+伪c代码:
+void __fastcall Reanimation::~Reanimation(Reanimation *this)
+{
+  int v2; // r5
+  int v3; // r6
+  int *v4; // r0
+  _DWORD *GlobalAllocator; // r0
+  _DWORD *v6; // r2
+
+  if ( !*((_BYTE *)this + 20) )
+  {
+    *((_BYTE *)this + 20) = 1;
+    if ( *(int *)(*((_DWORD *)this + 3) + 4) >= 1 )
+    {
+      v2 = 0;
+      v3 = 64;
+      do
+      {
+        ++v2;
+        v4 = (int *)(*((_DWORD *)this + 22) + v3);
+        v3 += 96;
+        AttachmentDie(v4);
+      }
+      while ( *(_DWORD *)(*((_DWORD *)this + 3) + 4) > v2 );
+    }
+  }
+  if ( *((_DWORD *)this + 22) )
+  {
+    GlobalAllocator = (_DWORD *)FindGlobalAllocator(96 * *(_DWORD *)(*((_DWORD *)this + 3) + 4));
+    v6 = (_DWORD *)*((_DWORD *)this + 22);
+    --GlobalAllocator[3];
+    *v6 = *GlobalAllocator;
+    *GlobalAllocator = v6;
+    *((_DWORD *)this + 22) = 0;
+  }
+}
+
+
+287. __ZN11Reanimation21ReanimationInitializeEffP20ReanimatorDefinition  (Address: 0x15708)
+伪c代码:
+int __fastcall Reanimation::ReanimationInitialize(int a1, int a2, int a3, _DWORD *a4)
+{
+  int v5; // r5
+  int GlobalAllocator; // r0
+  int v7; // r8
+  _DWORD *v8; // r6
+  int v9; // r10
+  _DWORD *v10; // r0
+  _DWORD *v11; // r12
+  int v12; // r0
+  _DWORD *v13; // r1
+  _DWORD *v14; // r2
+  int v15; // r8
+  int v16; // r12
+  int v17; // r0
+  int i; // r1
+  _DWORD *v19; // r5
+  int v20; // r10
+  int v21; // r11
+  int v22; // r12
+  _DWORD *v23; // r6
+  int result; // r0
+
+  *(_DWORD *)(a1 + 12) = a4;
+  *(_BYTE *)(a1 + 20) = 0;
+  *(_DWORD *)(a1 + 44) = a2;
+  *(_DWORD *)(a1 + 56) = a3;
+  *(_DWORD *)(a1 + 8) = a4[2];
+  *(_DWORD *)(a1 + 148) = -1082130432;
+  if ( a4[1] )
+  {
+    *(_DWORD *)(a1 + 28) = *(_DWORD *)(*a4 + 12);
+    v5 = 96 * a4[1];
+    GlobalAllocator = FindGlobalAllocator(v5);
+    v7 = GlobalAllocator;
+    ++*(_DWORD *)(GlobalAllocator + 12);
+    v8 = *(_DWORD **)GlobalAllocator;
+    if ( !*(_DWORD *)GlobalAllocator )
+    {
+      v9 = *(_DWORD *)(GlobalAllocator + 16);
+      v10 = (_DWORD *)operator new[](*(_DWORD *)(GlobalAllocator + 8) * v9 + 4);
+      *v10 = *(_DWORD *)(v7 + 4);
+      *(_DWORD *)(v7 + 4) = v10;
+      v8 = *(_DWORD **)v7;
+      if ( *(int *)(v7 + 8) >= 1 )
+      {
+        v11 = v10 + 1;
+        v12 = 0;
+        v13 = v11;
+        do
+        {
+          v14 = v11;
+          *v11 = v8;
+          v11 = (_DWORD *)((char *)v11 + v9);
+          ++v12;
+          v13 = (_DWORD *)((char *)v13 + v9);
+          v8 = v14;
+        }
+        while ( *(_DWORD *)(v7 + 8) > v12 );
+        v8 = (_DWORD *)((char *)v13 - v9);
+      }
+      *(_DWORD *)v7 = v8;
+    }
+    *(_DWORD *)v7 = *v8;
+    memset(v8, 0, v5);
+    *(_DWORD *)(a1 + 88) = v8;
+    v15 = 0;
+    v16 = *(_DWORD *)(a1 + 12);
+    if ( *(int *)(v16 + 4) >= 1 )
+    {
+      v17 = 12;
+      for ( i = 19; ; i += 24 )
+      {
+        v19 = &v8[v17];
+        if ( &v8[v17] != (_DWORD *)48 )
+        {
+          *(v19 - 12) = 0;
+          *(v19 - 11) = 0;
+          *(v19 - 10) = -971227136;
+          *(v19 - 9) = -971227136;
+          *(v19 - 8) = -971227136;
+          *(v19 - 7) = -971227136;
+          *(v19 - 6) = -971227136;
+          *(v19 - 5) = -971227136;
+          *(v19 - 4) = -971227136;
+          *(v19 - 3) = -971227136;
+          *(v19 - 2) = 0;
+          *(v19 - 1) = 0;
+          v8[v17] = "";
+          v19[1] = 0;
+          v19[2] = 0;
+          v19[3] = 0;
+          v19[4] = 0;
+          v19[5] = 0;
+          v19[6] = 0;
+          v20 = unk_53D4C4;
+          v21 = unk_53D4C8;
+          v22 = dword_53D4CC;
+          v8[i] = Sexy::Color::White;
+          v23 = &v8[i];
+          v23[1] = v20;
+          v23[2] = v21;
+          v23[3] = v22;
+          *((_BYTE *)v19 + 44) = 0;
+          *((_BYTE *)v19 + 45) = 1;
+          *((_BYTE *)v19 + 46) = 0;
+          *((_BYTE *)v19 + 47) = 0;
+          v16 = *(_DWORD *)(a1 + 12);
+        }
+        if ( *(_DWORD *)(v16 + 4) <= ++v15 )
+          break;
+        v17 += 24;
+        v8 = *(_DWORD **)(a1 + 88);
+      }
+    }
+  }
+  else
+  {
+    *(_DWORD *)(a1 + 28) = 0;
+  }
+  result = -1;
+  *(_DWORD *)(a1 + 156) = -1;
+  return result;
+}
+
+
+288. __ZN11ReanimationC1Ev  (Address: 0x1592c)
+伪c代码:
+void __fastcall Reanimation::Reanimation(Reanimation *this)
+{
+  Sexy::SexyMatrix3 *v2; // r8
+  int v3; // r2
+  int v4; // r3
+  int v5; // r12
+  int v6; // r2
+  int v7; // r3
+  int v8; // r12
+  int v9; // r1
+  int v10; // r2
+  int v11; // r3
+
+  v2 = (Reanimation *)((char *)this + 36);
+  *(_DWORD *)this = -1;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 1094713344;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 4) = 2;
+  *((_BYTE *)this + 20) = 0;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 0;
+  *((_DWORD *)this + 8) = -1;
+  Sexy::SexyTransform2D::SexyTransform2D((Reanimation *)((char *)this + 36));
+  v3 = unk_53D4C4;
+  v4 = unk_53D4C8;
+  v5 = dword_53D4CC;
+  *((_DWORD *)this + 18) = Sexy::Color::White;
+  *((_DWORD *)this + 19) = v3;
+  *((_DWORD *)this + 20) = v4;
+  *((_DWORD *)this + 21) = v5;
+  *((_DWORD *)this + 22) = 0;
+  *((_DWORD *)this + 23) = 0;
+  *((_DWORD *)this + 24) = 0;
+  *((_BYTE *)this + 100) = 0;
+  *((_DWORD *)this + 26) = 0;
+  v6 = unk_53D4C4;
+  v7 = unk_53D4C8;
+  v8 = dword_53D4CC;
+  *((_DWORD *)this + 27) = Sexy::Color::White;
+  *((_DWORD *)this + 28) = v6;
+  *((_DWORD *)this + 29) = v7;
+  *((_DWORD *)this + 30) = v8;
+  *((_BYTE *)this + 124) = 0;
+  v9 = Sexy::Color::White;
+  v10 = unk_53D4C4;
+  v11 = unk_53D4C8;
+  *((_DWORD *)this + 35) = dword_53D4CC;
+  *((_DWORD *)this + 32) = v9;
+  *((_DWORD *)this + 33) = v10;
+  *((_DWORD *)this + 34) = v11;
+  *((_BYTE *)this + 144) = 0;
+  *((_DWORD *)this + 37) = -1082130432;
+  *((_DWORD *)this + 38) = -1;
+  Sexy::SexyMatrix3::LoadIdentity(v2);
+}
+
+
+289. __ZN11Reanimation14IsTrackShowingEPKc  (Address: 0x159f4)
+伪c代码:
+bool __fastcall Reanimation::IsTrackShowing(Reanimation *this, int a2)
+{
+  int32x2_t v2; // d0
+  int32x2_t v3; // d1
+  float32x2_t v4; // d2
+  int *v5; // r5
+  int v6; // r4
+  int v7; // r6
+  unsigned int v8; // r1
+  int v9; // r2
+  __int64 v10; // r10
+  float32x2_t v11; // d1
+  float32x2_t v12; // d0
+  int v13; // s0
+  int v14; // r2
+  int i; // r3
+
+  v5 = (int *)*((_DWORD *)this + 3);
+  v6 = a2;
+  v7 = *v5;
+  if ( *v5 )
+  {
+    v8 = *((_DWORD *)this + 4);
+    if ( v8 > 5 )
+    {
+      v9 = -1;
+    }
+    else
+    {
+      v9 = 0;
+      if ( ((1 << v8) & 0x32) == 0 )
+        v9 = -1;
+    }
+    v10 = *((_QWORD *)this + 3);
+    v4.i32[0] = *((_DWORD *)this + 1);
+    v2.i32[0] = HIDWORD(v10) + v9;
+    v3.i32[0] = *((_DWORD *)this + 6);
+    v11 = vcvt_f32_s32(v3);
+    v12 = vadd_f32(v11, vmul_f32(vcvt_f32_s32(v2), v4));
+    v12.i32[0] = floorf(v12.f32[0]);
+    a2 = v10 + HIDWORD(v10) - 1;
+    if ( v12.f32[0] > 0.0 )
+      v11.i32[0] = 0.5;
+    else
+      v11.i32[0] = -0.5;
+    v13 = vcvt_s32_f32(vadd_f32(v12, v11)).u32[0];
+    if ( v13 < a2 )
+      a2 = v13 + 1;
+  }
+  v14 = 0;
+  for ( i = 0; v5[1] > i; ++i )
+  {
+    if ( *(_DWORD *)(v7 + 16 * i) == v6 )
+    {
+      v14 = i;
+      return *(float *)(*(_DWORD *)(v7 + 16 * v14 + 8) + 44 * a2 + 24) >= 0.0;
+    }
+  }
+  return *(float *)(*(_DWORD *)(v7 + 16 * v14 + 8) + 44 * a2 + 24) >= 0.0;
+}
+
+
+290. __ZN11Reanimation16GetTrackVelocityEPKc  (Address: 0x15af8)
+伪c代码:
+unsigned __int32 __fastcall Reanimation::GetTrackVelocity(__int32 this, const char *a2, int a3, __int32 a4)
+{
+  float32x2_t v4; // d0
+  float32x2_t v5; // d1
+  float32x2_t v6; // d2
+  int *v7; // r5
+  Reanimation *v9; // r8
+  int v10; // r6
+  unsigned int v11; // r0
+  int v12; // r1
+  __int64 v13; // r10
+  float32x2_t v14; // d0
+  int v15; // r2
+  int i; // r12
+  int v17; // r1
+  float32x2_t v18; // d0
+  float32x2_t v19; // d8
+
+  v7 = *(int **)(this + 12);
+  v9 = (Reanimation *)this;
+  v10 = *v7;
+  if ( *v7 )
+  {
+    v11 = *(_DWORD *)(this + 16);
+    if ( v11 > 5 )
+    {
+      v12 = -1;
+    }
+    else
+    {
+      v12 = 0;
+      if ( ((1 << v11) & 0x32) == 0 )
+        v12 = -1;
+    }
+    v13 = *((_QWORD *)v9 + 3);
+    v6.i32[0] = *((_DWORD *)v9 + 1);
+    v4.i32[0] = HIDWORD(v13) + v12;
+    v5.i32[0] = *((_DWORD *)v9 + 6);
+    v5 = vcvt_f32_s32((int32x2_t)v5);
+    v14 = vadd_f32(v5, vmul_f32(vcvt_f32_s32((int32x2_t)v4), v6));
+    v14.i32[0] = floorf(v14.f32[0]);
+    a4 = v13 + HIDWORD(v13) - 1;
+    if ( v14.f32[0] > 0.0 )
+      v5.i32[0] = 0.5;
+    else
+      v5.i32[0] = -0.5;
+    v4 = (float32x2_t)vcvt_s32_f32(vadd_f32(v14, v5));
+    this = v4.i32[0];
+    if ( v4.i32[0] >= (int)v13 + HIDWORD(v13) - 1 )
+      this = v13 + HIDWORD(v13) - 1;
+    else
+      a4 = v4.i32[0] + 1;
+  }
+  v15 = 0;
+  for ( i = 0; v7[1] > i; ++i )
+  {
+    if ( *(const char **)(v10 + 16 * i) == a2 )
+    {
+      v15 = i;
+      break;
+    }
+  }
+  v17 = *(_DWORD *)(v10 + 16 * v15 + 8);
+  v6.i32[0] = *((_DWORD *)v9 + 2);
+  v4.i32[0] = *(_DWORD *)(v17 + 44 * this);
+  v5.i32[0] = *(_DWORD *)(v17 + 44 * a4);
+  v18 = vsub_f32(v5, v4);
+  v19 = vmul_f32(v18, v6);
+  if ( *(_BYTE *)(Sexy::gSexyAppBase + 2109) )
+  {
+    v18.i32[0] = (*(int (__fastcall **)(int, int))(*(_DWORD *)Sexy::gSexyAppBase + 528))(Sexy::gSexyAppBase, 1);
+    return vmul_f32(v18, v19).u32[0];
+  }
+  else
+  {
+    v18.i32[0] = 1008981770;
+    return vmul_f32(v19, v18).u32[0];
+  }
+}
+
+
+291. __ZN11Reanimation19GetCurrentTransformEiP19ReanimatorTransform  (Address: 0x15c5c)
+伪c代码:
+_DWORD *__fastcall Reanimation::GetCurrentTransform(Reanimation *this, int a2, ReanimatorTransform *a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  float32x2_t v5; // d2
+  unsigned int v9; // r0
+  int v10; // r1
+  __int64 v11; // r10
+  float32x2_t v12; // d8
+  float32x2_t v13; // d0
+  _DWORD *result; // r0
+  int32x2_t v15; // d0
+  int v16; // r2
+  _DWORD *v17; // r0
+  float32_t v18; // [sp+0h] [bp-28h] BYREF
+  float v19; // [sp+4h] [bp-24h]
+  float v20; // [sp+8h] [bp-20h]
+
+  if ( **((_DWORD **)this + 3) )
+  {
+    v9 = *((_DWORD *)this + 4);
+    if ( v9 > 5 )
+    {
+      v10 = -1;
+    }
+    else
+    {
+      v10 = 0;
+      if ( ((1 << v9) & 0x32) == 0 )
+        v10 = -1;
+    }
+    v11 = *((_QWORD *)this + 3);
+    v5.i32[0] = *((_DWORD *)this + 1);
+    v3.i32[0] = HIDWORD(v11) + v10;
+    v4.i32[0] = *((_DWORD *)this + 6);
+    v13 = vmul_f32(vcvt_f32_s32((int32x2_t)v3), v5);
+    v12 = vadd_f32(vcvt_f32_s32((int32x2_t)v4), v13);
+    v13.i32[0] = floorf(v12.f32[0]);
+    v4 = vsub_f32(v12, v13);
+    v18 = v4.f32[0];
+    if ( v13.f32[0] > 0.0 )
+      v4.i32[0] = 0.5;
+    else
+      v4.i32[0] = -0.5;
+    v3 = (float32x2_t)vcvt_s32_f32(vadd_f32(v13, v4));
+    v19 = v3.f32[0];
+    if ( v3.i32[0] < (int)v11 + HIDWORD(v11) - 1 )
+    {
+      LODWORD(v20) = v3.i32[0] + 1;
+    }
+    else
+    {
+      LODWORD(v19) = v11 + HIDWORD(v11) - 1;
+      v20 = v19;
+    }
+  }
+  Reanimation::GetTransformAtTime((int)this, a2, a3, (int)&v18);
+  v3.i32[0] = *((_DWORD *)a3 + 6);
+  result = (_DWORD *)*((_DWORD *)this + 22);
+  if ( v3.f32[0] > 0.0 )
+    v4.i32[0] = 0.5;
+  else
+    v4.i32[0] = -0.5;
+  v15 = vcvt_s32_f32(vadd_f32(v3, v4));
+  if ( v15.i32[0] >= 0 )
+  {
+    v16 = result[24 * a2];
+    if ( v16 >= 1 )
+    {
+      v17 = &result[24 * a2];
+      v15.i32[0] = v16;
+      v4.i32[0] = v17[1];
+      return BlendTransform(
+               a3,
+               a3,
+               (ReanimatorTransform *)(v17 + 2),
+               vcvt_f32_s32(v15).f32[0] / vcvt_f32_s32((int32x2_t)v4).f32[0]);
+    }
+  }
+  return result;
+}
+
+
+292. __ZN11Reanimation10StartBlendEi  (Address: 0x15dc4)
+伪c代码:
+Reanimation *__fastcall Reanimation::StartBlend(Reanimation *this, int a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d8
+  float32x2_t v4; // d9
+  Reanimation *v6; // r5
+  int v7; // r8
+  int v8; // r10
+  int v9; // r1
+  float32x2_t v10; // d0
+  int v11; // r1
+  int v12; // r2
+  int v13; // r3
+  int v14; // r12
+  int v15; // lr
+  int v16; // r11
+  int v17; // r2
+  int v18; // r3
+  int v19; // r12
+  const char *v20; // lr
+  int v21; // [sp+0h] [bp-58h] BYREF
+  int v22; // [sp+4h] [bp-54h]
+  int v23; // [sp+8h] [bp-50h]
+  int v24; // [sp+Ch] [bp-4Ch]
+  int v25; // [sp+10h] [bp-48h]
+  int v26; // [sp+14h] [bp-44h]
+  float v27; // [sp+18h] [bp-40h]
+  int v28; // [sp+1Ch] [bp-3Ch]
+  int v29; // [sp+20h] [bp-38h]
+  int v30; // [sp+24h] [bp-34h]
+  const char *v31; // [sp+28h] [bp-30h]
+
+  if ( *(int *)(*((_DWORD *)this + 3) + 4) >= 1 )
+  {
+    v3.i32[0] = 0.5;
+    v4.i32[0] = -0.5;
+    v6 = this;
+    v7 = 0;
+    v8 = 0;
+    do
+    {
+      v21 = -971227136;
+      v22 = -971227136;
+      v9 = v8;
+      v23 = -971227136;
+      v24 = -971227136;
+      ++v8;
+      v25 = -971227136;
+      v26 = -971227136;
+      v27 = -10000.0;
+      v28 = -971227136;
+      v29 = 0;
+      v30 = 0;
+      v31 = "";
+      Reanimation::GetCurrentTransform(v6, v9, (ReanimatorTransform *)&v21);
+      v2.f32[0] = v27;
+      if ( v27 <= 0.0 )
+        v10 = vadd_f32(v2, v4);
+      else
+        v10 = vadd_f32(v2, v3);
+      v2 = (float32x2_t)vcvt_s32_f32(v10);
+      if ( v2.i32[0] >= 0 )
+      {
+        v11 = v21;
+        v12 = v22;
+        v13 = v23;
+        v14 = v24;
+        v15 = v25;
+        v16 = *((_DWORD *)v6 + 22) + v7;
+        *(_DWORD *)(v16 + 28) = v26;
+        *(_DWORD *)(v16 + 24) = v15;
+        *(_DWORD *)(v16 + 20) = v14;
+        *(_DWORD *)(v16 + 16) = v13;
+        *(_DWORD *)(v16 + 12) = v12;
+        *(_DWORD *)(v16 + 8) = v11;
+        v17 = v28;
+        v18 = v29;
+        v19 = v30;
+        v20 = v31;
+        *(float *)(v16 + 32) = v27;
+        *(_DWORD *)(v16 + 36) = v17;
+        *(_DWORD *)(v16 + 40) = v18;
+        *(_DWORD *)(v16 + 44) = v19;
+        *(_DWORD *)(v16 + 48) = v20;
+        *(_DWORD *)v16 = a2;
+        *(_DWORD *)(v16 + 4) = a2;
+        *(_DWORD *)(v16 + 40) = 0;
+        *(_DWORD *)(v16 + 44) = 0;
+        *(_DWORD *)(v16 + 48) = "";
+      }
+      v7 += 96;
+      this = *(Reanimation **)(*((_DWORD *)v6 + 3) + 4);
+    }
+    while ( (int)this > v8 );
+  }
+  return this;
+}
+
+
+293. __ZN11Reanimation10PlayReanimEPKc14ReanimLoopTypeif  (Address: 0x15f08)
+伪c代码:
+int __fastcall Reanimation::PlayReanim(Reanimation *this, int a2, int a3, int a4, float a5)
+{
+  float32x2_t v5; // d0
+  float32x2_t v6; // d8
+  float32x2_t v7; // d9
+  int v10; // r8
+  int v11; // r10
+  int v12; // r1
+  float32x2_t v13; // d0
+  int v14; // r1
+  int v15; // r2
+  int v16; // r3
+  int v17; // r12
+  int v18; // lr
+  int v19; // r11
+  int v20; // r2
+  int v21; // r3
+  int v22; // r12
+  const char *v23; // lr
+  float v24; // s0
+  unsigned int v25; // r1
+  int v26; // r0
+  float v27; // s0
+  int *v28; // r1
+  int v29; // r2
+  int result; // r0
+  int v31; // r1
+  int v32; // r3
+  int v33; // r1
+  int *v34; // r2
+  int v35; // r3
+  int v36; // r12
+  _DWORD *v37; // r1
+  int v38; // lr
+  int i; // r5
+  int v42; // [sp+8h] [bp-58h] BYREF
+  int v43; // [sp+Ch] [bp-54h]
+  int v44; // [sp+10h] [bp-50h]
+  int v45; // [sp+14h] [bp-4Ch]
+  int v46; // [sp+18h] [bp-48h]
+  int v47; // [sp+1Ch] [bp-44h]
+  float v48; // [sp+20h] [bp-40h]
+  int v49; // [sp+24h] [bp-3Ch]
+  int v50; // [sp+28h] [bp-38h]
+  int v51; // [sp+2Ch] [bp-34h]
+  const char *v52; // [sp+30h] [bp-30h]
+
+  if ( a4 >= 1 && *(int *)(*((_DWORD *)this + 3) + 4) >= 1 )
+  {
+    v6.i32[0] = 0.5;
+    v7.i32[0] = -0.5;
+    v10 = 0;
+    v11 = 0;
+    do
+    {
+      v42 = -971227136;
+      v43 = -971227136;
+      v12 = v11;
+      v44 = -971227136;
+      v45 = -971227136;
+      ++v11;
+      v46 = -971227136;
+      v47 = -971227136;
+      v48 = -10000.0;
+      v49 = -971227136;
+      v50 = 0;
+      v51 = 0;
+      v52 = "";
+      Reanimation::GetCurrentTransform(this, v12, (ReanimatorTransform *)&v42);
+      v5.f32[0] = v48;
+      if ( v48 <= 0.0 )
+        v13 = vadd_f32(v5, v7);
+      else
+        v13 = vadd_f32(v5, v6);
+      v5 = (float32x2_t)vcvt_s32_f32(v13);
+      if ( v5.i32[0] >= 0 )
+      {
+        v14 = v42;
+        v15 = v43;
+        v16 = v44;
+        v17 = v45;
+        v18 = v46;
+        v19 = *((_DWORD *)this + 22) + v10;
+        *(_DWORD *)(v19 + 28) = v47;
+        *(_DWORD *)(v19 + 24) = v18;
+        *(_DWORD *)(v19 + 20) = v17;
+        *(_DWORD *)(v19 + 16) = v16;
+        *(_DWORD *)(v19 + 12) = v15;
+        *(_DWORD *)(v19 + 8) = v14;
+        v20 = v49;
+        v21 = v50;
+        v22 = v51;
+        v23 = v52;
+        *(float *)(v19 + 32) = v48;
+        *(_DWORD *)(v19 + 36) = v20;
+        *(_DWORD *)(v19 + 40) = v21;
+        *(_DWORD *)(v19 + 44) = v22;
+        *(_DWORD *)(v19 + 48) = v23;
+        *(_DWORD *)v19 = a4;
+        *(_DWORD *)(v19 + 4) = a4;
+        *(_DWORD *)(v19 + 40) = 0;
+        *(_DWORD *)(v19 + 44) = 0;
+        *(_DWORD *)(v19 + 48) = "";
+      }
+      v10 += 96;
+    }
+    while ( *(_DWORD *)(*((_DWORD *)this + 3) + 4) > v11 );
+  }
+  v24 = a5;
+  v25 = 0;
+  v26 = 0;
+  if ( a5 == 0.0 )
+    v24 = *((float *)this + 2);
+  else
+    *((float *)this + 2) = a5;
+  if ( v24 < 0.0 )
+    v25 = 1u;
+  *((_DWORD *)this + 4) = a3;
+  v27 = flt_1617C[v25];
+  *((_DWORD *)this + 23) = 0;
+  *((float *)this + 1) = v27;
+  *((_DWORD *)this + 37) = -1082130432;
+  v28 = (int *)*((_DWORD *)this + 3);
+  v29 = v28[1];
+  if ( v29 )
+  {
+    v31 = *v28;
+    while ( 1 )
+    {
+      v32 = 0;
+      if ( v29 <= v26 )
+        break;
+      if ( *(_DWORD *)(v31 + 16 * v26) == a2 )
+      {
+        v32 = v26;
+        break;
+      }
+      ++v26;
+    }
+    v33 = v31 + 16 * v32;
+    result = 1;
+    *((_DWORD *)this + 6) = 0;
+    *((_DWORD *)this + 7) = 1;
+    v34 = (int *)(v33 + 12);
+    v35 = *(_DWORD *)(v33 + 12);
+    if ( v35 >= 1 )
+    {
+      v36 = 0;
+      v37 = (_DWORD *)(v33 + 8);
+      v38 = 24;
+      for ( i = 0; i < v35; ++i )
+      {
+        if ( *(float *)(*v37 + v38) >= 0.0 )
+        {
+          if ( (_BYTE)result )
+          {
+            v36 = i;
+            *((_DWORD *)this + 6) = i;
+          }
+          *((_DWORD *)this + 7) = i - v36 + 1;
+          result = 0;
+          v35 = *v34;
+        }
+        v38 += 44;
+      }
+    }
+  }
+  else
+  {
+    result = 0;
+    *((_DWORD *)this + 6) = 0;
+    *((_DWORD *)this + 7) = 0;
+  }
+  return result;
+}
+
+
+294. __ZN11Reanimation20GetCurrentTrackImageEPKc  (Address: 0x16184)
+伪c代码:
+int __fastcall Reanimation::GetCurrentTrackImage(Reanimation *this, const char *a2)
+{
+  _DWORD *v2; // r3
+  int v4; // r1
+  int i; // lr
+  _DWORD v7[8]; // [sp+0h] [bp-30h] BYREF
+  int v8; // [sp+20h] [bp-10h]
+  int v9; // [sp+24h] [bp-Ch]
+  const char *v10; // [sp+28h] [bp-8h]
+
+  v2 = (_DWORD *)*((_DWORD *)this + 3);
+  v4 = 0;
+  for ( i = 0; v2[1] > i; ++i )
+  {
+    if ( *(const char **)(*v2 + 16 * i) == a2 )
+    {
+      v4 = i;
+      break;
+    }
+  }
+  v7[0] = -971227136;
+  v7[1] = -971227136;
+  v7[2] = -971227136;
+  v7[3] = -971227136;
+  v7[4] = -971227136;
+  v7[5] = -971227136;
+  v7[6] = -971227136;
+  v7[7] = -971227136;
+  v8 = 0;
+  v9 = 0;
+  v10 = "";
+  Reanimation::GetCurrentTransform(this, v4, (ReanimatorTransform *)v7);
+  return v8;
+}
+
+
+295. __ZN11Reanimation19MatrixFromTransformER19ReanimatorTransformRN4Sexy11SexyMatrix3E  (Address: 0x16228)
+伪c代码:
+int __fastcall Reanimation::MatrixFromTransform(_DWORD *a1, _DWORD *a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d8
+  float32x2_t v8; // d0
+  unsigned __int32 v9; // s18
+  float v10; // r8
+  float v11; // r11
+  float v12; // r10
+  float32x2_t v13; // d0
+  float32x2_t v14; // d0
+  float32x2_t v15; // d0
+  int result; // r0
+
+  v4.i32[0] = 1016003125;
+  v2.i32[0] = a1[2];
+  v8 = vmul_f32(v2, v4);
+  v3.i32[0] = a1[3];
+  v9 = vmul_f32(v3, v4).u32[0];
+  v5.i32[0] = a1[4];
+  v10 = sinf(v8.f32[0]);
+  v11 = cosf(COERCE_FLOAT(v9 ^ 0x80000000));
+  v12 = sinf(COERCE_FLOAT(v9 ^ 0x80000000));
+  v3.f32[0] = v10;
+  v8.i32[0] = cosf(COERCE_FLOAT(v8.i32[0] ^ 0x80000000));
+  v13 = vmul_f32(v8, v5);
+  *a2 = v13.i32[0];
+  v13.i32[0] = a1[4];
+  v14 = vmul_f32(v13, v3);
+  v3.f32[0] = v12;
+  a2[3] = v14.i32[0];
+  a2[6] = 0;
+  v14.i32[0] = a1[5];
+  v15 = vmul_f32(v3, v14);
+  v3.f32[0] = v11;
+  a2[1] = v15.i32[0];
+  v15.i32[0] = a1[5];
+  a2[4] = vmul_f32(v3, v15).u32[0];
+  a2[7] = 0;
+  a2[2] = *a1;
+  result = a1[1];
+  a2[5] = result;
+  a2[8] = 1065353216;
+  return result;
+}
+
+
+296. __ZN11Reanimation22GetTrackBasePoseMatrixEiRN4Sexy15SexyTransform2DE  (Address: 0x16304)
+伪c代码:
+int __fastcall Reanimation::GetTrackBasePoseMatrix(Reanimation *this, int a2, Sexy::SexyTransform2D *a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  float32x2_t v5; // d2
+  float32x2_t v6; // d8
+  int v7; // r3
+  int result; // r0
+  float32x2_t v10; // d0
+  unsigned __int32 v11; // s18
+  __int32 v12; // r6
+  float v13; // r8
+  float v14; // r11
+  float v15; // r10
+  unsigned __int32 v16; // s18
+  float32x2_t v17; // d0
+  int v18; // [sp+0h] [bp-68h] BYREF
+  int v19; // [sp+4h] [bp-64h]
+  int v20; // [sp+8h] [bp-60h]
+  int v21; // [sp+Ch] [bp-5Ch]
+  int v22; // [sp+10h] [bp-58h]
+  int v23; // [sp+14h] [bp-54h]
+  int v24; // [sp+18h] [bp-50h]
+  int v25; // [sp+1Ch] [bp-4Ch]
+  int v26; // [sp+20h] [bp-48h]
+  int v27; // [sp+24h] [bp-44h]
+  const char *v28; // [sp+28h] [bp-40h]
+  _DWORD v29[14]; // [sp+30h] [bp-38h] BYREF
+
+  v7 = *((_DWORD *)this + 8);
+  if ( v7 == -1 )
+  {
+    v7 = *((_DWORD *)this + 6);
+  }
+  else if ( v7 == -2 )
+  {
+    return Sexy::SexyMatrix3::LoadIdentity(a3);
+  }
+  v29[0] = 0;
+  v29[1] = v7;
+  v29[2] = v7 + 1;
+  v18 = -971227136;
+  v19 = -971227136;
+  v20 = -971227136;
+  v21 = -971227136;
+  v22 = -971227136;
+  v23 = -971227136;
+  v24 = -971227136;
+  v25 = -971227136;
+  v26 = 0;
+  v27 = 0;
+  v28 = "";
+  Reanimation::GetTransformAtTime((int)this, a2, &v18, (int)v29);
+  v6.i32[0] = v22;
+  v5.i32[0] = 1016003125;
+  v3.i32[0] = v20;
+  v10 = vmul_f32(v3, v5);
+  v4.i32[0] = v21;
+  v11 = vmul_f32(v4, v5).u32[0];
+  v12 = v10.i32[0];
+  v13 = sinf(v10.f32[0]);
+  v14 = cosf(COERCE_FLOAT(v11 ^ 0x80000000));
+  v10.f32[0] = v13;
+  v15 = sinf(COERCE_FLOAT(v11 ^ 0x80000000));
+  v16 = vmul_f32(v6, v10).u32[0];
+  v4.f32[0] = v14;
+  v10.i32[0] = cosf(COERCE_FLOAT(v12 ^ 0x80000000));
+  v17 = vmul_f32(v10, v6);
+  v5.f32[0] = v15;
+  *(_DWORD *)a3 = v17.i32[0];
+  *((_DWORD *)a3 + 3) = v16;
+  *((_DWORD *)a3 + 6) = 0;
+  v17.i32[0] = v23;
+  *((_DWORD *)a3 + 1) = vmul_f32(v5, v17).u32[0];
+  *((_DWORD *)a3 + 4) = vmul_f32(v4, v17).u32[0];
+  *((_DWORD *)a3 + 7) = 0;
+  *((_DWORD *)a3 + 2) = v18;
+  result = v19;
+  *((_DWORD *)a3 + 5) = v19;
+  *((_DWORD *)a3 + 8) = 1065353216;
+  return result;
+}
+
+
+297. __ZN11Reanimation26GetAttachmentOverlayMatrixEiRN4Sexy15SexyTransform2DE  (Address: 0x16460)
+伪c代码:
+int __fastcall Reanimation::GetAttachmentOverlayMatrix(Reanimation *this, int a2, Sexy::SexyTransform2D *a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  float32x2_t v5; // d2
+  float32x2_t v6; // d8
+  float32x2_t v7; // d10
+  float32x2_t v8; // d11
+  float32x2_t v9; // d12
+  float32x2_t v10; // d13
+  float32x2_t v11; // d14
+  float32x2_t v12; // d15
+  float32x2_t v14; // d0
+  unsigned __int32 v15; // s18
+  __int32 v16; // r6
+  float v17; // r8
+  float v18; // r11
+  float v19; // r10
+  float32x2_t v20; // d9
+  float32x2_t v21; // d0
+  float v28; // s8
+  float v29; // s4
+  float v30; // s5
+  float v31; // s6
+  float32x2_t v32; // d0
+  float v33; // s2
+  float32x2_t v35; // d8
+  float32x2_t v36; // d4
+  float32x2_t v37; // d2
+  float32x2_t v38; // d2
+  float32x2_t v39; // d3
+  float32x2_t v40; // d1
+  float32x2_t v41; // d0
+  float32x2_t v42; // d6
+  float32x2_t v43; // d5
+  float32x2_t v44; // d5
+  float32x2_t v45; // d7
+  float32x2_t v46; // d8
+  float32x2_t v47; // d10
+  float32x2_t v48; // d9
+  float v55[3]; // [sp+18h] [bp-150h] BYREF
+  unsigned __int32 v56; // [sp+24h] [bp-144h]
+  unsigned __int32 v57; // [sp+28h] [bp-140h]
+  unsigned __int32 v58; // [sp+2Ch] [bp-13Ch]
+  unsigned __int32 v59; // [sp+30h] [bp-138h]
+  unsigned __int32 v60; // [sp+34h] [bp-134h]
+  unsigned __int32 v61; // [sp+38h] [bp-130h]
+  unsigned int v62; // [sp+40h] [bp-128h] BYREF
+  float32_t v63; // [sp+44h] [bp-124h]
+  float32_t v64; // [sp+48h] [bp-120h]
+  float32_t v65; // [sp+4Ch] [bp-11Ch]
+  float32_t v66; // [sp+50h] [bp-118h]
+  float32_t v67; // [sp+54h] [bp-114h]
+  float32_t v68; // [sp+58h] [bp-110h]
+  float32_t v69; // [sp+5Ch] [bp-10Ch]
+  float32_t v70; // [sp+60h] [bp-108h]
+  float v71; // [sp+68h] [bp-100h] BYREF
+  unsigned __int32 v72; // [sp+6Ch] [bp-FCh]
+  float v73; // [sp+70h] [bp-F8h]
+  float32_t v74; // [sp+74h] [bp-F4h]
+  unsigned __int32 v75; // [sp+78h] [bp-F0h]
+  float v76; // [sp+7Ch] [bp-ECh]
+  float v77; // [sp+80h] [bp-E8h]
+  float v78; // [sp+84h] [bp-E4h]
+  float v79; // [sp+88h] [bp-E0h]
+  int v80; // [sp+90h] [bp-D8h] BYREF
+  int v81; // [sp+94h] [bp-D4h]
+  int v82; // [sp+98h] [bp-D0h]
+  int v83; // [sp+9Ch] [bp-CCh]
+  int v84; // [sp+A0h] [bp-C8h]
+  int v85; // [sp+A4h] [bp-C4h]
+  int v86; // [sp+A8h] [bp-C0h]
+  int v87; // [sp+ACh] [bp-BCh]
+  int v88; // [sp+B0h] [bp-B8h]
+  int v89; // [sp+B4h] [bp-B4h]
+  const char *v90; // [sp+B8h] [bp-B0h]
+  float v91; // [sp+C0h] [bp-A8h] BYREF
+  __int32 v92; // [sp+C4h] [bp-A4h]
+  __int32 v93; // [sp+C8h] [bp-A0h]
+  float v94; // [sp+CCh] [bp-9Ch]
+  __int32 v95; // [sp+D0h] [bp-98h]
+  __int32 v96; // [sp+D4h] [bp-94h]
+  float v97; // [sp+D8h] [bp-90h]
+  __int32 v98; // [sp+DCh] [bp-8Ch]
+  __int32 v99; // [sp+E0h] [bp-88h]
+  float v100; // [sp+E8h] [bp-80h] BYREF
+  float v101; // [sp+ECh] [bp-7Ch]
+  float v102; // [sp+F0h] [bp-78h]
+  unsigned __int32 v103; // [sp+F4h] [bp-74h]
+  unsigned __int32 v104; // [sp+F8h] [bp-70h]
+  unsigned __int32 v105; // [sp+FCh] [bp-6Ch]
+  unsigned __int32 v106; // [sp+100h] [bp-68h]
+  unsigned __int32 v107; // [sp+104h] [bp-64h]
+  unsigned __int32 v108; // [sp+108h] [bp-60h]
+
+  *(float *)&v80 = -10000.0;
+  *(float *)&v81 = -10000.0;
+  v82 = -971227136;
+  v83 = -971227136;
+  v84 = -971227136;
+  v85 = -971227136;
+  v86 = -971227136;
+  v87 = -971227136;
+  v88 = 0;
+  v89 = 0;
+  v90 = "";
+  Reanimation::GetCurrentTransform(this, a2, (ReanimatorTransform *)&v80);
+  Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)&v71);
+  v6.i32[0] = v84;
+  v5.i32[0] = 1016003125;
+  v3.i32[0] = v82;
+  v14 = vmul_f32(v3, v5);
+  v4.i32[0] = v83;
+  v15 = vmul_f32(v4, v5).u32[0];
+  v16 = v14.i32[0];
+  v17 = sinf(v14.f32[0]);
+  v18 = cosf(COERCE_FLOAT(v15 ^ 0x80000000));
+  v14.f32[0] = v17;
+  v19 = sinf(COERCE_FLOAT(v15 ^ 0x80000000));
+  v20 = vmul_f32(v6, v14);
+  v4.f32[0] = v18;
+  v14.i32[0] = cosf(COERCE_FLOAT(v16 ^ 0x80000000));
+  v21 = vmul_f32(v14, v6);
+  v5.f32[0] = v19;
+  v71 = v21.f32[0];
+  v21.i32[0] = v85;
+  v74 = v20.f32[0];
+  v77 = 0.0;
+  v72 = vmul_f32(v5, v21).u32[0];
+  v75 = vmul_f32(v4, v21).u32[0];
+  v78 = 0.0;
+  v73 = *(float *)&v80;
+  v76 = *(float *)&v81;
+  v79 = 1.0;
+  __asm { VMRS            R0, FPSCR }
+  _R0 = _R0 & 0xFFC8FFFF | 0x30000;
+  __asm { VMSR            FPSCR, R0 }
+  v28 = v71;
+  v29 = *((float *)this + 12);
+  v30 = *((float *)this + 13);
+  v31 = *((float *)this + 14);
+  v71 = (float)((float)(v71 * *((float *)this + 9)) + (float)(v20.f32[0] * *((float *)this + 10)))
+      + (float)(0.0 * *((float *)this + 11));
+  v72 = v9.u32[1];
+  v73 = v10.f32[0];
+  v32 = *(float32x2_t *)((char *)this + 60);
+  v33 = *((float *)this + 17);
+  v74 = (float)((float)(v28 * v29) + (float)(v20.f32[0] * v30)) + (float)(0.0 * v31);
+  v75 = v11.u32[1];
+  v76 = v12.f32[0];
+  v77 = (float)((float)(v28 * v32.f32[0]) + (float)(v20.f32[0] * v32.f32[1])) + (float)(0.0 * v33);
+  v78 = v9.f32[1];
+  v79 = v10.f32[0];
+  __asm { VMRS            R0, FPSCR }
+  _R0 &= 0xFFC8FFFF;
+  __asm { VMSR            FPSCR, R0 }
+  Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)&v62);
+  Reanimation::GetTrackBasePoseMatrix(this, a2, (Sexy::SexyTransform2D *)&v62);
+  Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)v55);
+  v8.f32[0] = v69;
+  v32.f32[0] = v64;
+  v9.f32[0] = v70;
+  v10.f32[0] = v68;
+  v35 = (float32x2_t)v62;
+  v20.f32[0] = v63;
+  v7.f32[0] = v65;
+  v11.f32[0] = v67;
+  v12.f32[0] = v66;
+  Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)&v100);
+  v36 = vmul_f32(v7, v9);
+  v37 = vsub_f32(v36, vmul_f32(v11, v10));
+  v36.f32[0] = v70;
+  v38 = vmul_f32(v20, v37);
+  v39 = vmul_f32(v35, vsub_f32(vmul_f32(v12, v9), vmul_f32(v11, v8)));
+  v40 = vsub_f32(v39, v38);
+  v39.f32[0] = v69;
+  v38.f32[0] = v67;
+  v41 = vadd_f32(v40, vmul_f32(v32, vsub_f32(vmul_f32(v7, v8), vmul_f32(v12, v10))));
+  v40.f32[0] = v66;
+  v41.f32[0] = 1.0 / v41.f32[0];
+  v42 = vmul_f32(v40, v36);
+  v43 = vsub_f32(v42, vmul_f32(v38, v39));
+  v42.f32[0] = v64;
+  v44 = vmul_f32(v43, v41);
+  v100 = v44.f32[0];
+  v44.f32[0] = v63;
+  v45 = vmul_f32(vsub_f32(vmul_f32(v44, v38), vmul_f32(v42, v40)), v41);
+  v46 = vmul_f32(vsub_f32(vmul_f32(v42, v39), vmul_f32(v44, v36)), v41);
+  v101 = v46.f32[0];
+  v46.f32[0] = v68;
+  v102 = v45.f32[0];
+  v45.f32[0] = v65;
+  v47 = vmul_f32(v38, v46);
+  v48 = vsub_f32(v47, vmul_f32(v45, v36));
+  v47.i32[0] = v62;
+  v103 = vmul_f32(v48, v41).u32[0];
+  v104 = vmul_f32(vsub_f32(vmul_f32(v47, v36), vmul_f32(v42, v46)), v41).u32[0];
+  v105 = vmul_f32(vsub_f32(vmul_f32(v42, v45), vmul_f32(v47, v38)), v41).u32[0];
+  v106 = vmul_f32(vsub_f32(vmul_f32(v45, v39), vmul_f32(v40, v46)), v41).u32[0];
+  v107 = vmul_f32(vsub_f32(vmul_f32(v44, v46), vmul_f32(v47, v39)), v41).u32[0];
+  v108 = vmul_f32(vsub_f32(vmul_f32(v47, v40), vmul_f32(v44, v45)), v41).u32[0];
+  v58 = v105;
+  v55[0] = v100;
+  v55[1] = v101;
+  v55[2] = v102;
+  v56 = v103;
+  v57 = v104;
+  v59 = v106;
+  v60 = v107;
+  v61 = v108;
+  Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)&v91);
+  __asm { VMRS            R0, FPSCR }
+  _R0 = _R0 & 0xFFC8FFFF | 0x30000;
+  __asm { VMSR            FPSCR, R0 }
+  v91 = (float)((float)(v55[0] * v71) + (float)(*(float *)&v56 * *(float *)&v72)) + (float)(*(float *)&v59 * v73);
+  v92 = v9.i32[1];
+  v93 = v10.i32[0];
+  v94 = (float)((float)(v55[0] * v74) + (float)(*(float *)&v56 * *(float *)&v75)) + (float)(*(float *)&v59 * v76);
+  v95 = v11.i32[1];
+  v96 = v12.i32[0];
+  v97 = (float)((float)(v55[0] * v77) + (float)(*(float *)&v56 * v78)) + (float)(*(float *)&v59 * v79);
+  v98 = v9.i32[1];
+  v99 = v10.i32[0];
+  __asm { VMRS            R0, FPSCR }
+  _R0 &= 0xFFC8FFFF;
+  __asm { VMSR            FPSCR, R0 }
+  return Sexy::SexyTransform2D::operator=(a3, &v91);
+}
+
+
+298. __ZN11Reanimation21AttachParticleToTrackEPKcP17TodParticleSystemff  (Address: 0x16838)
+伪c代码:
+int __fastcall Reanimation::AttachParticleToTrack(
+        Reanimation *this,
+        const char *a2,
+        TodParticleSystem *a3,
+        float a4,
+        float a5)
+{
+  _DWORD *v5; // r12
+  int v6; // r4
+  int i; // r0
+  int v11; // r8
+  int v13[2]; // [sp+0h] [bp-60h] BYREF
+  _BYTE v14[40]; // [sp+8h] [bp-58h] BYREF
+  float v15[12]; // [sp+30h] [bp-30h] BYREF
+
+  v5 = (_DWORD *)*((_DWORD *)this + 3);
+  v6 = 0;
+  for ( i = 0; v5[1] > i; ++i )
+  {
+    if ( *(const char **)(*v5 + 16 * i) == a2 )
+    {
+      v6 = i;
+      break;
+    }
+  }
+  v11 = *((_DWORD *)this + 22);
+  Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)v14);
+  Reanimation::GetTrackBasePoseMatrix(this, v6, (Sexy::SexyTransform2D *)v14);
+  v15[0] = a4;
+  v15[1] = a5;
+  Sexy::SexyMatrix3::operator*(v13, v14, v15);
+  return AttachParticle((int *)(v11 + 96 * v6 + 64), (int)a3, v13[0], v13[1]);
+}
+
+
+299. __ZN11Reanimation14GetTrackMatrixEiRN4Sexy15SexyTransform2DE  (Address: 0x168f8)
+伪c代码:
+int __fastcall Reanimation::GetTrackMatrix(Reanimation *this, int a2, Sexy::SexyTransform2D *a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  float32x2_t v5; // d2
+  float32x2_t v6; // d3
+  float32x2_t v7; // d8
+  float32x2_t v8; // d10
+  int v9; // s25
+  int v10; // s26
+  int v11; // s29
+  int v12; // s30
+  int v15; // r3
+  float32x2_t v17; // d8
+  Image *v18; // r8
+  ReanimAtlas *v19; // r0
+  int EncodedReanimAtlas; // r0
+  float32x2_t v22; // d0
+  float32x2_t v23; // d9
+  __int32 CelHeight; // r0
+  float32x2_t v25; // d0
+  float32x2_t v26; // d0
+  float32x2_t v27; // d0
+  float32x2_t v28; // d1
+  __int32 v29; // r10
+  float v30; // s18
+  float32x2_t v31; // d0
+  float32x2_t v32; // d1
+  float32x2_t v33; // d0
+  float v39; // s8
+  float v40; // s11
+  float v41; // s16
+  float v42; // s5
+  __int64 v43; // d0
+  float v47; // s8
+  float v48; // s11
+  float v49; // s16
+  float32x2_t v50; // d2
+  __int64 v51; // d0
+  int result; // r0
+  float32x2_t v54; // d1
+  float32x2_t v55; // [sp+0h] [bp-C0h]
+  int v56; // [sp+Ch] [bp-B4h]
+  float v57[4]; // [sp+10h] [bp-B0h] BYREF
+  float v58; // [sp+20h] [bp-A0h]
+  int v59; // [sp+24h] [bp-9Ch]
+  __int64 v60; // [sp+28h] [bp-98h]
+  int v61; // [sp+30h] [bp-90h]
+  float v62; // [sp+38h] [bp-88h] BYREF
+  int v63; // [sp+3Ch] [bp-84h]
+  int v64; // [sp+40h] [bp-80h]
+  int v65; // [sp+44h] [bp-7Ch]
+  int v66; // [sp+48h] [bp-78h]
+  int v67; // [sp+4Ch] [bp-74h]
+  float v68; // [sp+50h] [bp-70h]
+  int v69; // [sp+54h] [bp-6Ch]
+  Image *v70; // [sp+58h] [bp-68h]
+  int v71; // [sp+5Ch] [bp-64h]
+  const char *v72; // [sp+60h] [bp-60h]
+
+  v15 = *((_DWORD *)this + 22);
+  v62 = -10000.0;
+  v63 = -971227136;
+  v64 = -971227136;
+  v65 = -971227136;
+  v66 = -971227136;
+  v67 = -971227136;
+  v68 = -10000.0;
+  v69 = -971227136;
+  v70 = 0;
+  v71 = 0;
+  v72 = "";
+  v56 = v15;
+  Reanimation::GetCurrentTransform(this, a2, (ReanimatorTransform *)&v62);
+  v3.f32[0] = v68;
+  if ( v68 <= 0.0 )
+  {
+    v7.i32[0] = -0.5;
+    v17 = vadd_f32(v3, v7);
+  }
+  else
+  {
+    v4.i32[0] = 0.5;
+    v17 = vadd_f32(v3, v4);
+  }
+  v18 = v70;
+  v19 = *(ReanimAtlas **)(*((_DWORD *)this + 3) + 12);
+  _ZF = v19 == 0;
+  if ( v19 )
+    _ZF = v70 == 0;
+  if ( !_ZF )
+  {
+    EncodedReanimAtlas = ReanimAtlas::GetEncodedReanimAtlas(v19, v70);
+    if ( EncodedReanimAtlas )
+      v18 = *(Image **)(EncodedReanimAtlas + 16);
+  }
+  Sexy::SexyMatrix3::LoadIdentity(a3);
+  if ( v18 )
+  {
+    v3 = (float32x2_t)vcvt_s32_f32(v17);
+    if ( v3.i32[0] >= 0 )
+    {
+      v17.i32[0] = 0.5;
+      v3.i32[0] = Sexy::Image::GetCelWidth((Sexy::Image *)v18);
+      v22 = vcvt_f32_s32((int32x2_t)v3);
+      v23 = vmul_f32(v22, v17);
+      CelHeight = Sexy::Image::GetCelHeight((Sexy::Image *)v18);
+      v22.i32[0] = *((_DWORD *)a3 + 2);
+      v4.i32[0] = CelHeight;
+      v4 = vcvt_f32_s32((int32x2_t)v4);
+      *((_DWORD *)a3 + 2) = vadd_f32(v22, v23).u32[0];
+      v25 = vmul_f32(v4, v17);
+      v4.i32[0] = *((_DWORD *)a3 + 5);
+      v3 = vadd_f32(v4, v25);
+LABEL_15:
+      *((_DWORD *)a3 + 5) = v3.i32[0];
+      goto LABEL_16;
+    }
+  }
+  if ( v71 && *v72 )
+  {
+    v3.i32[0] = 0;
+    v4.i32[0] = *((_DWORD *)a3 + 2);
+    v26 = vadd_f32(v4, v3);
+    v5.i32[0] = *(_DWORD *)(v71 + 4);
+    v4 = vcvt_f32_s32((int32x2_t)v5);
+    *((_DWORD *)a3 + 2) = v26.i32[0];
+    v26.i32[0] = *((_DWORD *)a3 + 5);
+    v3 = vadd_f32(v26, v4);
+    goto LABEL_15;
+  }
+LABEL_16:
+  Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)v57);
+  v17.i32[0] = v66;
+  v5.i32[0] = 1016003125;
+  v3.i32[0] = v64;
+  v27 = vmul_f32(v3, v5);
+  v4.i32[0] = v65;
+  v28 = vmul_f32(v4, v5);
+  v29 = v27.i32[0];
+  v27.i32[0] = sinf(v27.f32[0]);
+  v30 = vmul_f32(v17, v27).f32[0];
+  v8.i32[0] = cosf(COERCE_FLOAT(v28.i32[0] ^ 0x80000000));
+  v28.i32[0] = sinf(COERCE_FLOAT(v28.i32[0] ^ 0x80000000));
+  v27.i32[0] = cosf(COERCE_FLOAT(v29 ^ 0x80000000));
+  v31 = vmul_f32(v27, v17);
+  v57[0] = v31.f32[0];
+  v31.i32[0] = v67;
+  v57[3] = v30;
+  v32 = vmul_f32(v28, v31);
+  v60 = 0;
+  v33 = vmul_f32(v8, v31);
+  v57[1] = v32.f32[0];
+  v58 = v33.f32[0];
+  v33.i32[0] = -0.5;
+  v57[2] = v62;
+  v59 = v63;
+  v61 = 1065353216;
+  v55 = v33;
+  __asm { VMRS            R0, FPSCR }
+  _R0 = _R0 & 0xFFC8FFFF | 0x30000;
+  __asm { VMSR            FPSCR, R0 }
+  v39 = *(float *)a3;
+  v40 = *((float *)a3 + 3);
+  v41 = *((float *)a3 + 6);
+  v42 = v58;
+  v6.i32[0] = v63;
+  *(float *)a3 = (float)((float)(*(float *)a3 * v57[0]) + (float)(v40 * v32.f32[0])) + (float)(v41 * v62);
+  *((_DWORD *)a3 + 1) = v9;
+  *((_DWORD *)a3 + 2) = v10;
+  v43 = v60;
+  v32.i32[0] = v61;
+  *((float *)a3 + 3) = (float)((float)(v39 * v30) + (float)(v40 * v42)) + (float)(v41 * v6.f32[0]);
+  *((_DWORD *)a3 + 4) = v11;
+  *((_DWORD *)a3 + 5) = v12;
+  *((float *)a3 + 6) = (float)((float)(v39 * *(float *)&v43) + (float)(v40 * *((float *)&v43 + 1)))
+                     + (float)(v41 * v32.f32[0]);
+  *((_DWORD *)a3 + 7) = v9;
+  *((_DWORD *)a3 + 8) = v10;
+  __asm { VMRS            R0, FPSCR }
+  _R0 &= 0xFFC8FFFF;
+  __asm { VMSR            FPSCR, R0 }
+  __asm { VMRS            R0, FPSCR }
+  _R0 = _R0 & 0xFFC8FFFF | 0x30000;
+  __asm { VMSR            FPSCR, R0 }
+  v47 = *(float *)a3;
+  v48 = *((float *)a3 + 3);
+  v49 = *((float *)a3 + 6);
+  v50 = *((float32x2_t *)this + 6);
+  v6.i32[0] = *((_DWORD *)this + 14);
+  *(float *)a3 = (float)((float)(*(float *)a3 * *((float *)this + 9)) + (float)(v48 * *((float *)this + 10)))
+               + (float)(v49 * *((float *)this + 11));
+  *((_DWORD *)a3 + 1) = v9;
+  *((_DWORD *)a3 + 2) = v10;
+  v51 = *(_QWORD *)((char *)this + 60);
+  v32.i32[0] = *((_DWORD *)this + 17);
+  *((float *)a3 + 3) = (float)((float)(v47 * v50.f32[0]) + (float)(v48 * v50.f32[1])) + (float)(v49 * v6.f32[0]);
+  *((_DWORD *)a3 + 4) = v11;
+  *((_DWORD *)a3 + 5) = v12;
+  *((float *)a3 + 6) = (float)((float)(v47 * *(float *)&v51) + (float)(v48 * *((float *)&v51 + 1)))
+                     + (float)(v49 * v32.f32[0]);
+  *((_DWORD *)a3 + 7) = v9;
+  *((_DWORD *)a3 + 8) = v10;
+  __asm { VMRS            R0, FPSCR }
+  _R0 &= 0xFFC8FFFF;
+  __asm { VMSR            FPSCR, R0 }
+  result = v56 + 96 * a2;
+  v6.i32[0] = *((_DWORD *)a3 + 2);
+  v32.i32[0] = *(_DWORD *)(result + 56);
+  v50.i32[0] = *(_DWORD *)(result + 60);
+  v54 = vadd_f32(v6, vadd_f32(v32, v55));
+  *((_DWORD *)a3 + 2) = v54.i32[0];
+  v54.i32[0] = *((_DWORD *)a3 + 5);
+  *((_DWORD *)a3 + 5) = vadd_f32(v54, vadd_f32(v50, v55)).u32[0];
+  return result;
+}
+
+
+300. __ZN11Reanimation9DrawTrackEPN4Sexy8GraphicsEii  (Address: 0x16c58)
+伪c代码:
+int __fastcall Reanimation::DrawTrack(Reanimation *this, Sexy::Graphics *a2, int a3, int a4)
+{
+  float32x2_t v4; // d0
+  float32x2_t v5; // d2
+  float32x2_t v6; // d3
+  float32x2_t v7; // d8
+  float32x2_t v8; // d10
+  unsigned int v9; // s25
+  float v10; // s26
+  int v11; // s29
+  float v12; // s30
+  int v13; // r5
+  float32x2_t v14; // d1
+  int32x2_t v15; // d0
+  __int32 v16; // r4
+  int v17; // r1
+  int v18; // r2
+  float v19; // r3
+  float32x2_t v20; // d0
+  float32x2_t v21; // d0
+  int v22; // r6
+  int v23; // r2
+  int v24; // r3
+  int v25; // r12
+  int v26; // r1
+  int v27; // r2
+  int v28; // r3
+  int v29; // r0
+  int v30; // r5
+  Sexy::Image *v31; // r5
+  __int32 CelWidth; // r8
+  __int32 CelHeight; // r5
+  float32x2_t v34; // d0
+  float32x2_t v35; // d0
+  _DWORD *v36; // r5
+  const char *v37; // r6
+  int (__fastcall *v38)(_DWORD *, _BYTE *); // r8
+  int v39; // r1
+  int v40; // r6
+  float32x2_t v41; // d0
+  float32x2_t v42; // d0
+  int v43; // r6
+  float v44; // r10
+  float32x2_t v45; // d0
+  float v46; // r11
+  float v47; // r0
+  float v48; // s18
+  float32x2_t v49; // d0
+  float32x2_t v50; // d1
+  float v57; // s8
+  float v58; // s11
+  float32x2_t v62; // d4
+  float v63; // s11
+  float32x2_t v64; // d2
+  float32x2_t v65; // d0
+  float32x2_t v67; // d1
+  float32x2_t v68; // d0
+  float32x2_t v69; // d0
+  Sexy::Image *v70; // r0
+  Sexy::Image *v71; // r6
+  __int32 i; // r5
+  int v73; // r8
+  int *v74; // r1
+  int *v75; // r2
+  int *v76; // r3
+  _DWORD *v77; // r4
+  const char *v78; // r8
+  int v79; // r5
+  int v80; // r1
+  int *Color; // r0
+  int v82; // r1
+  int v83; // r2
+  int v84; // r3
+  int v87; // [sp+24h] [bp-1CCh]
+  int v88; // [sp+24h] [bp-1CCh]
+  Sexy::Image *v89[2]; // [sp+28h] [bp-1C8h]
+  Sexy::Image *v90; // [sp+28h] [bp-1C8h]
+  _DWORD v93[4]; // [sp+38h] [bp-1B8h] BYREF
+  _DWORD v94[4]; // [sp+48h] [bp-1A8h] BYREF
+  float v95[4]; // [sp+58h] [bp-198h] BYREF
+  float32_t v96; // [sp+68h] [bp-188h]
+  float v97; // [sp+6Ch] [bp-184h]
+  int v98; // [sp+70h] [bp-180h]
+  int v99; // [sp+74h] [bp-17Ch]
+  int v100; // [sp+78h] [bp-178h]
+  unsigned int v101; // [sp+80h] [bp-170h] BYREF
+  unsigned int v102; // [sp+84h] [bp-16Ch]
+  float v103; // [sp+88h] [bp-168h]
+  float v104; // [sp+8Ch] [bp-164h]
+  int v105; // [sp+90h] [bp-160h]
+  float v106; // [sp+94h] [bp-15Ch]
+  float v107; // [sp+98h] [bp-158h]
+  unsigned int v108; // [sp+9Ch] [bp-154h]
+  float v109; // [sp+A0h] [bp-150h]
+  int v110; // [sp+A8h] [bp-148h] BYREF
+  int v111; // [sp+ACh] [bp-144h]
+  int v112; // [sp+B0h] [bp-140h]
+  int v113; // [sp+B4h] [bp-13Ch]
+  _DWORD v114[3]; // [sp+B8h] [bp-138h] BYREF
+  int v115; // [sp+C4h] [bp-12Ch]
+  _DWORD v116[3]; // [sp+C8h] [bp-128h] BYREF
+  int v117; // [sp+D4h] [bp-11Ch]
+  _DWORD v118[3]; // [sp+D8h] [bp-118h] BYREF
+  float v119; // [sp+E4h] [bp-10Ch]
+  float v120; // [sp+E8h] [bp-108h] BYREF
+  float v121; // [sp+ECh] [bp-104h]
+  int v122; // [sp+F0h] [bp-100h]
+  int v123; // [sp+F4h] [bp-FCh]
+  int v124; // [sp+F8h] [bp-F8h]
+  int v125; // [sp+FCh] [bp-F4h]
+  float v126; // [sp+100h] [bp-F0h]
+  int v127; // [sp+104h] [bp-ECh]
+  Sexy::Image *v128; // [sp+108h] [bp-E8h]
+  _DWORD *v129; // [sp+10Ch] [bp-E4h]
+  const char *v130; // [sp+110h] [bp-E0h]
+  _BYTE v131[8]; // [sp+118h] [bp-D8h] BYREF
+  _BYTE v132[8]; // [sp+120h] [bp-D0h] BYREF
+  _BYTE v133[8]; // [sp+128h] [bp-C8h] BYREF
+  _BYTE v134[8]; // [sp+130h] [bp-C0h] BYREF
+  _BYTE v135[8]; // [sp+138h] [bp-B8h] BYREF
+  _BYTE v136[8]; // [sp+140h] [bp-B0h] BYREF
+  _BYTE v137[8]; // [sp+148h] [bp-A8h] BYREF
+  _BYTE v138[8]; // [sp+150h] [bp-A0h] BYREF
+  _BYTE v139[8]; // [sp+158h] [bp-98h] BYREF
+
+  v87 = *((_DWORD *)this + 22);
+  v120 = -10000.0;
+  v121 = -10000.0;
+  v122 = -971227136;
+  v123 = -971227136;
+  v124 = -971227136;
+  v125 = -971227136;
+  v126 = -10000.0;
+  v127 = -971227136;
+  v128 = 0;
+  v129 = 0;
+  v130 = "";
+  Reanimation::GetCurrentTransform(this, a3, (ReanimatorTransform *)&v120);
+  v4.f32[0] = v126;
+  *(float32x2_t *)v89 = v4;
+  v13 = 0;
+  v14.i32[1] = v4.i32[1];
+  if ( v126 > 0.0 )
+    v4.i32[0] = 0.5;
+  else
+    v4.i32[0] = -0.5;
+  v15 = vcvt_s32_f32(vadd_f32(*(float32x2_t *)v89, v4));
+  v16 = v15.i32[0];
+  if ( v15.i32[0] < 0 )
+    return v13;
+  v88 = v87 + 96 * a3;
+  v17 = *(_DWORD *)(v88 + 80);
+  v18 = *(_DWORD *)(v88 + 84);
+  v19 = *(float *)(v88 + 88);
+  v118[0] = *(_DWORD *)(v88 + 76);
+  v118[1] = v17;
+  v118[2] = v18;
+  v119 = v19;
+  if ( !*(_BYTE *)(v88 + 94) )
+    ColorsMultiply((Sexy::Color *)v118, (Reanimation *)((char *)this + 72), (const Sexy::Color *)v118);
+  if ( *((_BYTE *)a2 + 100) )
+    ColorsMultiply((Sexy::Color *)v118, (const Sexy::Color *)v118, (Sexy::Graphics *)((char *)a2 + 76));
+  *(float *)v15.i32 = v119;
+  v13 = 0;
+  v14.i32[0] = v127;
+  v20 = vmul_f32(v14, vcvt_f32_s32(v15));
+  v14.i32[0] = v20.f32[0] > 0.0 ? 0.5 : -0.5;
+  v21 = (float32x2_t)vcvt_s32_f32(vadd_f32(v20, v14));
+  v22 = v21.i32[0];
+  if ( v21.i32[0] < 1 )
+    return v13;
+  v13 = 0;
+  if ( v21.i32[0] >= 255 )
+    v22 = 255;
+  if ( v22 < 1 )
+    return v13;
+  LODWORD(v119) = v22;
+  Sexy::Color::Color((Sexy::Color *)v116);
+  if ( *((_BYTE *)this + 124) )
+  {
+    v23 = *((_DWORD *)this + 28);
+    v24 = *((_DWORD *)this + 29);
+    v25 = *((_DWORD *)this + 30);
+    v116[0] = *((_DWORD *)this + 27);
+    v116[1] = v23;
+    v116[2] = v24;
+    v117 = v25;
+    v117 = ColorComponentMultiply(*((_DWORD *)this + 30), v22);
+  }
+  Sexy::Color::Color((Sexy::Color *)v114);
+  if ( *((_BYTE *)this + 144) )
+  {
+    v26 = *((_DWORD *)this + 33);
+    v27 = *((_DWORD *)this + 34);
+    v28 = *((_DWORD *)this + 35);
+    v114[0] = *((_DWORD *)this + 32);
+    v114[1] = v26;
+    v114[2] = v27;
+    v115 = v28;
+    v115 = ColorComponentMultiply(*((_DWORD *)this + 35), v22);
+  }
+  v110 = *((_DWORD *)a2 + 8);
+  v111 = *((_DWORD *)a2 + 9);
+  v112 = *((_DWORD *)a2 + 10);
+  v113 = *((_DWORD *)a2 + 11);
+  if ( *(_BYTE *)(v88 + 92) )
+  {
+    v29 = *(_DWORD *)(gLawnApp + 112);
+    v30 = *(_DWORD *)(gLawnApp + 108);
+    v110 = 0;
+    v111 = 0;
+    v112 = v30;
+    v113 = v29;
+  }
+  v31 = v128;
+  v90 = v128;
+  Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)&v101);
+  if ( v31 )
+  {
+    CelWidth = Sexy::Image::GetCelWidth(v90);
+    CelHeight = Sexy::Image::GetCelHeight(v90);
+    Sexy::SexyMatrix3::LoadIdentity((Sexy::SexyMatrix3 *)&v101);
+    v14.i32[0] = 0.5;
+    v6.f32[0] = v103;
+    v21.i32[0] = CelWidth;
+    v5.i32[0] = CelHeight;
+    v5 = vcvt_f32_s32((int32x2_t)v5);
+    v34 = vmul_f32(vcvt_f32_s32((int32x2_t)v21), v14);
+    v14 = vmul_f32(v5, v14);
+    v35 = vadd_f32(v6, v34);
+    v103 = v35.f32[0];
+    v35.f32[0] = v106;
+    v21 = vadd_f32(v35, v14);
+  }
+  else
+  {
+    v36 = v129;
+    if ( !v129 || (v37 = v130, !*v130) )
+    {
+      v13 = 0;
+      if ( *(_DWORD *)(**((_DWORD **)this + 3) + 16 * a3) != ReanimTrackId_fullscreen )
+        return v13;
+      v43 = 1;
+      goto LABEL_30;
+    }
+    Sexy::SexyMatrix3::LoadIdentity((Sexy::SexyMatrix3 *)&v101);
+    v38 = *(int (__fastcall **)(_DWORD *, _BYTE *))(*v36 + 36);
+    std::allocator<char>::allocator(v133, v39);
+    std::string::string(v132, v37, v133);
+    Sexy::StringToWString((Sexy *)v131, (const std::string *)v132);
+    v40 = v38(v36, v131);
+    std::wstring::~wstring(v131);
+    std::string::~string((std::string *)v132);
+    std::allocator<char>::~allocator(v133);
+    v21.i32[0] = 0.5;
+    v5.i32[0] = v36[1];
+    v14.i32[0] = -v40;
+    v14 = vcvt_f32_s32((int32x2_t)v14);
+    v5 = vcvt_f32_s32((int32x2_t)v5);
+    v41 = vmul_f32(v14, v21);
+    v14.f32[0] = v103;
+    v42 = vadd_f32(v14, v41);
+    v103 = v42.f32[0];
+    v42.f32[0] = v106;
+    v21 = vadd_f32(v42, v5);
+  }
+  v106 = v21.f32[0];
+  v43 = 0;
+LABEL_30:
+  Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)v95);
+  v5.i32[0] = 1016003125;
+  v21.i32[0] = v122;
+  v14.i32[0] = v123;
+  LODWORD(v44) = vmul_f32(v21, v5).u32[0];
+  v45 = vmul_f32(v14, v5);
+  v46 = v45.f32[0];
+  v47 = sinf(v44);
+  v7.i32[0] = v124;
+  v45.f32[0] = v47;
+  LODWORD(v46) ^= 0x80000000;
+  v48 = vmul_f32(v7, v45).f32[0];
+  v8.i32[0] = cosf(v46);
+  v14.i32[0] = sinf(v46);
+  v45.i32[0] = cosf(COERCE_FLOAT(LODWORD(v44) ^ 0x80000000));
+  v49 = vmul_f32(v45, v7);
+  v95[0] = v49.f32[0];
+  v95[3] = v48;
+  v98 = 0;
+  v49.i32[0] = v125;
+  v50 = vmul_f32(v14, v49);
+  v95[1] = v50.f32[0];
+  v96 = vmul_f32(v8, v49).f32[0];
+  v99 = 0;
+  v95[2] = v120;
+  v97 = v121;
+  v100 = 1065353216;
+  __asm { VMRS            R0, FPSCR }
+  _R0 = _R0 & 0xFFC8FFFF | 0x30000;
+  __asm { VMSR            FPSCR, R0 }
+  v57 = *(float *)&v101;
+  v58 = v104;
+  *(float *)&v101 = (float)((float)(*(float *)&v101 * v95[0]) + (float)(v104 * v50.f32[0])) + (float)(v107 * v120);
+  v102 = v9;
+  v103 = v10;
+  v104 = (float)((float)(v57 * v48) + (float)(v104 * v96)) + (float)(v107 * v121);
+  v105 = v11;
+  v106 = v12;
+  v107 = (float)((float)(v57 * 0.0) + (float)(v58 * 0.0)) + (float)(v107 * 1.0);
+  v108 = v9;
+  v109 = v10;
+  __asm { VMRS            R0, FPSCR }
+  _R0 &= 0xFFC8FFFF;
+  __asm { VMSR            FPSCR, R0 }
+  __asm { VMRS            R0, FPSCR }
+  _R0 = _R0 & 0xFFC8FFFF | 0x30000;
+  __asm { VMSR            FPSCR, R0 }
+  v62 = (float32x2_t)__PAIR64__(v9, v101);
+  v63 = v104;
+  v64 = *((float32x2_t *)this + 6);
+  v6.i32[0] = *((_DWORD *)this + 14);
+  *(float *)&v101 = (float)((float)(*(float *)&v101 * *((float *)this + 9)) + (float)(v104 * *((float *)this + 10)))
+                  + (float)(v107 * *((float *)this + 11));
+  v102 = v9;
+  v103 = v10;
+  v65 = *(float32x2_t *)((char *)this + 60);
+  v50.i32[0] = *((_DWORD *)this + 17);
+  v104 = (float)((float)(v62.f32[0] * v64.f32[0]) + (float)(v104 * v64.f32[1])) + (float)(v107 * v6.f32[0]);
+  v105 = v11;
+  v106 = v12;
+  v107 = (float)((float)(v62.f32[0] * v65.f32[0]) + (float)(v63 * v65.f32[1])) + (float)(v107 * v50.f32[0]);
+  v108 = v9;
+  v109 = v10;
+  __asm { VMRS            R0, FPSCR }
+  _R0 &= 0xFFC8FFFF;
+  __asm { VMSR            FPSCR, R0 }
+  v62.f32[0] = v10;
+  v65.i32[0] = *(_DWORD *)(v88 + 56);
+  v64.i32[0] = *((_DWORD *)a2 + 2);
+  v50.i32[0] = *(_DWORD *)(v88 + 60);
+  v6.i32[0] = *((_DWORD *)a2 + 3);
+  v67 = vadd_f32(v6, v50);
+  v68 = vadd_f32(v62, vadd_f32(v64, v65));
+  v103 = v68.f32[0];
+  v68.f32[0] = v12;
+  v69 = vadd_f32(v68, v67);
+  v106 = v69.f32[0];
+  if ( v90 )
+  {
+    v70 = *(Sexy::Image **)(v88 + 68);
+    if ( !v70 )
+      v70 = v90;
+    if ( *((_DWORD *)this + 38) != -1 )
+      FilterEffectGetImage();
+    v71 = v70;
+    for ( i = *((_DWORD *)v70 + 8); i <= v16; v16 -= i )
+      ;
+    v73 = Sexy::Image::GetCelWidth(v70);
+    v94[0] = v73 * v16;
+    v94[1] = 0;
+    v94[2] = v73;
+    v94[3] = Sexy::Image::GetCelHeight(v71);
+    if ( *((_BYTE *)this + 124) )
+    {
+      v74 = &dword_5A5170;
+      v75 = &dword_5A5174;
+      while ( 1 )
+      {
+        v76 = (int *)*v75;
+        if ( !*v75 )
+          break;
+        if ( v76[4] >= (unsigned int)v71 )
+        {
+          v74 = (int *)*v75;
+          v75 = v76 + 2;
+        }
+        else
+        {
+          v75 = v76 + 3;
+        }
+      }
+      if ( v74 != &dword_5A5170 && (unsigned int)v71 >= v74[4] && v74[5] )
+      {
+        (*(void (__fastcall **)(_DWORD))(**((_DWORD **)a2 + 27) + 68))(*((_DWORD *)a2 + 27));
+        return 1;
+      }
+    }
+    (*(void (__fastcall **)(_DWORD, Sexy::Image *, _DWORD, _DWORD, unsigned int *, int *, _DWORD *, _DWORD, _DWORD *, _DWORD))(**((_DWORD **)a2 + 27) + 68))(
+      *((_DWORD *)a2 + 27),
+      v71,
+      0,
+      0,
+      &v101,
+      &v110,
+      v118,
+      *((_DWORD *)a2 + 24),
+      v94,
+      *((unsigned __int8 *)a2 + 103));
+    v13 = 1;
+    if ( *((_BYTE *)this + 124) )
+    {
+      v13 = 1;
+      (*(void (__fastcall **)(_DWORD, Sexy::Image *, _DWORD, _DWORD, unsigned int *, int *, _DWORD *, int, _DWORD *, _DWORD))(**((_DWORD **)a2 + 27) + 68))(
+        *((_DWORD *)a2 + 27),
+        v71,
+        0,
+        0,
+        &v101,
+        &v110,
+        v116,
+        1,
+        v94,
+        *((unsigned __int8 *)a2 + 103));
+    }
+  }
+  else
+  {
+    v77 = v129;
+    if ( v129 && (v78 = v130, *v130) )
+    {
+      std::allocator<char>::allocator(v136, (char *)this + 72);
+      std::string::string(v135, v78, v136);
+      Sexy::StringToWString((Sexy *)v134, (const std::string *)v135);
+      TodDrawStringMatrix(a2, v77, &v101, v134, v118);
+      std::wstring::~wstring(v134);
+      std::string::~string((std::string *)v135);
+      v13 = 1;
+      std::allocator<char>::~allocator(v136);
+      if ( *((_BYTE *)this + 124) )
+      {
+        v79 = *((_DWORD *)a2 + 24);
+        Sexy::Graphics::SetDrawMode(a2, 1);
+        std::allocator<char>::allocator(v139, v80);
+        std::string::string(v138, v78, v139);
+        Sexy::StringToWString((Sexy *)v137, (const std::string *)v138);
+        TodDrawStringMatrix(a2, v77, &v101, v137, v116);
+        std::wstring::~wstring(v137);
+        std::string::~string((std::string *)v138);
+        std::allocator<char>::~allocator(v139);
+        Sexy::Graphics::SetDrawMode(a2, v79);
+        return 1;
+      }
+    }
+    else
+    {
+      v13 = 1;
+      if ( v43 )
+      {
+        Color = (int *)Sexy::Graphics::GetColor(a2);
+        v82 = *Color;
+        v83 = Color[1];
+        v84 = Color[2];
+        v93[3] = Color[3];
+        v93[0] = v82;
+        v93[1] = v83;
+        v93[2] = v84;
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v118);
+        v69.i32[0] = *((_DWORD *)a2 + 2);
+        v67.i32[0] = *((_DWORD *)a2 + 3);
+        Sexy::Graphics::FillRect(
+          a2,
+          vcvt_s32_f32(vneg_f32(v69)).i32[0],
+          vcvt_s32_f32(vneg_f32(v67)).i32[0],
+          *(_DWORD *)(Sexy::gSexyAppBase + 108),
+          *(_DWORD *)(Sexy::gSexyAppBase + 112));
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v93);
+        return 1;
+      }
+    }
+  }
+  return v13;
+}
+
+
+301. __ZN11Reanimation15DrawRenderGroupEPN4Sexy8GraphicsEi  (Address: 0x1784c)
+伪c代码:
+int __fastcall Reanimation::DrawRenderGroup(Reanimation *this, Sexy::Graphics *a2, int a3, int a4)
+{
+  int result; // r0
+  int v8; // r8
+  int v9; // r10
+  int v10; // r11
+  int v11; // r0
+
+  result = *((unsigned __int8 *)this + 20);
+  if ( !result )
+  {
+    result = *(_DWORD *)(*((_DWORD *)this + 3) + 4);
+    if ( result >= 1 )
+    {
+      v8 = 0;
+      v9 = 72;
+      do
+      {
+        v10 = *((_DWORD *)this + 22);
+        if ( *(_DWORD *)(v10 + v9) == a3 )
+        {
+          v11 = Reanimation::DrawTrack(this, a2, v8, a4);
+          if ( *(_DWORD *)(v10 + v9 - 8) )
+            AttachmentDraw(*(int **)(v10 + v9 - 8), a2, v11 == 0, 0);
+        }
+        ++v8;
+        v9 += 96;
+        result = *(_DWORD *)(*((_DWORD *)this + 3) + 4);
+      }
+      while ( result > v8 );
+    }
+  }
+  return result;
+}
+
+
+302. __ZN11Reanimation4DrawEPN4Sexy8GraphicsE  (Address: 0x178f8)
+伪c代码:
+int __fastcall Reanimation::Draw(Reanimation *this, Sexy::Graphics *a2, int a3, int a4)
+{
+  int result; // r0
+  int v7; // r6
+  int v8; // r8
+  int v9; // r10
+  int v10; // r0
+
+  result = *((unsigned __int8 *)this + 20);
+  if ( !result )
+  {
+    result = *(_DWORD *)(*((_DWORD *)this + 3) + 4);
+    if ( result >= 1 )
+    {
+      v7 = 0;
+      v8 = 72;
+      do
+      {
+        v9 = *((_DWORD *)this + 22);
+        if ( !*(_DWORD *)(v9 + v8) )
+        {
+          v10 = Reanimation::DrawTrack(this, a2, v7, a4);
+          if ( *(_DWORD *)(v9 + v8 - 8) )
+            AttachmentDraw(*(int **)(v9 + v8 - 8), a2, v10 == 0, 0);
+        }
+        ++v7;
+        v8 += 96;
+        result = *(_DWORD *)(*((_DWORD *)this + 3) + 4);
+      }
+      while ( result > v7 );
+    }
+  }
+  return result;
+}
+
+
+303. __ZN11Reanimation6UpdateEi  (Address: 0x179a0)
+伪c代码:
+int __fastcall Reanimation::Update(int this, int a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d8
+  __int32 v6; // r1
+  int32x2_t v7; // d2
+  float32x2_t v8; // d1
+  float32x2_t v9; // d2
+  float32x2_t v10; // d1
+  unsigned int v11; // r0
+  int v12; // r0
+  int v13; // r0
+  Reanimation *v14; // r1
+  int v15; // r0
+  int v16; // r5
+  int v17; // r4
+  int v18; // r6
+  int v19; // r8
+  int *v20; // r10
+  int v21; // r11
+  float v22; // s0
+  int *v23; // r6
+  int v24; // t1
+  Reanimation *v26; // [sp+4h] [bp-4Ch]
+  _BYTE v27[72]; // [sp+8h] [bp-48h] BYREF
+
+  v6 = *(_DWORD *)(this + 28);
+  v26 = (Reanimation *)this;
+  if ( !v6 )
+    return this;
+  this = *(unsigned __int8 *)(this + 20);
+  if ( this )
+    return this;
+  v5.i32[0] = *((_DWORD *)v26 + 1);
+  *((_DWORD *)v26 + 37) = v5.i32[0];
+  if ( *(_BYTE *)(Sexy::gSexyAppBase + 2109) )
+  {
+    v4.i32[0] = (*(int (__fastcall **)(int, int))(*(_DWORD *)Sexy::gSexyAppBase + 528))(Sexy::gSexyAppBase, 1);
+    v2.i32[0] = *((_DWORD *)v26 + 2);
+    v3.i32[0] = *((_DWORD *)v26 + 7);
+    v7 = (int32x2_t)vmul_f32(v4, v2);
+    v8 = vcvt_f32_s32((int32x2_t)v3);
+    v8.f32[0] = *(float *)v7.i32 / v8.f32[0];
+  }
+  else
+  {
+    v4.i32[0] = v6;
+    v3.i32[0] = 1008981770;
+    v7 = (int32x2_t)vcvt_f32_s32((int32x2_t)v4);
+    v2.i32[0] = *((_DWORD *)v26 + 2);
+    v8 = vmul_f32(v2, v3);
+    v8.f32[0] = v8.f32[0] / *(float *)v7.i32;
+  }
+  v7.i32[0] = a2;
+  v9 = vcvt_f32_s32(v7);
+  v10 = vadd_f32(v5, vmul_f32(v8, v9));
+  *((_DWORD *)v26 + 1) = v10.i32[0];
+  v11 = *((_DWORD *)v26 + 4);
+  if ( v2.f32[0] <= 0.0 )
+  {
+    if ( v11 >= 2 )
+    {
+      switch ( v11 )
+      {
+        case 2u:
+        case 4u:
+          if ( v10.f32[0] < 0.0 )
+          {
+            v13 = 0;
+LABEL_15:
+            *((_DWORD *)v26 + 1) = v13;
+            *((_DWORD *)v26 + 23) = 1;
+            *((_BYTE *)v26 + 20) = 1;
+          }
+          break;
+        case 3u:
+        case 5u:
+          if ( v10.f32[0] < 0.0 )
+          {
+            v14 = v26;
+            *((_DWORD *)v26 + 23) = 1;
+            v15 = 0;
+LABEL_28:
+            *((_DWORD *)v14 + 1) = v15;
+          }
+          break;
+        default:
+          goto LABEL_29;
+      }
+      goto LABEL_29;
+    }
+    if ( v10.f32[0] < 0.0 )
+    {
+      v2.i32[0] = 1.0;
+      v12 = *((_DWORD *)v26 + 23);
+      do
+      {
+        v10 = vadd_f32(v10, v2);
+        ++v12;
+      }
+      while ( v10.f32[0] < 0.0 );
+      goto LABEL_11;
+    }
+  }
+  else
+  {
+    if ( v11 >= 2 )
+    {
+      switch ( v11 )
+      {
+        case 2u:
+        case 4u:
+          if ( v10.f32[0] >= 1.0 )
+          {
+            v13 = 1065353216;
+            goto LABEL_15;
+          }
+          break;
+        case 3u:
+        case 5u:
+          if ( v10.f32[0] >= 1.0 )
+          {
+            v14 = v26;
+            *((_DWORD *)v26 + 23) = 1;
+            v15 = 1065353216;
+            goto LABEL_28;
+          }
+          break;
+        default:
+          goto LABEL_29;
+      }
+      goto LABEL_29;
+    }
+    if ( v10.f32[0] >= 1.0 )
+    {
+      v9.i32[0] = -1.0;
+      v12 = *((_DWORD *)v26 + 23);
+      do
+      {
+        v10 = vadd_f32(v10, v9);
+        ++v12;
+      }
+      while ( v10.f32[0] >= 1.0 );
+LABEL_11:
+      *((_DWORD *)v26 + 1) = v10.i32[0];
+      *((_DWORD *)v26 + 23) = v12;
+    }
+  }
+LABEL_29:
+  this = (int)v26;
+  if ( *(int *)(*((_DWORD *)v26 + 3) + 4) >= 1 )
+  {
+    v16 = 0;
+    v17 = 64;
+    do
+    {
+      v18 = *((_DWORD *)v26 + 22);
+      v19 = v18 + v17;
+      v20 = (int *)(v18 + v17 - 64);
+      if ( *v20 >= 1 )
+      {
+        v21 = *v20;
+        *v20 = v21 - a2 - LawnApp::GetAdaptiveFrames((LawnApp *)Sexy::gSexyAppBase, 1);
+      }
+      v22 = *(float *)(v19 - 12);
+      if ( v22 != 0.0 )
+      {
+        *(_DWORD *)(v19 - 8) = RandRangeFloat(COERCE_FLOAT(LODWORD(v22) ^ 0x80000000), *(float *)(v19 - 12));
+        *(_DWORD *)(v19 - 4) = RandRangeFloat(COERCE_FLOAT(*(_DWORD *)(v19 - 12) ^ 0x80000000), *(float *)(v19 - 12));
+      }
+      v24 = *(_DWORD *)(v18 + v17);
+      v23 = (int *)(v18 + v17);
+      if ( v24 )
+      {
+        Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)v27);
+        Reanimation::GetAttachmentOverlayMatrix(v26, v16, (Sexy::SexyTransform2D *)v27);
+        AttachmentUpdateAndSetMatrix(v23, (const Sexy::SexyTransform2D *)v27, a2);
+      }
+      ++v16;
+      v17 += 96;
+      this = *(_DWORD *)(*((_DWORD *)v26 + 3) + 4);
+    }
+    while ( this > v16 );
+  }
+  return this;
+}
+
+
+310. __ZN11Reanimation25ReanimationInitializeTypeEff15ReanimationType  (Address: 0x18668)
+伪c代码:
+int __fastcall Reanimation::ReanimationInitializeType(int *a1, int a2, int a3, int a4)
+{
+  ReanimatorEnsureDefinitionLoaded(a4, 0);
+  *a1 = a4;
+  return Reanimation::ReanimationInitialize((int)a1, a2, a3, (_DWORD *)(gReanimatorDefArray + 16 * a4));
+}
+

@@ -1,0 +1,2895 @@
+
+1531. __ZN6TodLib9DataArrayI10ProjectileE16DataArrayDisposeEv  (Address: 0x97bd4)
+伪c代码:
+_DWORD *__fastcall TodLib::DataArray<Projectile>::DataArrayDispose(int a1)
+{
+  _DWORD *result; // r0
+  int v3; // r1
+  _DWORD *v4; // r6
+  int v5; // r8
+  int v6; // r0
+
+  result = *(_DWORD **)a1;
+  if ( result )
+  {
+    v3 = *(_DWORD *)(a1 + 4);
+    if ( v3 > 0 )
+    {
+      v4 = result;
+      do
+      {
+        if ( v4[1] >= 0x10000u )
+        {
+          v5 = *(_DWORD *)(*v4 + 156);
+          Projectile::~Projectile(*(Projectile **)v5);
+          free(*(void **)v5);
+          *(_DWORD *)v5 = 0;
+          v6 = *(_DWORD *)(a1 + 12);
+          *(_DWORD *)(a1 + 12) = (unsigned __int16)*(_DWORD *)(v5 + 4);
+          *(_DWORD *)(v5 + 4) = v6;
+          --*(_DWORD *)(a1 + 16);
+          result = *(_DWORD **)a1;
+          v3 = *(_DWORD *)(a1 + 4);
+        }
+        v4 += 2;
+      }
+      while ( &result[2 * v3] > v4 );
+      *(_DWORD *)(a1 + 4) = 0;
+      *(_DWORD *)(a1 + 12) = 0;
+      if ( !result )
+        goto LABEL_10;
+    }
+    else
+    {
+      *(_DWORD *)(a1 + 4) = 0;
+      *(_DWORD *)(a1 + 12) = 0;
+    }
+    operator delete[](result);
+LABEL_10:
+    result = 0;
+    *(_DWORD *)(a1 + 24) = 0;
+    *(_DWORD *)a1 = 0;
+    *(_DWORD *)(a1 + 4) = 0;
+    *(_DWORD *)(a1 + 8) = 0;
+    *(_DWORD *)(a1 + 12) = 0;
+    *(_DWORD *)(a1 + 16) = 0;
+  }
+  return result;
+}
+
+
+3090. __ZN10Projectile17GetProjectileRectEv  (Address: 0x14ef48)
+伪c代码:
+_DWORD *__fastcall Projectile::GetProjectileRect(_DWORD *this, _DWORD *a2)
+{
+  int v2; // r2
+  int v3; // r2
+  int v4; // r3
+  int v5; // r12
+  int v6; // r1
+  int v7; // r3
+  int v8; // kr04_4
+  __int64 v9; // r2
+  int v10; // r1
+  int v11; // r2
+  int v12; // r3
+  int v13; // r12
+  int v14; // r1
+  int v15; // r3
+  int v16; // r12
+  int v17; // r2
+  int v18; // r1
+  int v19; // r12
+
+  v2 = a2[26];
+  switch ( v2 )
+  {
+    case 0:
+    case 1:
+    case 13:
+    case 14:
+      v3 = a2[2];
+      v4 = a2[3];
+      v5 = a2[4];
+      v6 = a2[5];
+      *this = v3 - 15;
+      this[1] = v4;
+      this[2] = v5 + 15;
+      this[3] = v6;
+      break;
+    case 3:
+    case 5:
+      v9 = *((_QWORD *)a2 + 1);
+      v10 = a2[5];
+      *this = v9 + 20;
+      this[1] = HIDWORD(v9);
+      this[2] = 60;
+      this[3] = v10;
+      break;
+    case 6:
+    case 15:
+    case 16:
+      v11 = a2[2];
+      v12 = a2[3];
+      v13 = a2[4];
+      v14 = a2[5];
+      *this = v11;
+      this[1] = v12;
+      this[2] = v13 - 10;
+      this[3] = v14;
+      break;
+    case 11:
+      v7 = a2[3];
+      v8 = a2[5];
+      *this = a2[2] + a2[4] / 2 - 115;
+      this[1] = v7 + v8 / 2 - 115;
+      this[2] = 230;
+      this[3] = 230;
+      break;
+    default:
+      v15 = a2[2];
+      if ( v2 == 8 )
+      {
+        v16 = a2[4];
+        v15 -= 25;
+        v17 = a2[3];
+        v18 = a2[5];
+        v19 = v16 + 25;
+      }
+      else
+      {
+        v17 = a2[3];
+        v19 = a2[4];
+        v18 = a2[5];
+      }
+      *this = v15;
+      this[1] = v17;
+      this[2] = v19;
+      this[3] = v18;
+      break;
+  }
+  return this;
+}
+
+
+3117. __ZN10Projectile30FindCollisionCursedTargetPlantEv  (Address: 0x14f424)
+伪c代码:
+_DWORD *__fastcall Projectile::FindCollisionCursedTargetPlant(Projectile *this)
+{
+  int v1; // r1
+  int v3; // r0
+  int v4; // r2
+  int v5; // r3
+  int v6; // r1
+  int v7; // r0
+  int v8; // r3
+  int v9; // r0
+  int v10; // r2
+  int v11; // r2
+  int v12; // r0
+  int v13; // r1
+  int v14; // r2
+  int v15; // r3
+  int v16; // r1
+  int v17; // r2
+  int v19[5]; // [sp+0h] [bp-38h] BYREF
+  _DWORD *v20; // [sp+14h] [bp-24h] BYREF
+  int v21; // [sp+18h] [bp-20h] BYREF
+  int v22; // [sp+1Ch] [bp-1Ch]
+  int v23; // [sp+20h] [bp-18h]
+  int v24; // [sp+24h] [bp-14h]
+
+  v1 = *((_DWORD *)this + 26);
+  switch ( v1 )
+  {
+    case 0:
+    case 1:
+    case 13:
+    case 14:
+      v3 = *((_DWORD *)this + 3);
+      v4 = *((_DWORD *)this + 4);
+      v5 = *((_DWORD *)this + 5);
+      v21 = *((_DWORD *)this + 2) - 15;
+      v6 = v4 + 15;
+      goto LABEL_6;
+    case 3:
+    case 5:
+      v9 = *((_DWORD *)this + 3);
+      v10 = *((_DWORD *)this + 5);
+      v21 = *((_DWORD *)this + 2) + 20;
+      v22 = v9;
+      v23 = 60;
+      v24 = v10;
+      break;
+    case 6:
+    case 15:
+    case 16:
+      v3 = *((_DWORD *)this + 3);
+      v11 = *((_DWORD *)this + 4);
+      v5 = *((_DWORD *)this + 5);
+      v21 = *((_DWORD *)this + 2);
+      v6 = v11 - 10;
+LABEL_6:
+      v22 = v3;
+      v23 = v6;
+      v24 = v5;
+      break;
+    case 11:
+      v7 = *((_DWORD *)this + 3);
+      v8 = *((_DWORD *)this + 5);
+      v21 = *((_DWORD *)this + 2) + *((_DWORD *)this + 4) / 2 - 115;
+      v22 = v7 + v8 / 2 - 115;
+      v23 = 230;
+      v24 = 230;
+      break;
+    default:
+      v12 = *((_DWORD *)this + 2);
+      if ( v1 == 8 )
+      {
+        v13 = *((_DWORD *)this + 3);
+        v14 = *((_DWORD *)this + 4);
+        v15 = *((_DWORD *)this + 5);
+        v21 = v12 - 25;
+        v22 = v13;
+        v23 = v14 + 25;
+      }
+      else
+      {
+        v16 = *((_DWORD *)this + 3);
+        v17 = *((_DWORD *)this + 4);
+        v15 = *((_DWORD *)this + 5);
+        v21 = *((_DWORD *)this + 2);
+        v22 = v16;
+        v23 = v17;
+      }
+      v24 = v15;
+      break;
+  }
+  v20 = 0;
+  while ( Board::IteratePlants(*((_DWORD *)this + 1), (int)&v20) )
+  {
+    if ( *((_DWORD *)this + 7) == v20[7] )
+    {
+      if ( *((_BYTE *)v20 + 348) )
+      {
+        Plant::GetPlantRect(v19, v20);
+        if ( GetRectOverlap(&v21, v19) >= 9 )
+          return v20;
+      }
+    }
+  }
+  return 0;
+}
+
+
+3118. __ZN10Projectile17ConvertToFireballEi  (Address: 0x14f5fc)
+伪c代码:
+int *__fastcall Projectile::ConvertToFireball(int *this, int a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d8
+  float32x2_t v4; // d9
+  int *v5; // r4
+  int *v6; // r0
+  float v7; // r1
+  int v8; // r6
+  float32x2_t v9; // d0
+  float v10; // r0
+  float v11; // r8
+  float v12; // r1
+  float v13; // r0
+
+  if ( this[33] != a2 )
+  {
+    v5 = this;
+    this[26] = 6;
+    v3.i32[0] = -25.0;
+    this[33] = a2;
+    LawnApp::PlayFoley(*this, 38);
+    v4.i32[0] = -25.0;
+    v6 = LawnApp::AddReanimation(*v5, 0, 0, 0, 92, 1);
+    v7 = *((float *)v5 + 25);
+    v8 = (int)v6;
+    if ( LODWORD(v7) == 6 )
+    {
+      v4.i32[0] = 1113325568;
+      Reanimation::OverrideScale((int)v6, -1.0, 1.0);
+    }
+    v2.i32[0] = v5[15];
+    v9 = vadd_f32(v2, v4);
+    v10 = COERCE_FLOAT(Sexy::Scale((Sexy *)v9.i32[0], v7));
+    v9.i32[0] = v5[16];
+    v11 = v10;
+    v13 = COERCE_FLOAT(Sexy::Scale((Sexy *)vadd_f32(v9, v3).i32[0], v12));
+    Reanimation::SetPosition(v8, v11, v13);
+    *(_DWORD *)(v8 + 16) = 0;
+    *(_DWORD *)(v8 + 8) = RandRangeFloat(50.0, 80.0);
+    return (int *)AttachReanim(v5 + 34, v8, v4.i32[0], -1043857408);
+  }
+  return this;
+}
+
+
+3119. __ZN10Projectile12ConvertToPeaEi  (Address: 0x14f70c)
+伪c代码:
+int __fastcall Projectile::ConvertToPea(int this, int a2)
+{
+  int *v2; // r5
+
+  if ( *(_DWORD *)(this + 132) != a2 )
+  {
+    v2 = (int *)this;
+    AttachmentDie((int *)(this + 136));
+    v2[26] = 0;
+    v2[33] = a2;
+    return LawnApp::PlayFoley(*v2, 3);
+  }
+  return this;
+}
+
+
+3120. __ZN10ProjectileD1Ev  (Address: 0x14f74c)
+伪c代码:
+void __fastcall Projectile::~Projectile(Projectile *this)
+{
+  AttachmentDie((int *)this + 34);
+}
+
+
+3121. __ZN10Projectile10DrawShadowEPN4Sexy8GraphicsE  (Address: 0x14f760)
+伪c代码:
+int __fastcall Projectile::DrawShadow(Projectile *this, Sexy::Graphics *a2)
+{
+  int32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d8
+  float32x2_t v6; // d9
+  float32x2_t v7; // d10
+  float32x2_t v10; // d11
+  int v11; // r0
+  float32x2_t v12; // d0
+  int v13; // r3
+  float32x2_t v14; // d9
+  float32x2_t v15; // d8
+  bool v16; // zf
+  int v17; // r0
+  bool v18; // zf
+  int result; // r0
+  int v20; // r1
+  _BOOL4 v21; // r6
+  Sexy::Image *v22; // r8
+  float v23; // r0
+  float32_t v24; // r10
+  float v25; // r1
+  float32_t v26; // r0
+
+  v5.i32[0] = *((_DWORD *)this + 15);
+  v2.i32[0] = *((_DWORD *)this + 3);
+  v6.i32[0] = *((_DWORD *)this + 16);
+  v10 = vcvt_f32_s32(v2);
+  v7.i32[0] = *((_DWORD *)this + 2);
+  v11 = Board::PixelToGridXKeepOnBoard(*((Board **)this + 1), *((_DWORD *)this + 2), *((_DWORD *)this + 3));
+  v12 = vcvt_f32_s32((int32x2_t)v7);
+  v13 = *((unsigned __int8 *)this + 124);
+  v14 = vsub_f32(v6, v10);
+  v15 = vsub_f32(v5, v12);
+  v16 = v13 == 0;
+  v17 = *(_DWORD *)(*((_DWORD *)this + 1) + 24 * v11 + 4 * *((_DWORD *)this + 7) + 688);
+  if ( *((_BYTE *)this + 124) )
+    v16 = v17 == 4;
+  if ( !v16 )
+  {
+    v12.i32[0] = Sexy::HIGH_GROUND_HEIGHT;
+LABEL_10:
+    v12 = vcvt_f32_s32((int32x2_t)v12);
+    v14 = vadd_f32(v12, v14);
+    goto LABEL_11;
+  }
+  v18 = v13 == 0;
+  if ( !*((_BYTE *)this + 124) )
+    v18 = v17 == 4;
+  if ( v18 )
+  {
+    v12.i32[0] = -Sexy::HIGH_GROUND_HEIGHT;
+    goto LABEL_10;
+  }
+LABEL_11:
+  result = Board::StageIsNight(*((Board **)this + 1));
+  v20 = *((_DWORD *)this + 26);
+  v21 = result != 0;
+  v7.i32[0] = 1.0;
+  v10.i32[0] = 1068708659;
+  switch ( v20 )
+  {
+    case 0:
+    case 13:
+    case 14:
+      v10.i32[0] = 1.0;
+      v7.i32[0] = 3.0;
+      goto LABEL_13;
+    case 1:
+      v12.i32[0] = -1.0;
+      v10.i32[0] = 1067869798;
+      v7.i32[0] = 1.0;
+      v15.i32[0] = vadd_f32(v15, v12).u32[0];
+      goto LABEL_21;
+    case 2:
+    case 3:
+    case 5:
+    case 10:
+    case 12:
+      v10.i32[0] = 10.0;
+      v12.i32[0] = 3.0;
+      v7.i32[0] = 1.0;
+      v14 = vadd_f32(v14, v10);
+      v10.i32[0] = 1070386381;
+      v15.i32[0] = vadd_f32(v15, v12).u32[0];
+      goto LABEL_21;
+    case 4:
+      return result;
+    case 6:
+    case 15:
+      goto LABEL_21;
+    case 7:
+      v10.i32[0] = 1.0;
+      v7.i32[0] = 7.0;
+LABEL_13:
+      v15.i32[0] = vadd_f32(v15, v7).u32[0];
+      v7.i32[0] = v10.i32[0];
+      goto LABEL_21;
+    case 11:
+      v12.i32[0] = 1113849856;
+      v7.i32[0] = 3.0;
+      v10.i32[0] = 1.0;
+      v15.i32[0] = vadd_f32(v15, v12).u32[0];
+      goto LABEL_21;
+    default:
+      if ( v20 == 16 )
+      {
+        v7.i32[0] = 1.0;
+        v10.i32[0] = 1068708659;
+      }
+      else
+      {
+        v10.i32[0] = 1.0;
+        v7.i32[0] = 1.0;
+      }
+LABEL_21:
+      if ( *((_DWORD *)this + 25) == 1 )
+      {
+        v12.i32[0] = *((_DWORD *)this + 17);
+        v12 = vneg_f32(v12);
+        v4.i32[0] = 1128792064;
+        if ( v12.f32[0] > 0.0 )
+        {
+          v4.i32[0] = 1128792064;
+          v12 = vmin_f32(v12, v4);
+          v4.i32[0] = vadd_f32(v12, v4).u32[0];
+        }
+        v12.f32[0] = 200.0 / v4.f32[0];
+        v10 = vmul_f32(v10, v12);
+      }
+      v22 = (Sexy::Image *)Sexy::IMAGE_PEA_SHADOWS;
+      v23 = COERCE_FLOAT(Sexy::Scale((Sexy *)v15.i32[0], COERCE_FLOAT(&Sexy::IMAGE_PEA_SHADOWS)));
+      v12.i32[0] = *((_DWORD *)this + 16);
+      v3.i32[0] = *((_DWORD *)this + 22);
+      v24 = v23;
+      v26 = COERCE_FLOAT(Sexy::Scale((Sexy *)vadd_f32(vsub_f32(v3, v12), v14).i32[0], v25));
+      return TodDrawImageCelScaledF(a2, v22, v24, v26, v21, 0, vmul_f32(v10, v7).f32[0], v10.f32[0]);
+  }
+}
+
+
+3122. __ZN10Projectile4DrawEPN4Sexy8GraphicsE  (Address: 0x14f9c8)
+伪c代码:
+void __fastcall Projectile::Draw(Projectile *this, Sexy::Graphics *a2)
+{
+  Sexy::Image *v2; // r4
+  int32x2_t v3; // d0
+  float32x2_t v4; // d1
+  int32x2_t v5; // d2
+  float32x2_t v6; // d3
+  float32x2_t v7; // d8
+  float32x2_t v8; // d9
+  float32x2_t v9; // d10
+  float32x2_t v10; // d11
+  int *v11; // r4
+  int v12; // r6
+  __int32 CelWidth; // r10
+  __int32 CelHeight; // r0
+  int v15; // r1
+  float32x2_t v16; // d1
+  __int32 v17; // r5
+  int32x2_t v18; // d0
+  Sexy *v19; // r0
+  float32x2_t v20; // d0
+  int32x2_t v21; // d9
+  float v22; // r1
+  __int32 v23; // r0
+  float v24; // r1
+  __int32 v25; // r5
+  Sexy *v26; // r0
+  int v27; // [sp+1Ch] [bp-164h]
+  _BYTE v30[144]; // [sp+28h] [bp-158h] BYREF
+  _BYTE v31[40]; // [sp+B8h] [bp-C8h] BYREF
+  _DWORD v32[2]; // [sp+E0h] [bp-A0h] BYREF
+  unsigned __int64 v33; // [sp+E8h] [bp-98h]
+
+  v27 = *((_DWORD *)this + 26);
+  switch ( v27 )
+  {
+    case 0:
+    case 13:
+    case 14:
+      v2 = (Sexy::Image *)Sexy::IMAGE_PROJECTILEPEA;
+      v7.i32[0] = 1.0;
+      if ( v27 == 14 )
+      {
+        Sexy::Graphics::SetColorizeImages(a2, 1);
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)&unk_5E393C);
+      }
+      goto LABEL_20;
+    case 1:
+      v11 = &Sexy::IMAGE_PROJECTILESNOWPEA;
+      goto LABEL_18;
+    case 2:
+      v11 = &Sexy::IMAGE_REANIM_CABBAGEPULT_CABBAGE;
+      goto LABEL_18;
+    case 3:
+      v11 = &Sexy::IMAGE_REANIM_MELONPULT_MELON;
+      goto LABEL_18;
+    case 4:
+      v2 = (Sexy::Image *)Sexy::IMAGE_PUFFSHROOM_PUFF1;
+      v7.i32[0] = TodAnimateCurveFloat(0, 30, *((_DWORD *)this + 27), 1050253722, 1065353216, 1);
+      goto LABEL_20;
+    case 5:
+      v11 = &Sexy::IMAGE_REANIM_WINTERMELON_PROJECTILE;
+      goto LABEL_18;
+    case 6:
+    case 15:
+      goto LABEL_25;
+    case 7:
+      v11 = &Sexy::IMAGE_PROJECTILE_STAR;
+      goto LABEL_18;
+    case 8:
+      v11 = &Sexy::IMAGE_PROJECTILECACTUS;
+      goto LABEL_18;
+    case 9:
+      v11 = &Sexy::IMAGE_REANIM_ZOMBIE_CATAPULT_BASKETBALL;
+      goto LABEL_18;
+    case 10:
+      v7.i32[0] = 1064514355;
+      v11 = &Sexy::IMAGE_REANIM_CORNPULT_KERNAL;
+      goto LABEL_19;
+    case 11:
+      v7.i32[0] = 1063675494;
+      v2 = (Sexy::Image *)Sexy::IMAGE_REANIM_COBCANNON_COB;
+      goto LABEL_20;
+    case 12:
+      v7.i32[0] = 1061997773;
+      v11 = &Sexy::IMAGE_REANIM_CORNPULT_BUTTER;
+      goto LABEL_19;
+    case 16:
+      v11 = &Sexy::IMAGE_REANIM_CHINESE_POT_GLOW;
+LABEL_18:
+      v7.i32[0] = 1.0;
+LABEL_19:
+      v2 = (Sexy::Image *)*v11;
+LABEL_20:
+      if ( v2 )
+        goto LABEL_21;
+      goto LABEL_25;
+    default:
+      v7.i32[0] = 1.0;
+LABEL_21:
+      v12 = *((_DWORD *)this + 25);
+      CelWidth = Sexy::Image::GetCelWidth(v2);
+      CelHeight = Sexy::Image::GetCelHeight(v2);
+      v15 = gProjectileDefinition[3 * v27 + 1];
+      v32[0] = *((_DWORD *)this + 12) * CelWidth;
+      v32[1] = v15 * CelHeight;
+      v33 = __PAIR64__(CelHeight, CelWidth);
+      v4.i32[0] = *((_DWORD *)this + 29);
+      v16 = vabs_f32(v4);
+      if ( v16.f32[0] < 0.000001 && (v16.i32[0] = -1.0, v16 = vabs_f32(vadd_f32(v7, v16)), v16.f32[0] < 0.000001) )
+      {
+        Sexy::Graphics::DrawImageMirror((int)a2, (int)v2, 0, 0, (int)v32, v12 == 4);
+      }
+      else
+      {
+        v17 = CelHeight;
+        v8.i32[0] = *((_DWORD *)this + 15);
+        v9.i32[0] = *((_DWORD *)this + 16);
+        v10.i32[0] = *((_DWORD *)this + 17);
+        Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)v31);
+        v16.i32[0] = 0.5;
+        v3.i32[0] = CelWidth;
+        v18 = (int32x2_t)vadd_f32(v8, vmul_f32(vcvt_f32_s32(v3), v16));
+        v19 = (Sexy *)v18.i32[0];
+        v18.i32[0] = v17;
+        v20 = vmul_f32(vcvt_f32_s32(v18), v16);
+        v21 = (int32x2_t)vadd_f32(vadd_f32(v10, v9), v20);
+        v23 = Sexy::Scale(v19, v22);
+        v24 = *((float *)this + 1);
+        v25 = v23;
+        v26 = (Sexy *)v21.i32[0];
+        v21.i32[0] = *(_DWORD *)(LODWORD(v24) + 40);
+        v20.i32[0] = v25;
+        v6.i32[0] = Sexy::Scale(v26, v24);
+        v5.i32[0] = *(_DWORD *)(*((_DWORD *)this + 1) + 44);
+        TodScaleRotateTransformMatrix(
+          (int)v31,
+          vadd_f32(v20, vcvt_f32_s32(v21)).i32[0],
+          vadd_f32(v6, vcvt_f32_s32(v5)).i32[0],
+          *((float *)this + 29),
+          v7.f32[0],
+          v7.f32[0]);
+        (*(void (__fastcall **)(_DWORD, Sexy::Image *, _DWORD, _DWORD, _BYTE *, char *, int *, _DWORD, _DWORD *, _DWORD))(**((_DWORD **)a2 + 27) + 68))(
+          *((_DWORD *)a2 + 27),
+          v2,
+          0,
+          0,
+          v31,
+          (char *)a2 + 32,
+          &Sexy::Color::White,
+          *((_DWORD *)a2 + 24),
+          v32,
+          *((unsigned __int8 *)a2 + 103));
+      }
+LABEL_25:
+      if ( *((_DWORD *)this + 34) )
+      {
+        Sexy::Graphics::Graphics((Sexy::Graphics *)v30, a2);
+        GameObject::MakeParentGraphicsFrame((Sexy **)this, (Sexy::Graphics *)v30);
+        AttachmentDraw(*((int **)this + 34), (Sexy::Graphics *)v30, 0, 1);
+        Sexy::Graphics::~Graphics((Sexy::Graphics *)v30);
+      }
+      if ( *((_DWORD *)this + 26) == 14 )
+        Sexy::Graphics::SetColorizeImages(a2, 0);
+      return;
+  }
+}
+
+
+3123. __ZN10Projectile33FindCollisionMindControlledTargetEv  (Address: 0x14fef4)
+伪c代码:
+int __fastcall Projectile::FindCollisionMindControlledTarget(Projectile *this)
+{
+  int v1; // r1
+  int v3; // r0
+  int v4; // r2
+  int v5; // r3
+  int v6; // r1
+  int v7; // r0
+  int v8; // r3
+  int v9; // r0
+  int v10; // r2
+  int v11; // r2
+  int v12; // r0
+  int v13; // r1
+  int v14; // r2
+  int v15; // r3
+  int v16; // r1
+  int v17; // r2
+  int v18; // r5
+  int v19; // r11
+  int v21[5]; // [sp+0h] [bp-40h] BYREF
+  int v22; // [sp+14h] [bp-2Ch] BYREF
+  int v23; // [sp+18h] [bp-28h] BYREF
+  int v24; // [sp+1Ch] [bp-24h]
+  int v25; // [sp+20h] [bp-20h]
+  int v26; // [sp+24h] [bp-1Ch]
+
+  v1 = *((_DWORD *)this + 26);
+  switch ( v1 )
+  {
+    case 0:
+    case 1:
+    case 13:
+    case 14:
+      v3 = *((_DWORD *)this + 3);
+      v4 = *((_DWORD *)this + 4);
+      v5 = *((_DWORD *)this + 5);
+      v23 = *((_DWORD *)this + 2) - 15;
+      v6 = v4 + 15;
+      goto LABEL_6;
+    case 3:
+    case 5:
+      v9 = *((_DWORD *)this + 3);
+      v10 = *((_DWORD *)this + 5);
+      v23 = *((_DWORD *)this + 2) + 20;
+      v24 = v9;
+      v25 = 60;
+      v26 = v10;
+      break;
+    case 6:
+    case 15:
+    case 16:
+      v3 = *((_DWORD *)this + 3);
+      v11 = *((_DWORD *)this + 4);
+      v5 = *((_DWORD *)this + 5);
+      v23 = *((_DWORD *)this + 2);
+      v6 = v11 - 10;
+LABEL_6:
+      v24 = v3;
+      v25 = v6;
+      v26 = v5;
+      break;
+    case 11:
+      v7 = *((_DWORD *)this + 3);
+      v8 = *((_DWORD *)this + 5);
+      v23 = *((_DWORD *)this + 2) + *((_DWORD *)this + 4) / 2 - 115;
+      v24 = v7 + v8 / 2 - 115;
+      v25 = 230;
+      v26 = 230;
+      break;
+    default:
+      v12 = *((_DWORD *)this + 2);
+      if ( v1 == 8 )
+      {
+        v13 = *((_DWORD *)this + 3);
+        v14 = *((_DWORD *)this + 4);
+        v15 = *((_DWORD *)this + 5);
+        v23 = v12 - 25;
+        v24 = v13;
+        v25 = v14 + 25;
+      }
+      else
+      {
+        v16 = *((_DWORD *)this + 3);
+        v17 = *((_DWORD *)this + 4);
+        v15 = *((_DWORD *)this + 5);
+        v23 = *((_DWORD *)this + 2);
+        v24 = v16;
+        v25 = v17;
+      }
+      v26 = v15;
+      break;
+  }
+  v18 = 0;
+  v22 = 0;
+  v19 = 0;
+LABEL_13:
+  if ( v18 )
+  {
+    while ( Board::IterateZombies(*((_DWORD *)this + 1), (int)&v22) )
+    {
+      if ( *(_DWORD *)(v22 + 28) == *((_DWORD *)this + 7) )
+      {
+        if ( *(_BYTE *)(v22 + 196) )
+        {
+          Zombie::GetZombieRect((Zombie *)v21);
+          if ( GetRectOverlap(&v23, v21) >= 0 && *(_DWORD *)(v22 + 8) > v19 )
+          {
+LABEL_12:
+            v18 = v22;
+            v19 = *(_DWORD *)(v22 + 8);
+            goto LABEL_13;
+          }
+        }
+      }
+    }
+  }
+  else
+  {
+    while ( Board::IterateZombies(*((_DWORD *)this + 1), (int)&v22) )
+    {
+      if ( *(_DWORD *)(v22 + 28) == *((_DWORD *)this + 7) )
+      {
+        if ( *(_BYTE *)(v22 + 196) )
+        {
+          Zombie::GetZombieRect((Zombie *)v21);
+          if ( GetRectOverlap(&v23, v21) >= 0 )
+            goto LABEL_12;
+        }
+      }
+    }
+  }
+  return v18;
+}
+
+
+3124. __ZN10Projectile19IsZombieHitBySplashEP6Zombie  (Address: 0x150140)
+伪c代码:
+bool __fastcall Projectile::IsZombieHitBySplash(Projectile *this, Zombie *a2)
+{
+  int v2; // r2
+  int v5; // r1
+  int v6; // r3
+  int v7; // r12
+  int v8; // r0
+  int v9; // r3
+  __int64 v10; // r0
+  int v11; // r3
+  int v12; // r1
+  int v13; // r3
+  int v14; // r12
+  int v15; // r0
+  int v16; // r1
+  int v17; // r3
+  int v18; // r0
+  int v19; // r1
+  int v20; // r3
+  int v21; // r0
+  int v22; // r1
+  int v23; // r2
+  int v24; // r3
+  int v25; // r1
+  int v26; // r3
+  int v27; // r12
+  int v28; // r6
+  int v29; // r8
+  int IsFireResistant; // r0
+  int v31; // r1
+  int v32; // r2
+  int v33; // r3
+  int v34; // r0
+  int v36[4]; // [sp+0h] [bp-30h] BYREF
+  int v37; // [sp+10h] [bp-20h] BYREF
+  int v38; // [sp+14h] [bp-1Ch]
+  int v39; // [sp+18h] [bp-18h]
+  int v40; // [sp+1Ch] [bp-14h]
+
+  v2 = *((_DWORD *)this + 26);
+  switch ( v2 )
+  {
+    case 0:
+    case 1:
+    case 13:
+    case 14:
+      v5 = *((_DWORD *)this + 3);
+      v6 = *((_DWORD *)this + 4);
+      v7 = *((_DWORD *)this + 5);
+      v37 = *((_DWORD *)this + 2) - 15;
+      v38 = v5;
+      v39 = v6 + 15;
+      v40 = v7;
+      goto LABEL_11;
+    case 3:
+    case 5:
+      v10 = *((_QWORD *)this + 1);
+      v11 = *((_DWORD *)this + 5);
+      v37 = v10 + 20;
+      v38 = HIDWORD(v10);
+      v39 = 60;
+      v40 = v11;
+      goto LABEL_11;
+    case 6:
+      v12 = *((_DWORD *)this + 3);
+      v13 = *((_DWORD *)this + 4);
+      v14 = *((_DWORD *)this + 5);
+      v37 = *((_DWORD *)this + 2);
+      v38 = v12;
+      v39 = v13 - 10;
+      v40 = v14;
+      goto LABEL_13;
+    case 11:
+      v8 = *((_DWORD *)this + 3);
+      v9 = *((_DWORD *)this + 5);
+      v37 = *((_DWORD *)this + 2) + *((_DWORD *)this + 4) / 2 - 115;
+      v38 = v8 + v9 / 2 - 115;
+      v39 = 230;
+      v40 = 230;
+      goto LABEL_15;
+    case 15:
+      v15 = *((_DWORD *)this + 3);
+      v16 = *((_DWORD *)this + 4);
+      v17 = *((_DWORD *)this + 5);
+      v37 = *((_DWORD *)this + 2);
+      v38 = v15;
+      v39 = v16 - 10;
+      v40 = v17;
+      goto LABEL_14;
+    case 16:
+      v18 = *((_DWORD *)this + 3);
+      v19 = *((_DWORD *)this + 4);
+      v20 = *((_DWORD *)this + 5);
+      v37 = *((_DWORD *)this + 2);
+      v38 = v18;
+      v39 = v19 - 10;
+      v40 = v20;
+      goto LABEL_15;
+    default:
+      v21 = *((_DWORD *)this + 2);
+      if ( v2 == 8 )
+      {
+        v22 = *((_DWORD *)this + 4);
+        v23 = *((_DWORD *)this + 3);
+        v24 = *((_DWORD *)this + 5);
+        v37 = v21 - 25;
+        v38 = v23;
+        v39 = v22 + 25;
+        v40 = v24;
+        goto LABEL_15;
+      }
+      v25 = *((_DWORD *)this + 3);
+      v26 = *((_DWORD *)this + 4);
+      v27 = *((_DWORD *)this + 5);
+      v37 = *((_DWORD *)this + 2);
+      v38 = v25;
+      v39 = v26;
+      v40 = v27;
+LABEL_11:
+      if ( v2 == 15 )
+        goto LABEL_14;
+      if ( v2 == 6 )
+      {
+LABEL_13:
+        v39 = 100;
+        if ( v2 == 15 )
+LABEL_14:
+          v39 = 200;
+      }
+LABEL_15:
+      v28 = *((_DWORD *)this + 7);
+      v29 = *((_DWORD *)a2 + 7);
+      Zombie::GetZombieRect((Zombie *)v36);
+      IsFireResistant = Zombie::IsFireResistant(a2);
+      v31 = *((_DWORD *)this + 26);
+      v32 = v29 - v28;
+      if ( IsFireResistant )
+      {
+        v33 = 0;
+        if ( v31 == 6 )
+          return v33;
+        if ( *((_DWORD *)a2 + 12) == 25 )
+          v32 = 0;
+      }
+      else
+      {
+        if ( *((_DWORD *)a2 + 12) == 25 )
+          v32 = 0;
+        if ( v31 == 6 )
+          goto LABEL_25;
+      }
+      if ( v31 != 15 )
+      {
+        v33 = 0;
+        if ( (unsigned int)(v32 + 1) > 2 )
+          return v33;
+        goto LABEL_26;
+      }
+LABEL_25:
+      v33 = 0;
+      if ( v32 )
+        return v33;
+LABEL_26:
+      v34 = Zombie::EffectedByDamage(a2, *((_DWORD *)this + 32));
+      v33 = 0;
+      if ( v34 )
+        return GetRectOverlap(&v37, v36) >= 0;
+      return v33;
+  }
+}
+
+
+3125. __ZN10Projectile15PlayImpactSoundEP6Zombie  (Address: 0x1503d0)
+伪c代码:
+int __fastcall Projectile::PlayImpactSound(int this, Zombie *a2)
+{
+  int v2; // r6
+  unsigned int v3; // r2
+  int *v5; // r5
+  int v6; // r0
+  int v7; // r1
+  bool v8; // zf
+  bool v9; // zf
+
+  v3 = *(_DWORD *)(this + 104);
+  v5 = (int *)this;
+  switch ( v3 )
+  {
+    case 6u:
+      if ( !a2 )
+        return LawnApp::PlayFoley(*v5, 37);
+      this = Zombie::IsFireResistant(a2);
+      v3 = v5[26];
+      if ( !this && v3 <= 6 )
+      {
+        v2 = 1;
+        this = 104;
+        if ( ((1 << v3) & 0x68) != 0 )
+          return LawnApp::PlayFoley(*v5, 37);
+      }
+      break;
+    case 0xCu:
+      v6 = *(_DWORD *)this;
+      v7 = 42;
+LABEL_15:
+      v2 = 0;
+      this = LawnApp::PlayFoley(v6, v7);
+      goto LABEL_16;
+    case 0xAu:
+      return LawnApp::PlayFoley(*(_DWORD *)this, 31);
+  }
+  v8 = v3 == 3;
+  if ( v3 != 3 )
+  {
+    v2 = 1;
+    v8 = v3 == 5;
+  }
+  if ( v8 )
+  {
+    v6 = *v5;
+    v7 = 61;
+    goto LABEL_15;
+  }
+LABEL_16:
+  if ( a2 )
+  {
+    this = *((_DWORD *)a2 + 52);
+    v9 = this == 1;
+    if ( this != 1 )
+      v9 = this == 4;
+    if ( v9 )
+      goto LABEL_23;
+    if ( this == 2 )
+      return LawnApp::PlayFoley(*v5, 45);
+    if ( this == 3 )
+LABEL_23:
+      this = LawnApp::PlayFoley(*v5, 57);
+  }
+  if ( v2 )
+    return LawnApp::PlayFoley(*v5, 1);
+  return this;
+}
+
+
+3126. __ZN10Projectile14DoSplashDamageEP6Zombie  (Address: 0x1504e0)
+伪c代码:
+int __fastcall Projectile::DoSplashDamage(Projectile *this, Zombie *a2)
+{
+  int v2; // r5
+  int v3; // r4
+  int v6; // r4
+  int v7; // r10
+  int v8; // r0
+  int v9; // r2
+  int v10; // r0
+  int result; // r0
+  unsigned int v12; // r1
+  unsigned int v13; // r2
+  int v14; // r0
+  bool v15; // zf
+  int v16; // r1
+  Zombie *v17; // [sp+0h] [bp-20h] BYREF
+  Zombie *v18; // [sp+4h] [bp-1Ch] BYREF
+
+  v2 = 0;
+  v3 = *((_DWORD *)this + 26);
+  v18 = 0;
+  while ( Board::IterateZombies(*((_DWORD *)this + 1), (int)&v18) )
+  {
+    if ( v18 != a2 )
+      v2 += Projectile::IsZombieHitBySplash(this, v18);
+  }
+  v6 = gProjectileDefinition[3 * v3 + 2];
+  v7 = v6 / 3;
+  v8 = 7 * v6;
+  v9 = v6 / 3 * v2;
+  if ( *((_DWORD *)this + 26) == 6 )
+    v8 = v6;
+  if ( v9 > v8 )
+  {
+    v10 = v8 * v6 / (3 * v9);
+    if ( v10 <= 1 )
+      v10 = 1;
+    v7 = v10;
+  }
+  v17 = 0;
+  result = Board::IterateZombies(*((_DWORD *)this + 1), (int)&v17);
+  if ( result )
+  {
+    while ( !Projectile::IsZombieHitBySplash(this, v17) )
+    {
+LABEL_13:
+      result = Board::IterateZombies(*((_DWORD *)this + 1), (int)&v17);
+      if ( !result )
+        return result;
+    }
+    v12 = *((_DWORD *)this + 26);
+    if ( v17 && v12 == 6 )
+    {
+      if ( Zombie::IsFireResistant(v17) )
+        goto LABEL_21;
+      v12 = *((_DWORD *)this + 26);
+    }
+    if ( v12 <= 6 )
+    {
+      v13 = 2;
+      if ( ((1 << v12) & 0x68) != 0 )
+      {
+LABEL_26:
+        if ( (*((_DWORD *)this + 26) | 4) == 5 )
+          v13 |= 4u;
+        if ( v17 == a2 )
+          v16 = v6;
+        else
+          v16 = v7;
+        Zombie::TakeDamage(v17, v16, v13, 0);
+        goto LABEL_13;
+      }
+    }
+LABEL_21:
+    v14 = *((_DWORD *)this + 25);
+    v13 = 1;
+    v15 = v14 == 1;
+    if ( v14 != 1 )
+      v15 = v14 == 6;
+    if ( !v15 )
+    {
+      v13 = 0;
+      if ( v14 == 7 )
+        v13 = *((float *)this + 18) < 0.0;
+    }
+    goto LABEL_26;
+  }
+  return result;
+}
+
+
+3127. __ZN10Projectile8DoImpactEP6Zombie  (Address: 0x15069c)
+伪c代码:
+int *__fastcall Projectile::DoImpact(Projectile *this, Zombie *a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d3
+  float32x2_t v6; // d4
+  float32x2_t v7; // d5
+  float32x2_t v8; // d6
+  float32x2_t v9; // d7
+  unsigned int v12; // r0
+  unsigned int v13; // r6
+  unsigned int v14; // r0
+  unsigned int v15; // r2
+  int v16; // r0
+  bool v17; // zf
+  float32x2_t v18; // d2
+  float32x2_t v19; // d8
+  int v20; // r6
+  float32x2_t v21; // d9
+  float32x2_t v22; // d0
+  float32x2_t v23; // d1
+  int v24; // r3
+  int v25; // r0
+  int v26; // r4
+  int RenderOrder; // r0
+  float32x2_t v28; // d0
+  float32x2_t v29; // d1
+  unsigned __int64 v30; // r2
+  unsigned int v31; // r4
+  int *v32; // r0
+  float32x2_t v33; // d0
+  int v34; // r0
+  float32x2_t v35; // d8
+  float32x2_t v36; // d16
+  bool v37; // zf
+  float32x2_t v38; // d9
+  float32x2_t v39; // d8
+  int v40; // r0
+  unsigned __int32 v41; // r2
+  int v42; // r0
+  bool v43; // zf
+
+  Projectile::PlayImpactSound((int)this, a2);
+  v12 = *((_DWORD *)this + 26);
+  if ( a2 && v12 == 6 )
+  {
+    if ( Zombie::IsFireResistant(a2) )
+      goto LABEL_11;
+    v12 = *((_DWORD *)this + 26);
+  }
+  if ( v12 <= 6 && ((1 << v12) & 0x68) != 0 )
+  {
+    if ( v12 == 6 && a2 )
+      Zombie::RemoveColdEffects(a2);
+    Projectile::DoSplashDamage(this, a2);
+    goto LABEL_25;
+  }
+LABEL_11:
+  if ( a2 )
+  {
+    v13 = *((_DWORD *)this + 26);
+    v14 = v13;
+    if ( v13 == 6 )
+    {
+      if ( Zombie::IsFireResistant(a2) )
+        goto LABEL_17;
+      v14 = *((_DWORD *)this + 26);
+    }
+    if ( v14 <= 6 )
+    {
+      v15 = 2;
+      if ( ((1 << v14) & 0x68) != 0 )
+      {
+LABEL_22:
+        if ( (*((_DWORD *)this + 26) | 4) == 5 )
+          v15 |= 4u;
+        Zombie::TakeDamage(a2, gProjectileDefinition[3 * v13 + 2], v15, 0);
+        goto LABEL_25;
+      }
+    }
+LABEL_17:
+    v16 = *((_DWORD *)this + 25);
+    v15 = 1;
+    v17 = v16 == 1;
+    if ( v16 != 1 )
+      v17 = v16 == 6;
+    if ( !v17 )
+    {
+      v15 = 0;
+      if ( v16 == 7 )
+        v15 = *((float *)this + 18) < 0.0;
+    }
+    goto LABEL_22;
+  }
+LABEL_25:
+  v6.i32[0] = 12.0;
+  v3.i32[0] = *((_DWORD *)this + 16);
+  v4.i32[0] = *((_DWORD *)this + 17);
+  v2.i32[0] = *((_DWORD *)this + 15);
+  v7.i32[0] = *((_DWORD *)this + 19);
+  v18 = vsub_f32(vadd_f32(v3, v4), v7);
+  v19 = vadd_f32(v2, v6);
+  if ( a2 && *((_DWORD *)this + 25) == 6 )
+  {
+    v19.i32[0] = *((_DWORD *)a2 + 4);
+    v9.i32[0] = -12.0;
+    v8.i32[0] = *((_DWORD *)a2 + 14);
+    v19 = vadd_f32(vadd_f32(v8, vcvt_f32_s32((int32x2_t)v19)), v9);
+  }
+  v20 = *((_DWORD *)this + 8) + 1;
+  v21 = vadd_f32(v3, v6);
+  v5.i32[0] = *((_DWORD *)this + 18);
+  v22 = vsub_f32(v2, v5);
+  v7.i32[0] = *((_DWORD *)this + 20);
+  v23 = vsub_f32(v18, v7);
+  v24 = 41;
+  switch ( *((_DWORD *)this + 26) )
+  {
+    case 0:
+    case 0xE:
+      v22.i32[0] = -15.0;
+      v24 = 37;
+      goto LABEL_44;
+    case 1:
+      v22.i32[0] = -15.0;
+      v24 = 43;
+      goto LABEL_44;
+    case 2:
+      v19.i32[0] = 23.0;
+      v18.i32[0] = -1038614528;
+      v24 = 39;
+      v21 = vadd_f32(v23, v19);
+      v19 = vadd_f32(v22, v18);
+      goto LABEL_45;
+    case 3:
+      v19.i32[0] = 30.0;
+      v25 = *(_DWORD *)this;
+      v26 = 0;
+      goto LABEL_30;
+    case 4:
+      v22.i32[0] = -20.0;
+      v24 = 40;
+LABEL_44:
+      v19 = vadd_f32(v19, v22);
+      goto LABEL_45;
+    case 5:
+      v19.i32[0] = 30.0;
+      v25 = *(_DWORD *)this;
+      v26 = 1;
+LABEL_30:
+      LawnApp::AddTodParticle(v25, vadd_f32(v22, v19).i32[0], vadd_f32(v23, v19).i32[0], v20, v26);
+      goto LABEL_62;
+    case 6:
+      if ( !a2 || !Zombie::IsFireResistant(a2) && (v31 = *((_DWORD *)this + 26), v31 <= 6) && ((1 << v31) & 0x68) != 0 )
+      {
+        v22.i32[0] = -20.0;
+        v21.i32[0] = *((_DWORD *)this + 16);
+        v23.i32[0] = 1108869120;
+        v19.i32[0] = *((_DWORD *)this + 15);
+        v32 = LawnApp::AddReanimation(
+                *(_DWORD *)this,
+                (Sexy *)vadd_f32(v19, v23).i32[0],
+                (Sexy *)vadd_f32(v21, v22).i32[0],
+                v20,
+                34,
+                1);
+        v32[1] = 1048576000;
+        v32[2] = 1103101952;
+        Reanimation::OverrideScale((int)v32, 0.7, 0.4);
+      }
+      goto LABEL_62;
+    case 7:
+LABEL_45:
+      if ( a2 )
+        goto LABEL_46;
+      goto LABEL_61;
+    case 0xB:
+      RenderOrder = Board::MakeRenderOrder((int)&loc_30D40, *((_DWORD *)this + 36), 2);
+      v19.i32[0] = 1117782016;
+      v22.i32[0] = *((_DWORD *)this + 15);
+      v21.i32[0] = 1109393408;
+      v28 = vadd_f32(v22, v19);
+      v23.i32[0] = *((_DWORD *)this + 16);
+      v29 = vadd_f32(v23, v21);
+      LawnApp::AddTodParticle(*(_DWORD *)this, v28.i32[0], v29.i32[0], RenderOrder, 68);
+      v28.i32[0] = *((_DWORD *)this + 15);
+      v29.i32[0] = *((_DWORD *)this + 16);
+      v30 = __PAIR64__(v20, vadd_f32(v29, v21).u32[0]);
+      LawnApp::AddTodParticle(*(_DWORD *)this, vadd_f32(v28, v19).i32[0], v30, SHIDWORD(v30), 3);
+      (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)this + 216))(*(_DWORD *)this, Sexy::SOUND_DOOMSHROOM);
+      Board::ShakeBoard(*((_DWORD **)this + 1), 3, -4);
+      LawnApp::Vibrate(*(LawnApp **)this);
+      goto LABEL_62;
+    case 0xC:
+      v18.i32[0] = -20.0;
+      v19.i32[0] = 1115422720;
+      v21 = vadd_f32(v23, v19);
+      v24 = 38;
+      v19 = vadd_f32(v22, v18);
+      if ( !a2 )
+      {
+LABEL_61:
+        LawnApp::AddTodParticle(*(_DWORD *)this, v19.i32[0], v21.i32[0], v20, v24);
+        goto LABEL_62;
+      }
+      Zombie::ApplyButter(a2);
+      v24 = 38;
+LABEL_46:
+      v22.i32[0] = *((_DWORD *)a2 + 3);
+      v23.i32[0] = 1112539136;
+      v33 = vcvt_f32_s32((int32x2_t)v22);
+      v18.i32[0] = *((_DWORD *)a2 + 2);
+      v34 = *((_DWORD *)a2 + 13);
+      v35 = vadd_f32(v19, v23);
+      v36 = vcvt_f32_s32((int32x2_t)v18);
+      v37 = v34 == 55;
+      v38 = vsub_f32(v21, v33);
+      if ( v34 != 55 )
+        v37 = v34 == 59;
+      v39 = vsub_f32(v35, v36);
+      if ( v37 )
+      {
+        v33.i32[0] = 1114636288;
+        v38 = vadd_f32(v38, v33);
+      }
+      v40 = *((_DWORD *)this + 25);
+      if ( v40 == 6 )
+      {
+        v33.i32[0] = -1029701632;
+LABEL_56:
+        v39 = vadd_f32(v39, v33);
+        goto LABEL_57;
+      }
+      v23.i32[0] = *((_DWORD *)a2 + 2) + 40;
+      if ( *((float *)this + 15) > vcvt_f32_s32((int32x2_t)v23).f32[0] && v40 != 1 )
+      {
+        v33.i32[0] = -1032847360;
+        goto LABEL_56;
+      }
+LABEL_57:
+      v41 = 20;
+      if ( v38.f32[0] > 20.0 )
+      {
+        v41 = vcvt_s32_f32(v38).u32[0];
+        if ( v38.f32[0] >= 100.0 )
+          v41 = 100;
+      }
+      Zombie::AddAttachedParticle(a2, vcvt_s32_f32(v39).u32[0], v41, v24);
+LABEL_62:
+      *((_BYTE *)this + 92) = 1;
+      v42 = *((_DWORD *)this + 26);
+      v43 = v42 == 1;
+      if ( v42 != 1 )
+        v43 = v42 == 4;
+      if ( !v43 )
+        return AttachmentDie((int *)this + 34);
+      AttachmentCrossFade(*((TodParticleSystem **)this + 34), "FadeOut");
+      return AttachmentDetach((int *)this + 34);
+    default:
+      goto LABEL_62;
+  }
+}
+
+
+3128. __ZN10Projectile18CheckForHighGroundEv  (Address: 0x150bdc)
+伪c代码:
+int *__fastcall Projectile::CheckForHighGround(Board **this)
+{
+  float32x2_t v1; // d0
+  float32x2_t v2; // d1
+  int *result; // r0
+  float32x2_t v5; // d1
+  Board *v6; // r1
+  bool v7; // zf
+
+  result = (int *)Board::StageHasRoof(this[1]);
+  if ( result )
+  {
+    result = (int *)this[26];
+    v1.i32[0] = (__int32)this[16];
+    v2.i32[0] = (__int32)this[22];
+    v5 = vsub_f32(v2, v1);
+    if ( result == (int *)1 && v5.f32[0] < 50.0 )
+      return Projectile::DoImpact((Projectile *)this, 0);
+    if ( result == (int *)8 && v5.f32[0] < 37.0
+      || result != (int *)15 && v5.f32[0] < 34.0
+      || result == (int *)4 && v5.f32[0] < 20.0
+      || result == (int *)7 && v5.f32[0] < 23.0 )
+    {
+      return Projectile::DoImpact((Projectile *)this, 0);
+    }
+    v6 = this[25];
+    v7 = v6 == (Board *)6;
+    if ( v6 != (Board *)6 )
+      v7 = v6 == (Board *)9;
+    if ( !v7 && (unsigned int)result <= 0xF && ((1 << (char)result) & 0x80D3) != 0 )
+    {
+      result = (int *)*((unsigned __int8 *)this + 124);
+      if ( !*((_BYTE *)this + 124) )
+      {
+        v5.i32[0] = (__int32)this[15];
+        result = (int *)*((_DWORD *)this[1]
+                        + 6
+                        * Board::PixelToGridXKeepOnBoard(this[1], vcvt_s32_f32(v5).u32[0] + 30, vcvt_s32_f32(v1).i32[0])
+                        + (_DWORD)this[7]
+                        + 172);
+        if ( result == (int *)4 )
+          return Projectile::DoImpact((Projectile *)this, 0);
+      }
+    }
+  }
+  return result;
+}
+
+
+3129. __ZN10Projectile22PeaAboutToHitTorchwoodEv  (Address: 0x150d10)
+伪c代码:
+int __fastcall Projectile::PeaAboutToHitTorchwood(Projectile *this)
+{
+  int v2; // r1
+  unsigned int v3; // r0
+  int v4; // r1
+  int v5; // r0
+  int v6; // r2
+  int v7; // r3
+  int v8; // r12
+  int v9; // r1
+  int v10; // r0
+  int v11; // r2
+  int v12; // r0
+  int v13; // r1
+  int v14; // r0
+  int v15; // r1
+  int v16; // r1
+  int v17; // r0
+  int RectOverlap; // r0
+  int v20; // [sp+0h] [bp-40h] BYREF
+  int v21; // [sp+4h] [bp-3Ch]
+  int v22; // [sp+8h] [bp-38h]
+  int v23; // [sp+Ch] [bp-34h]
+  int v24[5]; // [sp+10h] [bp-30h] BYREF
+  Plant *v25; // [sp+24h] [bp-1Ch] BYREF
+
+  v2 = 0;
+  if ( !*((_DWORD *)this + 25) )
+  {
+    v3 = *((_DWORD *)this + 26);
+    v2 = 0;
+    if ( v3 <= 0xE && ((1 << v3) & 0x4003) != 0 )
+    {
+      v25 = 0;
+      while ( Board::IteratePlants(*((_DWORD *)this + 1), (int)&v25) )
+      {
+        if ( *((_DWORD *)v25 + 12) == 22
+          && *((_DWORD *)v25 + 7) == *((_DWORD *)this + 7)
+          && !Plant::NotOnGround(v25)
+          && *((_DWORD *)this + 33) != *((_DWORD *)v25 + 13) )
+        {
+          Plant::GetPlantAttackRect(v24, (int)v25, 0);
+          v4 = *((_DWORD *)this + 26);
+          switch ( v4 )
+          {
+            case 0:
+            case 1:
+            case 13:
+            case 14:
+              v5 = *((_DWORD *)this + 3);
+              v6 = *((_DWORD *)this + 4);
+              v7 = *((_DWORD *)this + 5);
+              v8 = *((_DWORD *)this + 2) - 15;
+              v20 = v8;
+              v21 = v5;
+              v22 = v6 + 15;
+              v23 = v7;
+              goto LABEL_18;
+            case 3:
+            case 5:
+              v10 = *((_DWORD *)this + 3);
+              v11 = *((_DWORD *)this + 5);
+              v8 = *((_DWORD *)this + 2) + 20;
+              v20 = v8;
+              v21 = v10;
+              v22 = 60;
+              goto LABEL_17;
+            case 6:
+            case 15:
+            case 16:
+              v12 = *((_DWORD *)this + 4);
+              v8 = *((_DWORD *)this + 2);
+              v13 = *((_DWORD *)this + 3);
+              v11 = *((_DWORD *)this + 5);
+              v20 = v8;
+              v21 = v13;
+              v22 = v12 - 10;
+              goto LABEL_17;
+            case 11:
+              v8 = *((_DWORD *)this + 2) + *((_DWORD *)this + 4) / 2 - 115;
+              v9 = *((_DWORD *)this + 3) + *((_DWORD *)this + 5) / 2 - 115;
+              v20 = v8;
+              v21 = v9;
+              v22 = 230;
+              v23 = 230;
+              goto LABEL_18;
+            default:
+              v8 = *((_DWORD *)this + 2);
+              if ( v4 == 8 )
+              {
+                v14 = *((_DWORD *)this + 4);
+                v8 -= 25;
+                v15 = *((_DWORD *)this + 3);
+                v11 = *((_DWORD *)this + 5);
+                v20 = v8;
+                v21 = v15;
+                v22 = v14 + 25;
+              }
+              else
+              {
+                v11 = *((_DWORD *)this + 5);
+                v16 = *((_DWORD *)this + 3);
+                v17 = *((_DWORD *)this + 4);
+                v20 = *((_DWORD *)this + 2);
+                v21 = v16;
+                v22 = v17;
+              }
+LABEL_17:
+              v23 = v11;
+LABEL_18:
+              v20 = (int)((double)v8 + 40.0);
+              RectOverlap = GetRectOverlap(v24, &v20);
+              v2 = 1;
+              if ( RectOverlap <= 10 )
+                continue;
+              return v2;
+          }
+        }
+      }
+      return 0;
+    }
+  }
+  return v2;
+}
+
+
+3130. __ZN10Projectile19FindCollisionTargetEv  (Address: 0x150f70)
+伪c代码:
+Zombie *__fastcall Projectile::FindCollisionTarget(Projectile *this)
+{
+  Zombie *v2; // r5
+  int v3; // r5
+  int v4; // r0
+  int v5; // r1
+  int v6; // r2
+  int v7; // r5
+  int v8; // r0
+  int v9; // r2
+  int v10; // r0
+  int v11; // r1
+  int v12; // r1
+  int v13; // r1
+  int v14; // r5
+  int v15; // r5
+  int v16; // r1
+  int v17; // r6
+  int v19; // [sp+0h] [bp-40h] BYREF
+  int v20; // [sp+4h] [bp-3Ch]
+  int v21; // [sp+8h] [bp-38h]
+  int v22; // [sp+Ch] [bp-34h]
+  Zombie *v23; // [sp+14h] [bp-2Ch] BYREF
+  int v24; // [sp+18h] [bp-28h] BYREF
+  int v25; // [sp+1Ch] [bp-24h]
+  int v26; // [sp+20h] [bp-20h]
+  int v27; // [sp+24h] [bp-1Ch]
+
+  v2 = 0;
+  if ( !Projectile::PeaAboutToHitTorchwood(this) )
+  {
+    v3 = *((_DWORD *)this + 26);
+    switch ( v3 )
+    {
+      case 0:
+      case 1:
+      case 13:
+      case 14:
+        v4 = *((_DWORD *)this + 3);
+        v5 = *((_DWORD *)this + 4);
+        v6 = *((_DWORD *)this + 5);
+        v24 = *((_DWORD *)this + 2) - 15;
+        v7 = v5 + 15;
+        goto LABEL_7;
+      case 3:
+      case 5:
+        v10 = *((_DWORD *)this + 3);
+        v11 = *((_DWORD *)this + 5);
+        v24 = *((_DWORD *)this + 2) + 20;
+        v25 = v10;
+        v26 = 60;
+        v27 = v11;
+        goto LABEL_12;
+      case 6:
+      case 15:
+      case 16:
+        v4 = *((_DWORD *)this + 3);
+        v12 = *((_DWORD *)this + 4);
+        v6 = *((_DWORD *)this + 5);
+        v24 = *((_DWORD *)this + 2);
+        v7 = v12 - 10;
+LABEL_7:
+        v25 = v4;
+        v26 = v7;
+        goto LABEL_11;
+      case 11:
+        v8 = *((_DWORD *)this + 3);
+        v9 = *((_DWORD *)this + 5);
+        v24 = *((_DWORD *)this + 2) + *((_DWORD *)this + 4) / 2 - 115;
+        v25 = v8 + v9 / 2 - 115;
+        v26 = 230;
+        v27 = 230;
+        goto LABEL_12;
+      default:
+        if ( v3 == 8 )
+        {
+          v13 = *((_DWORD *)this + 4);
+          v14 = *((_DWORD *)this + 3);
+          v6 = *((_DWORD *)this + 5);
+          v24 = *((_DWORD *)this + 2) - 25;
+          v25 = v14;
+          v26 = v13 + 25;
+        }
+        else
+        {
+          v6 = *((_DWORD *)this + 5);
+          v15 = *((_DWORD *)this + 3);
+          v16 = *((_DWORD *)this + 4);
+          v24 = *((_DWORD *)this + 2);
+          v25 = v15;
+          v26 = v16;
+        }
+LABEL_11:
+        v27 = v6;
+LABEL_12:
+        v2 = 0;
+        v23 = 0;
+        if ( Board::IterateZombies(*((_DWORD *)this + 1), (int)&v23) )
+        {
+          v17 = 0;
+          v2 = 0;
+          do
+          {
+            if ( (*((_DWORD *)v23 + 12) == 25 || *((_DWORD *)v23 + 7) == *((_DWORD *)this + 7))
+              && Zombie::EffectedByDamage(v23, *((_DWORD *)this + 32))
+              && (*((_DWORD *)v23 + 13) != 59 || *((float *)this + 17) > 45.0)
+              && (*((_DWORD *)this + 26) != 7
+               || *((int *)this + 27) > 24
+               || *((float *)this + 18) < 0.0
+               || *((_DWORD *)v23 + 12) != 17) )
+            {
+              Zombie::GetZombieRect((Zombie *)&v19);
+              if ( GetRectOverlap(&v24, &v19) >= 0
+                && v21 + v19 > v24
+                && v22 + v20 > v25
+                && v19 < v26 + v24
+                && v20 < v27 + v25
+                && (!v2 || *((_DWORD *)v23 + 2) < v17) )
+              {
+                v17 = *((_DWORD *)v23 + 2);
+                v2 = v23;
+              }
+            }
+          }
+          while ( Board::IterateZombies(*((_DWORD *)this + 1), (int)&v23) );
+        }
+        break;
+    }
+  }
+  return v2;
+}
+
+
+3131. __ZN10Projectile24FindCollisionTargetPlantEv  (Address: 0x151258)
+伪c代码:
+Plant *__fastcall Projectile::FindCollisionTargetPlant(Projectile *this)
+{
+  int v1; // r1
+  int v4; // r0
+  int v5; // r2
+  int v6; // r3
+  int v7; // r1
+  int v8; // r0
+  int v9; // r3
+  int v10; // r0
+  int v11; // r2
+  int v12; // r2
+  int v13; // r0
+  int v14; // r1
+  int v15; // r2
+  int v16; // r3
+  int v17; // r1
+  int v18; // r2
+  int v19; // r0
+  bool v20; // zf
+  bool v21; // zf
+  int v22; // r0
+  int v23; // r2
+  unsigned int v24; // r1
+  int v25[5]; // [sp+0h] [bp-38h] BYREF
+  _DWORD *v26; // [sp+14h] [bp-24h] BYREF
+  int v27; // [sp+18h] [bp-20h] BYREF
+  int v28; // [sp+1Ch] [bp-1Ch]
+  int v29; // [sp+20h] [bp-18h]
+  int v30; // [sp+24h] [bp-14h]
+
+  v1 = *((_DWORD *)this + 26);
+  switch ( v1 )
+  {
+    case 0:
+    case 1:
+    case 13:
+    case 14:
+      v4 = *((_DWORD *)this + 3);
+      v5 = *((_DWORD *)this + 4);
+      v6 = *((_DWORD *)this + 5);
+      v27 = *((_DWORD *)this + 2) - 15;
+      v7 = v5 + 15;
+      goto LABEL_7;
+    case 3:
+    case 5:
+      v10 = *((_DWORD *)this + 3);
+      v11 = *((_DWORD *)this + 5);
+      v27 = *((_DWORD *)this + 2) + 20;
+      v28 = v10;
+      v29 = 60;
+      v30 = v11;
+      goto LABEL_12;
+    case 6:
+    case 15:
+      v4 = *((_DWORD *)this + 3);
+      v12 = *((_DWORD *)this + 4);
+      v6 = *((_DWORD *)this + 5);
+      v27 = *((_DWORD *)this + 2);
+      v7 = v12 - 10;
+LABEL_7:
+      v28 = v4;
+      v29 = v7;
+      v30 = v6;
+      goto LABEL_12;
+    case 11:
+      v8 = *((_DWORD *)this + 3);
+      v9 = *((_DWORD *)this + 5);
+      v27 = *((_DWORD *)this + 2) + *((_DWORD *)this + 4) / 2 - 115;
+      v28 = v8 + v9 / 2 - 115;
+      v29 = 230;
+      v30 = 230;
+      goto LABEL_12;
+    case 16:
+      return (Plant *)Projectile::FindCollisionCursedTargetPlant(this);
+    default:
+      v13 = *((_DWORD *)this + 2);
+      if ( v1 == 8 )
+      {
+        v14 = *((_DWORD *)this + 3);
+        v15 = *((_DWORD *)this + 4);
+        v16 = *((_DWORD *)this + 5);
+        v27 = v13 - 25;
+        v28 = v14;
+        v29 = v15 + 25;
+      }
+      else
+      {
+        v17 = *((_DWORD *)this + 3);
+        v18 = *((_DWORD *)this + 4);
+        v16 = *((_DWORD *)this + 5);
+        v27 = *((_DWORD *)this + 2);
+        v28 = v17;
+        v29 = v18;
+      }
+      v30 = v16;
+LABEL_12:
+      v26 = 0;
+      break;
+  }
+  while ( 1 )
+  {
+    if ( !Board::IteratePlants(*((_DWORD *)this + 1), (int)&v26) )
+      return 0;
+    if ( *((_DWORD *)this + 7) == v26[7] )
+    {
+      if ( *((_DWORD *)this + 26) != 13 )
+        goto LABEL_23;
+      v19 = v26[12];
+      if ( (unsigned int)(v19 - 8) >= 2 )
+      {
+        v20 = v19 == 4;
+        if ( v19 != 4 )
+          v20 = v19 == 21;
+        if ( !v20 )
+        {
+          v21 = v19 == 46;
+          if ( v19 != 46 )
+            v21 = v19 == 16;
+          if ( !v21 )
+          {
+LABEL_23:
+            Plant::GetPlantRect(v25, v26);
+            if ( GetRectOverlap(&v27, v25) >= 9 )
+              break;
+          }
+        }
+      }
+    }
+  }
+  v22 = *((_DWORD *)this + 1);
+  v23 = v26[7];
+  v24 = v26[13];
+  if ( *((_DWORD *)this + 26) == 13 )
+    return Board::GetTopPlantAt(v22, v24, v23, 0);
+  else
+    return Board::GetTopPlantAt(v22, v24, v23, 3);
+}
+
+
+3132. __ZN10Projectile15UpdateLobMotionEv  (Address: 0x151490)
+伪c代码:
+signed __int32 __fastcall Projectile::UpdateLobMotion(Projectile *this)
+{
+  float32x2_t v1; // d0
+  float32x2_t v2; // d1
+  float32x2_t v3; // d2
+  float32x2_t v4; // d8
+  __int32 *v6; // r5
+  float32x2_t v7; // d1
+  int v8; // r0
+  int32x2_t v9; // d0
+  int v10; // r0
+  float32x2_t v11; // d1
+  float32x2_t v12; // d0
+  float32x2_t v13; // d2
+  float32x2_t v14; // d3
+  float32x2_t v15; // d1
+  float32x2_t v16; // d2
+  float32x2_t v17; // d1
+  float32x2_t v18; // d1
+  signed __int32 result; // r0
+  bool v20; // zf
+  int *CollisionTargetPlant; // r6
+  Zombie *CollisionTarget; // r0
+  Zombie *v23; // r1
+  bool v24; // zf
+  unsigned int v25; // r3
+  int UmbrellaPlant; // r0
+  unsigned __int32 v27; // r6
+  unsigned __int64 v28; // r2
+  int v29; // r0
+  int v30; // r0
+  TodParticleSystem **v31; // r4
+  bool v32; // zf
+  int LiveGargantuarCount; // r0
+  int v34; // r5
+  int *v35; // r0
+
+  v4.i32[0] = LawnApp::GetAdaptiveFrames(*(LawnApp **)this, 1.0);
+  if ( *((_DWORD *)this + 26) == 11 )
+  {
+    v6 = (__int32 *)((char *)this + 68);
+    if ( *((float *)this + 17) >= -700.0 )
+    {
+      v1.i32[0] = *((_DWORD *)this + 15);
+      v9 = vcvt_s32_f32(v1);
+      v10 = Board::PixelToGridXKeepOnBoard(*((Board **)this + 1), v9.i32[0], 0);
+      v2.i32[0] = 1116078080;
+      v9.i32[0] = Board::GridToPixelY(*((Board **)this + 1), v10, *((_DWORD *)this + 7));
+      v1 = vadd_f32(vcvt_f32_s32(v9), v2);
+      *((_DWORD *)this + 22) = v1.i32[0];
+    }
+    else
+    {
+      *((_DWORD *)this + 20) = 1090519040;
+      v1.i32[0] = *((_DWORD *)this + 35);
+      v7 = (float32x2_t)vcvt_s32_f32(v1);
+      *((_DWORD *)this + 15) = v1.i32[0];
+      *((_DWORD *)this + 7) = *((_DWORD *)this + 36);
+      v8 = Board::PixelToGridXKeepOnBoard(*((Board **)this + 1), v7.i32[0], 0);
+      v7.i32[0] = 1116078080;
+      v1.i32[0] = Board::GridToPixelY(*((Board **)this + 1), v8, *((_DWORD *)this + 36));
+      v1 = vcvt_f32_s32((int32x2_t)v1);
+      v2 = vadd_f32(v1, v7);
+      *((_DWORD *)this + 16) = v1.i32[0];
+      *((_DWORD *)this + 22) = v2.i32[0];
+      *((_DWORD *)this + 29) = -1077342245;
+    }
+  }
+  else
+  {
+    v6 = (__int32 *)((char *)this + 68);
+  }
+  v2.i32[0] = *((_DWORD *)this + 21);
+  v11 = vmul_f32(v2, v4);
+  v1.i32[0] = *((_DWORD *)this + 20);
+  v12 = vadd_f32(v1, v11);
+  *((_DWORD *)this + 20) = v12.i32[0];
+  v3.i32[0] = *((_DWORD *)this + 18);
+  v13 = vmul_f32(v3, v4);
+  v11.i32[0] = *((_DWORD *)this + 15);
+  v14 = vmul_f32(v12, v4);
+  v15 = vadd_f32(v11, v13);
+  *((_DWORD *)this + 15) = v15.i32[0];
+  v13.i32[0] = *((_DWORD *)this + 19);
+  v16 = vmul_f32(v13, v4);
+  v15.i32[0] = *((_DWORD *)this + 16);
+  v17 = vadd_f32(v15, v16);
+  *((_DWORD *)this + 16) = v17.i32[0];
+  v17.i32[0] = *v6;
+  v18 = vadd_f32(v17, v14);
+  *v6 = v18.i32[0];
+  if ( v12.f32[0] < 0.0 )
+  {
+    result = *((_DWORD *)this + 26) | 2;
+    if ( result == 11 )
+      return result;
+  }
+  result = *((_DWORD *)this + 27);
+  if ( result > 20 )
+  {
+    if ( v12.f32[0] < 0.0 )
+      return result;
+    result = *((_DWORD *)this + 26);
+    if ( result == 12 )
+    {
+      v12.i32[0] = -1040187392;
+    }
+    else if ( result == 9 )
+    {
+      v12.i32[0] = 1114636288;
+    }
+    else
+    {
+      v12.i32[0] = -1039400960;
+      v20 = result == 3;
+      if ( result != 3 )
+        v20 = result == 5;
+      if ( !v20 )
+      {
+        if ( (result | 8) == 0xA )
+        {
+          v12.i32[0] = -30.0;
+        }
+        else if ( result == 11 )
+        {
+          v12.i32[0] = -1032847360;
+        }
+        else
+        {
+          v12.i32[0] = 0;
+        }
+      }
+    }
+    if ( *(_DWORD *)(*((_DWORD *)this + 1) + 4 * *((_DWORD *)this + 7) + 1824) == 2 )
+    {
+      v16.i32[0] = 1109393408;
+      v12 = vadd_f32(v12, v16);
+    }
+    if ( v18.f32[0] <= v12.f32[0] )
+      return result;
+  }
+  else
+  {
+    result = *((_DWORD *)this + 26);
+  }
+  if ( (unsigned int)result <= 0x10 && ((unsigned int)&loc_12200 & (1 << result)) != 0 )
+  {
+    CollisionTargetPlant = (int *)Projectile::FindCollisionTargetPlant(this);
+    CollisionTarget = 0;
+  }
+  else
+  {
+    CollisionTargetPlant = 0;
+    CollisionTarget = Projectile::FindCollisionTarget(this);
+  }
+  v23 = CollisionTarget;
+  v24 = CollisionTarget == 0;
+  if ( !CollisionTarget )
+    v24 = CollisionTargetPlant == 0;
+  if ( !v24 )
+    goto LABEL_37;
+  v25 = 0;
+  if ( *((_DWORD *)this + 26) == 11 )
+    v25 = 1u;
+  result = (signed __int32)&flt_15191C[v25];
+  if ( *(float *)v6 > flt_15191C[v25] )
+  {
+LABEL_37:
+    if ( CollisionTargetPlant )
+    {
+      UmbrellaPlant = Board::FindUmbrellaPlant(*((Board **)this + 1), CollisionTargetPlant[13], CollisionTargetPlant[7]);
+      if ( UmbrellaPlant )
+      {
+        v27 = UmbrellaPlant;
+        result = *(_DWORD *)(UmbrellaPlant + 72);
+        if ( result == 40 )
+          return result;
+        if ( result != 41 )
+        {
+          LawnApp::PlayFoley(*(_DWORD *)this, 72);
+          return Plant::DoSpecial(v27, 0);
+        }
+        LawnApp::PlayFoley(*(_DWORD *)this, 1);
+        v12.i32[0] = 20.0;
+        v18.i32[0] = *((_DWORD *)this + 15);
+        v16.i32[0] = *((_DWORD *)this + 16);
+        v28 = __PAIR64__(&loc_61A80, vadd_f32(v16, v12).u32[0]);
+        LawnApp::AddTodParticle(*(_DWORD *)this, vadd_f32(v18, v12).i32[0], v28, SHIDWORD(v28), 55);
+      }
+      else
+      {
+        CollisionTargetPlant[19] -= gProjectileDefinition[3 * *((_DWORD *)this + 26) + 2];
+        v29 = CollisionTargetPlant[49];
+        if ( v29 < 25 )
+          v29 = 25;
+        CollisionTargetPlant[49] = v29;
+        LawnApp::PlayFoley(*(_DWORD *)this, 1);
+      }
+      *((_BYTE *)this + 92) = 1;
+      v30 = *((_DWORD *)this + 26);
+      v31 = (TodParticleSystem **)((char *)this + 136);
+      v32 = v30 == 1;
+      if ( v30 != 1 )
+        v32 = v30 == 4;
+      if ( v32 )
+      {
+        AttachmentCrossFade(*v31, "FadeOut");
+        return (signed __int32)AttachmentDetach((int *)v31);
+      }
+      else
+      {
+        return (signed __int32)AttachmentDie((int *)v31);
+      }
+    }
+    else
+    {
+      if ( *((_DWORD *)this + 26) == 11 )
+      {
+        LiveGargantuarCount = Board::GetLiveGargantuarCount(*((Board **)this + 1));
+        v12.i32[0] = 1109393408;
+        v16.i32[0] = *((_DWORD *)this + 16);
+        v34 = LiveGargantuarCount;
+        v18.i32[0] = 1117782016;
+        v14.i32[0] = *((_DWORD *)this + 15);
+        Board::KillAllZombiesInRadius(
+          *((Board **)this + 1),
+          *((_DWORD *)this + 7),
+          vcvt_s32_f32(vadd_f32(v14, v18)).i32[0],
+          vcvt_s32_f32(vadd_f32(v16, v12)).i32[0],
+          115,
+          1,
+          1,
+          *((_DWORD *)this + 32),
+          0);
+        *(_DWORD *)(*((_DWORD *)this + 1) + 22792) += v34 - Board::GetLiveGargantuarCount(*((Board **)this + 1));
+        v35 = (int *)*((_DWORD *)this + 1);
+        if ( v35[5698] >= 2 )
+          Board::GrantAchievement(v35, 10, 1);
+        v23 = 0;
+      }
+      return (signed __int32)Projectile::DoImpact(this, v23);
+    }
+  }
+  return result;
+}
+
+
+3133. __ZN10Projectile17CheckForCollisionEv  (Address: 0x151928)
+伪c代码:
+int *__fastcall Projectile::CheckForCollision(Projectile *this)
+{
+  float32x2_t v1; // d0
+  int32x2_t v2; // d1
+  float32x2_t v3; // d2
+  float32x2_t v4; // d3
+  int v5; // r1
+  int v7; // r1
+  int *v8; // r4
+  bool v9; // zf
+  TodParticleSystem *v10; // r0
+  int *result; // r0
+  int32x2_t v12; // d1
+  float32x2_t v13; // d0
+  float32x2_t v14; // d1
+  int v15; // r1
+  bool v16; // zf
+  Zombie *v17; // r5
+  int v18; // r1
+  int v19; // r0
+  int v20; // r2
+  int v21; // r3
+  int v22; // r1
+  int v23; // r0
+  int v24; // r3
+  int v25; // r0
+  int v26; // r2
+  int v27; // r2
+  int v28; // r1
+  int v29; // r2
+  int v30; // r3
+  int v31; // r1
+  int v32; // r2
+  float v33; // s0
+  int32x2_t v34; // d1
+  Projectile *v35; // r0
+  Zombie *v36; // r1
+  float v37; // s0
+  Plant *CollisionTargetPlant; // r0
+  int v39; // r1
+  int v40; // r0
+  bool v41; // zf
+  int v42; // r1
+  int v43; // r0
+  bool v44; // zf
+  int v45; // r0
+  bool v46; // zf
+  unsigned int v47; // r0
+  int v48; // [sp+8h] [bp-30h] BYREF
+  __int32 v49; // [sp+Ch] [bp-2Ch]
+  int *v50; // [sp+14h] [bp-24h]
+  int v51; // [sp+18h] [bp-20h] BYREF
+  int v52; // [sp+1Ch] [bp-1Ch]
+  int v53; // [sp+20h] [bp-18h]
+  int v54; // [sp+24h] [bp-14h]
+
+  v5 = *((_DWORD *)this + 25);
+  if ( v5 == 5 && *((int *)this + 27) >= 75 )
+  {
+    *((_BYTE *)this + 92) = 1;
+    v7 = *((_DWORD *)this + 26);
+    v8 = (int *)((char *)this + 136);
+    v9 = v7 == 1;
+    if ( v7 != 1 )
+      v9 = v7 == 4;
+    if ( !v9 )
+      return AttachmentDie(v8);
+    v10 = (TodParticleSystem *)*v8;
+LABEL_8:
+    AttachmentCrossFade(v10, "FadeOut");
+    return AttachmentDetach(v8);
+  }
+  v1.i32[0] = *((_DWORD *)this + 15);
+  v2.i32[0] = LODWORD(Sexy::BOARD_EXTRA_ROOM) + Sexy::Global_PcScreen_Width;
+  v12 = (int32x2_t)vcvt_f32_s32(v2);
+  if ( v1.f32[0] > *(float *)v12.i32
+    || (v12.i32[0] = *((_DWORD *)this + 4),
+        v3.f32[0] = Sexy::Projectile_LifeMin_X,
+        v13 = vadd_f32(v1, vcvt_f32_s32(v12)),
+        v14 = vcvt_f32_s32((int32x2_t)v3),
+        v13.f32[0] < v14.f32[0]) )
+  {
+    *((_BYTE *)this + 92) = 1;
+    v15 = *((_DWORD *)this + 26);
+    v8 = (int *)((char *)this + 136);
+    v16 = v15 == 1;
+    if ( v15 != 1 )
+      v16 = v15 == 4;
+    if ( !v16 )
+      return AttachmentDie(v8);
+    v10 = (TodParticleSystem *)*v8;
+    goto LABEL_8;
+  }
+  if ( v5 == 9 )
+  {
+    result = (int *)Board::ZombieTryToGet(*((_DWORD *)this + 1), *((_DWORD *)this + 37));
+    if ( result )
+    {
+      v17 = (Zombie *)result;
+      result = (int *)Zombie::EffectedByDamage((Zombie *)result, *((_DWORD *)this + 32));
+      if ( result )
+      {
+        v18 = *((_DWORD *)this + 26);
+        switch ( v18 )
+        {
+          case 0:
+          case 1:
+          case 13:
+          case 14:
+            v19 = *((_DWORD *)this + 3);
+            v20 = *((_DWORD *)this + 4);
+            v21 = *((_DWORD *)this + 5);
+            v51 = *((_DWORD *)this + 2) - 15;
+            v22 = v20 + 15;
+            goto LABEL_24;
+          case 3:
+          case 5:
+            v25 = *((_DWORD *)this + 3);
+            v26 = *((_DWORD *)this + 5);
+            v51 = *((_DWORD *)this + 2) + 20;
+            v52 = v25;
+            v53 = 60;
+            v54 = v26;
+            break;
+          case 6:
+          case 15:
+          case 16:
+            v19 = *((_DWORD *)this + 3);
+            v27 = *((_DWORD *)this + 4);
+            v21 = *((_DWORD *)this + 5);
+            v51 = *((_DWORD *)this + 2);
+            v22 = v27 - 10;
+LABEL_24:
+            v52 = v19;
+            v53 = v22;
+            v54 = v21;
+            break;
+          case 11:
+            v23 = *((_DWORD *)this + 3);
+            v24 = *((_DWORD *)this + 5);
+            v51 = *((_DWORD *)this + 2) + *((_DWORD *)this + 4) / 2 - 115;
+            v52 = v23 + v24 / 2 - 115;
+            v53 = 230;
+            v54 = 230;
+            break;
+          default:
+            if ( v18 == 8 )
+            {
+              v28 = *((_DWORD *)this + 3);
+              v29 = *((_DWORD *)this + 4);
+              v30 = *((_DWORD *)this + 5);
+              v51 = *((_DWORD *)this + 2) - 25;
+              v52 = v28;
+              v53 = v29 + 25;
+            }
+            else
+            {
+              v31 = *((_DWORD *)this + 3);
+              v32 = *((_DWORD *)this + 4);
+              v30 = *((_DWORD *)this + 5);
+              v51 = *((_DWORD *)this + 2);
+              v52 = v31;
+              v53 = v32;
+            }
+            v54 = v30;
+            break;
+        }
+        Zombie::GetZombieRect((Zombie *)&v48);
+        result = (int *)GetRectOverlap(&v51, &v48);
+        if ( (int)result >= 0 )
+        {
+          v33 = *((float *)this + 16);
+          v14.i32[0] = v49;
+          v34 = (int32x2_t)vcvt_f32_s32((int32x2_t)v14);
+          if ( v33 > *(float *)v34.i32 )
+          {
+            result = v50;
+            v34.i32[0] = (__int32)v50 + v49;
+            if ( v33 < vcvt_f32_s32(v34).f32[0] )
+            {
+              v35 = this;
+              v36 = v17;
+              return Projectile::DoImpact(v35, v36);
+            }
+          }
+        }
+      }
+    }
+    return result;
+  }
+  result = (int *)*((_DWORD *)this + 26);
+  if ( result )
+  {
+    if ( result != (int *)7 )
+      goto LABEL_39;
+    v37 = *((float *)this + 16);
+    v14.i32[0] = Sexy::BOARD_TOP_OFFSET + 600;
+    v14 = vcvt_f32_s32((int32x2_t)v14);
+    if ( v37 > v14.f32[0] || v37 < 40.0 )
+    {
+      *((_BYTE *)this + 92) = 1;
+      return AttachmentDie((int *)this + 34);
+    }
+  }
+  v13.i32[0] = *((_DWORD *)this + 16);
+  v14.i32[0] = *((_DWORD *)this + 22);
+  v13 = vsub_f32(v14, v13);
+  if ( v13.f32[0] > 90.0 )
+    return result;
+LABEL_39:
+  if ( v5 == 8 )
+    return result;
+  if ( result == (int *)16 )
+  {
+    result = (int *)Projectile::FindCollisionTargetPlant(this);
+    if ( !result )
+      return result;
+    v42 = result[49];
+    if ( v42 < 25 )
+      v42 = 25;
+    result[49] = v42;
+    result[86] = 3000;
+    *((_BYTE *)result + 348) = 0;
+    Plant::SetSleeping((signed __int32)result, 1);
+    LawnApp::PlayFoley(*(_DWORD *)this, 1);
+    *((_BYTE *)this + 92) = 1;
+    v43 = *((_DWORD *)this + 26);
+    v8 = (int *)((char *)this + 136);
+    v44 = v43 == 1;
+    if ( v43 != 1 )
+      v44 = v43 == 4;
+    if ( !v44 )
+      return AttachmentDie(v8);
+    v10 = (TodParticleSystem *)*v8;
+    goto LABEL_8;
+  }
+  if ( result == (int *)13 )
+  {
+    CollisionTargetPlant = Projectile::FindCollisionTargetPlant(this);
+    if ( CollisionTargetPlant )
+    {
+      *((_DWORD *)CollisionTargetPlant + 19) -= gProjectileDefinition[3 * *((_DWORD *)this + 26) + 2];
+      v39 = *((_DWORD *)CollisionTargetPlant + 49);
+      if ( v39 < 25 )
+        v39 = 25;
+      *((_DWORD *)CollisionTargetPlant + 49) = v39;
+      LawnApp::PlayFoley(*(_DWORD *)this, 1);
+      v13.i32[0] = -3.0;
+      v3.i32[0] = *((_DWORD *)this + 15);
+      v14.i32[0] = 17.0;
+      v4.i32[0] = *((_DWORD *)this + 16);
+      LawnApp::AddTodParticle(
+        *(_DWORD *)this,
+        vadd_f32(v3, v13).i32[0],
+        vadd_f32(v4, v14).i32[0],
+        *((_DWORD *)this + 8) + 1,
+        37);
+      *((_BYTE *)this + 92) = 1;
+      v40 = *((_DWORD *)this + 26);
+      v41 = v40 == 1;
+      if ( v40 != 1 )
+        v41 = v40 == 4;
+      if ( v41 )
+      {
+        AttachmentCrossFade(*((TodParticleSystem **)this + 34), "FadeOut");
+        AttachmentDetach((int *)this + 34);
+      }
+      else
+      {
+        AttachmentDie((int *)this + 34);
+      }
+    }
+    result = (int *)Projectile::FindCollisionMindControlledTarget(this);
+  }
+  else
+  {
+    result = (int *)Projectile::FindCollisionTarget(this);
+  }
+  if ( result )
+  {
+    v36 = (Zombie *)result;
+    if ( !*((_BYTE *)result + 202) )
+      goto LABEL_69;
+    v45 = *((_DWORD *)this + 25);
+    v46 = v45 == 6;
+    if ( v45 != 6 )
+      v46 = v45 == 9;
+    if ( v46
+      || (v47 = *((_DWORD *)this + 26), v47 > 0xF)
+      || ((1 << v47) & 0x80D3) == 0
+      || (result = (int *)*((unsigned __int8 *)this + 124), *((_BYTE *)this + 124)) )
+    {
+LABEL_69:
+      v35 = this;
+      return Projectile::DoImpact(v35, v36);
+    }
+  }
+  return result;
+}
+
+
+3134. __ZN10Projectile18UpdateNormalMotionEv  (Address: 0x151e78)
+伪c代码:
+int *__fastcall Projectile::UpdateNormalMotion(Projectile *this)
+{
+  float32x2_t v1; // d0
+  float32x2_t v2; // d1
+  float32x2_t v3; // d2
+  float32x2_t v4; // d3
+  float32x2_t v5; // d4
+  float32x2_t v6; // d5
+  float32x2_t v7; // d8
+  float v9; // r0
+  int v10; // r1
+  float32x2_t v11; // d8
+  Zombie *v12; // r0
+  Zombie *v13; // r5
+  __int32 v14; // r0
+  __int64 v15; // r8
+  float32x2_t v16; // d1
+  float32x2_t v17; // d2
+  float32x2_t v18; // d1
+  float32x2_t v19; // d0
+  float32x2_t v20; // d3
+  float32x2_t v21; // d2
+  float32x2_t v22; // d4
+  float32x2_t v23; // d1
+  float32x2_t v24; // d0
+  float32x2_t v25; // d1
+  float32x2_t v26; // d0
+  float32x2_t v27; // d8
+  int v28; // r2
+  unsigned __int32 v29; // s4
+  int v30; // r1
+  float32x2_t v31; // d2
+  float32x2_t v32; // d0
+  float32x2_t v33; // d8
+  float32x2_t v34; // d1
+  float32x2_t v35; // d0
+  float32x2_t v36; // d0
+  float32x2_t v37; // d1
+  float32x2_t v38; // d0
+  double v39; // r0
+  double v40; // d16
+  float32x2_t v41; // d1
+  _DWORD v43[10]; // [sp+0h] [bp-28h] BYREF
+
+  v9 = COERCE_FLOAT(LawnApp::GetAdaptiveFrames(*(LawnApp **)this, 1.0));
+  v10 = *((_DWORD *)this + 25);
+  v7.f32[0] = v9;
+  switch ( v10 )
+  {
+    case 3:
+      if ( *((int *)this + 27) <= 59 )
+      {
+        v1.i32[0] = -0.5;
+        v2.i32[0] = *((_DWORD *)this + 16);
+        v1 = vadd_f32(v2, vmul_f32(v7, v1));
+        *((_DWORD *)this + 16) = v1.i32[0];
+      }
+      v1.i32[0] = 1079320248;
+      goto LABEL_3;
+    case 4:
+      if ( *((int *)this + 27) <= 59 )
+      {
+        v1.i32[0] = -0.5;
+        v2.i32[0] = *((_DWORD *)this + 16);
+        v1 = vadd_f32(v2, vmul_f32(v7, v1));
+        *((_DWORD *)this + 16) = v1.i32[0];
+      }
+      goto LABEL_2;
+    case 6:
+LABEL_2:
+      v1.i32[0] = -1068163400;
+      goto LABEL_3;
+    case 7:
+      v2.i32[0] = *((_DWORD *)this + 19);
+      v31 = vmul_f32(v2, v7);
+      v1.i32[0] = *((_DWORD *)this + 16);
+      v32 = vadd_f32(v1, v31);
+      *((_DWORD *)this + 16) = v32.i32[0];
+      v5.i32[0] = *((_DWORD *)this + 18);
+      v4.i32[0] = *((_DWORD *)this + 15);
+      v33 = vadd_f32(v4, vmul_f32(v5, v7));
+      *((_DWORD *)this + 15) = v33.i32[0];
+      v4.i32[0] = *((_DWORD *)this + 22);
+      *((_DWORD *)this + 22) = vadd_f32(v4, v31).u32[0];
+      if ( v2.f32[0] == 0.0 )
+        break;
+      v30 = vcvt_s32_f32(v33).u32[0];
+      v28 = vcvt_s32_f32(v32).u32[0];
+      goto LABEL_14;
+    case 8:
+      v1.i32[0] = *((_DWORD *)this + 20);
+      if ( v1.f32[0] < 0.0 )
+      {
+        v2.i32[0] = 990057071;
+        v4.i32[0] = 0;
+        v34 = vmul_f32(v7, v2);
+        v3.i32[0] = 1061752795;
+        v35 = vadd_f32(v1, v34);
+        v34.i32[0] = -1087163596;
+        v36 = vmin_f32(v4, v35);
+        v4.i32[0] = 1050253722;
+        *((_DWORD *)this + 20) = v36.i32[0];
+        v37 = vmul_f32(vmul_f32(v36, v34), v3);
+        v3.i32[0] = *((_DWORD *)this + 16);
+        v1 = vadd_f32(v3, vmul_f32(v36, v7));
+        *((_DWORD *)this + 16) = v1.i32[0];
+        *((_DWORD *)this + 29) = vadd_f32(v37, v4).u32[0];
+      }
+      v1.i32[0] = 1053609165;
+LABEL_3:
+      v11 = vmul_f32(v7, v1);
+      v1.i32[0] = *((_DWORD *)this + 15);
+      *((_DWORD *)this + 15) = vadd_f32(v1, v11).u32[0];
+      break;
+    case 9:
+      v12 = (Zombie *)Board::ZombieTryToGet(*((_DWORD *)this + 1), *((_DWORD *)this + 37));
+      if ( v12 )
+      {
+        v13 = v12;
+        if ( Zombie::EffectedByDamage(v12, *((_DWORD *)this + 32)) )
+        {
+          Zombie::GetZombieRect((Zombie *)v43);
+          v14 = Zombie::ZombieTargetLeadX(v13, 0.0);
+          v15 = *((_QWORD *)this + 2);
+          v1.i32[0] = *((_DWORD *)this + 15);
+          v3.i32[0] = SHIDWORD(v15) / 2;
+          v4.i32[0] = (int)v15 / 2;
+          v2.i32[0] = *((_DWORD *)this + 16);
+          v5.i32[0] = v43[1] + v43[3] / 2;
+          v16 = vadd_f32(v2, vcvt_f32_s32((int32x2_t)v3));
+          v17 = vcvt_f32_s32((int32x2_t)v5);
+          v5.i32[0] = v14;
+          v18 = vsub_f32(v17, v16);
+          v19 = vsub_f32(v5, vadd_f32(v1, vcvt_f32_s32((int32x2_t)v4)));
+          v20 = vmul_f32(v19, v19);
+          v21 = vadd_f32(v20, vmul_f32(v18, v18));
+          v21.f32[0] = sqrtf(v21.f32[0]);
+          if ( v21.f32[0] != 0.0 )
+          {
+            v18.f32[0] = v18.f32[0] / v21.f32[0];
+            v19.f32[0] = v19.f32[0] / v21.f32[0];
+          }
+          v5.i32[0] = *((_DWORD *)this + 27);
+          v6.i32[0] = 981668463;
+          v21.i32[0] = *((_DWORD *)this + 19);
+          v20.i32[0] = *((_DWORD *)this + 18);
+          v22 = vmul_f32(vcvt_f32_s32((int32x2_t)v5), v6);
+          v23 = vadd_f32(v21, vmul_f32(v18, v22));
+          v24 = vadd_f32(v20, vmul_f32(v19, v22));
+          v4 = vmul_f32(v24, v24);
+          v3 = vadd_f32(v4, vmul_f32(v23, v23));
+          v3.f32[0] = sqrtf(v3.f32[0]);
+          if ( v3.f32[0] != 0.0 )
+          {
+            v23.f32[0] = v23.f32[0] / v3.f32[0];
+            v24.f32[0] = v24.f32[0] / v3.f32[0];
+          }
+          v1 = vadd_f32(v24, v24);
+          v2 = vadd_f32(v23, v23);
+          *((_DWORD *)this + 18) = v1.i32[0];
+          *((_DWORD *)this + 19) = v2.i32[0];
+          *((_DWORD *)this + 29) = COERCE_UNSIGNED_INT(atan2f(v2.f32[0], v1.f32[0])) ^ 0x80000000;
+        }
+      }
+      v2.i32[0] = *((_DWORD *)this + 19);
+      v25 = vmul_f32(v2, v7);
+      v1.i32[0] = *((_DWORD *)this + 16);
+      v26 = vadd_f32(v1, v25);
+      *((_DWORD *)this + 16) = v26.i32[0];
+      v4.i32[0] = *((_DWORD *)this + 18);
+      v3.i32[0] = *((_DWORD *)this + 15);
+      v27 = vadd_f32(v3, vmul_f32(v4, v7));
+      v28 = vcvt_s32_f32(v26).u32[0];
+      v29 = vcvt_s32_f32(v27).u32[0];
+      *((_DWORD *)this + 15) = v27.i32[0];
+      v27.i32[0] = *((_DWORD *)this + 22);
+      v30 = v29;
+      *((_DWORD *)this + 22) = vadd_f32(v27, v25).u32[0];
+LABEL_14:
+      *((_DWORD *)this + 7) = Board::PixelToGridYKeepOnBoard(*((Board **)this + 1), v30, v28);
+      break;
+    default:
+      v1.i32[0] = 1079320248;
+      v2.i32[0] = *((_DWORD *)this + 15);
+      v38 = vadd_f32(v2, vmul_f32(v7, v1));
+      *((_DWORD *)this + 15) = v38.i32[0];
+      if ( v10 == 2 )
+      {
+        v39 = pow(0.970000029, v9);
+        v2.i32[0] = *((_DWORD *)this + 19);
+        v38.i32[0] = *((_DWORD *)this + 16);
+        v40 = v2.f32[0] * v39;
+        v41 = vmul_f32(v2, v7);
+        v3.f32[0] = v40;
+        *((_DWORD *)this + 16) = vadd_f32(v38, v41).u32[0];
+        *((_DWORD *)this + 19) = v3.i32[0];
+        v41.i32[0] = *((_DWORD *)this + 22);
+        *((_DWORD *)this + 22) = vadd_f32(v41, vmul_f32(v3, v7)).u32[0];
+      }
+      break;
+  }
+  Projectile::CheckForCollision(this);
+  return Projectile::CheckForHighGround((Board **)this);
+}
+
+
+3135. __ZN10Projectile12UpdateMotionEv  (Address: 0x15224c)
+伪c代码:
+__int32 __fastcall Projectile::UpdateMotion(Projectile *this)
+{
+  float32x2_t v1; // d0
+  float32x2_t v2; // d1
+  float32x2_t v3; // d2
+  float32x2_t v4; // d3
+  float32x2_t v5; // d8
+  int v6; // r4
+  int v8; // r0
+  int v9; // r4
+  __int32 result; // r0
+  __int64 v11; // r2
+  float32x2_t v12; // d0
+  float32x2_t v13; // d0
+
+  v6 = *((_DWORD *)this + 24);
+  if ( v6 >= 1 )
+  {
+    v8 = (*((_DWORD *)this + 14) + 1) % (*((_DWORD *)this + 13) * v6);
+    *((_DWORD *)this + 14) = v8;
+    *((_DWORD *)this + 12) = v8 / v6;
+  }
+  v9 = *((_DWORD *)this + 7);
+  v5.i32[0] = Board::GetPosYBasedOnRow(*((Board **)this + 1), *((float32_t *)this + 15), v9);
+  if ( *((_DWORD *)this + 25) == 1 )
+    Projectile::UpdateLobMotion(this);
+  else
+    Projectile::UpdateNormalMotion(this);
+  result = Board::GetPosYBasedOnRow(*((Board **)this + 1), *((float32_t *)this + 15), v9);
+  v11 = *(_QWORD *)((char *)this + 100);
+  v1.i32[0] = result;
+  v12 = vsub_f32(v1, v5);
+  if ( HIDWORD(v11) == 11 )
+    v12.i32[0] = 0;
+  if ( (_DWORD)v11 == 1 )
+  {
+    v2.i32[0] = *((_DWORD *)this + 16);
+    v2 = vadd_f32(v2, v12);
+    *((_DWORD *)this + 16) = v2.i32[0];
+    v3.i32[0] = *((_DWORD *)this + 17);
+    v3 = vsub_f32(v3, v12);
+    *((_DWORD *)this + 17) = v3.i32[0];
+  }
+  else
+  {
+    if ( (_DWORD)v11 == 8 )
+    {
+      v2.i32[0] = *((_DWORD *)this + 16);
+      v2 = vadd_f32(v2, v12);
+      *((_DWORD *)this + 16) = v2.i32[0];
+    }
+    v2.i32[0] = *((_DWORD *)this + 16);
+    v3.i32[0] = *((_DWORD *)this + 17);
+  }
+  v4.i32[0] = *((_DWORD *)this + 22);
+  v13 = vadd_f32(v4, v12);
+  *((_DWORD *)this + 22) = v13.i32[0];
+  v13.i32[0] = *((_DWORD *)this + 15);
+  *((_DWORD *)this + 2) = vcvt_s32_f32(v13).u32[0];
+  *((_DWORD *)this + 3) = vcvt_s32_f32(vadd_f32(v2, v3)).u32[0];
+  return result;
+}
+
+
+3136. __ZN10Projectile6UpdateEv  (Address: 0x152368)
+伪c代码:
+int *__fastcall Projectile::Update(Projectile *this)
+{
+  float32x2_t v1; // d0
+  float32x2_t v2; // d1
+  int32x2_t v3; // d2
+  int AdaptiveFrames; // r5
+  int *result; // r0
+  unsigned int v7; // r0
+  int v8; // r1
+  int v9; // r0
+  float32x2_t v10; // d2
+  float32x2_t v11; // d1
+  float32x2_t v12; // d0
+
+  AdaptiveFrames = LawnApp::GetAdaptiveFrames(*(LawnApp **)this, 1);
+  *((_DWORD *)this + 27) += AdaptiveFrames;
+  if ( *(_DWORD *)(*(_DWORD *)this + 1892) == 3
+    || (result = (int *)CutScene::ShouldRunUpsellBoard(*(CutScene **)(*((_DWORD *)this + 1) + 668))) != 0 )
+  {
+    v7 = *((_DWORD *)this + 26);
+    if ( v7 > 0x10 )
+    {
+      v8 = 20;
+    }
+    else
+    {
+      v8 = 0;
+      if ( (((unsigned int)&loc_17C2C + 3) & (1 << v7)) == 0 )
+        v8 = 20;
+    }
+    if ( *((_DWORD *)this + 27) > v8 )
+      *((_DWORD *)this + 8) = Board::MakeRenderOrder((int)&loc_4A768, *((_DWORD *)this + 7), 0);
+    v3.i32[0] = AdaptiveFrames;
+    v9 = *((_DWORD *)this + 28);
+    v10 = vcvt_f32_s32(v3);
+    if ( v9 >= 1 )
+      *((_DWORD *)this + 28) = v9 - 1;
+    v2.i32[0] = *((_DWORD *)this + 30);
+    v11 = vmul_f32(v2, v10);
+    v1.i32[0] = *((_DWORD *)this + 29);
+    v12 = vadd_f32(v1, v11);
+    *((_DWORD *)this + 29) = v12.i32[0];
+    Projectile::UpdateMotion(this);
+    v12.i32[0] = *((_DWORD *)this + 16);
+    v11.i32[0] = *((_DWORD *)this + 17);
+    return AttachmentUpdateAndMove((int *)this + 34, *((float *)this + 15), vadd_f32(v12, v11).f32[0]);
+  }
+  return result;
+}
+
+
+3137. __ZN10Projectile20ProjectileInitializeEiiii14ProjectileType  (Address: 0x15245c)
+伪c代码:
+int __fastcall Projectile::ProjectileInitialize(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+  int32x2_t v6; // d0
+  float32x2_t v7; // d1
+  float32x2_t v8; // d2
+  float32x2_t v9; // d3
+  float32x2_t v12; // d0
+  float v13; // s16
+  int v14; // r6
+  float32x2_t v15; // d0
+  Board *v16; // r0
+  float v17; // r1
+  int v18; // r11
+  float32_t v19; // r0
+  float v20; // r1
+  TodParticleSystem *v21; // r0
+  int v22; // r1
+  Sexy *Width; // r0
+  int v24; // r1
+  Sexy *Height; // r0
+  int v26; // r1
+  int v27; // s2
+  TodParticleSystem *v28; // r0
+  int result; // r0
+  float32x2_t v30; // d0
+
+  v6.i32[0] = a3;
+  v7.i32[0] = a2;
+  v12 = vcvt_f32_s32(v6);
+  LODWORD(v13) = vcvt_f32_s32((int32x2_t)v7).u32[0];
+  v14 = Board::PixelToGridXKeepOnBoard(*(Board **)(a1 + 4), a2, a3);
+  *(_DWORD *)(a1 + 104) = a6;
+  *(float *)(a1 + 60) = v13;
+  *(_QWORD *)(a1 + 64) = v12.u32[0];
+  *(_DWORD *)(a1 + 72) = 0;
+  *(_DWORD *)(a1 + 76) = 0;
+  *(_DWORD *)(a1 + 80) = 0;
+  *(_DWORD *)(a1 + 84) = 0;
+  if ( a6 )
+  {
+    v7.i32[0] = 1116078080;
+    v12.i32[0] = Board::GridToPixelY(*(Board **)(a1 + 4), v14, a5);
+    v12 = vcvt_f32_s32((int32x2_t)v12);
+  }
+  else
+  {
+    v7.i32[0] = 1113849856;
+  }
+  v15 = vadd_f32(v12, v7);
+  *(_DWORD *)(a1 + 88) = v15.i32[0];
+  *(_DWORD *)(a1 + 100) = 0;
+  *(_DWORD *)(a1 + 48) = 0;
+  *(_DWORD *)(a1 + 52) = 1;
+  *(_DWORD *)(a1 + 28) = a5;
+  *(_DWORD *)(a1 + 128) = 0;
+  *(_DWORD *)(a1 + 132) = -1;
+  *(_BYTE *)(a1 + 92) = 0;
+  *(_DWORD *)(a1 + 136) = 0;
+  *(_DWORD *)(a1 + 140) = 0;
+  *(_DWORD *)(a1 + 144) = 0;
+  *(_DWORD *)(a1 + 148) = 0;
+  *(_DWORD *)(a1 + 152) = -1;
+  v16 = *(Board **)(a1 + 4);
+  *(_BYTE *)(a1 + 124) = *((_DWORD *)v16 + 6 * v14 + a5 + 172) == 4;
+  if ( Board::StageHasRoof(v16) && v13 < 480.0 )
+  {
+    v15.i32[0] = -12.0;
+    v7.i32[0] = *(_DWORD *)(a1 + 88);
+    v15 = vadd_f32(v7, v15);
+    *(_DWORD *)(a1 + 88) = v15.i32[0];
+  }
+  *(_DWORD *)(a1 + 32) = a4;
+  *(_DWORD *)(a1 + 108) = 0;
+  *(_DWORD *)(a1 + 112) = 0;
+  *(_DWORD *)(a1 + 116) = 0;
+  *(_DWORD *)(a1 + 120) = 0;
+  *(_DWORD *)(a1 + 16) = 40;
+  *(_DWORD *)(a1 + 20) = 40;
+  *(_DWORD *)(a1 + 96) = 0;
+  switch ( *(_DWORD *)(a1 + 104) )
+  {
+    case 1:
+      v15.i32[0] = 13.0;
+      v9.i32[0] = *(_DWORD *)(a1 + 64);
+      v7.i32[0] = 8.0;
+      v8.i32[0] = *(_DWORD *)(a1 + 60);
+      v15 = vadd_f32(v9, v15);
+      v21 = LawnApp::AddTodParticle(*(_DWORD *)a1, vadd_f32(v8, v7).i32[0], v15.i32[0], 400000, 45);
+      AttachParticle((int *)(a1 + 136), (int)v21, 1090519040, 1095761920);
+      break;
+    case 2:
+    case 0xC:
+      v18 = -1084149638;
+      goto LABEL_9;
+    case 3:
+    case 5:
+      v18 = -1079977604;
+LABEL_9:
+      v19 = -0.08;
+      v20 = -0.02;
+      *(_DWORD *)(a1 + 116) = v18;
+      goto LABEL_10;
+    case 4:
+      v15.i32[0] = 13.0;
+      v7.i32[0] = *(_DWORD *)(a1 + 60);
+      v8.i32[0] = *(_DWORD *)(a1 + 64);
+      v27 = vadd_f32(v7, v15).u32[0];
+      v15 = vadd_f32(v8, v15);
+      v28 = LawnApp::AddTodParticle(*(_DWORD *)a1, v27, v15.i32[0], 400000, 50);
+      AttachParticle((int *)(a1 + 136), (int)v28, 1095761920, 1095761920);
+      break;
+    case 7:
+    case 0x10:
+      v15.i32[0] = 15.0;
+      v7.i32[0] = *(_DWORD *)(a1 + 88);
+      v15 = vadd_f32(v7, v15);
+      *(_DWORD *)(a1 + 88) = v15.i32[0];
+      *(_DWORD *)(a1 + 120) = RandRangeFloat(0.05, 0.1);
+      if ( !Sexy::Rand((Sexy *)2, v22) )
+      {
+        v15.i32[0] = *(_DWORD *)(a1 + 120);
+        v15 = vneg_f32(v15);
+        *(_DWORD *)(a1 + 120) = v15.i32[0];
+      }
+      break;
+    case 9:
+      *(_DWORD *)(a1 + 116) = Sexy::Rand((Sexy *)0x40C90FDB, v17);
+      v19 = 0.05;
+      v20 = 0.1;
+      goto LABEL_10;
+    case 0xA:
+      v19 = -0.2;
+      v20 = -0.08;
+      *(_DWORD *)(a1 + 116) = 0;
+LABEL_10:
+      *(_DWORD *)(a1 + 120) = RandRangeFloat(v19, v20);
+      break;
+    case 0xB:
+      Width = (Sexy *)Sexy::Image::GetWidth((Sexy::Image *)Sexy::IMAGE_REANIM_COBCANNON_COB);
+      *(_DWORD *)(a1 + 16) = Sexy::Inverse(Width, v24);
+      Height = (Sexy *)Sexy::Image::GetHeight((Sexy::Image *)Sexy::IMAGE_REANIM_COBCANNON_COB);
+      *(_DWORD *)(a1 + 20) = Sexy::Inverse(Height, v26);
+      *(_DWORD *)(a1 + 116) = 1070141403;
+      break;
+    case 0xE:
+      *(_DWORD *)(a1 + 128) = 1;
+      break;
+    default:
+      break;
+  }
+  result = 0;
+  *(_DWORD *)(a1 + 56) = 0;
+  v15.i32[0] = *(_DWORD *)(a1 + 60);
+  v30 = (float32x2_t)vcvt_s32_f32(v15);
+  *(_DWORD *)(a1 + 8) = v30.i32[0];
+  v30.i32[0] = *(_DWORD *)(a1 + 64);
+  *(_DWORD *)(a1 + 12) = vcvt_s32_f32(v30).u32[0];
+  return result;
+}
+

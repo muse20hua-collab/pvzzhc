@@ -1,0 +1,374 @@
+5858. -[GADMAdapterGoogleAdMobAds setupRequest]  (Address: 0x25c1d8)
+伪c代码:
+id __cdecl -[GADMAdapterGoogleAdMobAds setupRequest](GADMAdapterGoogleAdMobAds *self, SEL a2)
+{
+  id v3; // r10
+  id v4; // r0
+  id v5; // r0
+  id v6; // r0
+  unsigned __int8 v7; // r1
+  GADMAdNetworkConnector *connector; // r0
+  id v9; // r6
+  id v10; // r4
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  id v14; // r0
+  id v15; // r0
+  NSMutableDictionary *v16; // r0
+  NSMutableDictionary *v17; // r6
+  id v18; // r0
+  id v19; // r2
+  GADAdMobExtras *v20; // r0
+  GADAdMobExtras *v21; // r0
+  GADAdMobExtras *v22; // r4
+
+  v3 = +[GADRequest request](&OBJC_CLASS___GADRequest, sel_request);
+  v4 = -[GADMAdNetworkConnector testMode](self->connector_, sel_testMode);
+  objc_msgSend(v3, sel_setTesting_, v4);
+  v5 = -[GADMAdNetworkConnector userGender](self->connector_, sel_userGender);
+  objc_msgSend(v3, sel_setGender_, v5);
+  v6 = -[GADMAdNetworkConnector userBirthday](self->connector_, sel_userBirthday);
+  objc_msgSend(v3, sel_setBirthday_, v6);
+  v7 = (unsigned __int8)-[GADMAdNetworkConnector userHasLocation](self->connector_, sel_userHasLocation);
+  connector = self->connector_;
+  if ( v7 )
+  {
+    v9 = -[GADMAdNetworkConnector userLatitude](connector, sel_userLatitude);
+    v10 = -[GADMAdNetworkConnector userLongitude](self->connector_, sel_userLongitude);
+    v11 = -[GADMAdNetworkConnector userLocationAccuracyInMeters](self->connector_, sel_userLocationAccuracyInMeters);
+    objc_msgSend(v3, sel_setLocationWithLatitude_longitude_accuracy_, v9, v10, v11);
+  }
+  else if ( -[GADMAdNetworkConnector userLocationDescription](connector, sel_userLocationDescription) )
+  {
+    objc_msgSend(v3, sel_setLocationWithDescription_);
+  }
+  v12 = -[GADMAdNetworkConnector userKeywords](self->connector_, sel_userKeywords);
+  v13 = objc_msgSend(v12, sel_mutableCopy);
+  v14 = objc_msgSend(v13, sel_autorelease_0);
+  objc_msgSend(v3, sel_setKeywords_, v14);
+  v15 = -[GADMAdNetworkConnector networkExtras](self->connector_, sel_networkExtras);
+  if ( objc_msgSend(v15, sel_additionalParameters) )
+    v16 = +[NSMutableDictionary dictionaryWithDictionary:](
+            &OBJC_CLASS___NSMutableDictionary,
+            sel_dictionaryWithDictionary_);
+  else
+    v16 = (NSMutableDictionary *)+[NSMutableDictionary dictionary](&OBJC_CLASS___NSMutableDictionary, sel_dictionary);
+  v17 = v16;
+  v18 = -[GADMAdNetworkConnector credentials](self->connector_, sel_credentials);
+  v19 = objc_msgSend(v18, sel_objectForKey_, CFSTR("mad_hac"));
+  if ( v19 )
+    -[NSMutableDictionary setValue:forKey:](v17, sel_setValue_forKey_, v19, CFSTR("mad_hac"));
+  v20 = +[GADAdMobExtras alloc](&OBJC_CLASS___GADAdMobExtras, sel_alloc);
+  v21 = -[GADAdMobExtras init](v20, sel_init);
+  v22 = -[GADAdMobExtras autorelease](v21, sel_autorelease_0);
+  -[GADAdMobExtras setAdditionalParameters:](v22, sel_setAdditionalParameters_, v17);
+  objc_msgSend(v3, sel_registerAdNetworkExtras_, v22);
+  return v3;
+}
+
+------------------------------
+
+5859. -[GADMAdapterGoogleAdMobAds dealloc]  (Address: 0x25c490)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds dealloc](GADMAdapterGoogleAdMobAds *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-18h] BYREF
+
+  -[GADMAdapterGoogleAdMobAds stopBeingDelegate](self, "stopBeingDelegate");
+  MEMORY[0x621EB4](self->interstitial_, "release");
+  self->interstitial_ = 0;
+  MEMORY[0x621DB8](self->banner_, "release");
+  self->banner_ = 0;
+  -[GADMAdapterGoogleAdMobAds setConnector:](self, "setConnector:", 0);
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADMAdapterGoogleAdMobAds;
+  -[GADMAdapterGoogleAdMobAds dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5860. +[GADMAdapterGoogleAdMobAds adapterVersion]  (Address: 0x25c530)
+伪c代码:
+id __cdecl +[GADMAdapterGoogleAdMobAds adapterVersion](id a1, SEL a2)
+{
+  return +[GADRequest sdkVersion](&OBJC_CLASS___GADRequest, "sdkVersion");
+}
+
+------------------------------
+
+5861. +[GADMAdapterGoogleAdMobAds networkExtrasClass]  (Address: 0x25c554)
+伪c代码:
+Class __cdecl +[GADMAdapterGoogleAdMobAds networkExtrasClass](id a1, SEL a2)
+{
+  return (Class)MEMORY[0x621B50](&OBJC_CLASS___GADAdMobExtras, "class");
+}
+
+------------------------------
+
+5862. -[GADMAdapterGoogleAdMobAds initWithGADMAdNetworkConnector:]  (Address: 0x25c578)
+伪c代码:
+GADMAdapterGoogleAdMobAds *__cdecl -[GADMAdapterGoogleAdMobAds initWithGADMAdNetworkConnector:](
+        GADMAdapterGoogleAdMobAds *self,
+        SEL a2,
+        id a3)
+{
+  GADMAdapterGoogleAdMobAds *v4; // r0
+  GADMAdapterGoogleAdMobAds *v5; // r5
+  objc_super v7; // [sp+0h] [bp-10h] BYREF
+
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___GADMAdapterGoogleAdMobAds;
+  v4 = MEMORY[0x622050](&v7, "init");
+  v5 = v4;
+  if ( v4 )
+    -[GADMAdapterGoogleAdMobAds setConnector:](v4, "setConnector:", a3);
+  return v5;
+}
+
+------------------------------
+
+5863. -[GADMAdapterGoogleAdMobAds getBannerWithSize:]  (Address: 0x25c5c0)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[GADMAdapterGoogleAdMobAds getBannerWithSize:](GADMAdapterGoogleAdMobAds *self, SEL a2, GADAdSize a3)
+{
+  CGFloat height; // r6
+  CGFloat width; // r5
+  id v6; // r0
+  id v7; // r8
+  GADBannerView *v8; // r0
+  GADBannerView *banner; // r5
+  id v10; // r0
+  GADBannerView *v11; // r5
+  id v12; // r0
+
+  height = a3.size.height;
+  width = a3.size.width;
+  v6 = -[GADMAdapterGoogleAdMobAds setupRequest](self, "setupRequest");
+  v7 = objc_msgSend(v6, "retain");
+  v8 = MEMORY[0x6219E8](&OBJC_CLASS___GADBannerView, "alloc");
+  self->banner_ = -[GADBannerView initWithAdSize:](v8, "initWithAdSize:", width, height, a3.flags);
+  banner = self->banner_;
+  v10 = MEMORY[0x622054](self->connector_, "publisherId");
+  -[GADBannerView setAdUnitID:](banner, "setAdUnitID:", v10);
+  -[GADBannerView setDelegate:](self->banner_, "setDelegate:", self);
+  v11 = self->banner_;
+  v12 = MEMORY[0x622058](self->connector_, "viewControllerForPresentingModalView");
+  -[GADBannerView setRootViewController:](v11, "setRootViewController:", v12);
+  -[GADBannerView loadRequest:](self->banner_, "loadRequest:", v7);
+  objc_msgSend(v7, "release");
+}
+
+------------------------------
+
+5864. -[GADMAdapterGoogleAdMobAds getInterstitial]  (Address: 0x25c6e4)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds getInterstitial](GADMAdapterGoogleAdMobAds *self, SEL a2)
+{
+  id v3; // r0
+  id v4; // r8
+  GADInterstitial *v5; // r0
+  GADInterstitial *interstitial; // r6
+  id v7; // r0
+
+  v3 = -[GADMAdapterGoogleAdMobAds setupRequest](self, "setupRequest");
+  v4 = objc_msgSend(v3, "retain");
+  v5 = MEMORY[0x6219C8](&OBJC_CLASS___GADInterstitial, "alloc");
+  self->interstitial_ = -[GADInterstitial init](v5, "init");
+  interstitial = self->interstitial_;
+  v7 = MEMORY[0x622054](self->connector_, "publisherId");
+  -[GADInterstitial setAdUnitID:](interstitial, "setAdUnitID:", v7);
+  -[GADInterstitial setDelegate:](self->interstitial_, "setDelegate:", self);
+  -[GADInterstitial loadRequest:](self->interstitial_, "loadRequest:", v4);
+  objc_msgSend(v4, "release");
+}
+
+------------------------------
+
+5865. -[GADMAdapterGoogleAdMobAds stopBeingDelegate]  (Address: 0x25c7c8)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds stopBeingDelegate](GADMAdapterGoogleAdMobAds *self, SEL a2)
+{
+  -[GADBannerView setDelegate:](self->banner_, "setDelegate:", 0);
+  -[GADInterstitial setDelegate:](self->interstitial_, "setDelegate:", 0);
+}
+
+------------------------------
+
+5866. -[GADMAdapterGoogleAdMobAds isBannerAnimationOK:]  (Address: 0x25c808)
+伪c代码:
+char __cdecl -[GADMAdapterGoogleAdMobAds isBannerAnimationOK:](GADMAdapterGoogleAdMobAds *self, SEL a2, int a3)
+{
+  return 1;
+}
+
+------------------------------
+
+5867. -[GADMAdapterGoogleAdMobAds presentInterstitialFromRootViewController:]  (Address: 0x25c80c)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds presentInterstitialFromRootViewController:](
+        GADMAdapterGoogleAdMobAds *self,
+        SEL a2,
+        id a3)
+{
+  -[GADInterstitial presentFromRootViewController:](self->interstitial_, "presentFromRootViewController:", a3);
+}
+
+------------------------------
+
+5868. -[GADMAdapterGoogleAdMobAds changeAdSizeTo:]  (Address: 0x25c830)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[GADMAdapterGoogleAdMobAds changeAdSizeTo:](GADMAdapterGoogleAdMobAds *self, SEL a2, GADAdSize a3)
+{
+  -[GADBannerView setAdSize:](self->banner_, "setAdSize:", a3.size.width, a3.size.height, a3.flags);
+}
+
+------------------------------
+
+5869. -[GADMAdapterGoogleAdMobAds adViewDidReceiveAd:]  (Address: 0x25c864)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds adViewDidReceiveAd:](GADMAdapterGoogleAdMobAds *self, SEL a2, id a3)
+{
+  MEMORY[0x62205C](self->connector_, "adapter:didReceiveAdView:", self, a3);
+}
+
+------------------------------
+
+5870. -[GADMAdapterGoogleAdMobAds adView:didFailToReceiveAdWithError:]  (Address: 0x25c88c)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds adView:didFailToReceiveAdWithError:](
+        GADMAdapterGoogleAdMobAds *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  MEMORY[0x622060](self->connector_, "adapter:didFailAd:");
+}
+
+------------------------------
+
+5871. -[GADMAdapterGoogleAdMobAds adViewWillPresentScreen:]  (Address: 0x25c8b4)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds adViewWillPresentScreen:](GADMAdapterGoogleAdMobAds *self, SEL a2, id a3)
+{
+  MEMORY[0x622064](self->connector_, "adapter:clickDidOccurInBanner:", self, a3);
+  MEMORY[0x622068](self->connector_, "adapterWillPresentFullScreenModal:", self);
+}
+
+------------------------------
+
+5872. -[GADMAdapterGoogleAdMobAds adViewWillDismissScreen:]  (Address: 0x25c8f4)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds adViewWillDismissScreen:](GADMAdapterGoogleAdMobAds *self, SEL a2, id a3)
+{
+  MEMORY[0x62206C](self->connector_, "adapterWillDismissFullScreenModal:");
+}
+
+------------------------------
+
+5873. -[GADMAdapterGoogleAdMobAds adViewDidDismissScreen:]  (Address: 0x25c91c)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds adViewDidDismissScreen:](GADMAdapterGoogleAdMobAds *self, SEL a2, id a3)
+{
+  MEMORY[0x622070](self->connector_, "adapterDidDismissFullScreenModal:");
+}
+
+------------------------------
+
+5874. -[GADMAdapterGoogleAdMobAds adViewWillLeaveApplication:]  (Address: 0x25c944)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds adViewWillLeaveApplication:](GADMAdapterGoogleAdMobAds *self, SEL a2, id a3)
+{
+  MEMORY[0x622064](self->connector_, "adapter:clickDidOccurInBanner:", self, a3);
+  MEMORY[0x622074](self->connector_, "adapterWillLeaveApplication:", self);
+}
+
+------------------------------
+
+5875. -[GADMAdapterGoogleAdMobAds interstitialDidReceiveAd:]  (Address: 0x25c984)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds interstitialDidReceiveAd:](GADMAdapterGoogleAdMobAds *self, SEL a2, id a3)
+{
+  MEMORY[0x622078](self->connector_, "adapter:didReceiveInterstitial:", self, a3);
+}
+
+------------------------------
+
+5876. -[GADMAdapterGoogleAdMobAds interstitial:didFailToReceiveAdWithError:]  (Address: 0x25c9ac)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds interstitial:didFailToReceiveAdWithError:](
+        GADMAdapterGoogleAdMobAds *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  MEMORY[0x62207C](self->connector_, "adapter:didFailInterstitial:");
+}
+
+------------------------------
+
+5877. -[GADMAdapterGoogleAdMobAds interstitialWillPresentScreen:]  (Address: 0x25c9d4)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds interstitialWillPresentScreen:](
+        GADMAdapterGoogleAdMobAds *self,
+        SEL a2,
+        id a3)
+{
+  MEMORY[0x622080](self->connector_, "adapterWillPresentInterstitial:");
+}
+
+------------------------------
+
+5878. -[GADMAdapterGoogleAdMobAds interstitialWillDismissScreen:]  (Address: 0x25c9fc)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds interstitialWillDismissScreen:](
+        GADMAdapterGoogleAdMobAds *self,
+        SEL a2,
+        id a3)
+{
+  MEMORY[0x622084](self->connector_, "adapterWillDismissInterstitial:");
+}
+
+------------------------------
+
+5879. -[GADMAdapterGoogleAdMobAds interstitialDidDismissScreen:]  (Address: 0x25ca24)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds interstitialDidDismissScreen:](GADMAdapterGoogleAdMobAds *self, SEL a2, id a3)
+{
+  MEMORY[0x622088](self->connector_, "adapterDidDismissInterstitial:");
+}
+
+------------------------------
+
+5880. -[GADMAdapterGoogleAdMobAds interstitialWillLeaveApplication:]  (Address: 0x25ca4c)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds interstitialWillLeaveApplication:](
+        GADMAdapterGoogleAdMobAds *self,
+        SEL a2,
+        id a3)
+{
+  MEMORY[0x622074](self->connector_, "adapterWillLeaveApplication:");
+}
+
+------------------------------
+
+5881. -[GADMAdapterGoogleAdMobAds connector]  (Address: 0x25ca74)
+伪c代码:
+GADMAdNetworkConnector *__cdecl -[GADMAdapterGoogleAdMobAds connector](GADMAdapterGoogleAdMobAds *self, SEL a2)
+{
+  return self->connector_;
+}
+
+------------------------------
+
+5882. -[GADMAdapterGoogleAdMobAds setConnector:]  (Address: 0x25ca84)
+伪c代码:
+void __cdecl -[GADMAdapterGoogleAdMobAds setConnector:](GADMAdapterGoogleAdMobAds *self, SEL a2, id a3)
+{
+  self->connector_ = (GADMAdNetworkConnector *)a3;
+}
+
+------------------------------
+

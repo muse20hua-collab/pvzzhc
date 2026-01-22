@@ -1,0 +1,264 @@
+4958. -[GADSearchRequestPrivate setBackgroundSolid:]  (Address: 0x240984)
+伪c代码:
+void __cdecl -[GADSearchRequestPrivate setBackgroundSolid:](GADSearchRequestPrivate *self, SEL a2, id a3)
+{
+  self->backgroundColor_ = (UIColor *)objc_msgSend(a3, "retain");
+  self->gradientFrom_ = 0;
+  self->gradientTo_ = 0;
+}
+
+------------------------------
+
+4959. -[GADSearchRequestPrivate setBackgroundGradientFrom:toColor:]  (Address: 0x2409cc)
+伪c代码:
+void __cdecl -[GADSearchRequestPrivate setBackgroundGradientFrom:toColor:](
+        GADSearchRequestPrivate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  bool v6; // zf
+
+  v6 = a3 == 0;
+  if ( a3 )
+    v6 = a4 == 0;
+  if ( !v6 )
+  {
+    self->backgroundColor_ = 0;
+    self->gradientFrom_ = (UIColor *)objc_msgSend(a3, "retain");
+    self->gradientTo_ = (UIColor *)objc_msgSend(a4, "retain");
+  }
+}
+
+------------------------------
+
+4960. -[GADSearchRequestPrivate dealloc]  (Address: 0x240a28)
+伪c代码:
+void __cdecl -[GADSearchRequestPrivate dealloc](GADSearchRequestPrivate *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621264](self->query_, "release");
+  MEMORY[0x6219FC](self->backgroundColor_, "release");
+  MEMORY[0x6219FC](self->gradientFrom_, "release");
+  MEMORY[0x6219FC](self->gradientTo_, "release");
+  MEMORY[0x6219FC](self->headerColor_, "release");
+  MEMORY[0x6219FC](self->descriptionTextColor_, "release");
+  MEMORY[0x6219FC](self->anchorTextColor_, "release");
+  MEMORY[0x621264](self->fontFamily_, "release");
+  MEMORY[0x6219FC](self->borderColor_, "release");
+  MEMORY[0x621264](self->channels_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADSearchRequestPrivate;
+  -[GADSearchRequestPrivate dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+4961. -[GADSearchRequestPrivate query]  (Address: 0x240b2c)
+伪c代码:
+id __cdecl -[GADSearchRequestPrivate query](GADSearchRequestPrivate *self, SEL a2)
+{
+  return objc_getProperty(self, a2, 56, 0);
+}
+
+------------------------------
+
+4962. -[GADSearchRequestPrivate setQuery:]  (Address: 0x240b44)
+伪c代码:
+void __cdecl -[GADSearchRequestPrivate setQuery:](GADSearchRequestPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 56, a3, 0, 1);
+}
+
+------------------------------
+
+4963. -[GADSearchRequestPrivate backgroundColor]  (Address: 0x240b68)
+伪c代码:
+id __cdecl -[GADSearchRequestPrivate backgroundColor](GADSearchRequestPrivate *self, SEL a2)
+{
+  return self->backgroundColor_;
+}
+
+------------------------------
+
+4964. -[GADSearchRequestPrivate gradientFrom]  (Address: 0x240b78)
+伪c代码:
+id __cdecl -[GADSearchRequestPrivate gradientFrom](GADSearchRequestPrivate *self, SEL a2)
+{
+  return self->gradientFrom_;
+}
+
+------------------------------
+
+4965. -[GADSearchRequestPrivate gradientTo]  (Address: 0x240b88)
+伪c代码:
+id __cdecl -[GADSearchRequestPrivate gradientTo](GADSearchRequestPrivate *self, SEL a2)
+{
+  return self->gradientTo_;
+}
+
+------------------------------
+
+4966. -[GADSearchRequestPrivate headerColor]  (Address: 0x240b98)
+伪c代码:
+id __cdecl -[GADSearchRequestPrivate headerColor](GADSearchRequestPrivate *self, SEL a2)
+{
+  return self->headerColor_;
+}
+
+------------------------------
+
+4967. -[GADSearchRequestPrivate setHeaderColor:]  (Address: 0x240ba8)
+伪c代码:
+void __cdecl -[GADSearchRequestPrivate setHeaderColor:](GADSearchRequestPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 72, a3, 0, 0);
+}
+
+------------------------------
+
+4968. -[GADSearchRequestPrivate descriptionTextColor]  (Address: 0x240bcc)
+伪c代码:
+id __cdecl -[GADSearchRequestPrivate descriptionTextColor](GADSearchRequestPrivate *self, SEL a2)
+{
+  return self->descriptionTextColor_;
+}
+
+------------------------------
+
+4969. -[GADSearchRequestPrivate setDescriptionTextColor:]  (Address: 0x240bdc)
+伪c代码:
+void __cdecl -[GADSearchRequestPrivate setDescriptionTextColor:](GADSearchRequestPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 76, a3, 0, 0);
+}
+
+------------------------------
+
+4970. -[GADSearchRequestPrivate anchorTextColor]  (Address: 0x240c00)
+伪c代码:
+id __cdecl -[GADSearchRequestPrivate anchorTextColor](GADSearchRequestPrivate *self, SEL a2)
+{
+  return self->anchorTextColor_;
+}
+
+------------------------------
+
+4971. -[GADSearchRequestPrivate setAnchorTextColor:]  (Address: 0x240c10)
+伪c代码:
+void __cdecl -[GADSearchRequestPrivate setAnchorTextColor:](GADSearchRequestPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 80, a3, 0, 0);
+}
+
+------------------------------
+
+4972. -[GADSearchRequestPrivate fontFamily]  (Address: 0x240c34)
+伪c代码:
+id __cdecl -[GADSearchRequestPrivate fontFamily](GADSearchRequestPrivate *self, SEL a2)
+{
+  return objc_getProperty(self, a2, 84, 0);
+}
+
+------------------------------
+
+4973. -[GADSearchRequestPrivate setFontFamily:]  (Address: 0x240c4c)
+伪c代码:
+void __cdecl -[GADSearchRequestPrivate setFontFamily:](GADSearchRequestPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 84, a3, 0, 1);
+}
+
+------------------------------
+
+4974. -[GADSearchRequestPrivate headerTextSize]  (Address: 0x240c70)
+伪c代码:
+int __cdecl -[GADSearchRequestPrivate headerTextSize](GADSearchRequestPrivate *self, SEL a2)
+{
+  return self->headerTextSize_;
+}
+
+------------------------------
+
+4975. -[GADSearchRequestPrivate setHeaderTextSize:]  (Address: 0x240c80)
+伪c代码:
+void __cdecl -[GADSearchRequestPrivate setHeaderTextSize:](GADSearchRequestPrivate *self, SEL a2, int a3)
+{
+  self->headerTextSize_ = a3;
+}
+
+------------------------------
+
+4976. -[GADSearchRequestPrivate borderColor]  (Address: 0x240c90)
+伪c代码:
+id __cdecl -[GADSearchRequestPrivate borderColor](GADSearchRequestPrivate *self, SEL a2)
+{
+  return self->borderColor_;
+}
+
+------------------------------
+
+4977. -[GADSearchRequestPrivate setBorderColor:]  (Address: 0x240ca0)
+伪c代码:
+void __cdecl -[GADSearchRequestPrivate setBorderColor:](GADSearchRequestPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 92, a3, 0, 0);
+}
+
+------------------------------
+
+4978. -[GADSearchRequestPrivate borderType]  (Address: 0x240cc4)
+伪c代码:
+int __cdecl -[GADSearchRequestPrivate borderType](GADSearchRequestPrivate *self, SEL a2)
+{
+  return self->borderType_;
+}
+
+------------------------------
+
+4979. -[GADSearchRequestPrivate setBorderType:]  (Address: 0x240cd4)
+伪c代码:
+void __cdecl -[GADSearchRequestPrivate setBorderType:](GADSearchRequestPrivate *self, SEL a2, int a3)
+{
+  self->borderType_ = a3;
+}
+
+------------------------------
+
+4980. -[GADSearchRequestPrivate borderThickness]  (Address: 0x240ce4)
+伪c代码:
+int __cdecl -[GADSearchRequestPrivate borderThickness](GADSearchRequestPrivate *self, SEL a2)
+{
+  return self->borderThickness_;
+}
+
+------------------------------
+
+4981. -[GADSearchRequestPrivate setBorderThickness:]  (Address: 0x240cf4)
+伪c代码:
+void __cdecl -[GADSearchRequestPrivate setBorderThickness:](GADSearchRequestPrivate *self, SEL a2, int a3)
+{
+  self->borderThickness_ = a3;
+}
+
+------------------------------
+
+4982. -[GADSearchRequestPrivate customChannels]  (Address: 0x240d04)
+伪c代码:
+id __cdecl -[GADSearchRequestPrivate customChannels](GADSearchRequestPrivate *self, SEL a2)
+{
+  return objc_getProperty(self, a2, 104, 0);
+}
+
+------------------------------
+
+4983. -[GADSearchRequestPrivate setCustomChannels:]  (Address: 0x240d1c)
+伪c代码:
+void __cdecl -[GADSearchRequestPrivate setCustomChannels:](GADSearchRequestPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 104, a3, 0, 1);
+}
+
+------------------------------
+

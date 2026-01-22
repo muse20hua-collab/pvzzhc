@@ -1,0 +1,1808 @@
+9474. +[SexyApplicationDelegate sharedAppDelegate]  (Address: 0x3931b0)
+伪c代码:
+id __cdecl +[SexyApplicationDelegate sharedAppDelegate](id a1, SEL a2)
+{
+  return (id)_MergedGlobals_112;
+}
+
+------------------------------
+
+9475. -[SexyApplicationDelegate keepThisClassLinked]  (Address: 0x3931c0)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate keepThisClassLinked](SexyApplicationDelegate *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+9476. -[SexyApplicationDelegate application:supportedInterfaceOrientationsForWindow:]  (Address: 0x3931c4)
+伪c代码:
+unsigned int __cdecl -[SexyApplicationDelegate application:supportedInterfaceOrientationsForWindow:](
+        SexyApplicationDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  return 26;
+}
+
+------------------------------
+
+9477. -[SexyApplicationDelegate isTimerActive]  (Address: 0x3931cc)
+伪c代码:
+char __cdecl -[SexyApplicationDelegate isTimerActive](SexyApplicationDelegate *self, SEL a2)
+{
+  return self->mTimer != 0;
+}
+
+------------------------------
+
+9478. -[SexyApplicationDelegate motionBegan:withEvent:]  (Address: 0x3931ec)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate motionBegan:withEvent:](SexyApplicationDelegate *self, SEL a2, id a3, id a4)
+{
+  ;
+}
+
+------------------------------
+
+9479. -[SexyApplicationDelegate motionEnded:withEvent:]  (Address: 0x3931f0)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate motionEnded:withEvent:](SexyApplicationDelegate *self, SEL a2, id a3, id a4)
+{
+  ;
+}
+
+------------------------------
+
+9480. -[SexyApplicationDelegate motionCancelled:withEvent:]  (Address: 0x3931f4)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate motionCancelled:withEvent:](SexyApplicationDelegate *self, SEL a2, id a3, id a4)
+{
+  ;
+}
+
+------------------------------
+
+9481. -[SexyApplicationDelegate sharedUITextField]  (Address: 0x3931f8)
+伪c代码:
+id __cdecl -[SexyApplicationDelegate sharedUITextField](SexyApplicationDelegate *self, SEL a2)
+{
+  return self->mTextField;
+}
+
+------------------------------
+
+9482. -[SexyApplicationDelegate sharedUITextView]  (Address: 0x39320c)
+伪c代码:
+id __cdecl -[SexyApplicationDelegate sharedUITextView](SexyApplicationDelegate *self, SEL a2)
+{
+  return self->mTextView;
+}
+
+------------------------------
+
+9483. -[SexyApplicationDelegate beginDeviceOrientationNotification]  (Address: 0x393220)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate beginDeviceOrientationNotification](SexyApplicationDelegate *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+9484. -[SexyApplicationDelegate endDeviceOrientationNotification]  (Address: 0x393224)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate endDeviceOrientationNotification](SexyApplicationDelegate *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+9485. -[SexyApplicationDelegate isVsyncEnabled]  (Address: 0x393228)
+伪c代码:
+char __cdecl -[SexyApplicationDelegate isVsyncEnabled](SexyApplicationDelegate *self, SEL a2)
+{
+  return self->mDisplayLink != 0;
+}
+
+------------------------------
+
+9486. -[SexyApplicationDelegate setResuming:]  (Address: 0x393248)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate setResuming:](SexyApplicationDelegate *self, SEL a2, char a3)
+{
+  self->_mIsAppResume = a3;
+}
+
+------------------------------
+
+9487. -[SexyApplicationDelegate facebook]  (Address: 0x39325c)
+伪c代码:
+Facebook *__cdecl -[SexyApplicationDelegate facebook](SexyApplicationDelegate *self, SEL a2)
+{
+  return self->mFacebook;
+}
+
+------------------------------
+
+9488. -[SexyApplicationDelegate appBase]  (Address: 0x393270)
+伪c代码:
+SexyAppBase *__cdecl -[SexyApplicationDelegate appBase](SexyApplicationDelegate *self, SEL a2)
+{
+  return self->mAppBase;
+}
+
+------------------------------
+
+9489. -[SexyApplicationDelegate setAppBase:]  (Address: 0x393284)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate setAppBase:](SexyApplicationDelegate *self, SEL a2, SexyAppBase *a3)
+{
+  self->mAppBase = a3;
+}
+
+------------------------------
+
+9490. -[SexyApplicationDelegate appDriver]  (Address: 0x393298)
+伪c代码:
+iPhoneOSAppDriver *__cdecl -[SexyApplicationDelegate appDriver](SexyApplicationDelegate *self, SEL a2)
+{
+  return self->mAppDriver;
+}
+
+------------------------------
+
+9491. -[SexyApplicationDelegate setAppDriver:]  (Address: 0x3932ac)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate setAppDriver:](SexyApplicationDelegate *self, SEL a2, iPhoneOSAppDriver *a3)
+{
+  self->mAppDriver = a3;
+}
+
+------------------------------
+
+9492. -[SexyApplicationDelegate view]  (Address: 0x3932c0)
+伪c代码:
+GameView *__cdecl -[SexyApplicationDelegate view](SexyApplicationDelegate *self, SEL a2)
+{
+  return self->mView;
+}
+
+------------------------------
+
+9493. -[SexyApplicationDelegate viewController]  (Address: 0x3932d4)
+伪c代码:
+GameViewController *__cdecl -[SexyApplicationDelegate viewController](SexyApplicationDelegate *self, SEL a2)
+{
+  return self->mViewController;
+}
+
+------------------------------
+
+9494. -[SexyApplicationDelegate window]  (Address: 0x3932e8)
+伪c代码:
+UIWindow *__cdecl -[SexyApplicationDelegate window](SexyApplicationDelegate *self, SEL a2)
+{
+  return self->mWindow;
+}
+
+------------------------------
+
+9495. -[SexyApplicationDelegate init]  (Address: 0x3932fc)
+伪c代码:
+SexyApplicationDelegate *__cdecl -[SexyApplicationDelegate init](SexyApplicationDelegate *self, SEL a2)
+{
+  SexyApplicationDelegate *v2; // r1
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  if ( !_MergedGlobals_112 )
+  {
+    v3.receiver = self;
+    v3.super_class = (Class)&OBJC_CLASS___SexyApplicationDelegate;
+    v2 = -[SexyApplicationDelegate init](&v3, "init");
+    self = 0;
+    if ( v2 )
+    {
+      self = v2;
+      _MergedGlobals_112 = (int)v2;
+    }
+  }
+  return self;
+}
+
+------------------------------
+
+9496. -[SexyApplicationDelegate setFacebook:]  (Address: 0x393374)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate setFacebook:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 76, a3, 0, 0);
+}
+
+------------------------------
+
+9497. -[SexyApplicationDelegate SaveScreenShot]  (Address: 0x3933a8)
+伪c代码:
+bool __cdecl -[SexyApplicationDelegate SaveScreenShot](SexyApplicationDelegate *self, SEL a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d8
+  UIScreen *v5; // r0
+  UIScreen *v6; // r0
+  UIScreen *v7; // r0
+  float32x2_t v8; // d0
+  UIScreen *v9; // r0
+  int v10; // s0
+  bool v11; // zf
+  signed __int32 v12; // r5
+  bool v13; // cc
+  char *v14; // r11
+  int v15; // r8
+  char *v16; // r6
+  char *v17; // r0
+  CGDataProvider *provider; // r4
+  CGColorSpace *DeviceRGB; // r0
+  CGImageRef v20; // r0
+  UIImage *v21; // r0
+  id v22; // r0
+  int v23; // r3
+  int v24; // r12
+  UIImage *v25; // r4
+  NSString *v26; // r0
+  NSString *v27; // r0
+  NSString *v28; // r5
+  NSData *v29; // r0
+  char *__src; // [sp+24h] [bp-44h]
+  char *data; // [sp+28h] [bp-40h]
+  int width; // [sp+30h] [bp-38h]
+  int height; // [sp+34h] [bp-34h]
+  char v36[8]; // [sp+38h] [bp-30h] BYREF
+  float32_t v37; // [sp+40h] [bp-28h]
+  float32_t v38; // [sp+44h] [bp-24h]
+
+  v5 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+  objc_msgSend_stret(v36, (SEL)v5, "bounds");
+  v6 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+  if ( (unsigned __int8)MEMORY[0x6212DC](v6, "respondsToSelector:", "scale") )
+  {
+    v4.f32[0] = v37;
+    v7 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+    v2.i32[0] = (__int32)MEMORY[0x6212E0](v7, "scale");
+    v8 = vmul_f32(v4, v2);
+    v37 = v8.f32[0];
+    v4.f32[0] = v38;
+    v9 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+    v8.i32[0] = (__int32)MEMORY[0x6212E0](v9, "scale");
+    v2 = vmul_f32(v4, v8);
+    v38 = v2.f32[0];
+  }
+  else
+  {
+    v2.f32[0] = v38;
+  }
+  v10 = vcvt_s32_f32(v2).u32[0];
+  v3.f32[0] = v37;
+  v3.i32[0] = vcvt_s32_f32(v3).u32[0];
+  height = v10;
+  width = v3.i32[0];
+  v11 = v3.i32[0] == 2048;
+  if ( v3.i32[0] != 2048 )
+    v11 = v10 == 2048;
+  if ( v11 )
+  {
+    height = (int)((double)v10 * 0.5);
+    width = (int)((double)v3.i32[0] * 0.5);
+  }
+  v12 = 4 * width;
+  __src = (char *)malloc(4 * width * height);
+  glReadPixels(0, 0, width, height, 0x1908u, (GLenum)&stru_13F4.sectname[13], __src);
+  data = (char *)malloc(4 * width * height);
+  v13 = height < 1;
+  if ( height >= 1 )
+    v13 = v12 < 1;
+  if ( !v13 )
+  {
+    v14 = __src;
+    v15 = height;
+    v16 = &data[4 * width * (height - 1)];
+    do
+    {
+      v17 = v16;
+      v16 -= 4 * width;
+      memcpy(v17, v14, v12);
+      v14 += v12;
+      --v15;
+    }
+    while ( v15 );
+  }
+  free(__src);
+  provider = CGDataProviderCreateWithData(0, data, 4 * width * height, 0);
+  DeviceRGB = CGColorSpaceCreateDeviceRGB();
+  v20 = CGImageCreate(width, height, 8u, 0x20u, v12, DeviceRGB, 0, provider, 0, 0, kCGRenderingIntentDefault);
+  v21 = MEMORY[0x621C70](&OBJC_CLASS___UIImage, "imageWithCGImage:", v20);
+  v22 = -[SexyApplicationDelegate rotateOrientation:](self, "rotateOrientation:", v21);
+  v23 = 1136656384;
+  v24 = 1140850688;
+  if ( width != 1024 && width != 2048 )
+  {
+    v23 = 1136656384;
+    v24 = 1140850688;
+    if ( height != 1024 && height != 2048 )
+    {
+      v23 = 1134559232;
+      v24 = 1141768192;
+      if ( width != 1136 && height != 1136 )
+      {
+        v23 = 1134559232;
+        v24 = 1139802112;
+      }
+    }
+  }
+  v25 = -[SexyApplicationDelegate thumbnailOfImage:withSize:](self, "thumbnailOfImage:withSize:", v22, v24, v23);
+  v26 = NSHomeDirectory();
+  v27 = MEMORY[0x621378](v26, "stringByAppendingPathComponent:", CFSTR("Documents"));
+  v28 = MEMORY[0x621378](v27, "stringByAppendingPathComponent:", CFSTR("screenshot.png"));
+  v29 = UIImagePNGRepresentation(v25);
+  return MEMORY[0x6213E4](v29, "writeToFile:atomically:", v28, 1);
+}
+
+------------------------------
+
+9498. -[SexyApplicationDelegate thumbnailOfImage:withSize:]  (Address: 0x393788)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+id __cdecl -[SexyApplicationDelegate thumbnailOfImage:withSize:](
+        SexyApplicationDelegate *self,
+        SEL a2,
+        id a3,
+        CGSize a4)
+{
+  uint32x2_t v4; // d0
+  uint32x2_t v5; // d1
+  float32x2_t v6; // d2
+  id result; // r0
+  float width; // s18
+  CGImage *v9; // r4
+  float32x2_t v10; // d0
+  float32x2_t v11; // d1
+  int32x2_t v12; // d0
+  float32x2_t v13; // d9
+  float32x2_t v14; // d8
+  size_t BitsPerComponent; // r5
+  float32x2_t v16; // d0
+  CGColorSpace *space; // r10
+  uint32_t bitmapInfo; // r0
+  CGContext *v19; // r5
+  CGImage *Image; // r4
+  UIImage *v21; // r6
+  UIImage *v22; // r0
+  CGRect cgrect; // 0:r1.12,12:^0.4
+  CGRect v24; // 0:r1.12,12:^0.4
+
+  result = 0;
+  if ( a3 )
+  {
+    width = a4.width;
+    v9 = (CGImage *)objc_msgSend(a3, "CGImage", a3, a4.width);
+    v4.i32[0] = CGImageGetWidth(v9);
+    v10 = vcvt_f32_u32(v4);
+    v5.i32[0] = CGImageGetHeight(v9);
+    v11 = vcvt_f32_u32(v5);
+    if ( v10.f32[0] > width )
+    {
+      v6.f32[0] = width / v10.f32[0];
+      v11 = vmul_f32(v11, v6);
+      v10 = vmul_f32(v10, v6);
+      if ( v11.f32[0] > a4.height )
+      {
+        v6.f32[0] = a4.height / v11.f32[0];
+        v11 = vmul_f32(v11, v6);
+        v10 = vmul_f32(v10, v6);
+      }
+    }
+    v12 = vcvt_s32_f32(v10);
+    v13 = vcvt_f32_s32(vcvt_s32_f32(v11));
+    v14 = vcvt_f32_s32(v12);
+    BitsPerComponent = CGImageGetBitsPerComponent(v9);
+    v12.i32[0] = CGImageGetBitsPerPixel(v9);
+    v16 = vmul_f32(vcvt_f32_u32((uint32x2_t)v12), v14);
+    space = CGImageGetColorSpace(v9);
+    bitmapInfo = CGImageGetBitmapInfo(v9);
+    v19 = CGBitmapContextCreate(
+            0,
+            vcvt_u32_f32(v14).u32[0],
+            vcvt_u32_f32(v13).u32[0],
+            BitsPerComponent,
+            vcvt_u32_f32(v16).u32[0],
+            space,
+            bitmapInfo);
+    CGContextSetRGBFillColor(v19, 1.0, 1.0, 1.0, 1.0);
+    LODWORD(cgrect.size.height) = v13.i32[0];
+    cgrect.origin.x = 0.0;
+    cgrect.origin.y = 0.0;
+    LODWORD(cgrect.size.width) = v14.i32[0];
+    CGContextFillRect(v19, cgrect);
+    v16.i32[0] = 0.5;
+    LODWORD(v24.size.width) = v14.i32[0];
+    LODWORD(v24.size.height) = v13.i32[0];
+    LODWORD(v24.origin.x) = vmul_f32(vsub_f32(v14, v14), v16).u32[0];
+    LODWORD(v24.origin.y) = vmul_f32(vsub_f32(v13, v13), v16).u32[0];
+    CGContextDrawImage(v19, v24, v9);
+    Image = CGBitmapContextCreateImage(v19);
+    v21 = MEMORY[0x621C70](&OBJC_CLASS___UIImage, "imageWithCGImage:", Image);
+    CGContextRelease(v19);
+    CGImageRelease(Image);
+    v22 = MEMORY[0x622604](v21, "retain");
+    return MEMORY[0x622608](v22, "autorelease");
+  }
+  return result;
+}
+
+------------------------------
+
+9499. -[SexyApplicationDelegate rotateOrientation:]  (Address: 0x393988)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+id __cdecl -[SexyApplicationDelegate rotateOrientation:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  uint32x2_t v3; // d0
+  uint32x2_t v4; // d1
+  void *ImageFromCurrentImageContext; // r4
+  int var21; // r5
+  float v7; // s16
+  float v8; // s18
+  CGFloat angle; // r5
+  CGFloat a; // r1 OVERLAPPED
+  CGFloat b; // r2
+  CGFloat c; // r3
+  CGFloat tx; // r0
+  CGAffineTransform *p_c; // r4
+  CGFloat ty; // r12
+  CGFloat v16; // r8
+  CGFloat v17; // r10
+  CGFloat v18; // r4
+  CGContext *CurrentContext; // r11
+  CGContext *v20; // r0
+  CGFloat d; // [sp+0h] [bp-A8h]
+  CGImageRef image; // [sp+4h] [bp-A4h]
+  CGFloat v24; // [sp+8h] [bp-A0h]
+  CGFloat transform; // [sp+10h] [bp-98h]
+  CGFloat v26; // [sp+14h] [bp-94h]
+  CGAffineTransform v27; // [sp+18h] [bp-90h] BYREF
+  CGAffineTransform v28; // [sp+38h] [bp-70h] BYREF
+  CGAffineTransform v29; // [sp+50h] [bp-58h] BYREF
+  CGAffineTransform v30; // [sp+68h] [bp-40h] BYREF
+  CGRect v31; // 0:r1.12,12:^0.4
+  CGAffineTransform v32; // 0:r1.12,12:^0.12
+
+  ImageFromCurrentImageContext = a3;
+  var21 = self->mAppDriver->var21;
+  LODWORD(v27.b) = objc_msgSend(a3, "CGImage");
+  v3.i32[0] = CGImageGetWidth((CGImageRef)LODWORD(v27.b));
+  v4.i32[0] = CGImageGetHeight((CGImageRef)LODWORD(v27.b));
+  v7 = vcvt_f32_u32(v3).f32[0];
+  v8 = vcvt_f32_u32(v4).f32[0];
+  if ( v7 < v8 )
+  {
+    if ( var21 == 3 )
+    {
+      CGAffineTransformMakeTranslation(&v30, 0.0, v7);
+      angle = 4.7124;
+      a = v30.a;
+      b = v30.b;
+      c = v30.c;
+      tx = v30.tx;
+      d = v30.d;
+      p_c = &v29;
+      ty = v30.ty;
+    }
+    else
+    {
+      CGAffineTransformMakeTranslation(&v28, v8, 0.0);
+      angle = 1.5708;
+      a = v28.a;
+      b = v28.b;
+      c = v28.c;
+      d = v28.d;
+      p_c = (CGAffineTransform *)&v27.c;
+      tx = v28.tx;
+      ty = v28.ty;
+    }
+    image = (CGImageRef)LODWORD(tx);
+    v24 = ty;
+    CGAffineTransformRotate(p_c, *(CGAffineTransform *)&a, angle);
+    v27.a = p_c->a;
+    v26 = p_c->b;
+    transform = p_c->c;
+    v16 = p_c->d;
+    v17 = p_c->tx;
+    v18 = p_c->ty;
+    UIGraphicsBeginImageContext((CGSize)__PAIR64__(LODWORD(v7), LODWORD(v8)));
+    CurrentContext = UIGraphicsGetCurrentContext();
+    CGContextScaleCTM(CurrentContext, -1.0, 1.0);
+    CGContextTranslateCTM(CurrentContext, COERCE_CGFLOAT(LODWORD(v8) ^ 0x80000000), 0.0);
+    *(_QWORD *)&v32.d = __PAIR64__(LODWORD(v17), LODWORD(v16));
+    v32.a = v27.a;
+    *(_QWORD *)&v32.b = __PAIR64__(LODWORD(transform), LODWORD(v26));
+    v32.ty = v18;
+    CGContextConcatCTM(CurrentContext, v32);
+    v20 = UIGraphicsGetCurrentContext();
+    v31.origin.y = 0.0;
+    v31.origin.x = 0.0;
+    v31.size.width = v7;
+    v31.size.height = v8;
+    CGContextDrawImage(v20, v31, (CGImageRef)LODWORD(v27.b));
+    ImageFromCurrentImageContext = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+  }
+  return ImageFromCurrentImageContext;
+}
+
+------------------------------
+
+9500. -[SexyApplicationDelegate ApplyOrientationFix]  (Address: 0x393b3c)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate ApplyOrientationFix](SexyApplicationDelegate *self, SEL a2)
+{
+  int v3; // r1
+  UIApplication *v4; // r0
+  Sexy *v5; // r0
+  int v6; // r2
+  UIScreen *v7; // r0
+  id v8; // r0
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  _DWORD v14[6]; // [sp+8h] [bp-18h] BYREF
+
+  -[GameViewController setLockViewOrientation:](self->mViewController, "setLockViewOrientation:", 0);
+  if ( self->_applyOrientationFix )
+  {
+    -[GameViewController setLockViewOrientation:](self->mViewController, "setLockViewOrientation:", 0);
+    if ( Sexy::Bridge_IsUIOrientationAllowed((Sexy *)self->_orientation, v3) )
+    {
+      v4 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+      v5 = MEMORY[0x621660](v4, "statusBarOrientation");
+      Sexy::Bridge_RotateUI(v5, self->_orientation, v6);
+    }
+    v7 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+    objc_msgSend_stret(v14, (SEL)v7, "bounds");
+    v8 = MEMORY[0x62260C](self->mViewController, "view");
+    objc_msgSend(v8, "setLockBounds:", 0);
+    v9 = MEMORY[0x62260C](self->mViewController, "view");
+    objc_msgSend(v9, "setBounds:", v14[0], v14[1], v14[2], v14[3]);
+    v10 = MEMORY[0x62260C](self->mViewController, "view");
+    objc_msgSend(v10, "setLockBounds:", 1);
+    v11 = MEMORY[0x62260C](self->mViewController, "view");
+    objc_msgSend(v11, "setLockCenter:", 0);
+    v12 = MEMORY[0x62260C](self->mViewController, "view");
+    objc_msgSend(v12, "setCenter:", self->_center.x, self->_center.y);
+    v13 = MEMORY[0x62260C](self->mViewController, "view");
+    objc_msgSend(v13, "setLockCenter:", 1);
+  }
+}
+
+------------------------------
+
+9501. -[SexyApplicationDelegate SetOrientationFix]  (Address: 0x393da0)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate SetOrientationFix](SexyApplicationDelegate *self, SEL a2)
+{
+  const char *v3; // r0
+  CGFloat v4; // r1
+  UIApplication *v5; // r0
+  _DWORD v6[4]; // [sp+0h] [bp-10h] BYREF
+
+  -[GameViewController setLockViewOrientation:](self->mViewController, "setLockViewOrientation:", 1);
+  if ( self->_applyOrientationFix )
+  {
+    -[GameViewController setLockViewOrientation:](self->mViewController, "setLockViewOrientation:", 1);
+    v3 = (const char *)MEMORY[0x62260C](self->mViewController, "view");
+    objc_msgSend_stret(v6, v3, "center");
+    v4 = *(float *)&v6[1];
+    LODWORD(self->_center.x) = v6[0];
+    self->_center.y = v4;
+    v5 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    self->_orientation = MEMORY[0x621660](v5, "statusBarOrientation");
+  }
+}
+
+------------------------------
+
+9502. -[SexyApplicationDelegate leaderboardViewControllerDidFinish:]  (Address: 0x393eac)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate leaderboardViewControllerDidFinish:](
+        SexyApplicationDelegate *self,
+        SEL a2,
+        id a3)
+{
+  GKLeaderboardViewController *mLeaderboardViewController; // r0
+  UIApplication *v5; // r0
+
+  -[SexyApplicationDelegate SetOrientationFix](self, "SetOrientationFix", a3);
+  if ( (unsigned __int8)MEMORY[0x622618](
+                          self->mViewController,
+                          "respondsToSelector:",
+                          "dismissViewControllerAnimated:animated:completion:") )
+    MEMORY[0x622610](self->mViewController, "dismissViewControllerAnimated:completion:", 0, 0);
+  else
+    MEMORY[0x622614](self->mViewController, "dismissModalViewControllerAnimated:", 0);
+  -[SexyApplicationDelegate ApplyOrientationFix](self, "ApplyOrientationFix");
+  mLeaderboardViewController = self->mLeaderboardViewController;
+  if ( mLeaderboardViewController )
+  {
+    MEMORY[0x622620](mLeaderboardViewController, "release");
+    self->mLeaderboardViewController = 0;
+  }
+  MEMORY[0x62261C](self->mViewController, "interfaceOrientation");
+  v5 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  -[SexyApplicationDelegate applicationDidBecomeActive:](self, "applicationDidBecomeActive:", v5);
+}
+
+------------------------------
+
+9503. -[SexyApplicationDelegate showGameCenterLeaderboard:]  (Address: 0x393ff0)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate showGameCenterLeaderboard:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  GKLeaderboardViewController *v5; // r0
+  UIApplication *v6; // r0
+  unsigned __int8 v7; // r0
+  GameViewController *mViewController; // r12
+
+  if ( +[SexyDevice connectedToNetwork](&OBJC_CLASS___SexyDevice, "connectedToNetwork") )
+  {
+    -[SexyApplicationDelegate stopAnimating](self, "stopAnimating");
+    if ( !self->mLeaderboardViewController )
+    {
+      v5 = MEMORY[0x622624](&OBJC_CLASS___GKLeaderboardViewController, "alloc");
+      self->mLeaderboardViewController = MEMORY[0x622634](v5, "init");
+    }
+    if ( self->mLeaderboardViewController )
+    {
+      MEMORY[0x62261C](self->mViewController, "interfaceOrientation");
+      v6 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+      -[SexyApplicationDelegate applicationWillResignActive:](self, "applicationWillResignActive:", v6);
+      if ( objc_msgSend(a3, "length") )
+      {
+        MEMORY[0x622628](self->mLeaderboardViewController, "setCategory:", a3);
+        MEMORY[0x62262C](self->mLeaderboardViewController, "setTimeScope:", 1);
+      }
+      MEMORY[0x622630](self->mLeaderboardViewController, "setLeaderboardDelegate:", self);
+      v7 = (unsigned __int8)MEMORY[0x622618](
+                              self->mViewController,
+                              "respondsToSelector:",
+                              "presentViewController:animated:completion:");
+      mViewController = self->mViewController;
+      if ( v7 )
+        MEMORY[0x622638](
+          mViewController,
+          "presentViewController:animated:completion:",
+          self->mLeaderboardViewController);
+      else
+        MEMORY[0x62263C](mViewController, "presentModalViewController:animated:", self->mLeaderboardViewController);
+    }
+  }
+}
+
+------------------------------
+
+9504. -[SexyApplicationDelegate setMultiTouch:]  (Address: 0x394218)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate setMultiTouch:](SexyApplicationDelegate *self, SEL a2, char a3)
+{
+  MEMORY[0x622274](self->mView, "setMultipleTouchEnabled:", a3);
+}
+
+------------------------------
+
+9505. -[SexyApplicationDelegate resumeVsync]  (Address: 0x394244)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate resumeVsync](SexyApplicationDelegate *self, SEL a2)
+{
+  if ( -[SexyApplicationDelegate isVsyncEnabled](self, "isVsyncEnabled") )
+  {
+    if ( MEMORY[0x622644](self->mDisplayLink, "isPaused") )
+      MEMORY[0x622640](self->mDisplayLink, "setPaused:", 0);
+  }
+}
+
+------------------------------
+
+9506. -[SexyApplicationDelegate pauseVsync]  (Address: 0x3942b8)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate pauseVsync](SexyApplicationDelegate *self, SEL a2)
+{
+  if ( -[SexyApplicationDelegate isVsyncEnabled](self, "isVsyncEnabled") )
+  {
+    if ( !MEMORY[0x622644](self->mDisplayLink, "isPaused") )
+      MEMORY[0x622640](self->mDisplayLink, "setPaused:", 1);
+  }
+}
+
+------------------------------
+
+9507. -[SexyApplicationDelegate stopAnimating]  (Address: 0x39432c)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate stopAnimating](SexyApplicationDelegate *self, SEL a2)
+{
+  if ( self->mDisplayLink )
+  {
+    MEMORY[0x622648](self->mDisplayLink, "invalidate");
+    self->mDisplayLink = 0;
+  }
+}
+
+------------------------------
+
+9508. -[SexyApplicationDelegate startAnimating]  (Address: 0x39437c)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate startAnimating](SexyApplicationDelegate *self, SEL a2)
+{
+  Class v3; // r0
+  CADisplayLink *mDisplayLink; // r5
+  NSRunLoop *v5; // r0
+
+  if ( !self->mDisplayLink )
+  {
+    v3 = NSClassFromString(&cfstr_Cadisplaylink.isa);
+    self->mDisplayLink = (CADisplayLink *)MEMORY[0x622650](v3, "displayLinkWithTarget:selector:", self, "mainLoop");
+    MEMORY[0x62264C](self->mDisplayLink, "setFrameInterval:", 2);
+    mDisplayLink = self->mDisplayLink;
+    v5 = MEMORY[0x62194C](&OBJC_CLASS___NSRunLoop, "currentRunLoop");
+    MEMORY[0x622654](mDisplayLink, "addToRunLoop:forMode:", v5, NSDefaultRunLoopMode);
+  }
+}
+
+------------------------------
+
+9509. -[SexyApplicationDelegate accelerometer:didAccelerate:]  (Address: 0x394454)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[SexyApplicationDelegate accelerometer:didAccelerate:](
+        SexyApplicationDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  unsigned int v5; // r1
+  unsigned int v6; // r5
+  id v7; // r6
+  int v8; // r1
+  int v9; // r8
+  double v10; // r10
+  int v11; // r1
+  __int128 v12; // r0 OVERLAPPED
+  int v13; // [sp+0h] [bp-34h]
+  double v14; // [sp+Ch] [bp-28h]
+  id v15; // [sp+14h] [bp-20h]
+  iPhoneOSAppDriver *mAppDriver; // [sp+18h] [bp-1Ch]
+
+  mAppDriver = self->mAppDriver;
+  v15 = objc_msgSend(a4, "timestamp");
+  v6 = v5;
+  v7 = objc_msgSend(a4, "x");
+  v9 = v8;
+  LODWORD(v10) = objc_msgSend(a4, "y");
+  HIDWORD(v10) = v11;
+  LODWORD(v12) = objc_msgSend(a4, "z");
+  v13 = v9;
+  v14 = *(double *)&v12;
+  DWORD1(v12) = v15;
+  *((_QWORD *)&v12 + 1) = __PAIR64__((unsigned int)v7, v6);
+  Sexy::iPhoneOSAppDriver::AccelerometerDidAccelerate(
+    (Sexy::iPhoneOSAppDriver *)mAppDriver,
+    *(double *)((char *)&v12 + 4),
+    *(double *)((char *)&v12 + 12),
+    v10,
+    v14);
+}
+
+------------------------------
+
+9510. -[SexyApplicationDelegate deviceOrientationChanged]  (Address: 0x394520)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate deviceOrientationChanged](SexyApplicationDelegate *self, SEL a2)
+{
+  UIDevice *v2; // r0
+
+  v2 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  MEMORY[0x621914](v2, "orientation");
+  Sexy::iPhoneOSAppDriver::DeviceOrientationChanged();
+}
+
+------------------------------
+
+9511. -[SexyApplicationDelegate hideTextView]  (Address: 0x3945d4)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate hideTextView](SexyApplicationDelegate *self, SEL a2)
+{
+  MEMORY[0x622658](self->mTextView, "resignFirstResponder");
+  MEMORY[0x62265C](self->mTextView, "removeFromSuperview");
+  MEMORY[0x622660](self->mView, "becomeFirstResponder");
+}
+
+------------------------------
+
+9512. -[SexyApplicationDelegate showTextView]  (Address: 0x394644)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate showTextView](SexyApplicationDelegate *self, SEL a2)
+{
+  MEMORY[0x622664](self->mView, "addSubview:", self->mTextView);
+  MEMORY[0x622660](self->mView, "becomeFirstResponder");
+}
+
+------------------------------
+
+9513. -[SexyApplicationDelegate keyboardDidHide:]  (Address: 0x3946a4)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate keyboardDidHide:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  id v3; // r4
+  UIDevice *v4; // r0
+  NSString *v5; // r0
+  id v6; // r0
+  id v7; // r0
+  __int32 v8[6]; // [sp+0h] [bp-18h] BYREF
+
+  v3 = objc_msgSend(a3, "userInfo");
+  v4 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  v5 = -[GADMAdNetworkConnector credentials](v4, "systemVersion");
+  if ( -[GADMAdNetworkConnector userLocationDescription](v5, "compare:options:", CFSTR("3.2"), 64) == NSOrderedAscending )
+  {
+    v7 = objc_msgSend(v3, "objectForKey:", UIKeyboardBoundsUserInfoKey);
+    objc_msgSend(v7, "getValue:", v8);
+  }
+  else
+  {
+    v6 = objc_msgSend(v3, "objectForKey:", UIKeyboardFrameBeginUserInfoKey);
+    objc_msgSend(v6, "getValue:", v8);
+  }
+  SexyAppBridge_KeyboardDidHide(v8);
+}
+
+------------------------------
+
+9514. -[SexyApplicationDelegate keyboardDidShow:]  (Address: 0x394790)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate keyboardDidShow:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  id v3; // r4
+  UIDevice *v4; // r0
+  NSString *v5; // r0
+  id v6; // r0
+  id v7; // r0
+  __int32 v8[6]; // [sp+0h] [bp-18h] BYREF
+
+  v3 = objc_msgSend(a3, "userInfo");
+  v4 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  v5 = -[GADMAdNetworkConnector credentials](v4, "systemVersion");
+  if ( -[GADMAdNetworkConnector userLocationDescription](v5, "compare:options:", CFSTR("3.2"), 64) == NSOrderedAscending )
+  {
+    v7 = objc_msgSend(v3, "objectForKey:", UIKeyboardBoundsUserInfoKey);
+    objc_msgSend(v7, "getValue:", v8);
+  }
+  else
+  {
+    v6 = objc_msgSend(v3, "objectForKey:", UIKeyboardFrameEndUserInfoKey);
+    objc_msgSend(v6, "getValue:", v8);
+  }
+  SexyAppBridge_KeyboardDidShow(v8);
+}
+
+------------------------------
+
+9515. -[SexyApplicationDelegate keyboardWillHide:]  (Address: 0x39487c)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate keyboardWillHide:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  id v3; // r4
+  UIDevice *v4; // r0
+  NSString *v5; // r0
+  id v6; // r0
+  id v7; // r0
+  __int32 v8[6]; // [sp+0h] [bp-18h] BYREF
+
+  v3 = objc_msgSend(a3, "userInfo");
+  v4 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  v5 = -[GADMAdNetworkConnector credentials](v4, "systemVersion");
+  if ( -[GADMAdNetworkConnector userLocationDescription](v5, "compare:options:", CFSTR("3.2"), 64) == NSOrderedAscending )
+  {
+    v7 = objc_msgSend(v3, "objectForKey:", UIKeyboardBoundsUserInfoKey);
+    objc_msgSend(v7, "getValue:", v8);
+  }
+  else
+  {
+    v6 = objc_msgSend(v3, "objectForKey:", UIKeyboardFrameBeginUserInfoKey);
+    objc_msgSend(v6, "getValue:", v8);
+  }
+  SexyAppBridge_KeyboardWillHide(v8);
+}
+
+------------------------------
+
+9516. -[SexyApplicationDelegate keyboardWillShow:]  (Address: 0x394968)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate keyboardWillShow:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  id v3; // r4
+  UIDevice *v4; // r0
+  NSString *v5; // r0
+  id v6; // r0
+  id v7; // r0
+  __int32 v8[6]; // [sp+0h] [bp-18h] BYREF
+
+  v3 = objc_msgSend(a3, "userInfo");
+  v4 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  v5 = -[GADMAdNetworkConnector credentials](v4, "systemVersion");
+  if ( -[GADMAdNetworkConnector userLocationDescription](v5, "compare:options:", CFSTR("3.2"), 64) == NSOrderedAscending )
+  {
+    v7 = objc_msgSend(v3, "objectForKey:", UIKeyboardBoundsUserInfoKey);
+    objc_msgSend(v7, "getValue:", v8);
+  }
+  else
+  {
+    v6 = objc_msgSend(v3, "objectForKey:", UIKeyboardFrameEndUserInfoKey);
+    objc_msgSend(v6, "getValue:", v8);
+  }
+  SexyAppBridge_KeyboardWillShow(v8);
+}
+
+------------------------------
+
+9517. -[SexyApplicationDelegate textFieldShouldClear:]  (Address: 0x394a54)
+伪c代码:
+char __cdecl -[SexyApplicationDelegate textFieldShouldClear:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  return SexyAppBridge_EditShouldClear((Sexy::EditManager *)self);
+}
+
+------------------------------
+
+9518. -[SexyApplicationDelegate textFieldShouldReturn:]  (Address: 0x394a70)
+伪c代码:
+char __cdecl -[SexyApplicationDelegate textFieldShouldReturn:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  -[SexyApplicationDelegate hideTextField](self, "hideTextField", a3);
+  return 1;
+}
+
+------------------------------
+
+9519. -[SexyApplicationDelegate textFieldDidEndEditing:]  (Address: 0x394a90)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate textFieldDidEndEditing:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  SexyAppBridge_EditingEnded((Sexy::EditManager *)self);
+}
+
+------------------------------
+
+9520. -[SexyApplicationDelegate hideTextField]  (Address: 0x394aa0)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate hideTextField](SexyApplicationDelegate *self, SEL a2)
+{
+  MEMORY[0x622668](self->mTextField, "resignFirstResponder");
+  MEMORY[0x62266C](self->mTextField, "removeFromSuperview");
+  MEMORY[0x622660](self->mView, "becomeFirstResponder");
+}
+
+------------------------------
+
+9521. -[SexyApplicationDelegate showTextField]  (Address: 0x394b10)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate showTextField](SexyApplicationDelegate *self, SEL a2)
+{
+  MEMORY[0x622664](self->mView, "addSubview:", self->mTextField);
+  MEMORY[0x622670](self->mTextField, "becomeFirstResponder");
+}
+
+------------------------------
+
+9522. -[SexyApplicationDelegate isTextFieldActive]  (Address: 0x394b70)
+伪c代码:
+char __cdecl -[SexyApplicationDelegate isTextFieldActive](SexyApplicationDelegate *self, SEL a2)
+{
+  return (unsigned __int8)MEMORY[0x622674](self->mTextField, "isFirstResponder");
+}
+
+------------------------------
+
+9523. -[SexyApplicationDelegate deactivateTextField]  (Address: 0x394b9c)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate deactivateTextField](SexyApplicationDelegate *self, SEL a2)
+{
+  MEMORY[0x622668](self->mTextField, "resignFirstResponder");
+  MEMORY[0x62266C](self->mTextField, "removeFromSuperview");
+}
+
+------------------------------
+
+9524. -[SexyApplicationDelegate activateTextField]  (Address: 0x394bec)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate activateTextField](SexyApplicationDelegate *self, SEL a2)
+{
+  MEMORY[0x622664](self->mView, "addSubview:", self->mTextField);
+  MEMORY[0x622670](self->mTextField, "becomeFirstResponder");
+}
+
+------------------------------
+
+9525. -[SexyApplicationDelegate textField:shouldChangeCharactersInRange:replacementString:]  (Address: 0x394c4c)
+伪c代码:
+char __cdecl -[SexyApplicationDelegate textField:shouldChangeCharactersInRange:replacementString:](
+        SexyApplicationDelegate *self,
+        SEL a2,
+        id a3,
+        _NSRange a4,
+        id a5)
+{
+  Sexy::EditManager *location; // r4
+
+  location = (Sexy::EditManager *)a4.location;
+  objc_msgSend(a5, "cStringUsingEncoding:", 10);
+  return SexyAppBridge_ShouldChangeCharacters(location);
+}
+
+------------------------------
+
+9526. -[SexyApplicationDelegate touchesCancelled:withEvent:]  (Address: 0x394c90)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate touchesCancelled:withEvent:](
+        SexyApplicationDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  Sexy::iPhoneOSAppDriver::TouchesCanceled((Sexy::iPhoneOSAppDriver *)self->mAppDriver);
+}
+
+------------------------------
+
+9527. -[SexyApplicationDelegate touchesEnded:withEvent:]  (Address: 0x394cb0)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate touchesEnded:withEvent:](SexyApplicationDelegate *self, SEL a2, id a3, id a4)
+{
+  id v6; // r6
+  id v7; // r0
+  id v8; // r3
+  int v9; // r1
+  Touch v10; // [sp+8h] [bp-40h] BYREF
+
+  v6 = objc_msgSend(a3, "objectEnumerator");
+  v7 = objc_msgSend(v6, "nextObject");
+  if ( v7 )
+  {
+    v8 = v7;
+    do
+    {
+      memset(&v10.var2, 0, 16);
+      -[SexyApplicationDelegate setTouch:fromUITouch:withEvent:](self, "setTouch:fromUITouch:withEvent:", &v10, v8, a4);
+      LODWORD(v10.var5) = objc_msgSend(a4, "timestamp");
+      HIDWORD(v10.var5) = v9;
+      Sexy::iPhoneOSAppDriver::TouchEnded((Sexy::iPhoneOSAppDriver *)self->mAppDriver, &v10);
+      v8 = objc_msgSend(v6, "nextObject");
+    }
+    while ( v8 );
+  }
+}
+
+------------------------------
+
+9528. -[SexyApplicationDelegate touchesMoved:withEvent:]  (Address: 0x394d94)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate touchesMoved:withEvent:](SexyApplicationDelegate *self, SEL a2, id a3, id a4)
+{
+  id v6; // r6
+  id v7; // r0
+  id v8; // r3
+  Touch v9; // [sp+8h] [bp-40h] BYREF
+
+  v6 = objc_msgSend(a3, "objectEnumerator");
+  v7 = objc_msgSend(v6, "nextObject");
+  if ( v7 )
+  {
+    v8 = v7;
+    do
+    {
+      memset(&v9.var2, 0, 16);
+      -[SexyApplicationDelegate setTouch:fromUITouch:withEvent:](self, "setTouch:fromUITouch:withEvent:", &v9, v8, a4);
+      Sexy::iPhoneOSAppDriver::TouchMoved((Sexy::iPhoneOSAppDriver *)self->mAppDriver, &v9);
+      v8 = objc_msgSend(v6, "nextObject");
+    }
+    while ( v8 );
+  }
+}
+
+------------------------------
+
+9529. -[SexyApplicationDelegate touchesBegan:withEvent:]  (Address: 0x394e5c)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate touchesBegan:withEvent:](SexyApplicationDelegate *self, SEL a2, id a3, id a4)
+{
+  id v6; // r6
+  id v7; // r0
+  id v8; // r3
+  Touch v9; // [sp+8h] [bp-40h] BYREF
+
+  v6 = objc_msgSend(a3, "objectEnumerator");
+  v7 = objc_msgSend(v6, "nextObject");
+  if ( v7 )
+  {
+    v8 = v7;
+    do
+    {
+      memset(&v9.var2, 0, 16);
+      -[SexyApplicationDelegate setTouch:fromUITouch:withEvent:](self, "setTouch:fromUITouch:withEvent:", &v9, v8, a4);
+      Sexy::iPhoneOSAppDriver::TouchBegan((Sexy::iPhoneOSAppDriver *)self->mAppDriver, &v9);
+      v8 = objc_msgSend(v6, "nextObject");
+    }
+    while ( v8 );
+  }
+}
+
+------------------------------
+
+9530. -[SexyApplicationDelegate setTouch:fromUITouch:withEvent:]  (Address: 0x394f24)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate setTouch:fromUITouch:withEvent:](
+        SexyApplicationDelegate *self,
+        SEL a2,
+        Touch *a3,
+        id a4,
+        id a5)
+{
+  float32x2_t v5; // d0
+  float32x2_t v6; // d1
+  GameView *mView; // r8
+  Sexy::iPhoneOSAppDriver *v11; // r1
+  __int32 GLViewScaleFactor; // r0
+  float32x2_t v13; // d1
+  float32x2_t v14; // d1
+  float32x2_t v15; // d1
+  int v16; // r1
+  int v17; // r0
+  float v18[2]; // [sp+0h] [bp-20h] BYREF
+  float v19[6]; // [sp+8h] [bp-18h] BYREF
+
+  mView = self->mView;
+  objc_msgSend_stret(v19, (SEL)a4, "locationInView:", mView);
+  objc_msgSend_stret(v18, (SEL)a4, "previousLocationInView:", mView);
+  GLViewScaleFactor = Sexy::GetGLViewScaleFactor((Sexy *)self->mAppDriver, v11);
+  a3->var0 = a4;
+  v5.i32[0] = GLViewScaleFactor;
+  a3->var1 = a5;
+  v6.f32[0] = v19[0];
+  v13 = (float32x2_t)vcvt_s32_f32(vmul_f32(v6, v5));
+  a3->var2.mX = v13.i32[0];
+  v13.f32[0] = v19[1];
+  v14 = (float32x2_t)vcvt_s32_f32(vmul_f32(v13, v5));
+  a3->var2.mY = v14.i32[0];
+  v14.f32[0] = v18[0];
+  v15 = (float32x2_t)vcvt_s32_f32(vmul_f32(v14, v5));
+  a3->var3.mX = v15.i32[0];
+  v15.f32[0] = v18[1];
+  a3->var3.mY = vcvt_s32_f32(vmul_f32(v15, v5)).u32[0];
+  a3->var4 = (int)objc_msgSend(a4, "tapCount");
+  LODWORD(a3->var5) = objc_msgSend(a4, "timestamp");
+  HIDWORD(a3->var5) = v16;
+  switch ( (unsigned int)objc_msgSend(a4, "phase") )
+  {
+    case 0u:
+      v17 = 0;
+      goto LABEL_7;
+    case 1u:
+      v17 = 1;
+      goto LABEL_7;
+    case 2u:
+      v17 = 2;
+      goto LABEL_7;
+    case 3u:
+      v17 = 3;
+      goto LABEL_7;
+    case 4u:
+      v17 = 4;
+LABEL_7:
+      a3->var6 = v17;
+      break;
+    default:
+      return;
+  }
+}
+
+------------------------------
+
+9531. -[SexyApplicationDelegate application:handleOpenURL:]  (Address: 0x39509c)
+伪c代码:
+char __cdecl -[SexyApplicationDelegate application:handleOpenURL:](SexyApplicationDelegate *self, SEL a2, id a3, id a4)
+{
+  NSDate *v6; // r0
+
+  if ( self->mFacebook )
+    return -[Facebook handleOpenURL:](self->mFacebook, "handleOpenURL:", a4);
+  if ( self->_mIsAppResume )
+  {
+    v6 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+    LogEAServer(&unk_2710[10], 0, 0, 0, 0, v6);
+  }
+  HandleOpenURL((NSURL *)a4);
+  return 1;
+}
+
+------------------------------
+
+9532. -[SexyApplicationDelegate applicationDidReceiveMemoryWarning:]  (Address: 0x395148)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate applicationDidReceiveMemoryWarning:](
+        SexyApplicationDelegate *self,
+        SEL a2,
+        id a3)
+{
+  puts("GOT LOW MEM WARNING!");
+  (*((void (__fastcall **)(SexyAppBase *))self->mAppDriver->var1->var0 + 27))(self->mAppDriver->var1);
+}
+
+------------------------------
+
+9533. -[SexyApplicationDelegate rotateOrientationFrom:to:]  (Address: 0x395188)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate rotateOrientationFrom:to:](
+        SexyApplicationDelegate *self,
+        SEL a2,
+        int a3,
+        int a4)
+{
+  float *v5; // r1
+  float v6; // s2
+  uint64_t v7; // kr00_8
+  int v8; // r0
+  float v9; // [sp+4h] [bp-20h] BYREF
+  float v10[7]; // [sp+8h] [bp-1Ch] BYREF
+
+  if ( a3 != a4 )
+  {
+    self->mNewOrientation = a4;
+    v5 = (float *)((char *)&-[SexyApplicationDelegate rotateOrientationFrom:to:]::RotationTab + 40 * a3 + 8 * a4);
+    v6 = v5[1];
+    v10[0] = *v5;
+    v9 = v6;
+    Sexy::KeyInterpolator<float>::SetKey((int)self->mRotationInterpolator, 0, v10, 1, 1);
+    Sexy::KeyInterpolator<float>::SetKey((int)self->mRotationInterpolator, 300, &v9, 1, 1);
+    v7 = mach_absolute_time();
+    v8 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v8 = dword_5331B4;
+    }
+    self->mStartRotTick = v7
+                        / ((unsigned int)v8
+                         * (unsigned __int64)(unsigned int)&loc_F4240
+                         / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    *(_WORD *)&self->mIsRotating = 1;
+    if ( -[SexyApplicationDelegate isTimerActive](self, "isTimerActive") )
+    {
+      self->mStopTimerAfterRotation = 0;
+    }
+    else
+    {
+      self->mStopTimerAfterRotation = 1;
+      -[SexyApplicationDelegate startTimer](self, "startTimer");
+    }
+  }
+}
+
+------------------------------
+
+9534. -[SexyApplicationDelegate applicationWillEnterForeground:]  (Address: 0x395320)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate applicationWillEnterForeground:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  int v4; // r2
+
+  if ( self->mDisplayLink )
+  {
+    if ( !-[GameViewController lockViewOrientation](self->mViewController, "lockViewOrientation", a3)
+      && MEMORY[0x622644](self->mDisplayLink, "isPaused") )
+    {
+      -[SexyApplicationDelegate resumeVsync](self, "resumeVsync", v4);
+    }
+  }
+  else
+  {
+    -[SexyApplicationDelegate startTimer](self, "startTimer", a3);
+  }
+  self->_mIsAppResume = 1;
+  BringIPSPIntoForeground();
+  Sexy::iPhoneOSAppDriver::OnAppEnterForeground((Sexy::iPhoneOSAppDriver *)self->mAppDriver);
+}
+
+------------------------------
+
+9535. -[SexyApplicationDelegate applicationDidEnterBackground:]  (Address: 0x3953e8)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate applicationDidEnterBackground:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  if ( !self->mDisplayLink && -[SexyApplicationDelegate isTimerActive](self, "isTimerActive", a3) )
+  {
+    -[SexyApplicationDelegate stopTimer](self, "stopTimer");
+  }
+  else if ( self->mDisplayLink
+         && !-[GameViewController lockViewOrientation](self->mViewController, "lockViewOrientation")
+         && !MEMORY[0x622644](self->mDisplayLink, "isPaused") )
+  {
+    -[SexyApplicationDelegate pauseVsync](self, "pauseVsync");
+  }
+  SendIPSPIntoBackground();
+  Sexy::iPhoneOSAppDriver::OnAppEnterBackground((Sexy::iPhoneOSAppDriver *)self->mAppDriver);
+}
+
+------------------------------
+
+9536. -[SexyApplicationDelegate applicationWillTerminate:]  (Address: 0x3954d0)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate applicationWillTerminate:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  NSDate *v4; // r0
+  KeyInterpolator<float> *mRotationInterpolator; // r6
+
+  v4 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date", a3);
+  LogEAServer((char *)&loc_4E20, 0, 0, 0, 0, v4);
+  CleanIPSP();
+  (*((void (__fastcall **)(SexyAppBase *))self->mAppDriver->var1->var0 + 44))(self->mAppDriver->var1);
+  mRotationInterpolator = self->mRotationInterpolator;
+  if ( mRotationInterpolator )
+  {
+    std::_Rb_tree<int,std::pair<int const,Sexy::TypedKey<float>>,std::_Select1st<std::pair<int const,Sexy::TypedKey<float>>>,std::less<int>,std::allocator<std::pair<int const,Sexy::TypedKey<float>>>>::_M_erase(
+      &mRotationInterpolator->var2,
+      mRotationInterpolator->var2._M_t._M_impl._M_header._M_left);
+    operator delete(mRotationInterpolator);
+  }
+  self->mRotationInterpolator = 0;
+}
+
+------------------------------
+
+9537. -[SexyApplicationDelegate applicationWillResignActive:]  (Address: 0x395584)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate applicationWillResignActive:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  PauseIPSP();
+  if ( !self->mDisplayLink && -[SexyApplicationDelegate isTimerActive](self, "isTimerActive") )
+  {
+    -[SexyApplicationDelegate stopTimer](self, "stopTimer");
+  }
+  else if ( self->mDisplayLink
+         && !-[GameViewController lockViewOrientation](self->mViewController, "lockViewOrientation")
+         && !MEMORY[0x622644](self->mDisplayLink, "isPaused") )
+  {
+    -[SexyApplicationDelegate pauseVsync](self, "pauseVsync");
+  }
+  Sexy::iPhoneOSAppDriver::LostFocus((Sexy::iPhoneOSAppDriver *)self->mAppDriver);
+  Sexy::iPhoneOSAppDriver::OnAppWillResignActive((Sexy::iPhoneOSAppDriver *)self->mAppDriver);
+}
+
+------------------------------
+
+9538. -[SexyApplicationDelegate applicationDidBecomeActive:]  (Address: 0x395680)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate applicationDidBecomeActive:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  int v4; // r1
+  int Boolean; // r4
+  CADisplayLink *mDisplayLink; // r4
+  NSRunLoop *v7; // r0
+  Sexy::SexyAppBase *var1; // [sp+0h] [bp-A8h]
+  _BYTE v10[8]; // [sp+8h] [bp-A0h] BYREF
+  _BYTE v11[8]; // [sp+10h] [bp-98h] BYREF
+
+  ResumeIPSP();
+  Sexy::iPhoneOSAppDriver::GotFocus((Sexy::iPhoneOSAppDriver *)self->mAppDriver);
+  self->mStopTimerAfterRotation = 0;
+  var1 = (Sexy::SexyAppBase *)self->mAppDriver->var1;
+  std::allocator<char>::allocator(v11, v4);
+  std::string::string(v10, "drivers.ios.use_displaylink", v11);
+  Boolean = Sexy::SexyAppBase::GetBoolean(var1, (const std::string *)v10, 0);
+  std::string::~string((std::string *)v10);
+  std::allocator<char>::~allocator(v11);
+  if ( Boolean )
+  {
+    (*((void (__fastcall **)(iPhoneOSAppDriver *))self->mAppDriver->var0 + 72))(self->mAppDriver);
+    if ( self->mDisplayLink )
+    {
+      -[SexyApplicationDelegate resumeVsync](self, "resumeVsync");
+      MEMORY[0x62264C](self->mDisplayLink, "setFrameInterval:", 1);
+    }
+    else
+    {
+      self->mDisplayLink = MEMORY[0x622678](
+                             &OBJC_CLASS___CADisplayLink,
+                             "displayLinkWithTarget:selector:",
+                             self,
+                             "mainLoop");
+      MEMORY[0x62264C](self->mDisplayLink, "setFrameInterval:", 1);
+      mDisplayLink = self->mDisplayLink;
+      v7 = MEMORY[0x62194C](&OBJC_CLASS___NSRunLoop, "currentRunLoop");
+      MEMORY[0x622654](mDisplayLink, "addToRunLoop:forMode:", v7, NSDefaultRunLoopMode);
+    }
+  }
+  else
+  {
+    -[SexyApplicationDelegate startTimer](self, "startTimer");
+  }
+  Sexy::iPhoneOSAppDriver::OnAppDidBecomeActive((Sexy::iPhoneOSAppDriver *)self->mAppDriver);
+}
+
+------------------------------
+
+9539. -[SexyApplicationDelegate mainLoop]  (Address: 0x3959b4)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate mainLoop](SexyApplicationDelegate *self, SEL a2)
+{
+  CADisplayLink *mDisplayLink; // r2
+  iPhoneOSAppDriver *mAppDriver; // r4
+  id v5; // r0
+  int v6; // r1
+  double v7; // r1
+  uint64_t v8; // kr08_8
+  int v9; // r0
+  _BOOL4 v10; // r8
+  unsigned __int64 v11; // kr10_8
+  float v12; // r10
+  int v13; // r0
+  int Tick; // kr00_4
+  _BOOL4 v15; // r2
+  int v16; // r0
+
+  mDisplayLink = self->mDisplayLink;
+  if ( mDisplayLink )
+  {
+    if ( self->mIsRotating )
+    {
+      v8 = mach_absolute_time();
+      v9 = dword_5331B4;
+      if ( !dword_5331B4 )
+      {
+        mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+        v9 = dword_5331B4;
+      }
+      v10 = 0;
+      v11 = v8
+          / ((unsigned int)v9
+           * (unsigned __int64)(unsigned int)&loc_F4240
+           / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo)
+          - self->mStartRotTick;
+      v12 = COERCE_FLOAT(Sexy::KeyInterpolator<float>::operator()((int)self->mRotationInterpolator, COERCE__INT32((float)v11)));
+      if ( !self->mRotatedHalfWay )
+      {
+        Tick = Sexy::KeyInterpolator<float>::LastTick((int)self->mRotationInterpolator);
+        v13 = Tick + ((unsigned int)Tick >> 31);
+        v15 = (unsigned int)(v13 >> 31) > HIDWORD(v11);
+        if ( HIDWORD(v11) == v13 >> 31 )
+          v15 = Tick / 2 > (unsigned int)v11;
+        if ( !v15 )
+          self->mRotatedHalfWay = 1;
+      }
+      Sexy::iPhoneOSGraphicsDriver::SetRotationForDeviceOrientation(
+        (Sexy::iPhoneOSGraphicsDriver *)self->mAppDriver->var3,
+        v12);
+      v16 = Sexy::KeyInterpolator<float>::LastTick((int)self->mRotationInterpolator);
+      if ( (unsigned int)(v16 >> 31) >= HIDWORD(v11) )
+        v10 = 1;
+      if ( HIDWORD(v11) == v16 >> 31 )
+        v10 = v16 >= (unsigned int)v11;
+      if ( !v10 )
+        self->mIsRotating = 0;
+    }
+    else
+    {
+      mAppDriver = self->mAppDriver;
+      v5 = MEMORY[0x62267C](mDisplayLink, "timestamp");
+      HIDWORD(v7) = v6;
+      LODWORD(v7) = v5;
+      Sexy::iPhoneOSAppDriver::DisplayLinkUpdateAppStep((Sexy::iPhoneOSAppDriver *)mAppDriver, v7);
+    }
+  }
+}
+
+------------------------------
+
+9540. -[SexyApplicationDelegate timerCallback]  (Address: 0x395bc4)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate timerCallback](SexyApplicationDelegate *self, SEL a2)
+{
+  int v3; // r5
+  iPhoneOSAppDriver *mAppDriver; // r0
+  uint64_t v5; // kr08_8
+  int v6; // r0
+  _BOOL4 v7; // r8
+  unsigned __int64 v8; // kr10_8
+  float v9; // r10
+  int v10; // r0
+  int Tick; // kr00_4
+  _BOOL4 v12; // r2
+  int v13; // r0
+
+  if ( !self->mDisplayLink && !self->mAppDriver[1].var7 )
+  {
+    if ( self->mIsRotating )
+    {
+      v5 = mach_absolute_time();
+      v6 = dword_5331B4;
+      if ( !dword_5331B4 )
+      {
+        mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+        v6 = dword_5331B4;
+      }
+      v7 = 0;
+      v8 = v5
+         / ((unsigned int)v6
+          * (unsigned __int64)(unsigned int)&loc_F4240
+          / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo)
+         - self->mStartRotTick;
+      v9 = COERCE_FLOAT(Sexy::KeyInterpolator<float>::operator()((int)self->mRotationInterpolator, COERCE__INT32((float)v8)));
+      if ( !self->mRotatedHalfWay )
+      {
+        Tick = Sexy::KeyInterpolator<float>::LastTick((int)self->mRotationInterpolator);
+        v10 = Tick + ((unsigned int)Tick >> 31);
+        v12 = (unsigned int)(v10 >> 31) > HIDWORD(v8);
+        if ( HIDWORD(v8) == v10 >> 31 )
+          v12 = Tick / 2 > (unsigned int)v8;
+        if ( !v12 )
+          self->mRotatedHalfWay = 1;
+      }
+      Sexy::iPhoneOSGraphicsDriver::SetRotationForDeviceOrientation(
+        (Sexy::iPhoneOSGraphicsDriver *)self->mAppDriver->var3,
+        v9);
+      v13 = Sexy::KeyInterpolator<float>::LastTick((int)self->mRotationInterpolator);
+      if ( (unsigned int)(v13 >> 31) >= HIDWORD(v8) )
+        v7 = 1;
+      if ( HIDWORD(v8) == v13 >> 31 )
+        v7 = v13 >= (unsigned int)v8;
+      if ( !v7 )
+      {
+        self->mIsRotating = 0;
+        if ( self->mStopTimerAfterRotation )
+          -[SexyApplicationDelegate stopTimer](self, "stopTimer");
+      }
+    }
+    else
+    {
+      v3 = -2;
+      while ( ++v3 )
+      {
+        mAppDriver = self->mAppDriver;
+        if ( mAppDriver[1].var7 )
+          break;
+        (*((void (__fastcall **)(iPhoneOSAppDriver *, _DWORD))mAppDriver->var0 + 5))(mAppDriver, 0);
+      }
+    }
+  }
+}
+
+------------------------------
+
+9541. -[SexyApplicationDelegate stopTimer]  (Address: 0x395e1c)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate stopTimer](SexyApplicationDelegate *self, SEL a2)
+{
+  MEMORY[0x62134C](self->mTimer, "invalidate");
+  MEMORY[0x621350](self->mTimer, "release");
+  self->mTimer = 0;
+}
+
+------------------------------
+
+9542. -[SexyApplicationDelegate startTimer]  (Address: 0x395e80)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate startTimer](SexyApplicationDelegate *self, SEL a2)
+{
+  NSTimer *v3; // r0
+
+  if ( !self->mTimer )
+  {
+    v3 = MEMORY[0x62136C](
+           &OBJC_CLASS___NSTimer,
+           "scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:",
+           -260301048,
+           1067386817,
+           self,
+           "timerCallback",
+           0,
+           1);
+    self->mTimer = MEMORY[0x621370](v3, "retain");
+  }
+}
+
+------------------------------
+
+9543. -[SexyApplicationDelegate applicationDidFinishLaunching:]  (Address: 0x395f18)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate applicationDidFinishLaunching:](SexyApplicationDelegate *self, SEL a2, id a3)
+{
+  EA_MTX *v3; // r0
+
+  -[SexyApplicationDelegate finishedLaunching](self, "finishedLaunching", a3);
+  v3 = +[EA_MTX sharedInstance](&OBJC_CLASS___EA_MTX, "sharedInstance");
+  -[EA_MTX initIPSP:](v3, "initIPSP:", 0);
+}
+
+------------------------------
+
+9544. -[SexyApplicationDelegate application:didFinishLaunchingWithOptions:]  (Address: 0x395f64)
+伪c代码:
+char __cdecl -[SexyApplicationDelegate application:didFinishLaunchingWithOptions:](
+        SexyApplicationDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  EA_MTX *v5; // r0
+
+  -[SexyApplicationDelegate finishedLaunching](self, "finishedLaunching", a3);
+  v5 = +[EA_MTX sharedInstance](&OBJC_CLASS___EA_MTX, "sharedInstance");
+  -[EA_MTX initIPSP:](v5, "initIPSP:", a4);
+  return 1;
+}
+
+------------------------------
+
+9545. -[SexyApplicationDelegate finishedLaunching]  (Address: 0x395fb8)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate finishedLaunching](SexyApplicationDelegate *self, SEL a2)
+{
+  UIWindow *v3; // r6
+  UIScreen *v4; // r0
+  GameViewController *v5; // r0
+  id v6; // r0
+  KeyInterpolator<float> *v7; // r0
+  _DWORD *v8; // r1
+  _DWORD *v9; // r2
+  customUITextField *v10; // r0
+  UITextField *mTextField; // r11
+  UIFont *v12; // r0
+  UITextView *v13; // r0
+  UITextView *mTextView; // r10
+  UIFont *v15; // r0
+  NSNotificationCenter *v16; // r0
+  NSNotificationCenter *v17; // r0
+  NSNotificationCenter *v18; // r0
+  NSNotificationCenter *v19; // r0
+  GameViewController *v20; // r5
+  UIWindow *v21; // r0
+  UIApplication *v22; // r0
+  void *v24[5]; // [sp+18h] [bp-A8h] BYREF
+  void *v25; // [sp+2Ch] [bp-94h]
+
+  self->_applyOrientationFix = 1;
+  self->mAppDriver = (iPhoneOSAppDriver *)Sexy::GetAppDriver((Sexy *)0x60);
+  self->mAppBase = self->mAppDriver->var1;
+  v3 = MEMORY[0x6223A4](&OBJC_CLASS___UIWindow, "alloc");
+  v4 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+  objc_msgSend_stret(v24, (SEL)v4, "bounds");
+  self->mWindow = MEMORY[0x6223AC](v3, "initWithFrame:", v24[0], v24[1], v24[2], v24[3]);
+  self->mIsRotating = 0;
+  v5 = MEMORY[0x622680](&OBJC_CLASS___GameViewController, "alloc");
+  self->mViewController = MEMORY[0x6226AC](v5, "init");
+  v6 = MEMORY[0x62260C](self->mViewController, "view");
+  self->mView = (GameView *)objc_msgSend(v6, "retain");
+  MEMORY[0x622684](self->mView, "setClearsContextBeforeDrawing:", 1);
+  -[GameView setEventDelegate:](self->mView, "setEventDelegate:", self);
+  self->mDisplayLink = 0;
+  self->mAppDriver->var2 = self->mView;
+  MEMORY[0x622274](self->mView, "setMultipleTouchEnabled:", 0);
+  v25 = (void *)operator new(0x44u);
+  Sexy::Interpolator::Interpolator((Sexy::Interpolator *)v25);
+  v7 = (KeyInterpolator<float> *)v25;
+  v8 = v25;
+  v9 = v25;
+  *((_DWORD *)v25 + 12) = 0;
+  v8[13] = 0;
+  v8[14] = 0;
+  v8[15] = 0;
+  v8[11] = 0;
+  v8 += 11;
+  v9[13] = v8;
+  *((_DWORD *)v25 + 14) = v8;
+  *((_DWORD *)v25 + 16) = 0;
+  self->mRotationInterpolator = v7;
+  self->mImagePickerController = 0;
+  v10 = MEMORY[0x622688](&OBJC_CLASS___customUITextField, "alloc");
+  self->mTextField = (UITextField *)MEMORY[0x6226B0](v10, "initWithFrame:", 0, 0, 1092616192, 1092616192);
+  MEMORY[0x62268C](self->mTextField, "setDelegate:", self);
+  mTextField = self->mTextField;
+  v12 = MEMORY[0x62227C](&OBJC_CLASS___UIFont, "fontWithName:size:", CFSTR("Arial"), 1103101952);
+  MEMORY[0x6226B4](mTextField, "setFont:", v12);
+  MEMORY[0x622690](self->mTextField, "setClearButtonMode:", 1);
+  MEMORY[0x622694](self->mTextField, "setKeyboardType:", 6);
+  MEMORY[0x622698](self->mTextField, "setAutocorrectionType:", 1);
+  v13 = MEMORY[0x62269C](&OBJC_CLASS___UITextView, "alloc");
+  self->mTextView = MEMORY[0x6226B8](v13, "initWithFrame:", 0, 0, 1092616192, 1092616192);
+  MEMORY[0x6226A0](self->mTextView, "setDelegate:", self);
+  mTextView = self->mTextView;
+  v15 = MEMORY[0x62227C](&OBJC_CLASS___UIFont, "fontWithName:size:", CFSTR("Arial"), 1103101952);
+  MEMORY[0x6226BC](mTextView, "setFont:", v15);
+  MEMORY[0x6226A4](self->mTextView, "setEditable:", 0);
+  v16 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+    v16,
+    "addObserver:selector:name:object:",
+    self,
+    "keyboardWillShow:",
+    UIKeyboardWillShowNotification,
+    0);
+  v17 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+    v17,
+    "addObserver:selector:name:object:",
+    self,
+    "keyboardDidShow:",
+    UIKeyboardDidShowNotification,
+    0);
+  v18 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+    v18,
+    "addObserver:selector:name:object:",
+    self,
+    "keyboardDidHide:",
+    UIKeyboardDidHideNotification,
+    0);
+  v19 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+    v19,
+    "addObserver:selector:name:object:",
+    self,
+    "keyboardWillHide:",
+    UIKeyboardWillHideNotification,
+    0);
+  (*((void (__fastcall **)(iPhoneOSAppDriver *))self->mAppDriver->var0 + 69))(self->mAppDriver);
+  v20 = -[SexyApplicationDelegate viewController](self, "viewController");
+  v21 = -[SexyApplicationDelegate window](self, "window");
+  MEMORY[0x6226C0](v21, "setRootViewController:", v20);
+  MEMORY[0x6226A8](self->mWindow, "makeKeyAndVisible");
+  v22 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  MEMORY[0x621270](v22, "setStatusBarHidden:animated:", 1, 0);
+  (*((void (__fastcall **)(SexyAppBase *))self->mAppDriver->var1->var0 + 50))(self->mAppDriver->var1);
+  (*((void (__fastcall **)(SexyAppBase *))self->mAppDriver->var1->var0 + 49))(self->mAppDriver->var1);
+}
+
+------------------------------
+
+9546. -[SexyApplicationDelegate dealloc]  (Address: 0x3967ec)
+伪c代码:
+void __cdecl -[SexyApplicationDelegate dealloc](SexyApplicationDelegate *self, SEL a2)
+{
+  NSNotificationCenter *v3; // r0
+  NSNotificationCenter *v4; // r0
+  NSNotificationCenter *v5; // r0
+  NSNotificationCenter *v6; // r0
+  objc_super v7; // [sp+8h] [bp-10h] BYREF
+
+  MEMORY[0x622278](self->mView, "release");
+  MEMORY[0x6226C4](self->mViewController, "release");
+  MEMORY[0x6226C8](self->mWindow, "release");
+  MEMORY[0x6226CC](self->mTextField, "release");
+  MEMORY[0x6226D0](self->mTextView, "release");
+  MEMORY[0x6226D4](self->mImagePickerController, "release");
+  v3 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userKeywords](v3, "removeObserver:name:object:", self, UIKeyboardWillShowNotification, 0);
+  v4 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userKeywords](v4, "removeObserver:name:object:", self, UIKeyboardDidShowNotification, 0);
+  v5 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userKeywords](v5, "removeObserver:name:object:", self, UIKeyboardWillHideNotification, 0);
+  v6 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userKeywords](v6, "removeObserver:name:object:", self, UIKeyboardDidHideNotification, 0);
+  MEMORY[0x622620](self->mLeaderboardViewController, "release");
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___SexyApplicationDelegate;
+  -[SexyApplicationDelegate dealloc](&v7, "dealloc");
+}
+
+------------------------------
+

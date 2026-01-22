@@ -1,0 +1,148 @@
+
+6938. __ZN4Sexy4FontC2Ev  (Address: 0x2bef90)
+伪c代码:
+_DWORD *__fastcall Sexy::Font::Font(_DWORD *this)
+{
+  *this = off_545088;
+  this[1] = 0;
+  this[2] = 0;
+  this[3] = 0;
+  this[4] = 0;
+  return this;
+}
+
+
+6939. __ZN4Sexy4FontD1Ev  (Address: 0x2befb8)
+伪c代码:
+void __fastcall Sexy::Font::~Font(Sexy::Font *this)
+{
+  *(_DWORD *)this = off_545088;
+}
+
+
+6940. __ZN4Sexy4FontD0Ev  (Address: 0x2befd0)
+伪c代码:
+void __fastcall Sexy::Font::~Font(Sexy::Font *this)
+{
+  *(_DWORD *)this = off_545088;
+  operator delete(this);
+}
+
+
+6941. __ZN4Sexy4Font9GetAscentEv  (Address: 0x2beff4)
+伪c代码:
+int __fastcall Sexy::Font::GetAscent(Sexy::Font *this)
+{
+  return *((_DWORD *)this + 1);
+}
+
+
+6942. __ZN4Sexy4Font16GetAscentPaddingEv  (Address: 0x2beffc)
+伪c代码:
+int __fastcall Sexy::Font::GetAscentPadding(Sexy::Font *this)
+{
+  return *((_DWORD *)this + 2);
+}
+
+
+6943. __ZN4Sexy4Font10GetDescentEv  (Address: 0x2bf004)
+伪c代码:
+int __fastcall Sexy::Font::GetDescent(Sexy::Font *this)
+{
+  return *((_DWORD *)this + 3) - *((_DWORD *)this + 1);
+}
+
+
+6944. __ZN4Sexy4Font9GetHeightEv  (Address: 0x2bf014)
+伪c代码:
+int __fastcall Sexy::Font::GetHeight(Sexy::Font *this)
+{
+  return *((_DWORD *)this + 3);
+}
+
+
+6945. __ZN4Sexy4Font20GetLineSpacingOffsetEv  (Address: 0x2bf01c)
+伪c代码:
+int __fastcall Sexy::Font::GetLineSpacingOffset(Sexy::Font *this)
+{
+  return *((_DWORD *)this + 4);
+}
+
+
+6946. __ZN4Sexy4Font14GetLineSpacingEv  (Address: 0x2bf024)
+伪c代码:
+int __fastcall Sexy::Font::GetLineSpacing(Sexy::Font *this)
+{
+  return *((_DWORD *)this + 4) + *((_DWORD *)this + 3);
+}
+
+
+6947. __ZN4Sexy4Font11StringWidthERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x2bf030)
+伪c代码:
+int Sexy::Font::StringWidth()
+{
+  return 0;
+}
+
+
+6948. __ZN4Sexy4Font9CharWidthEw  (Address: 0x2bf038)
+伪c代码:
+int __fastcall Sexy::Font::CharWidth(int a1)
+{
+  int v1; // r4
+  _BYTE v4[8]; // [sp+8h] [bp-A0h] BYREF
+  _BYTE v5[8]; // [sp+10h] [bp-98h] BYREF
+
+  std::allocator<wchar_t>::allocator(v5);
+  std::wstring::basic_string(v4);
+  std::allocator<wchar_t>::~allocator(v5);
+  v1 = (*(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)a1 + 36))(a1, v4);
+  std::wstring::~wstring(v4);
+  return v1;
+}
+
+
+6949. __ZN4Sexy4Font13CharWidthKernEww  (Address: 0x2bf18c)
+伪c代码:
+int __fastcall Sexy::Font::CharWidthKern(int a1)
+{
+  return (*(int (__fastcall **)(int))(*(_DWORD *)a1 + 40))(a1);
+}
+
+
+6950. __ZN4Sexy4Font10DrawStringEPNS_8GraphicsEiiRKSbIwSt11char_traitsIwESaIwEERKNS_5ColorERKNS_5TRectIiEE  (Address: 0x2bf1a4)
+伪c代码:
+void Sexy::Font::DrawString()
+{
+  ;
+}
+
+
+6951. __ZN4Sexy4FontC2ERKS0_  (Address: 0x2bf1a8)
+伪c代码:
+_DWORD *__fastcall Sexy::Font::Font(_DWORD *this, const Sexy::Font *a2)
+{
+  *this = off_545088;
+  this[1] = *((_DWORD *)a2 + 1);
+  this[2] = *((_DWORD *)a2 + 2);
+  this[3] = *((_DWORD *)a2 + 3);
+  this[4] = *((_DWORD *)a2 + 4);
+  return this;
+}
+
+
+6952. __ZN4Sexy4FontD2Ev  (Address: 0x2bf1e0)
+伪c代码:
+void __fastcall Sexy::Font::~Font(Sexy::Font *this)
+{
+  *(_DWORD *)this = off_545088;
+}
+
+
+10339. __ZN4Sexy4Font11AsImageFontEv  (Address: 0x40aaa4)
+伪c代码:
+int __fastcall Sexy::Font::AsImageFont(Sexy::Font *this)
+{
+  return 0;
+}
+

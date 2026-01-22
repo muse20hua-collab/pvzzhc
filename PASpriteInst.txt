@@ -1,0 +1,111 @@
+
+7478. __ZN4Sexy12PASpriteInstD1Ev  (Address: 0x2ee6e4)
+伪c代码:
+void __fastcall Sexy::PASpriteInst::~PASpriteInst(Sexy::PASpriteInst *this)
+{
+  Sexy::PASpriteInst::~PASpriteInst(this);
+}
+
+
+7479. __ZN4Sexy12PASpriteInstD0Ev  (Address: 0x2ee6f4)
+伪c代码:
+void __fastcall Sexy::PASpriteInst::~PASpriteInst(Sexy::PASpriteInst *this)
+{
+  int v1; // r4
+  int v2; // r1
+  int v3; // r8
+  int v4; // r0
+  int v5; // r0
+  Sexy::PIEffect *v6; // r11
+  void **v9; // [sp+8h] [bp-98h]
+  int v10; // [sp+Ch] [bp-94h]
+
+  *(_DWORD *)this = off_5453EC;
+  v9 = (void **)((char *)this + 80);
+  v1 = -1;
+  v2 = 4;
+  while ( (*((_DWORD *)this + 21) - (int)*v9) / 120 > ++v1 )
+  {
+    v3 = v2 + 120;
+    v4 = *(_DWORD *)((char *)*v9 + v2);
+    v2 += 120;
+    if ( v4 )
+    {
+      (*(void (__fastcall **)(int))(*(_DWORD *)v4 + 4))(v4);
+      v2 = v3;
+    }
+  }
+  while ( 1 )
+  {
+    v5 = *((_DWORD *)this + 25);
+    if ( v5 == *((_DWORD *)this + 24) )
+      break;
+    v6 = *(Sexy::PIEffect **)(v5 - 32);
+    if ( v6 )
+    {
+      Sexy::PIEffect::~PIEffect(v6);
+      operator delete(v6);
+      v5 = *((_DWORD *)this + 25);
+    }
+    v10 = v5;
+    *((_DWORD *)this + 25) = v5 - 36;
+    std::string::~string((std::string *)(v5 - 28));
+    Sexy::ResourceRef::~ResourceRef((Sexy::ResourceRef *)(v10 - 36));
+  }
+  std::vector<Sexy::PAParticleEffect>::~vector((char *)this + 96);
+  if ( *v9 )
+    operator delete(*v9);
+  operator delete(this);
+}
+
+
+7481. __ZN4Sexy12PASpriteInstD2Ev  (Address: 0x2eeca0)
+伪c代码:
+void __fastcall Sexy::PASpriteInst::~PASpriteInst(Sexy::PASpriteInst *this)
+{
+  int v1; // r4
+  int v2; // r1
+  int v3; // r8
+  int v4; // r0
+  int v5; // r0
+  Sexy::PIEffect *v6; // r11
+  void **v9; // [sp+8h] [bp-98h]
+  int v10; // [sp+Ch] [bp-94h]
+
+  *(_DWORD *)this = off_5453EC;
+  v9 = (void **)((char *)this + 80);
+  v1 = -1;
+  v2 = 4;
+  while ( (*((_DWORD *)this + 21) - (int)*v9) / 120 > ++v1 )
+  {
+    v3 = v2 + 120;
+    v4 = *(_DWORD *)((char *)*v9 + v2);
+    v2 += 120;
+    if ( v4 )
+    {
+      (*(void (__fastcall **)(int))(*(_DWORD *)v4 + 4))(v4);
+      v2 = v3;
+    }
+  }
+  while ( 1 )
+  {
+    v5 = *((_DWORD *)this + 25);
+    if ( v5 == *((_DWORD *)this + 24) )
+      break;
+    v6 = *(Sexy::PIEffect **)(v5 - 32);
+    if ( v6 )
+    {
+      Sexy::PIEffect::~PIEffect(v6);
+      operator delete(v6);
+      v5 = *((_DWORD *)this + 25);
+    }
+    v10 = v5;
+    *((_DWORD *)this + 25) = v5 - 36;
+    std::string::~string((std::string *)(v5 - 28));
+    Sexy::ResourceRef::~ResourceRef((Sexy::ResourceRef *)(v10 - 36));
+  }
+  std::vector<Sexy::PAParticleEffect>::~vector((char *)this + 96);
+  if ( *v9 )
+    operator delete(*v9);
+}
+

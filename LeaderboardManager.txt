@@ -1,0 +1,36 @@
+
+9618. __ZN4Sexy18LeaderboardManagerD1Ev  (Address: 0x39e600)
+伪c代码:
+void __fastcall Sexy::LeaderboardManager::~LeaderboardManager(Sexy::LeaderboardManager *this)
+{
+  void *v1; // r0
+
+  v1 = (void *)*((_DWORD *)this + 1);
+  if ( v1 )
+    operator delete(v1);
+}
+
+
+9624. __ZN4Sexy18LeaderboardManager6UpdateEv  (Address: 0x39f260)
+伪c代码:
+unsigned int __fastcall Sexy::LeaderboardManager::Update(Sexy::LeaderboardManager *this)
+{
+  unsigned int result; // r0
+  Sexy::Leaderboard **v3; // r5
+  Sexy::Leaderboard *v4; // t1
+
+  result = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(Sexy::gSexyAppBase + 44) + 12))(*(_DWORD *)(Sexy::gSexyAppBase + 44));
+  v3 = (Sexy::Leaderboard **)*((_DWORD *)this + 1);
+  if ( (unsigned int)v3 < *((_DWORD *)this + 2) )
+  {
+    do
+    {
+      v4 = *v3++;
+      Sexy::Leaderboard::Update(v4);
+      result = *((_DWORD *)this + 2);
+    }
+    while ( (unsigned int)v3 < result );
+  }
+  return result;
+}
+

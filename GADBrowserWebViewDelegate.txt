@@ -1,0 +1,130 @@
+5438. -[GADBrowserWebViewDelegate initWithBrowserController:]  (Address: 0x24ed84)
+伪c代码:
+GADBrowserWebViewDelegate *__cdecl -[GADBrowserWebViewDelegate initWithBrowserController:](
+        GADBrowserWebViewDelegate *self,
+        SEL a2,
+        id a3)
+{
+  GADBrowserWebViewDelegate *result; // r0
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADBrowserWebViewDelegate;
+  result = -[GADWebViewDelegate init](&v5, "init");
+  if ( result )
+    *(_DWORD *)(&result->super.allowFileAccess + 1) = a3;
+  return result;
+}
+
+------------------------------
+
+5439. -[GADBrowserWebViewDelegate webView:shouldStartLoadWithRequest:navigationType:]  (Address: 0x24edc4)
+伪c代码:
+char __cdecl -[GADBrowserWebViewDelegate webView:shouldStartLoadWithRequest:navigationType:](
+        GADBrowserWebViewDelegate *self,
+        SEL a2,
+        id a3,
+        id a4,
+        int a5)
+{
+  id v8; // r0
+  id v9; // r0
+  id v10; // r5
+  id v11; // r0
+  char **v12; // r1
+  objc_super v14; // [sp+4h] [bp-20h] BYREF
+
+  if ( (unsigned int)a5 <= 1 )
+  {
+    v8 = objc_msgSend(a4, "URL");
+    v9 = objc_msgSend(v8, "scheme");
+    v10 = objc_msgSend(v9, "lowercaseString");
+    if ( (unsigned __int8)objc_msgSend(v10, "isEqualToString:", CFSTR("http")) )
+    {
+      v11 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+      v12 = &selRef_incrementPageNavigationCount;
+LABEL_6:
+      objc_msgSend(v11, *v12);
+      goto LABEL_7;
+    }
+    if ( (unsigned __int8)objc_msgSend(v10, "isEqualToString:", CFSTR("https")) )
+    {
+      v11 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+      v12 = &selRef_incrementSSLPageNavigationCount;
+      goto LABEL_6;
+    }
+  }
+LABEL_7:
+  v14.receiver = self;
+  v14.super_class = (Class)&OBJC_CLASS___GADBrowserWebViewDelegate;
+  return -[GADWebViewDelegate webView:shouldStartLoadWithRequest:navigationType:](
+           &v14,
+           "webView:shouldStartLoadWithRequest:navigationType:",
+           a3,
+           a4,
+           a5);
+}
+
+------------------------------
+
+5440. -[GADBrowserWebViewDelegate webViewDidStartLoad:]  (Address: 0x24eed8)
+伪c代码:
+void __cdecl -[GADBrowserWebViewDelegate webViewDidStartLoad:](GADBrowserWebViewDelegate *self, SEL a2, id a3)
+{
+  id v5; // r6
+  __CFString *v6; // r5
+  objc_super v7; // [sp+0h] [bp-18h] BYREF
+
+  v5 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+  v6 = kGADParameterPriorLandingPageLoad[0];
+  if ( !objc_msgSend(v5, "timingNamed:", kGADParameterPriorLandingPageLoad[0]) )
+    objc_msgSend(v5, "startTimingNamed:", v6);
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___GADBrowserWebViewDelegate;
+  -[GADWebViewDelegate webViewDidStartLoad:](&v7, "webViewDidStartLoad:", a3);
+  objc_msgSend(*(id *)(&self->super.allowFileAccess + 1), "refreshToolbar");
+}
+
+------------------------------
+
+5441. -[GADBrowserWebViewDelegate webViewDidFinishLoad:]  (Address: 0x24ef88)
+伪c代码:
+void __cdecl -[GADBrowserWebViewDelegate webViewDidFinishLoad:](GADBrowserWebViewDelegate *self, SEL a2, id a3)
+{
+  id v5; // r6
+  __CFString *v6; // r5
+  objc_super v7; // [sp+0h] [bp-18h] BYREF
+
+  v5 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+  v6 = kGADParameterPriorLandingPageDuration[0];
+  if ( !objc_msgSend(v5, "timingNamed:", kGADParameterPriorLandingPageDuration[0]) )
+  {
+    objc_msgSend(v5, "endTimingNamed:", kGADParameterPriorLandingPageLoad[0]);
+    objc_msgSend(v5, "startTimingNamed:", v6);
+  }
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___GADBrowserWebViewDelegate;
+  -[GADWebViewDelegate webViewDidFinishLoad:](&v7, "webViewDidFinishLoad:", a3);
+  objc_msgSend(*(id *)(&self->super.allowFileAccess + 1), "refreshToolbar");
+}
+
+------------------------------
+
+5442. -[GADBrowserWebViewDelegate webView:didFailLoadWithError:]  (Address: 0x24f058)
+伪c代码:
+void __cdecl -[GADBrowserWebViewDelegate webView:didFailLoadWithError:](
+        GADBrowserWebViewDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADBrowserWebViewDelegate;
+  -[GADWebViewDelegate webView:didFailLoadWithError:](&v5, "webView:didFailLoadWithError:", a3, a4);
+  objc_msgSend(*(id *)(&self->super.allowFileAccess + 1), "refreshToolbar");
+}
+
+------------------------------
+

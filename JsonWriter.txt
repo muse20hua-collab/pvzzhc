@@ -1,0 +1,269 @@
+
+4237. __ZN4Sexy10JsonWriterD1Ev  (Address: 0x1da188)
+伪c代码:
+void __fastcall Sexy::JsonWriter::~JsonWriter(Sexy::JsonWriter *this)
+{
+  std::string::~string((Sexy::JsonWriter *)((char *)this + 8));
+  std::string::~string((Sexy::JsonWriter *)((char *)this + 4));
+  std::string::~string(this);
+}
+
+
+9297. __ZNK4Sexy10JsonWriter11WriteStringERSoPKc  (Address: 0x378f70)
+伪c代码:
+int __fastcall Sexy::JsonWriter::WriteString(int a1, int a2, _BYTE *a3)
+{
+  __uint32_t v5; // r1
+  __darwin_ct_rune_t v6; // r0
+  int v7; // r0
+  int v8; // r0
+  int v9; // r0
+  int v10; // r0
+  int v11; // r1
+  bool v12; // zf
+
+  std::operator<<<std::char_traits<char>>(a2, 34);
+  while ( 1 )
+  {
+    v6 = (unsigned __int8)*a3;
+    v12 = v6 == 92;
+    if ( v6 != 92 )
+      v12 = v6 == 34;
+    if ( v12 )
+      goto LABEL_6;
+    if ( !*a3 )
+      return std::operator<<<std::char_traits<char>>(a2, 34);
+    if ( (v6 & 0x80u) != 0 )
+      v5 = __maskrune(v6, 0x200u) != 0;
+    else
+      v5 = (_DefaultRuneLocale.__runetype[v6] >> 9) & 1;
+    LOBYTE(v6) = *a3;
+    if ( !v5 )
+    {
+      v11 = (char)v6;
+      v10 = a2;
+      goto LABEL_20;
+    }
+LABEL_6:
+    if ( (char)v6 > 91 )
+    {
+      if ( (unsigned __int8)v6 == 92 )
+      {
+        std::operator<<<std::char_traits<char>>(a2, "\\\\");
+        goto LABEL_21;
+      }
+      goto LABEL_18;
+    }
+    if ( (char)v6 > 33 )
+    {
+      if ( (unsigned __int8)v6 == 34 )
+      {
+        std::operator<<<std::char_traits<char>>(a2, "\\\"");
+        goto LABEL_21;
+      }
+LABEL_18:
+      v7 = std::operator<<<std::char_traits<char>>(a2, "\\u");
+      v8 = std::operator<<<char,std::char_traits<char>>(v7, 48);
+      v9 = std::operator<<<char,std::char_traits<char>>(v8, 4);
+      v10 = std::ostream::operator<<(v9, std::hex);
+      v11 = (char)*a3;
+LABEL_20:
+      std::operator<<<std::char_traits<char>>(v10, v11);
+      goto LABEL_21;
+    }
+    switch ( (char)v6 )
+    {
+      case 8:
+        std::operator<<<std::char_traits<char>>(a2, "\\b");
+        break;
+      case 9:
+        std::operator<<<std::char_traits<char>>(a2, "\\t");
+        break;
+      case 10:
+        std::operator<<<std::char_traits<char>>(a2, "\\n");
+        break;
+      case 12:
+        std::operator<<<std::char_traits<char>>(a2, "\\f");
+        break;
+      case 13:
+        std::operator<<<std::char_traits<char>>(a2, "\\r");
+        break;
+      default:
+        goto LABEL_18;
+    }
+LABEL_21:
+    ++a3;
+  }
+}
+
+
+9298. __ZNK4Sexy10JsonWriter5WriteERSoPKNS_14StructuredData5ValueESsb  (Address: 0x379170)
+伪c代码:
+void __fastcall Sexy::JsonWriter::Write(int a1, int a2, int a3, const std::string *a4, int a5)
+{
+  int v5; // r0
+  int v6; // r0
+  int v7; // r0
+  int v8; // r0
+  unsigned int v9; // r10
+  int v10; // r8
+  int v11; // r0
+  const char *v12; // r1
+  int v13; // r0
+  unsigned int v14; // r10
+  int v15; // r8
+  _BYTE v20[8]; // [sp+18h] [bp-A0h] BYREF
+  _BYTE v21[8]; // [sp+20h] [bp-98h] BYREF
+
+  std::operator<<<char>(a2, a4);
+  if ( a5 && *(_DWORD *)(a3 + 4) )
+  {
+    v5 = std::operator<<<std::char_traits<char>>(a2, 34);
+    v6 = std::operator<<<std::char_traits<char>>(v5, *(_DWORD *)(a3 + 4));
+    v7 = std::operator<<<std::char_traits<char>>(v6, 34);
+    std::operator<<<char>(v7, a1);
+  }
+  switch ( *(_DWORD *)a3 )
+  {
+    case 0:
+      v12 = "null";
+      goto LABEL_28;
+    case 1:
+      Sexy::JsonWriter::WriteString(-1, a2, *(_BYTE **)(a3 + 8));
+      return;
+    case 2:
+      std::ostream::operator<<(a2, *(_DWORD *)(a3 + 8), *(_DWORD *)(a3 + 12));
+      return;
+    case 3:
+      std::ostream::operator<<(a2, *(_DWORD *)(a3 + 8), *(_DWORD *)(a3 + 12));
+      return;
+    case 4:
+      v12 = "true";
+      if ( !*(_BYTE *)(a3 + 8) )
+        v12 = "false";
+LABEL_28:
+      v11 = a2;
+      goto LABEL_29;
+    case 5:
+      v8 = std::operator<<<std::char_traits<char>>(a2, "{");
+      v9 = 0;
+      std::operator<<<char>(v8, a1 + 4);
+      v10 = a3 + 20;
+      while ( *(unsigned __int16 *)(a3 + 8) > v9 )
+      {
+        std::string::string((std::string *)v20, a4);
+        std::string::append((std::string *)v20, (const std::string *)(a1 + 8));
+        Sexy::JsonWriter::Write(a1, a2, v10, v20, 1);
+        std::string::~string((std::string *)v20);
+        if ( ++v9 < *(unsigned __int16 *)(a3 + 8) )
+          std::operator<<<std::char_traits<char>>(a2, ",");
+        std::operator<<<char>(a2, a1 + 4);
+        if ( (unsigned int)(*(_DWORD *)v10 - 5) < 2 )
+          v10 += 20 * *(unsigned __int16 *)(v10 + 10);
+        v10 += 20;
+      }
+      v11 = std::operator<<<char>(a2, a4);
+      v12 = "}";
+      goto LABEL_29;
+    case 6:
+      v13 = std::operator<<<std::char_traits<char>>(a2, "[");
+      v14 = 0;
+      std::operator<<<char>(v13, a1 + 4);
+      v15 = a3 + 20;
+      while ( *(unsigned __int16 *)(a3 + 8) > v14 )
+      {
+        std::string::string((std::string *)v21, a4);
+        std::string::append((std::string *)v21, (const std::string *)(a1 + 8));
+        Sexy::JsonWriter::Write(a1, a2, v15, v21, 1);
+        std::string::~string((std::string *)v21);
+        if ( ++v14 < *(unsigned __int16 *)(a3 + 8) )
+          std::operator<<<std::char_traits<char>>(a2, ",");
+        std::operator<<<char>(a2, a1 + 4);
+        if ( (unsigned int)(*(_DWORD *)v15 - 5) < 2 )
+          v15 += 20 * *(unsigned __int16 *)(v15 + 10);
+        v15 += 20;
+      }
+      v11 = std::operator<<<char>(a2, a4);
+      v12 = "]";
+LABEL_29:
+      std::operator<<<std::char_traits<char>>(v11, v12);
+      break;
+    default:
+      return;
+  }
+}
+
+
+9299. __ZNK4Sexy10JsonWriter5WriteERSoPKNS_14StructuredData5ValueE  (Address: 0x379690)
+伪c代码:
+void __fastcall Sexy::JsonWriter::Write(int a1, int a2, int a3)
+{
+  _BYTE v6[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE v7[8]; // [sp+18h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v7, a2);
+  std::string::string(v6, "", v7);
+  Sexy::JsonWriter::Write(a1, a2, a3, (const std::string *)v6, 0);
+  std::string::~string((std::string *)v6);
+  std::allocator<char>::~allocator(v7);
+  std::operator<<<char>(a2, a1 + 4);
+}
+
+
+9300. __ZN4Sexy10JsonWriterC2ENS0_6FormatE  (Address: 0x37981c)
+伪c代码:
+void __fastcall Sexy::JsonWriter::JsonWriter(int a1, int a2)
+{
+  std::string *v6; // [sp+10h] [bp-98h]
+  std::string *v7; // [sp+14h] [bp-94h]
+
+  std::string::string((std::string *)a1);
+  v6 = (std::string *)(a1 + 4);
+  std::string::string((std::string *)(a1 + 4));
+  v7 = (std::string *)(a1 + 8);
+  std::string::string((std::string *)(a1 + 8));
+  if ( a2 )
+  {
+    std::string::operator=(a1, " : ");
+    std::string::operator=(v6, "\n");
+    std::string::operator=(v7, "   ");
+  }
+  else
+  {
+    std::string::operator=(a1, ":");
+    std::string::operator=(v6, "");
+    std::string::operator=(v7, "");
+  }
+}
+
+
+9301. __ZN4Sexy10JsonWriterC1ENS0_6FormatE  (Address: 0x379a74)
+伪c代码:
+void __fastcall Sexy::JsonWriter::JsonWriter(int a1, int a2)
+{
+  Sexy::JsonWriter::JsonWriter(a1, a2);
+}
+
+
+9302. __ZNK4Sexy10JsonWriter5WriteEPNS_6BufferEPKNS_14StructuredData5ValueE  (Address: 0x379a84)
+伪c代码:
+void __fastcall Sexy::JsonWriter::Write(
+        Sexy::JsonWriter *this,
+        Sexy::Buffer *a2,
+        const Sexy::StructuredData::Value *a3)
+{
+  unsigned __int8 *v3; // r4
+  unsigned int v4; // r0
+  _BYTE v8[8]; // [sp+10h] [bp-150h] BYREF
+  _BYTE v9[184]; // [sp+18h] [bp-148h] BYREF
+
+  std::ostringstream::basic_ostringstream(v9, 16);
+  Sexy::JsonWriter::Write((int)this, (int)v9, (int)a3);
+  std::ostringstream::str(v8, v9);
+  v3 = (unsigned __int8 *)std::string::operator[](v8, 0);
+  v4 = std::string::length((std::string *)v8);
+  Sexy::Buffer::SetData(a2, v3, v4);
+  std::string::~string((std::string *)v8);
+  std::ostringstream::~ostringstream(v9);
+}
+

@@ -1,0 +1,41 @@
+
+9066. __ZN4Sexy12SoundManagerD1Ev  (Address: 0x368ef8)
+伪c代码:
+void __fastcall Sexy::SoundManager::~SoundManager(Sexy::SoundManager *this)
+{
+  *(_DWORD *)this = off_535798;
+}
+
+
+9067. __ZN4Sexy12SoundManagerD0Ev  (Address: 0x368f10)
+伪c代码:
+void __fastcall Sexy::SoundManager::~SoundManager(Sexy::SoundManager *this)
+{
+  *(_DWORD *)this = off_535798;
+  operator delete(this);
+}
+
+
+9068. __ZN4Sexy12SoundManager9GetVolumeEi  (Address: 0x368f34)
+伪c代码:
+__int64 __fastcall Sexy::SoundManager::GetVolume(Sexy::SoundManager *this, int a2)
+{
+  return 0;
+}
+
+
+9069. __ZNK4Sexy12SoundManager19GetDefaultVolumeIdxEv  (Address: 0x368f48)
+伪c代码:
+int __fastcall Sexy::SoundManager::GetDefaultVolumeIdx(Sexy::SoundManager *this)
+{
+  return 0;
+}
+
+
+9070. __ZN4Sexy12SoundManager19SetDefaultVolumeIdxEi  (Address: 0x368f50)
+伪c代码:
+void __fastcall Sexy::SoundManager::SetDefaultVolumeIdx(Sexy::SoundManager *this, int a2)
+{
+  ;
+}
+

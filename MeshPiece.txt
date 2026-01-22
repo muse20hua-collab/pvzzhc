@@ -1,0 +1,52 @@
+
+8913. __ZN4Sexy9MeshPieceC2Ev  (Address: 0x361960)
+伪c代码:
+void __fastcall Sexy::MeshPiece::MeshPiece(Sexy::MeshPiece *this)
+{
+  std::string *v1; // r4
+
+  *(_DWORD *)this = off_546198;
+  v1 = (Sexy::MeshPiece *)((char *)this + 8);
+  std::string::string((Sexy::MeshPiece *)((char *)this + 4));
+  std::string::string(v1);
+  Sexy::SharedImageRef::SharedImageRef((int)this + 12);
+  Sexy::SharedImageRef::SharedImageRef((int)this + 24);
+}
+
+
+8920. __ZN4Sexy9MeshPieceD0Ev  (Address: 0x361fdc)
+伪c代码:
+void __fastcall Sexy::MeshPiece::~MeshPiece(Sexy::MeshPiece *this)
+{
+  *(_DWORD *)this = off_546198;
+  Sexy::SharedImageRef::~SharedImageRef((Sexy::MeshPiece *)((char *)this + 24));
+  Sexy::SharedImageRef::~SharedImageRef((Sexy::MeshPiece *)((char *)this + 12));
+  std::string::~string((Sexy::MeshPiece *)((char *)this + 8));
+  std::string::~string((Sexy::MeshPiece *)((char *)this + 4));
+  operator delete(this);
+}
+
+
+8921. __ZN4Sexy9MeshPieceD1Ev  (Address: 0x3621a0)
+伪c代码:
+void __fastcall Sexy::MeshPiece::~MeshPiece(Sexy::MeshPiece *this)
+{
+  *(_DWORD *)this = off_546198;
+  Sexy::SharedImageRef::~SharedImageRef((Sexy::MeshPiece *)((char *)this + 24));
+  Sexy::SharedImageRef::~SharedImageRef((Sexy::MeshPiece *)((char *)this + 12));
+  std::string::~string((Sexy::MeshPiece *)((char *)this + 8));
+  std::string::~string((Sexy::MeshPiece *)((char *)this + 4));
+}
+
+
+8922. __ZN4Sexy9MeshPieceD2Ev  (Address: 0x36235c)
+伪c代码:
+void __fastcall Sexy::MeshPiece::~MeshPiece(Sexy::MeshPiece *this)
+{
+  *(_DWORD *)this = off_546198;
+  Sexy::SharedImageRef::~SharedImageRef((Sexy::MeshPiece *)((char *)this + 24));
+  Sexy::SharedImageRef::~SharedImageRef((Sexy::MeshPiece *)((char *)this + 12));
+  std::string::~string((Sexy::MeshPiece *)((char *)this + 8));
+  std::string::~string((Sexy::MeshPiece *)((char *)this + 4));
+}
+

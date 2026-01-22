@@ -1,0 +1,776 @@
+5739. -[GADMToGADGlue initWithGADObject:]  (Address: 0x259110)
+伪c代码:
+GADMToGADGlue *__cdecl -[GADMToGADGlue initWithGADObject:](GADMToGADGlue *self, SEL a2, id a3)
+{
+  GADMToGADGlue *v4; // r0
+  GADMToGADGlue *v5; // r5
+  objc_super v7; // [sp+0h] [bp-10h] BYREF
+
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___GADMToGADGlue;
+  v4 = MEMORY[0x621F60](&v7, "init");
+  v5 = v4;
+  if ( v4 )
+    -[GADMToGADGlue setGadObject:](v4, "setGadObject:", a3);
+  return v5;
+}
+
+------------------------------
+
+5740. -[GADMToGADGlue dealloc]  (Address: 0x259158)
+伪c代码:
+void __cdecl -[GADMToGADGlue dealloc](GADMToGADGlue *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-14h] BYREF
+
+  MEMORY[0x621264](self->appKey_, "release");
+  MEMORY[0x621F64](self->gadmAdUnit_, "setDelegate:", 0);
+  MEMORY[0x621F68](self->gadmAdUnit_, "release");
+  MEMORY[0x621F24](self->gadmConfig_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADMToGADGlue;
+  -[GADMToGADGlue dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5741. -[GADMToGADGlue requestAdWithType:appKey:gadmConfig:]  (Address: 0x2591e4)
+伪c代码:
+void __cdecl -[GADMToGADGlue requestAdWithType:appKey:gadmConfig:](GADMToGADGlue *self, SEL a2, id a3, id a4, id a5)
+{
+  NSString *appKey; // r0
+  GADMConfig *gadmConfig; // r0
+  GADAdType *v11; // r0
+  unsigned __int8 v12; // r0
+  GADMAdUnit *gadmAdUnit; // r6
+  NSAssertionHandler *v14; // r6
+  NSString *v15; // r0
+  GADMInterstitial *v16; // r0
+  GADBannerView *v17; // r0
+  NSAssertionHandler *v18; // r6
+  NSString *v19; // r0
+  GADMAdUnit *v20; // r6
+  GADMConfig *v21; // r0
+
+  appKey = self->appKey_;
+  if ( appKey != a4 )
+  {
+    MEMORY[0x621264](appKey, "release");
+    self->appKey_ = (NSString *)objc_msgSend(a4, "copy");
+  }
+  gadmConfig = self->gadmConfig_;
+  if ( gadmConfig != a5 )
+  {
+    MEMORY[0x621F24](gadmConfig, "release");
+    self->gadmConfig_ = (GADMConfig *)objc_msgSend(a5, "retain");
+    gadmConfig = self->gadmConfig_;
+  }
+  v11 = -[GADMConfig adType](gadmConfig, "adType");
+  if ( -[GADMToGADGlue checkConfiguredAdType:withServerSetting:](
+         self,
+         "checkConfiguredAdType:withServerSetting:",
+         a3,
+         v11) )
+  {
+    v12 = (unsigned __int8)objc_msgSend(a3, "isInterstitial");
+    gadmAdUnit = self->gadmAdUnit_;
+    if ( v12 )
+    {
+      if ( gadmAdUnit )
+      {
+        v14 = MEMORY[0x6215C0](&OBJC_CLASS___NSAssertionHandler, "currentHandler");
+        v15 = MEMORY[0x6212C4](
+                &OBJC_CLASS___NSString,
+                "stringWithUTF8String:",
+                "/Volumes/BuildData/pulse-data/agents/wpyj30.hot/recipes/157406957/base/branches/googleads_nextgen_iphone"
+                "_release_branch/googlemac/iPhone/GoogleAds/NextGen/Mediation/GADMToGADGlue.m");
+        MEMORY[0x6215D4](
+          v14,
+          "handleFailureInMethod:object:file:lineNumber:description:",
+          a2,
+          self,
+          v15,
+          82,
+          CFSTR("Mediated interstitial ad must not be refreshed."));
+      }
+      v16 = MEMORY[0x621F6C](&OBJC_CLASS___GADMInterstitial, "alloc");
+      self->gadmAdUnit_ = (GADMAdUnit *)-[GADMInterstitial init](v16, "init");
+    }
+    else if ( gadmAdUnit )
+    {
+      v17 = -[GADObjectPrivate adView](self->gadObject_, "adView");
+      if ( gadmAdUnit != (GADMAdUnit *)MEMORY[0x621F70](v17, "viewWithTag:", 1001) )
+      {
+        v18 = MEMORY[0x6215C0](&OBJC_CLASS___NSAssertionHandler, "currentHandler");
+        v19 = MEMORY[0x6212C4](
+                &OBJC_CLASS___NSString,
+                "stringWithUTF8String:",
+                "/Volumes/BuildData/pulse-data/agents/wpyj30.hot/recipes/157406957/base/branches/googleads_nextgen_iphone"
+                "_release_branch/googlemac/iPhone/GoogleAds/NextGen/Mediation/GADMToGADGlue.m");
+        MEMORY[0x6215D4](
+          v18,
+          "handleFailureInMethod:object:file:lineNumber:description:",
+          a2,
+          self,
+          v19,
+          92,
+          CFSTR("gadmAdUnit is not nil but is not a tagged subview of GADBanner."));
+      }
+    }
+    else
+    {
+      -[GADMToGADGlue createTaggedAdUnitAsSubView](self, "createTaggedAdUnitAsSubView");
+    }
+    v20 = self->gadmAdUnit_;
+    v21 = -[GADMToGADGlue gadmConfig](self, "gadmConfig");
+    MEMORY[0x621F74](v20, "requestAdWithType:config:delegate:", a3, v21, self);
+  }
+}
+
+------------------------------
+
+5742. -[GADMToGADGlue changeAdSizeTo:]  (Address: 0x259454)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+char __cdecl -[GADMToGADGlue changeAdSizeTo:](GADMToGADGlue *self, SEL a2, GADAdSize a3)
+{
+  CGFloat width; // r5
+  CGFloat height; // r8
+  GADMAdUnit *gadmAdUnit; // r4
+  id v7; // r0
+  unsigned __int8 v8; // r1
+  char result; // r0
+
+  width = a3.size.width;
+  height = a3.size.height;
+  gadmAdUnit = self->gadmAdUnit_;
+  v7 = MEMORY[0x621F1C](&OBJC_CLASS___GADMView, "class");
+  v8 = (unsigned __int8)MEMORY[0x621F7C](gadmAdUnit, "isKindOfClass:", v7);
+  result = 0;
+  if ( v8 )
+    return (unsigned __int8)MEMORY[0x621F78](self->gadmAdUnit_, "changeAdSizeTo:", width, height, a3.flags);
+  return result;
+}
+
+------------------------------
+
+5743. -[GADMToGADGlue checkConfiguredAdType:withServerSetting:]  (Address: 0x2594d4)
+伪c代码:
+char __cdecl -[GADMToGADGlue checkConfiguredAdType:withServerSetting:](GADMToGADGlue *self, SEL a2, id a3, id a4)
+{
+  int v7; // r0
+  NSString *v8; // r0
+  GADRequestError *v9; // r4
+  GADObjectPrivate *v10; // r0
+  char result; // r0
+  int v12; // r0
+  NSString *v13; // r0
+  unsigned __int8 v14; // r1
+  int v15; // r0
+  NSString *v16; // r0
+  char v17; // r1
+  char v18; // r1
+  char v19; // r1
+  int v20; // r6
+  int v21; // r0
+  NSString *v22; // r0
+  double v23; // [sp+8h] [bp-8Ch] BYREF
+  int v24; // [sp+10h] [bp-84h]
+  double v25; // [sp+14h] [bp-80h] BYREF
+  int v26; // [sp+1Ch] [bp-78h]
+  double v27; // [sp+20h] [bp-74h] BYREF
+  int v28; // [sp+28h] [bp-6Ch]
+  double v29; // [sp+2Ch] [bp-68h] BYREF
+  int v30; // [sp+34h] [bp-60h]
+  double v31; // [sp+38h] [bp-5Ch] BYREF
+  int v32; // [sp+40h] [bp-54h]
+  double v33; // [sp+44h] [bp-50h] BYREF
+  int v34; // [sp+4Ch] [bp-48h]
+  double v35; // [sp+50h] [bp-44h] BYREF
+  int v36; // [sp+58h] [bp-3Ch]
+  double v37; // [sp+5Ch] [bp-38h] BYREF
+  int v38; // [sp+64h] [bp-30h]
+  double v39; // [sp+68h] [bp-2Ch] BYREF
+  int v40; // [sp+70h] [bp-24h]
+  double v41; // [sp+74h] [bp-20h] BYREF
+  int v42; // [sp+7Ch] [bp-18h]
+
+  if ( (unsigned __int8)objc_msgSend(a3, "isInterstitial") && !(unsigned __int8)objc_msgSend(a4, "isInterstitial") )
+  {
+    if ( a4 )
+    {
+      objc_msgSend_stret(&v41, (SEL)a4, "adSize");
+    }
+    else
+    {
+      v42 = 0;
+      v41 = 0.0;
+    }
+    v7 = NSStringFromGADAdSize(LODWORD(v41), HIDWORD(v41), v42);
+    v8 = MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("Unable to request an interstitial when server configuration was for %@."),
+           v7);
+    v9 = +[GADRequestError errorWithCode:customMessage:](
+           &OBJC_CLASS___GADRequestError,
+           "errorWithCode:customMessage:",
+           10,
+           v8);
+    v10 = -[GADMToGADGlue gadObject](self, "gadObject");
+LABEL_7:
+    -[GADObjectPrivate didFailToReceiveAdWithError:](v10, "didFailToReceiveAdWithError:", v9);
+    return 0;
+  }
+  if ( !(unsigned __int8)objc_msgSend(a3, "isInterstitial") && (unsigned __int8)objc_msgSend(a4, "isInterstitial") )
+  {
+    if ( a3 )
+    {
+      objc_msgSend_stret(&v39, (SEL)a3, "adSize");
+    }
+    else
+    {
+      v40 = 0;
+      v39 = 0.0;
+    }
+    v12 = NSStringFromGADAdSize(LODWORD(v39), HIDWORD(v39), v40);
+    v13 = MEMORY[0x621344](
+            &OBJC_CLASS___NSString,
+            "stringWithFormat:",
+            CFSTR("Unable to request %@ when server configuration was for an interstitial."),
+            v12);
+    v9 = +[GADRequestError errorWithCode:customMessage:](
+           &OBJC_CLASS___GADRequestError,
+           "errorWithCode:customMessage:",
+           10,
+           v13);
+    v10 = -[GADMToGADGlue gadObject](self, "gadObject");
+    goto LABEL_7;
+  }
+  v14 = (unsigned __int8)objc_msgSend(a3, "isInterstitial");
+  result = 1;
+  if ( !v14 )
+  {
+    if ( a3 )
+    {
+      objc_msgSend_stret(&v37, (SEL)a3, "adSize");
+    }
+    else
+    {
+      v38 = 0;
+      v37 = 0.0;
+    }
+    if ( !(unsigned __int8)IsGADAdSizeValid(LODWORD(v37), HIDWORD(v37), v38) )
+    {
+      if ( a3 )
+      {
+        objc_msgSend_stret(&v35, (SEL)a3, "adSize");
+      }
+      else
+      {
+        v36 = 0;
+        v35 = 0.0;
+      }
+      v15 = NSStringFromGADAdSize(LODWORD(v35), HIDWORD(v35), v36);
+      v16 = MEMORY[0x621344](
+              &OBJC_CLASS___NSString,
+              "stringWithFormat:",
+              CFSTR("Unable to request invalid ad type: %@."),
+              v15);
+      v9 = +[GADRequestError errorWithCode:customMessage:](
+             &OBJC_CLASS___GADRequestError,
+             "errorWithCode:customMessage:",
+             10,
+             v16);
+      v10 = -[GADMToGADGlue gadObject](self, "gadObject");
+      goto LABEL_7;
+    }
+    if ( a4 )
+    {
+      objc_msgSend_stret(&v33, (SEL)a4, "adSize");
+    }
+    else
+    {
+      v34 = 0;
+      v33 = 0.0;
+    }
+    v17 = IsGADAdSizeStandardFixed(LODWORD(v33), HIDWORD(v33), v34);
+    result = 1;
+    if ( v17 )
+    {
+      if ( a3 )
+      {
+        objc_msgSend_stret(&v31, (SEL)a3, "adSize");
+      }
+      else
+      {
+        v32 = 0;
+        v31 = 0.0;
+      }
+      v18 = IsGADAdSizeStandardFixed(LODWORD(v31), HIDWORD(v31), v32);
+      result = 1;
+      if ( v18 )
+      {
+        if ( a3 )
+        {
+          objc_msgSend_stret(&v29, (SEL)a3, "adSize");
+        }
+        else
+        {
+          v30 = 0;
+          v29 = 0.0;
+        }
+        if ( a4 )
+        {
+          objc_msgSend_stret(&v27, (SEL)a4, "adSize");
+        }
+        else
+        {
+          v28 = 0;
+          v27 = 0.0;
+        }
+        v19 = GADAdSizeEqualToSize(LODWORD(v29), HIDWORD(v29), v30, LODWORD(v27), HIDWORD(v27), v28);
+        result = 1;
+        if ( !v19 )
+        {
+          if ( a3 )
+          {
+            objc_msgSend_stret(&v25, (SEL)a3, "adSize");
+          }
+          else
+          {
+            v26 = 0;
+            v25 = 0.0;
+          }
+          v20 = NSStringFromGADAdSize(LODWORD(v25), HIDWORD(v25), v26);
+          if ( a4 )
+          {
+            objc_msgSend_stret(&v23, (SEL)a4, "adSize");
+          }
+          else
+          {
+            v24 = 0;
+            v23 = 0.0;
+          }
+          v21 = NSStringFromGADAdSize(LODWORD(v23), HIDWORD(v23), v24);
+          v22 = MEMORY[0x621344](
+                  &OBJC_CLASS___NSString,
+                  "stringWithFormat:",
+                  CFSTR("Warning (banner size mismatch): Attempting to request %@ but server configuration was for %@."),
+                  v20,
+                  v21);
+          +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v22);
+          return 1;
+        }
+      }
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+5744. -[GADMToGADGlue createTaggedAdUnitAsSubView]  (Address: 0x2598d8)
+伪c代码:
+void __cdecl -[GADMToGADGlue createTaggedAdUnitAsSubView](GADMToGADGlue *self, SEL a2)
+{
+  GADBannerView *v4; // r0
+  NSAssertionHandler *v5; // r5
+  NSString *v6; // r0
+  GADAdType *v7; // r1
+  CGFloat y; // r5
+  int v9; // r11
+  int v10; // r10
+  GADMView *v11; // r0
+  GADMAdUnit *v12; // r6
+  GADBannerView *v13; // r0
+  _DWORD v14[2]; // [sp+10h] [bp-2Ch] BYREF
+  double v15; // [sp+18h] [bp-24h] BYREF
+  int v16; // [sp+20h] [bp-1Ch]
+
+  if ( !self->gadmAdUnit_ )
+  {
+    v4 = -[GADObjectPrivate adView](self->gadObject_, "adView");
+    if ( MEMORY[0x621F70](v4, "viewWithTag:", 1001) )
+    {
+      v5 = MEMORY[0x6215C0](&OBJC_CLASS___NSAssertionHandler, "currentHandler");
+      v6 = MEMORY[0x6212C4](
+             &OBJC_CLASS___NSString,
+             "stringWithUTF8String:",
+             "/Volumes/BuildData/pulse-data/agents/wpyj30.hot/recipes/157406957/base/branches/googleads_nextgen_iphone_re"
+             "lease_branch/googlemac/iPhone/GoogleAds/NextGen/Mediation/GADMToGADGlue.m");
+      MEMORY[0x6215D4](
+        v5,
+        "handleFailureInMethod:object:file:lineNumber:description:",
+        a2,
+        self,
+        v6,
+        170,
+        CFSTR("A subview tagged with kGADMAdViewTag already exists."));
+    }
+    v7 = -[GADObjectPrivate adType](self->gadObject_, "adType");
+    y = CGRectZero.origin.y;
+    if ( v7 )
+    {
+      objc_msgSend_stret(&v15, (SEL)v7, "adSize");
+    }
+    else
+    {
+      v16 = 0;
+      v15 = 0.0;
+    }
+    CGSizeFromGADAdSize(v14, LODWORD(v15), HIDWORD(v15), v16);
+    v9 = v14[0];
+    v10 = v14[1];
+    v11 = MEMORY[0x621F80](&OBJC_CLASS___GADMView, "alloc");
+    v12 = -[GADMView initWithFrame:](v11, "initWithFrame:", CGRectZero.origin.x, y, v9, v10);
+    self->gadmAdUnit_ = v12;
+    MEMORY[0x621F84](v12, "setTag:", 1001);
+    v13 = -[GADObjectPrivate adView](self->gadObject_, "adView");
+    MEMORY[0x621E04](v13, "addSubview:", v12);
+  }
+}
+
+------------------------------
+
+5745. -[GADMToGADGlue mediatedAdView]  (Address: 0x259a80)
+伪c代码:
+UIView *__cdecl -[GADMToGADGlue mediatedAdView](GADMToGADGlue *self, SEL a2)
+{
+  GADMAdUnit *gadmAdUnit; // r5
+  id v4; // r0
+  unsigned __int8 v5; // r1
+  UIView *result; // r0
+
+  gadmAdUnit = self->gadmAdUnit_;
+  v4 = MEMORY[0x621F1C](&OBJC_CLASS___GADMView, "class");
+  v5 = (unsigned __int8)MEMORY[0x621F7C](gadmAdUnit, "isKindOfClass:", v4);
+  result = 0;
+  if ( v5 )
+    return (UIView *)MEMORY[0x621F88](self->gadmAdUnit_, "lastReceivedAdView");
+  return result;
+}
+
+------------------------------
+
+5746. -[GADMToGADGlue mediatedInterstitial]  (Address: 0x259ae8)
+伪c代码:
+NSObject *__cdecl -[GADMToGADGlue mediatedInterstitial](GADMToGADGlue *self, SEL a2)
+{
+  GADMAdUnit *gadmAdUnit; // r5
+  id v4; // r0
+  unsigned __int8 v5; // r1
+  NSObject *result; // r0
+
+  gadmAdUnit = self->gadmAdUnit_;
+  v4 = MEMORY[0x621DA0](&OBJC_CLASS___GADMInterstitial, "class");
+  v5 = (unsigned __int8)MEMORY[0x621F7C](gadmAdUnit, "isKindOfClass:", v4);
+  result = 0;
+  if ( v5 )
+    return (NSObject *)MEMORY[0x621F8C](self->gadmAdUnit_, "lastReceivedAd");
+  return result;
+}
+
+------------------------------
+
+5747. -[GADMToGADGlue gadmApplicationKey]  (Address: 0x259b50)
+伪c代码:
+id __cdecl -[GADMToGADGlue gadmApplicationKey](GADMToGADGlue *self, SEL a2)
+{
+  return self->appKey_;
+}
+
+------------------------------
+
+5748. -[GADMToGADGlue viewControllerForPresentingModalView]  (Address: 0x259b60)
+伪c代码:
+id __cdecl -[GADMToGADGlue viewControllerForPresentingModalView](GADMToGADGlue *self, SEL a2)
+{
+  return -[GADObjectPrivate rootViewController](self->gadObject_, "rootViewController");
+}
+
+------------------------------
+
+5749. -[GADMToGADGlue gadmDidReceiveAd:]  (Address: 0x259b84)
+伪c代码:
+void __cdecl -[GADMToGADGlue gadmDidReceiveAd:](GADMToGADGlue *self, SEL a2, id a3)
+{
+  GADDelegateManager *v4; // r0
+
+  if ( self->gadmAdUnit_ == a3 )
+  {
+    -[GADObjectPrivate changeState:](self->gadObject_, "changeState:", 6);
+    v4 = -[GADObjectPrivate delegateManager](self->gadObject_, "delegateManager");
+    -[GADDelegateManager didReceiveAd](v4, "didReceiveAd");
+  }
+}
+
+------------------------------
+
+5750. -[GADMToGADGlue gadmDidFailToReceiveAd:error:]  (Address: 0x259be4)
+伪c代码:
+void __cdecl -[GADMToGADGlue gadmDidFailToReceiveAd:error:](GADMToGADGlue *self, SEL a2, id a3, id a4)
+{
+  GADDelegateManager *v6; // r0
+
+  -[GADObjectPrivate changeState:](self->gadObject_, "changeState:", 7);
+  v6 = -[GADObjectPrivate delegateManager](self->gadObject_, "delegateManager");
+  -[GADDelegateManager didFailToReceiveAdWithError:](v6, "didFailToReceiveAdWithError:", a4);
+}
+
+------------------------------
+
+5751. -[GADMToGADGlue gadmDidReceiveInterstitial:]  (Address: 0x259c34)
+伪c代码:
+void __cdecl -[GADMToGADGlue gadmDidReceiveInterstitial:](GADMToGADGlue *self, SEL a2, id a3)
+{
+  GADDelegateManager *v4; // r0
+
+  -[GADObjectPrivate changeState:](self->gadObject_, "changeState:", 6);
+  v4 = -[GADObjectPrivate delegateManager](self->gadObject_, "delegateManager");
+  -[GADDelegateManager didReceiveAd](v4, "didReceiveAd");
+}
+
+------------------------------
+
+5752. -[GADMToGADGlue gadmDidFailToReceiveInterstitial:error:]  (Address: 0x259c80)
+伪c代码:
+void __cdecl -[GADMToGADGlue gadmDidFailToReceiveInterstitial:error:](GADMToGADGlue *self, SEL a2, id a3, id a4)
+{
+  GADDelegateManager *v6; // r0
+
+  -[GADObjectPrivate changeState:](self->gadObject_, "changeState:", 7);
+  v6 = -[GADObjectPrivate delegateManager](self->gadObject_, "delegateManager");
+  -[GADDelegateManager didFailToReceiveAdWithError:](v6, "didFailToReceiveAdWithError:", a4);
+}
+
+------------------------------
+
+5753. -[GADMToGADGlue gadmDidAnimateToNewAdIn:]  (Address: 0x259cd0)
+伪c代码:
+void __cdecl -[GADMToGADGlue gadmDidAnimateToNewAdIn:](GADMToGADGlue *self, SEL a2, id a3)
+{
+  id v3; // r4
+  id v4; // r0
+  id v5; // r0
+
+  v3 = MEMORY[0x621F90](self->gadmAdUnit_, "adManager");
+  v4 = objc_msgSend(v3, "lastConnector");
+  objc_msgSend(v4, "setGadmDelegate:", 0);
+  v5 = objc_msgSend(v3, "lastConnector");
+  objc_msgSend(v5, "setGadmView:", 0);
+  objc_msgSend(v3, "setLastConnector:", 0);
+}
+
+------------------------------
+
+5754. -[GADMToGADGlue gadmReceivedNotificationAdsAreOff:]  (Address: 0x259d4c)
+伪c代码:
+void __cdecl -[GADMToGADGlue gadmReceivedNotificationAdsAreOff:](GADMToGADGlue *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+5755. -[GADMToGADGlue gadmWillPresentFullScreenModal]  (Address: 0x259d50)
+伪c代码:
+void __cdecl -[GADMToGADGlue gadmWillPresentFullScreenModal](GADMToGADGlue *self, SEL a2)
+{
+  GADDelegateManager *v2; // r0
+
+  v2 = -[GADObjectPrivate delegateManager](self->gadObject_, "delegateManager");
+  -[GADDelegateManager willPresentScreen](v2, "willPresentScreen");
+}
+
+------------------------------
+
+5756. -[GADMToGADGlue gadmWillDismissFullScreenModal]  (Address: 0x259d84)
+伪c代码:
+void __cdecl -[GADMToGADGlue gadmWillDismissFullScreenModal](GADMToGADGlue *self, SEL a2)
+{
+  GADDelegateManager *v2; // r0
+
+  v2 = -[GADObjectPrivate delegateManager](self->gadObject_, "delegateManager");
+  -[GADDelegateManager willDismissScreen](v2, "willDismissScreen");
+}
+
+------------------------------
+
+5757. -[GADMToGADGlue gadmDidDismissFullScreenModal]  (Address: 0x259db8)
+伪c代码:
+void __cdecl -[GADMToGADGlue gadmDidDismissFullScreenModal](GADMToGADGlue *self, SEL a2)
+{
+  GADDelegateManager *v2; // r0
+
+  v2 = -[GADObjectPrivate delegateManager](self->gadObject_, "delegateManager");
+  -[GADDelegateManager didDismissScreen](v2, "didDismissScreen");
+}
+
+------------------------------
+
+5758. -[GADMToGADGlue gadmWillPresentInterstitial]  (Address: 0x259dec)
+伪c代码:
+void __cdecl -[GADMToGADGlue gadmWillPresentInterstitial](GADMToGADGlue *self, SEL a2)
+{
+  GADDelegateManager *v2; // r0
+
+  v2 = -[GADObjectPrivate delegateManager](self->gadObject_, "delegateManager");
+  -[GADDelegateManager willPresentScreen](v2, "willPresentScreen");
+}
+
+------------------------------
+
+5759. -[GADMToGADGlue gadmWillDismissInterstitial]  (Address: 0x259e20)
+伪c代码:
+void __cdecl -[GADMToGADGlue gadmWillDismissInterstitial](GADMToGADGlue *self, SEL a2)
+{
+  GADDelegateManager *v2; // r0
+
+  v2 = -[GADObjectPrivate delegateManager](self->gadObject_, "delegateManager");
+  -[GADDelegateManager willDismissScreen](v2, "willDismissScreen");
+}
+
+------------------------------
+
+5760. -[GADMToGADGlue gadmDidDismissInterstitial]  (Address: 0x259e54)
+伪c代码:
+void __cdecl -[GADMToGADGlue gadmDidDismissInterstitial](GADMToGADGlue *self, SEL a2)
+{
+  GADDelegateManager *v2; // r0
+
+  v2 = -[GADObjectPrivate delegateManager](self->gadObject_, "delegateManager");
+  -[GADDelegateManager didDismissScreen](v2, "didDismissScreen");
+}
+
+------------------------------
+
+5761. -[GADMToGADGlue gadmWillLeaveApplication]  (Address: 0x259e88)
+伪c代码:
+void __cdecl -[GADMToGADGlue gadmWillLeaveApplication](GADMToGADGlue *self, SEL a2)
+{
+  GADDelegateManager *v2; // r0
+
+  v2 = -[GADObjectPrivate delegateManager](self->gadObject_, "delegateManager");
+  -[GADDelegateManager willLeaveApplication](v2, "willLeaveApplication");
+}
+
+------------------------------
+
+5762. -[GADMToGADGlue gadmTestMode]  (Address: 0x259ebc)
+伪c代码:
+char __cdecl -[GADMToGADGlue gadmTestMode](GADMToGADGlue *self, SEL a2)
+{
+  GADRequestPrivate *v2; // r0
+
+  v2 = -[GADObjectPrivate request](self->gadObject_, "request");
+  return -[GADRequestPrivate isTesting](v2, "isTesting");
+}
+
+------------------------------
+
+5763. -[GADMToGADGlue userGender]  (Address: 0x259ef0)
+伪c代码:
+int __cdecl -[GADMToGADGlue userGender](GADMToGADGlue *self, SEL a2)
+{
+  GADRequestPrivate *v2; // r0
+
+  v2 = -[GADObjectPrivate request](self->gadObject_, "request");
+  return -[GADRequestPrivate gender](v2, "gender");
+}
+
+------------------------------
+
+5764. -[GADMToGADGlue userBirthday]  (Address: 0x259f24)
+伪c代码:
+id __cdecl -[GADMToGADGlue userBirthday](GADMToGADGlue *self, SEL a2)
+{
+  GADRequestPrivate *v2; // r0
+
+  v2 = -[GADObjectPrivate request](self->gadObject_, "request");
+  return -[GADRequestPrivate birthday](v2, "birthday");
+}
+
+------------------------------
+
+5765. -[GADMToGADGlue userLocation]  (Address: 0x259f58)
+伪c代码:
+id __cdecl -[GADMToGADGlue userLocation](GADMToGADGlue *self, SEL a2)
+{
+  GADRequestPrivate *v2; // r0
+
+  v2 = -[GADObjectPrivate request](self->gadObject_, "request");
+  return -[GADRequestPrivate location](v2, "location");
+}
+
+------------------------------
+
+5766. -[GADMToGADGlue userKeywords]  (Address: 0x259f8c)
+伪c代码:
+id __cdecl -[GADMToGADGlue userKeywords](GADMToGADGlue *self, SEL a2)
+{
+  GADRequestPrivate *v2; // r0
+
+  v2 = -[GADObjectPrivate request](self->gadObject_, "request");
+  return -[GADRequestPrivate keywords](v2, "keywords");
+}
+
+------------------------------
+
+5767. -[GADMToGADGlue networkExtrasFor:]  (Address: 0x259fc0)
+伪c代码:
+id __cdecl -[GADMToGADGlue networkExtrasFor:](GADMToGADGlue *self, SEL a2, Class a3)
+{
+  GADRequestPrivate *v4; // r0
+
+  v4 = -[GADObjectPrivate request](self->gadObject_, "request");
+  return -[GADRequestPrivate adNetworkExtrasFor:](v4, "adNetworkExtrasFor:", a3);
+}
+
+------------------------------
+
+5768. -[GADMToGADGlue appKey]  (Address: 0x259ff8)
+伪c代码:
+NSString *__cdecl -[GADMToGADGlue appKey](GADMToGADGlue *self, SEL a2)
+{
+  return self->appKey_;
+}
+
+------------------------------
+
+5769. -[GADMToGADGlue gadObject]  (Address: 0x25a008)
+伪c代码:
+GADObjectPrivate *__cdecl -[GADMToGADGlue gadObject](GADMToGADGlue *self, SEL a2)
+{
+  return self->gadObject_;
+}
+
+------------------------------
+
+5770. -[GADMToGADGlue setGadObject:]  (Address: 0x25a018)
+伪c代码:
+void __cdecl -[GADMToGADGlue setGadObject:](GADMToGADGlue *self, SEL a2, id a3)
+{
+  self->gadObject_ = (GADObjectPrivate *)a3;
+}
+
+------------------------------
+
+5771. -[GADMToGADGlue gadmAdUnit]  (Address: 0x25a028)
+伪c代码:
+GADMAdUnit *__cdecl -[GADMToGADGlue gadmAdUnit](GADMToGADGlue *self, SEL a2)
+{
+  return self->gadmAdUnit_;
+}
+
+------------------------------
+
+5772. -[GADMToGADGlue gadmConfig]  (Address: 0x25a038)
+伪c代码:
+GADMConfig *__cdecl -[GADMToGADGlue gadmConfig](GADMToGADGlue *self, SEL a2)
+{
+  return self->gadmConfig_;
+}
+
+------------------------------
+

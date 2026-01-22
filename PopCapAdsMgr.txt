@@ -1,0 +1,632 @@
+4925. -[PopCapAdsMgr loadView]  (Address: 0x23f804)
+伪c代码:
+void __cdecl -[PopCapAdsMgr loadView](PopCapAdsMgr *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+4926. -[PopCapAdsMgr shouldAutorotateToInterfaceOrientation:]  (Address: 0x23f808)
+伪c代码:
+char __cdecl -[PopCapAdsMgr shouldAutorotateToInterfaceOrientation:](PopCapAdsMgr *self, SEL a2, int a3)
+{
+  return 1;
+}
+
+------------------------------
+
+4927. -[PopCapAdsMgr hideInterstitial]  (Address: 0x23f80c)
+伪c代码:
+void __cdecl -[PopCapAdsMgr hideInterstitial](PopCapAdsMgr *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+4928. -[PopCapAdsMgr initWithNibName:bundle:]  (Address: 0x23f810)
+伪c代码:
+PopCapAdsMgr *__cdecl -[PopCapAdsMgr initWithNibName:bundle:](PopCapAdsMgr *self, SEL a2, id a3, id a4)
+{
+  objc_super v5; // [sp+0h] [bp-10h] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___PopCapAdsMgr;
+  return -[PopCapAdsMgr initWithNibName:bundle:](&v5, "initWithNibName:bundle:", a3, a4);
+}
+
+------------------------------
+
+4929. +[PopCapAdsMgr alloc]  (Address: 0x23f840)
+伪c代码:
+id __cdecl +[PopCapAdsMgr alloc](id a1, SEL a2)
+{
+  NSAssertionHandler *v2; // r4
+  NSString *v3; // r0
+  id v4; // r4
+  objc_super v8; // [sp+18h] [bp-98h] BYREF
+  id obj; // [sp+20h] [bp-90h]
+
+  obj = MEMORY[0x6219C4](&OBJC_CLASS___PopCapAdsMgr, "class");
+  objc_sync_enter(obj);
+  if ( _popcapAdsMgr )
+  {
+    v2 = MEMORY[0x6215C0](&OBJC_CLASS___NSAssertionHandler, "currentHandler");
+    v3 = MEMORY[0x6212C4](
+           &OBJC_CLASS___NSString,
+           "stringWithUTF8String:",
+           "/Users/popcap/liusw_dev/games/IOSGames/PVZ_GreatWall/PopCapAdsLib/PopCapAdsMgr.m");
+    MEMORY[0x6215D4](
+      v2,
+      "handleFailureInMethod:object:file:lineNumber:description:",
+      a2,
+      a1,
+      v3,
+      36,
+      CFSTR("Attempted to allocate a second instance of PopCapAdsMgr"));
+  }
+  v8.receiver = a1;
+  v8.super_class = (Class)&OBJC_METACLASS___PopCapAdsMgr;
+  v4 = objc_msgSendSuper2(&v8, "alloc");
+  _popcapAdsMgr = (int)v4;
+  objc_sync_exit(obj);
+  return v4;
+}
+
+------------------------------
+
+4930. +[PopCapAdsMgr instance]  (Address: 0x23f9b4)
+伪c代码:
+id __cdecl +[PopCapAdsMgr instance](id a1, SEL a2)
+{
+  id v2; // r0
+  void *v5; // [sp+4h] [bp-94h]
+  id obj; // [sp+8h] [bp-90h]
+
+  obj = MEMORY[0x6219C4](&OBJC_CLASS___PopCapAdsMgr, "class");
+  objc_sync_enter(obj);
+  v5 = (void *)_popcapAdsMgr;
+  if ( !_popcapAdsMgr )
+  {
+    v2 = objc_msgSend(a1, "alloc");
+    objc_msgSend(v2, "init");
+    v5 = (void *)_popcapAdsMgr;
+  }
+  objc_sync_exit(obj);
+  return v5;
+}
+
+------------------------------
+
+4931. -[PopCapAdsMgr webView:shouldStartLoadWithRequest:navigationType:]  (Address: 0x23faa8)
+伪c代码:
+char __cdecl -[PopCapAdsMgr webView:shouldStartLoadWithRequest:navigationType:](
+        PopCapAdsMgr *self,
+        SEL a2,
+        id a3,
+        id a4,
+        int a5)
+{
+  char result; // r0
+  UIApplication *v8; // r5
+  id v9; // r0
+
+  NSLog(&cfstr_PopcapadslibWe.isa, a4, a3);
+  if ( self->webViewHasLoaded )
+  {
+    v8 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    v9 = objc_msgSend(a4, "URL");
+    MEMORY[0x621570](v8, "openURL:", v9);
+    return 0;
+  }
+  else
+  {
+    result = 1;
+    self->webViewHasLoaded = 1;
+  }
+  return result;
+}
+
+------------------------------
+
+4932. -[PopCapAdsMgr interstitialDidDismissScreen:]  (Address: 0x23fb20)
+伪c代码:
+void __cdecl -[PopCapAdsMgr interstitialDidDismissScreen:](PopCapAdsMgr *self, SEL a2, id a3)
+{
+  -[GADInterstitial setDelegate:](self->interstitialView, "setDelegate:", 0);
+  self->interstitialView = 0;
+}
+
+------------------------------
+
+4933. -[PopCapAdsMgr interstitial:didFailToReceiveAdWithError:]  (Address: 0x23fb50)
+伪c代码:
+void __cdecl -[PopCapAdsMgr interstitial:didFailToReceiveAdWithError:](PopCapAdsMgr *self, SEL a2, id a3, id a4)
+{
+  id v5; // r0
+  UIAlertView *v6; // r6
+  id v7; // r0
+  UIAlertView *v8; // r0
+
+  v5 = objc_msgSend(a4, "localizedDescription", a3);
+  NSLog(&cfstr_ErrorFetchingI.isa, v5);
+  v6 = MEMORY[0x621480](&OBJC_CLASS___UIAlertView, "alloc");
+  v7 = objc_msgSend(a4, "localizedDescription");
+  v8 = MEMORY[0x62148C](
+         v6,
+         "initWithTitle:message:delegate:cancelButtonTitle:otherButtonTitles:",
+         CFSTR("GADRequestError"),
+         v7,
+         0,
+         CFSTR("No ad to show"),
+         0);
+  MEMORY[0x621494](v8, "show");
+}
+
+------------------------------
+
+4934. -[PopCapAdsMgr showInterstitial:]  (Address: 0x23fbf0)
+伪c代码:
+void __cdecl -[PopCapAdsMgr showInterstitial:](PopCapAdsMgr *self, SEL a2, id a3)
+{
+  GADInterstitial *v4; // r0
+
+  if ( !self->interstitialView )
+  {
+    v4 = MEMORY[0x6219C8](&OBJC_CLASS___GADInterstitial, "alloc");
+    self->interstitialView = -[GADInterstitial init](v4, "init");
+    -[GADInterstitial setDelegate:](self->interstitialView, "setDelegate:", self);
+  }
+}
+
+------------------------------
+
+4935. -[PopCapAdsMgr buttonClicked:]  (Address: 0x23fc50)
+伪c代码:
+void __cdecl -[PopCapAdsMgr buttonClicked:](PopCapAdsMgr *self, SEL a2, id a3)
+{
+  MEMORY[0x6219CC](self, "HideInterstitial", a3);
+}
+
+------------------------------
+
+4936. -[PopCapAdsMgr updateWebView:]  (Address: 0x23fc68)
+伪c代码:
+void __cdecl -[PopCapAdsMgr updateWebView:](PopCapAdsMgr *self, SEL a2, id a3)
+{
+  UIWebView *webView; // r4
+  NSURL *v4; // r0
+  NSURLRequest *v5; // r0
+
+  webView = self->webView;
+  v4 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", a3);
+  v5 = MEMORY[0x621374](&OBJC_CLASS___NSURLRequest, "requestWithURL:", v4);
+  MEMORY[0x621670](webView, "loadRequest:", v5);
+}
+
+------------------------------
+
+4937. -[PopCapAdsMgr hideWebView]  (Address: 0x23fce0)
+伪c代码:
+void __cdecl -[PopCapAdsMgr hideWebView](PopCapAdsMgr *self, SEL a2)
+{
+  MEMORY[0x6219D0](self->webView, "removeFromSuperview");
+  self->webIsShowing = 0;
+}
+
+------------------------------
+
+4938. -[PopCapAdsMgr showWebView:url:]  (Address: 0x23fd18)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+char __cdecl -[PopCapAdsMgr showWebView:url:](PopCapAdsMgr *self, SEL a2, CGRect a3, id a4)
+{
+  CGFloat y; // r4
+  CGFloat x; // r5
+  char v7; // r8
+  UIWebView *v8; // r0
+  UIScrollView *v9; // r0
+  UIColor *v10; // r0
+  UIWebView *webView; // r8
+  NSURL *v12; // r0
+  NSURLRequest *v13; // r0
+
+  y = a3.origin.y;
+  x = a3.origin.x;
+  if ( self->webIsShowing )
+    -[PopCapAdsMgr hideWebView](self, "hideWebView");
+  v7 = 0;
+  if ( self->adView )
+  {
+    v8 = MEMORY[0x62168C](&OBJC_CLASS___UIWebView, "alloc");
+    self->webView = MEMORY[0x621954](v8, "initWithFrame:", x, y, a3.size.width, a3.size.height);
+    MEMORY[0x6216BC](self->webView, "setDelegate:", self);
+    v9 = MEMORY[0x6219D4](self->webView, "scrollView");
+    MEMORY[0x6219E0](v9, "setScrollEnabled:", 1);
+    MEMORY[0x6219D8](self->webView, "setOpaque:", 0);
+    v10 = MEMORY[0x621688](&OBJC_CLASS___UIColor, "clearColor");
+    MEMORY[0x6219DC](self->webView, "setBackgroundColor:", v10);
+    self->webViewHasLoaded = 0;
+    webView = self->webView;
+    v12 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", a4);
+    v13 = MEMORY[0x621374](&OBJC_CLASS___NSURLRequest, "requestWithURL:", v12);
+    MEMORY[0x621670](webView, "loadRequest:", v13);
+    MEMORY[0x62170C](self->adView, "addSubview:", self->webView);
+    -[PopCapAdsMgr updateOrientation:oldOrientation:newOrientation:](
+      self,
+      "updateOrientation:oldOrientation:newOrientation:",
+      self->webView,
+      1,
+      self->currentOrientation);
+    self->webIsShowing = 1;
+    return 1;
+  }
+  return v7;
+}
+
+------------------------------
+
+4939. -[PopCapAdsMgr showInterstitial]  (Address: 0x23ff24)
+伪c代码:
+char __cdecl -[PopCapAdsMgr showInterstitial](PopCapAdsMgr *self, SEL a2)
+{
+  char v2; // r2
+  GADInterstitial *interstitialView; // r4
+  id v5; // r0
+
+  v2 = 0;
+  if ( self->adView )
+  {
+    -[GADInterstitial setDelegate:](self->interstitialView, "setDelegate:", self);
+    interstitialView = self->interstitialView;
+    v5 = +[GADRequest request](&OBJC_CLASS___GADRequest, "request");
+    -[GADInterstitial loadRequest:](interstitialView, "loadRequest:", v5);
+    return 1;
+  }
+  return v2;
+}
+
+------------------------------
+
+4940. -[PopCapAdsMgr hideBanner]  (Address: 0x23ff9c)
+伪c代码:
+void __cdecl -[PopCapAdsMgr hideBanner](PopCapAdsMgr *self, SEL a2)
+{
+  MEMORY[0x6219E4](self->bannerView, "removeFromSuperview");
+  self->bannerIsShowing = 0;
+}
+
+------------------------------
+
+4941. -[PopCapAdsMgr showBanner:adType:]  (Address: 0x23ffd4)
+伪c代码:
+char __cdecl -[PopCapAdsMgr showBanner:adType:](PopCapAdsMgr *self, SEL a2, CGPoint a3, int a4)
+{
+  NSAssertionHandler *v4; // r6
+  const char *v5; // r8
+  NSString *v8; // r0
+  char v9; // r4
+  int v10; // r4
+  int **v11; // r4
+  int *v12; // r4
+  GADBannerView *bannerView; // r8
+  id v14; // r0
+
+  if ( self->bannerIsShowing )
+    -[PopCapAdsMgr hideBanner](self, "hideBanner");
+  if ( !self->adView )
+  {
+    v4 = MEMORY[0x6215C0](&OBJC_CLASS___NSAssertionHandler, "currentHandler");
+    v5 = "handleFailureInMethod:object:file:lineNumber:description:";
+    v8 = MEMORY[0x6212C4](
+           &OBJC_CLASS___NSString,
+           "stringWithUTF8String:",
+           "/Users/popcap/liusw_dev/games/IOSGames/PVZ_GreatWall/PopCapAdsLib/PopCapAdsMgr.m");
+    MEMORY[0x6215D4](
+      v4,
+      "handleFailureInMethod:object:file:lineNumber:description:",
+      a2,
+      self,
+      v8,
+      216,
+      CFSTR("Attempted to show ad in nil ad view"));
+  }
+  v9 = 0;
+  if ( self->adView )
+  {
+    v10 = a4 - 1;
+    switch ( a4 )
+    {
+      case 1:
+        v11 = kGADAdSizeBanner_ptr;
+        goto LABEL_12;
+      case 2:
+        v11 = kGADAdSizeMediumRectangle_ptr;
+        goto LABEL_12;
+      case 3:
+        v11 = kGADAdSizeFullBanner_ptr;
+        goto LABEL_12;
+      case 4:
+        v11 = kGADAdSizeLeaderboard_ptr;
+        goto LABEL_12;
+      case 5:
+        v11 = &kGADAdSizeSkyscraper_ptr;
+LABEL_12:
+        v12 = *v11;
+        v4 = (NSAssertionHandler *)*v12;
+        v5 = (const char *)v12[1];
+        v10 = v12[2];
+        break;
+      default:
+        break;
+    }
+    if ( !self->bannerView )
+      self->bannerView = MEMORY[0x6219E8](&OBJC_CLASS___GADBannerView, "alloc");
+    -[GADBannerView initWithAdSize:origin:](self->bannerView, "initWithAdSize:origin:", v4, v5, v10, a3.x, a3.y);
+    -[GADBannerView setAdUnitID:](self->bannerView, "setAdUnitID:", self->AdUnitID);
+    -[GADBannerView setDelegate:](self->bannerView, "setDelegate:", self->mPopCapAdsDelegate);
+    -[GADBannerView setRootViewController:](self->bannerView, "setRootViewController:", self->mPopCapAdsDelegate);
+    MEMORY[0x62170C](self->adView, "addSubview:", self->bannerView);
+    -[PopCapAdsMgr updateOrientation:oldOrientation:newOrientation:](
+      self,
+      "updateOrientation:oldOrientation:newOrientation:",
+      self->bannerView,
+      1,
+      self->currentOrientation);
+    v9 = 1;
+    bannerView = self->bannerView;
+    v14 = +[GADRequest request](&OBJC_CLASS___GADRequest, "request");
+    -[GADBannerView loadRequest:](bannerView, "loadRequest:", v14);
+    self->bannerIsShowing = 1;
+  }
+  return v9;
+}
+
+------------------------------
+
+4942. -[PopCapAdsMgr updateOrientation:oldOrientation:newOrientation:]  (Address: 0x240250)
+伪c代码:
+void __cdecl -[PopCapAdsMgr updateOrientation:oldOrientation:newOrientation:](
+        PopCapAdsMgr *self,
+        SEL a2,
+        id a3,
+        int a4,
+        int a5)
+{
+  int v5; // r12
+  float32x2_t v6; // d0
+  float32x2_t v7; // d8
+  float32x2_t v8; // d9
+  float32x2_t v9; // d10
+  UIView *adView; // r1
+  bool v11; // zf
+  int v12; // r5
+  bool v15; // zf
+  unsigned __int32 v16; // r3
+  unsigned __int32 v17; // r2
+  int v18; // r11
+  CGFloat v19; // s0
+  CGAffineTransform v20; // [sp+10h] [bp-D0h] BYREF
+  _BYTE v21[8]; // [sp+28h] [bp-B8h] BYREF
+  float32_t v22; // [sp+30h] [bp-B0h]
+  _BYTE v23[4]; // [sp+38h] [bp-A8h] BYREF
+  float32_t v24; // [sp+3Ch] [bp-A4h]
+  unsigned __int32 v25; // [sp+40h] [bp-A0h] BYREF
+  _BYTE v26[4]; // [sp+48h] [bp-98h] BYREF
+  int v27; // [sp+4Ch] [bp-94h]
+  _BYTE v28[12]; // [sp+50h] [bp-90h] BYREF
+  float32_t v29; // [sp+5Ch] [bp-84h]
+  float32_t v30[2]; // [sp+60h] [bp-80h] BYREF
+  _BYTE v31[8]; // [sp+68h] [bp-78h] BYREF
+  float32_t v32; // [sp+70h] [bp-70h]
+  float32_t v33[2]; // [sp+78h] [bp-68h] BYREF
+  _BYTE v34[12]; // [sp+80h] [bp-60h] BYREF
+  float32_t v35; // [sp+8Ch] [bp-54h]
+  _BYTE v36[4]; // [sp+90h] [bp-50h] BYREF
+  float32_t v37; // [sp+94h] [bp-4Ch]
+  CGAffineTransform v38; // [sp+98h] [bp-48h] BYREF
+
+  adView = self->adView;
+  v11 = adView == 0;
+  if ( adView )
+  {
+    v5 = a5;
+    v11 = a5 == a4;
+  }
+  if ( !v11 )
+  {
+    v12 = v5 - a4;
+    if ( (v5 - a4) % 2 == 1 )
+    {
+      v15 = v12 == -3;
+      if ( v12 != -3 )
+        v15 = v12 == 1;
+      if ( !v15 )
+      {
+        objc_msgSend_stret(v26, (SEL)a3, "center");
+        v18 = v27;
+        objc_msgSend_stret(v28, (SEL)self->adView, "frame");
+        v7.f32[0] = v29;
+        objc_msgSend_stret(v30, (SEL)a3, "center");
+        v6.f32[0] = v30[0];
+        objc_msgSend(a3, "setCenter:", v18, vsub_f32(v7, v6).u32[0]);
+LABEL_12:
+        objc_msgSend_stret(&v38, (SEL)a3, "transform");
+        v19 = (double)v12 * 3.14159265 * 90.0 / 180.0;
+        CGAffineTransformRotate(&v20, v38, v19);
+        objc_msgSend(a3, "setTransform:", v20.a, v20.b, v20.c, v20.d, v20.tx, v20.ty);
+        return;
+      }
+      objc_msgSend_stret(v21, (SEL)adView, "frame");
+      v7.f32[0] = v22;
+      objc_msgSend_stret(v23, (SEL)a3, "center");
+      v8.f32[0] = v24;
+      objc_msgSend_stret(&v25, (SEL)a3, "center");
+      v16 = v25;
+      v17 = vsub_f32(v7, v8).u32[0];
+    }
+    else
+    {
+      objc_msgSend_stret(v31, (SEL)adView, "frame");
+      v7.f32[0] = v32;
+      objc_msgSend_stret(v33, (SEL)a3, "center");
+      v8.f32[0] = v33[0];
+      objc_msgSend_stret(v34, (SEL)self->adView, "frame");
+      v9.f32[0] = v35;
+      objc_msgSend_stret(v36, (SEL)a3, "center");
+      v6.f32[0] = v37;
+      v17 = vsub_f32(v7, v8).u32[0];
+      v16 = vsub_f32(v9, v6).u32[0];
+    }
+    objc_msgSend(a3, "setCenter:", v17, v16);
+    goto LABEL_12;
+  }
+}
+
+------------------------------
+
+4943. -[PopCapAdsMgr updateOrientation:]  (Address: 0x24046c)
+伪c代码:
+void __cdecl -[PopCapAdsMgr updateOrientation:](PopCapAdsMgr *self, SEL a2, int a3)
+{
+  GADBannerView *bannerView; // r2
+  GADInterstitial *interstitialView; // r2
+  UIWebView *webView; // r2
+
+  if ( self->hasInitialized )
+  {
+    bannerView = self->bannerView;
+    if ( bannerView )
+      -[PopCapAdsMgr updateOrientation:oldOrientation:newOrientation:](
+        self,
+        "updateOrientation:oldOrientation:newOrientation:",
+        bannerView,
+        self->currentOrientation,
+        a3);
+    interstitialView = self->interstitialView;
+    if ( interstitialView )
+      -[PopCapAdsMgr updateOrientation:oldOrientation:newOrientation:](
+        self,
+        "updateOrientation:oldOrientation:newOrientation:",
+        interstitialView,
+        self->currentOrientation,
+        a3);
+    webView = self->webView;
+    if ( webView )
+      -[PopCapAdsMgr updateOrientation:oldOrientation:newOrientation:](
+        self,
+        "updateOrientation:oldOrientation:newOrientation:",
+        webView,
+        self->currentOrientation,
+        a3);
+    self->currentOrientation = a3;
+  }
+}
+
+------------------------------
+
+4944. -[PopCapAdsMgr initialize:initOrientation:]  (Address: 0x240530)
+伪c代码:
+char __cdecl -[PopCapAdsMgr initialize:initOrientation:](PopCapAdsMgr *self, SEL a2, id a3, int a4)
+{
+  UIApplication *v5; // r0
+  UIWindow *v6; // r5
+  id v7; // r0
+  id v8; // r10
+  id v9; // r0
+  char *v10; // r0
+  UIView *p_super; // r0
+  char result; // r0
+
+  self->adView = (UIView *)MEMORY[0x6219EC](self->mPopCapAdsDelegate, "view");
+  MEMORY[0x6219F0](self->adView, "setMultipleTouchEnabled:", 1);
+  v5 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  v6 = MEMORY[0x62155C](v5, "keyWindow");
+  v7 = MEMORY[0x621560](v6, "subviews");
+  if ( objc_msgSend(v7, "count") )
+  {
+    v8 = MEMORY[0x621560](v6, "subviews");
+    v9 = MEMORY[0x621560](v6, "subviews");
+    v10 = (char *)objc_msgSend(v9, "count");
+    p_super = (UIView *)objc_msgSend(v8, "objectAtIndex:", v10 - 1);
+  }
+  else
+  {
+    p_super = &v6->super;
+  }
+  self->gameView = p_super;
+  MEMORY[0x62170C](self->gameView, "addSubview:", self->adView);
+  self->AdUnitID = (NSString *)a3;
+  -[PopCapAdsMgr updateOrientation:](self, "updateOrientation:", a4);
+  result = 0;
+  if ( self->adView )
+  {
+    result = 1;
+    self->hasInitialized = 1;
+  }
+  return result;
+}
+
+------------------------------
+
+4945. -[PopCapAdsMgr viewDidUnload]  (Address: 0x240690)
+伪c代码:
+void __cdecl -[PopCapAdsMgr viewDidUnload](PopCapAdsMgr *self, SEL a2)
+{
+  objc_super v2; // [sp+0h] [bp-10h] BYREF
+
+  v2.receiver = self;
+  v2.super_class = (Class)&OBJC_CLASS___PopCapAdsMgr;
+  -[PopCapAdsMgr viewDidUnload](&v2, "viewDidUnload");
+}
+
+------------------------------
+
+4946. -[PopCapAdsMgr viewDidLoad]  (Address: 0x2406bc)
+伪c代码:
+void __cdecl -[PopCapAdsMgr viewDidLoad](PopCapAdsMgr *self, SEL a2)
+{
+  objc_super v2; // [sp+0h] [bp-10h] BYREF
+
+  v2.receiver = self;
+  v2.super_class = (Class)&OBJC_CLASS___PopCapAdsMgr;
+  -[PopCapAdsMgr viewDidLoad](&v2, "viewDidLoad");
+}
+
+------------------------------
+
+4947. -[PopCapAdsMgr init]  (Address: 0x2406e8)
+伪c代码:
+PopCapAdsMgr *__cdecl -[PopCapAdsMgr init](PopCapAdsMgr *self, SEL a2)
+{
+  PopCapAdsMgr *v2; // r0
+  PopCapAdsMgr *v3; // r5
+  PopCapAdsDelegate *v4; // r0
+  objc_super v6; // [sp+0h] [bp-14h] BYREF
+
+  v6.receiver = self;
+  v6.super_class = (Class)&OBJC_CLASS___PopCapAdsMgr;
+  v2 = -[PopCapAdsMgr init](&v6, "init");
+  v3 = v2;
+  if ( v2 )
+  {
+    v2->hasInitialized = 0;
+    v2->adView = 0;
+    v2->bannerView = 0;
+    v2->interstitialView = 0;
+    v2->webView = 0;
+    v2->bannerIsShowing = 0;
+    v2->interstitialIsShowing = 0;
+    v2->webIsShowing = 0;
+    v2->webViewHasLoaded = 0;
+    v2->AdUnitID = (NSString *)&stru_5483C0;
+    v2->currentOrientation = 1;
+    v4 = MEMORY[0x6219F4](&OBJC_CLASS___PopCapAdsDelegate, "alloc");
+    v3->mPopCapAdsDelegate = MEMORY[0x6219F8](v4, "init");
+  }
+  return v3;
+}
+
+------------------------------
+

@@ -1,0 +1,482 @@
+
+9826. __ZN4Sexy17PIEmitterInstanceD1Ev  (Address: 0x3decc0)
+伪c代码:
+void __fastcall Sexy::PIEmitterInstance::~PIEmitterInstance(Sexy::PIEmitterInstance *this)
+{
+  void *v1; // r0
+  void *v2; // r0
+
+  Sexy::SharedImageRef::~SharedImageRef((Sexy::PIEmitterInstance *)((char *)this + 160));
+  v1 = (void *)*((_DWORD *)this + 20);
+  if ( v1 )
+    operator delete(v1);
+  v2 = (void *)*((_DWORD *)this + 11);
+  if ( v2 )
+    operator delete(v2);
+  if ( *(_DWORD *)this )
+    operator delete(*(void **)this);
+}
+
+
+9827. __ZNSt6vectorIN4Sexy7PILayerESaIS1_EE15_M_erase_at_endEPS1_  (Address: 0x3dee18)
+伪c代码:
+void __fastcall std::vector<Sexy::PILayer>::_M_erase_at_end(int a1, int a2)
+{
+  int i; // r5
+  Sexy::PIEmitterInstance *v3; // r8
+  Sexy::PIEmitterInstance *v4; // r10
+  int v7; // [sp+8h] [bp-98h]
+
+  v7 = *(_DWORD *)(a1 + 4);
+  for ( i = a2; v7 != i; i += 96 )
+  {
+    v3 = *(Sexy::PIEmitterInstance **)(i + 4);
+    v4 = *(Sexy::PIEmitterInstance **)(i + 8);
+    if ( v3 != v4 )
+    {
+      do
+      {
+        Sexy::PIEmitterInstance::~PIEmitterInstance(v3);
+        v3 = (Sexy::PIEmitterInstance *)((char *)v3 + 224);
+      }
+      while ( v4 != v3 );
+      v3 = *(Sexy::PIEmitterInstance **)(i + 4);
+    }
+    if ( v3 )
+      operator delete(v3);
+  }
+  *(_DWORD *)(a1 + 4) = a2;
+}
+
+
+9828. __ZNSt6vectorIN4Sexy7PILayerESaIS1_EED1Ev  (Address: 0x3def80)
+伪c代码:
+void __fastcall std::vector<Sexy::PILayer>::~vector(void **a1)
+{
+  Sexy::PIEmitterInstance *v1; // r6
+  Sexy::PIEmitterInstance *v2; // r8
+  char *v3; // [sp+0h] [bp-A0h]
+  char *i; // [sp+4h] [bp-9Ch]
+
+  v3 = (char *)a1[1];
+  for ( i = (char *)*a1; v3 != i; i += 96 )
+  {
+    v1 = (Sexy::PIEmitterInstance *)*((_DWORD *)i + 1);
+    v2 = (Sexy::PIEmitterInstance *)*((_DWORD *)i + 2);
+    if ( v1 != v2 )
+    {
+      do
+      {
+        Sexy::PIEmitterInstance::~PIEmitterInstance(v1);
+        v1 = (Sexy::PIEmitterInstance *)((char *)v1 + 224);
+      }
+      while ( v2 != v1 );
+      v1 = (Sexy::PIEmitterInstance *)*((_DWORD *)i + 1);
+    }
+    if ( v1 )
+      operator delete(v1);
+  }
+  if ( *a1 )
+    operator delete(*a1);
+}
+
+
+9832. __ZN4Sexy17PIEmitterInstanceC2ERKS0_  (Address: 0x3df924)
+伪c代码:
+void __fastcall Sexy::PIEmitterInstance::PIEmitterInstance(
+        Sexy::PIEmitterInstance *this,
+        const Sexy::PIEmitterInstance *a2)
+{
+  unsigned int v3; // r5
+  __int64 i; // r0
+  int v5; // r2
+  int v6; // r3
+  int v7; // r12
+  int v8; // lr
+  int v9; // r4
+  int v10; // r2
+  int v11; // r3
+  int v12; // r12
+  int v13; // lr
+  int v14; // r4
+  int v15; // r5
+  _DWORD *v16; // r3
+  signed int v17; // r0
+  int v18; // r6
+  _DWORD *v19; // r0
+  __int64 j; // r0
+  int v21; // r2
+  int v22; // r12
+  int v23; // lr
+  int v24; // r6
+  int v25; // r8
+  int v26; // r2
+  int v27; // r3
+  int v28; // r12
+  int v29; // lr
+  int v30; // r4
+  int v31; // r5
+  int v32; // r3
+  int v33; // r12
+  int v34; // lr
+  int v35; // r4
+  int v36; // r5
+  int v37; // r3
+  int v38; // r12
+  int v39; // lr
+  int v40; // r2
+  int v41; // r3
+  int v42; // r12
+  int v43; // lr
+  int v44; // r4
+  int v45; // r3
+  int v46; // r12
+  int v47; // [sp+8h] [bp-B0h]
+  int v48; // [sp+Ch] [bp-ACh]
+  _DWORD *v50; // [sp+18h] [bp-A0h]
+
+  Sexy::PIEmitterBase::PIEmitterBase(this, (int *)a2);
+  *((_DWORD *)this + 9) = *((_DWORD *)a2 + 9);
+  *((_BYTE *)this + 40) = *((_BYTE *)a2 + 40);
+  *((_BYTE *)this + 41) = *((_BYTE *)a2 + 41);
+  v47 = *((_DWORD *)a2 + 12);
+  v48 = *((_DWORD *)a2 + 11);
+  v50 = 0;
+  *((_DWORD *)this + 11) = 0;
+  *((_DWORD *)this + 12) = 0;
+  *((_DWORD *)this + 13) = 0;
+  v3 = (v47 - v48) >> 5;
+  if ( v3 )
+  {
+    if ( v3 >= 0x8000000 )
+      std::__throw_bad_alloc();
+    v50 = (_DWORD *)operator new(v47 - v48);
+    *((_DWORD *)this + 11) = v50;
+    *((_DWORD *)this + 12) = v50;
+    *((_DWORD *)this + 13) = &v50[8 * v3];
+  }
+  for ( i = *(_QWORD *)((char *)a2 + 44); HIDWORD(i) != (_DWORD)i; v50 += 8 )
+  {
+    if ( v50 )
+    {
+      v5 = *(_DWORD *)i;
+      v6 = *(_DWORD *)(i + 4);
+      v7 = *(_DWORD *)(i + 8);
+      v8 = *(_DWORD *)(i + 12);
+      v9 = *(_DWORD *)(i + 16);
+      v50[5] = *(_DWORD *)(i + 20);
+      v50[4] = v9;
+      *v50 = v5;
+      v50[1] = v6;
+      v50[2] = v7;
+      v50[3] = v8;
+      v10 = *(_DWORD *)(i + 24);
+      v50[7] = *(_DWORD *)(i + 28);
+      v50[6] = v10;
+    }
+    LODWORD(i) = i + 32;
+  }
+  *((_DWORD *)this + 12) = v50;
+  v11 = *((_DWORD *)a2 + 15);
+  v12 = *((_DWORD *)a2 + 16);
+  v13 = *((_DWORD *)a2 + 17);
+  v14 = *((_DWORD *)a2 + 18);
+  v15 = *((_DWORD *)a2 + 19);
+  *((_DWORD *)this + 14) = *((_DWORD *)a2 + 14);
+  *((_DWORD *)this + 15) = v11;
+  *((_DWORD *)this + 16) = v12;
+  *((_DWORD *)this + 17) = v13;
+  v16 = 0;
+  *((_DWORD *)this + 18) = v14;
+  *((_DWORD *)this + 19) = v15;
+  v17 = *((_DWORD *)a2 + 21) - *((_DWORD *)a2 + 20);
+  *((_DWORD *)this + 20) = 0;
+  *((_DWORD *)this + 21) = 0;
+  *((_DWORD *)this + 22) = 0;
+  if ( v17 >> 5 )
+  {
+    v18 = v17 >> 5;
+    if ( (unsigned int)(v17 >> 5) >= 0x8000000 )
+      std::__throw_bad_alloc();
+    v19 = (_DWORD *)operator new(v17);
+    *((_DWORD *)this + 20) = v19;
+    v16 = v19;
+    *((_DWORD *)this + 21) = v19;
+    *((_DWORD *)this + 22) = &v19[8 * v18];
+  }
+  for ( j = *((_QWORD *)a2 + 10); HIDWORD(j) != (_DWORD)j; v16 += 8 )
+  {
+    if ( v16 )
+    {
+      v21 = *(_DWORD *)j;
+      v22 = *(_DWORD *)(j + 4);
+      v23 = *(_DWORD *)(j + 8);
+      v24 = *(_DWORD *)(j + 16);
+      v25 = *(_DWORD *)(j + 20);
+      v16[3] = *(_DWORD *)(j + 12);
+      v16[4] = v24;
+      v16[5] = v25;
+      *v16 = v21;
+      v16[1] = v22;
+      v16[2] = v23;
+      v26 = *(_DWORD *)(j + 24);
+      v16[7] = *(_DWORD *)(j + 28);
+      v16[6] = v26;
+    }
+    LODWORD(j) = j + 32;
+  }
+  *((_DWORD *)this + 21) = v16;
+  v27 = *((_DWORD *)a2 + 24);
+  v28 = *((_DWORD *)a2 + 25);
+  v29 = *((_DWORD *)a2 + 26);
+  v30 = *((_DWORD *)a2 + 27);
+  v31 = *((_DWORD *)a2 + 28);
+  *((_DWORD *)this + 23) = *((_DWORD *)a2 + 23);
+  *((_DWORD *)this + 24) = v27;
+  *((_DWORD *)this + 25) = v28;
+  *((_DWORD *)this + 26) = v29;
+  *((_DWORD *)this + 27) = v30;
+  *((_DWORD *)this + 28) = v31;
+  *((_DWORD *)this + 29) = *((_DWORD *)a2 + 29);
+  v32 = *((_DWORD *)a2 + 31);
+  v33 = *((_DWORD *)a2 + 32);
+  v34 = *((_DWORD *)a2 + 33);
+  v35 = *((_DWORD *)a2 + 34);
+  v36 = *((_DWORD *)a2 + 35);
+  *((_DWORD *)this + 30) = *((_DWORD *)a2 + 30);
+  *((_DWORD *)this + 31) = v32;
+  *((_DWORD *)this + 32) = v33;
+  *((_DWORD *)this + 33) = v34;
+  *((_DWORD *)this + 34) = v35;
+  *((_DWORD *)this + 35) = v36;
+  v37 = *((_DWORD *)a2 + 37);
+  v38 = *((_DWORD *)a2 + 38);
+  v39 = *((_DWORD *)a2 + 39);
+  *((_DWORD *)this + 36) = *((_DWORD *)a2 + 36);
+  *((_DWORD *)this + 37) = v37;
+  *((_DWORD *)this + 38) = v38;
+  *((_DWORD *)this + 39) = v39;
+  Sexy::SharedImageRef::SharedImageRef((int)this + 160, (int *)a2 + 40);
+  v40 = *((_DWORD *)a2 + 43);
+  v41 = *((_DWORD *)a2 + 44);
+  v42 = *((_DWORD *)a2 + 45);
+  v43 = *((_DWORD *)a2 + 46);
+  v44 = *((_DWORD *)a2 + 47);
+  *((_DWORD *)this + 48) = *((_DWORD *)a2 + 48);
+  *((_DWORD *)this + 47) = v44;
+  *((_DWORD *)this + 43) = v40;
+  *((_DWORD *)this + 44) = v41;
+  *((_DWORD *)this + 45) = v42;
+  *((_DWORD *)this + 46) = v43;
+  v45 = *((_DWORD *)a2 + 50);
+  v46 = *((_DWORD *)a2 + 51);
+  *((_DWORD *)this + 49) = *((_DWORD *)a2 + 49);
+  *((_DWORD *)this + 50) = v45;
+  *((_DWORD *)this + 51) = v46;
+  *((_DWORD *)this + 52) = *((_DWORD *)a2 + 52);
+  *((_DWORD *)this + 53) = *((_DWORD *)a2 + 53);
+  *((_DWORD *)this + 54) = *((_DWORD *)a2 + 54);
+  *((_BYTE *)this + 220) = *((_BYTE *)a2 + 220);
+}
+
+
+9833. __ZSt24__uninitialized_copy_auxIN9__gnu_cxx17__normal_iteratorIPKN4Sexy17PIEmitterInstanceESt6vectorIS3_SaIS3_EEEEPS3_ET0_T_SC_SB_St12__false_type  (Address: 0x3dfdac)
+伪c代码:
+int __fastcall std::__uninitialized_copy_aux<__gnu_cxx::__normal_iterator<Sexy::PIEmitterInstance const*,std::vector<Sexy::PIEmitterInstance>>,Sexy::PIEmitterInstance*>(
+        int a1,
+        int a2,
+        int a3)
+{
+  int v3; // r0
+  int v8; // [sp+10h] [bp-A0h]
+  int v9; // [sp+18h] [bp-98h]
+
+  v8 = 0;
+  v3 = 0;
+  while ( 1 )
+  {
+    v9 = v3;
+    if ( !(a1 - a2 + v8) )
+      break;
+    if ( a3 + v8 )
+      Sexy::PIEmitterInstance::PIEmitterInstance(
+        (Sexy::PIEmitterInstance *)(a3 + v8),
+        (const Sexy::PIEmitterInstance *)(a1 + v8));
+    v3 = v9 + 1;
+    v8 += 224;
+  }
+  return a3 + v8;
+}
+
+
+9838. __ZSt24__uninitialized_copy_auxIPN4Sexy17PIEmitterInstanceES2_ET0_T_S4_S3_St12__false_type  (Address: 0x3e08d4)
+伪c代码:
+int __fastcall std::__uninitialized_copy_aux<Sexy::PIEmitterInstance *,Sexy::PIEmitterInstance *>(
+        int a1,
+        int a2,
+        int a3)
+{
+  int v3; // r0
+  int v8; // [sp+10h] [bp-A0h]
+  int v9; // [sp+18h] [bp-98h]
+
+  v8 = 0;
+  v3 = 0;
+  while ( 1 )
+  {
+    v9 = v3;
+    if ( a2 - a1 == v8 )
+      break;
+    if ( a3 + v8 )
+      Sexy::PIEmitterInstance::PIEmitterInstance(
+        (Sexy::PIEmitterInstance *)(a3 + v8),
+        (const Sexy::PIEmitterInstance *)(a1 + v8));
+    v3 = v9 + 1;
+    v8 += 224;
+  }
+  return a3 + v8;
+}
+
+
+9841. __ZSt26__uninitialized_fill_n_auxIPN4Sexy17PIEmitterInstanceEmS1_EvT_T0_RKT1_St12__false_type  (Address: 0x3e0ddc)
+伪c代码:
+void __fastcall std::__uninitialized_fill_n_aux<Sexy::PIEmitterInstance *,unsigned long,Sexy::PIEmitterInstance>(
+        int a1,
+        int a2,
+        const Sexy::PIEmitterInstance *a3)
+{
+  int v3; // r0
+  int v7; // [sp+10h] [bp-A0h]
+  int v8; // [sp+18h] [bp-98h]
+
+  v7 = 0;
+  v3 = 0;
+  while ( 1 )
+  {
+    v8 = v3;
+    if ( a2 == v3 )
+      break;
+    if ( a1 + v7 )
+      Sexy::PIEmitterInstance::PIEmitterInstance((Sexy::PIEmitterInstance *)(a1 + v7), a3);
+    v3 = v8 + 1;
+    v7 += 224;
+  }
+}
+
+
+9843. __ZN4Sexy17PIEmitterInstanceC2Ev  (Address: 0x3e11b8)
+伪c代码:
+void __fastcall Sexy::PIEmitterInstance::PIEmitterInstance(Sexy::PIEmitterInstance *this)
+{
+  memset(this, 0, 0x23u);
+  *((_BYTE *)this + 40) = 0;
+  *((_BYTE *)this + 41) = 1;
+  memset((char *)this + 44, 0, 0x23u);
+  memset((char *)this + 80, 0, 0x23u);
+  *((_DWORD *)this + 30) = 1065353216;
+  *((_DWORD *)this + 31) = 0;
+  *((_DWORD *)this + 32) = 0;
+  *((_DWORD *)this + 33) = 1065353216;
+  *((_DWORD *)this + 34) = 0;
+  *((_DWORD *)this + 35) = 0;
+  Sexy::Color::Color((Sexy::PIEmitterInstance *)((char *)this + 144));
+  Sexy::SharedImageRef::SharedImageRef((int)this + 160);
+  Sexy::SexyTransform2D::SexyTransform2D((_DWORD *)this + 43);
+  *((_DWORD *)this + 52) = 0;
+  *((_DWORD *)this + 53) = 0;
+  *((_DWORD *)this + 54) = 1065353216;
+  *((_BYTE *)this + 220) = 1;
+  *((_BYTE *)this + 68) = 1;
+  Sexy::SexyMatrix3::LoadIdentity((_DWORD *)this + 43);
+}
+
+
+9846. __ZNSt6vectorIN4Sexy17PIEmitterInstanceESaIS1_EEaSERKS3_  (Address: 0x3e1978)
+伪c代码:
+void __fastcall __spoils<R1,R2,R3,R12> std::vector<Sexy::PIEmitterInstance>::operator=(int a1, int *a2)
+{
+  __int64 v2; // r2
+  int v3; // r12
+  unsigned int v4; // r5
+  int v5; // r0
+  Sexy::PIEmitterInstance *v6; // r8
+  Sexy::PIEmitterInstance *v7; // r4
+  int v8; // r6
+  void *v9; // r0
+  unsigned int v10; // r0
+  int v11; // r0
+  Sexy::PIEmitterInstance *v12; // r4
+  Sexy::PIEmitterInstance *v13; // r8
+  int *v15; // [sp+4h] [bp-94h]
+
+  if ( a2 != v15 )
+  {
+    v2 = *(_QWORD *)a2;
+    v3 = *v15;
+    v4 = (HIDWORD(v2) - (int)v2) / 224;
+    if ( (v15[2] - *v15) / 224 >= v4 )
+    {
+      v10 = (v15[1] - v3) / 224;
+      if ( v10 < v4 )
+      {
+        std::__copy<false,std::random_access_iterator_tag>::copy<Sexy::PIEmitterInstance *,Sexy::PIEmitterInstance *>(
+          v2,
+          v2 + 224 * v10,
+          v3);
+        std::__uninitialized_copy_aux<Sexy::PIEmitterInstance *,Sexy::PIEmitterInstance *>(
+          *a2 + 224 * ((v15[1] - *v15) / 224),
+          a2[1],
+          v15[1]);
+      }
+      else
+      {
+        v11 = std::__copy<false,std::random_access_iterator_tag>::copy<Sexy::PIEmitterInstance const*,Sexy::PIEmitterInstance*>(
+                v2,
+                SHIDWORD(v2),
+                v3);
+        v12 = (Sexy::PIEmitterInstance *)v15[1];
+        if ( (Sexy::PIEmitterInstance *)v11 != v12 )
+        {
+          v13 = (Sexy::PIEmitterInstance *)v11;
+          do
+          {
+            Sexy::PIEmitterInstance::~PIEmitterInstance(v13);
+            v13 = (Sexy::PIEmitterInstance *)((char *)v13 + 224);
+          }
+          while ( v12 != v13 );
+        }
+      }
+    }
+    else
+    {
+      v5 = std::vector<Sexy::PIEmitterInstance>::_M_allocate_and_copy<__gnu_cxx::__normal_iterator<Sexy::PIEmitterInstance const*,std::vector<Sexy::PIEmitterInstance>>>(
+             (int)v15,
+             (HIDWORD(v2) - (int)v2) / 224,
+             v2,
+             SHIDWORD(v2));
+      v6 = (Sexy::PIEmitterInstance *)*v15;
+      v7 = (Sexy::PIEmitterInstance *)v15[1];
+      v8 = v5;
+      if ( (Sexy::PIEmitterInstance *)*v15 == v7 )
+      {
+        v9 = (void *)*v15;
+      }
+      else
+      {
+        do
+        {
+          Sexy::PIEmitterInstance::~PIEmitterInstance(v6);
+          v6 = (Sexy::PIEmitterInstance *)((char *)v6 + 224);
+        }
+        while ( v7 != v6 );
+        v9 = (void *)*v15;
+      }
+      if ( v9 )
+        operator delete(v9);
+      *v15 = v8;
+      v15[2] = v8 + 224 * v4;
+    }
+    v15[1] = *v15 + 224 * v4;
+  }
+}
+

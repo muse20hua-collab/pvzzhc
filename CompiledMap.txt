@@ -1,0 +1,77 @@
+
+8442. __ZN4Sexy11CompiledMapC1Ev  (Address: 0x34754c)
+伪c代码:
+_DWORD *__fastcall Sexy::CompiledMap::CompiledMap(_DWORD *this)
+{
+  *this = 0;
+  this[1] = 0;
+  return this;
+}
+
+
+8443. __ZN4Sexy11CompiledMap4InitEPhj  (Address: 0x34755c)
+伪c代码:
+_DWORD *__fastcall Sexy::CompiledMap::Init(_DWORD *this, unsigned __int8 *a2, unsigned int a3)
+{
+  *this = a2;
+  this[1] = a3 >> 2;
+  return this;
+}
+
+
+8444. __ZN4Sexy11CompiledMap11InitializedEv  (Address: 0x347568)
+伪c代码:
+bool __fastcall Sexy::CompiledMap::Initialized(Sexy::CompiledMap *this)
+{
+  return *(_DWORD *)this != 0;
+}
+
+
+8445. __ZN4Sexy11CompiledMap4FindEPKc  (Address: 0x34757c)
+伪c代码:
+unsigned int *__fastcall Sexy::CompiledMap::Find(Sexy::CompiledMap *this, const char *a2)
+{
+  int v3; // r2
+  unsigned int *result; // r0
+  unsigned int *v5; // r5
+  unsigned __int8 v7; // r0
+  unsigned int v8; // r1
+  unsigned int v9; // r3
+  unsigned int v10; // r5
+
+  v3 = *((_DWORD *)this + 1);
+  result = 0;
+  if ( v3 )
+  {
+    v5 = *(unsigned int **)this;
+    while ( 1 )
+    {
+      result = 0;
+      if ( !v5 )
+        break;
+      v7 = __toupper(*(unsigned __int8 *)a2);
+      v8 = *v5;
+      v9 = (unsigned __int8)*v5;
+      if ( v9 == v7 )
+      {
+        ++v5;
+        if ( !(_BYTE)v8 )
+          return v5;
+        ++a2;
+      }
+      else
+      {
+        v10 = v7;
+        result = 0;
+        if ( v9 > v10 )
+          return result;
+        result = 0;
+        if ( !(v8 >> 8) )
+          return result;
+        v5 = (unsigned int *)(*(_DWORD *)this + 4 * (v8 >> 8));
+      }
+    }
+  }
+  return result;
+}
+

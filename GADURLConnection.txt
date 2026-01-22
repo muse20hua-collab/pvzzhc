@@ -1,0 +1,512 @@
+6037. +[GADURLConnection initialize]  (Address: 0x26100c)
+伪c代码:
+void __cdecl +[GADURLConnection initialize](id a1, SEL a2)
+{
+  Class v2; // r0
+  NSMutableDictionary *v3; // r0
+  objc_class *v4; // r0
+
+  if ( !memoryCache )
+  {
+    v2 = NSClassFromString(&cfstr_Nscache.isa);
+    if ( v2 )
+    {
+      v4 = -[GADMAdNetworkConnector userLatitude](v2, "alloc");
+      memoryCache = MEMORY[0x6221A4](v4, "init");
+      objc_msgSend((id)memoryCache, "setCountLimit:", 25);
+    }
+    else
+    {
+      v3 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+      memoryCache = MEMORY[0x621848](v3, "init");
+    }
+  }
+}
+
+------------------------------
+
+6038. -[GADURLConnection init]  (Address: 0x261098)
+伪c代码:
+GADURLConnection *__cdecl -[GADURLConnection init](GADURLConnection *self, SEL a2)
+{
+  GADURLConnection *result; // r0
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADURLConnection;
+  result = -[GADURLConnection init](&v3, "init");
+  if ( result )
+    result->allowCache_ = 0;
+  return result;
+}
+
+------------------------------
+
+6039. -[GADURLConnection startWithURL:forDelegate:]  (Address: 0x2610d8)
+伪c代码:
+void __cdecl -[GADURLConnection startWithURL:forDelegate:](GADURLConnection *self, SEL a2, id a3, id a4)
+{
+  id v6; // r6
+  NSString *v7; // r5
+  id v8; // r0
+  NSString *v9; // r0
+  NSString *v10; // r5
+  GADURLConnectionDelegate *v11; // r4
+  id v12; // r0
+  id v13; // r5
+  id v14; // r0
+  NSMutableData *v15; // r0
+  GADURLConnectionDelegate *v16; // r0
+  NSURLConnection *connection; // r5
+  NSRunLoop *v18; // r0
+
+  if ( !self->isInProgress_ )
+  {
+    self->delegate_ = (GADURLConnectionDelegate *)a4;
+    self->sourceURL_ = (NSURL *)objc_msgSend(a3, "retain");
+    self->destinationURL_ = (NSURL *)objc_msgSend(a3, "retain");
+    if ( -[GADURLConnection allowCache](self, "allowCache")
+      && (v6 = -[GADURLConnection cachedResponseForURL:](self, "cachedResponseForURL:", a3)) != 0 )
+    {
+      v7 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+      v8 = objc_msgSend(v6, "data");
+      v9 = MEMORY[0x621798](v7, "initWithData:encoding:", v8, 4);
+      v10 = MEMORY[0x621AFC](v9, "autorelease");
+      v11 = -[GADURLConnection delegate](self, "delegate");
+      v12 = objc_msgSend(v6, "destinationURL");
+      MEMORY[0x6221A8](v11, "loadDidFinish:baseURL:", v10, v12);
+    }
+    else
+    {
+      v13 = -[GADURLConnection requestForURL:](self, "requestForURL:", a3);
+      v14 = -[GADURLConnection connectionFactory](self, "connectionFactory");
+      self->connection_ = (NSURLConnection *)objc_msgSend(
+                                               v14,
+                                               "newConnectionWithRequest:delegate:startImmediately:",
+                                               v13,
+                                               self,
+                                               0);
+      if ( self->connection_ )
+      {
+        v15 = MEMORY[0x621788](&OBJC_CLASS___NSMutableData, "alloc");
+        self->receivedData_ = MEMORY[0x621790](v15, "init");
+      }
+      else
+      {
+        v16 = -[GADURLConnection delegate](self, "delegate");
+        MEMORY[0x6221AC](v16, "loadDidFail:httpStatusCode:", 0, -1);
+      }
+      connection = self->connection_;
+      v18 = MEMORY[0x62194C](&OBJC_CLASS___NSRunLoop, "currentRunLoop");
+      MEMORY[0x6219BC](connection, "scheduleInRunLoop:forMode:", v18, NSDefaultRunLoopMode);
+      MEMORY[0x6215B4](self->connection_, "start");
+      self->isInProgress_ = 1;
+    }
+  }
+}
+
+------------------------------
+
+6040. -[GADURLConnection stop]  (Address: 0x261328)
+伪c代码:
+void __cdecl -[GADURLConnection stop](GADURLConnection *self, SEL a2)
+{
+  MEMORY[0x621A58](self->sourceURL_, "autorelease");
+  self->sourceURL_ = 0;
+  MEMORY[0x621A58](self->destinationURL_, "autorelease");
+  self->destinationURL_ = 0;
+  MEMORY[0x6215B0](self->connection_, "cancel");
+  MEMORY[0x62159C](self->connection_, "release");
+  self->connection_ = 0;
+  MEMORY[0x6221B0](self->response_, "release");
+  self->response_ = 0;
+  MEMORY[0x621764](self->receivedData_, "release");
+  self->receivedData_ = 0;
+  self->isInProgress_ = 0;
+}
+
+------------------------------
+
+6041. -[GADURLConnection dealloc]  (Address: 0x2613fc)
+伪c代码:
+void __cdecl -[GADURLConnection dealloc](GADURLConnection *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  -[GADURLConnection stop](self, "stop");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADURLConnection;
+  -[GADURLConnection dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+6042. +[GADURLConnection defaultCachePath]  (Address: 0x26143c)
+伪c代码:
+id __cdecl +[GADURLConnection defaultCachePath](id a1, SEL a2)
+{
+  NSArray *v2; // r0
+  id v3; // r0
+
+  v2 = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, 1u, 1);
+  v3 = MEMORY[0x621294](v2, "objectAtIndex:", 0);
+  return objc_msgSend(v3, "stringByAppendingPathComponent:", CFSTR("AdMob"));
+}
+
+------------------------------
+
+6043. +[GADURLConnection cacheKeyForURL:]  (Address: 0x261478)
+伪c代码:
+id __cdecl +[GADURLConnection cacheKeyForURL:](id a1, SEL a2, id a3)
+{
+  NSString *v4; // r5
+  id v5; // r6
+  id v6; // r5
+  id v7; // r0
+
+  v4 = (NSString *)objc_msgSend(a3, "absoluteString");
+  v5 = +[GADNetworkUtilities parameterValueForKey:fromURL:](
+         &OBJC_CLASS___GADNetworkUtilities,
+         "parameterValueForKey:fromURL:",
+         kGADParameterAdSlotID[0],
+         a3);
+  if ( v5 )
+  {
+    v6 = objc_msgSend(a3, "host");
+    v7 = objc_msgSend(a3, "path");
+    v4 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@%@%@"), v6, v7, v5);
+  }
+  return +[GADNumberUtilities md5OfString:](&OBJC_CLASS___GADNumberUtilities, "md5OfString:", v4);
+}
+
+------------------------------
+
+6044. -[GADURLConnection connectionFactory]  (Address: 0x261548)
+伪c代码:
+id __cdecl -[GADURLConnection connectionFactory](GADURLConnection *self, SEL a2)
+{
+  return +[GADMNSURLConnectionFactory sharedFactory](&OBJC_CLASS___GADMNSURLConnectionFactory, "sharedFactory");
+}
+
+------------------------------
+
+6045. -[GADURLConnection requestForURL:]  (Address: 0x26156c)
+伪c代码:
+id __cdecl -[GADURLConnection requestForURL:](GADURLConnection *self, SEL a2, id a3)
+{
+  NSMutableURLRequest *v3; // r4
+  id v4; // r5
+
+  v3 = MEMORY[0x621A30](&OBJC_CLASS___NSMutableURLRequest, "requestWithURL:", a3);
+  v4 = +[GADNetworkUtilities userAgentString](&OBJC_CLASS___GADNetworkUtilities, "userAgentString");
+  if ( objc_msgSend(v4, "length") )
+    MEMORY[0x621758](v3, "setValue:forHTTPHeaderField:", v4, CFSTR("User-Agent"));
+  return v3;
+}
+
+------------------------------
+
+6046. -[GADURLConnection cachedResponseForURL:]  (Address: 0x2615e4)
+伪c代码:
+id __cdecl -[GADURLConnection cachedResponseForURL:](GADURLConnection *self, SEL a2, id a3)
+{
+  void *v4; // r6
+  id v5; // r0
+  id v6; // r6
+  id result; // r0
+  id v8; // r0
+  double v9; // r0
+  double v10; // d16
+  void *v11; // r6
+  id v12; // r0
+
+  v4 = (void *)memoryCache;
+  v5 = +[GADURLConnection cacheKeyForURL:](&OBJC_CLASS___GADURLConnection, "cacheKeyForURL:", a3);
+  v6 = objc_msgSend(v4, "objectForKey:", v5);
+  result = 0;
+  if ( v6 )
+  {
+    v8 = objc_msgSend(v6, "expireDate");
+    LODWORD(v9) = objc_msgSend(v8, "timeIntervalSinceNow");
+    v10 = v9;
+    result = v6;
+    if ( v10 <= 0.0 )
+    {
+      v11 = (void *)memoryCache;
+      v12 = +[GADURLConnection cacheKeyForURL:](&OBJC_CLASS___GADURLConnection, "cacheKeyForURL:", a3);
+      objc_msgSend(v11, "removeObjectForKey:", v12);
+      return 0;
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+6047. -[GADURLConnection tryToStoreResponseAndData]  (Address: 0x261698)
+伪c代码:
+char __cdecl -[GADURLConnection tryToStoreResponseAndData](GADURLConnection *self, SEL a2)
+{
+  id v3; // r0
+  id v4; // r6
+  id v5; // r2
+  char result; // r0
+  unsigned int v7; // r1
+  GADCachedURLResponse *v8; // r0
+  GADCachedURLResponse *v9; // r0
+  GADCachedURLResponse *v10; // r5
+  void *v11; // r6
+  id v12; // r0
+  void *v13; // r6
+  void *v14; // r6
+  id v15; // r0
+
+  v3 = +[GADNetworkUtilities headersFromResponse:](
+         &OBJC_CLASS___GADNetworkUtilities,
+         "headersFromResponse:",
+         self->response_);
+  v4 = +[GADNetworkUtilities expirationDateFromHeaders:](
+         &OBJC_CLASS___GADNetworkUtilities,
+         "expirationDateFromHeaders:",
+         v3);
+  v5 = objc_msgSend(v4, "timeIntervalSinceNow");
+  result = 0;
+  if ( COERCE_DOUBLE(__PAIR64__(v7, (unsigned int)v5)) >= 0.0 )
+  {
+    v8 = MEMORY[0x6221B4](&OBJC_CLASS___GADCachedURLResponse, "alloc");
+    v9 = MEMORY[0x622198](v8, "initWithResponse:data:", self->response_, self->receivedData_);
+    v10 = MEMORY[0x6221BC](v9, "autorelease");
+    -[GADCachedURLResponse setExpireDate:](v10, "setExpireDate:", v4);
+    -[GADCachedURLResponse setDestinationURL:](v10, "setDestinationURL:", self->destinationURL_);
+    v11 = (void *)memoryCache;
+    v12 = MEMORY[0x6221B8](&OBJC_CLASS___NSMutableDictionary, "class");
+    if ( (unsigned __int8)objc_msgSend(v11, "isKindOfClass:", v12) )
+    {
+      v13 = (void *)memoryCache;
+      if ( (unsigned int)objc_msgSend((id)memoryCache, "count") >= 0x1A )
+        objc_msgSend(v13, "removeAllObjects");
+    }
+    v14 = (void *)memoryCache;
+    v15 = +[GADURLConnection cacheKeyForURL:](&OBJC_CLASS___GADURLConnection, "cacheKeyForURL:", self->sourceURL_);
+    objc_msgSend(v14, "setObject:forKey:", v10, v15);
+    return 1;
+  }
+  return result;
+}
+
+------------------------------
+
+6048. -[GADURLConnection connection:willSendRequest:redirectResponse:]  (Address: 0x261848)
+伪c代码:
+id __cdecl -[GADURLConnection connection:willSendRequest:redirectResponse:](
+        GADURLConnection *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5)
+{
+  GADURLConnectionDelegate *v7; // r4
+  id v8; // r0
+  id v9; // r4
+  GADURLConnectionDelegate *v10; // r0
+  id v11; // r0
+  GADURLConnectionDelegate *v12; // r0
+
+  if ( a5 )
+  {
+    v7 = -[GADURLConnection delegate](self, "delegate", a3);
+    v8 = objc_msgSend(a4, "URL");
+    v9 = MEMORY[0x6221C0](v7, "shouldRedirectToURL:", v8);
+    if ( v9 )
+    {
+      -[GADURLConnection stop](self, "stop");
+      v10 = -[GADURLConnection delegate](self, "delegate");
+      MEMORY[0x6221AC](v10, "loadDidFail:httpStatusCode:", v9, -1);
+    }
+    MEMORY[0x621A58](self->destinationURL_, "autorelease");
+    v11 = objc_msgSend(a4, "URL");
+    self->destinationURL_ = (NSURL *)objc_msgSend(v11, "retain");
+    v12 = -[GADURLConnection delegate](self, "delegate");
+    MEMORY[0x6221C4](v12, "loadDidReceiveRedirectResponse:", a5);
+  }
+  return a4;
+}
+
+------------------------------
+
+6049. -[GADURLConnection connection:didReceiveResponse:]  (Address: 0x261930)
+伪c代码:
+void __cdecl -[GADURLConnection connection:didReceiveResponse:](GADURLConnection *self, SEL a2, id a3, id a4)
+{
+  GADURLConnectionDelegate *v6; // r0
+  id v7; // r5
+  NSString *v8; // r6
+  id v9; // r0
+  NSString *v10; // r0
+  NSString *v11; // r8
+  GADURLConnectionDelegate *v12; // r6
+  id v13; // r0
+
+  MEMORY[0x6221C8](self->response_, "autorelease", a3);
+  self->response_ = (NSURLResponse *)objc_msgSend(a4, "retain");
+  MEMORY[0x621A54](self->receivedData_, "setLength:", 0);
+  v6 = -[GADURLConnection delegate](self, "delegate");
+  if ( (unsigned __int8)MEMORY[0x6221CC](v6, "loadShouldUseCachedResponse:", self->response_) )
+  {
+    -[GADURLConnection setAllowCache:](self, "setAllowCache:", 1);
+    v7 = -[GADURLConnection cachedResponseForURL:](self, "cachedResponseForURL:", self->sourceURL_);
+    if ( v7 )
+    {
+      v8 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+      v9 = objc_msgSend(v7, "data");
+      v10 = MEMORY[0x621798](v8, "initWithData:encoding:", v9, 4);
+      v11 = MEMORY[0x621AFC](v10, "autorelease");
+      v12 = -[GADURLConnection delegate](self, "delegate");
+      v13 = objc_msgSend(v7, "destinationURL");
+      MEMORY[0x6221A8](v12, "loadDidFinish:baseURL:", v11, v13);
+      -[GADURLConnection stop](self, "stop");
+    }
+  }
+}
+
+------------------------------
+
+6050. -[GADURLConnection connection:didReceiveData:]  (Address: 0x261a98)
+伪c代码:
+void __cdecl -[GADURLConnection connection:didReceiveData:](GADURLConnection *self, SEL a2, id a3, id a4)
+{
+  MEMORY[0x621784](self->receivedData_, "appendData:", a4);
+}
+
+------------------------------
+
+6051. -[GADURLConnection connectionDidFinishLoading:]  (Address: 0x261ac0)
+伪c代码:
+void __cdecl -[GADURLConnection connectionDidFinishLoading:](GADURLConnection *self, SEL a2, id a3)
+{
+  NSString *v4; // r0
+  NSString *v5; // r0
+  NSString *v6; // r5
+  GADURLConnectionDelegate *v7; // r0
+
+  if ( -[GADURLConnection allowCache](self, "allowCache", a3) )
+    -[GADURLConnection tryToStoreResponseAndData](self, "tryToStoreResponseAndData");
+  v4 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v5 = MEMORY[0x621798](v4, "initWithData:encoding:", self->receivedData_, 4);
+  v6 = MEMORY[0x621AFC](v5, "autorelease");
+  v7 = -[GADURLConnection delegate](self, "delegate");
+  MEMORY[0x6221A8](v7, "loadDidFinish:baseURL:", v6, self->destinationURL_);
+  -[GADURLConnection stop](self, "stop");
+}
+
+------------------------------
+
+6052. -[GADURLConnection connection:didFailWithError:]  (Address: 0x261b84)
+伪c代码:
+void __cdecl -[GADURLConnection connection:didFailWithError:](GADURLConnection *self, SEL a2, id a3, id a4)
+{
+  NSURLResponse *response; // r6
+  id v7; // r0
+  id v8; // r6
+  GADURLConnectionDelegate *v9; // r0
+  GADURLConnectionDelegate *v10; // r0
+
+  response = self->response_;
+  v7 = MEMORY[0x621A60](&OBJC_CLASS___NSHTTPURLResponse, "class");
+  if ( (unsigned __int8)MEMORY[0x6221D4](response, "isKindOfClass:", v7) )
+  {
+    v8 = MEMORY[0x6221D0](self->response_, "statusCode");
+    v9 = -[GADURLConnection delegate](self, "delegate");
+    MEMORY[0x6221AC](v9, "loadDidFail:httpStatusCode:", a4, v8);
+  }
+  else
+  {
+    v10 = -[GADURLConnection delegate](self, "delegate");
+    MEMORY[0x6221AC](v10, "loadDidFail:httpStatusCode:", a4, -1);
+  }
+  -[GADURLConnection stop](self, "stop");
+}
+
+------------------------------
+
+6053. +[GADURLConnection memoryCache]  (Address: 0x261c50)
+伪c代码:
+id __cdecl +[GADURLConnection memoryCache](id a1, SEL a2)
+{
+  return (id)memoryCache;
+}
+
+------------------------------
+
+6054. +[GADURLConnection clearCache]  (Address: 0x261c60)
+伪c代码:
+void __cdecl +[GADURLConnection clearCache](id a1, SEL a2)
+{
+  objc_msgSend((id)memoryCache, "removeAllObjects");
+}
+
+------------------------------
+
+6055. -[GADURLConnection sourceURL]  (Address: 0x261c84)
+伪c代码:
+NSURL *__cdecl -[GADURLConnection sourceURL](GADURLConnection *self, SEL a2)
+{
+  return self->sourceURL_;
+}
+
+------------------------------
+
+6056. -[GADURLConnection destinationURL]  (Address: 0x261c94)
+伪c代码:
+NSURL *__cdecl -[GADURLConnection destinationURL](GADURLConnection *self, SEL a2)
+{
+  return self->destinationURL_;
+}
+
+------------------------------
+
+6057. -[GADURLConnection allowCache]  (Address: 0x261ca4)
+伪c代码:
+char __cdecl -[GADURLConnection allowCache](GADURLConnection *self, SEL a2)
+{
+  return self->allowCache_;
+}
+
+------------------------------
+
+6058. -[GADURLConnection setAllowCache:]  (Address: 0x261cb4)
+伪c代码:
+void __cdecl -[GADURLConnection setAllowCache:](GADURLConnection *self, SEL a2, char a3)
+{
+  self->allowCache_ = a3;
+}
+
+------------------------------
+
+6059. -[GADURLConnection delegate]  (Address: 0x261cc4)
+伪c代码:
+GADURLConnectionDelegate *__cdecl -[GADURLConnection delegate](GADURLConnection *self, SEL a2)
+{
+  return self->delegate_;
+}
+
+------------------------------
+
+6060. -[GADURLConnection setDelegate:]  (Address: 0x261cd4)
+伪c代码:
+void __cdecl -[GADURLConnection setDelegate:](GADURLConnection *self, SEL a2, id a3)
+{
+  self->delegate_ = (GADURLConnectionDelegate *)a3;
+}
+
+------------------------------
+
+6061. -[GADURLConnection isInProgress]  (Address: 0x261ce4)
+伪c代码:
+char __cdecl -[GADURLConnection isInProgress](GADURLConnection *self, SEL a2)
+{
+  return self->isInProgress_;
+}
+
+------------------------------
+

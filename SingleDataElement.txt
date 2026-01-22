@@ -1,0 +1,61 @@
+
+8326. __ZN4Sexy17SingleDataElementD0Ev  (Address: 0x33ed28)
+伪c代码:
+void __fastcall Sexy::SingleDataElement::~SingleDataElement(Sexy::SingleDataElement *this)
+{
+  int v1; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_545E98;
+  v1 = *((_DWORD *)this + 3);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  std::wstring::~wstring((char *)this + 8);
+  operator delete(this);
+}
+
+
+8327. __ZN4Sexy17SingleDataElementD1Ev  (Address: 0x33ee68)
+伪c代码:
+void __fastcall Sexy::SingleDataElement::~SingleDataElement(Sexy::SingleDataElement *this)
+{
+  int v1; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_545E98;
+  v1 = *((_DWORD *)this + 3);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  std::wstring::~wstring((char *)this + 8);
+}
+
+
+8328. __ZN4Sexy17SingleDataElement9DuplicateEv  (Address: 0x33efa0)
+伪c代码:
+char *__fastcall Sexy::SingleDataElement::Duplicate(Sexy::SingleDataElement *this)
+{
+  int v2; // r0
+  char *v5; // [sp+10h] [bp-98h]
+
+  v5 = (char *)operator new(0x10u);
+  *(_DWORD *)v5 = off_545E48;
+  v5[4] = *((_BYTE *)this + 4);
+  *(_DWORD *)v5 = off_545E98;
+  std::wstring::basic_string(v5 + 8, (char *)this + 8);
+  *((_DWORD *)v5 + 3) = *((_DWORD *)this + 3);
+  v2 = *((_DWORD *)this + 3);
+  if ( v2 )
+    *((_DWORD *)v5 + 3) = (*(int (__fastcall **)(int))(*(_DWORD *)v2 + 8))(v2);
+  return v5;
+}
+
+
+8330. __ZN4Sexy17SingleDataElementC1ERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x33f17c)
+伪c代码:
+void __fastcall Sexy::SingleDataElement::SingleDataElement(int a1, int a2)
+{
+  *(_BYTE *)(a1 + 4) = 0;
+  *(_DWORD *)a1 = off_545E98;
+  std::wstring::basic_string(a1 + 8, a2);
+  *(_BYTE *)(a1 + 4) = 0;
+  *(_DWORD *)(a1 + 12) = 0;
+}
+

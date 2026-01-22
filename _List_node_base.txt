@@ -1,0 +1,144 @@
+
+7876. __ZNSt4listIN4Sexy15ActiveFontLayerESaIS1_EEC1ISt20_List_const_iteratorIS1_EEET_S7_RKS2_  (Address: 0x3251d0)
+伪c代码:
+void __fastcall std::list<Sexy::ActiveFontLayer>::list<std::_List_const_iterator<Sexy::ActiveFontLayer>>(
+        _List_node_base *a1,
+        _DWORD *a2,
+        _DWORD *a3)
+{
+  std::_List_node_base *node; // r0
+  _DWORD *v6; // [sp+Ch] [bp-9Ch]
+
+  v6 = a2;
+  a1->_M_next = 0;
+  a1->_M_prev = 0;
+  a1->_M_next = a1;
+  for ( a1->_M_prev = a1; v6 != a3; v6 = (_DWORD *)*v6 )
+  {
+    node = (std::_List_node_base *)std::list<Sexy::ActiveFontLayer>::_M_create_node(
+                                     (int)a1,
+                                     (const Sexy::ActiveFontLayer *)(v6 + 2));
+    std::_List_node_base::hook(node, a1);
+  }
+}
+
+
+7879. __ZNSt4listIN4Sexy15ActiveFontLayerESaIS1_EE6insertISt20_List_const_iteratorIS1_EEEvSt14_List_iteratorIS1_ET_S9_  (Address: 0x32564c)
+伪c代码:
+void __fastcall std::list<Sexy::ActiveFontLayer>::insert<std::_List_const_iterator<Sexy::ActiveFontLayer>>(
+        int a1,
+        std::_List_node_base *a2,
+        _DWORD *a3,
+        _DWORD *a4)
+{
+  _List_node_base *M_next; // r4
+  _List_node_base *v5; // r5
+  _List_node_base *v6; // r0
+  _List_node_base v8; // [sp+10h] [bp-A0h] BYREF
+  _List_node_base *v9; // [sp+18h] [bp-98h]
+  std::_List_node_base *v10; // [sp+1Ch] [bp-94h]
+
+  std::list<Sexy::ActiveFontLayer>::list<std::_List_const_iterator<Sexy::ActiveFontLayer>>(&v8, a3, a4);
+  v9 = &v8;
+  v10 = (std::_List_node_base *)&v8;
+  if ( v8._M_next == &v8 )
+  {
+    M_next = v8._M_next;
+  }
+  else
+  {
+    std::_List_node_base::transfer(a2, (std::_List_node_base *)v8._M_next, v10);
+    M_next = v9->_M_next;
+  }
+  while ( v10 != (std::_List_node_base *)M_next )
+  {
+    v5 = M_next->_M_next;
+    ((void (__fastcall *)(_List_node_base *))M_next[1]._M_next->_M_next)(&M_next[1]);
+    v6 = M_next;
+    M_next = v5;
+    operator delete(v6);
+  }
+}
+
+
+7880. __ZNSt4listIN4Sexy15ActiveFontLayerESaIS1_EEaSERKS3_  (Address: 0x325864)
+伪c代码:
+void __fastcall __spoils<R1,R2,R3,R12> std::list<Sexy::ActiveFontLayer>::operator=(int a1, std::_List_node_base *a2)
+{
+  std::_List_node_base *v2; // r5
+  std::_List_node_base *v3; // r4
+  bool v4; // zf
+  bool v5; // zf
+  std::_List_node_base *v6; // r8
+  std::_List_node_base *v7; // r0
+  std::_List_node_base *v9; // [sp+4h] [bp-94h]
+
+  if ( v9 != a2 )
+  {
+    v2 = *(std::_List_node_base **)v9;
+    v3 = *(std::_List_node_base **)a2;
+    v4 = *(_DWORD *)v9 == (_DWORD)v9;
+    if ( *(std::_List_node_base **)v9 != v9 )
+      v4 = v3 == a2;
+    if ( !v4 )
+    {
+      do
+      {
+        Sexy::ActiveFontLayer::operator=((int)v2 + 8, (int)v3 + 8);
+        v2 = *(std::_List_node_base **)v2;
+        v3 = *(std::_List_node_base **)v3;
+        v5 = v2 == v9;
+        if ( v2 != v9 )
+          v5 = v3 == a2;
+      }
+      while ( !v5 );
+    }
+    if ( v3 == a2 )
+    {
+      while ( v2 != v9 )
+      {
+        v6 = *(std::_List_node_base **)v2;
+        std::_List_node_base::unhook(v2);
+        (**((void (__fastcall ***)(int))v2 + 2))((int)v2 + 8);
+        v7 = v2;
+        v2 = v6;
+        operator delete(v7);
+      }
+    }
+    else
+    {
+      std::list<Sexy::ActiveFontLayer>::insert<std::_List_const_iterator<Sexy::ActiveFontLayer>>((int)v9, v9, v3, a2);
+    }
+  }
+}
+
+
+11556. __ZNSt15_List_node_base4hookEPS_  (Address: 0x4853e4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::_List_node_base::hook(std::_List_node_base *this, _List_node_base *a2)
+{
+  return __imp___ZNSt15_List_node_base4hookEPS_(this, (std::_List_node_base *)a2);
+}
+
+
+11557. __ZNSt15_List_node_base6unhookEv  (Address: 0x4853f4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::_List_node_base::unhook(std::_List_node_base *this)
+{
+  return __imp___ZNSt15_List_node_base6unhookEv(this);
+}
+
+
+11558. __ZNSt15_List_node_base8transferEPS_S0_  (Address: 0x485404)
+伪c代码:
+// attributes: thunk
+int __fastcall std::_List_node_base::transfer(
+        std::_List_node_base *this,
+        std::_List_node_base *a2,
+        std::_List_node_base *a3)
+{
+  return __imp___ZNSt15_List_node_base8transferEPS_S0_(this, a2, a3);
+}
+

@@ -1,0 +1,330 @@
+8118. -[DMGCatButton setButtonPressed:]  (Address: 0x336f3c)
+伪c代码:
+void __cdecl -[DMGCatButton setButtonPressed:](DMGCatButton *self, SEL a2, char a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGCatButton_m_bButPressed) = a3;
+}
+
+------------------------------
+
+8119. -[DMGCatButton myTitleLabel]  (Address: 0x336f4c)
+伪c代码:
+UILabel *__cdecl -[DMGCatButton myTitleLabel](DMGCatButton *self, SEL a2)
+{
+  return *(UILabel **)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myTitleLabel);
+}
+
+------------------------------
+
+8120. -[DMGCatButton m_iBadges]  (Address: 0x336f5c)
+伪c代码:
+int __cdecl -[DMGCatButton m_iBadges](DMGCatButton *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_m_iBadges);
+}
+
+------------------------------
+
+8121. -[DMGCatButton setM_iBadges:]  (Address: 0x336f6c)
+伪c代码:
+void __cdecl -[DMGCatButton setM_iBadges:](DMGCatButton *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_m_iBadges) = (Class)a3;
+}
+
+------------------------------
+
+8122. -[DMGCatButton myImgView]  (Address: 0x336f7c)
+伪c代码:
+UIImageView *__cdecl -[DMGCatButton myImgView](DMGCatButton *self, SEL a2)
+{
+  return *(UIImageView **)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myImgView);
+}
+
+------------------------------
+
+8123. -[DMGCatButton m_Title]  (Address: 0x336f8c)
+伪c代码:
+NSString *__cdecl -[DMGCatButton m_Title](DMGCatButton *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_m_Title);
+}
+
+------------------------------
+
+8124. -[DMGCatButton m_SelImg]  (Address: 0x336f9c)
+伪c代码:
+UIImage *__cdecl -[DMGCatButton m_SelImg](DMGCatButton *self, SEL a2)
+{
+  return *(UIImage **)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_m_SelImg);
+}
+
+------------------------------
+
+8125. -[DMGCatButton m_RegImg]  (Address: 0x336fac)
+伪c代码:
+UIImage *__cdecl -[DMGCatButton m_RegImg](DMGCatButton *self, SEL a2)
+{
+  return *(UIImage **)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_m_RegImg);
+}
+
+------------------------------
+
+8126. -[DMGCatButton m_bButPressed]  (Address: 0x336fbc)
+伪c代码:
+char __cdecl -[DMGCatButton m_bButPressed](DMGCatButton *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGCatButton_m_bButPressed);
+}
+
+------------------------------
+
+8127. -[DMGCatButton setM_bButPressed:]  (Address: 0x336fcc)
+伪c代码:
+void __cdecl -[DMGCatButton setM_bButPressed:](DMGCatButton *self, SEL a2, char a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGCatButton_m_bButPressed) = a3;
+}
+
+------------------------------
+
+8128. -[DMGCatButton dealloc]  (Address: 0x336fdc)
+伪c代码:
+void __cdecl -[DMGCatButton dealloc](DMGCatButton *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_m_SelImg), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_m_RegImg), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myImgView), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_m_Title), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myTitleLabel), "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___DMGCatButton;
+  -[DMGCatButton dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+8129. -[DMGCatButton setM_RegImg:]  (Address: 0x33706c)
+伪c代码:
+void __cdecl -[DMGCatButton setM_RegImg:](DMGCatButton *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___DMGCatButton_m_RegImg, a3, 0, 0);
+}
+
+------------------------------
+
+8130. -[DMGCatButton setM_SelImg:]  (Address: 0x337094)
+伪c代码:
+void __cdecl -[DMGCatButton setM_SelImg:](DMGCatButton *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___DMGCatButton_m_SelImg, a3, 0, 0);
+}
+
+------------------------------
+
+8131. -[DMGCatButton setM_Title:]  (Address: 0x3370bc)
+伪c代码:
+void __cdecl -[DMGCatButton setM_Title:](DMGCatButton *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___DMGCatButton_m_Title, a3, 0, 0);
+}
+
+------------------------------
+
+8132. -[DMGCatButton setMyImgView:]  (Address: 0x3370e4)
+伪c代码:
+void __cdecl -[DMGCatButton setMyImgView:](DMGCatButton *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___DMGCatButton_myImgView, a3, 0, 0);
+}
+
+------------------------------
+
+8133. -[DMGCatButton setMyTitleLabel:]  (Address: 0x33710c)
+伪c代码:
+void __cdecl -[DMGCatButton setMyTitleLabel:](DMGCatButton *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___DMGCatButton_myTitleLabel, a3, 0, 0);
+}
+
+------------------------------
+
+8134. -[DMGCatButton initWithTitle:displayStr:depressed:]  (Address: 0x337134)
+伪c代码:
+DMGCatButton *__cdecl -[DMGCatButton initWithTitle:displayStr:depressed:](
+        DMGCatButton *self,
+        SEL a2,
+        id a3,
+        id a4,
+        char a5)
+{
+  DMGCatButton *v7; // r0
+  DMGCatButton *v8; // r4
+  int v9; // r5
+  UIImageView *v10; // r0
+  int v11; // r6
+  UILabel *v12; // r0
+  UIColor *v13; // r0
+  UIColor *v14; // r0
+  UIFont *v15; // r0
+  objc_super v17; // [sp+18h] [bp-20h] BYREF
+
+  v17.receiver = self;
+  v17.super_class = (Class)&OBJC_CLASS___DMGCatButton;
+  v7 = MEMORY[0x622388](&v17, "init");
+  v8 = v7;
+  if ( v7 )
+  {
+    -[DMGCatButton setM_Title:](v7, "setM_Title:", a3);
+    -[DMGCatButton setM_bButPressed:](v8, "setM_bButPressed:", a5);
+    v9 = OBJC_IVAR___DMGCatButton_myImgView;
+    v10 = MEMORY[0x621C90](&OBJC_CLASS___UIImageView, "alloc");
+    *(Class *)((char *)&v8->super.isa + v9) = (Class)MEMORY[0x621C98](
+                                                       v10,
+                                                       "initWithFrame:",
+                                                       0,
+                                                       0,
+                                                       DMG_BUTTON_WIDTH,
+                                                       DMG_BUTTON_HEIGHT,
+                                                       0,
+                                                       0,
+                                                       DMG_BUTTON_WIDTH,
+                                                       DMG_BUTTON_HEIGHT);
+    v11 = OBJC_IVAR___DMGCatButton_myTitleLabel;
+    v12 = MEMORY[0x62238C](&OBJC_CLASS___UILabel, "alloc");
+    *(Class *)((char *)&v8->super.isa + v11) = (Class)MEMORY[0x622394](v12, "init");
+    objc_msgSend(*(id *)((char *)&v8->super.isa + OBJC_IVAR___DMGCatButton_myTitleLabel), "setText:", a4);
+    v13 = MEMORY[0x621688](&OBJC_CLASS___UIColor, "clearColor");
+    objc_msgSend(*(id *)((char *)&v8->super.isa + OBJC_IVAR___DMGCatButton_myTitleLabel), "setBackgroundColor:", v13);
+    v14 = MEMORY[0x621698](&OBJC_CLASS___UIColor, "whiteColor");
+    objc_msgSend(*(id *)((char *)&v8->super.isa + OBJC_IVAR___DMGCatButton_myTitleLabel), "setTextColor:", v14);
+    objc_msgSend(*(id *)((char *)&v8->super.isa + OBJC_IVAR___DMGCatButton_myTitleLabel), "setTextAlignment:", 1);
+    v15 = MEMORY[0x622390](&OBJC_CLASS___UIFont, "systemFontOfSize:", 1093664768);
+    objc_msgSend(*(id *)((char *)&v8->super.isa + OBJC_IVAR___DMGCatButton_myTitleLabel), "setFont:", v15);
+    objc_msgSend(*(id *)((char *)&v8->super.isa + OBJC_IVAR___DMGCatButton_myTitleLabel), "setLineBreakMode:", 4);
+    objc_msgSend(*(id *)((char *)&v8->super.isa + OBJC_IVAR___DMGCatButton_myTitleLabel), "setNumberOfLines:", 2);
+  }
+  return v8;
+}
+
+------------------------------
+
+8135. -[DMGCatButton renderAtPoint:parent:]  (Address: 0x337304)
+伪c代码:
+void __cdecl -[DMGCatButton renderAtPoint:parent:](DMGCatButton *self, SEL a2, CGPoint a3, id a4)
+{
+  float32x2_t v4; // d5
+  float32x2_t v5; // d7
+  float32x2_t v6; // d8
+  float y; // s24
+  float x; // s22
+  const char *v10; // r0
+  float v11; // s12
+  float v12; // s20
+  const char *v13; // r0
+  float32x2_t v14; // d6
+  double v15; // d7
+  float v16; // s16
+  const char *v17; // r0
+  __int32 v18; // r10
+  const char *v19; // r0
+  void *v20; // lr
+  float32x2_t v21; // d7
+  void *v22; // lr
+  __int32 v23; // [sp+8h] [bp-78h] BYREF
+  __int32 v24; // [sp+Ch] [bp-74h]
+  float v25; // [sp+10h] [bp-70h]
+  unsigned __int32 v26; // [sp+14h] [bp-6Ch]
+  float v27; // [sp+18h] [bp-68h]
+  int v28; // [sp+1Ch] [bp-64h]
+  float v29; // [sp+20h] [bp-60h]
+  float v30; // [sp+24h] [bp-5Ch]
+  float32_t v31; // [sp+28h] [bp-58h]
+  float v32; // [sp+2Ch] [bp-54h]
+  float v33; // [sp+30h] [bp-50h]
+  float v34; // [sp+34h] [bp-4Ch]
+  __int32 v35; // [sp+38h] [bp-48h]
+  __int32 v36; // [sp+3Ch] [bp-44h]
+
+  y = a3.y;
+  x = a3.x;
+  if ( -[DMGCatButton m_bButPressed](self, "m_bButPressed", a3.x, a3.y) )
+    objc_msgSend(
+      *(id *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myImgView),
+      "setImage:",
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_m_SelImg));
+  else
+    objc_msgSend(
+      *(id *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myImgView),
+      "setImage:",
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_m_RegImg));
+  if ( objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myImgView), "image") )
+  {
+    v6.f32[0] = DMG_BUTTON_WIDTH;
+    v10 = (const char *)objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myImgView), "image");
+    objc_msgSend_stret(&v23, v10, "size");
+    v4.i32[0] = v23;
+    v11 = vsub_f32(v6, v4).f32[0];
+    v6.i32[0] = DMG_BUTTON_HEIGHT;
+    v12 = x + v11 * 0.5;
+    v13 = (const char *)objc_msgSend(
+                          *(id *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myImgView),
+                          "image",
+                          v23);
+    objc_msgSend_stret(&v23, v13, "size");
+    v4.i32[0] = v24;
+    v14 = COERCE_FLOAT32X2_T(2.0);
+    v15 = y + vsub_f32(v6, v4).f32[0] * 0.5 + 2.0;
+    v17 = (const char *)objc_msgSend(
+                          *(id *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myImgView),
+                          "image",
+                          v23);
+    objc_msgSend_stret(&v23, v17, "size");
+    v18 = v23;
+    v19 = (const char *)objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myImgView), "image");
+    objc_msgSend_stret(&v23, v19, "size");
+    v35 = v18;
+    v20 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myImgView);
+    v36 = v24;
+    v16 = v15;
+    v34 = v16;
+    v33 = v12;
+    objc_msgSend(v20, "setFrame:", v12, v16, v18, v24);
+  }
+  else
+  {
+    v4.i32[0] = 2.0;
+    v5.f32[0] = DMG_BUTTON_WIDTH;
+    v14 = vsub_f32(v5, v4);
+    v31 = v14.f32[0];
+    v5.i32[0] = DMG_BUTTON_HEIGHT;
+    v15 = COERCE_DOUBLE(vsub_f32(v5, v4));
+    v32 = *(float *)&v15;
+    v30 = y;
+    v29 = x;
+    objc_msgSend(
+      *(id *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myImgView),
+      "setFrame:",
+      x,
+      y,
+      v14.i32[0],
+      LODWORD(v15));
+  }
+  objc_msgSend(a4, "addSubview:", *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myImgView));
+  v14.i32[0] = 24.0;
+  LODWORD(v15) = DMG_BUTTON_HEIGHT;
+  v21 = vsub_f32(*(float32x2_t *)&v15, v14);
+  v14.i32[0] = 1.0;
+  v22 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myTitleLabel);
+  v28 = 1104150528;
+  v27 = DMG_BUTTON_WIDTH;
+  v25 = x;
+  v26 = vsub_f32(v21, v14).u32[0];
+  objc_msgSend(v22, "setFrame:", x, v26, DMG_BUTTON_WIDTH, 1104150528);
+  objc_msgSend(a4, "addSubview:", *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGCatButton_myTitleLabel));
+}
+
+------------------------------
+

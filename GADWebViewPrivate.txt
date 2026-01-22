@@ -1,0 +1,291 @@
+5954. -[GADWebViewPrivate setURL:forView:]  (Address: 0x25e8cc)
+伪c代码:
+void __cdecl -[GADWebViewPrivate setURL:forView:](GADWebViewPrivate *self, SEL a2, id a3, id a4)
+{
+  NSURL *url; // r2
+  NSURL *v8; // r0
+  id v9; // r0
+
+  url = self->url_;
+  v8 = 0;
+  if ( url )
+  {
+    +[GADAdURLStash remove:](&OBJC_CLASS___GADAdURLStash, "remove:");
+    v8 = self->url_;
+  }
+  MEMORY[0x621A58](v8, "autorelease");
+  self->url_ = (NSURL *)objc_msgSend(a3, "retain");
+  v9 = objc_msgSend(a4, "retain");
+  objc_msgSend(v9, "autorelease");
+  +[GADAdURLStash add:forView:](&OBJC_CLASS___GADAdURLStash, "add:forView:", a3, a4);
+}
+
+------------------------------
+
+5955. -[GADWebViewPrivate init]  (Address: 0x25e970)
+伪c代码:
+GADWebViewPrivate *__cdecl -[GADWebViewPrivate init](GADWebViewPrivate *self, SEL a2)
+{
+  GADWebViewPrivate *v2; // r4
+  GADImpressionTicketGestureRecognizer *v3; // r0
+  GADUIWebViewGestureDelgate *v4; // r0
+  objc_super v6; // [sp+0h] [bp-18h] BYREF
+
+  v6.receiver = self;
+  v6.super_class = (Class)&OBJC_CLASS___GADWebViewPrivate;
+  v2 = -[GADWebViewPrivate init](&v6, "init");
+  if ( v2 )
+  {
+    if ( NSClassFromString(&cfstr_Uigesturerecog.isa) )
+    {
+      v3 = MEMORY[0x6220F0](&OBJC_CLASS___GADImpressionTicketGestureRecognizer, "alloc");
+      v2->gesture_ = -[GADImpressionTicketGestureRecognizer init](v3, "init");
+      if ( (unsigned __int8)MEMORY[0x622100](v2->gesture_, "respondsToSelector:", "locationInView:") )
+      {
+        v4 = MEMORY[0x6220F4](&OBJC_CLASS___GADUIWebViewGestureDelgate, "alloc");
+        v2->gestureDelegate_ = MEMORY[0x6220F8](v4, "init");
+      }
+      else
+      {
+        MEMORY[0x6220FC](v2->gesture_, "release");
+        v2->gesture_ = 0;
+      }
+    }
+    MEMORY[0x622104](v2->gesture_, "setDelegate:", v2->gestureDelegate_);
+    -[GADWebViewPrivate setShowDebug:](v2, "setShowDebug:", 1);
+  }
+  return v2;
+}
+
+------------------------------
+
+5956. -[GADWebViewPrivate dealloc]  (Address: 0x25ea9c)
+伪c代码:
+void __cdecl -[GADWebViewPrivate dealloc](GADWebViewPrivate *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  +[GADAdURLStash remove:](&OBJC_CLASS___GADAdURLStash, "remove:", self->url_);
+  MEMORY[0x621A50](self->url_, "release");
+  MEMORY[0x62172C](self->savedSuperview_, "release");
+  MEMORY[0x622108](self->savedDelegate_, "release");
+  MEMORY[0x621264](self->adDebugDialog_, "release");
+  MEMORY[0x6220FC](self->gesture_, "release");
+  MEMORY[0x62210C](self->gestureDelegate_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADWebViewPrivate;
+  -[GADWebViewPrivate dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5957. -[GADWebViewPrivate touched]  (Address: 0x25eb70)
+伪c代码:
+char __cdecl -[GADWebViewPrivate touched](GADWebViewPrivate *self, SEL a2)
+{
+  return self->touched_;
+}
+
+------------------------------
+
+5958. -[GADWebViewPrivate setTouched:]  (Address: 0x25eb80)
+伪c代码:
+void __cdecl -[GADWebViewPrivate setTouched:](GADWebViewPrivate *self, SEL a2, char a3)
+{
+  self->touched_ = a3;
+}
+
+------------------------------
+
+5959. -[GADWebViewPrivate orientation]  (Address: 0x25eb90)
+伪c代码:
+int __cdecl -[GADWebViewPrivate orientation](GADWebViewPrivate *self, SEL a2)
+{
+  return self->orientation_;
+}
+
+------------------------------
+
+5960. -[GADWebViewPrivate setOrientation:]  (Address: 0x25eba0)
+伪c代码:
+void __cdecl -[GADWebViewPrivate setOrientation:](GADWebViewPrivate *self, SEL a2, int a3)
+{
+  self->orientation_ = a3;
+}
+
+------------------------------
+
+5961. -[GADWebViewPrivate gestureDelegate]  (Address: 0x25ebb0)
+伪c代码:
+GADUIWebViewGestureDelgate *__cdecl -[GADWebViewPrivate gestureDelegate](GADWebViewPrivate *self, SEL a2)
+{
+  return self->gestureDelegate_;
+}
+
+------------------------------
+
+5962. -[GADWebViewPrivate setGestureDelegate:]  (Address: 0x25ebc0)
+伪c代码:
+void __cdecl -[GADWebViewPrivate setGestureDelegate:](GADWebViewPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 40, a3, 0, 0);
+}
+
+------------------------------
+
+5963. -[GADWebViewPrivate gesture]  (Address: 0x25ebe4)
+伪c代码:
+GADImpressionTicketGestureRecognizer *__cdecl -[GADWebViewPrivate gesture](GADWebViewPrivate *self, SEL a2)
+{
+  return self->gesture_;
+}
+
+------------------------------
+
+5964. -[GADWebViewPrivate setGesture:]  (Address: 0x25ebf4)
+伪c代码:
+void __cdecl -[GADWebViewPrivate setGesture:](GADWebViewPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 44, a3, 0, 0);
+}
+
+------------------------------
+
+5965. -[GADWebViewPrivate adDebugDialog]  (Address: 0x25ec18)
+伪c代码:
+NSString *__cdecl -[GADWebViewPrivate adDebugDialog](GADWebViewPrivate *self, SEL a2)
+{
+  return (NSString *)objc_getProperty(self, a2, 48, 0);
+}
+
+------------------------------
+
+5966. -[GADWebViewPrivate setAdDebugDialog:]  (Address: 0x25ec30)
+伪c代码:
+void __cdecl -[GADWebViewPrivate setAdDebugDialog:](GADWebViewPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 48, a3, 0, 1);
+}
+
+------------------------------
+
+5967. -[GADWebViewPrivate showDebug]  (Address: 0x25ec54)
+伪c代码:
+char __cdecl -[GADWebViewPrivate showDebug](GADWebViewPrivate *self, SEL a2)
+{
+  return self->showDebug_;
+}
+
+------------------------------
+
+5968. -[GADWebViewPrivate setShowDebug:]  (Address: 0x25ec64)
+伪c代码:
+void __cdecl -[GADWebViewPrivate setShowDebug:](GADWebViewPrivate *self, SEL a2, char a3)
+{
+  self->showDebug_ = a3;
+}
+
+------------------------------
+
+5969. -[GADWebViewPrivate savedState]  (Address: 0x25ec74)
+伪c代码:
+char __cdecl -[GADWebViewPrivate savedState](GADWebViewPrivate *self, SEL a2)
+{
+  return self->savedState_;
+}
+
+------------------------------
+
+5970. -[GADWebViewPrivate setSavedState:]  (Address: 0x25ec84)
+伪c代码:
+void __cdecl -[GADWebViewPrivate setSavedState:](GADWebViewPrivate *self, SEL a2, char a3)
+{
+  self->savedState_ = a3;
+}
+
+------------------------------
+
+5971. -[GADWebViewPrivate savedFrame]  (Address: 0x25ec94)
+伪c代码:
+CGRect *__cdecl -[GADWebViewPrivate savedFrame](CGRect *__return_ptr retstr, GADWebViewPrivate *self, SEL a3)
+{
+  CGFloat x; // r9
+  CGRect *p_savedFrame; // r1
+  CGFloat y; // r2
+  CGFloat width; // r3
+  CGFloat height; // r1
+
+  x = self->savedFrame_.origin.x;
+  p_savedFrame = &self->savedFrame_;
+  y = p_savedFrame->origin.y;
+  width = p_savedFrame->size.width;
+  height = p_savedFrame->size.height;
+  retstr->origin.x = x;
+  retstr->origin.y = y;
+  retstr->size.width = width;
+  retstr->size.height = height;
+  return retstr;
+}
+
+------------------------------
+
+5972. -[GADWebViewPrivate setSavedFrame:]  (Address: 0x25ecb8)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[GADWebViewPrivate setSavedFrame:](GADWebViewPrivate *self, SEL a2, CGRect a3)
+{
+  CGRect *p_savedFrame; // r0
+
+  self->savedFrame_.origin.x = a3.origin.x;
+  p_savedFrame = &self->savedFrame_;
+  p_savedFrame->origin.y = a3.origin.y;
+  p_savedFrame->size = a3.size;
+}
+
+------------------------------
+
+5973. -[GADWebViewPrivate savedSuperview]  (Address: 0x25ecd4)
+伪c代码:
+UIView *__cdecl -[GADWebViewPrivate savedSuperview](GADWebViewPrivate *self, SEL a2)
+{
+  return self->savedSuperview_;
+}
+
+------------------------------
+
+5974. -[GADWebViewPrivate setSavedSuperview:]  (Address: 0x25ece4)
+伪c代码:
+void __cdecl -[GADWebViewPrivate setSavedSuperview:](GADWebViewPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 32, a3, 0, 0);
+}
+
+------------------------------
+
+5975. -[GADWebViewPrivate savedDelegate]  (Address: 0x25ed08)
+伪c代码:
+UIWebViewDelegate *__cdecl -[GADWebViewPrivate savedDelegate](GADWebViewPrivate *self, SEL a2)
+{
+  return self->savedDelegate_;
+}
+
+------------------------------
+
+5976. -[GADWebViewPrivate setSavedDelegate:]  (Address: 0x25ed18)
+伪c代码:
+void __cdecl -[GADWebViewPrivate setSavedDelegate:](GADWebViewPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 36, a3, 0, 0);
+}
+
+------------------------------
+
+5977. -[GADWebViewPrivate url]  (Address: 0x25ed3c)
+伪c代码:
+NSURL *__cdecl -[GADWebViewPrivate url](GADWebViewPrivate *self, SEL a2)
+{
+  return self->url_;
+}
+
+------------------------------
+

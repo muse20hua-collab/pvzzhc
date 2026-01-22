@@ -1,0 +1,778 @@
+5182. -[GADRequestPrivate registerAdNetworkExtras:]  (Address: 0x247814)
+伪c代码:
+void __cdecl -[GADRequestPrivate registerAdNetworkExtras:](GADRequestPrivate *self, SEL a2, id a3)
+{
+  NSString *v4; // r0
+  NSString *v5; // r0
+  NSMutableDictionary *v6; // r5
+  objc_class *v7; // r0
+  NSString *v8; // r0
+
+  if ( a3 )
+  {
+    v6 = -[GADRequestPrivate networkExtrasMap](self, "networkExtrasMap");
+    v7 = (objc_class *)objc_msgSend(a3, "class");
+    v8 = NSStringFromClass(v7);
+    MEMORY[0x621990](v6, "setValue:forKey:", a3, v8);
+  }
+  else
+  {
+    v4 = NSStringFromSelector(a2);
+    v5 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Must specify extras for %@."), v4);
+    +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v5);
+  }
+}
+
+------------------------------
+
+5183. -[GADRequestPrivate adNetworkExtrasFor:]  (Address: 0x2478b0)
+伪c代码:
+id __cdecl -[GADRequestPrivate adNetworkExtrasFor:](GADRequestPrivate *self, SEL a2, Class a3)
+{
+  NSMutableDictionary *v4; // r5
+  NSString *v5; // r0
+
+  v4 = -[GADRequestPrivate networkExtrasMap](self, "networkExtrasMap");
+  v5 = NSStringFromClass(a3);
+  return MEMORY[0x621B40](v4, "valueForKey:", v5);
+}
+
+------------------------------
+
+5184. -[GADRequestPrivate removeAdNetworkExtrasFor:]  (Address: 0x2478e4)
+伪c代码:
+void __cdecl -[GADRequestPrivate removeAdNetworkExtrasFor:](GADRequestPrivate *self, SEL a2, Class a3)
+{
+  NSMutableDictionary *v4; // r5
+  NSString *v5; // r0
+
+  v4 = -[GADRequestPrivate networkExtrasMap](self, "networkExtrasMap");
+  v5 = NSStringFromClass(a3);
+  MEMORY[0x621804](v4, "removeObjectForKey:", v5);
+}
+
+------------------------------
+
+5185. -[GADRequestPrivate setAdditionalParameters:]  (Address: 0x247918)
+伪c代码:
+void __cdecl -[GADRequestPrivate setAdditionalParameters:](GADRequestPrivate *self, SEL a2, id a3)
+{
+  GADAdMobExtras *v5; // r0
+  GADAdMobExtras *v6; // r0
+  GADAdMobExtras *v7; // r6
+
+  v5 = MEMORY[0x621B44](&OBJC_CLASS___GADAdMobExtras, "alloc");
+  v6 = MEMORY[0x621B48](v5, "init");
+  v7 = MEMORY[0x621B4C](v6, "autorelease");
+  -[GADAdMobExtras setAdditionalParameters:](v7, "setAdditionalParameters:", a3);
+  -[GADRequestPrivate registerAdNetworkExtras:](self, "registerAdNetworkExtras:", v7);
+}
+
+------------------------------
+
+5186. -[GADRequestPrivate additionalParameters]  (Address: 0x247988)
+伪c代码:
+id __cdecl -[GADRequestPrivate additionalParameters](GADRequestPrivate *self, SEL a2)
+{
+  id v3; // r0
+  id v4; // r0
+
+  v3 = MEMORY[0x621B50](&OBJC_CLASS___GADAdMobExtras, "class");
+  v4 = -[GADRequestPrivate adNetworkExtrasFor:](self, "adNetworkExtrasFor:", v3);
+  return objc_msgSend(v4, "additionalParameters");
+}
+
+------------------------------
+
+5187. -[GADRequestPrivate genderString]  (Address: 0x2479d0)
+伪c代码:
+id __cdecl -[GADRequestPrivate genderString](GADRequestPrivate *self, SEL a2)
+{
+  int gender; // r1
+  id result; // r0
+
+  gender = self->gender_;
+  if ( gender == 2 )
+    return CFSTR("2");
+  result = 0;
+  if ( gender == 1 )
+    return CFSTR("1");
+  return result;
+}
+
+------------------------------
+
+5188. -[GADRequestPrivate setBirthdayWithMonth:day:year:]  (Address: 0x247a04)
+伪c代码:
+void __cdecl -[GADRequestPrivate setBirthdayWithMonth:day:year:](
+        GADRequestPrivate *self,
+        SEL a2,
+        int a3,
+        int a4,
+        int a5)
+{
+  NSDateComponents *v8; // r0
+  NSDateComponents *v9; // r5
+  NSCalendar *v10; // r0
+  NSCalendar *v11; // r4
+  NSDate *v12; // r0
+
+  v8 = MEMORY[0x621B54](&OBJC_CLASS___NSDateComponents, "alloc");
+  v9 = MEMORY[0x621B5C](v8, "init");
+  MEMORY[0x621B64](v9, "setMonth:", a3);
+  MEMORY[0x621B68](v9, "setDay:", a4);
+  MEMORY[0x621B6C](v9, "setYear:", a5);
+  v10 = MEMORY[0x621B58](&OBJC_CLASS___NSCalendar, "alloc");
+  v11 = MEMORY[0x621B60](v10, "initWithCalendarIdentifier:", NSGregorianCalendar);
+  v12 = MEMORY[0x621B70](v11, "dateFromComponents:", v9);
+  -[GADRequestPrivate setBirthday:](self, "setBirthday:", v12);
+  MEMORY[0x621B74](v11, "release");
+  MEMORY[0x621B78](v9, "release");
+}
+
+------------------------------
+
+5189. -[GADRequestPrivate birthdayString]  (Address: 0x247afc)
+伪c代码:
+id __cdecl -[GADRequestPrivate birthdayString](GADRequestPrivate *self, SEL a2)
+{
+  NSDateFormatter *v3; // r0
+  NSDateFormatter *v4; // r5
+  id v5; // r0
+  NSString *v6; // r4
+
+  v3 = MEMORY[0x621400](&OBJC_CLASS___NSDateFormatter, "alloc");
+  v4 = MEMORY[0x62140C](v3, "init");
+  MEMORY[0x621420](v4, "setDateFormat:", CFSTR("yyyyMMdd"));
+  v5 = -[GADRequestPrivate birthday](self, "birthday");
+  v6 = MEMORY[0x621880](v4, "stringFromDate:", v5);
+  MEMORY[0x621888](v4, "release");
+  return v6;
+}
+
+------------------------------
+
+5190. -[GADRequestPrivate setLocationWithLatitude:longitude:accuracy:]  (Address: 0x247b8c)
+伪c代码:
+void __cdecl -[GADRequestPrivate setLocationWithLatitude:longitude:accuracy:](
+        GADRequestPrivate *self,
+        SEL a2,
+        float a3,
+        float a4,
+        float a5)
+{
+  GADLocation *v8; // r0
+  GADLocation *v9; // r5
+
+  v8 = MEMORY[0x621B7C](&OBJC_CLASS___GADLocation, "alloc");
+  v9 = -[GADLocation initWithLatitude:longitude:accuracy:](v8, "initWithLatitude:longitude:accuracy:", a3, a4, a5);
+  -[GADRequestPrivate setLocation:](self, "setLocation:", v9);
+  MEMORY[0x621B80](v9, "release");
+}
+
+------------------------------
+
+5191. -[GADRequestPrivate setLocationWithDescription:]  (Address: 0x247c00)
+伪c代码:
+void __cdecl -[GADRequestPrivate setLocationWithDescription:](GADRequestPrivate *self, SEL a2, id a3)
+{
+  GADLocation *v5; // r0
+  GADLocation *v6; // r5
+
+  v5 = MEMORY[0x621B7C](&OBJC_CLASS___GADLocation, "alloc");
+  v6 = -[GADLocation initWithDescription:](v5, "initWithDescription:", a3);
+  -[GADRequestPrivate setLocation:](self, "setLocation:", v6);
+  MEMORY[0x621B80](v6, "release");
+}
+
+------------------------------
+
+5192. -[GADRequestPrivate addKeyword:]  (Address: 0x247c60)
+伪c代码:
+void __cdecl -[GADRequestPrivate addKeyword:](GADRequestPrivate *self, SEL a2, id a3)
+{
+  id v5; // r0
+  NSMutableArray *v6; // r2
+
+  if ( objc_msgSend(a3, "length") )
+  {
+    if ( -[GADRequestPrivate keywords](self, "keywords") )
+    {
+      v5 = -[GADRequestPrivate keywords](self, "keywords");
+      objc_msgSend(v5, "addObject:", a3);
+    }
+    else
+    {
+      v6 = MEMORY[0x621B84](&OBJC_CLASS___NSMutableArray, "arrayWithObject:", a3);
+      -[GADRequestPrivate setKeywords:](self, "setKeywords:", v6);
+    }
+  }
+}
+
+------------------------------
+
+5193. +[GADRequestPrivate requestTypeFromString:]  (Address: 0x247ce4)
+伪c代码:
+int __cdecl +[GADRequestPrivate requestTypeFromString:](id a1, SEL a2, id a3)
+{
+  unsigned __int8 v4; // r1
+  int result; // r0
+  unsigned __int8 v6; // r1
+
+  v4 = (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("admob"));
+  result = 4;
+  if ( !v4 )
+  {
+    v6 = (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("xfp"));
+    result = 5;
+    if ( !v6 )
+    {
+      result = (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("adsense"));
+      if ( (_BYTE)result )
+        return 1;
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+5194. -[GADRequestPrivate init]  (Address: 0x247d4c)
+伪c代码:
+GADRequestPrivate *__cdecl -[GADRequestPrivate init](GADRequestPrivate *self, SEL a2)
+{
+  GADRequestPrivate *v2; // r4
+  id v3; // r0
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADRequestPrivate;
+  v2 = -[GADRequestPrivate init](&v5, "init");
+  if ( v2 )
+  {
+    v3 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+    -[GADRequestPrivate setNetworkExtrasMap:](v2, "setNetworkExtrasMap:", v3);
+  }
+  return v2;
+}
+
+------------------------------
+
+5195. -[GADRequestPrivate initWithRequest:]  (Address: 0x247db0)
+伪c代码:
+GADRequestPrivate *__cdecl -[GADRequestPrivate initWithRequest:](GADRequestPrivate *self, SEL a2, id a3)
+{
+  GADRequestPrivate *v4; // r4
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+
+  v4 = -[GADRequestPrivate init](self, "init");
+  if ( v4 )
+  {
+    v5 = objc_msgSend(a3, "testDevices");
+    -[GADRequestPrivate setTestDevices:](v4, "setTestDevices:", v5);
+    v6 = objc_msgSend(a3, "isTesting");
+    -[GADRequestPrivate setTesting:](v4, "setTesting:", v6);
+    v7 = objc_msgSend(a3, "networkExtrasMap");
+    -[GADRequestPrivate setNetworkExtrasMap:](v4, "setNetworkExtrasMap:", v7);
+    v8 = objc_msgSend(a3, "mediationExtras");
+    -[GADRequestPrivate setMediationExtras:](v4, "setMediationExtras:", v8);
+    v9 = objc_msgSend(a3, "additionalParameters");
+    -[GADRequestPrivate setAdditionalParameters:](v4, "setAdditionalParameters:", v9);
+    v10 = objc_msgSend(a3, "gender");
+    -[GADRequestPrivate setGender:](v4, "setGender:", v10);
+    v11 = objc_msgSend(a3, "birthday");
+    -[GADRequestPrivate setBirthday:](v4, "setBirthday:", v11);
+    v12 = objc_msgSend(a3, "location");
+    -[GADRequestPrivate setLocation:](v4, "setLocation:", v12);
+    v13 = objc_msgSend(a3, "keywords");
+    -[GADRequestPrivate setKeywords:](v4, "setKeywords:", v13);
+  }
+  return v4;
+}
+
+------------------------------
+
+5196. -[GADRequestPrivate dealloc]  (Address: 0x247f28)
+伪c代码:
+void __cdecl -[GADRequestPrivate dealloc](GADRequestPrivate *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621358](self->networkExtrasMap_, "release");
+  MEMORY[0x621460](self->mediationExtras_, "release");
+  MEMORY[0x621654](self->birthday_, "release");
+  MEMORY[0x621B80](self->location_, "release");
+  MEMORY[0x6212D4](self->keywords_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADRequestPrivate;
+  -[GADRequestPrivate dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5197. -[GADRequestPrivate description]  (Address: 0x247fc8)
+伪c代码:
+id __cdecl -[GADRequestPrivate description](GADRequestPrivate *self, SEL a2)
+{
+  __CFString *v3; // r8
+  id v4; // r0
+  __CFString *v5; // r1
+  id v6; // r0
+  __CFString *v7; // r10
+  GADLocation *v8; // r0
+  __CFString *v9; // r11
+  id v10; // r0
+  __CFString *v11; // r6
+  id v12; // r0
+  objc_class *v13; // r0
+  NSString *v14; // r0
+  __CFString *v16; // [sp+18h] [bp-1Ch]
+
+  v3 = CFSTR("\ngender:Male");
+  if ( -[GADRequestPrivate gender](self, "gender") != 1 )
+  {
+    v3 = &stru_5483C0;
+    if ( -[GADRequestPrivate gender](self, "gender") == 2 )
+      v3 = CFSTR("\ngender:Female");
+  }
+  v4 = -[GADRequestPrivate birthday](self, "birthday");
+  v5 = &stru_5483C0;
+  if ( v4 )
+  {
+    v6 = -[GADRequestPrivate birthday](self, "birthday");
+    v5 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("\nbirthday:%@"), v6);
+  }
+  v16 = v5;
+  v7 = &stru_5483C0;
+  if ( -[GADRequestPrivate location](self, "location") )
+  {
+    v8 = -[GADRequestPrivate location](self, "location");
+    v7 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("\nlocation:%@"), v8);
+  }
+  v9 = &stru_5483C0;
+  if ( -[GADRequestPrivate keywords](self, "keywords") )
+  {
+    v10 = -[GADRequestPrivate keywords](self, "keywords");
+    v9 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("\nkeywords:%@"), v10);
+  }
+  v11 = &stru_5483C0;
+  if ( -[GADRequestPrivate additionalParameters](self, "additionalParameters") )
+  {
+    v12 = -[GADRequestPrivate additionalParameters](self, "additionalParameters");
+    v11 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("\nadditionalParameters:%@"), v12);
+  }
+  v13 = (objc_class *)MEMORY[0x621B88](&OBJC_CLASS___GADRequest, "class");
+  v14 = NSStringFromClass(v13);
+  return MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("%@<%p>: %@%@%@%@%@"),
+           v14,
+           self,
+           v3,
+           v16,
+           v7,
+           v9,
+           v11);
+}
+
+------------------------------
+
+5198. -[GADRequestPrivate spamSignals]  (Address: 0x2481d0)
+伪c代码:
+id __cdecl -[GADRequestPrivate spamSignals](GADRequestPrivate *self, SEL a2)
+{
+  id v2; // r8
+  id v3; // r5
+  id v4; // r6
+  id v5; // r5
+  id v6; // r6
+
+  v2 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  v3 = MEMORY[0x621B0C](&OBJC_CLASS___NSMutableString, "string");
+  if ( gad_gmrs(v3) == 1 )
+  {
+    v4 = objc_msgSend(v3, "componentsSeparatedByString:", CFSTR("="));
+    if ( (unsigned int)objc_msgSend(v4, "count") >= 2 )
+    {
+      v5 = objc_msgSend(v4, "objectAtIndex:", 0);
+      v6 = objc_msgSend(v4, "objectAtIndex:", 1);
+      if ( objc_msgSend(v6, "length") )
+        objc_msgSend(v2, "setObject:forKey:", v6, v5);
+    }
+  }
+  return v2;
+}
+
+------------------------------
+
+5199. -[GADRequestPrivate analyticsIds]  (Address: 0x2482a8)
+伪c代码:
+id __cdecl -[GADRequestPrivate analyticsIds](GADRequestPrivate *self, SEL a2)
+{
+  Class v2; // r0
+  id v3; // r4
+  id result; // r0
+  id v5; // r0
+  unsigned __int8 v6; // r1
+
+  v2 = NSClassFromString(&cfstr_Gaiadmobinfo.isa);
+  v3 = MEMORY[0x6218EC](v2, "performSelector:", "adMobInfo");
+  result = 0;
+  if ( v3 )
+  {
+    v5 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+    v6 = (unsigned __int8)objc_msgSend(v3, "isKindOfClass:", v5);
+    result = 0;
+    if ( v6 )
+      return v3;
+  }
+  return result;
+}
+
+------------------------------
+
+5200. -[GADRequestPrivate isATestDevice]  (Address: 0x248320)
+伪c代码:
+char __cdecl -[GADRequestPrivate isATestDevice](GADRequestPrivate *self, SEL a2)
+{
+  NSString *v2; // r0
+
+  if ( -[GADRequestPrivate testDevices](self, "testDevices") )
+  {
+    v2 = MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("Apple is deprecating deviceIds. This SDK does not use deviceId. Therefore the \"testDevices\" property is not supported. Use \"testing\" instead."));
+    +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v2);
+  }
+  return 0;
+}
+
+------------------------------
+
+5201. -[GADRequestPrivate parameters]  (Address: 0x248380)
+伪c代码:
+id __cdecl -[GADRequestPrivate parameters](GADRequestPrivate *self, SEL a2)
+{
+  id v3; // r6
+  GADIdentifierUtilities *v4; // r0
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  id v14; // r0
+  GADLocation *v15; // r0
+  GADLocation *v16; // r0
+  NSString *v17; // r0
+  id v18; // r0
+  id v19; // r0
+  NSNumber *v20; // r0
+  id v21; // r2
+  id v22; // r5
+  id v23; // r4
+  int v24; // r10
+  unsigned int i; // r11
+  int v26; // r8
+  id v27; // r0
+  _BYTE v29[64]; // [sp+10h] [bp-78h] BYREF
+  __int64 v30; // [sp+50h] [bp-38h] BYREF
+  __int64 v31; // [sp+58h] [bp-30h]
+  __int64 v32; // [sp+60h] [bp-28h]
+  __int64 v33; // [sp+68h] [bp-20h]
+
+  v3 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  v4 = +[GADIdentifierUtilities sharedInstance](&OBJC_CLASS___GADIdentifierUtilities, "sharedInstance");
+  v5 = -[GADIdentifierUtilities parameters](v4, "parameters");
+  objc_msgSend(v3, "addEntriesFromDictionary:", v5);
+  if ( +[GADRequest sdkVersion](&OBJC_CLASS___GADRequest, "sdkVersion") )
+  {
+    v6 = +[GADRequest sdkVersion](&OBJC_CLASS___GADRequest, "sdkVersion");
+    objc_msgSend(v3, "setObject:forKey:", v6, kGADParameterSDKVersion[0]);
+  }
+  v7 = +[GADNetworkChecker sharedChecker](&OBJC_CLASS___GADNetworkChecker, "sharedChecker");
+  if ( objc_msgSend(v7, "networkTypeString") )
+  {
+    v8 = +[GADNetworkChecker sharedChecker](&OBJC_CLASS___GADNetworkChecker, "sharedChecker");
+    v9 = objc_msgSend(v8, "networkTypeString");
+    objc_msgSend(v3, "setObject:forKey:", v9, kGADParameterNetworkType[0]);
+  }
+  if ( -[GADRequestPrivate isTesting](self, "isTesting") )
+    objc_msgSend(v3, "setObject:forKey:", CFSTR("on"), kGADParameterTestMode[0]);
+  if ( -[GADRequestPrivate isATestDevice](self, "isATestDevice") )
+    objc_msgSend(v3, "setObject:forKey:", CFSTR("on"), kGADParameterTestMode[0]);
+  if ( -[GADRequestPrivate additionalParameters](self, "additionalParameters") )
+  {
+    v10 = -[GADRequestPrivate additionalParameters](self, "additionalParameters");
+    objc_msgSend(v3, "setObject:forKey:", v10, kGADParameterExtraParams[0]);
+  }
+  if ( -[GADRequestPrivate mediationExtras](self, "mediationExtras") )
+  {
+    v11 = -[GADRequestPrivate mediationExtras](self, "mediationExtras");
+    objc_msgSend(v3, "setObject:forKey:", v11, kGADParameterMediationExtrasParams[0]);
+  }
+  if ( -[GADRequestPrivate genderString](self, "genderString") )
+  {
+    v12 = -[GADRequestPrivate genderString](self, "genderString");
+    objc_msgSend(v3, "setObject:forKey:", v12, kGADParameterGender[0]);
+  }
+  if ( -[GADRequestPrivate birthdayString](self, "birthdayString") )
+  {
+    v13 = -[GADRequestPrivate birthdayString](self, "birthdayString");
+    objc_msgSend(v3, "setObject:forKey:", v13, kGADParameterBirthday[0]);
+  }
+  if ( -[GADRequestPrivate keywords](self, "keywords") )
+  {
+    v14 = -[GADRequestPrivate keywords](self, "keywords");
+    objc_msgSend(v3, "setObject:forKey:", v14, kGADParameterKeywords[0]);
+  }
+  v15 = -[GADRequestPrivate location](self, "location");
+  if ( -[GADLocation oolongRepresentation](v15, "oolongRepresentation") )
+  {
+    v16 = -[GADRequestPrivate location](self, "location");
+    v17 = -[GADLocation oolongRepresentation](v16, "oolongRepresentation");
+    objc_msgSend(v3, "setObject:forKey:", v17, kGADParameterLocation[0]);
+  }
+  v18 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+  v19 = objc_msgSend(v18, "parameters");
+  objc_msgSend(v3, "addEntriesFromDictionary:", v19);
+  if ( MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", self->counter_) )
+  {
+    v20 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", self->counter_);
+    objc_msgSend(v3, "setObject:forKey:", v20, kGADParameterTotalAdRequests[0]);
+  }
+  v21 = -[GADRequestPrivate analyticsIds](self, "analyticsIds");
+  if ( v21 )
+    objc_msgSend(v3, "setObject:forKey:", v21, kGADParameterAnalyticsJoinId[0]);
+  v22 = -[GADRequestPrivate spamSignals](self, "spamSignals");
+  v32 = 0;
+  v33 = 0;
+  v30 = 0;
+  v31 = 0;
+  v23 = objc_msgSend(v22, "countByEnumeratingWithState:objects:count:", &v30, v29, 16);
+  if ( v23 )
+  {
+    v24 = *(_DWORD *)v31;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v23; ++i )
+      {
+        if ( *(_DWORD *)v31 != v24 )
+          objc_enumerationMutation(v22);
+        v26 = *(_DWORD *)(HIDWORD(v30) + 4 * i);
+        if ( objc_msgSend(v22, "objectForKey:", v26) )
+        {
+          v27 = objc_msgSend(v22, "objectForKey:", v26);
+          objc_msgSend(v3, "setObject:forKey:", v27, v26);
+        }
+      }
+      v23 = objc_msgSend(v22, "countByEnumeratingWithState:objects:count:", &v30, v29, 16);
+    }
+    while ( v23 );
+  }
+  return v3;
+}
+
+------------------------------
+
+5202. +[GADRequestPrivate deviceAtLeastMinimumOSMajorVersion:minorVersion:]  (Address: 0x248854)
+伪c代码:
+char __cdecl +[GADRequestPrivate deviceAtLeastMinimumOSMajorVersion:minorVersion:](id a1, SEL a2, int a3, int a4)
+{
+  char result; // r0
+  int v7; // [sp+4h] [bp-10h] BYREF
+  int v8[3]; // [sp+8h] [bp-Ch] BYREF
+
+  +[GADIdentifierUtilities getOSMajor:minor:bugFix:](
+    &OBJC_CLASS___GADIdentifierUtilities,
+    "getOSMajor:minor:bugFix:",
+    v8,
+    &v7,
+    0);
+  result = 1;
+  if ( v8[0] <= a3 )
+  {
+    result = 0;
+    if ( v8[0] == a3 )
+      return v7 >= a4;
+  }
+  return result;
+}
+
+------------------------------
+
+5203. -[GADRequestPrivate testDevices]  (Address: 0x24889c)
+伪c代码:
+id __cdecl -[GADRequestPrivate testDevices](GADRequestPrivate *self, SEL a2)
+{
+  return self->testDevices_;
+}
+
+------------------------------
+
+5204. -[GADRequestPrivate setTestDevices:]  (Address: 0x2488ac)
+伪c代码:
+void __cdecl -[GADRequestPrivate setTestDevices:](GADRequestPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 32, a3, 0, 0);
+}
+
+------------------------------
+
+5205. -[GADRequestPrivate isTesting]  (Address: 0x2488d0)
+伪c代码:
+char __cdecl -[GADRequestPrivate isTesting](GADRequestPrivate *self, SEL a2)
+{
+  return self->testing_;
+}
+
+------------------------------
+
+5206. -[GADRequestPrivate setTesting:]  (Address: 0x2488e0)
+伪c代码:
+void __cdecl -[GADRequestPrivate setTesting:](GADRequestPrivate *self, SEL a2, char a3)
+{
+  self->testing_ = a3;
+}
+
+------------------------------
+
+5207. -[GADRequestPrivate gender]  (Address: 0x2488f0)
+伪c代码:
+int __cdecl -[GADRequestPrivate gender](GADRequestPrivate *self, SEL a2)
+{
+  return self->gender_;
+}
+
+------------------------------
+
+5208. -[GADRequestPrivate setGender:]  (Address: 0x248900)
+伪c代码:
+void __cdecl -[GADRequestPrivate setGender:](GADRequestPrivate *self, SEL a2, int a3)
+{
+  self->gender_ = a3;
+}
+
+------------------------------
+
+5209. -[GADRequestPrivate birthday]  (Address: 0x248910)
+伪c代码:
+id __cdecl -[GADRequestPrivate birthday](GADRequestPrivate *self, SEL a2)
+{
+  return self->birthday_;
+}
+
+------------------------------
+
+5210. -[GADRequestPrivate setBirthday:]  (Address: 0x248920)
+伪c代码:
+void __cdecl -[GADRequestPrivate setBirthday:](GADRequestPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 44, a3, 0, 0);
+}
+
+------------------------------
+
+5211. -[GADRequestPrivate location]  (Address: 0x248944)
+伪c代码:
+GADLocation *__cdecl -[GADRequestPrivate location](GADRequestPrivate *self, SEL a2)
+{
+  return self->location_;
+}
+
+------------------------------
+
+5212. -[GADRequestPrivate setLocation:]  (Address: 0x248954)
+伪c代码:
+void __cdecl -[GADRequestPrivate setLocation:](GADRequestPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 48, a3, 0, 0);
+}
+
+------------------------------
+
+5213. -[GADRequestPrivate keywords]  (Address: 0x248978)
+伪c代码:
+id __cdecl -[GADRequestPrivate keywords](GADRequestPrivate *self, SEL a2)
+{
+  return self->keywords_;
+}
+
+------------------------------
+
+5214. -[GADRequestPrivate setKeywords:]  (Address: 0x248988)
+伪c代码:
+void __cdecl -[GADRequestPrivate setKeywords:](GADRequestPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 52, a3, 0, 0);
+}
+
+------------------------------
+
+5215. -[GADRequestPrivate counter]  (Address: 0x2489ac)
+伪c代码:
+int __cdecl -[GADRequestPrivate counter](GADRequestPrivate *self, SEL a2)
+{
+  return self->counter_;
+}
+
+------------------------------
+
+5216. -[GADRequestPrivate setCounter:]  (Address: 0x2489bc)
+伪c代码:
+void __cdecl -[GADRequestPrivate setCounter:](GADRequestPrivate *self, SEL a2, int a3)
+{
+  self->counter_ = a3;
+}
+
+------------------------------
+
+5217. -[GADRequestPrivate mediationExtras]  (Address: 0x2489cc)
+伪c代码:
+id __cdecl -[GADRequestPrivate mediationExtras](GADRequestPrivate *self, SEL a2)
+{
+  return self->mediationExtras_;
+}
+
+------------------------------
+
+5218. -[GADRequestPrivate setMediationExtras:]  (Address: 0x2489dc)
+伪c代码:
+void __cdecl -[GADRequestPrivate setMediationExtras:](GADRequestPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 60, a3, 0, 0);
+}
+
+------------------------------
+
+5219. -[GADRequestPrivate networkExtrasMap]  (Address: 0x248a00)
+伪c代码:
+NSMutableDictionary *__cdecl -[GADRequestPrivate networkExtrasMap](GADRequestPrivate *self, SEL a2)
+{
+  return self->networkExtrasMap_;
+}
+
+------------------------------
+
+5220. -[GADRequestPrivate setNetworkExtrasMap:]  (Address: 0x248a10)
+伪c代码:
+void __cdecl -[GADRequestPrivate setNetworkExtrasMap:](GADRequestPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 64, a3, 0, 0);
+}
+
+------------------------------
+

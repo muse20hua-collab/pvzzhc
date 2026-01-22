@@ -1,0 +1,50 @@
+
+7369. __ZN4Sexy19iPhoneOSAudioDriverD1Ev  (Address: 0x2e4424)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAudioDriver::~iPhoneOSAudioDriver(Sexy::iPhoneOSAudioDriver *this)
+{
+  *(_DWORD *)this = off_545338;
+}
+
+
+7370. __ZN4Sexy19iPhoneOSAudioDriverD0Ev  (Address: 0x2e443c)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAudioDriver::~iPhoneOSAudioDriver(Sexy::iPhoneOSAudioDriver *this)
+{
+  *(_DWORD *)this = off_545338;
+  operator delete(this);
+}
+
+
+7371. __ZN4Sexy19iPhoneOSAudioDriver15InitAudioDriverEv  (Address: 0x2e4460)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAudioDriver::InitAudioDriver(Sexy::iPhoneOSAudioDriver *this)
+{
+  return 1;
+}
+
+
+7372. __ZN4Sexy19iPhoneOSAudioDriver18CreateSoundManagerEv  (Address: 0x2e4468)
+伪c代码:
+Sexy::CoreAudioSoundManager *__fastcall Sexy::iPhoneOSAudioDriver::CreateSoundManager(Sexy::iPhoneOSAudioDriver *this)
+{
+  Sexy::CoreAudioSoundManager *v2; // [sp+4h] [bp-94h]
+
+  v2 = (Sexy::CoreAudioSoundManager *)operator new(0x401B8u);
+  Sexy::CoreAudioSoundManager::CoreAudioSoundManager(v2);
+  return v2;
+}
+
+
+7373. __ZN4Sexy19iPhoneOSAudioDriver20CreateMusicInterfaceEv  (Address: 0x2e4554)
+伪c代码:
+Sexy::CoreAudioMusicInterface *__fastcall Sexy::iPhoneOSAudioDriver::CreateMusicInterface(
+        Sexy::iPhoneOSAudioDriver *this)
+{
+  Sexy::CoreAudioMusicInterface *v2; // [sp+4h] [bp-94h]
+
+  v2 = (Sexy::CoreAudioMusicInterface *)operator new(0x94u);
+  Sexy::CoreAudioMusicInterface::CoreAudioMusicInterface(v2);
+  return v2;
+}
+

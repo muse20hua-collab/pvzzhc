@@ -1,0 +1,287 @@
+6017. -[GADAdFetcher initWithDelegate:]  (Address: 0x26073c)
+伪c代码:
+GADAdFetcher *__cdecl -[GADAdFetcher initWithDelegate:](GADAdFetcher *self, SEL a2, id a3)
+{
+  GADAdFetcher *v4; // r5
+  GADURLConnection *v5; // r0
+  objc_super v7; // [sp+0h] [bp-14h] BYREF
+
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___GADAdFetcher;
+  v4 = MEMORY[0x622164](&v7, "init");
+  if ( v4 )
+  {
+    v5 = MEMORY[0x622168](&OBJC_CLASS___GADURLConnection, "alloc");
+    v4->connection_ = -[GADURLConnection init](v5, "init");
+    v4->delegate_ = (GADAdFetcherDelegate *)a3;
+  }
+  return v4;
+}
+
+------------------------------
+
+6018. -[GADAdFetcher fetchFrom:forRequest:]  (Address: 0x2607b0)
+伪c代码:
+void __cdecl -[GADAdFetcher fetchFrom:forRequest:](GADAdFetcher *self, SEL a2, id a3, id a4)
+{
+  MEMORY[0x621B00](self->request_, "autorelease");
+  self->request_ = (GADRequestPrivate *)objc_msgSend(a4, "retain");
+  -[GADURLConnection startWithURL:forDelegate:](self->connection_, "startWithURL:forDelegate:", a3, self);
+}
+
+------------------------------
+
+6019. -[GADAdFetcher cancel]  (Address: 0x260820)
+伪c代码:
+void __cdecl -[GADAdFetcher cancel](GADAdFetcher *self, SEL a2)
+{
+  -[GADURLConnection stop](self->connection_, "stop");
+}
+
+------------------------------
+
+6020. -[GADAdFetcher dealloc]  (Address: 0x260844)
+伪c代码:
+void __cdecl -[GADAdFetcher dealloc](GADAdFetcher *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-18h] BYREF
+
+  -[GADAdFetcher cancel](self, "cancel");
+  MEMORY[0x62216C](self->connection_, "release");
+  self->connection_ = 0;
+  MEMORY[0x621DE0](self->request_, "release");
+  self->request_ = 0;
+  self->delegate_ = 0;
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADAdFetcher;
+  -[GADAdFetcher dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+6021. -[GADAdFetcher processHTTPHeaders:]  (Address: 0x2608dc)
+伪c代码:
+void __cdecl -[GADAdFetcher processHTTPHeaders:](GADAdFetcher *self, SEL a2, id a3)
+{
+  id v4; // r0
+  id v5; // r4
+  GADAdFetcherDelegate *v6; // r0
+  id v7; // r0
+  id v8; // r4
+  GADAdFetcherDelegate *v9; // r0
+  id v10; // r0
+  id v11; // r4
+  GADAdFetcherDelegate *v12; // r0
+  id v13; // r4
+  NSUserDefaults *v14; // r8
+  id v15; // r0
+  id v16; // r4
+  double v17; // r0
+  GADAdFetcherDelegate *v18; // r6
+  id v19; // r0
+  int v20; // r1
+  id v21; // r0
+  unsigned __int8 v22; // r4
+  id v23; // r0
+  unsigned __int8 v24; // r0
+  GADAdFetcherDelegate *v25; // r0
+  GADRequestError *v26; // r4
+  GADAdFetcherDelegate *v27; // r0
+  GADAdFetcherDelegate *v28; // r0
+  GADAdFetcherDelegate *v29; // r4
+  id v30; // r0
+
+  if ( a3 )
+  {
+    v4 = objc_msgSend(a3, "objectForKey:", CFSTR("X-Afma-Tracking-Urls"));
+    v5 = +[GADNetworkUtilities createArrayOfURLsfromHeader:](
+           &OBJC_CLASS___GADNetworkUtilities,
+           "createArrayOfURLsfromHeader:",
+           v4);
+    v6 = -[GADAdFetcher delegate](self, "delegate");
+    MEMORY[0x622170](v6, "addTrackingURLs:", v5);
+    v7 = objc_msgSend(a3, "objectForKey:", CFSTR("X-Afma-Click-Tracking-Urls"));
+    v8 = +[GADNetworkUtilities createArrayOfURLsfromHeader:](
+           &OBJC_CLASS___GADNetworkUtilities,
+           "createArrayOfURLsfromHeader:",
+           v7);
+    v9 = -[GADAdFetcher delegate](self, "delegate");
+    MEMORY[0x622174](v9, "addClickTrackingURLs:", v8);
+    v10 = objc_msgSend(a3, "objectForKey:", CFSTR("X-Afma-Orientation"));
+    v11 = +[GADViewController orientationFromString:](&OBJC_CLASS___GADViewController, "orientationFromString:", v10);
+    if ( v11 )
+    {
+      v12 = -[GADAdFetcher delegate](self, "delegate");
+      MEMORY[0x622178](v12, "setRequestedOrientation:", v11);
+    }
+    v13 = objc_msgSend(a3, "objectForKey:", CFSTR("X-Afma-Interstitial-Timeout"));
+    if ( objc_msgSend(v13, "length") )
+    {
+      v14 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+      v15 = objc_msgSend(v13, "floatValue");
+      MEMORY[0x62217C](v14, "setFloat:forKey:", v15, CFSTR("applicationTimeout"));
+    }
+    v16 = objc_msgSend(a3, "objectForKey:", CFSTR("X-Afma-Refresh-Rate"));
+    if ( objc_msgSend(v16, "length") )
+    {
+      LODWORD(v17) = objc_msgSend(v16, "doubleValue");
+      if ( v17 >= 0.0 )
+      {
+        v18 = -[GADAdFetcher delegate](self, "delegate");
+        v19 = objc_msgSend(v16, "doubleValue");
+        MEMORY[0x622180](v18, "setRefreshRate:", v19, v20);
+      }
+    }
+    v21 = objc_msgSend(a3, "objectForKey:", CFSTR("X-Afma-Mediation"));
+    v22 = (unsigned __int8)objc_msgSend(v21, "isEqualToString:", CFSTR("true"));
+    v23 = objc_msgSend(a3, "objectForKey:", CFSTR("Content-Type"));
+    v24 = (unsigned __int8)objc_msgSend(v23, "hasPrefix:", CFSTR("application/json"));
+    if ( v22 )
+    {
+      if ( v24 )
+      {
+        v25 = -[GADAdFetcher delegate](self, "delegate");
+        MEMORY[0x622184](v25, "setIsMediating:", 1);
+      }
+      else
+      {
+        v26 = +[GADRequestError errorWithCode:request:](
+                &OBJC_CLASS___GADRequestError,
+                "errorWithCode:request:",
+                3,
+                self->request_);
+        v27 = -[GADAdFetcher delegate](self, "delegate");
+        MEMORY[0x622188](v27, "didFailToReceiveAdWithError:", v26);
+      }
+    }
+    else
+    {
+      v28 = -[GADAdFetcher delegate](self, "delegate");
+      MEMORY[0x622184](v28, "setIsMediating:", 0);
+    }
+    v29 = -[GADAdFetcher delegate](self, "delegate");
+    v30 = objc_msgSend(a3, "objectForKey:", CFSTR("X-Afma-Debug-Dialog"));
+    MEMORY[0x62218C](v29, "setAdDebugDialog:", v30);
+  }
+}
+
+------------------------------
+
+6022. -[GADAdFetcher shouldRedirectToURL:]  (Address: 0x260bec)
+伪c代码:
+id __cdecl -[GADAdFetcher shouldRedirectToURL:](GADAdFetcher *self, SEL a2, id a3)
+{
+  return 0;
+}
+
+------------------------------
+
+6023. -[GADAdFetcher loadDidReceiveRedirectResponse:]  (Address: 0x260bf0)
+伪c代码:
+void __cdecl -[GADAdFetcher loadDidReceiveRedirectResponse:](GADAdFetcher *self, SEL a2, id a3)
+{
+  id v4; // r0
+
+  v4 = +[GADNetworkUtilities headersFromResponse:](&OBJC_CLASS___GADNetworkUtilities, "headersFromResponse:", a3);
+  -[GADAdFetcher processHTTPHeaders:](self, "processHTTPHeaders:", v4);
+}
+
+------------------------------
+
+6024. -[GADAdFetcher loadShouldUseCachedResponse:]  (Address: 0x260c28)
+伪c代码:
+char __cdecl -[GADAdFetcher loadShouldUseCachedResponse:](GADAdFetcher *self, SEL a2, id a3)
+{
+  id v4; // r0
+  GADAdFetcherDelegate *v5; // r0
+
+  v4 = +[GADNetworkUtilities headersFromResponse:](&OBJC_CLASS___GADNetworkUtilities, "headersFromResponse:", a3);
+  -[GADAdFetcher processHTTPHeaders:](self, "processHTTPHeaders:", v4);
+  v5 = -[GADAdFetcher delegate](self, "delegate");
+  return (unsigned __int8)MEMORY[0x622190](v5, "isMediating") != 0;
+}
+
+------------------------------
+
+6025. -[GADAdFetcher loadDidFinish:baseURL:]  (Address: 0x260c8c)
+伪c代码:
+void __cdecl -[GADAdFetcher loadDidFinish:baseURL:](GADAdFetcher *self, SEL a2, id a3, id a4)
+{
+  GADAdFetcherDelegate *v6; // r0
+
+  v6 = -[GADAdFetcher delegate](self, "delegate");
+  MEMORY[0x622194](v6, "handleResponse:withBaseURL:", a3, a4);
+}
+
+------------------------------
+
+6026. -[GADAdFetcher loadDidFail:httpStatusCode:]  (Address: 0x260cbc)
+伪c代码:
+void __cdecl -[GADAdFetcher loadDidFail:httpStatusCode:](GADAdFetcher *self, SEL a2, id a3, int a4)
+{
+  NSString *v5; // r0
+  GADRequestError *v6; // r0
+  int v7; // r2
+  GADRequestError *v8; // r5
+  GADAdFetcherDelegate *v9; // r0
+
+  if ( a4 == 400 )
+  {
+    v5 = MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("Server rejected ad parameters.  Typically this is because the ad unit ID is incorrect."));
+    +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v5);
+    v6 = +[GADRequestError errorWithCode:request:](
+           &OBJC_CLASS___GADRequestError,
+           "errorWithCode:request:",
+           0,
+           self->request_);
+  }
+  else
+  {
+    if ( a4 > 400 )
+      v7 = 3;
+    else
+      v7 = 2;
+    v6 = +[GADRequestError errorWithCode:request:httpStatusCode:](
+           &OBJC_CLASS___GADRequestError,
+           "errorWithCode:request:httpStatusCode:",
+           v7,
+           self->request_,
+           a4);
+  }
+  v8 = v6;
+  v9 = -[GADAdFetcher delegate](self, "delegate");
+  MEMORY[0x622188](v9, "didFailToReceiveAdWithError:", v8);
+}
+
+------------------------------
+
+6027. -[GADAdFetcher request]  (Address: 0x260d9c)
+伪c代码:
+GADRequestPrivate *__cdecl -[GADAdFetcher request](GADAdFetcher *self, SEL a2)
+{
+  return self->request_;
+}
+
+------------------------------
+
+6028. -[GADAdFetcher delegate]  (Address: 0x260dac)
+伪c代码:
+GADAdFetcherDelegate *__cdecl -[GADAdFetcher delegate](GADAdFetcher *self, SEL a2)
+{
+  return self->delegate_;
+}
+
+------------------------------
+
+6029. -[GADAdFetcher setDelegate:]  (Address: 0x260dbc)
+伪c代码:
+void __cdecl -[GADAdFetcher setDelegate:](GADAdFetcher *self, SEL a2, id a3)
+{
+  self->delegate_ = (GADAdFetcherDelegate *)a3;
+}
+
+------------------------------
+

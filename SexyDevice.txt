@@ -1,0 +1,236 @@
+7796. +[SexyDevice getSystemVersion]  (Address: 0x311234)
+伪c代码:
+int __cdecl +[SexyDevice getSystemVersion](id a1, SEL a2)
+{
+  NSNumber *v2; // r4
+  NSNumber *v3; // r5
+  NSNumber *v4; // r6
+  NSNumber *v5; // r8
+  NSNumber *v6; // r10
+  NSNumber *v7; // r11
+  NSNumber *v8; // r0
+  NSDictionary *v9; // r0
+  NSDictionary *v10; // r4
+  UIDevice *v11; // r0
+  NSString *v12; // r0
+  id v13; // r0
+  int v14; // r1
+  NSNumber *v16; // [sp+54h] [bp-30h]
+  NSNumber *v17; // [sp+58h] [bp-2Ch]
+  NSNumber *v18; // [sp+5Ch] [bp-28h]
+  NSNumber *v19; // [sp+60h] [bp-24h]
+
+  v19 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 0);
+  v18 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 1);
+  v17 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 2);
+  v16 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 3);
+  v2 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 4);
+  v3 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 5);
+  v4 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 6);
+  v5 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 7);
+  v6 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 8);
+  v7 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 9);
+  v8 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 10);
+  v9 = MEMORY[0x621390](
+         &OBJC_CLASS___NSDictionary,
+         "dictionaryWithObjectsAndKeys:",
+         v19,
+         CFSTR("3.1.3"),
+         v18,
+         CFSTR("3.2"),
+         v17,
+         CFSTR("3.2.1"),
+         v16,
+         CFSTR("3.2.2"),
+         v2,
+         CFSTR("4.0"),
+         v3,
+         CFSTR("4.0.1"),
+         v4,
+         CFSTR("4.0.2"),
+         v5,
+         CFSTR("4.1"),
+         v6,
+         CFSTR("4.2"),
+         v7,
+         CFSTR("4.3"),
+         v8,
+         CFSTR("5.0"),
+         0);
+  v10 = MEMORY[0x621B20](v9, "retain");
+  v11 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  v12 = -[GADMAdNetworkConnector credentials](v11, "systemVersion");
+  v13 = MEMORY[0x621280](v10, "objectForKey:", v12);
+  v14 = 11;
+  if ( v13 )
+    return (int)objc_msgSend(v13, "intValue");
+  return v14;
+}
+
+------------------------------
+
+7797. +[SexyDevice getDeviceUDID]  (Address: 0x311568)
+伪c代码:
+id __cdecl +[SexyDevice getDeviceUDID](id a1, SEL a2)
+{
+  UIDevice *v2; // r0
+
+  v2 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  return MEMORY[0x622280](v2, "uniqueIdentifier");
+}
+
+------------------------------
+
+7798. +[SexyDevice sharedInstance]  (Address: 0x3115a0)
+伪c代码:
+id __cdecl +[SexyDevice sharedInstance](id a1, SEL a2)
+{
+  SexyDevice *v2; // r0
+  void *v4; // [sp+0h] [bp-98h]
+
+  v4 = (void *)sexyDevice_37121;
+  if ( !sexyDevice_37121 )
+  {
+    objc_sync_enter(a1);
+    if ( !sexyDevice_37121 )
+    {
+      v2 = MEMORY[0x622284](&OBJC_CLASS___SexyDevice, "alloc");
+      sexyDevice_37121 = MEMORY[0x622288](v2, "init");
+    }
+    objc_sync_exit(a1);
+    return (id)sexyDevice_37121;
+  }
+  return v4;
+}
+
+------------------------------
+
+7799. +[SexyDevice getDeviceModel]  (Address: 0x311700)
+伪c代码:
+int __cdecl +[SexyDevice getDeviceModel](id a1, SEL a2)
+{
+  int result; // r0
+  NSNumber *v3; // r4
+  NSNumber *v4; // r5
+  NSNumber *v5; // r6
+  NSNumber *v6; // r8
+  NSNumber *v7; // r10
+  NSNumber *v8; // r11
+  NSNumber *v9; // r0
+  NSDictionary *v10; // r0
+  NSDictionary *v11; // r4
+  void *v12; // r8
+  NSString *v13; // r0
+  id v14; // r4
+  NSNumber *v15; // [sp+5Ch] [bp-38h]
+  NSNumber *v16; // [sp+60h] [bp-34h]
+  NSNumber *v17; // [sp+64h] [bp-30h]
+  NSNumber *v18; // [sp+68h] [bp-2Ch]
+  NSNumber *v19; // [sp+6Ch] [bp-28h]
+  size_t __size[7]; // [sp+78h] [bp-1Ch] BYREF
+
+  result = deviceModel_37206;
+  if ( deviceModel_37206 < 0 )
+  {
+    v19 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 0);
+    v18 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 1);
+    v17 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 2);
+    v16 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 3);
+    v15 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 4);
+    v3 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 5);
+    v4 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 6);
+    v5 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 7);
+    v6 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 8);
+    v7 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 9);
+    v8 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 10);
+    v9 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 11);
+    v10 = MEMORY[0x621390](
+            &OBJC_CLASS___NSDictionary,
+            "dictionaryWithObjectsAndKeys:",
+            v19,
+            CFSTR("iPod1,1"),
+            v18,
+            CFSTR("iPhone1,1"),
+            v17,
+            CFSTR("iPhone1,2"),
+            v16,
+            CFSTR("iPod2,1"),
+            v15,
+            CFSTR("iPod3,1"),
+            v3,
+            CFSTR("iPhone2,1"),
+            v4,
+            CFSTR("iPad1,1"),
+            v5,
+            CFSTR("iPhone3,1"),
+            v6,
+            CFSTR("iPod4,1"),
+            v7,
+            CFSTR("iPhone4,1"),
+            v8,
+            CFSTR("iPad2,1"),
+            v9,
+            CFSTR("i386"),
+            0);
+    v11 = MEMORY[0x621B20](v10, "retain");
+    sysctlbyname("hw.machine", 0, __size, 0, 0);
+    v12 = malloc(__size[0]);
+    sysctlbyname("hw.machine", v12, __size, 0, 0);
+    v13 = MEMORY[0x621298](&OBJC_CLASS___NSString, "stringWithCString:encoding:", v12, 4);
+    v14 = MEMORY[0x621280](v11, "objectForKey:", v13);
+    free(v12);
+    if ( v14 )
+      result = (int)objc_msgSend(v14, "intValue");
+    else
+      result = 12;
+    deviceModel_37206 = result;
+  }
+  return result;
+}
+
+------------------------------
+
+7800. +[SexyDevice connectedToNetwork]  (Address: 0x311afc)
+伪c代码:
+char __cdecl +[SexyDevice connectedToNetwork](id a1, SEL a2)
+{
+  char v3; // r6
+  const __SCNetworkReachability *v4; // r5
+  int v5; // r8
+  char v6; // r5
+  NSURL *v7; // r0
+  NSURLRequest *v8; // r8
+  NSURLConnection *v9; // r0
+  SCNetworkReachabilityFlags flags; // [sp+Ch] [bp-24h] BYREF
+  sockaddr v12[2]; // [sp+10h] [bp-20h] BYREF
+
+  bzero(v12, 0x10u);
+  v12[0].sa_len = 16;
+  v12[0].sa_family = 2;
+  v3 = 0;
+  v4 = SCNetworkReachabilityCreateWithAddress(0, v12);
+  v5 = SCNetworkReachabilityGetFlags(v4, &flags);
+  CFRelease(v4);
+  if ( v5 )
+  {
+    v6 = flags;
+    v7 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", CFSTR("http://www.apple.com/"));
+    v8 = MEMORY[0x621510](
+           &OBJC_CLASS___NSURLRequest,
+           "requestWithURL:cachePolicy:timeoutInterval:",
+           v7,
+           1,
+           0,
+           1077149696);
+    v9 = MEMORY[0x62174C](&OBJC_CLASS___NSURLConnection, "alloc");
+    return !(((v6 & 6) != 2 && (v6 & 1) == 0) | (MEMORY[0x62228C](v9, "initWithRequest:delegate:", v8, a1) == 0));
+  }
+  else
+  {
+    NSLog(&cfstr_ErrorCouldNotR.isa);
+  }
+  return v3;
+}
+
+------------------------------
+

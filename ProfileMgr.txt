@@ -1,0 +1,501 @@
+
+3066. __ZN10ProfileMgrD0Ev  (Address: 0x1497b8)
+伪c代码:
+void __fastcall ProfileMgr::~ProfileMgr(ProfileMgr *this)
+{
+  *(_DWORD *)this = off_5402F8;
+  std::_Rb_tree<std::string,std::pair<std::string const,PlayerInfo>,std::_Select1st<std::pair<std::string const,PlayerInfo>>,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,PlayerInfo>>>::_M_erase(
+    (char *)this + 4,
+    *((_DWORD *)this + 3));
+  operator delete(this);
+}
+
+
+3067. __ZN10ProfileMgrD1Ev  (Address: 0x1498ac)
+伪c代码:
+void __fastcall ProfileMgr::~ProfileMgr(ProfileMgr *this)
+{
+  *(_DWORD *)this = off_5402F8;
+  std::_Rb_tree<std::string,std::pair<std::string const,PlayerInfo>,std::_Select1st<std::pair<std::string const,PlayerInfo>>,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,PlayerInfo>>>::_M_erase(
+    (char *)this + 4,
+    *((_DWORD *)this + 3));
+}
+
+
+3068. __ZN10ProfileMgr10GetProfileERKSs  (Address: 0x149998)
+伪c代码:
+int __fastcall ProfileMgr::GetProfile(ProfileMgr *this, const std::string *a2)
+{
+  int v3; // r5
+  int v4; // r0
+  int v5; // r6
+  int v6; // r0
+
+  v3 = 0;
+  v4 = std::_Rb_tree<std::string,std::pair<std::string const,PlayerInfo>,std::_Select1st<std::pair<std::string const,PlayerInfo>>,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,PlayerInfo>>>::find(
+         (int)this + 4,
+         a2);
+  if ( (ProfileMgr *)v4 != (ProfileMgr *)((char *)this + 8) )
+  {
+    v5 = v4;
+    v3 = v4 + 20;
+    PlayerInfo::LoadDetails((PlayerInfo *)(v4 + 20));
+    v6 = *((_DWORD *)this + 8);
+    *(_DWORD *)(v5 + 60) = v6;
+    *((_DWORD *)this + 8) = v6 + 1;
+  }
+  return v3;
+}
+
+
+3069. __ZN10ProfileMgr13GetAnyProfileEv  (Address: 0x1499e4)
+伪c代码:
+int __fastcall ProfileMgr::GetAnyProfile(ProfileMgr *this)
+{
+  int v1; // r4
+  int v3; // r6
+  int v4; // r0
+
+  v1 = 0;
+  if ( *((_DWORD *)this + 6) )
+  {
+    v3 = *((_DWORD *)this + 4);
+    v1 = v3 + 20;
+    PlayerInfo::LoadDetails((PlayerInfo *)(v3 + 20));
+    v4 = *((_DWORD *)this + 8);
+    *(_DWORD *)(v3 + 60) = v4;
+    *((_DWORD *)this + 8) = v4 + 1;
+  }
+  return v1;
+}
+
+
+3070. __ZN10ProfileMgr10AddProfileERKSs  (Address: 0x149a28)
+伪c代码:
+int __fastcall ProfileMgr::AddProfile(ProfileMgr *this, const std::string *a2)
+{
+  int v2; // r6
+  int v3; // r1
+  int v4; // r1
+  _Rb_tree_node_base *v5; // r5
+  _Rb_tree_node_base *v6; // r0
+  _Rb_tree_node_base *i; // r10
+  int v8; // r0
+  unsigned int v9; // r0
+  int v13; // [sp+10h] [bp-79B0h]
+  char v14; // [sp+14h] [bp-79ACh]
+  int v15; // [sp+18h] [bp-79A8h] BYREF
+  char v16; // [sp+1Ch] [bp-79A4h]
+  _BYTE v17[4]; // [sp+20h] [bp-79A0h] BYREF
+  _BYTE v18[15324]; // [sp+24h] [bp-799Ch] BYREF
+  _BYTE v19[13144]; // [sp+3CA8h] [bp-3D18h] BYREF
+  std::string *v20; // [sp+7928h] [bp-98h]
+  PlayerInfo *v21; // [sp+792Ch] [bp-94h]
+
+  PlayerInfo::PlayerInfo((PlayerInfo *)v19);
+  v20 = (std::string *)v17;
+  std::string::string((std::string *)v17, a2);
+  v21 = (PlayerInfo *)v18;
+  PlayerInfo::PlayerInfo((PlayerInfo *)v18, (const PlayerInfo *)v19);
+  std::_Rb_tree<std::string,std::pair<std::string const,PlayerInfo>,std::_Select1st<std::pair<std::string const,PlayerInfo>>,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,PlayerInfo>>>::_M_insert_unique(
+    (int)&v15,
+    (int)this + 4,
+    (std::string *)v17);
+  v13 = v15;
+  v14 = v16;
+  PlayerInfo::~PlayerInfo(v21);
+  std::string::~string(v20);
+  v2 = 0;
+  PlayerInfo::~PlayerInfo((PlayerInfo *)v19);
+  if ( v14 )
+  {
+    std::string::operator=(v13 + 56, a2);
+    v3 = *((_DWORD *)this + 7);
+    *(_DWORD *)(v13 + 64) = v3;
+    *((_DWORD *)this + 7) = v3 + 1;
+    v4 = *((_DWORD *)this + 8);
+    *(_DWORD *)(v13 + 60) = v4;
+    v2 = v13 + 20;
+    *((_DWORD *)this + 8) = v4 + 1;
+    if ( *((_DWORD *)this + 6) >= 0xC9u )
+    {
+      v5 = (_Rb_tree_node_base *)((char *)this + 8);
+      do
+      {
+        v6 = (_Rb_tree_node_base *)*((_DWORD *)this + 4);
+        for ( i = v6; v6 != v5; v6 = (_Rb_tree_node_base *)std::_Rb_tree_increment(v6) )
+        {
+          if ( v6[3]._M_right < i[3]._M_right )
+            i = v6;
+        }
+        PlayerInfo::DeleteUserFiles((PlayerInfo *)&i[1]._M_parent);
+        v8 = std::_Rb_tree_rebalance_for_erase(i, v5);
+        std::_Rb_tree<std::string,std::pair<std::string const,PlayerInfo>,std::_Select1st<std::pair<std::string const,PlayerInfo>>,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,PlayerInfo>>>::_M_destroy_node(
+          (char *)this + 4,
+          v8);
+        v9 = *((_DWORD *)this + 6) - 1;
+        *((_DWORD *)this + 6) = v9;
+      }
+      while ( v9 > 0xC8 );
+    }
+  }
+  return v2;
+}
+
+
+3071. __ZN10ProfileMgr13RenameProfileERKSsS1_  (Address: 0x149e94)
+伪c代码:
+int __fastcall ProfileMgr::RenameProfile(ProfileMgr *this, const std::string *a2, const std::string *a3)
+{
+  const char *v3; // r8
+  const char *v4; // r0
+  _Rb_tree_node_base **p_M_left; // r0
+  int v6; // r0
+  char *v9; // [sp+Ch] [bp-3D44h]
+  int v11; // [sp+14h] [bp-3D3Ch]
+  _Rb_tree_node_base *v12; // [sp+18h] [bp-3D38h]
+  int v14; // [sp+20h] [bp-3D30h]
+  char v15; // [sp+24h] [bp-3D2Ch]
+  int v16; // [sp+28h] [bp-3D28h] BYREF
+  char v17; // [sp+2Ch] [bp-3D24h]
+  char v18[4]; // [sp+30h] [bp-3D20h] BYREF
+  _BYTE v19[15308]; // [sp+34h] [bp-3D1Ch] BYREF
+  std::string *v20; // [sp+3CB8h] [bp-98h]
+  PlayerInfo *v21; // [sp+3CBCh] [bp-94h]
+
+  v9 = (char *)this + 4;
+  v12 = (_Rb_tree_node_base *)std::_Rb_tree<std::string,std::pair<std::string const,PlayerInfo>,std::_Select1st<std::pair<std::string const,PlayerInfo>>,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,PlayerInfo>>>::find(
+                                (int)this + 4,
+                                a2);
+  v11 = 0;
+  if ( v12 != (_Rb_tree_node_base *)((char *)this + 8) )
+  {
+    v3 = (const char *)std::string::c_str(a2);
+    v4 = (const char *)std::string::c_str(a3);
+    if ( !strcasecmp(v3, v4) )
+    {
+      p_M_left = &v12[3]._M_left;
+LABEL_6:
+      std::string::operator=(p_M_left, a3);
+      return 1;
+    }
+    v20 = (std::string *)v18;
+    std::string::string((std::string *)v18, a3);
+    v21 = (PlayerInfo *)v19;
+    PlayerInfo::PlayerInfo((PlayerInfo *)v19, (const PlayerInfo *)&v12[1]._M_parent);
+    std::_Rb_tree<std::string,std::pair<std::string const,PlayerInfo>,std::_Select1st<std::pair<std::string const,PlayerInfo>>,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,PlayerInfo>>>::_M_insert_unique(
+      (int)&v16,
+      (int)v9,
+      (std::string *)v18);
+    v14 = v16;
+    v15 = v17;
+    PlayerInfo::~PlayerInfo(v21);
+    std::string::~string(v20);
+    v11 = 0;
+    if ( v15 )
+    {
+      v6 = std::_Rb_tree_rebalance_for_erase(v12, (_Rb_tree_node_base *)((char *)this + 8));
+      std::_Rb_tree<std::string,std::pair<std::string const,PlayerInfo>,std::_Select1st<std::pair<std::string const,PlayerInfo>>,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,PlayerInfo>>>::_M_destroy_node(
+        v9,
+        v6);
+      --*((_DWORD *)this + 6);
+      p_M_left = (_Rb_tree_node_base **)(v14 + 56);
+      goto LABEL_6;
+    }
+  }
+  return v11;
+}
+
+
+3072. __ZN10ProfileMgr13DeleteProfileERKSs  (Address: 0x14a228)
+伪c代码:
+int __fastcall ProfileMgr::DeleteProfile(ProfileMgr *this, const std::string *a2)
+{
+  char *v3; // r5
+  _Rb_tree_node_base *v4; // r6
+  int v5; // r0
+  int v6; // r1
+  _Rb_tree_node_base *v7; // r8
+  int v8; // r0
+
+  v3 = (char *)this + 4;
+  v4 = (_Rb_tree_node_base *)((char *)this + 8);
+  v5 = std::_Rb_tree<std::string,std::pair<std::string const,PlayerInfo>,std::_Select1st<std::pair<std::string const,PlayerInfo>>,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,PlayerInfo>>>::find(
+         (int)this + 4,
+         a2);
+  v6 = 0;
+  if ( (_Rb_tree_node_base *)v5 != v4 )
+  {
+    v7 = (_Rb_tree_node_base *)v5;
+    PlayerInfo::DeleteUserFiles((PlayerInfo *)(v5 + 20));
+    v8 = std::_Rb_tree_rebalance_for_erase(v7, v4);
+    std::_Rb_tree<std::string,std::pair<std::string const,PlayerInfo>,std::_Select1st<std::pair<std::string const,PlayerInfo>>,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,PlayerInfo>>>::_M_destroy_node(
+      v3,
+      v8);
+    --*((_DWORD *)this + 6);
+    return 1;
+  }
+  return v6;
+}
+
+
+3073. __ZN10ProfileMgr9SyncStateERN4Sexy8DataSyncE  (Address: 0x14a294)
+伪c代码:
+void __fastcall ProfileMgr::SyncState(ProfileMgr *this, Sexy::DataSync *a2)
+{
+  unsigned int v3; // r8
+  unsigned int v4; // r10
+  int v5; // r6
+  int Short; // r5
+  int v7; // r0
+  __int64 v8; // r4
+  _Rb_tree_node_base *i; // r6
+  int v10; // [sp+4h] [bp-3D2Ch]
+  __int64 v12; // [sp+Ch] [bp-3D24h]
+  _BYTE v14[36]; // [sp+18h] [bp-3D18h] BYREF
+  int v15; // [sp+3Ch] [bp-3CF4h] BYREF
+  unsigned int v16; // [sp+40h] [bp-3CF0h]
+  unsigned int v17; // [sp+44h] [bp-3CECh]
+  int v18[37]; // [sp+3C9Ch] [bp-94h] BYREF
+
+  v12 = *(_QWORD *)((char *)a2 + 4);
+  v18[0] = 14;
+  Sexy::DataSync::SyncLong(a2, v18);
+  v10 = v18[0];
+  *((_DWORD *)a2 + 18) = v18[0];
+  if ( v10 == 14 )
+  {
+    Sexy::DataSync::SyncLong(a2, (int *)this + 9);
+    if ( (_DWORD)v12 )
+    {
+      v3 = 0;
+      std::_Rb_tree<std::string,std::pair<std::string const,PlayerInfo>,std::_Select1st<std::pair<std::string const,PlayerInfo>>,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,PlayerInfo>>>::_M_erase(
+        (char *)this + 4,
+        *((_DWORD *)this + 3));
+      *((_DWORD *)this + 3) = 0;
+      *((_DWORD *)this + 4) = (char *)this + 8;
+      v4 = 0;
+      *((_DWORD *)this + 5) = (char *)this + 8;
+      *((_DWORD *)this + 6) = 0;
+      v5 = -1;
+      Short = Sexy::DataReader::ReadShort((Sexy::DataReader *)v12);
+      while ( ++v5 < Short )
+      {
+        PlayerInfo::PlayerInfo((PlayerInfo *)v14);
+        PlayerInfo::SyncSummary((PlayerInfo *)v14, a2);
+        if ( v17 > v4 )
+          v4 = v17;
+        if ( v16 > v3 )
+          v3 = v16;
+        v7 = std::map<std::string,PlayerInfo,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,PlayerInfo>>>::operator[](
+               (char *)this + 4,
+               &v15);
+        PlayerInfo::operator=(v7, v14);
+        PlayerInfo::~PlayerInfo((PlayerInfo *)v14);
+      }
+      HIDWORD(v8) = v3 + 1;
+      LODWORD(v8) = v4 + 1;
+      *(_QWORD *)((char *)this + 28) = v8;
+    }
+    else
+    {
+      Sexy::DataWriter::WriteShort((Sexy::DataWriter *)HIDWORD(v12), *((_WORD *)this + 12));
+      for ( i = (_Rb_tree_node_base *)*((_DWORD *)this + 4);
+            i != (_Rb_tree_node_base *)((char *)this + 8);
+            i = (_Rb_tree_node_base *)std::_Rb_tree_increment(i) )
+      {
+        PlayerInfo::SyncSummary((PlayerInfo *)&i[1]._M_parent, a2);
+      }
+    }
+  }
+}
+
+
+3074. __ZN10ProfileMgr10SaveBackupEv  (Address: 0x14a588)
+伪c代码:
+void __fastcall ProfileMgr::SaveBackup(ProfileMgr *this)
+{
+  const std::string *v1; // r1
+  _BYTE v3[8]; // [sp+8h] [bp-190h] BYREF
+  _BYTE v4[192]; // [sp+10h] [bp-188h] BYREF
+  _BYTE v5[8]; // [sp+D0h] [bp-C8h] BYREF
+  const void *v6; // [sp+D8h] [bp-C0h]
+  unsigned int v7; // [sp+DCh] [bp-BCh]
+  _BYTE v8[8]; // [sp+F0h] [bp-A8h] BYREF
+  _BYTE v9[8]; // [sp+F8h] [bp-A0h] BYREF
+  _BYTE v10[8]; // [sp+100h] [bp-98h] BYREF
+
+  Sexy::DataWriter::DataWriter((Sexy::DataWriter *)v5);
+  Sexy::DataWriter::OpenMemory((Sexy::DataWriter *)v5, 0x20u);
+  Sexy::DataSync::DataSync((Sexy::DataSync *)v4, (Sexy::DataWriter *)v5);
+  ProfileMgr::SyncState(this, (Sexy::DataSync *)v4);
+  Sexy::GetDocumentsDir((Sexy *)v9);
+  std::string::string((std::string *)v8, (const std::string *)v9);
+  std::string::append((std::string *)v8, "userdata");
+  Sexy::MkDir((Sexy *)v8, v1);
+  std::string::~string((std::string *)v8);
+  std::string::~string((std::string *)v9);
+  Sexy::GetDocumentsDir((Sexy *)v10);
+  std::string::string((std::string *)v3, (const std::string *)v10);
+  std::string::append((std::string *)v3, "userdata/users_backup.dat");
+  std::string::~string((std::string *)v10);
+  Sexy::SexyAppBase::WriteBytesToFile((Sexy::SexyAppBase *)Sexy::gSexyAppBase, (const std::string *)v3, v6, v7);
+  std::string::~string((std::string *)v3);
+  Sexy::DataSync::~DataSync((Sexy::DataSync *)v4);
+  Sexy::DataWriter::~DataWriter((Sexy::DataWriter *)v5);
+}
+
+
+3075. __ZN10ProfileMgr4SaveEv  (Address: 0x14a938)
+伪c代码:
+void __fastcall ProfileMgr::Save(ProfileMgr *this)
+{
+  const std::string *v1; // r1
+  _BYTE v3[8]; // [sp+8h] [bp-190h] BYREF
+  _BYTE v4[192]; // [sp+10h] [bp-188h] BYREF
+  _BYTE v5[8]; // [sp+D0h] [bp-C8h] BYREF
+  const void *v6; // [sp+D8h] [bp-C0h]
+  unsigned int v7; // [sp+DCh] [bp-BCh]
+  _BYTE v8[8]; // [sp+F0h] [bp-A8h] BYREF
+  _BYTE v9[8]; // [sp+F8h] [bp-A0h] BYREF
+  _BYTE v10[8]; // [sp+100h] [bp-98h] BYREF
+
+  Sexy::DataWriter::DataWriter((Sexy::DataWriter *)v5);
+  Sexy::DataWriter::OpenMemory((Sexy::DataWriter *)v5, 0x20u);
+  Sexy::DataSync::DataSync((Sexy::DataSync *)v4, (Sexy::DataWriter *)v5);
+  ProfileMgr::SyncState(this, (Sexy::DataSync *)v4);
+  Sexy::GetDocumentsDir((Sexy *)v9);
+  std::string::string((std::string *)v8, (const std::string *)v9);
+  std::string::append((std::string *)v8, "userdata");
+  Sexy::MkDir((Sexy *)v8, v1);
+  std::string::~string((std::string *)v8);
+  std::string::~string((std::string *)v9);
+  Sexy::GetDocumentsDir((Sexy *)v10);
+  std::string::string((std::string *)v3, (const std::string *)v10);
+  std::string::append((std::string *)v3, "userdata/users.dat");
+  std::string::~string((std::string *)v10);
+  Sexy::SexyAppBase::WriteBytesToFile((Sexy::SexyAppBase *)Sexy::gSexyAppBase, (const std::string *)v3, v6, v7);
+  std::string::~string((std::string *)v3);
+  Sexy::DataSync::~DataSync((Sexy::DataSync *)v4);
+  Sexy::DataWriter::~DataWriter((Sexy::DataWriter *)v5);
+}
+
+
+3076. __ZN10ProfileMgr10LoadBackupEv  (Address: 0x14ace8)
+伪c代码:
+int __fastcall ProfileMgr::LoadBackup(ProfileMgr *this)
+{
+  int v1; // r4
+  const void *DataPtr; // r4
+  unsigned int DataLen; // r0
+  _BYTE v6[192]; // [sp+8h] [bp-1A0h] BYREF
+  _BYTE v7[32]; // [sp+C8h] [bp-E0h] BYREF
+  _BYTE v8[32]; // [sp+E8h] [bp-C0h] BYREF
+  _BYTE v9[8]; // [sp+108h] [bp-A0h] BYREF
+  _BYTE v10[8]; // [sp+110h] [bp-98h] BYREF
+
+  Sexy::GetDocumentsDir((Sexy *)v10);
+  std::string::string((std::string *)v9, (const std::string *)v10);
+  std::string::append((std::string *)v9, "userdata/users_backup.dat");
+  std::string::~string((std::string *)v10);
+  Sexy::Buffer::Buffer((Sexy::Buffer *)v8);
+  v1 = 0;
+  if ( Sexy::SexyAppBase::ReadBufferFromFile(
+         (Sexy::SexyAppBase *)Sexy::gSexyAppBase,
+         (const std::string *)v9,
+         (Sexy::Buffer *)v8,
+         0) )
+  {
+    Sexy::DataReader::DataReader((Sexy::DataReader *)v7);
+    DataPtr = (const void *)Sexy::Buffer::GetDataPtr((Sexy::Buffer *)v8);
+    DataLen = Sexy::Buffer::GetDataLen((Sexy::Buffer *)v8);
+    Sexy::DataReader::OpenMemory((Sexy::DataReader *)v7, DataPtr, DataLen, 0);
+    Sexy::DataSync::DataSync((Sexy::DataSync *)v6, (Sexy::DataReader *)v7);
+    ProfileMgr::SyncState(this, (Sexy::DataSync *)v6);
+    Sexy::DataSync::~DataSync((Sexy::DataSync *)v6);
+    v1 = 1;
+    Sexy::DataReader::~DataReader((Sexy::DataReader *)v7);
+  }
+  Sexy::Buffer::~Buffer((Sexy::Buffer *)v8);
+  std::string::~string((std::string *)v9);
+  return v1;
+}
+
+
+3077. __ZN10ProfileMgr4LoadEv  (Address: 0x14b064)
+伪c代码:
+void __fastcall ProfileMgr::Load(ProfileMgr *this)
+{
+  const void *DataPtr; // r5
+  unsigned int DataLen; // r0
+  _BYTE v3[192]; // [sp+8h] [bp-1A0h] BYREF
+  _BYTE v4[32]; // [sp+C8h] [bp-E0h] BYREF
+  _BYTE v5[8]; // [sp+E8h] [bp-C0h] BYREF
+  _BYTE v6[32]; // [sp+F0h] [bp-B8h] BYREF
+  _BYTE v7[4]; // [sp+110h] [bp-98h] BYREF
+  ProfileMgr *v8; // [sp+114h] [bp-94h]
+
+  v8 = this;
+  Sexy::Buffer::Buffer((Sexy::Buffer *)v6);
+  Sexy::GetDocumentsDir((Sexy *)v7);
+  std::string::string((std::string *)v5, (const std::string *)v7);
+  std::string::append((std::string *)v5, "userdata/users.dat");
+  std::string::~string((std::string *)v7);
+  if ( Sexy::SexyAppBase::ReadBufferFromFile(
+         (Sexy::SexyAppBase *)Sexy::gSexyAppBase,
+         (const std::string *)v5,
+         (Sexy::Buffer *)v6,
+         0) )
+  {
+    Sexy::DataReader::DataReader((Sexy::DataReader *)v4);
+    DataPtr = (const void *)Sexy::Buffer::GetDataPtr((Sexy::Buffer *)v6);
+    DataLen = Sexy::Buffer::GetDataLen((Sexy::Buffer *)v6);
+    Sexy::DataReader::OpenMemory((Sexy::DataReader *)v4, DataPtr, DataLen, 0);
+    Sexy::DataSync::DataSync((Sexy::DataSync *)v3, (Sexy::DataReader *)v4);
+    ProfileMgr::SyncState(v8, (Sexy::DataSync *)v3);
+    Sexy::DataSync::~DataSync((Sexy::DataSync *)v3);
+    Sexy::DataReader::~DataReader((Sexy::DataReader *)v4);
+    ProfileMgr::SaveBackup(v8);
+  }
+  std::string::~string((std::string *)v5);
+  Sexy::Buffer::~Buffer((Sexy::Buffer *)v6);
+}
+
+
+3078. __ZN10ProfileMgrC1Ev  (Address: 0x14b4c0)
+伪c代码:
+void __fastcall ProfileMgr::ProfileMgr(ProfileMgr *this)
+{
+  char *v1; // [sp+8h] [bp-A0h]
+  _DWORD *v3; // [sp+14h] [bp-94h]
+
+  *(_DWORD *)this = off_5402F8;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = 0;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 4) = (char *)this + 8;
+  *((_DWORD *)this + 5) = (char *)this + 8;
+  v1 = (char *)this + 8;
+  v3 = (_DWORD *)((char *)this + 12);
+  std::_Rb_tree<std::string,std::pair<std::string const,PlayerInfo>,std::_Select1st<std::pair<std::string const,PlayerInfo>>,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,PlayerInfo>>>::_M_erase(
+    (char *)this + 4,
+    0);
+  *((_DWORD *)this + 4) = v1;
+  *v3 = 0;
+  *((_DWORD *)this + 5) = v1;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 1;
+  *((_DWORD *)this + 8) = 1;
+  *((_DWORD *)this + 9) = time(0);
+}
+
+
+3088. __GLOBAL__I__ZN10ProfileMgrC2Ev  (Address: 0x14cddc)
+伪c代码:
+int __fastcall `global constructor keyed to'ProfileMgr::ProfileMgr(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

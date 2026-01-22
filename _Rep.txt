@@ -1,0 +1,27 @@
+
+11527. __ZNSs4_Rep10_M_refdataEv  (Address: 0x485214)
+伪c代码:
+// attributes: thunk
+int __fastcall std::string::_Rep::_M_refdata(std::string::_Rep *this)
+{
+  return __imp___ZNSs4_Rep10_M_refdataEv(this);
+}
+
+
+11528. __ZNSs4_Rep26_M_set_length_and_sharableEm  (Address: 0x485224)
+伪c代码:
+// attributes: thunk
+int __fastcall std::string::_Rep::_M_set_length_and_sharable(std::string::_Rep *this, unsigned int a2)
+{
+  return __imp___ZNSs4_Rep26_M_set_length_and_sharableEm(this, a2);
+}
+
+
+11529. __ZNSs4_Rep9_S_createEmmRKSaIcE  (Address: 0x485234)
+伪c代码:
+// attributes: thunk
+int __fastcall std::string::_Rep::_S_create(int a1, int a2)
+{
+  return __imp___ZNSs4_Rep9_S_createEmmRKSaIcE(a1, a2);
+}
+

@@ -1,0 +1,1056 @@
+9925. -[CoreUserInfo m_DeviceId]  (Address: 0x3ee12c)
+伪c代码:
+NSString *__cdecl -[CoreUserInfo m_DeviceId](CoreUserInfo *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_DeviceId);
+}
+
+------------------------------
+
+9926. -[CoreUserInfo m_ExcludedMessageIds]  (Address: 0x3ee13c)
+伪c代码:
+NSMutableArray *__cdecl -[CoreUserInfo m_ExcludedMessageIds](CoreUserInfo *self, SEL a2)
+{
+  return *(NSMutableArray **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_ExcludedMessageIds);
+}
+
+------------------------------
+
+9927. -[CoreUserInfo m_Messages]  (Address: 0x3ee14c)
+伪c代码:
+NSMutableArray *__cdecl -[CoreUserInfo m_Messages](CoreUserInfo *self, SEL a2)
+{
+  return *(NSMutableArray **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Messages);
+}
+
+------------------------------
+
+9928. -[CoreUserInfo m_DisabledEvents]  (Address: 0x3ee15c)
+伪c代码:
+NSMutableArray *__cdecl -[CoreUserInfo m_DisabledEvents](CoreUserInfo *self, SEL a2)
+{
+  return *(NSMutableArray **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_DisabledEvents);
+}
+
+------------------------------
+
+9929. -[CoreUserInfo m_bAppLoggingDisabled]  (Address: 0x3ee16c)
+伪c代码:
+bool __cdecl -[CoreUserInfo m_bAppLoggingDisabled](CoreUserInfo *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_bAppLoggingDisabled);
+}
+
+------------------------------
+
+9930. -[CoreUserInfo setM_bAppLoggingDisabled:]  (Address: 0x3ee17c)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_bAppLoggingDisabled:](CoreUserInfo *self, SEL a2, bool a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_bAppLoggingDisabled) = a3;
+}
+
+------------------------------
+
+9931. -[CoreUserInfo m_bUserLoggingDisabled]  (Address: 0x3ee18c)
+伪c代码:
+bool __cdecl -[CoreUserInfo m_bUserLoggingDisabled](CoreUserInfo *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_bUserLoggingDisabled);
+}
+
+------------------------------
+
+9932. -[CoreUserInfo setM_bUserLoggingDisabled:]  (Address: 0x3ee19c)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_bUserLoggingDisabled:](CoreUserInfo *self, SEL a2, bool a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_bUserLoggingDisabled) = a3;
+}
+
+------------------------------
+
+9933. -[CoreUserInfo m_EventsCounter]  (Address: 0x3ee1ac)
+伪c代码:
+NSMutableDictionary *__cdecl -[CoreUserInfo m_EventsCounter](CoreUserInfo *self, SEL a2)
+{
+  return *(NSMutableDictionary **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_EventsCounter);
+}
+
+------------------------------
+
+9934. -[CoreUserInfo m_Country]  (Address: 0x3ee1bc)
+伪c代码:
+NSString *__cdecl -[CoreUserInfo m_Country](CoreUserInfo *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Country);
+}
+
+------------------------------
+
+9935. -[CoreUserInfo m_UserName]  (Address: 0x3ee1cc)
+伪c代码:
+NSString *__cdecl -[CoreUserInfo m_UserName](CoreUserInfo *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_UserName);
+}
+
+------------------------------
+
+9936. -[CoreUserInfo m_bUserRegistered]  (Address: 0x3ee1dc)
+伪c代码:
+bool __cdecl -[CoreUserInfo m_bUserRegistered](CoreUserInfo *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_bUserRegistered);
+}
+
+------------------------------
+
+9937. -[CoreUserInfo setM_bUserRegistered:]  (Address: 0x3ee1ec)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_bUserRegistered:](CoreUserInfo *self, SEL a2, bool a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_bUserRegistered) = a3;
+}
+
+------------------------------
+
+9938. -[CoreUserInfo m_TrackingData]  (Address: 0x3ee1fc)
+伪c代码:
+NSMutableDictionary *__cdecl -[CoreUserInfo m_TrackingData](CoreUserInfo *self, SEL a2)
+{
+  return *(NSMutableDictionary **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_TrackingData);
+}
+
+------------------------------
+
+9939. -[CoreUserInfo m_ItemsLastUpdatedTime]  (Address: 0x3ee20c)
+伪c代码:
+NSDate *__cdecl -[CoreUserInfo m_ItemsLastUpdatedTime](CoreUserInfo *self, SEL a2)
+{
+  return *(NSDate **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_ItemsLastUpdatedTime);
+}
+
+------------------------------
+
+9940. -[CoreUserInfo m_ListLastUpdatedTime]  (Address: 0x3ee21c)
+伪c代码:
+NSDate *__cdecl -[CoreUserInfo m_ListLastUpdatedTime](CoreUserInfo *self, SEL a2)
+{
+  return *(NSDate **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_ListLastUpdatedTime);
+}
+
+------------------------------
+
+9941. -[CoreUserInfo m_bMarketOpt]  (Address: 0x3ee22c)
+伪c代码:
+bool __cdecl -[CoreUserInfo m_bMarketOpt](CoreUserInfo *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_bMarketOpt);
+}
+
+------------------------------
+
+9942. -[CoreUserInfo setM_bMarketOpt:]  (Address: 0x3ee23c)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_bMarketOpt:](CoreUserInfo *self, SEL a2, bool a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_bMarketOpt) = a3;
+}
+
+------------------------------
+
+9943. -[CoreUserInfo m_DeviceToken]  (Address: 0x3ee24c)
+伪c代码:
+NSString *__cdecl -[CoreUserInfo m_DeviceToken](CoreUserInfo *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_DeviceToken);
+}
+
+------------------------------
+
+9944. -[CoreUserInfo m_AppVersion]  (Address: 0x3ee25c)
+伪c代码:
+NSString *__cdecl -[CoreUserInfo m_AppVersion](CoreUserInfo *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_AppVersion);
+}
+
+------------------------------
+
+9945. -[CoreUserInfo m_LangCode]  (Address: 0x3ee26c)
+伪c代码:
+NSString *__cdecl -[CoreUserInfo m_LangCode](CoreUserInfo *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_LangCode);
+}
+
+------------------------------
+
+9946. -[CoreUserInfo m_DOB]  (Address: 0x3ee27c)
+伪c代码:
+NSString *__cdecl -[CoreUserInfo m_DOB](CoreUserInfo *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_DOB);
+}
+
+------------------------------
+
+9947. -[CoreUserInfo m_Password]  (Address: 0x3ee28c)
+伪c代码:
+NSString *__cdecl -[CoreUserInfo m_Password](CoreUserInfo *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Password);
+}
+
+------------------------------
+
+9948. -[CoreUserInfo m_Email]  (Address: 0x3ee29c)
+伪c代码:
+NSString *__cdecl -[CoreUserInfo m_Email](CoreUserInfo *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Email);
+}
+
+------------------------------
+
+9949. -[CoreUserInfo m_iDMGId]  (Address: 0x3ee2ac)
+伪c代码:
+int __cdecl -[CoreUserInfo m_iDMGId](CoreUserInfo *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_iDMGId);
+}
+
+------------------------------
+
+9950. -[CoreUserInfo setM_iDMGId:]  (Address: 0x3ee2bc)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_iDMGId:](CoreUserInfo *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_iDMGId) = (Class)a3;
+}
+
+------------------------------
+
+9951. -[CoreUserInfo m_BundleId]  (Address: 0x3ee2cc)
+伪c代码:
+NSString *__cdecl -[CoreUserInfo m_BundleId](CoreUserInfo *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_BundleId);
+}
+
+------------------------------
+
+9952. -[CoreUserInfo m_iAppSellId]  (Address: 0x3ee2dc)
+伪c代码:
+int __cdecl -[CoreUserInfo m_iAppSellId](CoreUserInfo *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_iAppSellId);
+}
+
+------------------------------
+
+9953. -[CoreUserInfo setM_iAppSellId:]  (Address: 0x3ee2ec)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_iAppSellId:](CoreUserInfo *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_iAppSellId) = (Class)a3;
+}
+
+------------------------------
+
+9954. -[CoreUserInfo m_iAppProdId]  (Address: 0x3ee2fc)
+伪c代码:
+int __cdecl -[CoreUserInfo m_iAppProdId](CoreUserInfo *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_iAppProdId);
+}
+
+------------------------------
+
+9955. -[CoreUserInfo setM_iAppProdId:]  (Address: 0x3ee30c)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_iAppProdId:](CoreUserInfo *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_iAppProdId) = (Class)a3;
+}
+
+------------------------------
+
+9956. -[CoreUserInfo m_iHWID]  (Address: 0x3ee31c)
+伪c代码:
+int __cdecl -[CoreUserInfo m_iHWID](CoreUserInfo *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_iHWID);
+}
+
+------------------------------
+
+9957. -[CoreUserInfo setM_iHWID:]  (Address: 0x3ee32c)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_iHWID:](CoreUserInfo *self, SEL a2, int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_iHWID) = (Class)a3;
+}
+
+------------------------------
+
+9958. -[CoreUserInfo m_EAUID]  (Address: 0x3ee33c)
+伪c代码:
+NSString *__cdecl -[CoreUserInfo m_EAUID](CoreUserInfo *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_EAUID);
+}
+
+------------------------------
+
+9959. -[CoreUserInfo assignSignedOutEAID:]  (Address: 0x3ee34c)
+伪c代码:
+void __cdecl -[CoreUserInfo assignSignedOutEAID:](CoreUserInfo *self, SEL a2, id a3)
+{
+  NSString *v4; // r0
+
+  v4 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@"), a3);
+  -[CoreUserInfo setM_EAUID:](self, "setM_EAUID:", v4);
+}
+
+------------------------------
+
+9960. -[CoreUserInfo messageFinished:keep:]  (Address: 0x3ee388)
+伪c代码:
+void __cdecl -[CoreUserInfo messageFinished:keep:](CoreUserInfo *self, SEL a2, id a3, char a4)
+{
+  int v4; // r8
+  void *v7; // r5
+  id v8; // r0
+
+  v4 = a4;
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Messages), "indexOfObject:");
+  if ( !v4 )
+  {
+    objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Messages), "removeObject:", a3);
+    v7 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_ExcludedMessageIds);
+    v8 = objc_msgSend(a3, "messageId");
+    objc_msgSend(v7, "addObject:", v8);
+  }
+}
+
+------------------------------
+
+9961. -[CoreUserInfo showMessages]  (Address: 0x3ee404)
+伪c代码:
+void __cdecl -[CoreUserInfo showMessages](CoreUserInfo *self, SEL a2)
+{
+  id v3; // r4
+
+  if ( objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Messages), "count") )
+  {
+    v3 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Messages), "objectAtIndex:", 0);
+    objc_msgSend(v3, "setDelegate:", self);
+    objc_msgSend(v3, "show");
+  }
+}
+
+------------------------------
+
+9962. -[CoreUserInfo copyWithZone:]  (Address: 0x3ee460)
+伪c代码:
+id __cdecl -[CoreUserInfo copyWithZone:](CoreUserInfo *self, SEL a2, _NSZone *a3)
+{
+  CoreUserInfo *v4; // r0
+  CoreUserInfo *v5; // r4
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  id v14; // r0
+  id v15; // r0
+  id v16; // r0
+  id v17; // r0
+  id v18; // r0
+  id v19; // r0
+  id v20; // r0
+  id v21; // r0
+  id v22; // r0
+  id v23; // r0
+  id v24; // r0
+  id v25; // r0
+  id v26; // r0
+  id v27; // r0
+  id v28; // r0
+  id v29; // r0
+  NSMutableDictionary *v30; // r0
+  NSMutableDictionary *v31; // r0
+  NSMutableDictionary *v32; // r0
+  NSMutableDictionary *v33; // r0
+  NSMutableDictionary *v34; // r0
+  NSMutableDictionary *v35; // r0
+  NSMutableArray *v36; // r0
+  NSMutableArray *v37; // r0
+  NSMutableArray *v38; // r0
+  NSMutableArray *v39; // r0
+  NSMutableArray *v40; // r0
+  NSMutableArray *v41; // r0
+  NSMutableArray *v42; // r0
+  NSMutableArray *v43; // r0
+  NSMutableArray *v44; // r0
+  id v45; // r0
+  id v46; // r0
+
+  v4 = MEMORY[0x6226E8](&OBJC_CLASS___CoreUserInfo, "allocWithZone:", a3);
+  v5 = -[CoreUserInfo init](v4, "init");
+  -[CoreUserInfo setM_iHWID:](
+    v5,
+    "setM_iHWID:",
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_iHWID));
+  -[CoreUserInfo setM_iAppProdId:](
+    v5,
+    "setM_iAppProdId:",
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_iAppProdId));
+  -[CoreUserInfo setM_iAppSellId:](
+    v5,
+    "setM_iAppSellId:",
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_iAppSellId));
+  -[CoreUserInfo setM_iDMGId:](
+    v5,
+    "setM_iDMGId:",
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_iDMGId));
+  -[CoreUserInfo setM_bMarketOpt:](
+    v5,
+    "setM_bMarketOpt:",
+    *((unsigned __int8 *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_bMarketOpt));
+  -[CoreUserInfo setM_bUserRegistered:](
+    v5,
+    "setM_bUserRegistered:",
+    *((unsigned __int8 *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_bUserRegistered));
+  v6 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_EAUID), "copy");
+  v7 = objc_msgSend(v6, "autorelease");
+  -[CoreUserInfo setM_EAUID:](v5, "setM_EAUID:", v7);
+  v8 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_BundleId), "copy");
+  v9 = objc_msgSend(v8, "autorelease");
+  -[CoreUserInfo setM_BundleId:](v5, "setM_BundleId:", v9);
+  v10 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Email), "copy");
+  v11 = objc_msgSend(v10, "autorelease");
+  -[CoreUserInfo setM_Email:](v5, "setM_Email:", v11);
+  v12 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Password), "copy");
+  v13 = objc_msgSend(v12, "autorelease");
+  -[CoreUserInfo setM_Password:](v5, "setM_Password:", v13);
+  v14 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_DOB), "copy");
+  v15 = objc_msgSend(v14, "autorelease");
+  -[CoreUserInfo setM_DOB:](v5, "setM_DOB:", v15);
+  v16 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_LangCode), "copy");
+  v17 = objc_msgSend(v16, "autorelease");
+  -[CoreUserInfo setM_LangCode:](v5, "setM_LangCode:", v17);
+  v18 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_AppVersion), "copy");
+  v19 = objc_msgSend(v18, "autorelease");
+  -[CoreUserInfo setM_AppVersion:](v5, "setM_AppVersion:", v19);
+  v20 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_DeviceToken), "copy");
+  v21 = objc_msgSend(v20, "autorelease");
+  -[CoreUserInfo setM_DeviceToken:](v5, "setM_DeviceToken:", v21);
+  v22 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_ItemsLastUpdatedTime), "copy");
+  v23 = objc_msgSend(v22, "autorelease");
+  -[CoreUserInfo setM_ItemsLastUpdatedTime:](v5, "setM_ItemsLastUpdatedTime:", v23);
+  v24 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_ListLastUpdatedTime), "copy");
+  v25 = objc_msgSend(v24, "autorelease");
+  -[CoreUserInfo setM_ListLastUpdatedTime:](v5, "setM_ListLastUpdatedTime:", v25);
+  v26 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_UserName), "copy");
+  v27 = objc_msgSend(v26, "autorelease");
+  -[CoreUserInfo setM_UserName:](v5, "setM_UserName:", v27);
+  v28 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Country), "copy");
+  v29 = objc_msgSend(v28, "autorelease");
+  -[CoreUserInfo setM_Country:](v5, "setM_Country:", v29);
+  v30 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+  v31 = MEMORY[0x6226EC](
+          v30,
+          "initWithDictionary:copyItems:",
+          *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_TrackingData),
+          1);
+  v32 = MEMORY[0x621874](v31, "autorelease");
+  -[CoreUserInfo setM_TrackingData:](v5, "setM_TrackingData:", v32);
+  v33 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+  v34 = MEMORY[0x6226EC](
+          v33,
+          "initWithDictionary:copyItems:",
+          *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_EventsCounter),
+          1);
+  v35 = MEMORY[0x621874](v34, "autorelease");
+  -[CoreUserInfo setM_EventsCounter:](v5, "setM_EventsCounter:", v35);
+  -[CoreUserInfo setM_bAppLoggingDisabled:](
+    v5,
+    "setM_bAppLoggingDisabled:",
+    *((unsigned __int8 *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_bAppLoggingDisabled));
+  -[CoreUserInfo setM_bUserLoggingDisabled:](
+    v5,
+    "setM_bUserLoggingDisabled:",
+    *((unsigned __int8 *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_bUserLoggingDisabled));
+  v36 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+  v37 = MEMORY[0x6226F0](
+          v36,
+          "initWithArray:copyItems:",
+          *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_DisabledEvents),
+          1);
+  v38 = MEMORY[0x621FC0](v37, "autorelease");
+  -[CoreUserInfo setM_DisabledEvents:](v5, "setM_DisabledEvents:", v38);
+  v39 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+  v40 = MEMORY[0x6226F0](
+          v39,
+          "initWithArray:copyItems:",
+          *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Messages),
+          1);
+  v41 = MEMORY[0x621FC0](v40, "autorelease");
+  -[CoreUserInfo setM_Messages:](v5, "setM_Messages:", v41);
+  v42 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+  v43 = MEMORY[0x6226F0](
+          v42,
+          "initWithArray:copyItems:",
+          *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_ExcludedMessageIds),
+          1);
+  v44 = MEMORY[0x621FC0](v43, "autorelease");
+  -[CoreUserInfo setM_ExcludedMessageIds:](v5, "setM_ExcludedMessageIds:", v44);
+  v45 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_DeviceId), "copy");
+  v46 = objc_msgSend(v45, "autorelease");
+  -[CoreUserInfo setM_DeviceId:](v5, "setM_DeviceId:", v46);
+  return v5;
+}
+
+------------------------------
+
+9963. -[CoreUserInfo dealloc]  (Address: 0x3ee8f4)
+伪c代码:
+void __cdecl -[CoreUserInfo dealloc](CoreUserInfo *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_EAUID), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Email), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Password), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_DOB), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_LangCode), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_AppVersion), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_DeviceToken), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_ListLastUpdatedTime), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_ItemsLastUpdatedTime), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_TrackingData), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_EventsCounter), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_DisabledEvents), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Messages), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_ExcludedMessageIds), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_BundleId), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_UserName), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Country), "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_DeviceId), "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___CoreUserInfo;
+  -[CoreUserInfo dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+9964. -[CoreUserInfo encodeWithCoder:]  (Address: 0x3eea70)
+伪c代码:
+void __cdecl -[CoreUserInfo encodeWithCoder:](CoreUserInfo *self, SEL a2, id a3)
+{
+  NSString *v5; // r0
+  NSString *v6; // r0
+  NSString *v7; // r0
+  NSString *v8; // r0
+  NSString *v9; // r0
+  NSString *v10; // r0
+  NSString *v11; // r0
+  NSDate *v12; // r0
+  NSDate *v13; // r0
+  NSMutableDictionary *v14; // r0
+  NSString *v15; // r0
+  NSMutableDictionary *v16; // r0
+  NSString *v17; // r0
+  NSString *v18; // r0
+  id v19; // r0
+  NSString *v20; // r0
+  id v21; // r0
+  NSString *v22; // r0
+  id v23; // r0
+  NSString *v24; // r0
+  id v25; // r0
+  NSString *v26; // r0
+  id v27; // r0
+  NSString *v28; // r0
+  id v29; // r0
+  NSString *v30; // r0
+  id v31; // r0
+  NSString *v32; // r0
+  id v33; // r0
+  NSString *v34; // r0
+  NSMutableArray *v35; // r0
+  NSMutableArray *v36; // r0
+  NSMutableArray *v37; // r0
+  NSString *v38; // r0
+
+  v5 = -[CoreUserInfo m_UserName](self, "m_UserName");
+  objc_msgSend(a3, "encodeObject:forKey:", v5, CFSTR("username"));
+  v6 = -[CoreUserInfo m_Email](self, "m_Email");
+  objc_msgSend(a3, "encodeObject:forKey:", v6, CFSTR("email"));
+  v7 = -[CoreUserInfo m_Password](self, "m_Password");
+  objc_msgSend(a3, "encodeObject:forKey:", v7, CFSTR("passcode"));
+  v8 = -[CoreUserInfo m_DOB](self, "m_DOB");
+  objc_msgSend(a3, "encodeObject:forKey:", v8, CFSTR("dob"));
+  v9 = -[CoreUserInfo m_LangCode](self, "m_LangCode");
+  objc_msgSend(a3, "encodeObject:forKey:", v9, CFSTR("langCode"));
+  v10 = -[CoreUserInfo m_AppVersion](self, "m_AppVersion");
+  objc_msgSend(a3, "encodeObject:forKey:", v10, CFSTR("appVersion"));
+  v11 = -[CoreUserInfo m_DeviceToken](self, "m_DeviceToken");
+  objc_msgSend(a3, "encodeObject:forKey:", v11, CFSTR("devToken"));
+  v12 = -[CoreUserInfo m_ListLastUpdatedTime](self, "m_ListLastUpdatedTime");
+  objc_msgSend(a3, "encodeObject:forKey:", v12, CFSTR("listUpdatedTime"));
+  v13 = -[CoreUserInfo m_ItemsLastUpdatedTime](self, "m_ItemsLastUpdatedTime");
+  objc_msgSend(a3, "encodeObject:forKey:", v13, CFSTR("itemsUpdatedTime"));
+  v14 = -[CoreUserInfo m_TrackingData](self, "m_TrackingData");
+  objc_msgSend(a3, "encodeObject:forKey:", v14, CFSTR("trackingData"));
+  v15 = -[CoreUserInfo m_Country](self, "m_Country");
+  objc_msgSend(a3, "encodeObject:forKey:", v15, CFSTR("country"));
+  v16 = -[CoreUserInfo m_EventsCounter](self, "m_EventsCounter");
+  objc_msgSend(a3, "encodeObject:forKey:", v16, CFSTR("eventsCounter"));
+  v17 = -[CoreUserInfo m_BundleId](self, "m_BundleId");
+  objc_msgSend(a3, "encodeObject:forKey:", v17, CFSTR("bundle_Id"));
+  v18 = -[CoreUserInfo m_EAUID](self, "m_EAUID");
+  objc_msgSend(a3, "encodeObject:forKey:", v18, CFSTR("eauid"));
+  v19 = -[CoreUserInfo m_iHWID](self, "m_iHWID");
+  v20 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v19);
+  objc_msgSend(a3, "encodeObject:forKey:", v20, CFSTR("hwid"));
+  v21 = -[CoreUserInfo m_iDMGId](self, "m_iDMGId");
+  v22 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v21);
+  objc_msgSend(a3, "encodeObject:forKey:", v22, CFSTR("dmgId"));
+  v23 = -[CoreUserInfo m_iAppProdId](self, "m_iAppProdId");
+  v24 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v23);
+  objc_msgSend(a3, "encodeObject:forKey:", v24, CFSTR("appProdId"));
+  v25 = -[CoreUserInfo m_iAppSellId](self, "m_iAppSellId");
+  v26 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v25);
+  objc_msgSend(a3, "encodeObject:forKey:", v26, CFSTR("appSellId"));
+  v27 = (id)-[CoreUserInfo m_bMarketOpt](self, "m_bMarketOpt");
+  v28 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v27);
+  objc_msgSend(a3, "encodeObject:forKey:", v28, CFSTR("marketOpt"));
+  v29 = (id)-[CoreUserInfo m_bUserRegistered](self, "m_bUserRegistered");
+  v30 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v29);
+  objc_msgSend(a3, "encodeObject:forKey:", v30, CFSTR("registered"));
+  v31 = (id)-[CoreUserInfo m_bUserLoggingDisabled](self, "m_bUserLoggingDisabled");
+  v32 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v31);
+  objc_msgSend(a3, "encodeObject:forKey:", v32, CFSTR("userLoggingDisabled"));
+  v33 = (id)-[CoreUserInfo m_bAppLoggingDisabled](self, "m_bAppLoggingDisabled");
+  v34 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v33);
+  objc_msgSend(a3, "encodeObject:forKey:", v34, CFSTR("appLoggingDisabled"));
+  v35 = -[CoreUserInfo m_DisabledEvents](self, "m_DisabledEvents");
+  objc_msgSend(a3, "encodeObject:forKey:", v35, CFSTR("disabledEvents"));
+  v36 = -[CoreUserInfo m_Messages](self, "m_Messages");
+  objc_msgSend(a3, "encodeObject:forKey:", v36, CFSTR("messages"));
+  v37 = -[CoreUserInfo m_ExcludedMessageIds](self, "m_ExcludedMessageIds");
+  objc_msgSend(a3, "encodeObject:forKey:", v37, CFSTR("excludedMessages"));
+  v38 = -[CoreUserInfo m_DeviceId](self, "m_DeviceId");
+  objc_msgSend(a3, "encodeObject:forKey:", v38, CFSTR("deviceId"));
+}
+
+------------------------------
+
+9965. -[CoreUserInfo initWithCoder:]  (Address: 0x3eee80)
+伪c代码:
+CoreUserInfo *__cdecl -[CoreUserInfo initWithCoder:](CoreUserInfo *self, SEL a2, id a3)
+{
+  CoreUserInfo *v4; // r11
+  unsigned int v5; // r8
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  id v14; // r0
+  id v15; // r0
+  id v16; // r0
+  id v17; // r0
+  id v18; // r0
+  id v19; // r0
+  id v20; // r0
+  id v21; // r0
+  id v22; // r0
+  id v23; // r0
+  id v24; // r0
+  id v25; // r0
+  id v26; // r0
+  unsigned __int8 v27; // r0
+  id v28; // r0
+  unsigned __int8 v29; // r0
+  id v30; // r0
+  unsigned __int8 v31; // r0
+  id v32; // r0
+  unsigned __int8 v33; // r0
+  id v34; // r0
+  id v35; // r0
+  id v36; // r0
+  id v37; // r0
+  id v38; // r5
+  id v39; // r4
+  id v40; // r0
+  id v41; // r0
+  id v42; // r0
+  id v43; // r0
+  objc_super v45; // [sp+24h] [bp-20h] BYREF
+
+  v45.receiver = self;
+  v45.super_class = (Class)&OBJC_CLASS___CoreUserInfo;
+  v4 = -[CoreUserInfo init](&v45, "init");
+  if ( v4 )
+  {
+    v5 = 0;
+    v6 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("username"));
+    -[CoreUserInfo setM_UserName:](v4, "setM_UserName:", v6);
+    v7 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("email"));
+    -[CoreUserInfo setM_Email:](v4, "setM_Email:", v7);
+    v8 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("passcode"));
+    -[CoreUserInfo setM_Password:](v4, "setM_Password:", v8);
+    v9 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("dob"));
+    -[CoreUserInfo setM_DOB:](v4, "setM_DOB:", v9);
+    v10 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("langCode"));
+    -[CoreUserInfo setM_LangCode:](v4, "setM_LangCode:", v10);
+    v11 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("appVersion"));
+    -[CoreUserInfo setM_AppVersion:](v4, "setM_AppVersion:", v11);
+    v12 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("devToken"));
+    -[CoreUserInfo setM_DeviceToken:](v4, "setM_DeviceToken:", v12);
+    v13 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("listUpdatedTime"));
+    -[CoreUserInfo setM_ListLastUpdatedTime:](v4, "setM_ListLastUpdatedTime:", v13);
+    v14 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("itemsUpdatedTime"));
+    -[CoreUserInfo setM_ItemsLastUpdatedTime:](v4, "setM_ItemsLastUpdatedTime:", v14);
+    v15 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("trackingData"));
+    -[CoreUserInfo setM_TrackingData:](v4, "setM_TrackingData:", v15);
+    v16 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("eventsCounter"));
+    -[CoreUserInfo setM_EventsCounter:](v4, "setM_EventsCounter:", v16);
+    v17 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("country"));
+    -[CoreUserInfo setM_Country:](v4, "setM_Country:", v17);
+    v18 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("bundle_Id"));
+    -[CoreUserInfo setM_BundleId:](v4, "setM_BundleId:", v18);
+    v19 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("eauid"));
+    -[CoreUserInfo setM_EAUID:](v4, "setM_EAUID:", v19);
+    -[CoreUserInfo setM_iHWID:](v4, "setM_iHWID:", 0);
+    v20 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("dmgId"));
+    v21 = objc_msgSend(v20, "intValue");
+    -[CoreUserInfo setM_iDMGId:](v4, "setM_iDMGId:", v21);
+    v22 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("appProdId"));
+    v23 = objc_msgSend(v22, "intValue");
+    -[CoreUserInfo setM_iAppProdId:](v4, "setM_iAppProdId:", v23);
+    v24 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("appSellId"));
+    v25 = objc_msgSend(v24, "intValue");
+    -[CoreUserInfo setM_iAppSellId:](v4, "setM_iAppSellId:", v25);
+    v26 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("marketOpt"));
+    v27 = (unsigned __int8)objc_msgSend(v26, "boolValue");
+    -[CoreUserInfo setM_bMarketOpt:](v4, "setM_bMarketOpt:", v27 != 0);
+    v28 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("registered"));
+    v29 = (unsigned __int8)objc_msgSend(v28, "boolValue");
+    -[CoreUserInfo setM_bUserRegistered:](v4, "setM_bUserRegistered:", v29 != 0);
+    v30 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("userLoggingDisabled"));
+    v31 = (unsigned __int8)objc_msgSend(v30, "boolValue");
+    -[CoreUserInfo setM_bUserLoggingDisabled:](v4, "setM_bUserLoggingDisabled:", v31 != 0);
+    v32 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("appLoggingDisabled"));
+    v33 = (unsigned __int8)objc_msgSend(v32, "boolValue");
+    -[CoreUserInfo setM_bAppLoggingDisabled:](v4, "setM_bAppLoggingDisabled:", v33 != 0);
+    v34 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("disabledEvents"));
+    -[CoreUserInfo setM_DisabledEvents:](v4, "setM_DisabledEvents:", v34);
+    v35 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("messages"));
+    -[CoreUserInfo setM_Messages:](v4, "setM_Messages:", v35);
+    v36 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("excludedMessages"));
+    -[CoreUserInfo setM_ExcludedMessageIds:](v4, "setM_ExcludedMessageIds:", v36);
+    v37 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("deviceId"));
+    -[CoreUserInfo setM_DeviceId:](v4, "setM_DeviceId:", v37);
+    while ( (unsigned int)objc_msgSend(*(id *)((char *)&v4->super.isa + OBJC_IVAR___CoreUserInfo_m_Messages), "count") > v5 )
+    {
+      v38 = objc_msgSend(*(id *)((char *)&v4->super.isa + OBJC_IVAR___CoreUserInfo_m_Messages), "objectAtIndex:", v5);
+      v39 = objc_msgSend(v38, "class");
+      v40 = MEMORY[0x6226F4](&OBJC_CLASS___IAMessage, "class");
+      if ( !(unsigned __int8)objc_msgSend(v39, "isEqual:", v40) )
+      {
+        v41 = MEMORY[0x6226F4](&OBJC_CLASS___IAMessage, "class");
+        if ( (unsigned __int8)objc_msgSend(v38, "isKindOfClass:", v41) )
+        {
+          v42 = objc_msgSend(v38, "copy");
+          v43 = objc_msgSend(v42, "autorelease");
+          objc_msgSend(
+            *(id *)((char *)&v4->super.isa + OBJC_IVAR___CoreUserInfo_m_Messages),
+            "replaceObjectAtIndex:withObject:",
+            v5,
+            v43);
+        }
+      }
+      ++v5;
+    }
+  }
+  return v4;
+}
+
+------------------------------
+
+9966. -[CoreUserInfo init]  (Address: 0x3ef384)
+伪c代码:
+CoreUserInfo *__cdecl -[CoreUserInfo init](CoreUserInfo *self, SEL a2)
+{
+  CoreUserInfo *v2; // r6
+  id v3; // r0
+  id v4; // r0
+  id v5; // r0
+  objc_super v7; // [sp+0h] [bp-14h] BYREF
+
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___CoreUserInfo;
+  v2 = -[CoreUserInfo init](&v7, "init");
+  -[CoreUserInfo setM_bUserLoggingDisabled:](v2, "setM_bUserLoggingDisabled:", 0);
+  -[CoreUserInfo setM_bAppLoggingDisabled:](v2, "setM_bAppLoggingDisabled:", 0);
+  v3 = MEMORY[0x6213D0](&OBJC_CLASS___NSMutableArray, "array");
+  -[CoreUserInfo setM_DisabledEvents:](v2, "setM_DisabledEvents:", v3);
+  v4 = MEMORY[0x6213D0](&OBJC_CLASS___NSMutableArray, "array");
+  -[CoreUserInfo setM_Messages:](v2, "setM_Messages:", v4);
+  v5 = MEMORY[0x6213D0](&OBJC_CLASS___NSMutableArray, "array");
+  -[CoreUserInfo setM_ExcludedMessageIds:](v2, "setM_ExcludedMessageIds:", v5);
+  return v2;
+}
+
+------------------------------
+
+9967. -[CoreUserInfo addMessage:]  (Address: 0x3ef438)
+伪c代码:
+void __cdecl -[CoreUserInfo addMessage:](CoreUserInfo *self, SEL a2, id a3)
+{
+  void *v4; // r5
+  id v5; // r0
+  _DWORD *v6; // r0
+  id v7; // r0
+  _DWORD *v8; // r3
+  id v9; // r8
+  int v10; // r11
+  int v11; // r5
+  id v12; // r4
+  id v14; // [sp+8h] [bp-80h]
+  _BYTE v15[64]; // [sp+10h] [bp-78h] BYREF
+  _DWORD *v16; // [sp+50h] [bp-38h] BYREF
+  _DWORD *v17; // [sp+54h] [bp-34h]
+  _DWORD *v18; // [sp+58h] [bp-30h]
+  _DWORD *v19; // [sp+5Ch] [bp-2Ch]
+  _DWORD *v20; // [sp+60h] [bp-28h]
+  _DWORD *v21; // [sp+64h] [bp-24h]
+  _DWORD *v22; // [sp+68h] [bp-20h]
+  _DWORD *v23; // [sp+6Ch] [bp-1Ch]
+
+  v4 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_ExcludedMessageIds);
+  v5 = objc_msgSend(a3, "messageId");
+  v6 = (_DWORD *)(unsigned __int8)objc_msgSend(v4, "containsObject:", v5);
+  if ( !(_BYTE)v6 )
+  {
+    v16 = v6;
+    v17 = v6;
+    v18 = v6;
+    v19 = v6;
+    v20 = v6;
+    v21 = v6;
+    v22 = v6;
+    v23 = v6;
+    v14 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Messages);
+    v7 = objc_msgSend(v14, "countByEnumeratingWithState:objects:count:", &v16, v15, 16);
+    if ( v7 )
+    {
+      v8 = v18;
+      v9 = v7;
+      v10 = *v18;
+LABEL_5:
+      v11 = 0;
+      while ( 1 )
+      {
+        if ( *v8 != v10 )
+          objc_enumerationMutation(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Messages));
+        v12 = objc_msgSend((id)v17[v11], "messageId");
+        if ( v12 == objc_msgSend(a3, "messageId") )
+          break;
+        if ( (unsigned int)v9 <= ++v11 )
+        {
+          v9 = objc_msgSend(v14, "countByEnumeratingWithState:objects:count:", &v16, v15, 16);
+          if ( v9 )
+          {
+            v8 = v18;
+            goto LABEL_5;
+          }
+          goto LABEL_12;
+        }
+        v8 = v18;
+      }
+    }
+    else
+    {
+LABEL_12:
+      objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___CoreUserInfo_m_Messages), "addObject:", a3);
+    }
+  }
+}
+
+------------------------------
+
+9968. -[CoreUserInfo setM_EAUID:]  (Address: 0x3ef544)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_EAUID:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_EAUID, a3, 0, 0);
+}
+
+------------------------------
+
+9969. -[CoreUserInfo setM_BundleId:]  (Address: 0x3ef56c)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_BundleId:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_BundleId, a3, 0, 0);
+}
+
+------------------------------
+
+9970. -[CoreUserInfo setM_Email:]  (Address: 0x3ef594)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_Email:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_Email, a3, 0, 0);
+}
+
+------------------------------
+
+9971. -[CoreUserInfo setM_Password:]  (Address: 0x3ef5bc)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_Password:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_Password, a3, 0, 0);
+}
+
+------------------------------
+
+9972. -[CoreUserInfo setM_DOB:]  (Address: 0x3ef5e4)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_DOB:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_DOB, a3, 0, 0);
+}
+
+------------------------------
+
+9973. -[CoreUserInfo setM_LangCode:]  (Address: 0x3ef60c)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_LangCode:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_LangCode, a3, 0, 0);
+}
+
+------------------------------
+
+9974. -[CoreUserInfo setM_AppVersion:]  (Address: 0x3ef634)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_AppVersion:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_AppVersion, a3, 0, 0);
+}
+
+------------------------------
+
+9975. -[CoreUserInfo setM_DeviceToken:]  (Address: 0x3ef65c)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_DeviceToken:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_DeviceToken, a3, 0, 0);
+}
+
+------------------------------
+
+9976. -[CoreUserInfo setM_ListLastUpdatedTime:]  (Address: 0x3ef684)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_ListLastUpdatedTime:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_ListLastUpdatedTime, a3, 0, 0);
+}
+
+------------------------------
+
+9977. -[CoreUserInfo setM_ItemsLastUpdatedTime:]  (Address: 0x3ef6ac)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_ItemsLastUpdatedTime:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_ItemsLastUpdatedTime, a3, 0, 0);
+}
+
+------------------------------
+
+9978. -[CoreUserInfo setM_TrackingData:]  (Address: 0x3ef6d4)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_TrackingData:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_TrackingData, a3, 0, 0);
+}
+
+------------------------------
+
+9979. -[CoreUserInfo setM_UserName:]  (Address: 0x3ef6fc)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_UserName:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_UserName, a3, 0, 0);
+}
+
+------------------------------
+
+9980. -[CoreUserInfo setM_Country:]  (Address: 0x3ef724)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_Country:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_Country, a3, 0, 0);
+}
+
+------------------------------
+
+9981. -[CoreUserInfo setM_EventsCounter:]  (Address: 0x3ef74c)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_EventsCounter:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_EventsCounter, a3, 0, 0);
+}
+
+------------------------------
+
+9982. -[CoreUserInfo setM_DisabledEvents:]  (Address: 0x3ef774)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_DisabledEvents:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_DisabledEvents, a3, 0, 0);
+}
+
+------------------------------
+
+9983. -[CoreUserInfo setM_Messages:]  (Address: 0x3ef79c)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_Messages:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_Messages, a3, 0, 0);
+}
+
+------------------------------
+
+9984. -[CoreUserInfo setM_ExcludedMessageIds:]  (Address: 0x3ef7c4)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_ExcludedMessageIds:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_ExcludedMessageIds, a3, 0, 0);
+}
+
+------------------------------
+
+9985. -[CoreUserInfo setM_DeviceId:]  (Address: 0x3ef7ec)
+伪c代码:
+void __cdecl -[CoreUserInfo setM_DeviceId:](CoreUserInfo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CoreUserInfo_m_DeviceId, a3, 0, 0);
+}
+
+------------------------------
+

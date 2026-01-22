@@ -1,0 +1,284 @@
+
+7815. __ZN4Sexy15ActiveFontLayerD0Ev  (Address: 0x3126e4)
+伪c代码:
+void __fastcall Sexy::ActiveFontLayer::~ActiveFontLayer(Sexy::ActiveFontLayer *this)
+{
+  void *v2; // r0
+  bool v3; // zf
+
+  *(_DWORD *)this = off_5458A8;
+  v2 = (void *)*((_DWORD *)this + 33);
+  if ( v2 )
+    operator delete(v2);
+  std::_Rb_tree<wchar_t,std::pair<wchar_t const,Sexy::TRect<int>>,std::_Select1st<std::pair<wchar_t const,Sexy::TRect<int>>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,Sexy::TRect<int>>>>::_M_erase(
+    (char *)this + 108,
+    *((_DWORD *)this + 29));
+  v3 = (Sexy::ActiveFontLayer *)((char *)this + 8) == 0;
+  if ( this != (Sexy::ActiveFontLayer *)-8 )
+    v3 = 0;
+  if ( !v3 )
+  {
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 92));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 80));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 68));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 56));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 44));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 32));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 20));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 8));
+  }
+  operator delete(this);
+}
+
+
+7816. __ZN4Sexy15ActiveFontLayerD1Ev  (Address: 0x31277c)
+伪c代码:
+void __fastcall Sexy::ActiveFontLayer::~ActiveFontLayer(Sexy::ActiveFontLayer *this)
+{
+  void *v2; // r0
+  bool v3; // zf
+
+  *(_DWORD *)this = off_5458A8;
+  v2 = (void *)*((_DWORD *)this + 33);
+  if ( v2 )
+    operator delete(v2);
+  std::_Rb_tree<wchar_t,std::pair<wchar_t const,Sexy::TRect<int>>,std::_Select1st<std::pair<wchar_t const,Sexy::TRect<int>>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,Sexy::TRect<int>>>>::_M_erase(
+    (char *)this + 108,
+    *((_DWORD *)this + 29));
+  v3 = (Sexy::ActiveFontLayer *)((char *)this + 8) == 0;
+  if ( this != (Sexy::ActiveFontLayer *)-8 )
+    v3 = 0;
+  if ( !v3 )
+  {
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 92));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 80));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 68));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 56));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 44));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 32));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 20));
+    Sexy::SharedImageRef::~SharedImageRef((Sexy::ActiveFontLayer *)((char *)this + 8));
+  }
+}
+
+
+7817. __ZN4Sexy15ActiveFontLayerC2ERKS0_  (Address: 0x31280c)
+伪c代码:
+void __fastcall Sexy::ActiveFontLayer::ActiveFontLayer(
+        Sexy::ActiveFontLayer *this,
+        const Sexy::ActiveFontLayer *a2,
+        int a3,
+        const Sexy::ActiveFontLayer *a4)
+{
+  const Sexy::ActiveFontLayer *v4; // r12
+  const Sexy::ActiveFontLayer **v5; // r6
+  const Sexy::ActiveFontLayer *v6; // r2
+  int v7; // r0
+  const Sexy::ActiveFontLayer *v8; // r1
+  int v9; // r1
+  __int64 v10; // r4
+  signed int v11; // r0
+  int v12; // r4
+  const Sexy::ActiveFontLayer **v13; // r0
+  const Sexy::ActiveFontLayer *v14; // r1
+  const Sexy::ActiveFontLayer **v15; // r0
+  const Sexy::ActiveFontLayer **i; // r4
+  char *v17; // r0
+  int v18; // r4
+  int *v19; // r1
+  int *v20; // r6
+  char *v21; // r8
+  int v24; // [sp+8h] [bp-A8h]
+  int v26; // [sp+18h] [bp-98h]
+
+  *(_DWORD *)this = off_5458A8;
+  *((_DWORD *)this + 1) = *((_DWORD *)a2 + 1);
+  v24 = 0;
+  while ( 1 )
+  {
+    v26 = v24;
+    v24 += 12;
+    if ( v24 == 108 )
+      break;
+    Sexy::SharedImageRef::SharedImageRef((int)this + v26 + 8);
+  }
+  v5 = 0;
+  *((_BYTE *)this + 104) = *((_BYTE *)a2 + 104);
+  *((_DWORD *)this + 28) = 0;
+  *((_DWORD *)this + 29) = 0;
+  *((_DWORD *)this + 30) = 0;
+  *((_DWORD *)this + 31) = 0;
+  *((_DWORD *)this + 32) = 0;
+  v6 = (Sexy::ActiveFontLayer *)((char *)this + 112);
+  *((_DWORD *)this + 30) = (char *)this + 112;
+  *((_DWORD *)this + 31) = (char *)this + 112;
+  if ( *((_DWORD *)a2 + 29) )
+  {
+    v7 = std::_Rb_tree<wchar_t,std::pair<wchar_t const,Sexy::TRect<int>>,std::_Select1st<std::pair<wchar_t const,Sexy::TRect<int>>>,std::less<wchar_t>,std::allocator<std::pair<wchar_t const,Sexy::TRect<int>>>>::_M_copy((char *)this + 108);
+    *((_DWORD *)this + 29) = v7;
+    v8 = (const Sexy::ActiveFontLayer *)v7;
+    do
+    {
+      v6 = v8;
+      v8 = (const Sexy::ActiveFontLayer *)*((_DWORD *)v8 + 2);
+    }
+    while ( v8 );
+    *((_DWORD *)this + 30) = v6;
+    do
+    {
+      v9 = v7;
+      v7 = *(_DWORD *)(v7 + 12);
+    }
+    while ( v7 );
+    *((_DWORD *)this + 31) = v9;
+    *((_DWORD *)this + 32) = *((_DWORD *)a2 + 32);
+  }
+  v10 = *(_QWORD *)((char *)a2 + 132);
+  *((_DWORD *)this + 33) = 0;
+  v11 = HIDWORD(v10) - v10;
+  *((_DWORD *)this + 34) = 0;
+  *((_DWORD *)this + 35) = 0;
+  if ( (HIDWORD(v10) - (int)v10) >> 4 )
+  {
+    v12 = v11 >> 4;
+    if ( (unsigned int)(v11 >> 4) >= 0x10000000 )
+      std::__throw_bad_alloc();
+    v13 = (const Sexy::ActiveFontLayer **)operator new(v11);
+    *((_DWORD *)this + 33) = v13;
+    v5 = v13;
+    *((_DWORD *)this + 34) = v13;
+    *((_DWORD *)this + 35) = &v13[4 * v12];
+  }
+  v14 = a2;
+  v15 = (const Sexy::ActiveFontLayer **)*((_DWORD *)a2 + 33);
+  for ( i = (const Sexy::ActiveFontLayer **)*((_DWORD *)a2 + 34); i != v15; v5 += 4 )
+  {
+    if ( v5 )
+    {
+      v14 = *v15;
+      v6 = v15[1];
+      a4 = v15[2];
+      v4 = v15[3];
+    }
+    v15 += 4;
+    if ( v5 )
+    {
+      *v5 = v14;
+      v5[1] = v6;
+      v5[2] = a4;
+      v5[3] = v4;
+    }
+  }
+  *((_DWORD *)this + 34) = v5;
+  v17 = (char *)this + 8;
+  v18 = -1;
+  v19 = (int *)((char *)a2 + 8);
+  while ( ++v18 < 8 )
+  {
+    v20 = v19 + 3;
+    v21 = v17 + 12;
+    Sexy::SharedImageRef::operator=((int)v17, v19);
+    v19 = v20;
+    v17 = v21;
+  }
+}
+
+
+7825. __ZN4Sexy15ActiveFontLayer27GenerateAlphaCorrectedImageEi  (Address: 0x313d38)
+伪c代码:
+void __fastcall Sexy::ActiveFontLayer::GenerateAlphaCorrectedImage(Sexy::ActiveFontLayer *this, int a2, int a3)
+{
+  int v3; // r0
+  int *v4; // r4
+  int v5; // r6
+  void (__fastcall *v6)(int, int, int); // r8
+  int v7; // r11
+  int v8; // r2
+  int v9; // r0
+  int v10; // r6
+  signed int v11; // r6
+  int v12; // r8
+  int v13; // r8
+  void *v14; // r8
+  int v15; // r0
+  int v16; // r0
+  int v17; // r0
+  int v18; // r6
+  int v19; // r5
+  int v20; // r8
+  int v21; // r0
+  void (__fastcall *v22)(int *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD); // [sp+10h] [bp-C8h]
+  int v23; // [sp+14h] [bp-C4h]
+  int *v26; // [sp+20h] [bp-B8h]
+  int v28[4]; // [sp+28h] [bp-B0h] BYREF
+  _BYTE v29[8]; // [sp+38h] [bp-A0h] BYREF
+  _BYTE v30[8]; // [sp+40h] [bp-98h] BYREF
+
+  v23 = Sexy::gSexyAppBase;
+  v22 = *(void (__fastcall **)(int *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD))(*(_DWORD *)Sexy::gSexyAppBase + 276);
+  v26 = (int *)(a2 + 92);
+  v3 = Sexy::SharedImageRef::operator->((int *)(a2 + 92));
+  std::operator+<char>((std::string *)v29, "!", (std::string *)(v3 + 16));
+  Sexy::StrFormat((Sexy *)v30, "AltFontImage%d", a3);
+  v22(v28, v23, v29, v30, 0, 1, 0);
+  v4 = (int *)(a2 + 12 * a3 + 8);
+  Sexy::SharedImageRef::operator=((int)v4, v28);
+  Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v28);
+  std::string::~string((std::string *)v30);
+  std::string::~string((std::string *)v29);
+  v5 = Sexy::SharedImageRef::operator->(v4);
+  v6 = *(void (__fastcall **)(int, int, int))(*(_DWORD *)v5 + 76);
+  v7 = *(_DWORD *)(Sexy::SharedImageRef::operator->(v26) + 20);
+  v8 = *(_DWORD *)(Sexy::SharedImageRef::operator->(v26) + 24);
+  v6(v5, v7, v8);
+  v9 = Sexy::SharedImageRef::operator->(v4);
+  (*(void (__fastcall **)(int, int, int))(*(_DWORD *)v9 + 120))(v9, 1, 1);
+  v10 = *(_DWORD *)(Sexy::SharedImageRef::operator->(v26) + 20);
+  v11 = *(_DWORD *)(Sexy::SharedImageRef::operator->(v26) + 24) * v10;
+  v12 = Sexy::SharedImageRef::operator->(v4);
+  *(_DWORD *)(v12 + 72) = operator new[](0x400u);
+  v13 = Sexy::SharedImageRef::operator->(v4);
+  *(_DWORD *)(v13 + 76) = operator new[](v11);
+  if ( *(_DWORD *)(Sexy::SharedImageRef::operator->(v26) + 72) )
+  {
+    v14 = *(void **)(Sexy::SharedImageRef::operator->(v4) + 76);
+    v15 = Sexy::SharedImageRef::operator->(v26);
+    memcpy(v14, *(const void **)(v15 + 76), v11);
+  }
+  else
+  {
+    v16 = Sexy::SharedImageRef::operator->(v26);
+    v17 = (*(int (__fastcall **)(int))(*(_DWORD *)v16 + 80))(v16);
+    if ( v11 >= 1 )
+    {
+      v18 = -v11;
+      v19 = v17;
+      v20 = 0;
+      do
+      {
+        *(_BYTE *)(*(_DWORD *)(Sexy::SharedImageRef::operator->(v4) + 76) - v20) = *(_BYTE *)(v19 - 4 * v20 + 3);
+        --v20;
+      }
+      while ( v18 != v20 );
+    }
+  }
+  v21 = Sexy::SharedImageRef::operator->(v4);
+  memcpy(*(void **)(v21 + 72), (char *)&Sexy::FONT_PALETTES + 1024 * a3, 0x400u);
+  Sexy::SharedImageRef::SharedImageRef((int)this, v4);
+}
+
+
+7866. __ZNSt4listIN4Sexy15ActiveFontLayerESaIS1_EE14_M_create_nodeERKS1_  (Address: 0x323d08)
+伪c代码:
+int __fastcall std::list<Sexy::ActiveFontLayer>::_M_create_node(int a1, const Sexy::ActiveFontLayer *a2)
+{
+  int v2; // r2
+  const Sexy::ActiveFontLayer *v3; // r3
+  int v5; // [sp+4h] [bp-9Ch]
+
+  v5 = operator new(0x98u);
+  if ( v5 != -8 )
+    Sexy::ActiveFontLayer::ActiveFontLayer((Sexy::ActiveFontLayer *)(v5 + 8), a2, v2, v3);
+  return v5;
+}
+

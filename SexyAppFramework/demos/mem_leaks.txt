@@ -1,0 +1,7 @@
+Memory Leak Report for Thu Jan 22 10:50:44 2026
+
+F:\desktop\fbyx\zhc\SexyAppFramework\source\demos\Demo5\Board.cpp(291) : Leak 12 bytes
+F:\desktop\fbyx\zhc\SexyAppFramework\source\demos\Demo5\Board.cpp(82) : Leak 4 bytes
+-----------------------------------------------------------
+Total Unfreed: 16 bytes (0KB)
+

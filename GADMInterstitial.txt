@@ -1,0 +1,238 @@
+5773. -[GADMInterstitial setDelegate:]  (Address: 0x25a048)
+伪c代码:
+void __cdecl -[GADMInterstitial setDelegate:](GADMInterstitial *self, SEL a2, id a3)
+{
+  MEMORY[0x621F94](self, "willChangeValueForKey:", CFSTR("delegate"));
+  self->delegate_ = (GADMDelegate *)a3;
+  -[GADMAdManager setDelegate:](self->adManager_, "setDelegate:", a3);
+  MEMORY[0x621F98](self, "didChangeValueForKey:", CFSTR("delegate"));
+}
+
+------------------------------
+
+5774. -[GADMInterstitial init]  (Address: 0x25a0b4)
+伪c代码:
+GADMInterstitial *__cdecl -[GADMInterstitial init](GADMInterstitial *self, SEL a2)
+{
+  GADMInterstitial *v2; // r0
+  GADMInterstitial *v3; // r4
+  NSNotificationCenter *v4; // r5
+  objc_super v6; // [sp+8h] [bp-1Ch] BYREF
+
+  v6.receiver = self;
+  v6.super_class = (Class)&OBJC_CLASS___GADMInterstitial;
+  v2 = -[GADMInterstitial init](&v6, "init");
+  v3 = v2;
+  if ( v2 )
+  {
+    v2->appInactive_ = 0;
+    v4 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+    -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+      v4,
+      "addObserver:selector:name:object:",
+      v3,
+      "resignActive:",
+      UIApplicationWillResignActiveNotification,
+      0);
+    -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+      v4,
+      "addObserver:selector:name:object:",
+      v3,
+      "becomeActive:",
+      UIApplicationDidBecomeActiveNotification,
+      0);
+  }
+  return v3;
+}
+
+------------------------------
+
+5775. -[GADMInterstitial requestAdWithType:config:delegate:]  (Address: 0x25a184)
+伪c代码:
+void __cdecl -[GADMInterstitial requestAdWithType:config:delegate:](
+        GADMInterstitial *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5)
+{
+  GADMAdManager *v8; // r0
+
+  if ( !self->adManager_ )
+  {
+    if ( (unsigned __int8)objc_msgSend(a3, "isInterstitial") )
+    {
+      self->delegate_ = (GADMDelegate *)a5;
+      v8 = MEMORY[0x621EE0](&OBJC_CLASS___GADMAdManager, "alloc");
+      self->adManager_ = -[GADMAdManager initWithDelegate:config:adUnit:adType:](
+                           v8,
+                           "initWithDelegate:config:adUnit:adType:",
+                           self->delegate_,
+                           a4,
+                           self,
+                           a3);
+      -[GADMAdManager buildPrioritizedAdNetCfgsAndMakeRequest](
+        self->adManager_,
+        "buildPrioritizedAdNetCfgsAndMakeRequest");
+    }
+  }
+}
+
+------------------------------
+
+5776. -[GADMInterstitial dealloc]  (Address: 0x25a228)
+伪c代码:
+void __cdecl -[GADMInterstitial dealloc](GADMInterstitial *self, SEL a2)
+{
+  NSNotificationCenter *v3; // r0
+  objc_super v4; // [sp+0h] [bp-14h] BYREF
+
+  -[GADMAdManager setDelegate:](self->adManager_, "setDelegate:", 0);
+  -[GADMAdManager setAdUnit:](self->adManager_, "setAdUnit:", 0);
+  MEMORY[0x621EE4](self->adManager_, "release");
+  self->adManager_ = 0;
+  v3 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  MEMORY[0x621AA8](v3, "removeObserver:", self);
+  self->delegate_ = 0;
+  v4.receiver = self;
+  v4.super_class = (Class)&OBJC_CLASS___GADMInterstitial;
+  -[GADMInterstitial dealloc](&v4, "dealloc");
+}
+
+------------------------------
+
+5777. -[GADMInterstitial presentFromRootViewController:]  (Address: 0x25a2e4)
+伪c代码:
+void __cdecl -[GADMInterstitial presentFromRootViewController:](GADMInterstitial *self, SEL a2, id a3)
+{
+  GADMAdNetworkConnectorImpl *v4; // r0
+  GADMAdNetworkAdapter *v5; // r5
+
+  v4 = -[GADMAdManager currConnector](self->adManager_, "currConnector");
+  v5 = -[GADMAdNetworkConnectorImpl adapter](v4, "adapter");
+  if ( (unsigned __int8)MEMORY[0x621ED4](v5, "respondsToSelector:", "presentInterstitialFromRootViewController:") )
+    MEMORY[0x621F9C](v5, "presentInterstitialFromRootViewController:", a3);
+}
+
+------------------------------
+
+5778. -[GADMInterstitial adNetworkConnector:didReceiveInterstitial:]  (Address: 0x25a350)
+伪c代码:
+void __cdecl -[GADMInterstitial adNetworkConnector:didReceiveInterstitial:](
+        GADMInterstitial *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  GADMInterstitial *v7; // r0
+
+  -[GADMAdManager adRequestReturnsFromConnector:](self->adManager_, "adRequestReturnsFromConnector:", a3);
+  if ( -[GADMAdManager currConnector](self->adManager_, "currConnector") == a3 )
+  {
+    self->lastReceivedAd_ = (NSObject *)a4;
+    if ( (unsigned __int8)MEMORY[0x621EF0](self->delegate_, "respondsToSelector:", "gadmDidReceiveInterstitial:") )
+    {
+      v7 = MEMORY[0x621FA0](self, "retain");
+      MEMORY[0x621FA8](v7, "autorelease");
+      MEMORY[0x621FA4](self->delegate_, "gadmDidReceiveInterstitial:", self);
+    }
+  }
+}
+
+------------------------------
+
+5779. -[GADMInterstitial adNetworkConnector:didFailInterstitial:]  (Address: 0x25a40c)
+伪c代码:
+void __cdecl -[GADMInterstitial adNetworkConnector:didFailInterstitial:](GADMInterstitial *self, SEL a2, id a3, id a4)
+{
+  -[GADMAdManager adRequestReturnsFromConnector:](self->adManager_, "adRequestReturnsFromConnector:", a3, a4);
+  if ( -[GADMAdManager currConnector](self->adManager_, "currConnector") == a3 )
+    -[GADMAdManager requestNextAdNetwork](self->adManager_, "requestNextAdNetwork");
+}
+
+------------------------------
+
+5780. -[GADMInterstitial resignActive:]  (Address: 0x25a464)
+伪c代码:
+void __cdecl -[GADMInterstitial resignActive:](GADMInterstitial *self, SEL a2, id a3)
+{
+  self->appInactive_ = 1;
+}
+
+------------------------------
+
+5781. -[GADMInterstitial becomeActive:]  (Address: 0x25a478)
+伪c代码:
+void __cdecl -[GADMInterstitial becomeActive:](GADMInterstitial *self, SEL a2, id a3)
+{
+  self->appInactive_ = 0;
+}
+
+------------------------------
+
+5782. -[GADMInterstitial notifyDelegateOfFailureToReceiveWithError:]  (Address: 0x25a48c)
+伪c代码:
+void __cdecl -[GADMInterstitial notifyDelegateOfFailureToReceiveWithError:](GADMInterstitial *self, SEL a2, id a3)
+{
+  GADMDelegate *v5; // r0
+  GADMInterstitial *v6; // r0
+  GADMDelegate *v7; // r0
+
+  v5 = -[GADMAdManager delegate](self->adManager_, "delegate");
+  if ( (unsigned __int8)MEMORY[0x621EF0](v5, "respondsToSelector:", "gadmDidFailToReceiveInterstitial:error:") )
+  {
+    v6 = MEMORY[0x621FA0](self, "retain");
+    MEMORY[0x621FA8](v6, "autorelease");
+    v7 = -[GADMAdManager delegate](self->adManager_, "delegate");
+    MEMORY[0x621FAC](v7, "gadmDidFailToReceiveInterstitial:error:", self, a3);
+  }
+}
+
+------------------------------
+
+5783. -[GADMInterstitial canMakeAdRequest]  (Address: 0x25a51c)
+伪c代码:
+char __cdecl -[GADMInterstitial canMakeAdRequest](GADMInterstitial *self, SEL a2)
+{
+  return 1;
+}
+
+------------------------------
+
+5784. -[GADMInterstitial getAdWithType:withConnector:]  (Address: 0x25a520)
+伪c代码:
+void __cdecl -[GADMInterstitial getAdWithType:withConnector:](GADMInterstitial *self, SEL a2, id a3, id a4)
+{
+  if ( (unsigned __int8)objc_msgSend(a3, "isInterstitial") )
+    objc_msgSend(a4, "getAdFromAdapterWithType:", a3);
+}
+
+------------------------------
+
+5785. -[GADMInterstitial adManager]  (Address: 0x25a558)
+伪c代码:
+GADMAdManager *__cdecl -[GADMInterstitial adManager](GADMInterstitial *self, SEL a2)
+{
+  return self->adManager_;
+}
+
+------------------------------
+
+5786. -[GADMInterstitial delegate]  (Address: 0x25a568)
+伪c代码:
+GADMDelegate *__cdecl -[GADMInterstitial delegate](GADMInterstitial *self, SEL a2)
+{
+  return self->delegate_;
+}
+
+------------------------------
+
+5787. -[GADMInterstitial lastReceivedAd]  (Address: 0x25a578)
+伪c代码:
+NSObject *__cdecl -[GADMInterstitial lastReceivedAd](GADMInterstitial *self, SEL a2)
+{
+  return self->lastReceivedAd_;
+}
+
+------------------------------
+

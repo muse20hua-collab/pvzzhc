@@ -1,0 +1,284 @@
+
+3381. __ZN17SeedPacketsWidget7MouseUpEiii  (Address: 0x171ca8)
+伪c代码:
+int __fastcall SeedPacketsWidget::MouseUp(int this, int a2, int a3, int a4)
+{
+  int v4; // r5
+  int v5; // r6
+  int v6; // r0
+  int v7; // r1
+  int v8; // r0
+
+  if ( (a3 | a2) >= 0 )
+  {
+    v4 = this;
+    v5 = a2 / (Sexy::SEED_PACKET_HORIZ_GAP + Sexy::SMALL_SEEDPACKET_WIDTH);
+    v6 = a3 / (Sexy::SEED_PACKET_VERT_GAP + Sexy::SMALL_SEEDPACKET_HEIGHT);
+    if ( Sexy::SeedPacketsWidget_SeedsPerRow - 1 < v5 )
+      v5 = Sexy::SeedPacketsWidget_SeedsPerRow - 1;
+    v7 = v5 + Sexy::SeedPacketsWidget_SeedsPerRow * v6;
+    v8 = Sexy::SeedPacketsWidget_SeedsPerRow * v6;
+    if ( v5 < 0 )
+      v7 = v8;
+    return (***(int (__fastcall ****)(_DWORD, int))(v4 + 164))(*(_DWORD *)(v4 + 164), v7);
+  }
+  return this;
+}
+
+
+3412. __ZN17SeedPacketsWidget4DrawEPN4Sexy8GraphicsE  (Address: 0x172168)
+伪c代码:
+void __fastcall SeedPacketsWidget::Draw(SeedPacketsWidget *this, Sexy::Graphics *a2)
+{
+  int IsGroupLoaded; // r4
+  Sexy::ResourceManager **v3; // [sp+4h] [bp-ACh]
+  _BYTE v6[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE v7[8]; // [sp+18h] [bp-98h] BYREF
+
+  v3 = (Sexy::ResourceManager **)*((_DWORD *)this + 38);
+  std::allocator<char>::allocator(v7, a2);
+  std::string::string(v6, "SeedPackets", v7);
+  IsGroupLoaded = LawnApp::IsGroupLoaded(v3, (const std::string *)v6);
+  std::string::~string((std::string *)v6);
+  std::allocator<char>::~allocator(v7);
+  if ( IsGroupLoaded )
+  {
+    SeedPacketsWidget::DrawPackets(this, a2, 0, 1);
+    SeedPacketsWidget::DrawPackets(this, a2, 1, 0);
+  }
+}
+
+
+3426. __ZN17SeedPacketsWidget11DrawPacketsEPN4Sexy8GraphicsEbb  (Address: 0x174230)
+伪c代码:
+int __fastcall SeedPacketsWidget::DrawPackets(SeedPacketsWidget *this, Sexy::Graphics *a2, int a3, int a4)
+{
+  int32x2_t v4; // d0
+  int32x2_t v5; // d1
+  int v6; // r4
+  int v7; // r12
+  int v8; // r0
+  int i; // r5
+  int v10; // r8
+  int v11; // r10
+  int v12; // r11
+  int v13; // r4
+  int v14; // r4
+  int v15; // r1
+  int *v16; // r5
+  int v17; // r0
+  int v18; // r2
+  _DWORD *v19; // r1
+  _DWORD *v20; // r3
+  unsigned int v21; // r12
+  int v22; // r6
+  int v23; // r10
+  int v24; // r8
+  LawnApp *v25; // r0
+  _BOOL4 IsChineseLevel; // r0
+  int v27; // r6
+  unsigned int v28; // r10
+  bool v29; // zf
+  int v30; // r8
+  int v31; // r5
+  int result; // r0
+  int v33; // [sp+1Ch] [bp-34h]
+  int v34; // [sp+20h] [bp-30h]
+  int v35; // [sp+24h] [bp-2Ch]
+  int v36; // [sp+24h] [bp-2Ch]
+
+  v6 = Sexy::SeedPacketsWidget_SeedsPerRow;
+  v7 = Sexy::SeedPacketsWidget_SeedsPerRow * *((_DWORD *)this + 39);
+  if ( v7 >= 1 )
+  {
+    v33 = v7 - 1;
+    v8 = -240;
+    for ( i = 0; ; ++i )
+    {
+      v35 = v8;
+      v10 = Sexy::SMALL_SEEDPACKET_HEIGHT;
+      v11 = Sexy::SEED_PACKET_VERT_GAP;
+      v12 = i / v6;
+      if ( i != 48 )
+      {
+        v13 = (Sexy::SEED_PACKET_HORIZ_GAP + Sexy::SMALL_SEEDPACKET_WIDTH) * (i % v6);
+        if ( LawnApp::HasSeedType(*((_DWORD *)this + 38), i) )
+        {
+          if ( *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 38) + 1840) - v35) != 3 )
+          {
+            v5.i32[0] = v13;
+            v4.i32[0] = (v11 + v10) * v12;
+            v4 = (int32x2_t)vcvt_f32_s32(v4);
+            v5 = (int32x2_t)vcvt_f32_s32(v5);
+            if ( *((_BYTE *)this + 160) )
+              DrawSmallSeedPacket((int)a2, v5.i32[0], v4.i32[0], 48, i, 0.0, 55, a3, 0, a4, a4);
+            else
+              DrawSmallSeedPacket((int)a2, v5.i32[0], v4.i32[0], i, -1, 0.0, 55, a3, 0, a4, a4);
+          }
+        }
+        else
+        {
+          Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_SEEDPACKETSILHOUETTE, v13, (v11 + v10) * v12);
+        }
+      }
+      if ( v33 == i )
+        break;
+      v8 = v35 - 60;
+      v6 = Sexy::SeedPacketsWidget_SeedsPerRow;
+    }
+  }
+  v14 = 0;
+  v36 = 256;
+  do
+  {
+    if ( !LawnApp::HasSeedType(*((_DWORD *)this + 38), v14) )
+      goto LABEL_52;
+    v34 = *(_DWORD *)(*((_DWORD *)this + 38) + 1840);
+    v15 = v34 + v36;
+    switch ( *(_DWORD *)(v34 + v36 - 16) )
+    {
+      case 0:
+      case 2:
+      case 4:
+        goto LABEL_52;
+      case 3:
+        goto LABEL_16;
+      default:
+        if ( !*((_BYTE *)this + 160) )
+          goto LABEL_52;
+LABEL_16:
+        v16 = (int *)(v15 - 20);
+        v17 = Board::SeedNotRecommendedForLevel(*(_DWORD *)(v34 + 3388), *(_DWORD *)(v15 - 20));
+        if ( (v17 & 1) == 0 )
+          goto LABEL_24;
+        v18 = -1;
+        v19 = (_DWORD *)(v34 + 236);
+        break;
+    }
+    while ( 1 )
+    {
+      ++v18;
+      v20 = v19;
+      if ( v18 >= 49 )
+        break;
+      v21 = v19[1];
+      v19 += 15;
+      if ( v21 <= 1 && (*v20 == 35 || *v20 == 48 && v20[5] == 35) )
+      {
+        v17 &= ~1u;
+        break;
+      }
+    }
+LABEL_24:
+    v22 = 115;
+    if ( !v17 )
+    {
+      v23 = *v16;
+      v24 = *(_DWORD *)(*((_DWORD *)this + 38) + 1840);
+      v25 = *(LawnApp **)(v24 + 3384);
+      if ( *((_DWORD *)v25 + 472) == 30 )
+      {
+        v22 = 115;
+        if ( v23 > 40 )
+        {
+          if ( v23 == 41 )
+            goto LABEL_49;
+        }
+        else if ( (unsigned int)v23 <= 0x18 && ((1 << v23) & 0x1000302) != 0 )
+        {
+          goto LABEL_49;
+        }
+      }
+      IsChineseLevel = LawnApp::IsChineseLevel(v25);
+      v27 = *(_DWORD *)(*(_DWORD *)(v24 + 3384) + 1888);
+      if ( !IsChineseLevel )
+      {
+        if ( v27 == 125 )
+        {
+LABEL_40:
+          v22 = 115;
+          if ( v23 == 12 )
+            goto LABEL_49;
+          v29 = v23 == 31;
+          if ( v23 != 31 )
+            v29 = v23 == 45;
+          if ( v29 )
+            goto LABEL_49;
+        }
+LABEL_44:
+        v30 = *v16;
+        if ( LawnApp::IsTrialStageLocked(*(LawnApp **)(*(_DWORD *)(*((_DWORD *)this + 38) + 1840) + 3384)) )
+        {
+          v22 = 115;
+          if ( (unsigned int)(v30 - 17) >= 2 )
+            v22 = 255;
+        }
+        else
+        {
+          v22 = 255;
+        }
+        goto LABEL_49;
+      }
+      if ( v27 == 125 )
+        goto LABEL_40;
+      v22 = 115;
+      if ( v23 > 20 )
+      {
+        v28 = v23 - 21;
+        if ( v28 > 0x19 || ((1 << v28) & 0x3000401) == 0 )
+          goto LABEL_44;
+      }
+      else if ( v23 != 12 )
+      {
+        goto LABEL_44;
+      }
+    }
+LABEL_49:
+    v31 = *v16;
+    v4.i32[0] = (Sexy::SEED_PACKET_VERT_GAP + Sexy::SMALL_SEEDPACKET_HEIGHT)
+              * (v31
+               / Sexy::SeedPacketsWidget_SeedsPerRow);
+    v4 = (int32x2_t)vcvt_f32_s32(v4);
+    v5.i32[0] = (Sexy::SEED_PACKET_HORIZ_GAP + Sexy::SMALL_SEEDPACKET_WIDTH)
+              * (v31 % Sexy::SeedPacketsWidget_SeedsPerRow);
+    v5 = (int32x2_t)vcvt_f32_s32(v5);
+    if ( *((_BYTE *)this + 160) )
+      DrawSmallSeedPacket((int)a2, v5.i32[0], v4.i32[0], 48, v31, 0.0, v22, a3, 0, a4, a4);
+    else
+      DrawSmallSeedPacket((int)a2, v5.i32[0], v4.i32[0], v31, *(_DWORD *)(v34 + v36), 0.0, v22, a3, 0, a4, a4);
+LABEL_52:
+    ++v14;
+    result = v36 + 60;
+    v36 += 60;
+  }
+  while ( v14 != 49 );
+  return result;
+}
+
+
+3449. __ZN17SeedPacketsWidgetD0Ev  (Address: 0x178dec)
+伪c代码:
+void __fastcall SeedPacketsWidget::~SeedPacketsWidget(SeedPacketsWidget *this)
+{
+  *(_DWORD *)this = off_540828;
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+
+
+3450. __ZN17SeedPacketsWidgetD1Ev  (Address: 0x178e1c)
+伪c代码:
+void __fastcall SeedPacketsWidget::~SeedPacketsWidget(SeedPacketsWidget *this)
+{
+  *(_DWORD *)this = off_540828;
+  Sexy::Widget::~Widget(this);
+}
+
+
+3452. __GLOBAL__I__ZN17SeedPacketsWidgetC2EP7LawnAppibP25SeedPacketsWidgetListener  (Address: 0x178e60)
+伪c代码:
+int __fastcall `global constructor keyed to'SeedPacketsWidget::SeedPacketsWidget(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

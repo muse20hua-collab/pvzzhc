@@ -1,0 +1,208 @@
+5227. +[GADClickTracker activeTrackings]  (Address: 0x248ccc)
+伪c代码:
+char __cdecl +[GADClickTracker activeTrackings](id a1, SEL a2)
+{
+  char result; // r0
+
+  result = trackingCount;
+  if ( trackingCount )
+    return 1;
+  return result;
+}
+
+------------------------------
+
+5228. -[GADClickTracker trackingURL]  (Address: 0x248ce0)
+伪c代码:
+NSURL *__cdecl -[GADClickTracker trackingURL](GADClickTracker *self, SEL a2)
+{
+  return -[GADCachedFile httpDestinationURL](self->tracker_, "httpDestinationURL");
+}
+
+------------------------------
+
+5229. -[GADClickTracker dealloc]  (Address: 0x248d04)
+伪c代码:
+void __cdecl -[GADClickTracker dealloc](GADClickTracker *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  -[GADClickTracker reset](self, "reset");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADClickTracker;
+  -[GADClickTracker dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5230. -[GADClickTracker trackURL:]  (Address: 0x248d44)
+伪c代码:
+void __cdecl -[GADClickTracker trackURL:](GADClickTracker *self, SEL a2, id a3)
+{
+  GADCachedFile *v5; // r0
+
+  if ( a3 )
+  {
+    -[GADClickTracker reset](self, "reset");
+    -[GADClickTracker beginBackgroundTask](self, "beginBackgroundTask");
+    v5 = MEMORY[0x621B94](&OBJC_CLASS___GADCachedFile, "alloc");
+    self->tracker_ = -[GADCachedFile initWithDelegate:URL:](v5, "initWithDelegate:URL:", self, a3);
+    -[GADCachedFile validate](self->tracker_, "validate");
+  }
+}
+
+------------------------------
+
+5231. -[GADClickTracker reset]  (Address: 0x248dcc)
+伪c代码:
+void __cdecl -[GADClickTracker reset](GADClickTracker *self, SEL a2)
+{
+  self->hasTracked_ = 0;
+  -[GADCachedFile setDelegate:](self->tracker_, "setDelegate:", 0);
+  -[GADCachedFile invalidate](self->tracker_, "invalidate");
+  MEMORY[0x621B98](self->tracker_, "release");
+  self->tracker_ = 0;
+  -[GADClickTracker endBackgroundTask](self, "endBackgroundTask");
+}
+
+------------------------------
+
+5232. -[GADClickTracker cachedFile:shouldRedirectToURL:]  (Address: 0x248e44)
+伪c代码:
+id __cdecl -[GADClickTracker cachedFile:shouldRedirectToURL:](GADClickTracker *self, SEL a2, id a3, id a4)
+{
+  void *v6; // r6
+  id v7; // r0
+  id v8; // r0
+
+  v6 = 0;
+  v7 = objc_msgSend(a4, "scheme");
+  v8 = objc_msgSend(v7, "lowercaseString");
+  if ( !(unsigned __int8)objc_msgSend(v8, "hasPrefix:", CFSTR("http")) )
+  {
+    -[GADClickTracker cachedFileDownloadDidEnd:](self, "cachedFileDownloadDidEnd:", a3);
+    return MEMORY[0x621600](&OBJC_CLASS___NSError, "errorWithDomain:code:userInfo:", kGADErrorDomain[0], 0, 0);
+  }
+  return v6;
+}
+
+------------------------------
+
+5233. -[GADClickTracker cachedFileDownloadDidEnd:]  (Address: 0x248edc)
+伪c代码:
+void __cdecl -[GADClickTracker cachedFileDownloadDidEnd:](GADClickTracker *self, SEL a2, id a3)
+{
+  NSURL *v4; // r5
+  id v5; // r0
+  GADClickTrackerDelegate *delegate; // r6
+  NSURL *v7; // r0
+
+  if ( !self->hasTracked_ )
+  {
+    self->hasTracked_ = 1;
+    v4 = -[GADCachedFile sourceURL](self->tracker_, "sourceURL");
+    v5 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+    objc_msgSend(v5, "addClickTrackingURL:", v4);
+    if ( (unsigned __int8)MEMORY[0x621B9C](self->delegate_, "respondsToSelector:", "tracker:didRedirect:") )
+    {
+      delegate = self->delegate_;
+      v7 = -[GADClickTracker trackingURL](self, "trackingURL");
+      MEMORY[0x621BA0](delegate, "tracker:didRedirect:", self, v7);
+    }
+    -[GADClickTracker endBackgroundTask](self, "endBackgroundTask");
+  }
+}
+
+------------------------------
+
+5234. -[GADClickTracker cachedFile:downloadDidFail:]  (Address: 0x248fb0)
+伪c代码:
+void __cdecl -[GADClickTracker cachedFile:downloadDidFail:](GADClickTracker *self, SEL a2, id a3, id a4)
+{
+  if ( !self->hasTracked_ )
+  {
+    self->hasTracked_ = 1;
+    if ( (unsigned __int8)MEMORY[0x621B9C](self->delegate_, "respondsToSelector:", "tracker:didFailWithError:") )
+      MEMORY[0x621BA4](self->delegate_, "tracker:didFailWithError:", self, a4);
+    -[GADClickTracker endBackgroundTask](self, "endBackgroundTask");
+  }
+}
+
+------------------------------
+
+5235. -[GADClickTracker beginBackgroundTask]  (Address: 0x249028)
+伪c代码:
+void __cdecl -[GADClickTracker beginBackgroundTask](GADClickTracker *self, SEL a2)
+{
+  UIApplication *v3; // r6
+  _DWORD v4[9]; // [sp+0h] [bp-24h] BYREF
+
+  v3 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  if ( (unsigned __int8)MEMORY[0x6217C8](v3, "respondsToSelector:", "beginBackgroundTaskWithExpirationHandler:") )
+  {
+    v4[0] = _NSConcreteStackBlock;
+    v4[1] = 1107296256;
+    v4[2] = 0;
+    v4[3] = __38__GADClickTracker_beginBackgroundTask__block_invoke_0;
+    v4[4] = &__block_descriptor_tmp_0;
+    v4[5] = self;
+    self->backgroundTaskID_ = MEMORY[0x6217C4](v3, "beginBackgroundTaskWithExpirationHandler:", v4);
+  }
+  else
+  {
+    ++trackingCount;
+  }
+}
+
+------------------------------
+
+5239. -[GADClickTracker endBackgroundTask]  (Address: 0x24910c)
+伪c代码:
+void __cdecl -[GADClickTracker endBackgroundTask](GADClickTracker *self, SEL a2)
+{
+  UIApplication *v3; // r6
+
+  if ( self->backgroundTaskID_ )
+  {
+    v3 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    if ( (unsigned __int8)MEMORY[0x6217C8](v3, "respondsToSelector:", "endBackgroundTask:") )
+    {
+      MEMORY[0x6217D0](v3, "endBackgroundTask:", self->backgroundTaskID_);
+      self->backgroundTaskID_ = 0;
+    }
+  }
+  else if ( trackingCount )
+  {
+    --trackingCount;
+  }
+}
+
+------------------------------
+
+5240. -[GADClickTracker delegate]  (Address: 0x2491a0)
+伪c代码:
+GADClickTrackerDelegate *__cdecl -[GADClickTracker delegate](GADClickTracker *self, SEL a2)
+{
+  return self->delegate_;
+}
+
+------------------------------
+
+5241. -[GADClickTracker setDelegate:]  (Address: 0x2491b0)
+伪c代码:
+void __cdecl -[GADClickTracker setDelegate:](GADClickTracker *self, SEL a2, id a3)
+{
+  self->delegate_ = (GADClickTrackerDelegate *)a3;
+}
+
+------------------------------
+
+5242. -[GADClickTracker hasTracked]  (Address: 0x2491c0)
+伪c代码:
+char __cdecl -[GADClickTracker hasTracked](GADClickTracker *self, SEL a2)
+{
+  return self->hasTracked_;
+}
+
+------------------------------
+

@@ -1,0 +1,278 @@
+8737. -[ChainedRequest getOriginalRequestId]  (Address: 0x35b028)
+伪c代码:
+int __cdecl -[ChainedRequest getOriginalRequestId](ChainedRequest *self, SEL a2)
+{
+  return *(int *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequest_m_OriginalRequestId);
+}
+
+------------------------------
+
+8738. -[ChainedRequest initOriginalRequestId:successEvent:errorEvent:]  (Address: 0x35b038)
+伪c代码:
+void __cdecl -[ChainedRequest initOriginalRequestId:successEvent:errorEvent:](
+        ChainedRequest *self,
+        SEL a2,
+        int a3,
+        int a4,
+        int a5)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequest_m_OriginalRequestId) = (Class)a3;
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequest_m_OriginalSuccessEvent) = (Class)a4;
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequest_m_OriginalErrorEvent) = (Class)a5;
+}
+
+------------------------------
+
+8739. -[ChainedRequest removeRequestIdOnFinish:]  (Address: 0x35b060)
+伪c代码:
+void __cdecl -[ChainedRequest removeRequestIdOnFinish:](ChainedRequest *self, SEL a2, bool a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___ChainedRequest_m_RemoveRequestIdOnFinish) = a3;
+}
+
+------------------------------
+
+8740. -[ChainedRequest isWaitingForResponseFromRequestId:state:]  (Address: 0x35b070)
+伪c代码:
+bool __cdecl -[ChainedRequest isWaitingForResponseFromRequestId:state:](ChainedRequest *self, SEL a2, int a3, int a4)
+{
+  return 0;
+}
+
+------------------------------
+
+8741. -[ChainedRequest isWaitingForResponseFromRequestId:event:]  (Address: 0x35b074)
+伪c代码:
+bool __cdecl -[ChainedRequest isWaitingForResponseFromRequestId:event:](ChainedRequest *self, SEL a2, int a3, int a4)
+{
+  return 0;
+}
+
+------------------------------
+
+8742. -[ChainedRequest isWaitingForNotificationEvent:]  (Address: 0x35b078)
+伪c代码:
+bool __cdecl -[ChainedRequest isWaitingForNotificationEvent:](ChainedRequest *self, SEL a2, int a3)
+{
+  return 0;
+}
+
+------------------------------
+
+8743. -[ChainedRequest handleResponseFromRequestId:state:data:]  (Address: 0x35b07c)
+伪c代码:
+void __cdecl -[ChainedRequest handleResponseFromRequestId:state:data:](
+        ChainedRequest *self,
+        SEL a2,
+        int a3,
+        int a4,
+        void *a5)
+{
+  ;
+}
+
+------------------------------
+
+8744. -[ChainedRequest handleResponseFromRequestId:event:data:]  (Address: 0x35b080)
+伪c代码:
+void __cdecl -[ChainedRequest handleResponseFromRequestId:event:data:](
+        ChainedRequest *self,
+        SEL a2,
+        int a3,
+        int a4,
+        void *a5)
+{
+  ;
+}
+
+------------------------------
+
+8745. -[ChainedRequest handleNotificationEvent:]  (Address: 0x35b084)
+伪c代码:
+void __cdecl -[ChainedRequest handleNotificationEvent:](ChainedRequest *self, SEL a2, int a3)
+{
+  ;
+}
+
+------------------------------
+
+8746. -[ChainedRequest isWaitingToSendNextRequest]  (Address: 0x35b088)
+伪c代码:
+bool __cdecl -[ChainedRequest isWaitingToSendNextRequest](ChainedRequest *self, SEL a2)
+{
+  return 0;
+}
+
+------------------------------
+
+8747. -[ChainedRequest sendNextRequest]  (Address: 0x35b08c)
+伪c代码:
+void __cdecl -[ChainedRequest sendNextRequest](ChainedRequest *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+8748. -[ChainedRequest isComplete]  (Address: 0x35b090)
+伪c代码:
+bool __cdecl -[ChainedRequest isComplete](ChainedRequest *self, SEL a2)
+{
+  return 0;
+}
+
+------------------------------
+
+8749. -[ChainedRequest sendCompleteEvent]  (Address: 0x35b094)
+伪c代码:
+void __cdecl -[ChainedRequest sendCompleteEvent](ChainedRequest *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+8750. -[ChainedRequest cancel]  (Address: 0x35b098)
+伪c代码:
+bool __cdecl -[ChainedRequest cancel](ChainedRequest *self, SEL a2)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___ChainedRequest_m_IsCanceled) = 1;
+  return 0;
+}
+
+------------------------------
+
+8751. -[ChainedRequest isCanceled]  (Address: 0x35b0ac)
+伪c代码:
+bool __cdecl -[ChainedRequest isCanceled](ChainedRequest *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___ChainedRequest_m_IsCanceled);
+}
+
+------------------------------
+
+8752. -[ChainedRequest getSubRequestIds]  (Address: 0x35b0bc)
+伪c代码:
+id __cdecl -[ChainedRequest getSubRequestIds](ChainedRequest *self, SEL a2)
+{
+  return 0;
+}
+
+------------------------------
+
+8753. -[ChainedRequest m_Comment]  (Address: 0x35b0c0)
+伪c代码:
+NSString *__cdecl -[ChainedRequest m_Comment](ChainedRequest *self, SEL a2)
+{
+  return *(NSString **)((char *)&self->super.isa + OBJC_IVAR___ChainedRequest_m_Comment);
+}
+
+------------------------------
+
+8760. -[ChainedRequest init]  (Address: 0x35b130)
+伪c代码:
+ChainedRequest *__cdecl -[ChainedRequest init](ChainedRequest *self, SEL a2)
+{
+  ChainedRequest *result; // r0
+  objc_super v3; // [sp+0h] [bp-8h] BYREF
+
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___ChainedRequest;
+  result = -[ChainedRequest init](&v3, "init");
+  if ( result )
+  {
+    *(Class *)((char *)&result->super.isa + OBJC_IVAR___ChainedRequest_m_OriginalRequestId) = (Class)-1;
+    *(Class *)((char *)&result->super.isa + OBJC_IVAR___ChainedRequest_m_OriginalSuccessEvent) = (Class)-1;
+    *(Class *)((char *)&result->super.isa + OBJC_IVAR___ChainedRequest_m_OriginalErrorEvent) = (Class)-1;
+    *((_BYTE *)&result->super.isa + OBJC_IVAR___ChainedRequest_m_RemoveRequestIdOnFinish) = 1;
+    *(Class *)((char *)&result->super.isa + OBJC_IVAR___ChainedRequest_m_Comment) = 0;
+    *((_BYTE *)&result->super.isa + OBJC_IVAR___ChainedRequest_m_IsCanceled) = 0;
+  }
+  return result;
+}
+
+------------------------------
+
+8778. -[ChainedRequest logErrorStageInResultDictionary:stageStr:overwrite:]  (Address: 0x35b968)
+伪c代码:
+id __cdecl -[ChainedRequest logErrorStageInResultDictionary:stageStr:overwrite:](
+        ChainedRequest *self,
+        SEL a2,
+        id a3,
+        id a4,
+        bool a5)
+{
+  NSMutableDictionary *v5; // r0
+  NSMutableDictionary *v7; // r0
+  NSMutableDictionary *v8; // r0
+  NSMutableDictionary *v9; // r5
+  id v10; // r0
+  id v11; // r0
+  NSMutableArray *v12; // r0
+  NSMutableArray *v13; // r4
+
+  v5 = (NSMutableDictionary *)a3;
+  if ( !a3 )
+  {
+    v7 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v8 = MEMORY[0x621848](v7, "init");
+    v5 = MEMORY[0x621874](v8, "autorelease");
+  }
+  v9 = v5;
+  v10 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+  if ( (unsigned __int8)MEMORY[0x62251C](v9, "isKindOfClass:", v10) )
+  {
+    v11 = MEMORY[0x6221B8](&OBJC_CLASS___NSMutableDictionary, "class");
+    if ( !(unsigned __int8)MEMORY[0x622518](v9, "isMemberOfClass:", v11) )
+      v9 = MEMORY[0x621468](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithDictionary:", v9);
+    v12 = (NSMutableArray *)MEMORY[0x621B40](v9, "valueForKey:", CFSTR("errorStages"));
+    if ( !v12 )
+      v12 = MEMORY[0x621500](&OBJC_CLASS___NSMutableArray, "arrayWithCapacity:", 1);
+    v13 = v12;
+    MEMORY[0x622148](v12, "insertObject:atIndex:", a4, 0);
+    MEMORY[0x621990](v9, "setValue:forKey:", v13, CFSTR("errorStages"));
+  }
+  return v9;
+}
+
+------------------------------
+
+8779. -[ChainedRequest dealloc]  (Address: 0x35ba88)
+伪c代码:
+void __cdecl -[ChainedRequest dealloc](ChainedRequest *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequest_m_Comment), "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___ChainedRequest;
+  -[ChainedRequest dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+8780. -[ChainedRequest finishChainedRequest]  (Address: 0x35bad0)
+伪c代码:
+void __cdecl -[ChainedRequest finishChainedRequest](ChainedRequest *self, SEL a2)
+{
+  int v2; // r0
+
+  if ( *((_BYTE *)&self->super.isa + OBJC_IVAR___ChainedRequest_m_RemoveRequestIdOnFinish) )
+  {
+    v2 = *(int *)((char *)&self->super.isa + OBJC_IVAR___ChainedRequest_m_OriginalRequestId);
+    if ( v2 >= 0 )
+      RemoveRequestFromController(v2);
+  }
+}
+
+------------------------------
+
+8785. -[ChainedRequest setM_Comment:]  (Address: 0x35bb9c)
+伪c代码:
+void __cdecl -[ChainedRequest setM_Comment:](ChainedRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___ChainedRequest_m_Comment, a3, 0, 0);
+}
+
+------------------------------
+

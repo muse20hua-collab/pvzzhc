@@ -1,0 +1,266 @@
+
+6319. __ZN4Sexy10DataReaderD1Ev  (Address: 0x286e80)
+伪c代码:
+void __fastcall Sexy::DataReader::~DataReader(FILE **this)
+{
+  FILE *v2; // r0
+  bool v3; // zf
+
+  *this = (FILE *)off_544BB8;
+  if ( this[1] )
+  {
+    fclose(this[1]);
+    this[1] = 0;
+  }
+  v2 = (FILE *)*((unsigned __int8 *)this + 24);
+  v3 = v2 == 0;
+  if ( *((_BYTE *)this + 24) )
+  {
+    v2 = this[2];
+    v3 = v2 == 0;
+  }
+  if ( !v3 )
+    operator delete[](v2);
+  this[2] = 0;
+  this[4] = 0;
+  this[5] = 0;
+  *((_BYTE *)this + 25) = 0;
+  this[7] = (FILE *)7;
+  *((_BYTE *)this + 24) = 0;
+}
+
+
+6320. __ZN4Sexy10DataReaderD0Ev  (Address: 0x286ef8)
+伪c代码:
+void __fastcall Sexy::DataReader::~DataReader(FILE **this)
+{
+  FILE *v2; // r0
+  bool v3; // zf
+
+  *this = (FILE *)off_544BB8;
+  if ( this[1] )
+  {
+    fclose(this[1]);
+    this[1] = 0;
+  }
+  v2 = (FILE *)*((unsigned __int8 *)this + 24);
+  v3 = v2 == 0;
+  if ( *((_BYTE *)this + 24) )
+  {
+    v2 = this[2];
+    v3 = v2 == 0;
+  }
+  if ( !v3 )
+    operator delete[](v2);
+  this[2] = 0;
+  this[4] = 0;
+  this[5] = 0;
+  *((_BYTE *)this + 25) = 0;
+  this[7] = (FILE *)7;
+  *((_BYTE *)this + 24) = 0;
+  operator delete(this);
+}
+
+
+6321. __ZN4Sexy10DataReaderC1Ev  (Address: 0x286f78)
+伪c代码:
+int __fastcall Sexy::DataReader::DataReader(int this)
+{
+  *(_DWORD *)this = off_544BB8;
+  *(_DWORD *)(this + 4) = 0;
+  *(_DWORD *)(this + 8) = 0;
+  *(_DWORD *)(this + 16) = 0;
+  *(_DWORD *)(this + 20) = 0;
+  *(_BYTE *)(this + 24) = 0;
+  *(_BYTE *)(this + 25) = 0;
+  *(_DWORD *)(this + 28) = 0;
+  return this;
+}
+
+
+6322. __ZN4Sexy10DataReader9ReadBytesEPvm  (Address: 0x286fb0)
+伪c代码:
+void __fastcall Sexy::DataReader::ReadBytes(Sexy::DataReader *this, void *a2, size_t a3)
+{
+  size_t v3; // r1
+  std::exception *v4; // r0
+  FILE *v5; // r3
+  void *__src; // [sp+0h] [bp-D8h]
+  _BYTE v10[8]; // [sp+10h] [bp-C8h] BYREF
+  _BYTE v11[8]; // [sp+18h] [bp-C0h] BYREF
+  _BYTE v12[8]; // [sp+20h] [bp-B8h] BYREF
+  _BYTE v13[8]; // [sp+28h] [bp-B0h] BYREF
+  _BYTE v14[8]; // [sp+30h] [bp-A8h] BYREF
+  _BYTE v15[4]; // [sp+38h] [bp-A0h] BYREF
+  std::exception *v16; // [sp+3Ch] [bp-9Ch]
+  std::exception *v17; // [sp+40h] [bp-98h]
+  std::exception *exception; // [sp+44h] [bp-94h]
+
+  *((_DWORD *)this + 7) = 0;
+  __src = (void *)*((_DWORD *)this + 2);
+  if ( !__src )
+  {
+    v5 = (FILE *)*((_DWORD *)this + 1);
+    if ( v5 )
+    {
+      if ( fread(a2, 1u, a3, v5) == a3 )
+        return;
+      std::allocator<wchar_t>::allocator(v15);
+      std::wstring::basic_string(v14, &unk_4E781C, v15);
+      exception = (std::exception *)__cxa_allocate_exception(8u);
+      exception->__vftable = (std::exception_vtbl *)off_52E568;
+      std::wstring::basic_string(&exception[1], v14);
+      std::wstring::~wstring(v14);
+      std::allocator<wchar_t>::~allocator(v15);
+      v4 = exception;
+    }
+    else
+    {
+      std::allocator<wchar_t>::allocator(v13);
+      std::wstring::basic_string(v12, &unk_4E781C, v13);
+      v17 = (std::exception *)__cxa_allocate_exception(8u);
+      v17->__vftable = (std::exception_vtbl *)off_52E568;
+      std::wstring::basic_string(&v17[1], v12);
+      std::wstring::~wstring(v12);
+      std::allocator<wchar_t>::~allocator(v13);
+      v4 = v17;
+    }
+LABEL_4:
+    __cxa_throw(
+      v4,
+      (struct type_info *)&`typeinfo for'Sexy::DataReaderException,
+      (void (__fastcall *)(void *))Sexy::DataReaderException::~DataReaderException);
+  }
+  v3 = *((_DWORD *)this + 5) + a3;
+  *((_DWORD *)this + 5) = v3;
+  if ( v3 > *((_DWORD *)this + 4) )
+  {
+    std::allocator<wchar_t>::allocator(v11);
+    std::wstring::basic_string(v10, &unk_4E781C, v11);
+    v16 = (std::exception *)__cxa_allocate_exception(8u);
+    v16->__vftable = (std::exception_vtbl *)off_52E568;
+    std::wstring::basic_string(&v16[1], v10);
+    std::wstring::~wstring(v10);
+    std::allocator<wchar_t>::~allocator(v11);
+    v4 = v16;
+    goto LABEL_4;
+  }
+  memcpy(a2, __src, a3);
+  *((_DWORD *)this + 2) += a3;
+}
+
+
+6323. __ZN4Sexy10DataReader8ReadBoolEv  (Address: 0x28744c)
+伪c代码:
+bool __fastcall Sexy::DataReader::ReadBool(Sexy::DataReader *this)
+{
+  char v2; // [sp+3h] [bp-9h] BYREF
+
+  Sexy::DataReader::ReadBytes(this, &v2, 1u);
+  return v2 != 0;
+}
+
+
+6324. __ZN4Sexy10DataReader9ReadShortEv  (Address: 0x28747c)
+伪c代码:
+int __fastcall Sexy::DataReader::ReadShort(Sexy::DataReader *this)
+{
+  unsigned __int16 v2; // [sp+2h] [bp-Ah] BYREF
+
+  Sexy::DataReader::ReadBytes(this, &v2, 2u);
+  return v2;
+}
+
+
+6325. __ZN4Sexy10DataReader10ReadStringERSs  (Address: 0x2874a0)
+伪c代码:
+void __fastcall Sexy::DataReader::ReadString(Sexy::DataReader *this, std::string *a2)
+{
+  size_t v4; // r6
+  void *v5; // r0
+  unsigned int v6[3]; // [sp+2h] [bp-Eh] BYREF
+
+  Sexy::DataReader::ReadBytes(this, v6, 2u);
+  v4 = LOWORD(v6[0]);
+  std::string::resize(a2, LOWORD(v6[0]));
+  v5 = (void *)std::string::c_str(a2);
+  Sexy::DataReader::ReadBytes(this, v5, v4);
+}
+
+
+6326. __ZN4Sexy10DataReader8ReadLongEv  (Address: 0x2874f0)
+伪c代码:
+int __fastcall Sexy::DataReader::ReadLong(Sexy::DataReader *this)
+{
+  int v2; // [sp+0h] [bp-Ch] BYREF
+
+  Sexy::DataReader::ReadBytes(this, &v2, 4u);
+  return v2;
+}
+
+
+6327. __ZN4Sexy10DataReader5CloseEv  (Address: 0x287514)
+伪c代码:
+int __fastcall Sexy::DataReader::Close(FILE **this)
+{
+  FILE *v2; // r0
+  bool v3; // zf
+  int result; // r0
+
+  if ( this[1] )
+  {
+    fclose(this[1]);
+    this[1] = 0;
+  }
+  v2 = (FILE *)*((unsigned __int8 *)this + 24);
+  v3 = v2 == 0;
+  if ( *((_BYTE *)this + 24) )
+  {
+    v2 = this[2];
+    v3 = v2 == 0;
+  }
+  if ( !v3 )
+    operator delete[](v2);
+  result = 0;
+  this[2] = 0;
+  this[4] = 0;
+  this[5] = 0;
+  *((_BYTE *)this + 25) = 0;
+  this[7] = (FILE *)7;
+  *((_BYTE *)this + 24) = 0;
+  return result;
+}
+
+
+6328. __ZN4Sexy10DataReader10OpenMemoryEPKvmb  (Address: 0x287578)
+伪c代码:
+int __fastcall Sexy::DataReader::OpenMemory(FILE **this, FILE *a2, FILE *a3, bool a4)
+{
+  FILE *v8; // r0
+  bool v9; // zf
+  int result; // r0
+
+  if ( this[1] )
+  {
+    fclose(this[1]);
+    this[1] = 0;
+  }
+  v8 = (FILE *)*((unsigned __int8 *)this + 24);
+  v9 = v8 == 0;
+  if ( *((_BYTE *)this + 24) )
+  {
+    v8 = this[2];
+    v9 = v8 == 0;
+  }
+  if ( !v9 )
+    operator delete[](v8);
+  result = 0;
+  this[5] = 0;
+  *((_BYTE *)this + 25) = 0;
+  this[7] = (FILE *)7;
+  this[2] = a2;
+  this[4] = a3;
+  *((_BYTE *)this + 24) = a4;
+  return result;
+}
+

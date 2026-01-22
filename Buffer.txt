@@ -1,0 +1,4535 @@
+
+509. __Z21TodStringListReadFilePKc  (Address: 0x30958)
+伪c代码:
+int __fastcall TodStringListReadFile(const char *a1)
+{
+  Sexy::EncodingParser *v1; // r4
+  int (__fastcall *v2)(Sexy::EncodingParser *, _BYTE *); // r5
+  int v3; // r1
+  int v4; // r5
+  int Items; // r6
+  int v6; // r0
+  const __int32 *v7; // r0
+  const __int32 *v8; // r0
+  Sexy::EncodingParser *v11; // [sp+8h] [bp-D8h]
+  int v12; // [sp+Ch] [bp-D4h] BYREF
+  _BYTE v13[8]; // [sp+10h] [bp-D0h] BYREF
+  _BYTE v14[32]; // [sp+18h] [bp-C8h] BYREF
+  _BYTE v15[8]; // [sp+38h] [bp-A8h] BYREF
+  _BYTE v16[8]; // [sp+40h] [bp-A0h] BYREF
+  _BYTE v17[4]; // [sp+48h] [bp-98h] BYREF
+  Sexy::EncodingParser *v18; // [sp+4Ch] [bp-94h]
+
+  Sexy::Buffer::Buffer((Sexy::Buffer *)v14);
+  v18 = (Sexy::EncodingParser *)operator new(0x20u);
+  v11 = v18;
+  Sexy::EncodingParser::EncodingParser(v18);
+  v1 = v18;
+  v2 = *(int (__fastcall **)(Sexy::EncodingParser *, _BYTE *))(*(_DWORD *)v18 + 12);
+  std::allocator<char>::allocator(v16, v3);
+  std::string::string(v15, a1, v16);
+  v4 = v2(v11, v15);
+  std::string::~string((std::string *)v15);
+  Items = 0;
+  std::allocator<char>::~allocator(v16);
+  if ( v4 )
+  {
+    std::allocator<wchar_t>::allocator(v17);
+    std::wstring::basic_string(v13, &unk_4D5694, v17);
+    std::allocator<wchar_t>::~allocator(v17);
+    while ( !(*(int (__fastcall **)(Sexy::EncodingParser *))(*(_DWORD *)v1 + 20))(v11) )
+    {
+      while ( 1 )
+      {
+        v6 = (*(int (__fastcall **)(Sexy::EncodingParser *, int *))(*(_DWORD *)v1 + 28))(v11, &v12);
+        Items = 0;
+        if ( v6 == 2 )
+          break;
+        if ( v6 )
+          goto LABEL_11;
+        std::wstring::operator+=(v13, v12);
+      }
+    }
+    (*(void (__fastcall **)(Sexy::EncodingParser *))(*(_DWORD *)v1 + 16))(v11);
+    if ( v18 )
+      (*(void (__fastcall **)(Sexy::EncodingParser *))(*(_DWORD *)v1 + 4))(v11);
+    v7 = (const __int32 *)std::wstring::c_str(v13);
+    Items = 1;
+    if ( wcslen(v7) )
+    {
+      v8 = (const __int32 *)std::wstring::c_str(v13);
+      Items = TodStringListReadItems(v8);
+    }
+LABEL_11:
+    std::wstring::~wstring(v13);
+  }
+  Sexy::Buffer::~Buffer((Sexy::Buffer *)v14);
+  return Items;
+}
+
+
+3360. __Z14SyncDataIDListR7TodListIjER15SaveGameContextP12TodAllocator  (Address: 0x16bba8)
+伪c代码:
+unsigned int __fastcall SyncDataIDList(int **a1, Sexy::Buffer *this, int *a3)
+{
+  unsigned int result; // r0
+  unsigned int v6; // r8
+  int *i; // r5
+  int v8; // r0
+  int v9; // [sp+0h] [bp-18h] BYREF
+  unsigned __int8 v10[20]; // [sp+4h] [bp-14h] BYREF
+
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( a1 && (*a1 = 0, a1[1] = 0, a1[2] = 0, a1[3] = a3, !*((_BYTE *)this + 29)) )
+    {
+      return Sexy::Buffer::WriteLong(this, (int)this);
+    }
+    else
+    {
+      result = (*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8;
+      if ( result > 3 )
+      {
+        result = *((unsigned __int8 *)this + 28);
+        if ( !*((_BYTE *)this + 28) )
+        {
+          result = Sexy::Buffer::ReadLong(this);
+          if ( (int)result >= 1 )
+          {
+            v6 = result;
+            do
+            {
+              SaveGameContext::SyncBytes(this, v10, 4);
+              result = TodList<unsigned int>::AddTail(a1, v10);
+              --v6;
+            }
+            while ( v6 );
+          }
+        }
+      }
+      else
+      {
+        *((_BYTE *)this + 28) = 1;
+      }
+    }
+  }
+  else
+  {
+    result = Sexy::Buffer::WriteLong(this, (int)a1[2]);
+    for ( i = *a1; i; result = (unsigned int)SaveGameContext::SyncBytes(this, (unsigned __int8 *)&v9, 4) )
+    {
+      v8 = *i;
+      i = (int *)i[1];
+      v9 = v8;
+    }
+  }
+  return result;
+}
+
+
+3361. __Z19SyncParticleEmitterP17TodParticleSystemP18TodParticleEmitterR15SaveGameContextb  (Address: 0x16bcc0)
+伪c代码:
+_DWORD *__fastcall SyncParticleEmitter(int a1, int a2, SaveGameContext *this, int a4)
+{
+  int Long; // r0
+  int v9; // r0
+  _DWORD *result; // r0
+  _DWORD *v11; // r1
+
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) > 3 )
+    {
+      Long = 0;
+      if ( !*((_BYTE *)this + 28) )
+        Long = Sexy::Buffer::ReadLong(this);
+    }
+    else
+    {
+      *((_BYTE *)this + 28) = 1;
+      Long = 0;
+    }
+    *(_DWORD *)(a2 + 4) = a1;
+    *(_DWORD *)a2 = **(_DWORD **)(a1 + 4) + 356 * Long;
+  }
+  else
+  {
+    v9 = (unsigned __int64)(3088515809LL * (*(_DWORD *)a2 - **(_DWORD **)(a1 + 4))) >> 32;
+    Sexy::Buffer::WriteLong(this, (v9 >> 8) + ((unsigned int)v9 >> 31));
+  }
+  SaveGameContext::SyncImage(this, (Sexy::Image **)(a2 + 84), a4);
+  SyncDataIDList((int **)(a2 + 8), this, (int *)(*(_DWORD *)(a1 + 8) + 84));
+  result = *(_DWORD **)(a2 + 8);
+  if ( result )
+  {
+    do
+    {
+      v11 = (_DWORD *)result[1];
+      if ( *((_BYTE *)this + 29) )
+        **(_DWORD **)(*(_DWORD *)(*(_DWORD *)(a1 + 8) + 56) + 8 * (unsigned __int16)*result) = a2;
+      result = v11;
+    }
+    while ( v11 );
+  }
+  return result;
+}
+
+
+3362. __Z18SyncParticleSystemP5BoardP17TodParticleSystemR15SaveGameContextb  (Address: 0x16bde4)
+伪c代码:
+unsigned int __fastcall SyncParticleSystem(Board *a1, TodParticleSystem *a2, SaveGameContext *this, int a4)
+{
+  int v8; // r2
+  int v9; // r0
+  unsigned int Long; // r0
+  int v11; // r1
+  int v12; // r3
+  int v13; // r8
+  unsigned int result; // r0
+  int *v15; // r8
+  int v16; // r1
+
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) > 3 )
+    {
+      Long = 0;
+      if ( !*((_BYTE *)this + 28) )
+      {
+        Long = Sexy::Buffer::ReadLong(this);
+        if ( Long == -1 )
+        {
+          *((_DWORD *)a2 + 1) = 0;
+          goto LABEL_14;
+        }
+        if ( Long >= 0x66 )
+        {
+          *((_BYTE *)this + 28) = 1;
+          goto LABEL_14;
+        }
+      }
+    }
+    else
+    {
+      *((_BYTE *)this + 28) = 1;
+      Long = 0;
+    }
+    *((_DWORD *)a2 + 1) = gParticleDefArray + 8 * Long;
+    goto LABEL_14;
+  }
+  v8 = 0;
+  v9 = gParticleDefArray - 8;
+  do
+  {
+    v12 = v8;
+    v11 = -1;
+    if ( v8 >= 102 )
+      break;
+    v9 += 8;
+    ++v8;
+    v11 = v12;
+  }
+  while ( v9 != *((_DWORD *)a2 + 1) );
+  Sexy::Buffer::WriteLong(this, v11);
+LABEL_14:
+  if ( *((_BYTE *)this + 29) )
+  {
+    v13 = **(_DWORD **)(*((_DWORD *)a1 + 39) + 1924);
+    *((_DWORD *)a2 + 2) = v13;
+  }
+  else
+  {
+    v13 = *((_DWORD *)a2 + 2);
+  }
+  result = SyncDataIDList((int **)a2 + 3, this, (int *)(v13 + 104));
+  v15 = (int *)*((_DWORD *)a2 + 3);
+  while ( v15 )
+  {
+    v16 = *v15;
+    v15 = (int *)v15[1];
+    result = (unsigned int)SyncParticleEmitter(
+                             (int)a2,
+                             *(_DWORD *)(*(_DWORD *)(*((_DWORD *)a2 + 2) + 28) + 8 * (unsigned __int16)v16),
+                             this,
+                             a4);
+  }
+  return result;
+}
+
+
+3364. __Z12LawnSaveGameP5BoardRKSs  (Address: 0x16c3d4)
+伪c代码:
+bool __fastcall LawnSaveGame(Board *a1, const std::string *a2)
+{
+  int v2; // r4
+  LawnApp *v6; // [sp+Ch] [bp-CCh]
+  unsigned __int8 v7[4]; // [sp+10h] [bp-C8h] BYREF
+  unsigned int VersionID; // [sp+14h] [bp-C4h]
+  int v9; // [sp+18h] [bp-C0h]
+  _BYTE v10[36]; // [sp+20h] [bp-B8h] BYREF
+  Sexy::Buffer *v11; // [sp+44h] [bp-94h]
+
+  v6 = (LawnApp *)*((_DWORD *)a1 + 39);
+  v11 = (Sexy::Buffer *)v10;
+  Sexy::Buffer::Buffer((Sexy::Buffer *)v10);
+  v10[28] = 0;
+  v10[29] = 0;
+  *(_DWORD *)v7 = -17965395;
+  VersionID = LawnApp::GetVersionID(v6);
+  v9 = dword_5E41CC;
+  SaveGameContext::SyncBytes((SaveGameContext *)v10, v7, 12);
+  SyncBoardIPad_ZHS((SaveGameContext *)v10, a1, VersionID);
+  v2 = Sexy::SexyAppBase::WriteBufferToFile((int)v6, (int)a2, v11);
+  Sexy::Buffer::~Buffer(v11);
+  return v2 != 0;
+}
+
+
+3365. __Z12LawnLoadGameP5BoardRKSs  (Address: 0x16c56c)
+伪c代码:
+int __fastcall LawnLoadGame(Board *a1, const std::string *a2)
+{
+  int v2; // r4
+  LawnApp *v5; // [sp+8h] [bp-D0h]
+  unsigned __int8 v7[4]; // [sp+10h] [bp-C8h] BYREF
+  unsigned int v8; // [sp+14h] [bp-C4h]
+  _BYTE v9[28]; // [sp+20h] [bp-B8h] BYREF
+  char v10; // [sp+3Ch] [bp-9Ch]
+  char v11; // [sp+3Dh] [bp-9Bh]
+  Sexy::Buffer *v12; // [sp+44h] [bp-94h]
+
+  v5 = (LawnApp *)*((_DWORD *)a1 + 39);
+  v12 = (Sexy::Buffer *)v9;
+  Sexy::Buffer::Buffer((Sexy::Buffer *)v9);
+  v10 = 0;
+  v11 = 1;
+  v2 = 0;
+  if ( LawnApp::ReadFromFile(v5, a2, v12, 0) )
+  {
+    SaveGameContext::SyncBytes((SaveGameContext *)v9, v7, 12);
+    v2 = 0;
+    if ( *(_DWORD *)v7 == -17965395 )
+    {
+      SyncBoardIPad_ZHS((SaveGameContext *)v9, a1, v8);
+      FixBoardAfterLoad(a1);
+      v2 = 0;
+      if ( !v10 )
+      {
+        v2 = 1;
+        if ( *(_DWORD *)(gLawnApp + 1888) != 122 )
+        {
+          *((_DWORD *)v5 + 473) = 3;
+          v2 = 1;
+        }
+      }
+    }
+  }
+  Sexy::Buffer::~Buffer(v12);
+  return v2;
+}
+
+
+3367. __Z13SyncDataArrayI6ZombieEvRN6TodLib9DataArrayIT_EER15SaveGameContextbi  (Address: 0x16c87c)
+伪c代码:
+void __fastcall SyncDataArray<Zombie>(int *a1, Sexy::Buffer *this, int a3, int a4)
+{
+  int v4; // r4
+  int v6; // r5
+  char v10; // r0
+  int v11; // r4
+  int j; // r6
+  int v13; // r8
+  int v14; // r4
+  int i; // r6
+  int v16; // r8
+  int v17; // r1
+  unsigned __int8 *v18; // r5
+  int v19; // r4
+  unsigned __int8 *v20; // r6
+  int v21; // r5
+  void *v22; // r10
+  int v23; // r8
+  unsigned __int8 *v24; // [sp+0h] [bp-24h]
+  size_t __n; // [sp+4h] [bp-20h]
+  int v26; // [sp+8h] [bp-1Ch]
+
+  v4 = a4 + 364;
+  v6 = a4 + 364;
+  if ( !a4 )
+    v6 = 364;
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_7:
+      a1[3] = 0;
+      goto LABEL_10;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_7;
+    a1[3] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[3]);
+  }
+LABEL_10:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_14:
+      a1[1] = 0;
+      goto LABEL_17;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_14;
+    a1[1] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[1]);
+  }
+LABEL_17:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_21:
+      a1[4] = 0;
+      goto LABEL_24;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_21;
+    a1[4] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[4]);
+  }
+LABEL_24:
+  v10 = *((_BYTE *)this + 29);
+  if ( v10 )
+  {
+    if ( a3 )
+    {
+      v18 = (unsigned __int8 *)operator new[](a1[1] * v4);
+      v24 = v18;
+      SaveGameContext::SyncBytes(this, v18, a1[1] * v4);
+      if ( a1[1] )
+      {
+        __n = a4 + 360;
+        v26 = a4 + 364;
+        v19 = 0;
+        v20 = v18;
+        v21 = 0;
+        do
+        {
+          v22 = malloc(0x168u);
+          memcpy(v22, v20, __n);
+          *(_DWORD *)(*a1 + v19 + 4) = *(_DWORD *)&v20[__n];
+          if ( *(_DWORD *)(*a1 + v19 + 4) >= 0x10000u )
+          {
+            v23 = *a1;
+            *(_DWORD *)(v23 + v19) = malloc(0x16Cu);
+            memcpy(*(void **)(*a1 + v19), v22, 0x168u);
+            *(_DWORD *)(*(_DWORD *)(*a1 + v19) + 360) = *a1 + v19;
+          }
+          ++v21;
+          free(v22);
+          v19 += 8;
+          v20 += v26;
+        }
+        while ( v21 != a1[1] );
+      }
+      if ( v24 )
+        operator delete[](v24);
+      return;
+    }
+    if ( !a1[1] )
+      return;
+    v14 = 1;
+    for ( i = 0; ; i += 8 )
+    {
+      v17 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v17 + i + 4));
+        goto LABEL_42;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_50;
+      *(_DWORD *)(v17 + i + 4) = Sexy::Buffer::ReadLong(this);
+LABEL_42:
+      if ( *(_DWORD *)(*a1 + i + 4) >= 0x10000u )
+      {
+        v16 = *a1;
+        *(_DWORD *)(v16 + i) = malloc(0x16Cu);
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + i), v6);
+        *(_DWORD *)(*(_DWORD *)(*a1 + i) + 360) = *a1 + i;
+      }
+      if ( v14 == a1[1] )
+        return;
+      ++v14;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_50:
+    *(_DWORD *)(v17 + i + 4) = 0;
+    goto LABEL_42;
+  }
+  if ( a1[1] )
+  {
+    v11 = 4;
+    for ( j = 1; ; ++j )
+    {
+      v13 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v13 + v11));
+        goto LABEL_28;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_36;
+      *(_DWORD *)(v13 + v11) = Sexy::Buffer::ReadLong(this);
+LABEL_28:
+      if ( *(_DWORD *)(*a1 + v11) >= 0x10000u )
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + v11 - 4), v6);
+      if ( j == a1[1] )
+        return;
+      v11 += 8;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_36:
+    *(_DWORD *)(v13 + v11) = 0;
+    goto LABEL_28;
+  }
+}
+
+
+3368. __Z13SyncDataArrayI5PlantEvRN6TodLib9DataArrayIT_EER15SaveGameContextbi  (Address: 0x16ccb0)
+伪c代码:
+void __fastcall SyncDataArray<Plant>(int *a1, Sexy::Buffer *this, int a3, int a4)
+{
+  int v4; // r4
+  int v6; // r5
+  char v10; // r0
+  int v11; // r4
+  int j; // r6
+  int v13; // r8
+  int v14; // r4
+  int i; // r6
+  int v16; // r8
+  int v17; // r1
+  unsigned __int8 *v18; // r5
+  int v19; // r4
+  unsigned __int8 *v20; // r6
+  int v21; // r5
+  void *v22; // r10
+  int v23; // r8
+  unsigned __int8 *v24; // [sp+0h] [bp-24h]
+  size_t __n; // [sp+4h] [bp-20h]
+  int v26; // [sp+8h] [bp-1Ch]
+
+  v4 = a4 + 356;
+  v6 = a4 + 356;
+  if ( !a4 )
+    v6 = 356;
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_7:
+      a1[3] = 0;
+      goto LABEL_10;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_7;
+    a1[3] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[3]);
+  }
+LABEL_10:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_14:
+      a1[1] = 0;
+      goto LABEL_17;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_14;
+    a1[1] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[1]);
+  }
+LABEL_17:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_21:
+      a1[4] = 0;
+      goto LABEL_24;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_21;
+    a1[4] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[4]);
+  }
+LABEL_24:
+  v10 = *((_BYTE *)this + 29);
+  if ( v10 )
+  {
+    if ( a3 )
+    {
+      v18 = (unsigned __int8 *)operator new[](a1[1] * v4);
+      v24 = v18;
+      SaveGameContext::SyncBytes(this, v18, a1[1] * v4);
+      if ( a1[1] )
+      {
+        __n = a4 + 352;
+        v26 = a4 + 356;
+        v19 = 0;
+        v20 = v18;
+        v21 = 0;
+        do
+        {
+          v22 = malloc(0x160u);
+          memcpy(v22, v20, __n);
+          *(_DWORD *)(*a1 + v19 + 4) = *(_DWORD *)&v20[__n];
+          if ( *(_DWORD *)(*a1 + v19 + 4) >= 0x10000u )
+          {
+            v23 = *a1;
+            *(_DWORD *)(v23 + v19) = malloc(0x164u);
+            memcpy(*(void **)(*a1 + v19), v22, 0x160u);
+            *(_DWORD *)(*(_DWORD *)(*a1 + v19) + 352) = *a1 + v19;
+          }
+          ++v21;
+          free(v22);
+          v19 += 8;
+          v20 += v26;
+        }
+        while ( v21 != a1[1] );
+      }
+      if ( v24 )
+        operator delete[](v24);
+      return;
+    }
+    if ( !a1[1] )
+      return;
+    v14 = 1;
+    for ( i = 0; ; i += 8 )
+    {
+      v17 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v17 + i + 4));
+        goto LABEL_42;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_50;
+      *(_DWORD *)(v17 + i + 4) = Sexy::Buffer::ReadLong(this);
+LABEL_42:
+      if ( *(_DWORD *)(*a1 + i + 4) >= 0x10000u )
+      {
+        v16 = *a1;
+        *(_DWORD *)(v16 + i) = malloc(0x164u);
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + i), v6);
+        *(_DWORD *)(*(_DWORD *)(*a1 + i) + 352) = *a1 + i;
+      }
+      if ( v14 == a1[1] )
+        return;
+      ++v14;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_50:
+    *(_DWORD *)(v17 + i + 4) = 0;
+    goto LABEL_42;
+  }
+  if ( a1[1] )
+  {
+    v11 = 4;
+    for ( j = 1; ; ++j )
+    {
+      v13 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v13 + v11));
+        goto LABEL_28;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_36;
+      *(_DWORD *)(v13 + v11) = Sexy::Buffer::ReadLong(this);
+LABEL_28:
+      if ( *(_DWORD *)(*a1 + v11) >= 0x10000u )
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + v11 - 4), v6);
+      if ( j == a1[1] )
+        return;
+      v11 += 8;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_36:
+    *(_DWORD *)(v13 + v11) = 0;
+    goto LABEL_28;
+  }
+}
+
+
+3369. __Z13SyncDataArrayI10ProjectileEvRN6TodLib9DataArrayIT_EER15SaveGameContextbi  (Address: 0x16d0e4)
+伪c代码:
+void __fastcall SyncDataArray<Projectile>(int *a1, Sexy::Buffer *this, int a3, int a4)
+{
+  int v4; // r4
+  int v6; // r5
+  char v10; // r0
+  int v11; // r4
+  int j; // r6
+  int v13; // r8
+  int v14; // r4
+  int i; // r6
+  int v16; // r8
+  int v17; // r1
+  unsigned __int8 *v18; // r5
+  int v19; // r4
+  unsigned __int8 *v20; // r6
+  int v21; // r5
+  void *v22; // r10
+  int v23; // r8
+  unsigned __int8 *v24; // [sp+0h] [bp-24h]
+  size_t __n; // [sp+4h] [bp-20h]
+  int v26; // [sp+8h] [bp-1Ch]
+
+  v4 = a4 + 160;
+  v6 = a4 + 160;
+  if ( !a4 )
+    v6 = 160;
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_7:
+      a1[3] = 0;
+      goto LABEL_10;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_7;
+    a1[3] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[3]);
+  }
+LABEL_10:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_14:
+      a1[1] = 0;
+      goto LABEL_17;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_14;
+    a1[1] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[1]);
+  }
+LABEL_17:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_21:
+      a1[4] = 0;
+      goto LABEL_24;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_21;
+    a1[4] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[4]);
+  }
+LABEL_24:
+  v10 = *((_BYTE *)this + 29);
+  if ( v10 )
+  {
+    if ( a3 )
+    {
+      v18 = (unsigned __int8 *)operator new[](a1[1] * v4);
+      v24 = v18;
+      SaveGameContext::SyncBytes(this, v18, a1[1] * v4);
+      if ( a1[1] )
+      {
+        __n = a4 + 156;
+        v26 = a4 + 160;
+        v19 = 0;
+        v20 = v18;
+        v21 = 0;
+        do
+        {
+          v22 = malloc(0x9Cu);
+          memcpy(v22, v20, __n);
+          *(_DWORD *)(*a1 + v19 + 4) = *(_DWORD *)&v20[__n];
+          if ( *(_DWORD *)(*a1 + v19 + 4) >= 0x10000u )
+          {
+            v23 = *a1;
+            *(_DWORD *)(v23 + v19) = malloc(0xA0u);
+            memcpy(*(void **)(*a1 + v19), v22, 0x9Cu);
+            *(_DWORD *)(*(_DWORD *)(*a1 + v19) + 156) = *a1 + v19;
+          }
+          ++v21;
+          free(v22);
+          v19 += 8;
+          v20 += v26;
+        }
+        while ( v21 != a1[1] );
+      }
+      if ( v24 )
+        operator delete[](v24);
+      return;
+    }
+    if ( !a1[1] )
+      return;
+    v14 = 1;
+    for ( i = 0; ; i += 8 )
+    {
+      v17 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v17 + i + 4));
+        goto LABEL_42;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_50;
+      *(_DWORD *)(v17 + i + 4) = Sexy::Buffer::ReadLong(this);
+LABEL_42:
+      if ( *(_DWORD *)(*a1 + i + 4) >= 0x10000u )
+      {
+        v16 = *a1;
+        *(_DWORD *)(v16 + i) = malloc(0xA0u);
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + i), v6);
+        *(_DWORD *)(*(_DWORD *)(*a1 + i) + 156) = *a1 + i;
+      }
+      if ( v14 == a1[1] )
+        return;
+      ++v14;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_50:
+    *(_DWORD *)(v17 + i + 4) = 0;
+    goto LABEL_42;
+  }
+  if ( a1[1] )
+  {
+    v11 = 4;
+    for ( j = 1; ; ++j )
+    {
+      v13 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v13 + v11));
+        goto LABEL_28;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_36;
+      *(_DWORD *)(v13 + v11) = Sexy::Buffer::ReadLong(this);
+LABEL_28:
+      if ( *(_DWORD *)(*a1 + v11) >= 0x10000u )
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + v11 - 4), v6);
+      if ( j == a1[1] )
+        return;
+      v11 += 8;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_36:
+    *(_DWORD *)(v13 + v11) = 0;
+    goto LABEL_28;
+  }
+}
+
+
+3370. __Z13SyncDataArrayI4CoinEvRN6TodLib9DataArrayIT_EER15SaveGameContextbi  (Address: 0x16d518)
+伪c代码:
+void __fastcall SyncDataArray<Coin>(int *a1, Sexy::Buffer *this, int a3, int a4)
+{
+  int v4; // r4
+  int v6; // r5
+  char v10; // r0
+  int v11; // r4
+  int j; // r6
+  int v13; // r8
+  int v14; // r4
+  int i; // r6
+  int v16; // r8
+  int v17; // r1
+  unsigned __int8 *v18; // r5
+  int v19; // r4
+  unsigned __int8 *v20; // r6
+  int v21; // r5
+  void *v22; // r10
+  int v23; // r8
+  unsigned __int8 *v24; // [sp+0h] [bp-24h]
+  size_t __n; // [sp+4h] [bp-20h]
+  int v26; // [sp+8h] [bp-1Ch]
+
+  v4 = a4 + 224;
+  v6 = a4 + 224;
+  if ( !a4 )
+    v6 = 224;
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_7:
+      a1[3] = 0;
+      goto LABEL_10;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_7;
+    a1[3] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[3]);
+  }
+LABEL_10:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_14:
+      a1[1] = 0;
+      goto LABEL_17;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_14;
+    a1[1] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[1]);
+  }
+LABEL_17:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_21:
+      a1[4] = 0;
+      goto LABEL_24;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_21;
+    a1[4] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[4]);
+  }
+LABEL_24:
+  v10 = *((_BYTE *)this + 29);
+  if ( v10 )
+  {
+    if ( a3 )
+    {
+      v18 = (unsigned __int8 *)operator new[](a1[1] * v4);
+      v24 = v18;
+      SaveGameContext::SyncBytes(this, v18, a1[1] * v4);
+      if ( a1[1] )
+      {
+        __n = a4 + 220;
+        v26 = a4 + 224;
+        v19 = 0;
+        v20 = v18;
+        v21 = 0;
+        do
+        {
+          v22 = malloc(0xDCu);
+          memcpy(v22, v20, __n);
+          *(_DWORD *)(*a1 + v19 + 4) = *(_DWORD *)&v20[__n];
+          if ( *(_DWORD *)(*a1 + v19 + 4) >= 0x10000u )
+          {
+            v23 = *a1;
+            *(_DWORD *)(v23 + v19) = malloc(0xE0u);
+            memcpy(*(void **)(*a1 + v19), v22, 0xDCu);
+            *(_DWORD *)(*(_DWORD *)(*a1 + v19) + 220) = *a1 + v19;
+          }
+          ++v21;
+          free(v22);
+          v19 += 8;
+          v20 += v26;
+        }
+        while ( v21 != a1[1] );
+      }
+      if ( v24 )
+        operator delete[](v24);
+      return;
+    }
+    if ( !a1[1] )
+      return;
+    v14 = 1;
+    for ( i = 0; ; i += 8 )
+    {
+      v17 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v17 + i + 4));
+        goto LABEL_42;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_50;
+      *(_DWORD *)(v17 + i + 4) = Sexy::Buffer::ReadLong(this);
+LABEL_42:
+      if ( *(_DWORD *)(*a1 + i + 4) >= 0x10000u )
+      {
+        v16 = *a1;
+        *(_DWORD *)(v16 + i) = malloc(0xE0u);
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + i), v6);
+        *(_DWORD *)(*(_DWORD *)(*a1 + i) + 220) = *a1 + i;
+      }
+      if ( v14 == a1[1] )
+        return;
+      ++v14;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_50:
+    *(_DWORD *)(v17 + i + 4) = 0;
+    goto LABEL_42;
+  }
+  if ( a1[1] )
+  {
+    v11 = 4;
+    for ( j = 1; ; ++j )
+    {
+      v13 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v13 + v11));
+        goto LABEL_28;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_36;
+      *(_DWORD *)(v13 + v11) = Sexy::Buffer::ReadLong(this);
+LABEL_28:
+      if ( *(_DWORD *)(*a1 + v11) >= 0x10000u )
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + v11 - 4), v6);
+      if ( j == a1[1] )
+        return;
+      v11 += 8;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_36:
+    *(_DWORD *)(v13 + v11) = 0;
+    goto LABEL_28;
+  }
+}
+
+
+3371. __Z13SyncDataArrayI9LawnMowerEvRN6TodLib9DataArrayIT_EER15SaveGameContextbi  (Address: 0x16d94c)
+伪c代码:
+void __fastcall SyncDataArray<LawnMower>(int *a1, Sexy::Buffer *this, int a3, int a4)
+{
+  int v4; // r4
+  int v6; // r5
+  char v10; // r0
+  int v11; // r4
+  int j; // r6
+  int v13; // r8
+  int v14; // r4
+  int i; // r6
+  int v16; // r8
+  int v17; // r1
+  unsigned __int8 *v18; // r5
+  int v19; // r4
+  unsigned __int8 *v20; // r6
+  int v21; // r5
+  void *v22; // r10
+  int v23; // r8
+  unsigned __int8 *v24; // [sp+0h] [bp-24h]
+  size_t __n; // [sp+4h] [bp-20h]
+  int v26; // [sp+8h] [bp-1Ch]
+
+  v4 = a4 + 80;
+  v6 = a4 + 80;
+  if ( !a4 )
+    v6 = 80;
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_7:
+      a1[3] = 0;
+      goto LABEL_10;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_7;
+    a1[3] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[3]);
+  }
+LABEL_10:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_14:
+      a1[1] = 0;
+      goto LABEL_17;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_14;
+    a1[1] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[1]);
+  }
+LABEL_17:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_21:
+      a1[4] = 0;
+      goto LABEL_24;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_21;
+    a1[4] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[4]);
+  }
+LABEL_24:
+  v10 = *((_BYTE *)this + 29);
+  if ( v10 )
+  {
+    if ( a3 )
+    {
+      v18 = (unsigned __int8 *)operator new[](a1[1] * v4);
+      v24 = v18;
+      SaveGameContext::SyncBytes(this, v18, a1[1] * v4);
+      if ( a1[1] )
+      {
+        __n = a4 + 76;
+        v26 = a4 + 80;
+        v19 = 0;
+        v20 = v18;
+        v21 = 0;
+        do
+        {
+          v22 = malloc(0x4Cu);
+          memcpy(v22, v20, __n);
+          *(_DWORD *)(*a1 + v19 + 4) = *(_DWORD *)&v20[__n];
+          if ( *(_DWORD *)(*a1 + v19 + 4) >= 0x10000u )
+          {
+            v23 = *a1;
+            *(_DWORD *)(v23 + v19) = malloc(0x50u);
+            memcpy(*(void **)(*a1 + v19), v22, 0x4Cu);
+            *(_DWORD *)(*(_DWORD *)(*a1 + v19) + 76) = *a1 + v19;
+          }
+          ++v21;
+          free(v22);
+          v19 += 8;
+          v20 += v26;
+        }
+        while ( v21 != a1[1] );
+      }
+      if ( v24 )
+        operator delete[](v24);
+      return;
+    }
+    if ( !a1[1] )
+      return;
+    v14 = 1;
+    for ( i = 0; ; i += 8 )
+    {
+      v17 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v17 + i + 4));
+        goto LABEL_42;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_50;
+      *(_DWORD *)(v17 + i + 4) = Sexy::Buffer::ReadLong(this);
+LABEL_42:
+      if ( *(_DWORD *)(*a1 + i + 4) >= 0x10000u )
+      {
+        v16 = *a1;
+        *(_DWORD *)(v16 + i) = malloc(0x50u);
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + i), v6);
+        *(_DWORD *)(*(_DWORD *)(*a1 + i) + 76) = *a1 + i;
+      }
+      if ( v14 == a1[1] )
+        return;
+      ++v14;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_50:
+    *(_DWORD *)(v17 + i + 4) = 0;
+    goto LABEL_42;
+  }
+  if ( a1[1] )
+  {
+    v11 = 4;
+    for ( j = 1; ; ++j )
+    {
+      v13 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v13 + v11));
+        goto LABEL_28;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_36;
+      *(_DWORD *)(v13 + v11) = Sexy::Buffer::ReadLong(this);
+LABEL_28:
+      if ( *(_DWORD *)(*a1 + v11) >= 0x10000u )
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + v11 - 4), v6);
+      if ( j == a1[1] )
+        return;
+      v11 += 8;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_36:
+    *(_DWORD *)(v13 + v11) = 0;
+    goto LABEL_28;
+  }
+}
+
+
+3372. __Z13SyncDataArrayI8GridItemEvRN6TodLib9DataArrayIT_EER15SaveGameContextbi  (Address: 0x16dd80)
+伪c代码:
+void __fastcall SyncDataArray<GridItem>(int *a1, Sexy::Buffer *this, int a3, int a4)
+{
+  int v4; // r4
+  int v6; // r5
+  char v10; // r0
+  int v11; // r4
+  int j; // r6
+  int v13; // r8
+  int v14; // r4
+  int i; // r6
+  int v16; // r8
+  int v17; // r1
+  unsigned __int8 *v18; // r5
+  int v19; // r4
+  unsigned __int8 *v20; // r6
+  int v21; // r5
+  void *v22; // r10
+  int v23; // r8
+  unsigned __int8 *v24; // [sp+0h] [bp-24h]
+  size_t __n; // [sp+4h] [bp-20h]
+  int v26; // [sp+8h] [bp-1Ch]
+
+  v4 = a4 + 236;
+  v6 = a4 + 236;
+  if ( !a4 )
+    v6 = 236;
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_7:
+      a1[3] = 0;
+      goto LABEL_10;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_7;
+    a1[3] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[3]);
+  }
+LABEL_10:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_14:
+      a1[1] = 0;
+      goto LABEL_17;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_14;
+    a1[1] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[1]);
+  }
+LABEL_17:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_21:
+      a1[4] = 0;
+      goto LABEL_24;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_21;
+    a1[4] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[4]);
+  }
+LABEL_24:
+  v10 = *((_BYTE *)this + 29);
+  if ( v10 )
+  {
+    if ( a3 )
+    {
+      v18 = (unsigned __int8 *)operator new[](a1[1] * v4);
+      v24 = v18;
+      SaveGameContext::SyncBytes(this, v18, a1[1] * v4);
+      if ( a1[1] )
+      {
+        __n = a4 + 232;
+        v26 = a4 + 236;
+        v19 = 0;
+        v20 = v18;
+        v21 = 0;
+        do
+        {
+          v22 = malloc(0xE8u);
+          memcpy(v22, v20, __n);
+          *(_DWORD *)(*a1 + v19 + 4) = *(_DWORD *)&v20[__n];
+          if ( *(_DWORD *)(*a1 + v19 + 4) >= 0x10000u )
+          {
+            v23 = *a1;
+            *(_DWORD *)(v23 + v19) = malloc(0xECu);
+            memcpy(*(void **)(*a1 + v19), v22, 0xE8u);
+            *(_DWORD *)(*(_DWORD *)(*a1 + v19) + 232) = *a1 + v19;
+          }
+          ++v21;
+          free(v22);
+          v19 += 8;
+          v20 += v26;
+        }
+        while ( v21 != a1[1] );
+      }
+      if ( v24 )
+        operator delete[](v24);
+      return;
+    }
+    if ( !a1[1] )
+      return;
+    v14 = 1;
+    for ( i = 0; ; i += 8 )
+    {
+      v17 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v17 + i + 4));
+        goto LABEL_42;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_50;
+      *(_DWORD *)(v17 + i + 4) = Sexy::Buffer::ReadLong(this);
+LABEL_42:
+      if ( *(_DWORD *)(*a1 + i + 4) >= 0x10000u )
+      {
+        v16 = *a1;
+        *(_DWORD *)(v16 + i) = malloc(0xECu);
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + i), v6);
+        *(_DWORD *)(*(_DWORD *)(*a1 + i) + 232) = *a1 + i;
+      }
+      if ( v14 == a1[1] )
+        return;
+      ++v14;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_50:
+    *(_DWORD *)(v17 + i + 4) = 0;
+    goto LABEL_42;
+  }
+  if ( a1[1] )
+  {
+    v11 = 4;
+    for ( j = 1; ; ++j )
+    {
+      v13 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v13 + v11));
+        goto LABEL_28;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_36;
+      *(_DWORD *)(v13 + v11) = Sexy::Buffer::ReadLong(this);
+LABEL_28:
+      if ( *(_DWORD *)(*a1 + v11) >= 0x10000u )
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + v11 - 4), v6);
+      if ( j == a1[1] )
+        return;
+      v11 += 8;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_36:
+    *(_DWORD *)(v13 + v11) = 0;
+    goto LABEL_28;
+  }
+}
+
+
+3373. __Z13SyncDataArrayI17TodParticleSystemEvRN6TodLib9DataArrayIT_EER15SaveGameContextbi  (Address: 0x16e1b4)
+伪c代码:
+void __fastcall SyncDataArray<TodParticleSystem>(int *a1, Sexy::Buffer *this, int a3, int a4)
+{
+  int v4; // r4
+  int v6; // r5
+  char v10; // r0
+  int v11; // r4
+  int j; // r6
+  int v13; // r8
+  int v14; // r4
+  int i; // r6
+  int v16; // r8
+  int v17; // r1
+  unsigned __int8 *v18; // r5
+  int v19; // r4
+  unsigned __int8 *v20; // r6
+  int v21; // r5
+  int *v22; // r10
+  int v23; // r8
+  _DWORD *v24; // r0
+  int v25; // r1
+  int v26; // r2
+  int v27; // r3
+  int v28; // r12
+  int v29; // lr
+  int v30; // r1
+  int v31; // r2
+  int v32; // r12
+  unsigned __int8 *v33; // [sp+0h] [bp-24h]
+  size_t __n; // [sp+4h] [bp-20h]
+  int v35; // [sp+8h] [bp-1Ch]
+
+  v4 = a4 + 44;
+  v6 = a4 + 44;
+  if ( !a4 )
+    v6 = 44;
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_7:
+      a1[3] = 0;
+      goto LABEL_10;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_7;
+    a1[3] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[3]);
+  }
+LABEL_10:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_14:
+      a1[1] = 0;
+      goto LABEL_17;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_14;
+    a1[1] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[1]);
+  }
+LABEL_17:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_21:
+      a1[4] = 0;
+      goto LABEL_24;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_21;
+    a1[4] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[4]);
+  }
+LABEL_24:
+  v10 = *((_BYTE *)this + 29);
+  if ( v10 )
+  {
+    if ( a3 )
+    {
+      v18 = (unsigned __int8 *)operator new[](a1[1] * v4);
+      v33 = v18;
+      SaveGameContext::SyncBytes(this, v18, a1[1] * v4);
+      if ( a1[1] )
+      {
+        __n = a4 + 40;
+        v35 = a4 + 44;
+        v19 = 0;
+        v20 = v18;
+        v21 = 0;
+        do
+        {
+          v22 = (int *)malloc(0x28u);
+          memcpy(v22, v20, __n);
+          *(_DWORD *)(*a1 + v19 + 4) = *(_DWORD *)&v20[__n];
+          if ( *(_DWORD *)(*a1 + v19 + 4) >= 0x10000u )
+          {
+            v23 = *a1;
+            *(_DWORD *)(v23 + v19) = malloc(0x2Cu);
+            v24 = *(_DWORD **)(*a1 + v19);
+            v25 = *v22;
+            v26 = v22[1];
+            v27 = v22[2];
+            v28 = v22[3];
+            v29 = v22[4];
+            v24[5] = v22[5];
+            *v24 = v25;
+            v24[1] = v26;
+            v24[2] = v27;
+            v24[3] = v28;
+            v24[4] = v29;
+            v30 = v22[6];
+            v31 = v22[7];
+            v32 = v22[9];
+            v24[8] = v22[8];
+            v24[9] = v32;
+            v24[7] = v31;
+            v24[6] = v30;
+            *(_DWORD *)(*(_DWORD *)(*a1 + v19) + 40) = *a1 + v19;
+          }
+          ++v21;
+          free(v22);
+          v19 += 8;
+          v20 += v35;
+        }
+        while ( v21 != a1[1] );
+      }
+      if ( v33 )
+        operator delete[](v33);
+      return;
+    }
+    if ( !a1[1] )
+      return;
+    v14 = 1;
+    for ( i = 0; ; i += 8 )
+    {
+      v17 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v17 + i + 4));
+        goto LABEL_42;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_50;
+      *(_DWORD *)(v17 + i + 4) = Sexy::Buffer::ReadLong(this);
+LABEL_42:
+      if ( *(_DWORD *)(*a1 + i + 4) >= 0x10000u )
+      {
+        v16 = *a1;
+        *(_DWORD *)(v16 + i) = malloc(0x2Cu);
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + i), v6);
+        *(_DWORD *)(*(_DWORD *)(*a1 + i) + 40) = *a1 + i;
+      }
+      if ( v14 == a1[1] )
+        return;
+      ++v14;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_50:
+    *(_DWORD *)(v17 + i + 4) = 0;
+    goto LABEL_42;
+  }
+  if ( a1[1] )
+  {
+    v11 = 4;
+    for ( j = 1; ; ++j )
+    {
+      v13 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v13 + v11));
+        goto LABEL_28;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_36;
+      *(_DWORD *)(v13 + v11) = Sexy::Buffer::ReadLong(this);
+LABEL_28:
+      if ( *(_DWORD *)(*a1 + v11) >= 0x10000u )
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + v11 - 4), v6);
+      if ( j == a1[1] )
+        return;
+      v11 += 8;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_36:
+    *(_DWORD *)(v13 + v11) = 0;
+    goto LABEL_28;
+  }
+}
+
+
+3374. __Z13SyncDataArrayI18TodParticleEmitterEvRN6TodLib9DataArrayIT_EER15SaveGameContextbi  (Address: 0x16e60c)
+伪c代码:
+void __fastcall SyncDataArray<TodParticleEmitter>(int *a1, Sexy::Buffer *this, int a3, int a4)
+{
+  int v4; // r4
+  int v6; // r5
+  char v10; // r0
+  int v11; // r4
+  int j; // r6
+  int v13; // r8
+  int v14; // r4
+  int i; // r6
+  int v16; // r8
+  int v17; // r1
+  unsigned __int8 *v18; // r5
+  int v19; // r4
+  unsigned __int8 *v20; // r6
+  int v21; // r5
+  void *v22; // r10
+  int v23; // r8
+  unsigned __int8 *v24; // [sp+0h] [bp-24h]
+  size_t __n; // [sp+4h] [bp-20h]
+  int v26; // [sp+8h] [bp-1Ch]
+
+  v4 = a4 + 176;
+  v6 = a4 + 176;
+  if ( !a4 )
+    v6 = 176;
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_7:
+      a1[3] = 0;
+      goto LABEL_10;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_7;
+    a1[3] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[3]);
+  }
+LABEL_10:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_14:
+      a1[1] = 0;
+      goto LABEL_17;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_14;
+    a1[1] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[1]);
+  }
+LABEL_17:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_21:
+      a1[4] = 0;
+      goto LABEL_24;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_21;
+    a1[4] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[4]);
+  }
+LABEL_24:
+  v10 = *((_BYTE *)this + 29);
+  if ( v10 )
+  {
+    if ( a3 )
+    {
+      v18 = (unsigned __int8 *)operator new[](a1[1] * v4);
+      v24 = v18;
+      SaveGameContext::SyncBytes(this, v18, a1[1] * v4);
+      if ( a1[1] )
+      {
+        __n = a4 + 172;
+        v26 = a4 + 176;
+        v19 = 0;
+        v20 = v18;
+        v21 = 0;
+        do
+        {
+          v22 = malloc(0xACu);
+          memcpy(v22, v20, __n);
+          *(_DWORD *)(*a1 + v19 + 4) = *(_DWORD *)&v20[__n];
+          if ( *(_DWORD *)(*a1 + v19 + 4) >= 0x10000u )
+          {
+            v23 = *a1;
+            *(_DWORD *)(v23 + v19) = malloc(0xB0u);
+            memcpy(*(void **)(*a1 + v19), v22, 0xACu);
+            *(_DWORD *)(*(_DWORD *)(*a1 + v19) + 172) = *a1 + v19;
+          }
+          ++v21;
+          free(v22);
+          v19 += 8;
+          v20 += v26;
+        }
+        while ( v21 != a1[1] );
+      }
+      if ( v24 )
+        operator delete[](v24);
+      return;
+    }
+    if ( !a1[1] )
+      return;
+    v14 = 1;
+    for ( i = 0; ; i += 8 )
+    {
+      v17 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v17 + i + 4));
+        goto LABEL_42;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_50;
+      *(_DWORD *)(v17 + i + 4) = Sexy::Buffer::ReadLong(this);
+LABEL_42:
+      if ( *(_DWORD *)(*a1 + i + 4) >= 0x10000u )
+      {
+        v16 = *a1;
+        *(_DWORD *)(v16 + i) = malloc(0xB0u);
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + i), v6);
+        *(_DWORD *)(*(_DWORD *)(*a1 + i) + 172) = *a1 + i;
+      }
+      if ( v14 == a1[1] )
+        return;
+      ++v14;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_50:
+    *(_DWORD *)(v17 + i + 4) = 0;
+    goto LABEL_42;
+  }
+  if ( a1[1] )
+  {
+    v11 = 4;
+    for ( j = 1; ; ++j )
+    {
+      v13 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v13 + v11));
+        goto LABEL_28;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_36;
+      *(_DWORD *)(v13 + v11) = Sexy::Buffer::ReadLong(this);
+LABEL_28:
+      if ( *(_DWORD *)(*a1 + v11) >= 0x10000u )
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + v11 - 4), v6);
+      if ( j == a1[1] )
+        return;
+      v11 += 8;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_36:
+    *(_DWORD *)(v13 + v11) = 0;
+    goto LABEL_28;
+  }
+}
+
+
+3375. __Z13SyncDataArrayI11TodParticleEvRN6TodLib9DataArrayIT_EER15SaveGameContextbi  (Address: 0x16ea40)
+伪c代码:
+void __fastcall SyncDataArray<TodParticle>(int *a1, Sexy::Buffer *this, int a3, int a4)
+{
+  int v4; // r4
+  int v6; // r5
+  char v10; // r0
+  int v11; // r4
+  int j; // r6
+  int v13; // r8
+  int v14; // r4
+  int i; // r6
+  int v16; // r8
+  int v17; // r1
+  unsigned __int8 *v18; // r5
+  int v19; // r4
+  unsigned __int8 *v20; // r6
+  int v21; // r5
+  void *v22; // r10
+  int v23; // r8
+  unsigned __int8 *v24; // [sp+0h] [bp-24h]
+  size_t __n; // [sp+4h] [bp-20h]
+  int v26; // [sp+8h] [bp-1Ch]
+
+  v4 = a4 + 160;
+  v6 = a4 + 160;
+  if ( !a4 )
+    v6 = 160;
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_7:
+      a1[3] = 0;
+      goto LABEL_10;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_7;
+    a1[3] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[3]);
+  }
+LABEL_10:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_14:
+      a1[1] = 0;
+      goto LABEL_17;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_14;
+    a1[1] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[1]);
+  }
+LABEL_17:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_21:
+      a1[4] = 0;
+      goto LABEL_24;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_21;
+    a1[4] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[4]);
+  }
+LABEL_24:
+  v10 = *((_BYTE *)this + 29);
+  if ( v10 )
+  {
+    if ( a3 )
+    {
+      v18 = (unsigned __int8 *)operator new[](a1[1] * v4);
+      v24 = v18;
+      SaveGameContext::SyncBytes(this, v18, a1[1] * v4);
+      if ( a1[1] )
+      {
+        __n = a4 + 156;
+        v26 = a4 + 160;
+        v19 = 0;
+        v20 = v18;
+        v21 = 0;
+        do
+        {
+          v22 = malloc(0x9Cu);
+          memcpy(v22, v20, __n);
+          *(_DWORD *)(*a1 + v19 + 4) = *(_DWORD *)&v20[__n];
+          if ( *(_DWORD *)(*a1 + v19 + 4) >= 0x10000u )
+          {
+            v23 = *a1;
+            *(_DWORD *)(v23 + v19) = malloc(0xA0u);
+            memcpy(*(void **)(*a1 + v19), v22, 0x9Cu);
+            *(_DWORD *)(*(_DWORD *)(*a1 + v19) + 156) = *a1 + v19;
+          }
+          ++v21;
+          free(v22);
+          v19 += 8;
+          v20 += v26;
+        }
+        while ( v21 != a1[1] );
+      }
+      if ( v24 )
+        operator delete[](v24);
+      return;
+    }
+    if ( !a1[1] )
+      return;
+    v14 = 1;
+    for ( i = 0; ; i += 8 )
+    {
+      v17 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v17 + i + 4));
+        goto LABEL_42;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_50;
+      *(_DWORD *)(v17 + i + 4) = Sexy::Buffer::ReadLong(this);
+LABEL_42:
+      if ( *(_DWORD *)(*a1 + i + 4) >= 0x10000u )
+      {
+        v16 = *a1;
+        *(_DWORD *)(v16 + i) = malloc(0xA0u);
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + i), v6);
+        *(_DWORD *)(*(_DWORD *)(*a1 + i) + 156) = *a1 + i;
+      }
+      if ( v14 == a1[1] )
+        return;
+      ++v14;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_50:
+    *(_DWORD *)(v17 + i + 4) = 0;
+    goto LABEL_42;
+  }
+  if ( a1[1] )
+  {
+    v11 = 4;
+    for ( j = 1; ; ++j )
+    {
+      v13 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v13 + v11));
+        goto LABEL_28;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_36;
+      *(_DWORD *)(v13 + v11) = Sexy::Buffer::ReadLong(this);
+LABEL_28:
+      if ( *(_DWORD *)(*a1 + v11) >= 0x10000u )
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + v11 - 4), v6);
+      if ( j == a1[1] )
+        return;
+      v11 += 8;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_36:
+    *(_DWORD *)(v13 + v11) = 0;
+    goto LABEL_28;
+  }
+}
+
+
+3376. __Z13SyncDataArrayI11ReanimationEvRN6TodLib9DataArrayIT_EER15SaveGameContextbi  (Address: 0x16ee74)
+伪c代码:
+void __fastcall SyncDataArray<Reanimation>(int *a1, Sexy::Buffer *this, int a3, int a4)
+{
+  int v4; // r4
+  int v6; // r5
+  char v10; // r0
+  int v11; // r4
+  int j; // r6
+  int v13; // r8
+  int v14; // r4
+  int i; // r6
+  int v16; // r8
+  int v17; // r1
+  unsigned __int8 *v18; // r5
+  int v19; // r4
+  unsigned __int8 *v20; // r6
+  int v21; // r5
+  void *v22; // r10
+  int v23; // r8
+  unsigned __int8 *v24; // [sp+0h] [bp-24h]
+  size_t __n; // [sp+4h] [bp-20h]
+  int v26; // [sp+8h] [bp-1Ch]
+
+  v4 = a4 + 164;
+  v6 = a4 + 164;
+  if ( !a4 )
+    v6 = 164;
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_7:
+      a1[3] = 0;
+      goto LABEL_10;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_7;
+    a1[3] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[3]);
+  }
+LABEL_10:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_14:
+      a1[1] = 0;
+      goto LABEL_17;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_14;
+    a1[1] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[1]);
+  }
+LABEL_17:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_21:
+      a1[4] = 0;
+      goto LABEL_24;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_21;
+    a1[4] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[4]);
+  }
+LABEL_24:
+  v10 = *((_BYTE *)this + 29);
+  if ( v10 )
+  {
+    if ( a3 )
+    {
+      v18 = (unsigned __int8 *)operator new[](a1[1] * v4);
+      v24 = v18;
+      SaveGameContext::SyncBytes(this, v18, a1[1] * v4);
+      if ( a1[1] )
+      {
+        __n = a4 + 160;
+        v26 = a4 + 164;
+        v19 = 0;
+        v20 = v18;
+        v21 = 0;
+        do
+        {
+          v22 = malloc(0xA0u);
+          memcpy(v22, v20, __n);
+          *(_DWORD *)(*a1 + v19 + 4) = *(_DWORD *)&v20[__n];
+          if ( *(_DWORD *)(*a1 + v19 + 4) >= 0x10000u )
+          {
+            v23 = *a1;
+            *(_DWORD *)(v23 + v19) = malloc(0xA4u);
+            memcpy(*(void **)(*a1 + v19), v22, 0xA0u);
+            *(_DWORD *)(*(_DWORD *)(*a1 + v19) + 160) = *a1 + v19;
+          }
+          ++v21;
+          free(v22);
+          v19 += 8;
+          v20 += v26;
+        }
+        while ( v21 != a1[1] );
+      }
+      if ( v24 )
+        operator delete[](v24);
+      return;
+    }
+    if ( !a1[1] )
+      return;
+    v14 = 1;
+    for ( i = 0; ; i += 8 )
+    {
+      v17 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v17 + i + 4));
+        goto LABEL_42;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_50;
+      *(_DWORD *)(v17 + i + 4) = Sexy::Buffer::ReadLong(this);
+LABEL_42:
+      if ( *(_DWORD *)(*a1 + i + 4) >= 0x10000u )
+      {
+        v16 = *a1;
+        *(_DWORD *)(v16 + i) = malloc(0xA4u);
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + i), v6);
+        *(_DWORD *)(*(_DWORD *)(*a1 + i) + 160) = *a1 + i;
+      }
+      if ( v14 == a1[1] )
+        return;
+      ++v14;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_50:
+    *(_DWORD *)(v17 + i + 4) = 0;
+    goto LABEL_42;
+  }
+  if ( a1[1] )
+  {
+    v11 = 4;
+    for ( j = 1; ; ++j )
+    {
+      v13 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v13 + v11));
+        goto LABEL_28;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_36;
+      *(_DWORD *)(v13 + v11) = Sexy::Buffer::ReadLong(this);
+LABEL_28:
+      if ( *(_DWORD *)(*a1 + v11) >= 0x10000u )
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + v11 - 4), v6);
+      if ( j == a1[1] )
+        return;
+      v11 += 8;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_36:
+    *(_DWORD *)(v13 + v11) = 0;
+    goto LABEL_28;
+  }
+}
+
+
+3377. __Z13SyncDataArrayI5TrailEvRN6TodLib9DataArrayIT_EER15SaveGameContextbi  (Address: 0x16f2a8)
+伪c代码:
+void __fastcall SyncDataArray<Trail>(int *a1, Sexy::Buffer *this, int a3, int a4)
+{
+  int v4; // r4
+  int v6; // r5
+  char v10; // r0
+  int v11; // r4
+  int j; // r6
+  int v13; // r8
+  int v14; // r4
+  int i; // r6
+  int v16; // r8
+  int v17; // r1
+  unsigned __int8 *v18; // r5
+  int v19; // r4
+  unsigned __int8 *v20; // r6
+  int v21; // r5
+  void *v22; // r10
+  int v23; // r8
+  unsigned __int8 *v24; // [sp+0h] [bp-24h]
+  size_t __n; // [sp+4h] [bp-20h]
+  int v26; // [sp+8h] [bp-1Ch]
+
+  v4 = a4 + 236;
+  v6 = a4 + 236;
+  if ( !a4 )
+    v6 = 236;
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_7:
+      a1[3] = 0;
+      goto LABEL_10;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_7;
+    a1[3] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[3]);
+  }
+LABEL_10:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_14:
+      a1[1] = 0;
+      goto LABEL_17;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_14;
+    a1[1] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[1]);
+  }
+LABEL_17:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_21:
+      a1[4] = 0;
+      goto LABEL_24;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_21;
+    a1[4] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[4]);
+  }
+LABEL_24:
+  v10 = *((_BYTE *)this + 29);
+  if ( v10 )
+  {
+    if ( a3 )
+    {
+      v18 = (unsigned __int8 *)operator new[](a1[1] * v4);
+      v24 = v18;
+      SaveGameContext::SyncBytes(this, v18, a1[1] * v4);
+      if ( a1[1] )
+      {
+        __n = a4 + 232;
+        v26 = a4 + 236;
+        v19 = 0;
+        v20 = v18;
+        v21 = 0;
+        do
+        {
+          v22 = malloc(0xE8u);
+          memcpy(v22, v20, __n);
+          *(_DWORD *)(*a1 + v19 + 4) = *(_DWORD *)&v20[__n];
+          if ( *(_DWORD *)(*a1 + v19 + 4) >= 0x10000u )
+          {
+            v23 = *a1;
+            *(_DWORD *)(v23 + v19) = malloc(0xECu);
+            memcpy(*(void **)(*a1 + v19), v22, 0xE8u);
+            *(_DWORD *)(*(_DWORD *)(*a1 + v19) + 232) = *a1 + v19;
+          }
+          ++v21;
+          free(v22);
+          v19 += 8;
+          v20 += v26;
+        }
+        while ( v21 != a1[1] );
+      }
+      if ( v24 )
+        operator delete[](v24);
+      return;
+    }
+    if ( !a1[1] )
+      return;
+    v14 = 1;
+    for ( i = 0; ; i += 8 )
+    {
+      v17 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v17 + i + 4));
+        goto LABEL_42;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_50;
+      *(_DWORD *)(v17 + i + 4) = Sexy::Buffer::ReadLong(this);
+LABEL_42:
+      if ( *(_DWORD *)(*a1 + i + 4) >= 0x10000u )
+      {
+        v16 = *a1;
+        *(_DWORD *)(v16 + i) = malloc(0xECu);
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + i), v6);
+        *(_DWORD *)(*(_DWORD *)(*a1 + i) + 232) = *a1 + i;
+      }
+      if ( v14 == a1[1] )
+        return;
+      ++v14;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_50:
+    *(_DWORD *)(v17 + i + 4) = 0;
+    goto LABEL_42;
+  }
+  if ( a1[1] )
+  {
+    v11 = 4;
+    for ( j = 1; ; ++j )
+    {
+      v13 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v13 + v11));
+        goto LABEL_28;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_36;
+      *(_DWORD *)(v13 + v11) = Sexy::Buffer::ReadLong(this);
+LABEL_28:
+      if ( *(_DWORD *)(*a1 + v11) >= 0x10000u )
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + v11 - 4), v6);
+      if ( j == a1[1] )
+        return;
+      v11 += 8;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_36:
+    *(_DWORD *)(v13 + v11) = 0;
+    goto LABEL_28;
+  }
+}
+
+
+3378. __Z13SyncDataArrayI10AttachmentEvRN6TodLib9DataArrayIT_EER15SaveGameContextbi  (Address: 0x16f6dc)
+伪c代码:
+void __fastcall SyncDataArray<Attachment>(int *a1, Sexy::Buffer *this, int a3, int a4)
+{
+  int v4; // r4
+  int v6; // r5
+  char v10; // r0
+  int v11; // r4
+  int j; // r6
+  int v13; // r8
+  int v14; // r4
+  int i; // r6
+  int v16; // r8
+  int v17; // r1
+  unsigned __int8 *v18; // r5
+  int v19; // r4
+  unsigned __int8 *v20; // r6
+  int v21; // r5
+  void *v22; // r10
+  int v23; // r8
+  unsigned __int8 *v24; // [sp+0h] [bp-24h]
+  size_t __n; // [sp+4h] [bp-20h]
+  int v26; // [sp+8h] [bp-1Ch]
+
+  v4 = a4 + 780;
+  v6 = a4 + 780;
+  if ( !a4 )
+    v6 = 780;
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_7:
+      a1[3] = 0;
+      goto LABEL_10;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_7;
+    a1[3] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[3]);
+  }
+LABEL_10:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_14:
+      a1[1] = 0;
+      goto LABEL_17;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_14;
+    a1[1] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[1]);
+  }
+LABEL_17:
+  if ( *((_BYTE *)this + 29) )
+  {
+    if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+    {
+      *((_BYTE *)this + 28) = 1;
+LABEL_21:
+      a1[4] = 0;
+      goto LABEL_24;
+    }
+    if ( *((_BYTE *)this + 28) )
+      goto LABEL_21;
+    a1[4] = Sexy::Buffer::ReadLong(this);
+  }
+  else
+  {
+    Sexy::Buffer::WriteLong(this, a1[4]);
+  }
+LABEL_24:
+  v10 = *((_BYTE *)this + 29);
+  if ( v10 )
+  {
+    if ( a3 )
+    {
+      v18 = (unsigned __int8 *)operator new[](a1[1] * v4);
+      v24 = v18;
+      SaveGameContext::SyncBytes(this, v18, a1[1] * v4);
+      if ( a1[1] )
+      {
+        __n = a4 + 776;
+        v26 = a4 + 780;
+        v19 = 0;
+        v20 = v18;
+        v21 = 0;
+        do
+        {
+          v22 = malloc(0x308u);
+          memcpy(v22, v20, __n);
+          *(_DWORD *)(*a1 + v19 + 4) = *(_DWORD *)&v20[__n];
+          if ( *(_DWORD *)(*a1 + v19 + 4) >= 0x10000u )
+          {
+            v23 = *a1;
+            *(_DWORD *)(v23 + v19) = malloc(0x30Cu);
+            memcpy(*(void **)(*a1 + v19), v22, 0x308u);
+            *(_DWORD *)(*(_DWORD *)(*a1 + v19) + 776) = *a1 + v19;
+          }
+          ++v21;
+          free(v22);
+          v19 += 8;
+          v20 += v26;
+        }
+        while ( v21 != a1[1] );
+      }
+      if ( v24 )
+        operator delete[](v24);
+      return;
+    }
+    if ( !a1[1] )
+      return;
+    v14 = 1;
+    for ( i = 0; ; i += 8 )
+    {
+      v17 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v17 + i + 4));
+        goto LABEL_42;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_50;
+      *(_DWORD *)(v17 + i + 4) = Sexy::Buffer::ReadLong(this);
+LABEL_42:
+      if ( *(_DWORD *)(*a1 + i + 4) >= 0x10000u )
+      {
+        v16 = *a1;
+        *(_DWORD *)(v16 + i) = malloc(0x30Cu);
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + i), v6);
+        *(_DWORD *)(*(_DWORD *)(*a1 + i) + 776) = *a1 + i;
+      }
+      if ( v14 == a1[1] )
+        return;
+      ++v14;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_50:
+    *(_DWORD *)(v17 + i + 4) = 0;
+    goto LABEL_42;
+  }
+  if ( a1[1] )
+  {
+    v11 = 4;
+    for ( j = 1; ; ++j )
+    {
+      v13 = *a1;
+      if ( !v10 )
+      {
+        Sexy::Buffer::WriteLong(this, *(_DWORD *)(v13 + v11));
+        goto LABEL_28;
+      }
+      if ( (unsigned int)((*((_DWORD *)this + 4) + 7 - *((_DWORD *)this + 5)) / 8) <= 3 )
+        break;
+      if ( *((_BYTE *)this + 28) )
+        goto LABEL_36;
+      *(_DWORD *)(v13 + v11) = Sexy::Buffer::ReadLong(this);
+LABEL_28:
+      if ( *(_DWORD *)(*a1 + v11) >= 0x10000u )
+        SaveGameContext::SyncBytes(this, *(unsigned __int8 **)(*a1 + v11 - 4), v6);
+      if ( j == a1[1] )
+        return;
+      v11 += 8;
+      v10 = *((_BYTE *)this + 29);
+    }
+    *((_BYTE *)this + 28) = 1;
+LABEL_36:
+    *(_DWORD *)(v13 + v11) = 0;
+    goto LABEL_28;
+  }
+}
+
+
+4240. __ZNSt6vectorIN4Sexy21NetworkServiceManager4SlotESaIS2_EED1Ev  (Address: 0x1da420)
+伪c代码:
+void __fastcall std::vector<Sexy::NetworkServiceManager::Slot>::~vector(_DWORD *a1)
+{
+  _DWORD *v1; // r0
+  void *v2; // r0
+  void *v3; // r0
+  _DWORD *v4; // [sp+4h] [bp-9Ch]
+  _DWORD *v5; // [sp+8h] [bp-98h]
+
+  v4 = (_DWORD *)a1[1];
+  v5 = (_DWORD *)*a1;
+  if ( (_DWORD *)*a1 == v4 )
+  {
+    v1 = (_DWORD *)*a1;
+  }
+  else
+  {
+    do
+    {
+      v2 = (void *)v5[19];
+      if ( v2 )
+        operator delete(v2);
+      v3 = (void *)v5[15];
+      if ( v3 )
+        operator delete(v3);
+      Sexy::Buffer::~Buffer((Sexy::Buffer *)(v5 + 8));
+      v5 += 24;
+    }
+    while ( v4 != v5 );
+    v1 = (_DWORD *)*a1;
+  }
+  if ( v1 )
+    operator delete(v1);
+}
+
+
+6441. __ZNK4Sexy6Buffer9SeekFrontEv  (Address: 0x292528)
+伪c代码:
+int __fastcall Sexy::Buffer::SeekFront(int this)
+{
+  *(_DWORD *)(this + 20) = 0;
+  return this;
+}
+
+
+6442. __ZNK4Sexy6Buffer10GetDataLenEv  (Address: 0x292534)
+伪c代码:
+int __fastcall Sexy::Buffer::GetDataLen(Sexy::Buffer *this)
+{
+  return (*((_DWORD *)this + 4) + 7) / 8;
+}
+
+
+6443. __ZNK4Sexy6Buffer5AtEndEv  (Address: 0x29254c)
+伪c代码:
+bool __fastcall Sexy::Buffer::AtEnd(Sexy::Buffer *this)
+{
+  return *((_DWORD *)this + 5) >= *((_DWORD *)this + 4);
+}
+
+
+6444. __ZNK4Sexy6Buffer17GetBytesAvailableEv  (Address: 0x292560)
+伪c代码:
+int __fastcall Sexy::Buffer::GetBytesAvailable(Sexy::Buffer *this)
+{
+  __int64 v1; // r2
+  int result; // r0
+
+  v1 = *((_QWORD *)this + 2);
+  result = 0;
+  if ( SHIDWORD(v1) < (int)v1 )
+    return ((int)v1 - HIDWORD(v1)) / 8;
+  return result;
+}
+
+
+6445. __ZN4Sexy6Buffer10GetDataPtrEv  (Address: 0x292580)
+伪c代码:
+int __fastcall Sexy::Buffer::GetDataPtr(Sexy::Buffer *this)
+{
+  __int64 v1; // r0
+
+  v1 = *(_QWORD *)((char *)this + 4);
+  if ( HIDWORD(v1) == (_DWORD)v1 )
+    LODWORD(v1) = 0;
+  return v1;
+}
+
+
+6446. __ZNK4Sexy6Buffer10GetDataPtrEv  (Address: 0x292590)
+伪c代码:
+int __fastcall Sexy::Buffer::GetDataPtr(Sexy::Buffer *this)
+{
+  __int64 v1; // r0
+
+  v1 = *(_QWORD *)((char *)this + 4);
+  if ( HIDWORD(v1) == (_DWORD)v1 )
+    LODWORD(v1) = 0;
+  return v1;
+}
+
+
+6447. __ZNK4Sexy6Buffer8ReadByteEv  (Address: 0x2925a0)
+伪c代码:
+int __fastcall Sexy::Buffer::ReadByte(Sexy::Buffer *this)
+{
+  int v1; // r2
+  int v2; // r3
+  int v3; // lr
+  int v4; // lr
+  unsigned int v6; // r1
+  unsigned __int8 *v7; // r2
+  int v8; // r2
+
+  v1 = *((_DWORD *)this + 1);
+  v2 = *((_DWORD *)this + 5);
+  v3 = 0;
+  if ( (v2 + 7) / 8 < *((_DWORD *)this + 2) - v1 )
+  {
+    if ( (v2 & 7) == 0 )
+    {
+      v4 = *(unsigned __int8 *)(v1 + *((_DWORD *)this + 5) / 8);
+      *((_DWORD *)this + 5) = v2 + 8;
+      return v4;
+    }
+    v7 = (unsigned __int8 *)(v1 + v2 / 8);
+    v6 = *v7;
+    v8 = v7[1];
+    *((_DWORD *)this + 5) = v2 + 8;
+    return (unsigned __int8)(v8 << (8 - v2 % 8)) | (unsigned __int8)(v6 >> (v2 % 8));
+  }
+  return v3;
+}
+
+
+6448. __ZNK4Sexy6Buffer9ReadBytesEPhi  (Address: 0x292630)
+伪c代码:
+_DWORD *__fastcall Sexy::Buffer::ReadBytes(_DWORD *this, unsigned __int8 *a2, int a3)
+{
+  int v3; // r12
+  int v4; // lr
+  unsigned __int8 v5; // r5
+  unsigned int v6; // r3
+  unsigned __int8 *v7; // r12
+  int v8; // r12
+
+  if ( a3 >= 1 )
+  {
+    do
+    {
+      v3 = this[1];
+      v4 = this[5];
+      v5 = 0;
+      if ( (v4 + 7) / 8 < this[2] - v3 )
+      {
+        if ( (v4 & 7) != 0 )
+        {
+          v7 = (unsigned __int8 *)(v3 + v4 / 8);
+          v6 = *v7;
+          v8 = v7[1];
+          this[5] = v4 + 8;
+          v5 = (v8 << (8 - v4 % 8)) | (v6 >> (v4 % 8));
+        }
+        else
+        {
+          v5 = *(_BYTE *)(v3 + this[5] / 8);
+          this[5] = v4 + 8;
+        }
+      }
+      *a2++ = v5;
+      --a3;
+    }
+    while ( a3 );
+  }
+  return this;
+}
+
+
+6449. __ZNK4Sexy6Buffer9ReadInt32Ev  (Address: 0x2926cc)
+伪c代码:
+int __fastcall Sexy::Buffer::ReadInt32(Sexy::Buffer *this)
+{
+  int v1; // r2
+  int v2; // r3
+  int v3; // r1
+  int v4; // lr
+  int v5; // r12
+  unsigned int v6; // r5
+  char v7; // r4
+  int v8; // kr04_4
+  unsigned int v9; // r5
+  char v10; // r4
+  int v11; // r5
+  int v12; // r4
+  int v13; // kr08_4
+  unsigned int v14; // r8
+  char v15; // r6
+  unsigned int v16; // r1
+  unsigned __int8 *v17; // r2
+  int v18; // r2
+
+  v1 = *((_DWORD *)this + 1);
+  v2 = *((_DWORD *)this + 5);
+  v3 = *((_DWORD *)this + 2) - v1;
+  v4 = 0;
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v6 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v7 = *(_BYTE *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v5 = (unsigned __int8)((v7 << (8 - v2 % 8)) | (v6 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v2 += 8;
+      v5 = *(unsigned __int8 *)(v1 + *((_DWORD *)this + 5) / 8);
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  else
+  {
+    v5 = 0;
+  }
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v9 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v10 = *(_BYTE *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v4 = (unsigned __int8)((v10 << (8 - v2 % 8)) | (v9 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v8 = v2;
+      v2 += 8;
+      v4 = *(unsigned __int8 *)(v1 + v8 / 8);
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  v11 = 0;
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v14 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v15 = *(_BYTE *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v12 = (unsigned __int8)((v15 << (8 - v2 % 8)) | (v14 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v13 = v2;
+      v2 += 8;
+      v12 = *(unsigned __int8 *)(v1 + v13 / 8);
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  else
+  {
+    v12 = 0;
+  }
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v17 = (unsigned __int8 *)(v1 + v2 / 8);
+      v16 = *v17;
+      v18 = v17[1];
+      *((_DWORD *)this + 5) = v2 + 8;
+      v11 = (unsigned __int8)((v18 << (8 - v2 % 8)) | (v16 >> (v2 % 8)));
+    }
+    else
+    {
+      v11 = *(unsigned __int8 *)(v1 + v2 / 8);
+      *((_DWORD *)this + 5) = v2 + 8;
+    }
+  }
+  return (v4 << 8) | v5 | (v12 << 16) | (v11 << 24);
+}
+
+
+6450. __ZNK4Sexy6Buffer10ReadDoubleEv  (Address: 0x2928d4)
+伪c代码:
+int __fastcall Sexy::Buffer::ReadDouble(Sexy::Buffer *this)
+{
+  int v1; // r2
+  int v2; // r3
+  int v3; // r1
+  int v4; // r12
+  unsigned int v5; // r4
+  int v6; // lr
+  int v7; // r12
+  int v8; // kr04_4
+  unsigned int v9; // r4
+  char v10; // lr
+  int v11; // r12
+  int v12; // kr08_4
+  unsigned int v13; // r4
+  char v14; // lr
+  int v15; // lr
+  int v16; // kr0C_4
+  unsigned int v17; // r5
+  char v18; // r4
+  int v20; // [sp+0h] [bp-20h]
+  int v21; // [sp+4h] [bp-1Ch]
+
+  v1 = *((_DWORD *)this + 1);
+  v2 = *((_DWORD *)this + 5);
+  v3 = *((_DWORD *)this + 2) - v1;
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v5 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v6 = *(unsigned __int8 *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v21 = (unsigned __int8)((v6 << (8 - v2 % 8)) | (v5 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v2 += 8;
+      v4 = *(unsigned __int8 *)(v1 + *((_DWORD *)this + 5) / 8);
+      *((_DWORD *)this + 5) = v2;
+      v21 = v4;
+    }
+  }
+  else
+  {
+    v21 = 0;
+  }
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v9 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v10 = *(_BYTE *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v7 = (unsigned __int8)((v10 << (8 - v2 % 8)) | (v9 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v8 = v2;
+      v2 += 8;
+      v7 = *(unsigned __int8 *)(v1 + v8 / 8);
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  else
+  {
+    v7 = 0;
+  }
+  v20 = v7;
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v13 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v14 = *(_BYTE *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v11 = (unsigned __int8)((v14 << (8 - v2 % 8)) | (v13 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v12 = v2;
+      v2 += 8;
+      v11 = *(unsigned __int8 *)(v1 + v12 / 8);
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  else
+  {
+    v11 = 0;
+  }
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v17 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v18 = *(_BYTE *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v15 = (unsigned __int8)((v18 << (8 - v2 % 8)) | (v17 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v16 = v2;
+      v2 += 8;
+      v15 = *(unsigned __int8 *)(v1 + v16 / 8);
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  else
+  {
+    v15 = 0;
+  }
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      *((_DWORD *)this + 5) = v2 + 8;
+      v2 += 8;
+    }
+    else
+    {
+      v2 += 8;
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      *((_DWORD *)this + 5) = v2 + 8;
+      v2 += 8;
+    }
+    else
+    {
+      v2 += 8;
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      *((_DWORD *)this + 5) = v2 + 8;
+      v2 += 8;
+    }
+    else
+    {
+      v2 += 8;
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  if ( (v2 + 7) / 8 < v3 )
+    *((_DWORD *)this + 5) = v2 + 8;
+  return (v20 << 8) | v21 | (v11 << 16) | (v15 << 24);
+}
+
+
+6451. __ZNK4Sexy6Buffer9ReadFloatEv  (Address: 0x292d24)
+伪c代码:
+int __fastcall Sexy::Buffer::ReadFloat(Sexy::Buffer *this)
+{
+  int v1; // r2
+  int v2; // r3
+  int v3; // r1
+  int v4; // lr
+  int v5; // r12
+  unsigned int v6; // r5
+  char v7; // r4
+  int v8; // kr04_4
+  unsigned int v9; // r5
+  char v10; // r4
+  int v11; // r5
+  int v12; // r4
+  int v13; // kr08_4
+  unsigned int v14; // r8
+  char v15; // r6
+  unsigned int v16; // r1
+  unsigned __int8 *v17; // r2
+  int v18; // r2
+
+  v1 = *((_DWORD *)this + 1);
+  v2 = *((_DWORD *)this + 5);
+  v3 = *((_DWORD *)this + 2) - v1;
+  v4 = 0;
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v6 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v7 = *(_BYTE *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v5 = (unsigned __int8)((v7 << (8 - v2 % 8)) | (v6 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v2 += 8;
+      v5 = *(unsigned __int8 *)(v1 + *((_DWORD *)this + 5) / 8);
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  else
+  {
+    v5 = 0;
+  }
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v9 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v10 = *(_BYTE *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v4 = (unsigned __int8)((v10 << (8 - v2 % 8)) | (v9 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v8 = v2;
+      v2 += 8;
+      v4 = *(unsigned __int8 *)(v1 + v8 / 8);
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  v11 = 0;
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v14 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v15 = *(_BYTE *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v12 = (unsigned __int8)((v15 << (8 - v2 % 8)) | (v14 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v13 = v2;
+      v2 += 8;
+      v12 = *(unsigned __int8 *)(v1 + v13 / 8);
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  else
+  {
+    v12 = 0;
+  }
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v17 = (unsigned __int8 *)(v1 + v2 / 8);
+      v16 = *v17;
+      v18 = v17[1];
+      *((_DWORD *)this + 5) = v2 + 8;
+      v11 = (unsigned __int8)((v18 << (8 - v2 % 8)) | (v16 >> (v2 % 8)));
+    }
+    else
+    {
+      v11 = *(unsigned __int8 *)(v1 + v2 / 8);
+      *((_DWORD *)this + 5) = v2 + 8;
+    }
+  }
+  return (v4 << 8) | v5 | (v12 << 16) | (v11 << 24);
+}
+
+
+6452. __ZNK4Sexy6Buffer8ReadLongEv  (Address: 0x292f2c)
+伪c代码:
+int __fastcall Sexy::Buffer::ReadLong(Sexy::Buffer *this)
+{
+  int v1; // r2
+  int v2; // r3
+  int v3; // r1
+  int v4; // lr
+  int v5; // r12
+  unsigned int v6; // r5
+  char v7; // r4
+  int v8; // kr04_4
+  unsigned int v9; // r5
+  char v10; // r4
+  int v11; // r5
+  int v12; // r4
+  int v13; // kr08_4
+  unsigned int v14; // r8
+  char v15; // r6
+  unsigned int v16; // r1
+  unsigned __int8 *v17; // r2
+  int v18; // r2
+
+  v1 = *((_DWORD *)this + 1);
+  v2 = *((_DWORD *)this + 5);
+  v3 = *((_DWORD *)this + 2) - v1;
+  v4 = 0;
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v6 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v7 = *(_BYTE *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v5 = (unsigned __int8)((v7 << (8 - v2 % 8)) | (v6 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v2 += 8;
+      v5 = *(unsigned __int8 *)(v1 + *((_DWORD *)this + 5) / 8);
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  else
+  {
+    v5 = 0;
+  }
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v9 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v10 = *(_BYTE *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v4 = (unsigned __int8)((v10 << (8 - v2 % 8)) | (v9 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v8 = v2;
+      v2 += 8;
+      v4 = *(unsigned __int8 *)(v1 + v8 / 8);
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  v11 = 0;
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v14 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v15 = *(_BYTE *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v12 = (unsigned __int8)((v15 << (8 - v2 % 8)) | (v14 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v13 = v2;
+      v2 += 8;
+      v12 = *(unsigned __int8 *)(v1 + v13 / 8);
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  else
+  {
+    v12 = 0;
+  }
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v17 = (unsigned __int8 *)(v1 + v2 / 8);
+      v16 = *v17;
+      v18 = v17[1];
+      *((_DWORD *)this + 5) = v2 + 8;
+      v11 = (unsigned __int8)((v18 << (8 - v2 % 8)) | (v16 >> (v2 % 8)));
+    }
+    else
+    {
+      v11 = *(unsigned __int8 *)(v1 + v2 / 8);
+      *((_DWORD *)this + 5) = v2 + 8;
+    }
+  }
+  return (v4 << 8) | v5 | (v12 << 16) | (v11 << 24);
+}
+
+
+6453. __ZNK4Sexy6Buffer9ReadShortEv  (Address: 0x293134)
+伪c代码:
+int __fastcall Sexy::Buffer::ReadShort(Sexy::Buffer *this)
+{
+  int v1; // r2
+  int v2; // r3
+  int v3; // r1
+  __int16 v4; // lr
+  __int16 v5; // r12
+  unsigned int v6; // r5
+  char v7; // r4
+  unsigned int v8; // r1
+  unsigned __int8 *v9; // r2
+  int v10; // r2
+
+  v1 = *((_DWORD *)this + 1);
+  v2 = *((_DWORD *)this + 5);
+  v3 = *((_DWORD *)this + 2) - v1;
+  v4 = 0;
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v6 = *(unsigned __int8 *)(v1 + v2 / 8);
+      v7 = *(_BYTE *)(v1 + v2 / 8 + 1);
+      *((_DWORD *)this + 5) = v2 + 8;
+      v5 = (unsigned __int8)((v7 << (8 - v2 % 8)) | (v6 >> (v2 % 8)));
+      v2 += 8;
+    }
+    else
+    {
+      v2 += 8;
+      v5 = *(unsigned __int8 *)(v1 + *((_DWORD *)this + 5) / 8);
+      *((_DWORD *)this + 5) = v2;
+    }
+  }
+  else
+  {
+    v5 = 0;
+  }
+  if ( (v2 + 7) / 8 < v3 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v9 = (unsigned __int8 *)(v1 + v2 / 8);
+      v8 = *v9;
+      v10 = v9[1];
+      *((_DWORD *)this + 5) = v2 + 8;
+      v4 = (unsigned __int8)((v10 << (8 - v2 % 8)) | (v8 >> (v2 % 8)));
+    }
+    else
+    {
+      v4 = *(unsigned __int8 *)(v1 + v2 / 8);
+      *((_DWORD *)this + 5) = v2 + 8;
+    }
+  }
+  return v5 | (unsigned __int16)(v4 << 8);
+}
+
+
+6454. __ZNK4Sexy6Buffer11ReadBooleanEv  (Address: 0x29323c)
+伪c代码:
+bool __fastcall Sexy::Buffer::ReadBoolean(Sexy::Buffer *this)
+{
+  int v1; // r2
+  int v2; // r3
+  int v3; // r1
+  unsigned __int8 *v4; // r2
+  unsigned int v5; // r12
+  int v6; // r2
+
+  v1 = *((_DWORD *)this + 1);
+  v2 = *((_DWORD *)this + 5);
+  v3 = 0;
+  if ( (v2 + 7) / 8 < *((_DWORD *)this + 2) - v1 )
+  {
+    if ( (v2 & 7) != 0 )
+    {
+      v4 = (unsigned __int8 *)(v1 + v2 / 8);
+      v5 = *v4;
+      v6 = v4[1];
+      *((_DWORD *)this + 5) = v2 + 8;
+      v3 = (unsigned __int8)((v6 << (8 - v2 % 8)) | (v5 >> (v2 % 8)));
+    }
+    else
+    {
+      v3 = *(unsigned __int8 *)(v1 + *((_DWORD *)this + 5) / 8);
+      *((_DWORD *)this + 5) = v2 + 8;
+    }
+  }
+  return v3 != 0;
+}
+
+
+6455. __ZNK4Sexy6Buffer10ReadFPointEv  (Address: 0x2932d0)
+伪c代码:
+int __fastcall Sexy::Buffer::ReadFPoint(Sexy::Buffer *this, Sexy::Buffer *a2)
+{
+  double v4; // r0
+  float v5; // s0
+  double v6; // r0
+  float v7; // s0
+
+  LODWORD(v4) = Sexy::Buffer::ReadDouble(a2);
+  v5 = v4;
+  *(float *)this = v5;
+  LODWORD(v6) = Sexy::Buffer::ReadDouble(a2);
+  v7 = v6;
+  *((float *)this + 1) = v7;
+  return LODWORD(v6);
+}
+
+
+6456. __ZN4Sexy6BufferC1Ev  (Address: 0x29330c)
+伪c代码:
+_DWORD *__fastcall Sexy::Buffer::Buffer(_DWORD *this)
+{
+  *this = off_544DF0;
+  this[1] = 0;
+  this[2] = 0;
+  this[3] = 0;
+  this[4] = 0;
+  this[5] = 0;
+  this[6] = 0;
+  return this;
+}
+
+
+6457. __ZN4Sexy6BufferD1Ev  (Address: 0x29333c)
+伪c代码:
+void __fastcall Sexy::Buffer::~Buffer(Sexy::Buffer *this)
+{
+  void *v1; // r0
+
+  *(_DWORD *)this = off_544DF0;
+  v1 = (void *)*((_DWORD *)this + 1);
+  if ( v1 )
+    operator delete(v1);
+}
+
+
+6458. __ZN4Sexy6BufferD0Ev  (Address: 0x29336c)
+伪c代码:
+void __fastcall Sexy::Buffer::~Buffer(Sexy::Buffer *this)
+{
+  void *v2; // r0
+
+  *(_DWORD *)this = off_544DF0;
+  v2 = (void *)*((_DWORD *)this + 1);
+  if ( v2 )
+    operator delete(v2);
+  operator delete(this);
+}
+
+
+6459. __ZN4Sexy6Buffer5ClearEv  (Address: 0x2933a8)
+伪c代码:
+_DWORD *__fastcall Sexy::Buffer::Clear(_DWORD *this)
+{
+  this[4] = 0;
+  this[5] = 0;
+  this[6] = 0;
+  this[2] = this[1];
+  return this;
+}
+
+
+6460. __ZNK4Sexy6Buffer14ReadSexyStringEv  (Address: 0x2933c4)
+伪c代码:
+void __fastcall Sexy::Buffer::ReadSexyString(Sexy::Buffer *this, Sexy::Buffer *a2)
+{
+  int v2; // r4
+  int v3; // r3
+  int v4; // r2
+  int v5; // r1
+  int v6; // r0
+  char v7; // r8
+  int v8; // kr00_4
+  unsigned int v9; // lr
+  char v10; // r12
+  char *v11; // r12
+  int Short; // [sp+0h] [bp-A0h]
+  int v14; // [sp+8h] [bp-98h] BYREF
+  Sexy::Buffer *v15; // [sp+Ch] [bp-94h]
+
+  v15 = this;
+  Short = Sexy::Buffer::ReadShort(a2);
+  std::wstring::basic_string(v15);
+  v2 = -1;
+  while ( ++v2 < Short )
+  {
+    v3 = -4;
+    v4 = *((_DWORD *)a2 + 1);
+    v5 = *((_DWORD *)a2 + 2);
+    v6 = *((_DWORD *)a2 + 5);
+    do
+    {
+      v7 = 0;
+      if ( (v6 + 7) / 8 < v5 - v4 )
+      {
+        if ( (v6 & 7) != 0 )
+        {
+          v9 = *(unsigned __int8 *)(v4 + v6 / 8);
+          v10 = *(_BYTE *)(v4 + v6 / 8 + 1);
+          *((_DWORD *)a2 + 5) = v6 + 8;
+          v7 = (v10 << (8 - v6 % 8)) | (v9 >> (v6 % 8));
+          v6 += 8;
+        }
+        else
+        {
+          v8 = v6;
+          v6 += 8;
+          v7 = *(_BYTE *)(v4 + v8 / 8);
+          *((_DWORD *)a2 + 5) = v6;
+        }
+      }
+      v11 = (char *)&v14 + v3++;
+      v11[4] = v7;
+    }
+    while ( v3 );
+    std::wstring::operator+=(v15, v14);
+  }
+}
+
+
+6461. __ZNK4Sexy6Buffer10ReadStringEv  (Address: 0x29358c)
+伪c代码:
+void __fastcall Sexy::Buffer::ReadString(Sexy::Buffer *this, Sexy::Buffer *a2)
+{
+  int v3; // r4
+  int v4; // r2
+  int v5; // r0
+  char v6; // r12
+  unsigned int v7; // r1
+  unsigned __int8 *v8; // r2
+  int v9; // r2
+  int Short; // [sp+4h] [bp-9Ch]
+
+  std::string::string(this);
+  Short = Sexy::Buffer::ReadShort(a2);
+  v3 = -1;
+  while ( ++v3 < Short )
+  {
+    v4 = *((_DWORD *)a2 + 1);
+    v5 = *((_DWORD *)a2 + 5);
+    v6 = 0;
+    if ( (v5 + 7) / 8 < *((_DWORD *)a2 + 2) - v4 )
+    {
+      if ( (v5 & 7) != 0 )
+      {
+        v8 = (unsigned __int8 *)(v4 + v5 / 8);
+        v7 = *v8;
+        v9 = v8[1];
+        *((_DWORD *)a2 + 5) = v5 + 8;
+        v6 = (v9 << (8 - v5 % 8)) | (v7 >> (v5 % 8));
+      }
+      else
+      {
+        v6 = *(_BYTE *)(v4 + *((_DWORD *)a2 + 5) / 8);
+        *((_DWORD *)a2 + 5) = v5 + 8;
+      }
+    }
+    std::string::operator+=(this, v6);
+  }
+}
+
+
+6462. __ZN4Sexy6Buffer7SetDataEPhi  (Address: 0x293738)
+伪c代码:
+int __fastcall Sexy::Buffer::SetData(Sexy::Buffer *this, unsigned __int8 *a2, unsigned int a3)
+{
+  char *v4; // r5
+  int v5; // r6
+  Sexy::Buffer *v7; // r10
+  void *v8; // r0
+  int result; // r0
+
+  v4 = (char *)this + 4;
+  v5 = *((_DWORD *)this + 1);
+  *((_DWORD *)this + 2) = v5;
+  v7 = this;
+  if ( *((_DWORD *)this + 3) - v5 < a3 )
+  {
+    v5 = operator new(a3);
+    v8 = (void *)*((_DWORD *)v7 + 1);
+    if ( v8 )
+      operator delete(v8);
+    *((_DWORD *)v7 + 1) = v5;
+    this = (Sexy::Buffer *)(v5 + a3);
+    *((_DWORD *)v7 + 2) = v5;
+    *((_DWORD *)v7 + 3) = v5 + a3;
+  }
+  std::vector<unsigned char>::_M_range_insert<unsigned char *>(v4, v5, a2, &a2[a3], this);
+  result = 8 * (*((_DWORD *)v7 + 2) - *((_DWORD *)v7 + 1));
+  *((_DWORD *)v7 + 4) = result;
+  return result;
+}
+
+
+6463. __ZN4Sexy6Buffer7SetDataERKSt6vectorIhSaIhEE  (Address: 0x2937d0)
+伪c代码:
+int __fastcall Sexy::Buffer::SetData(_DWORD *a1, char **a2)
+{
+  __int64 v4; // r8
+  char *v5; // r0
+  size_t v6; // r6
+  char *v7; // r5
+  void *v8; // r0
+  _DWORD *v9; // r10
+  size_t v10; // r2
+  char *v11; // r1
+  size_t v12; // r2
+  int result; // r0
+
+  if ( a1 + 1 != a2 )
+  {
+    v4 = *(_QWORD *)a2;
+    v5 = (char *)a1[1];
+    v6 = HIDWORD(v4) - v4;
+    if ( a1[3] - (int)v5 >= (unsigned int)(HIDWORD(v4) - v4) )
+    {
+      v9 = a1 + 2;
+      v10 = a1[2] - (_DWORD)v5;
+      if ( v10 < v6 )
+      {
+        memmove(v5, (const void *)v4, v10);
+        v5 = (char *)a1[2];
+        v11 = &v5[(_DWORD)*a2 - a1[1]];
+        v12 = a2[1] - v11;
+      }
+      else
+      {
+        v11 = *a2;
+        v12 = HIDWORD(v4) - v4;
+      }
+      memmove(v5, v11, v12);
+    }
+    else
+    {
+      v7 = (char *)operator new(HIDWORD(v4) - v4);
+      memmove(v7, (const void *)v4, HIDWORD(v4) - v4);
+      v8 = (void *)a1[1];
+      if ( v8 )
+        operator delete(v8);
+      a1[1] = v7;
+      a1[3] = &v7[v6];
+      v9 = a1 + 2;
+    }
+    *v9 = a1[1] + v6;
+  }
+  result = 8 * (a1[2] - a1[1]);
+  a1[4] = result;
+  return result;
+}
+
+
+6464. __ZN4Sexy6Buffer9WriteByteEh  (Address: 0x2938b0)
+伪c代码:
+int __fastcall Sexy::Buffer::WriteByte(Sexy::Buffer *this, unsigned int a2)
+{
+  int v2; // r2
+  __int64 v4; // r8
+  int v5; // r2
+  char *v6; // r0
+  _BYTE *v7; // r1
+  int v8; // r0
+  int v9; // kr00_4
+  char v10; // r12
+  char v11; // r2
+  unsigned int v12; // r0
+  int v13; // r2
+  int result; // r0
+
+  v2 = *((_DWORD *)this + 6);
+  if ( (v2 & 7) == 0 )
+  {
+    v4 = *((_QWORD *)this + 1);
+    if ( (_DWORD)v4 != HIDWORD(v4) )
+    {
+      v5 = 0;
+      if ( (_DWORD)v4 )
+      {
+        *(_BYTE *)v4 = a2;
+        v5 = *((_DWORD *)this + 2);
+      }
+      *((_DWORD *)this + 2) = v5 + 1;
+      goto LABEL_13;
+    }
+    v6 = (char *)this + 4;
+    v7 = (_BYTE *)v4;
+LABEL_12:
+    std::vector<unsigned char>::_M_insert_aux((int)v6, v7);
+    goto LABEL_13;
+  }
+  v8 = *((_DWORD *)this + 1);
+  v9 = v2;
+  v10 = *(_BYTE *)(v8 + v2 / 8);
+  v11 = v2 % 8;
+  *(_BYTE *)(v8 + v9 / 8) = v10 | ((_BYTE)a2 << v11);
+  v12 = a2 >> (8 - v11);
+  v7 = (_BYTE *)*((_DWORD *)this + 2);
+  if ( v7 == *((_BYTE **)this + 3) )
+  {
+    v6 = (char *)this + 4;
+    goto LABEL_12;
+  }
+  v13 = 0;
+  if ( v7 )
+  {
+    *v7 = v12;
+    v13 = *((_DWORD *)this + 2);
+  }
+  *((_DWORD *)this + 2) = v13 + 1;
+LABEL_13:
+  result = *((_DWORD *)this + 6) + 8;
+  *((_DWORD *)this + 6) = result;
+  if ( result > *((_DWORD *)this + 4) )
+    *((_DWORD *)this + 4) = result;
+  return result;
+}
+
+
+6465. __ZN4Sexy6Buffer10WriteBytesEPKhi  (Address: 0x293998)
+伪c代码:
+int __fastcall Sexy::Buffer::WriteBytes(int this, const unsigned __int8 *a2, int a3)
+{
+  int v3; // r4
+  Sexy::Buffer *v4; // r5
+  const unsigned __int8 *v5; // r6
+  unsigned int v6; // t1
+  int v7; // r4
+
+  v3 = a3;
+  v4 = (Sexy::Buffer *)this;
+  if ( (*(_BYTE *)(this + 24) & 7) != 0 )
+  {
+    if ( a3 > 0 )
+    {
+      v5 = a2;
+      do
+      {
+        v6 = *v5++;
+        this = Sexy::Buffer::WriteByte(v4, v6);
+        --v3;
+      }
+      while ( v3 );
+    }
+  }
+  else
+  {
+    this = std::vector<unsigned char>::_M_range_insert<unsigned char const*>(
+             this + 4,
+             *(_DWORD *)(this + 8),
+             a2,
+             &a2[a3],
+             this);
+    v7 = *((_DWORD *)v4 + 6) + 8 * v3;
+    *((_DWORD *)v4 + 6) = v7;
+    if ( v7 > *((_DWORD *)v4 + 4) )
+      *((_DWORD *)v4 + 4) = v7;
+  }
+  return this;
+}
+
+
+6466. __ZN4Sexy6Buffer9WriteLineERKSs  (Address: 0x293a14)
+伪c代码:
+void __fastcall Sexy::Buffer::WriteLine(Sexy::Buffer *this, const std::string *a2)
+{
+  unsigned __int8 *v2; // r4
+  int v3; // r5
+  int v4; // r4
+  _BYTE v7[8]; // [sp+10h] [bp-98h] BYREF
+
+  std::string::string((std::string *)v7, a2);
+  std::string::append((std::string *)v7, "\r\n");
+  v2 = (unsigned __int8 *)std::string::c_str((std::string *)v7);
+  v3 = std::string::length(a2) + 2;
+  if ( (*((_BYTE *)this + 24) & 7) != 0 )
+  {
+    if ( v3 >= 1 )
+    {
+      do
+      {
+        Sexy::Buffer::WriteByte(this, *v2);
+        --v3;
+        ++v2;
+      }
+      while ( v3 );
+    }
+  }
+  else
+  {
+    std::vector<unsigned char>::_M_range_insert<unsigned char const*>(
+      (char *)this + 4,
+      *((_DWORD *)this + 2),
+      v2,
+      &v2[v3],
+      this);
+    v4 = *((_DWORD *)this + 6) + 8 * v3;
+    *((_DWORD *)this + 6) = v4;
+    if ( v4 > *((_DWORD *)this + 4) )
+      *((_DWORD *)this + 4) = v4;
+  }
+  std::string::~string((std::string *)v7);
+}
+
+
+6467. __ZN4Sexy6Buffer10WriteInt64Ex  (Address: 0x293c10)
+伪c代码:
+int __fastcall Sexy::Buffer::WriteInt64(Sexy::Buffer *this, __int64 a2)
+{
+  unsigned int v2; // r5
+  unsigned int v3; // r4
+
+  v2 = a2;
+  v3 = HIDWORD(a2);
+  Sexy::Buffer::WriteByte(this, (unsigned __int8)a2);
+  Sexy::Buffer::WriteByte(this, BYTE1(v2));
+  Sexy::Buffer::WriteByte(this, BYTE2(v2));
+  Sexy::Buffer::WriteByte(this, HIBYTE(v2));
+  Sexy::Buffer::WriteByte(this, (unsigned __int8)v3);
+  Sexy::Buffer::WriteByte(this, BYTE1(v3));
+  Sexy::Buffer::WriteByte(this, BYTE2(v3));
+  return Sexy::Buffer::WriteByte(this, HIBYTE(v3));
+}
+
+
+6468. __ZN4Sexy6Buffer10WriteInt32El  (Address: 0x293c84)
+伪c代码:
+int __fastcall Sexy::Buffer::WriteInt32(Sexy::Buffer *this, unsigned int a2)
+{
+  Sexy::Buffer::WriteByte(this, (unsigned __int8)a2);
+  Sexy::Buffer::WriteByte(this, BYTE1(a2));
+  Sexy::Buffer::WriteByte(this, BYTE2(a2));
+  return Sexy::Buffer::WriteByte(this, HIBYTE(a2));
+}
+
+
+6469. __ZN4Sexy6Buffer10WriteInt16Es  (Address: 0x293cc4)
+伪c代码:
+int __fastcall Sexy::Buffer::WriteInt16(Sexy::Buffer *this, __int16 a2)
+{
+  Sexy::Buffer::WriteByte(this, (unsigned __int8)a2);
+  return Sexy::Buffer::WriteByte(this, (unsigned __int16)(a2 & 0xFF00) >> 8);
+}
+
+
+6470. __ZN4Sexy6Buffer9WriteLongEl  (Address: 0x293cf0)
+伪c代码:
+int __fastcall Sexy::Buffer::WriteLong(Sexy::Buffer *this, unsigned int a2)
+{
+  Sexy::Buffer::WriteByte(this, (unsigned __int8)a2);
+  Sexy::Buffer::WriteByte(this, BYTE1(a2));
+  Sexy::Buffer::WriteByte(this, BYTE2(a2));
+  return Sexy::Buffer::WriteByte(this, HIBYTE(a2));
+}
+
+
+6471. __ZN4Sexy6Buffer10WriteShortEs  (Address: 0x293d30)
+伪c代码:
+int __fastcall Sexy::Buffer::WriteShort(Sexy::Buffer *this, __int16 a2)
+{
+  Sexy::Buffer::WriteByte(this, (unsigned __int8)a2);
+  return Sexy::Buffer::WriteByte(this, (unsigned __int16)(a2 & 0xFF00) >> 8);
+}
+
+
+6472. __ZN4Sexy6Buffer15WriteSexyStringERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x293d5c)
+伪c代码:
+int __fastcall Sexy::Buffer::WriteSexyString(Sexy::Buffer *a1, int a2)
+{
+  __int16 v4; // r6
+  unsigned __int8 *v5; // r6
+  int result; // r0
+  int v7; // r3
+  int v8; // r4
+  int v9; // r4
+  unsigned int v10; // t1
+  int v11; // r4
+
+  v4 = std::wstring::size(a2);
+  Sexy::Buffer::WriteByte(a1, (unsigned __int8)v4);
+  Sexy::Buffer::WriteByte(a1, (unsigned __int16)(v4 & 0xFF00) >> 8);
+  v5 = (unsigned __int8 *)std::wstring::c_str(a2);
+  result = std::wstring::size(a2);
+  v7 = 4 * result;
+  v8 = result;
+  if ( (*((_BYTE *)a1 + 24) & 7) != 0 )
+  {
+    if ( v7 >= 1 )
+    {
+      v9 = 4 * result;
+      do
+      {
+        v10 = *v5++;
+        result = Sexy::Buffer::WriteByte(a1, v10);
+        --v9;
+      }
+      while ( v9 );
+    }
+  }
+  else
+  {
+    result = std::vector<unsigned char>::_M_range_insert<unsigned char const*>(
+               (char *)a1 + 4,
+               *((_DWORD *)a1 + 2),
+               v5,
+               &v5[v7],
+               result);
+    v11 = *((_DWORD *)a1 + 6) + 32 * v8;
+    *((_DWORD *)a1 + 6) = v11;
+    if ( v11 > *((_DWORD *)a1 + 4) )
+      *((_DWORD *)a1 + 4) = v11;
+  }
+  return result;
+}
+
+
+6473. __ZN4Sexy6Buffer11WriteStringERKSs  (Address: 0x293e20)
+伪c代码:
+int __fastcall Sexy::Buffer::WriteString(Sexy::Buffer *this, const std::string *a2)
+{
+  __int16 v4; // r6
+  int result; // r0
+  int i; // r6
+  unsigned __int8 *v7; // r0
+
+  v4 = std::string::length(a2);
+  Sexy::Buffer::WriteByte(this, (unsigned __int8)v4);
+  Sexy::Buffer::WriteByte(this, (unsigned __int16)(v4 & 0xFF00) >> 8);
+  result = std::string::length(a2);
+  if ( result >= 1 )
+  {
+    for ( i = 0; i < result; ++i )
+    {
+      v7 = (unsigned __int8 *)std::string::operator[](a2, i);
+      Sexy::Buffer::WriteByte(this, *v7);
+      result = std::string::length(a2);
+    }
+  }
+  return result;
+}
+
+
+6474. __ZN4Sexy6Buffer12WriteBooleanEb  (Address: 0x293e9c)
+伪c代码:
+int __fastcall Sexy::Buffer::WriteBoolean(Sexy::Buffer *this, int a2)
+{
+  return Sexy::Buffer::WriteByte(this, a2 != 0);
+}
+
+
+6475. __ZNK4Sexy6Buffer16UTF8ToWideStringEv  (Address: 0x293eb8)
+伪c代码:
+void __fastcall Sexy::Buffer::UTF8ToWideString(Sexy::Buffer *this, _DWORD *a2)
+{
+  int v2; // r0
+  char v3; // r5
+  int v4; // r4
+  int NextUTF8CharFromStream; // r0
+  int v6; // [sp+8h] [bp-A0h]
+  int v7; // [sp+Ch] [bp-9Ch] BYREF
+  int v8; // [sp+10h] [bp-98h] BYREF
+  Sexy::Buffer *v9; // [sp+14h] [bp-94h]
+
+  v9 = this;
+  v2 = a2[1];
+  if ( a2[2] == v2 )
+    v2 = 0;
+  v8 = v2;
+  v6 = a2[4];
+  std::wstring::basic_string(v9);
+  v3 = 1;
+  v4 = (v6 + 7) / 8;
+  std::wstring::reserve(v9, v4);
+  while ( v4 > 0 )
+  {
+    NextUTF8CharFromStream = Sexy::GetNextUTF8CharFromStream(&v8, v4, &v7);
+    if ( !NextUTF8CharFromStream )
+      break;
+    v4 -= NextUTF8CharFromStream;
+    if ( v3 )
+    {
+      v3 = 0;
+      if ( v7 == 65279 )
+        continue;
+    }
+    v3 = 0;
+    std::wstring::operator+=(v9, v7);
+  }
+}
+
+
+6476. __ZNK4Sexy6Buffer15ReadTransform2DEv  (Address: 0x29404c)
+伪c代码:
+int __fastcall Sexy::Buffer::ReadTransform2D(Sexy::Buffer *this, Sexy::Buffer *a2)
+{
+  int result; // r0
+
+  Sexy::SexyTransform2D::SexyTransform2D(this);
+  *(_DWORD *)this = Sexy::Buffer::ReadFloat(a2);
+  *((_DWORD *)this + 1) = Sexy::Buffer::ReadFloat(a2);
+  *((_DWORD *)this + 2) = Sexy::Buffer::ReadFloat(a2);
+  *((_DWORD *)this + 3) = Sexy::Buffer::ReadFloat(a2);
+  *((_DWORD *)this + 4) = Sexy::Buffer::ReadFloat(a2);
+  *((_DWORD *)this + 5) = Sexy::Buffer::ReadFloat(a2);
+  *((_DWORD *)this + 6) = Sexy::Buffer::ReadFloat(a2);
+  *((_DWORD *)this + 7) = Sexy::Buffer::ReadFloat(a2);
+  result = Sexy::Buffer::ReadFloat(a2);
+  *((_DWORD *)this + 8) = result;
+  return result;
+}
+
+
+6646. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL11VertexENS_22BaseOpenGLStateManagerILNS_14OPENGL_VERSIONE1EEENS_24iPhoneOSRenderDeviceES11EE8LoadMeshEPNS_4MeshE  (Address: 0x2a3410)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>,Sexy::iPhoneOSRenderDeviceES11>::LoadMesh(
+        int a1,
+        int a2)
+{
+  void (__fastcall ***v2)(_DWORD, int); // r0
+  Sexy::MeshPiece *v3; // r6
+  std::_List_node_base *v4; // r0
+  int v5; // r6
+  int v6; // r8
+  int v7; // r0
+  int v8; // r6
+  int v9; // r1
+  int v10; // r8
+  void (__fastcall *v11)(_BYTE *, int, int, _BYTE *, _BYTE *, _BYTE *, _BYTE *); // r10
+  int v12; // r8
+  void (__fastcall *v13)(_BYTE *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD); // r10
+  int v14; // r1
+  int v15; // r8
+  int v16; // r0
+  int v17; // r6
+  int v18; // r8
+  void (__fastcall *v19)(_BYTE *, int, int, _BYTE *, _BYTE *, _BYTE *, _BYTE *); // r10
+  int v20; // r8
+  void (__fastcall *v21)(_BYTE *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD); // r10
+  int v22; // r1
+  int v23; // r0
+  int v24; // r0
+  unsigned __int8 *v25; // r0
+  int v26; // r0
+  unsigned __int8 *v27; // r1
+  int Short; // [sp+10h] [bp-1A8h]
+  int v30; // [sp+14h] [bp-1A4h]
+  int Long; // [sp+1Ch] [bp-19Ch]
+  int v33; // [sp+24h] [bp-194h]
+  std::string *v34; // [sp+28h] [bp-190h]
+  int v35; // [sp+2Ch] [bp-18Ch]
+  int v36; // [sp+30h] [bp-188h]
+  int v37; // [sp+30h] [bp-188h]
+  _BYTE v39[8]; // [sp+38h] [bp-180h] BYREF
+  _BYTE v40[8]; // [sp+40h] [bp-178h] BYREF
+  _BYTE v41[8]; // [sp+48h] [bp-170h] BYREF
+  _BYTE v42[8]; // [sp+50h] [bp-168h] BYREF
+  _BYTE v43[8]; // [sp+58h] [bp-160h] BYREF
+  _BYTE v44[8]; // [sp+60h] [bp-158h] BYREF
+  _DWORD v45[8]; // [sp+68h] [bp-150h] BYREF
+  _BYTE v46[16]; // [sp+88h] [bp-130h] BYREF
+  _BYTE v47[8]; // [sp+98h] [bp-120h] BYREF
+  _BYTE v48[8]; // [sp+A0h] [bp-118h] BYREF
+  _BYTE v49[16]; // [sp+A8h] [bp-110h] BYREF
+  _BYTE v50[8]; // [sp+B8h] [bp-100h] BYREF
+  _BYTE v51[8]; // [sp+C0h] [bp-F8h] BYREF
+  _BYTE v52[8]; // [sp+C8h] [bp-F0h] BYREF
+  _BYTE v53[8]; // [sp+D0h] [bp-E8h] BYREF
+  _BYTE v54[16]; // [sp+D8h] [bp-E0h] BYREF
+  _BYTE v55[8]; // [sp+E8h] [bp-D0h] BYREF
+  _BYTE v56[8]; // [sp+F0h] [bp-C8h] BYREF
+  _BYTE v57[16]; // [sp+F8h] [bp-C0h] BYREF
+  _BYTE v58[8]; // [sp+108h] [bp-B0h] BYREF
+  _BYTE v59[8]; // [sp+110h] [bp-A8h] BYREF
+  _BYTE v60[8]; // [sp+118h] [bp-A0h] BYREF
+  _BYTE v61[4]; // [sp+120h] [bp-98h] BYREF
+  Sexy::MeshPiece *v62; // [sp+124h] [bp-94h]
+
+  Sexy::Buffer::Buffer(v45);
+  v34 = (std::string *)(a2 + 4);
+  v36 = 0;
+  if ( !Sexy::SexyAppBase::ReadBufferFromFile(
+          (Sexy::SexyAppBase *)Sexy::gSexyAppBase,
+          (const std::string *)(a2 + 4),
+          (Sexy::Buffer *)v45,
+          0) )
+    goto LABEL_42;
+  v36 = 0;
+  if ( Sexy::Buffer::ReadLong((Sexy::Buffer *)v45) != 1035923200 )
+    goto LABEL_42;
+  Long = Sexy::Buffer::ReadLong((Sexy::Buffer *)v45);
+  v36 = 0;
+  if ( Long > 2 )
+    goto LABEL_42;
+  (**(void (__fastcall ***)(int))a2)(a2);
+  v2 = *(void (__fastcall ****)(_DWORD, int))(a2 + 8);
+  if ( v2 )
+    (**v2)(v2, a2);
+  Short = Sexy::Buffer::ReadShort((Sexy::Buffer *)v45);
+  v30 = -1;
+  while ( 2 )
+  {
+    if ( ++v30 >= Short )
+    {
+      v36 = 1;
+      break;
+    }
+    Sexy::Buffer::ReadString((Sexy::Buffer *)v44, (Sexy::Buffer *)v45);
+    v33 = Sexy::Buffer::ReadShort((Sexy::Buffer *)v45);
+    v35 = -1;
+    while ( ++v35 < v33 )
+    {
+      if ( Long < 2 || Sexy::Buffer::ReadByte((Sexy::Buffer *)v45) )
+      {
+        v62 = (Sexy::MeshPiece *)operator new(0x3Cu);
+        v3 = v62;
+        Sexy::MeshPiece::MeshPiece(v62);
+        *(_DWORD *)v62 = off_539EE4;
+        *((_DWORD *)v62 + 9) = 0;
+        *((_DWORD *)v62 + 10) = 0;
+        *((_DWORD *)v62 + 11) = 0;
+        *((_DWORD *)v62 + 12) = 0;
+        *((_DWORD *)v62 + 13) = 0;
+        *((_DWORD *)v62 + 14) = 0;
+        v4 = (std::_List_node_base *)operator new(0xCu);
+        if ( v4 != (std::_List_node_base *)-8 )
+          *((_DWORD *)v4 + 2) = v3;
+        std::_List_node_base::hook(v4, (_List_node_base *)(a2 + 16));
+        v37 = *(_DWORD *)(*(_DWORD *)(a2 + 20) + 8);
+        Sexy::Buffer::ReadString((Sexy::Buffer *)v43, (Sexy::Buffer *)v45);
+        std::string::string((std::string *)v42);
+        std::string::string((std::string *)v41);
+        std::string::operator=(v37 + 4, v44);
+        std::string::operator=(v37 + 8, v43);
+        v5 = -1;
+        v6 = Sexy::Buffer::ReadShort((Sexy::Buffer *)v45);
+        while ( ++v5 < v6 )
+        {
+          Sexy::Buffer::ReadString((Sexy::Buffer *)v40, (Sexy::Buffer *)v45);
+          Sexy::Buffer::ReadString((Sexy::Buffer *)v39, (Sexy::Buffer *)v45);
+          v7 = *(_DWORD *)(a2 + 8);
+          if ( v7 )
+            (*(void (__fastcall **)(int, int, _BYTE *, _BYTE *, _BYTE *, _BYTE *))(*(_DWORD *)v7 + 4))(
+              v7,
+              a2,
+              v44,
+              v43,
+              v40,
+              v39);
+          if ( !std::string::compare((std::string *)v40, "texture0.fileName") )
+            std::string::operator=(v42, v39);
+          if ( !std::string::compare((std::string *)v40, "bump.fileName") )
+            std::string::operator=(v41, v39);
+          std::string::~string((std::string *)v39);
+          std::string::~string((std::string *)v40);
+        }
+        if ( std::string::length((std::string *)v42) )
+        {
+          v8 = v37 + 12;
+          Sexy::SharedImageRef::operator=(v37 + 12, 0);
+          v10 = *(_DWORD *)(a2 + 8);
+          if ( v10 )
+          {
+            v11 = *(void (__fastcall **)(_BYTE *, int, int, _BYTE *, _BYTE *, _BYTE *, _BYTE *))(*(_DWORD *)v10 + 8);
+            std::allocator<char>::allocator(v48, v9);
+            std::string::string(v47, "texture0.fileName", v48);
+            v11(v46, v10, a2, v44, v43, v47, v42);
+            Sexy::SharedImageRef::operator=(v8, v46);
+            Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v46);
+            std::string::~string((std::string *)v47);
+            std::allocator<char>::~allocator(v48);
+          }
+          if ( !Sexy::SharedImageRef::operator Sexy::Image *(v8) )
+          {
+            v12 = Sexy::gSexyAppBase;
+            v13 = *(void (__fastcall **)(_BYTE *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD))(*(_DWORD *)Sexy::gSexyAppBase
+                                                                                             + 276);
+            Sexy::GetFileDir((Sexy *)v51, v34, 0);
+            Sexy::GetPathFrom((Sexy *)v50, (const std::string *)v42, (const std::string *)v51);
+            std::allocator<char>::allocator(v53, v14);
+            std::string::string(v52, "", v53);
+            v13(v49, v12, v50, v52, 0, 1, 0);
+            Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v49);
+            std::string::~string((std::string *)v52);
+            std::allocator<char>::~allocator(v53);
+            std::string::~string((std::string *)v50);
+            std::string::~string((std::string *)v51);
+          }
+          v15 = 0;
+          if ( !Sexy::SharedImageRef::operator Sexy::Image *(v8) )
+            goto LABEL_37;
+          v16 = Sexy::SharedImageRef::operator Sexy::Image *(v8);
+          *(_DWORD *)(v16 + 4) |= 0x81u;
+        }
+        if ( ((*(int (__fastcall **)(int))(*(_DWORD *)a1 + 100))(a1) & 2) != 0
+          && std::string::length((std::string *)v41) )
+        {
+          v17 = v37 + 24;
+          Sexy::SharedImageRef::operator=(v37 + 24, 0);
+          v18 = *(_DWORD *)(a2 + 8);
+          if ( v18 )
+          {
+            v19 = *(void (__fastcall **)(_BYTE *, int, int, _BYTE *, _BYTE *, _BYTE *, _BYTE *))(*(_DWORD *)v18 + 8);
+            std::allocator<char>::allocator(v56, a2);
+            std::string::string(v55, "bump.fileName", v56);
+            v19(v54, v18, a2, v44, v43, v55, v41);
+            Sexy::SharedImageRef::operator=(v17, v54);
+            Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v54);
+            std::string::~string((std::string *)v55);
+            std::allocator<char>::~allocator(v56);
+          }
+          if ( !Sexy::SharedImageRef::operator Sexy::Image *(v17) )
+          {
+            v20 = Sexy::gSexyAppBase;
+            v21 = *(void (__fastcall **)(_BYTE *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD))(*(_DWORD *)Sexy::gSexyAppBase
+                                                                                             + 276);
+            Sexy::GetFileDir((Sexy *)v59, v34, 0);
+            Sexy::GetPathFrom((Sexy *)v58, (const std::string *)v41, (const std::string *)v59);
+            std::allocator<char>::allocator(v61, v22);
+            std::string::string(v60, "", v61);
+            v21(v57, v20, v58, v60, 0, 1, 0);
+            Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v57);
+            std::string::~string((std::string *)v60);
+            std::allocator<char>::~allocator(v61);
+            std::string::~string((std::string *)v58);
+            std::string::~string((std::string *)v59);
+          }
+          v15 = 0;
+          if ( !Sexy::SharedImageRef::operator Sexy::Image *(v17) )
+            goto LABEL_37;
+          v23 = Sexy::SharedImageRef::operator Sexy::Image *(v17);
+          *(_DWORD *)(v23 + 4) |= 1u;
+        }
+        Sexy::Buffer::ReadShort((Sexy::Buffer *)v45);
+        *(_QWORD *)(v37 + 36) = (unsigned int)Sexy::Buffer::ReadLong((Sexy::Buffer *)v45) | 0x2400000000LL;
+        v24 = Sexy::Buffer::ReadShort((Sexy::Buffer *)v45);
+        *(_DWORD *)(v37 + 44) = v24;
+        v25 = (unsigned __int8 *)operator new[](36 * v24);
+        *(_DWORD *)(v37 + 52) = v25;
+        Sexy::Buffer::ReadBytes(v45, v25, 36 * *(_DWORD *)(v37 + 44));
+        v26 = Sexy::Buffer::ReadShort((Sexy::Buffer *)v45);
+        *(_DWORD *)(v37 + 48) = 3 * v26;
+        v27 = (unsigned __int8 *)operator new[](6 * v26);
+        *(_DWORD *)(v37 + 56) = v27;
+        v15 = 1;
+        Sexy::Buffer::ReadBytes(v45, v27, 2 * *(_DWORD *)(v37 + 48));
+LABEL_37:
+        std::string::~string((std::string *)v41);
+        std::string::~string((std::string *)v42);
+        std::string::~string((std::string *)v43);
+        if ( !v15 )
+          break;
+      }
+    }
+    std::string::~string((std::string *)v44);
+    v36 = 0;
+    if ( v35 >= v33 )
+      continue;
+    break;
+  }
+LABEL_42:
+  Sexy::Buffer::~Buffer((Sexy::Buffer *)v45);
+  return v36;
+}
+
+
+10165. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL20VertexENS_24iPhoneOSGL20StateManagerENS_24iPhoneOSRenderDeviceES20EE8LoadMeshEPNS_4MeshE  (Address: 0x3fdcc8)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::LoadMesh(
+        int a1,
+        int a2)
+{
+  void (__fastcall ***v2)(_DWORD, int); // r0
+  Sexy::MeshPiece *v3; // r6
+  std::_List_node_base *v4; // r0
+  int v5; // r6
+  int v6; // r8
+  int v7; // r0
+  int *v8; // r6
+  int v9; // r1
+  int v10; // r8
+  void (__fastcall *v11)(int *, int, int, _BYTE *, _BYTE *, _BYTE *, _BYTE *); // r10
+  int v12; // r8
+  void (__fastcall *v13)(_BYTE *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD); // r10
+  int v14; // r1
+  int v15; // r8
+  int v16; // r0
+  int *v17; // r6
+  int v18; // r8
+  void (__fastcall *v19)(int *, int, int, _BYTE *, _BYTE *, _BYTE *, _BYTE *); // r10
+  int v20; // r8
+  void (__fastcall *v21)(_BYTE *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD); // r10
+  int v22; // r1
+  int v23; // r0
+  int v24; // r0
+  unsigned __int8 *v25; // r0
+  int v26; // r0
+  unsigned __int8 *v27; // r1
+  int Short; // [sp+10h] [bp-1A8h]
+  int v30; // [sp+14h] [bp-1A4h]
+  int Long; // [sp+1Ch] [bp-19Ch]
+  int v33; // [sp+24h] [bp-194h]
+  std::string *v34; // [sp+28h] [bp-190h]
+  int v35; // [sp+2Ch] [bp-18Ch]
+  int v36; // [sp+30h] [bp-188h]
+  int v37; // [sp+30h] [bp-188h]
+  _BYTE v39[8]; // [sp+38h] [bp-180h] BYREF
+  _BYTE v40[8]; // [sp+40h] [bp-178h] BYREF
+  _BYTE v41[8]; // [sp+48h] [bp-170h] BYREF
+  _BYTE v42[8]; // [sp+50h] [bp-168h] BYREF
+  _BYTE v43[8]; // [sp+58h] [bp-160h] BYREF
+  _BYTE v44[8]; // [sp+60h] [bp-158h] BYREF
+  _DWORD v45[8]; // [sp+68h] [bp-150h] BYREF
+  int v46[4]; // [sp+88h] [bp-130h] BYREF
+  _BYTE v47[8]; // [sp+98h] [bp-120h] BYREF
+  _BYTE v48[8]; // [sp+A0h] [bp-118h] BYREF
+  _BYTE v49[16]; // [sp+A8h] [bp-110h] BYREF
+  _BYTE v50[8]; // [sp+B8h] [bp-100h] BYREF
+  _BYTE v51[8]; // [sp+C0h] [bp-F8h] BYREF
+  _BYTE v52[8]; // [sp+C8h] [bp-F0h] BYREF
+  _BYTE v53[8]; // [sp+D0h] [bp-E8h] BYREF
+  int v54[4]; // [sp+D8h] [bp-E0h] BYREF
+  _BYTE v55[8]; // [sp+E8h] [bp-D0h] BYREF
+  _BYTE v56[8]; // [sp+F0h] [bp-C8h] BYREF
+  _BYTE v57[16]; // [sp+F8h] [bp-C0h] BYREF
+  _BYTE v58[8]; // [sp+108h] [bp-B0h] BYREF
+  _BYTE v59[8]; // [sp+110h] [bp-A8h] BYREF
+  _BYTE v60[8]; // [sp+118h] [bp-A0h] BYREF
+  _BYTE v61[4]; // [sp+120h] [bp-98h] BYREF
+  Sexy::MeshPiece *v62; // [sp+124h] [bp-94h]
+
+  Sexy::Buffer::Buffer(v45);
+  v34 = (std::string *)(a2 + 4);
+  v36 = 0;
+  if ( !Sexy::SexyAppBase::ReadBufferFromFile(
+          (Sexy::SexyAppBase *)Sexy::gSexyAppBase,
+          (const std::string *)(a2 + 4),
+          (Sexy::Buffer *)v45,
+          0) )
+    goto LABEL_42;
+  v36 = 0;
+  if ( Sexy::Buffer::ReadLong((Sexy::Buffer *)v45) != 1035923200 )
+    goto LABEL_42;
+  Long = Sexy::Buffer::ReadLong((Sexy::Buffer *)v45);
+  v36 = 0;
+  if ( Long > 2 )
+    goto LABEL_42;
+  (**(void (__fastcall ***)(int))a2)(a2);
+  v2 = *(void (__fastcall ****)(_DWORD, int))(a2 + 8);
+  if ( v2 )
+    (**v2)(v2, a2);
+  Short = Sexy::Buffer::ReadShort((Sexy::Buffer *)v45);
+  v30 = -1;
+  while ( 2 )
+  {
+    if ( ++v30 >= Short )
+    {
+      v36 = 1;
+      break;
+    }
+    Sexy::Buffer::ReadString((Sexy::Buffer *)v44, (Sexy::Buffer *)v45);
+    v33 = Sexy::Buffer::ReadShort((Sexy::Buffer *)v45);
+    v35 = -1;
+    while ( ++v35 < v33 )
+    {
+      if ( Long < 2 || Sexy::Buffer::ReadByte((Sexy::Buffer *)v45) )
+      {
+        v62 = (Sexy::MeshPiece *)operator new(0x3Cu);
+        v3 = v62;
+        Sexy::MeshPiece::MeshPiece(v62);
+        *(_DWORD *)v62 = off_539EE4;
+        *((_DWORD *)v62 + 9) = 0;
+        *((_DWORD *)v62 + 10) = 0;
+        *((_DWORD *)v62 + 11) = 0;
+        *((_DWORD *)v62 + 12) = 0;
+        *((_DWORD *)v62 + 13) = 0;
+        *((_DWORD *)v62 + 14) = 0;
+        v4 = (std::_List_node_base *)operator new(0xCu);
+        if ( v4 != (std::_List_node_base *)-8 )
+          *((_DWORD *)v4 + 2) = v3;
+        std::_List_node_base::hook(v4, (_List_node_base *)(a2 + 16));
+        v37 = *(_DWORD *)(*(_DWORD *)(a2 + 20) + 8);
+        Sexy::Buffer::ReadString((Sexy::Buffer *)v43, (Sexy::Buffer *)v45);
+        std::string::string((std::string *)v42);
+        std::string::string((std::string *)v41);
+        std::string::operator=(v37 + 4, v44);
+        std::string::operator=(v37 + 8, v43);
+        v5 = -1;
+        v6 = Sexy::Buffer::ReadShort((Sexy::Buffer *)v45);
+        while ( ++v5 < v6 )
+        {
+          Sexy::Buffer::ReadString((Sexy::Buffer *)v40, (Sexy::Buffer *)v45);
+          Sexy::Buffer::ReadString((Sexy::Buffer *)v39, (Sexy::Buffer *)v45);
+          v7 = *(_DWORD *)(a2 + 8);
+          if ( v7 )
+            (*(void (__fastcall **)(int, int, _BYTE *, _BYTE *, _BYTE *, _BYTE *))(*(_DWORD *)v7 + 4))(
+              v7,
+              a2,
+              v44,
+              v43,
+              v40,
+              v39);
+          if ( !std::string::compare((std::string *)v40, "texture0.fileName") )
+            std::string::operator=(v42, v39);
+          if ( !std::string::compare((std::string *)v40, "bump.fileName") )
+            std::string::operator=(v41, v39);
+          std::string::~string((std::string *)v39);
+          std::string::~string((std::string *)v40);
+        }
+        if ( std::string::length((std::string *)v42) )
+        {
+          v8 = (int *)(v37 + 12);
+          Sexy::SharedImageRef::operator=(v37 + 12, 0);
+          v10 = *(_DWORD *)(a2 + 8);
+          if ( v10 )
+          {
+            v11 = *(void (__fastcall **)(int *, int, int, _BYTE *, _BYTE *, _BYTE *, _BYTE *))(*(_DWORD *)v10 + 8);
+            std::allocator<char>::allocator(v48, v9);
+            std::string::string(v47, "texture0.fileName", v48);
+            v11(v46, v10, a2, v44, v43, v47, v42);
+            Sexy::SharedImageRef::operator=((int)v8, v46);
+            Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v46);
+            std::string::~string((std::string *)v47);
+            std::allocator<char>::~allocator(v48);
+          }
+          if ( !Sexy::SharedImageRef::operator Sexy::Image *(v8) )
+          {
+            v12 = Sexy::gSexyAppBase;
+            v13 = *(void (__fastcall **)(_BYTE *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD))(*(_DWORD *)Sexy::gSexyAppBase
+                                                                                             + 276);
+            Sexy::GetFileDir((Sexy *)v51, v34, 0);
+            Sexy::GetPathFrom((Sexy *)v50, (const std::string *)v42, (const std::string *)v51);
+            std::allocator<char>::allocator(v53, v14);
+            std::string::string(v52, "", v53);
+            v13(v49, v12, v50, v52, 0, 1, 0);
+            Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v49);
+            std::string::~string((std::string *)v52);
+            std::allocator<char>::~allocator(v53);
+            std::string::~string((std::string *)v50);
+            std::string::~string((std::string *)v51);
+          }
+          v15 = 0;
+          if ( !Sexy::SharedImageRef::operator Sexy::Image *(v8) )
+            goto LABEL_37;
+          v16 = Sexy::SharedImageRef::operator Sexy::Image *(v8);
+          *(_DWORD *)(v16 + 4) |= 0x81u;
+        }
+        if ( ((*(int (__fastcall **)(int))(*(_DWORD *)a1 + 100))(a1) & 2) != 0
+          && std::string::length((std::string *)v41) )
+        {
+          v17 = (int *)(v37 + 24);
+          Sexy::SharedImageRef::operator=(v37 + 24, 0);
+          v18 = *(_DWORD *)(a2 + 8);
+          if ( v18 )
+          {
+            v19 = *(void (__fastcall **)(int *, int, int, _BYTE *, _BYTE *, _BYTE *, _BYTE *))(*(_DWORD *)v18 + 8);
+            std::allocator<char>::allocator(v56, a2);
+            std::string::string(v55, "bump.fileName", v56);
+            v19(v54, v18, a2, v44, v43, v55, v41);
+            Sexy::SharedImageRef::operator=((int)v17, v54);
+            Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v54);
+            std::string::~string((std::string *)v55);
+            std::allocator<char>::~allocator(v56);
+          }
+          if ( !Sexy::SharedImageRef::operator Sexy::Image *(v17) )
+          {
+            v20 = Sexy::gSexyAppBase;
+            v21 = *(void (__fastcall **)(_BYTE *, int, _BYTE *, _BYTE *, _DWORD, int, _DWORD))(*(_DWORD *)Sexy::gSexyAppBase
+                                                                                             + 276);
+            Sexy::GetFileDir((Sexy *)v59, v34, 0);
+            Sexy::GetPathFrom((Sexy *)v58, (const std::string *)v41, (const std::string *)v59);
+            std::allocator<char>::allocator(v61, v22);
+            std::string::string(v60, "", v61);
+            v21(v57, v20, v58, v60, 0, 1, 0);
+            Sexy::SharedImageRef::~SharedImageRef((Sexy::SharedImageRef *)v57);
+            std::string::~string((std::string *)v60);
+            std::allocator<char>::~allocator(v61);
+            std::string::~string((std::string *)v58);
+            std::string::~string((std::string *)v59);
+          }
+          v15 = 0;
+          if ( !Sexy::SharedImageRef::operator Sexy::Image *(v17) )
+            goto LABEL_37;
+          v23 = Sexy::SharedImageRef::operator Sexy::Image *(v17);
+          *(_DWORD *)(v23 + 4) |= 1u;
+        }
+        Sexy::Buffer::ReadShort((Sexy::Buffer *)v45);
+        *(_QWORD *)(v37 + 36) = (unsigned int)Sexy::Buffer::ReadLong((Sexy::Buffer *)v45) | 0x2400000000LL;
+        v24 = Sexy::Buffer::ReadShort((Sexy::Buffer *)v45);
+        *(_DWORD *)(v37 + 44) = v24;
+        v25 = (unsigned __int8 *)operator new[](36 * v24);
+        *(_DWORD *)(v37 + 52) = v25;
+        Sexy::Buffer::ReadBytes(v45, v25, 36 * *(_DWORD *)(v37 + 44));
+        v26 = Sexy::Buffer::ReadShort((Sexy::Buffer *)v45);
+        *(_DWORD *)(v37 + 48) = 3 * v26;
+        v27 = (unsigned __int8 *)operator new[](6 * v26);
+        *(_DWORD *)(v37 + 56) = v27;
+        v15 = 1;
+        Sexy::Buffer::ReadBytes(v45, v27, 2 * *(_DWORD *)(v37 + 48));
+LABEL_37:
+        std::string::~string((std::string *)v41);
+        std::string::~string((std::string *)v42);
+        std::string::~string((std::string *)v43);
+        if ( !v15 )
+          break;
+      }
+    }
+    std::string::~string((std::string *)v44);
+    v36 = 0;
+    if ( v35 >= v33 )
+      continue;
+    break;
+  }
+LABEL_42:
+  Sexy::Buffer::~Buffer((Sexy::Buffer *)v45);
+  return v36;
+}
+
+
+10713. ___tcf_1_88  (Address: 0x43031c)
+伪c代码:
+void __tcf_1_88()
+{
+  if ( dword_59E80C )
+    operator delete((void *)dword_59E80C);
+  if ( dword_59E7FC )
+    operator delete((void *)dword_59E7FC);
+  Sexy::Buffer::~Buffer((Sexy::Buffer *)&Sexy::StructuredDataValidator::sDefaultSchema);
+}
+
+
+10874. __ZNSt6vectorIN4Sexy21NetworkServiceManager4SlotESaIS2_EE6resizeEmS2_  (Address: 0x44096c)
+伪c代码:
+void __fastcall std::vector<Sexy::NetworkServiceManager::Slot>::resize(int *a1, unsigned int a2, int a3)
+{
+  int v3; // r0
+  unsigned int v4; // r4
+  _DWORD *v5; // r4
+  _DWORD *v6; // r8
+  void *v7; // r0
+  void *v8; // r0
+  int v10; // [sp+Ch] [bp-9Ch]
+  _DWORD *v12; // [sp+14h] [bp-94h]
+
+  v10 = *a1;
+  v12 = (_DWORD *)a1[1];
+  v3 = (unsigned __int64)(715827883LL * ((int)v12 - *a1)) >> 32;
+  v4 = (v3 >> 4) + ((unsigned int)v3 >> 31);
+  if ( v4 <= a2 )
+  {
+    std::vector<Sexy::NetworkServiceManager::Slot>::_M_fill_insert(a1, v12, a2 - v4, a3);
+  }
+  else
+  {
+    v5 = (_DWORD *)(v10 + 96 * a2);
+    if ( v12 != v5 )
+    {
+      v6 = 0;
+      do
+      {
+        v7 = *(void **)((char *)v6 + (_DWORD)v5 + 76);
+        if ( v7 )
+          operator delete(v7);
+        v8 = *(void **)((char *)v6 + (_DWORD)v5 + 60);
+        if ( v8 )
+          operator delete(v8);
+        Sexy::Buffer::~Buffer((Sexy::Buffer *)((char *)v6 + (_DWORD)(v5 + 8)));
+        v6 += 24;
+      }
+      while ( (_DWORD *)((char *)v12 - v10 + -96 * a2) != v6 );
+    }
+    a1[1] = (int)v5;
+  }
+}
+

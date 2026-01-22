@@ -1,0 +1,26 @@
+
+10840. ___tcf_1_89  (Address: 0x43b0b8)
+伪c代码:
+void __tcf_1_89()
+{
+  std::locale::~locale((std::locale *)&Sexy::Locale::gLocaleObject);
+}
+
+
+11561. __ZNSt6localeC1EPKc  (Address: 0x485434)
+伪c代码:
+// attributes: thunk
+int __fastcall std::locale::locale(std::locale *this, const char *a2)
+{
+  return __imp___ZNSt6localeC1EPKc(this, a2);
+}
+
+
+11562. __ZNSt6localeD1Ev  (Address: 0x485444)
+伪c代码:
+// attributes: thunk
+void __fastcall std::locale::~locale(std::locale *this)
+{
+  __imp___ZNSt6localeD1Ev(this);
+}
+

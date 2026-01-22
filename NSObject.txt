@@ -1,0 +1,42 @@
+8580. -[NSObject JSONRepresentation]  (Address: 0x352e0c)
+伪c代码:
+id __cdecl -[NSObject JSONRepresentation](NSObject *self, SEL a2)
+{
+  SBJsonWriter *v3; // r4
+  id v4; // r5
+  NSArray *v5; // r0
+
+  v3 = MEMORY[0x6224F8](&OBJC_CLASS___SBJsonWriter, "new");
+  v4 = -[SBJsonWriter stringWithObject:](v3, "stringWithObject:", self);
+  if ( !v4 )
+  {
+    v5 = -[SBJsonBase errorTrace](v3, "errorTrace");
+    NSLog(&cfstr_Jsonrepresenta.isa, v5);
+  }
+  MEMORY[0x6224FC](v3, "release");
+  return v4;
+}
+
+------------------------------
+
+8581. -[NSObject JSONFragment]  (Address: 0x352e74)
+伪c代码:
+id __cdecl -[NSObject JSONFragment](NSObject *self, SEL a2)
+{
+  SBJsonWriter *v3; // r4
+  id v4; // r5
+  NSArray *v5; // r0
+
+  v3 = MEMORY[0x6224F8](&OBJC_CLASS___SBJsonWriter, "new");
+  v4 = -[SBJsonWriter stringWithFragment:](v3, "stringWithFragment:", self);
+  if ( !v4 )
+  {
+    v5 = -[SBJsonBase errorTrace](v3, "errorTrace");
+    NSLog(&cfstr_JsonfragmentFa.isa, v5);
+  }
+  MEMORY[0x6224FC](v3, "release");
+  return v4;
+}
+
+------------------------------
+

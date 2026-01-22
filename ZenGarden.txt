@@ -1,0 +1,5586 @@
+
+3688. __ZN9ZenGarden14ZenGardenStartEv  (Address: 0x19343c)
+伪c代码:
+void __fastcall ZenGarden::ZenGardenStart(ZenGarden *this)
+{
+  ;
+}
+
+
+3689. __ZN9ZenGarden27PlantPottedDrawHeightOffsetE8SeedTypefb13DrawVariation  (Address: 0x193440)
+伪c代码:
+unsigned __int32 __fastcall ZenGarden::PlantPottedDrawHeightOffset(int a1, int a2, float a3, int a4, int a5)
+{
+  double v5; // d0
+  float32x2_t v6; // d1
+  bool v7; // zf
+
+  if ( a5 == 19 )
+  {
+    v6.i32[0] = 0;
+    *(float *)&v5 = Sexy::ZenGarden_VariationMarigoldSprout_Offset_Height;
+    v5 = COERCE_DOUBLE(vsub_f32(v6, vcvt_f32_s32(*(int32x2_t *)&v5)));
+  }
+  else
+  {
+    LODWORD(v5) = 0;
+  }
+  v7 = a4 == 0;
+  if ( a4 )
+    v7 = a2 == 33;
+  if ( !v7 )
+  {
+    v6.i32[0] = *((_DWORD *)&POTTED_PLANT_DRAW_OFFSETS + 6 * a2 + 3);
+    v6 = vcvt_f32_s32((int32x2_t)v6);
+    v5 = *(float *)&v5 + v6.f32[0] + v6.f32[0] * (a3 + -0.5) * 0.5;
+    *(float *)&v5 = v5;
+  }
+  v6.i32[0] = *((_DWORD *)&POTTED_PLANT_DRAW_OFFSETS + 6 * a2);
+  return vadd_f32(vcvt_f32_s32((int32x2_t)v6), *(float32x2_t *)&v5).u32[0];
+}
+
+
+3690. __ZN9ZenGarden12PixelToGridXEii  (Address: 0x1934f4)
+伪c代码:
+int __fastcall ZenGarden::PixelToGridX(ZenGarden *this, int a2, int a3)
+{
+  int v3; // r3
+  int v4; // r0
+  char *v5; // r0
+  char *v6; // r12
+  int i; // lr
+  int result; // r0
+  int v9; // r0
+  int v10; // r0
+
+  v3 = 22164;
+  v4 = *(_DWORD *)(*((_DWORD *)this + 40) + 22164);
+  switch ( v4 )
+  {
+    case 8:
+      v3 = 8;
+      v5 = (char *)&gAquariumGridPlacement;
+      break;
+    case 7:
+      v3 = 32;
+      v5 = (char *)&gGreenhouseGridPlacement;
+      break;
+    case 6:
+      v3 = 8;
+      v5 = (char *)&gMushroomGridPlacement;
+      break;
+    default:
+      v5 = 0;
+      break;
+  }
+  v6 = v5 + 8;
+  for ( i = 0; ; ++i )
+  {
+    result = -1;
+    if ( i >= v3 )
+      break;
+    v9 = *((_DWORD *)v6 - 2);
+    if ( v9 <= a2 && v9 + 80 >= a2 )
+    {
+      v10 = *((_DWORD *)v6 - 1);
+      if ( v10 <= a3 && v10 + 85 >= a3 )
+        return *(_DWORD *)v6;
+    }
+    v6 += 16;
+  }
+  return result;
+}
+
+
+3691. __ZN9ZenGarden12PixelToGridYEii  (Address: 0x1935c0)
+伪c代码:
+int __fastcall ZenGarden::PixelToGridY(ZenGarden *this, int a2, int a3)
+{
+  int v3; // r12
+  int v4; // r0
+  _DWORD *v5; // r3
+  int v6; // lr
+  int result; // r0
+  int v8; // r0
+
+  v4 = *(_DWORD *)(*((_DWORD *)this + 40) + 22164);
+  if ( v4 == 8 )
+  {
+    v3 = 8;
+    v5 = &gAquariumGridPlacement;
+    v6 = 0;
+  }
+  else if ( v4 == 7 )
+  {
+    v3 = 32;
+    v5 = &gGreenhouseGridPlacement;
+    v6 = 0;
+  }
+  else
+  {
+    if ( v4 == 6 )
+    {
+      v3 = 8;
+      v5 = &gMushroomGridPlacement;
+    }
+    else
+    {
+      v5 = 0;
+    }
+    v6 = 0;
+  }
+  while ( 1 )
+  {
+    result = -1;
+    if ( v6 >= v3 )
+      break;
+    if ( *v5 <= a2 && *v5 + 80 >= a2 )
+    {
+      v8 = v5[1];
+      if ( v8 <= a3 && v8 + 85 >= a3 )
+        return v5[3];
+    }
+    v5 += 4;
+    ++v6;
+  }
+  return result;
+}
+
+
+3692. __ZN9ZenGarden12GridToPixelXEii  (Address: 0x19368c)
+伪c代码:
+int __fastcall ZenGarden::GridToPixelX(ZenGarden *this, int a2, int a3)
+{
+  int v3; // r3
+  int v4; // r0
+  char *v5; // r0
+  _DWORD *v6; // r12
+  int i; // lr
+  int result; // r0
+  int v9; // r0
+  bool v10; // zf
+
+  v3 = 22164;
+  v4 = *(_DWORD *)(*((_DWORD *)this + 40) + 22164);
+  switch ( v4 )
+  {
+    case 8:
+      v3 = 8;
+      v5 = (char *)&gAquariumGridPlacement;
+      break;
+    case 7:
+      v3 = 32;
+      v5 = (char *)&gGreenhouseGridPlacement;
+      break;
+    case 6:
+      v3 = 8;
+      v5 = (char *)&gMushroomGridPlacement;
+      break;
+    default:
+      v5 = 0;
+      break;
+  }
+  v6 = v5 + 12;
+  for ( i = 0; ; ++i )
+  {
+    result = -1;
+    if ( i >= v3 )
+      break;
+    v9 = *(v6 - 1);
+    v10 = v9 == a2;
+    if ( v9 == a2 )
+      v10 = *v6 == a3;
+    if ( v10 )
+      return *(v6 - 3);
+    v6 += 4;
+  }
+  return result;
+}
+
+
+3693. __ZN9ZenGarden12GridToPixelYEii  (Address: 0x19373c)
+伪c代码:
+int __fastcall ZenGarden::GridToPixelY(ZenGarden *this, int a2, int a3)
+{
+  int v3; // r3
+  int v4; // r0
+  char *v5; // r0
+  _DWORD *v6; // r12
+  int i; // lr
+  int result; // r0
+  int v9; // r0
+  bool v10; // zf
+
+  v3 = 22164;
+  v4 = *(_DWORD *)(*((_DWORD *)this + 40) + 22164);
+  switch ( v4 )
+  {
+    case 8:
+      v3 = 8;
+      v5 = (char *)&gAquariumGridPlacement;
+      break;
+    case 7:
+      v3 = 32;
+      v5 = (char *)&gGreenhouseGridPlacement;
+      break;
+    case 6:
+      v3 = 8;
+      v5 = (char *)&gMushroomGridPlacement;
+      break;
+    default:
+      v5 = 0;
+      break;
+  }
+  v6 = v5 + 12;
+  for ( i = 0; ; ++i )
+  {
+    result = -1;
+    if ( i >= v3 )
+      break;
+    v9 = *(v6 - 1);
+    v10 = v9 == a2;
+    if ( v9 == a2 )
+      v10 = *v6 == a3;
+    if ( v10 )
+      return *(v6 - 2);
+    v6 += 4;
+  }
+  return result;
+}
+
+
+3694. __ZN9ZenGarden20PottedPlantFromIndexEi  (Address: 0x1937ec)
+伪c代码:
+int __fastcall ZenGarden::PottedPlantFromIndex(ZenGarden *this, int a2)
+{
+  return *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * a2 + 1264;
+}
+
+
+3695. __ZN9ZenGarden27GetPottedPlantInWheelbarrowEv  (Address: 0x193804)
+伪c代码:
+int __fastcall ZenGarden::GetPottedPlantInWheelbarrow(ZenGarden *this)
+{
+  int v1; // r3
+  int v2; // r0
+  int v3; // r1
+  int v4; // r2
+  int v5; // r12
+  int result; // r0
+  bool v7; // zf
+
+  v1 = -1;
+  v2 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+  v3 = v2 + 1264;
+  v4 = *(_DWORD *)(v2 + 1260);
+  v5 = v2 + 1264;
+  do
+  {
+    ++v1;
+    result = 0;
+    if ( v4 <= v1 )
+      break;
+    result = v5;
+    v7 = *(_DWORD *)(v3 + 4) == 2;
+    v3 += 68;
+    v5 += 68;
+  }
+  while ( !v7 );
+  return result;
+}
+
+
+3696. __ZN9ZenGarden16CanDropChocolateEv  (Address: 0x19385c)
+伪c代码:
+bool __fastcall ZenGarden::CanDropChocolate(ZenGarden *this)
+{
+  int v1; // r1
+  _BOOL4 result; // r0
+
+  v1 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+  result = 0;
+  if ( *(_DWORD *)(v1 + 964) )
+    return *(_DWORD *)(v1 + 972) < 1010;
+  return result;
+}
+
+
+3697. __ZN9ZenGarden24NumUniquePlantsRemainingEv  (Address: 0x19388c)
+伪c代码:
+int __fastcall ZenGarden::NumUniquePlantsRemaining(ZenGarden *this)
+{
+  int v2; // r6
+  int v3; // r1
+  int result; // r0
+  int v5; // r2
+  _DWORD *v6; // r1
+  int i; // r3
+  _DWORD *v8; // r1
+  int j; // r2
+  _DWORD v10[43]; // [sp+0h] [bp-ACh] BYREF
+
+  v2 = 0;
+  memset(v10, 0, 0xA0u);
+  v3 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+  result = 0;
+  v5 = *(_DWORD *)(v3 + 1260);
+  if ( v5 >= 1 )
+  {
+    v6 = (_DWORD *)(v3 + 1264);
+    for ( i = 0; i < v5; ++i )
+    {
+      if ( v6[7] )
+        ++v10[*v6];
+      v2 = 0;
+      v6 += 17;
+      result = 0;
+    }
+  }
+  do
+  {
+    v8 = &v10[v2];
+    for ( j = 39 - v2; j == 6; j = 5 )
+      ++v8;
+    v2 = 40 - j;
+    result += *v8 == 0;
+  }
+  while ( j );
+  return result;
+}
+
+
+3698. __ZN9ZenGarden15ZenPlantOffsetXEP11PottedPlant  (Address: 0x19394c)
+伪c代码:
+unsigned __int32 __fastcall ZenGarden::ZenPlantOffsetX(int a1, _DWORD *a2)
+{
+  int32x2_t v2; // d0
+  int v3; // r2
+  char *v4; // r0
+
+  v3 = a2[7];
+  if ( a2[4] == 1 )
+  {
+    if ( v3 )
+      v4 = (char *)&POTTED_PLANT_DRAW_OFFSETS + 24 * *a2 + 8;
+    else
+      v4 = (char *)&unk_52CC90;
+  }
+  else if ( v3 )
+  {
+    v4 = (char *)&POTTED_PLANT_DRAW_OFFSETS + 24 * *a2 + 4;
+  }
+  else
+  {
+    v4 = (char *)&unk_52CC8C;
+  }
+  v2.i32[0] = *(_DWORD *)v4;
+  return vcvt_f32_s32(v2).u32[0];
+}
+
+
+3725. __ZN9ZenGarden16ResetPlantTimersEP11PottedPlant  (Address: 0x193d78)
+伪c代码:
+time_t __fastcall ZenGarden::ResetPlantTimers(int a1, _DWORD *a2)
+{
+  time_t result; // r0
+
+  result = time(0);
+  a2[5] = 0;
+  a2[16] = 1;
+  a2[11] = result;
+  a2[12] = result;
+  a2[13] = 0;
+  return result;
+}
+
+
+3726. __ZN9ZenGarden23IsStinkyHighOnChocolateEv  (Address: 0x193dac)
+伪c代码:
+bool __fastcall ZenGarden::IsStinkyHighOnChocolate(ZenGarden *this)
+{
+  return time(0) - *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 1196) < 3600;
+}
+
+
+3727. __ZN9ZenGarden15CheckForCheaterEv  (Address: 0x193de0)
+伪c代码:
+int __fastcall ZenGarden::CheckForCheater(ZenGarden *this, _DWORD *a2)
+{
+  int OSTimerSeconds; // r4
+  int v3; // r6
+  time_t v4; // r0
+  int v5; // r3
+  int v6; // r2
+  int v7; // r2
+  bool v8; // cc
+  int v9; // r2
+  int v10; // r3
+  int CurrentDaysSince2000; // r0
+  const char *v12; // r1
+  int v13; // r0
+  const char *v15; // [sp+4h] [bp-B4h]
+  LawnApp *v16; // [sp+8h] [bp-B0h]
+  int v17; // [sp+Ch] [bp-ACh]
+  int v18; // [sp+10h] [bp-A8h]
+  _BYTE v20[8]; // [sp+18h] [bp-A0h] BYREF
+  _BYTE v21[8]; // [sp+20h] [bp-98h] BYREF
+
+  v16 = (LawnApp *)*((_DWORD *)this + 39);
+  v17 = *((_DWORD *)v16 + 484);
+  v18 = 0;
+  if ( v17 )
+  {
+    a2 = 0;
+    v18 = 0;
+    if ( *(_DWORD *)(v17 + 15164) )
+    {
+      a2 = 0;
+      v18 = 0;
+      if ( *(_BYTE *)(v17 + 15159) )
+      {
+        OSTimerSeconds = LawnApp::GetOSTimerSeconds(v16);
+        v3 = *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 15188);
+        v18 = 0;
+        v4 = time(0);
+        a2 = *(_DWORD **)(*((_DWORD *)this + 39) + 1936);
+        v5 = (v3 - OSTimerSeconds + ((v3 - OSTimerSeconds) >> 31)) ^ ((v3 - OSTimerSeconds) >> 31);
+        v6 = ((a2[3791] - v4 + ((a2[3791] - v4) >> 31)) ^ ((a2[3791] - v4) >> 31)) - v5;
+        v7 = (v6 + (v6 >> 31)) ^ (v6 >> 31);
+        v8 = v7 <= 1501;
+        if ( v7 >= 1501 )
+          v8 = OSTimerSeconds <= v3;
+        if ( !v8 && v5 <= 39 )
+        {
+          if ( (int)a2[315] >= 1 )
+          {
+            v9 = 0;
+            v10 = 332;
+            do
+            {
+              ++v9;
+              a2[v10 - 11] = 0;
+              a2[v10 - 5] = v4;
+              a2[v10 - 4] = v4;
+              a2[v10 - 3] = 0;
+              a2[v10] = 1;
+              v10 += 17;
+              a2 = *(_DWORD **)(*((_DWORD *)this + 39) + 1936);
+            }
+            while ( a2[315] > v9 );
+          }
+          if ( a2[241] )
+          {
+            a2[241] = 2;
+            *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 1196) = 0;
+          }
+          CurrentDaysSince2000 = GetCurrentDaysSince2000();
+          v18 = 1;
+          a2 = *(_DWORD **)(*((_DWORD *)this + 39) + 1936);
+          if ( a2[244] )
+          {
+            a2[244] = CurrentDaysSince2000;
+            a2 = *(_DWORD **)(*((_DWORD *)this + 39) + 1936);
+          }
+          if ( a2[224] )
+          {
+            a2[224] = CurrentDaysSince2000;
+            a2 = *(_DWORD **)(*((_DWORD *)this + 39) + 1936);
+          }
+          if ( a2[225] )
+          {
+            a2[225] = CurrentDaysSince2000;
+            a2 = *(_DWORD **)(*((_DWORD *)this + 39) + 1936);
+          }
+          if ( a2[226] )
+          {
+            a2[226] = CurrentDaysSince2000;
+            a2 = *(_DWORD **)(*((_DWORD *)this + 39) + 1936);
+          }
+          if ( a2[249] )
+          {
+            a2[249] = CurrentDaysSince2000;
+            a2 = *(_DWORD **)(*((_DWORD *)this + 39) + 1936);
+          }
+          if ( a2[250] )
+          {
+            a2[250] = CurrentDaysSince2000;
+            a2 = *(_DWORD **)(*((_DWORD *)this + 39) + 1936);
+          }
+          if ( a2[251] )
+          {
+            a2[251] = CurrentDaysSince2000;
+            v18 = 1;
+          }
+        }
+      }
+    }
+  }
+  std::allocator<char>::allocator(v21, a2);
+  v12 = "YES";
+  if ( !v18 )
+    v12 = "NO";
+  std::string::string(v20, v12, v21);
+  std::allocator<char>::~allocator(v21);
+  v13 = std::string::c_str((std::string *)v20);
+  Sexy::LogEvent((Sexy *)0x6A0, 15, v13, 0, 0, v15);
+  std::string::~string((std::string *)v20);
+  return v18;
+}
+
+
+3728. __ZN9ZenGarden25SaveGardenProductionStateEv  (Address: 0x194198)
+伪c代码:
+int __fastcall ZenGarden::SaveGardenProductionState(ZenGarden *this)
+{
+  int result; // r0
+  int v3; // r5
+  LawnApp *v4; // r0
+  int v5; // r5
+  bool v6; // zf
+  int v7; // r1
+  int v8; // r1
+  _DWORD v9[3]; // [sp+0h] [bp-Ch] BYREF
+
+  result = *((_DWORD *)this + 39);
+  v3 = *(_DWORD *)(result + 1936);
+  if ( v3 )
+  {
+    *(_DWORD *)(v3 + 15164) = time(0);
+    v4 = (LawnApp *)*((_DWORD *)this + 39);
+    v5 = *((_DWORD *)v4 + 484);
+    *(_DWORD *)(v5 + 15188) = LawnApp::GetOSTimerSeconds(v4);
+    result = *((_DWORD *)this + 40);
+    v6 = result == 0;
+    if ( result )
+      v6 = *(_DWORD *)(result + 188) == 0;
+    if ( !v6 )
+    {
+      v9[0] = 0;
+      for ( result = Board::IteratePlants(result, (int)v9);
+            result;
+            result = Board::IteratePlants(*((_DWORD *)this + 40), (int)v9) )
+      {
+        v7 = *(_DWORD *)(v9[0] + 328);
+        if ( v7 != -1 )
+        {
+          v8 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * v7;
+          if ( v8 != -1264 )
+            *(_DWORD *)(v8 + 1324) = *(_DWORD *)(v9[0] + 100);
+        }
+      }
+    }
+  }
+  return result;
+}
+
+
+3729. __ZN9ZenGarden21CheckForEnlightenmentEv  (Address: 0x194254)
+伪c代码:
+int *__fastcall ZenGarden::CheckForEnlightenment(int *this)
+{
+  int *v1; // r3
+  int v2; // r1
+  int v3; // r1
+  int v4; // r2
+  int i; // r0
+  _BYTE *v6; // r4
+  int *v7; // r0
+  int j; // r4
+  int v9; // r5
+  int v10; // r6
+  _BYTE *v11; // r5
+  int v12; // r1
+  _BYTE v13[4]; // [sp+0h] [bp-158h] BYREF
+  int v14; // [sp+4h] [bp-154h] BYREF
+
+  v1 = (int *)this[40];
+  if ( v1[5548] >= 200 )
+  {
+    v2 = this[39];
+    this = (int *)this[85];
+    v3 = *(_DWORD *)(v2 + 1936);
+    v4 = *(_DWORD *)(v3 + 1260);
+    if ( v4 >= (int)this )
+    {
+      for ( i = 0; i != 320; i += 8 )
+      {
+        v6 = &v13[i];
+        *(_DWORD *)&v13[i] = 0;
+        v6[4] = 0;
+      }
+      if ( v4 >= 1 )
+      {
+        v7 = (int *)(v3 + 1264);
+        for ( j = 0; j < v4; ++j )
+        {
+          v9 = *v7;
+          v10 = *(_DWORD *)&v13[8 * *v7];
+          *(_DWORD *)&v13[8 * *v7] = v10 + 1;
+          v11 = (_BYTE *)((unsigned int)&v13[8 * v9] | 4);
+          if ( v7[7] )
+          {
+            *v11 = 0;
+          }
+          else if ( !*v11 && !v10 )
+          {
+            *v11 = 1;
+          }
+          v7 += 17;
+        }
+      }
+      v12 = 0;
+      this = &v14;
+      while ( v12 < 40 )
+      {
+        if ( v12 != 33 && (!*(this - 1) || *(_BYTE *)this) )
+          return this;
+        this += 2;
+        ++v12;
+      }
+      return (int *)Board::GrantAchievement(v1, 31, 1);
+    }
+  }
+  return this;
+}
+
+
+3730. __ZN9ZenGarden9GetStinkyEv  (Address: 0x19437c)
+伪c代码:
+int __fastcall ZenGarden::GetStinky(ZenGarden *this)
+{
+  int result; // r0
+  _DWORD v3[3]; // [sp+0h] [bp-Ch] BYREF
+
+  v3[0] = 0;
+  while ( Board::IterateGridItems(*((_DWORD *)this + 40), (int)v3) )
+  {
+    result = v3[0];
+    if ( *(_DWORD *)(v3[0] + 8) == 10 )
+      return result;
+  }
+  return 0;
+}
+
+
+3731. __ZN9ZenGarden15UpdateZenCursorEv  (Address: 0x1943cc)
+伪c代码:
+Board *__fastcall ZenGarden::UpdateZenCursor(ZenGarden *this)
+{
+  Board *result; // r0
+  __int64 v3; // r0
+  int v4; // r2
+  int v5; // r6
+  __int64 v6; // r2
+  Sexy *v7; // r5
+  Sexy *v8; // r8
+  int v9; // r11
+  int v10; // r1
+  Plant *FlowerPotAt; // r0
+  int v12; // r3
+  int v13; // r1
+  _DWORD *v14; // r2
+  int v15; // r1
+  _DWORD *v16; // r12
+  _DWORD *v17; // lr
+  bool v18; // zf
+  Plant *v19; // [sp+4h] [bp-2Ch] BYREF
+  _DWORD v20[2]; // [sp+8h] [bp-28h] BYREF
+  int i; // [sp+10h] [bp-20h] BYREF
+  int v22[7]; // [sp+14h] [bp-1Ch] BYREF
+
+  result = *(Board **)(*((_DWORD *)this + 39) + 1888);
+  if ( result == (Board *)43 )
+  {
+    for ( i = 0; Board::IteratePlants(*((_DWORD *)this + 40), (int)&i); *(_BYTE *)(i + 337) = 0 )
+      ;
+    v3 = *(_QWORD *)((char *)this + 44);
+    v4 = *((_DWORD *)this + 39);
+    v5 = *(_DWORD *)(v4 + 1920);
+    v6 = *(_QWORD *)(*(_DWORD *)(v4 + 768) + 212);
+    v22[0] = 0;
+    v7 = (Sexy *)(HIDWORD(v6) - HIDWORD(v3));
+    v8 = (Sexy *)(v6 - v3);
+    while ( Board::IterateGridItems(*(_DWORD *)(v5 + 160), (int)v22) )
+    {
+      v9 = v22[0];
+      if ( *(_DWORD *)(v22[0] + 8) == 10 )
+      {
+        if ( v22[0] )
+        {
+          Board::MouseHitTest(*((_DWORD *)this + 40), v8, v7, v20);
+          *(_BYTE *)(v9 + 72) = v20[1] == 21;
+        }
+        break;
+      }
+    }
+    result = (Board *)*((_DWORD *)this + 40);
+    v10 = *((_DWORD *)result + 163);
+    if ( v10 )
+    {
+      switch ( *(_DWORD *)(*(_DWORD *)(v10 + 12) + 60) )
+      {
+        case 6:
+        case 0xA:
+        case 0xB:
+        case 0xC:
+        case 0xD:
+        case 0xE:
+        case 0xF:
+          goto LABEL_23;
+        case 9:
+          if ( !*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 936) )
+            goto LABEL_23;
+          v19 = 0;
+          for ( result = (Board *)Board::IteratePlants((int)result, (int)&v19);
+                result;
+                result = (Board *)Board::IteratePlants(*((_DWORD *)this + 40), (int)&v19) )
+          {
+            if ( Board::IsPlantInGoldWateringCanRange(*((Board **)this + 40), v8, v7, v19) )
+            {
+              *((_BYTE *)v19 + 337) = 1;
+              FlowerPotAt = Board::GetFlowerPotAt(*((Board **)this + 40), *((_DWORD *)v19 + 13), *((_DWORD *)v19 + 7));
+              if ( FlowerPotAt )
+                *((_BYTE *)FlowerPotAt + 337) = 1;
+            }
+          }
+          goto LABEL_24;
+        case 0x10:
+          v12 = -1;
+          v13 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+          v14 = (_DWORD *)(v13 + 1268);
+          v15 = *(_DWORD *)(v13 + 1260);
+          v16 = v14;
+          break;
+        default:
+          goto LABEL_24;
+      }
+      while ( 1 )
+      {
+        ++v12;
+        v17 = v16;
+        if ( v15 <= v12 )
+          break;
+        v16 += 17;
+        v18 = *v14 == 2;
+        v14 += 17;
+        if ( v18 )
+        {
+          if ( v17 != (_DWORD *)4 )
+            goto LABEL_24;
+          break;
+        }
+      }
+LABEL_23:
+      result = (Board *)Board::HighlightPlantsForMouse(result, v8, v7);
+    }
+LABEL_24:
+    v18 = (Sexy *)((char *)v8 + 1) == 0;
+    if ( v8 != (Sexy *)-1 )
+      v18 = (Sexy *)((char *)v7 + 1) == 0;
+    if ( !v18 )
+    {
+      result = *(Board **)(*((_DWORD *)this + 39) + 1920);
+      ++*((_DWORD *)result + 86);
+    }
+  }
+  return result;
+}
+
+
+3732. __ZN9ZenGarden16IsStinkySleepingEv  (Address: 0x194618)
+伪c代码:
+bool __fastcall ZenGarden::IsStinkySleeping(ZenGarden *this)
+{
+  _BOOL4 result; // r0
+  _DWORD v3[3]; // [sp+0h] [bp-Ch] BYREF
+
+  v3[0] = 0;
+  do
+  {
+    if ( !Board::IterateGridItems(*((_DWORD *)this + 40), (int)v3) )
+      return 0;
+  }
+  while ( *(_DWORD *)(v3[0] + 8) != 10 );
+  result = 0;
+  if ( v3[0] )
+    return *(_DWORD *)(v3[0] + 12) == 23;
+  return result;
+}
+
+
+3733. __ZN9ZenGarden18PickRandomSeedTypeEi  (Address: 0x19468c)
+伪c代码:
+int __fastcall ZenGarden::PickRandomSeedType(ZenGarden *this, int a2)
+{
+  int v3; // r6
+  int v4; // r1
+  Sexy *v5; // r0
+  int v6; // r2
+  int *v7; // r6
+  int i; // r1
+  int v9; // t1
+  _DWORD *v10; // r1
+  int j; // r2
+  int v12; // r1
+  int v13; // r5
+  int v14; // r1
+  int result; // r0
+  _DWORD v16[43]; // [sp+0h] [bp-ACh] BYREF
+
+  if ( Sexy::Rand((Sexy *)0x64, a2) >= a2 )
+    return TodPickFromArray((const int *)this + 45, *((Sexy **)this + 85));
+  memset(v16, 0, 0xA0u);
+  v3 = 0;
+  v4 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+  v5 = 0;
+  v6 = *(_DWORD *)(v4 + 1260);
+  if ( v6 > 0 )
+  {
+    v7 = (int *)(v4 + 1264);
+    v5 = 0;
+    for ( i = 0; i < v6; ++i )
+    {
+      v9 = *v7;
+      v7 += 17;
+      ++v16[v9];
+    }
+    v3 = 0;
+  }
+  do
+  {
+    v10 = &v16[v3];
+    for ( j = 39 - v3; j == 6; j = 5 )
+      ++v10;
+    v3 = 40 - j;
+    v12 = *v10 == 0;
+    v5 = (Sexy *)((char *)v5 + v12);
+  }
+  while ( j );
+  if ( (int)v5 < 1 )
+    return TodPickFromArray((const int *)this + 45, *((Sexy **)this + 85));
+  v13 = 0;
+  v14 = Sexy::Rand(v5, v12);
+  while ( 1 )
+  {
+    result = -1;
+    if ( v13 >= 40 )
+      break;
+    if ( v13 != 33 && !v16[v13] && --v14 < 1 )
+      return v13;
+    ++v13;
+  }
+  return result;
+}
+
+
+3734. __ZN9ZenGarden19SetupForZenTutorialEb  (Address: 0x1947b0)
+伪c代码:
+void __fastcall ZenGarden::SetupForZenTutorial(ZenGarden *this, int a2)
+{
+  int v2; // r5
+  _BYTE *v3; // r0
+  int v4; // r1
+  PlayerInfo *v6; // [sp+8h] [bp-B8h]
+  _BYTE v8[8]; // [sp+10h] [bp-B0h] BYREF
+  _BYTE v9[8]; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v10[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v11[8]; // [sp+28h] [bp-98h] BYREF
+
+  v6 = *(PlayerInfo **)(*((_DWORD *)this + 39) + 1936);
+  if ( v6 )
+    PlayerInfo::ResetZenGarden(v6);
+  *((_BYTE *)this + 177) = 1;
+  *((_BYTE *)this + 176) = a2;
+  v2 = *(_DWORD *)(*((_DWORD *)this + 40) + 344);
+  if ( a2 )
+  {
+    std::allocator<wchar_t>::allocator(v9);
+    std::wstring::basic_string(v8, "[", v9);
+    GameButton::SetLabel(v2, (int)v8);
+    std::wstring::~wstring(v8);
+    v3 = v9;
+  }
+  else
+  {
+    std::allocator<wchar_t>::allocator(v11);
+    std::wstring::basic_string(v10, "[", v11);
+    GameButton::SetLabel(v2, (int)v10);
+    std::wstring::~wstring(v10);
+    v3 = v11;
+  }
+  std::allocator<wchar_t>::~allocator(v3);
+  *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 40) + 348) + 26) = 1;
+  *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 40) + 348) + 225) = 1;
+  *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 40) + 344) + 26) = 1;
+  *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 40) + 344) + 225) = 1;
+  LawnApp::CrazyDaveEnter(*((LawnApp **)this + 39), COERCE_FLOAT(1));
+  if ( *((_BYTE *)this + 176) )
+    v4 = 2060;
+  else
+    v4 = 2050;
+  LawnApp::CrazyDaveTalkIndex(*((LawnApp **)this + 39), v4);
+}
+
+
+3735. __ZN9ZenGarden30ShowTutorialArrowOnWateringCanEv  (Address: 0x194a58)
+伪c代码:
+void __fastcall ZenGarden::ShowTutorialArrowOnWateringCan(ZenGarden *this)
+{
+  int v2; // [sp+8h] [bp-B8h]
+  int v4[4]; // [sp+10h] [bp-B0h] BYREF
+  _BYTE v5[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v6[8]; // [sp+28h] [bp-98h] BYREF
+
+  Board::GetZenButtonRect(v4, *((_DWORD *)this + 40), 6);
+  Board::TutorialArrowShow(
+    *((Board **)this + 40),
+    (Sexy *)(Sexy::ZenGarden_TutorialArrow_Offset_Position + v4[0]),
+    (Sexy *)(dword_5926FC + v4[1]));
+  v2 = *((_DWORD *)this + 40);
+  std::allocator<wchar_t>::allocator(v6);
+  std::wstring::basic_string(v5, "[", v6);
+  Board::DisplayAdvice(v2, (int)v5, 17, -1, 0);
+  std::wstring::~wstring(v5);
+  std::allocator<wchar_t>::~allocator(v6);
+  *(_DWORD *)(*((_DWORD *)this + 40) + 22220) = 22;
+}
+
+
+3736. __ZN9ZenGarden12PlantWateredEP5Plant  (Address: 0x194c1c)
+伪c代码:
+void __fastcall ZenGarden::PlantWatered(ZenGarden *this, Plant *a2)
+{
+  _DWORD *v4; // r6
+  time_t v5; // r10
+  int v6; // r0
+  int v7; // r0
+  _DWORD *v8; // r0
+  int v9; // t1
+  int v10; // r4
+  _BYTE v12[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE v13[8]; // [sp+18h] [bp-98h] BYREF
+
+  v4 = (_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * *((_DWORD *)a2 + 82));
+  ++v4[324];
+  v5 = time(0);
+  v6 = RandRangeInt(0, 8);
+  if ( (unsigned int)(*(_DWORD *)(*((_DWORD *)this + 40) + 22220) - 23) < 2 )
+    v6 = 9;
+  v4[321] = v5 - v6;
+  LawnApp::PlayFoley(*((_DWORD *)this + 39), 4);
+  Board::AddCoin(*((_DWORD *)this + 40), *((_DWORD *)a2 + 2) + 40, *((_DWORD *)a2 + 3), 1, 3);
+  if ( v4[323] == 3 && !v4[326] )
+    v4[326] = RandRangeInt(3, 4);
+  v7 = *((_DWORD *)this + 40);
+  v9 = *(_DWORD *)(v7 + 22220);
+  v8 = (_DWORD *)(v7 + 22220);
+  if ( v9 == 23 )
+  {
+    *v8 = 24;
+    v10 = *((_DWORD *)this + 40);
+    std::allocator<wchar_t>::allocator(v13);
+    std::wstring::basic_string(v12, "[", v13);
+    Board::DisplayAdvice(v10, (int)v12, 17, -1, 0);
+    std::wstring::~wstring(v12);
+    std::allocator<wchar_t>::~allocator(v13);
+  }
+}
+
+
+3737. __ZN9ZenGarden17SetPlantAnimSpeedEP5Plant  (Address: 0x194e88)
+伪c代码:
+time_t __fastcall ZenGarden::SetPlantAnimSpeed(ZenGarden *this, Plant *a2)
+{
+  float32x2_t v2; // d0
+  float v5; // s16
+  int v6; // r6
+  int v7; // r8
+  int v8; // r10
+  time_t result; // r0
+  int v10; // r8
+  int v11; // r0
+  bool v12; // zf
+  float32_t v13; // r0
+  float v14; // r1
+  float v15; // s0
+  int v16; // r8
+  int v17; // r10
+
+  v5 = 25.0;
+  v6 = LawnApp::ReanimationGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 40));
+  v7 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+  v8 = 17 * *((_DWORD *)a2 + 82);
+  result = time(0);
+  v10 = result - *(_DWORD *)(v7 + 4 * v8 + 1316);
+  if ( *(float *)(v6 + 8) >= 25.0 == v10 < 300 )
+    return result;
+  v11 = *((_DWORD *)a2 + 12);
+  if ( v11 > 51 )
+  {
+    if ( v11 != 52 )
+      goto LABEL_11;
+    goto LABEL_13;
+  }
+  if ( v11 > 37 )
+  {
+    v12 = v11 == 38;
+    if ( v11 != 38 )
+      v12 = v11 == 40;
+    if ( !v12 )
+      goto LABEL_11;
+    goto LABEL_13;
+  }
+  if ( (unsigned int)v11 > 0x1C )
+  {
+LABEL_11:
+    v13 = 10.0;
+    v14 = 15.0;
+LABEL_14:
+    v2.i32[0] = RandRangeFloat(v13, v14);
+    goto LABEL_15;
+  }
+  if ( ((1 << v11) & 0x100400A1) != 0 )
+  {
+LABEL_13:
+    v13 = 15.0;
+    v14 = 20.0;
+    goto LABEL_14;
+  }
+  if ( v11 != 4 )
+    goto LABEL_11;
+  v2.i32[0] = 12.0;
+LABEL_15:
+  if ( v10 < 300 )
+  {
+    v15 = vadd_f32(v2, v2).f32[0];
+    if ( v15 > 25.0 )
+      v5 = v15;
+    v2.f32[0] = v5;
+  }
+  *(_DWORD *)(v6 + 8) = v2.i32[0];
+  v16 = LawnApp::ReanimationTryToGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 41));
+  v17 = LawnApp::ReanimationTryToGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 42));
+  result = LawnApp::ReanimationTryToGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 43));
+  if ( v16 )
+  {
+    *(_DWORD *)(v16 + 8) = *(_DWORD *)(v6 + 8);
+    *(_DWORD *)(v16 + 4) = *(_DWORD *)(v6 + 4);
+  }
+  if ( v17 )
+  {
+    *(_DWORD *)(v17 + 8) = *(_DWORD *)(v6 + 8);
+    *(_DWORD *)(v17 + 4) = *(_DWORD *)(v6 + 4);
+  }
+  if ( result )
+  {
+    *(_DWORD *)(result + 8) = *(_DWORD *)(v6 + 8);
+    *(_DWORD *)(result + 4) = *(_DWORD *)(v6 + 4);
+  }
+  return result;
+}
+
+
+3738. __ZN9ZenGarden21PlantUpdateProductionEP5Plant  (Address: 0x195018)
+伪c代码:
+int __fastcall ZenGarden::PlantUpdateProduction(ZenGarden *this, Plant *a2)
+{
+  int v4; // r6
+  time_t v5; // r0
+  int v6; // r2
+  int result; // r0
+  int v8; // r6
+  time_t v9; // r8
+  int v10; // r10
+  time_t v11; // r0
+  int v12; // r2
+  unsigned __int32 v13; // r0
+  int v14; // r1
+  int v15; // r6
+  int v16; // r8
+  time_t v17; // r0
+  int v18; // r11
+  time_t v19; // r10
+  time_t v20; // r0
+  int v21; // r1
+  int v22; // r2
+  unsigned __int32 v23; // r0
+  int v24; // r3
+
+  --*((_DWORD *)a2 + 25);
+  ZenGarden::SetPlantAnimSpeed(this, a2);
+  v4 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * *((_DWORD *)a2 + 82);
+  v5 = time(0);
+  v6 = *((_DWORD *)a2 + 25);
+  result = v5 - *(_DWORD *)(v4 + 1316);
+  if ( result < 300 )
+    *((_DWORD *)a2 + 25) = --v6;
+  if ( v6 <= 0 )
+  {
+    v8 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * *((_DWORD *)a2 + 82);
+    v9 = time(0);
+    v10 = (unsigned __int64)(2290649225LL * (v9 - *(_DWORD *)(v8 + 1308))) >> 32;
+    v11 = time(0);
+    if ( !v9 )
+      v9 = v11;
+    v12 = (v10 >> 5) + ((unsigned int)v10 >> 31);
+    if ( v9 - *(_DWORD *)(v8 + 1316) < 300 )
+      v12 = 0;
+    v13 = TodAnimateCurve(5, 30, v12, 3000, COERCE_FLOAT(15000), 1);
+    *((_DWORD *)a2 + 25) = RandRangeInt(1800, v13);
+    LawnApp::PlayFoley(*((_DWORD *)this + 39), 4);
+    v15 = Sexy::Rand((Sexy *)0x3E8, v14);
+    v16 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * *((_DWORD *)a2 + 82);
+    v17 = time(0);
+    v18 = *(_DWORD *)(v16 + 1308);
+    v19 = v17;
+    v20 = time(0);
+    v21 = (unsigned __int64)(2290649225LL * (v19 - v18)) >> 32;
+    if ( !v19 )
+      v19 = v20;
+    v22 = (v21 >> 5) + ((unsigned int)v21 >> 31);
+    if ( v19 - *(_DWORD *)(v16 + 1316) < 300 )
+      v22 = 0;
+    v23 = TodAnimateCurve(5, 30, v22, 0, COERCE_FLOAT(80), 1);
+    v24 = 1;
+    if ( (int)(v23 + v15) < 100 )
+      v24 = 2;
+    return Board::AddCoin(*((_DWORD *)this + 40), *((_DWORD *)a2 + 2), *((_DWORD *)a2 + 3), v24, 3);
+  }
+  return result;
+}
+
+
+3739. __ZN9ZenGarden12DrawBackdropEPN4Sexy8GraphicsE  (Address: 0x1951cc)
+伪c代码:
+int __fastcall ZenGarden::DrawBackdrop(int this, Sexy::Graphics *a2)
+{
+  int v2; // r0
+  int v3; // r1
+  unsigned int v4; // r1
+  int v5; // r1
+  char *v6; // r1
+  int *v7; // r4
+  int i; // r5
+  Sexy::Image *v9; // r6
+  int v10; // r8
+  int v11; // r11
+  int v12; // r0
+  int v13; // [sp+10h] [bp-28h]
+  int v15; // [sp+18h] [bp-20h]
+  int v16; // [sp+1Ch] [bp-1Ch]
+
+  if ( (*(_DWORD *)(this + 164) | 2) == 3 )
+  {
+    v15 = this;
+    v13 = 396;
+    do
+    {
+      v2 = *(_DWORD *)(v15 + 160);
+      v3 = *(_DWORD *)(v2 + v13);
+      if ( v3 )
+      {
+        v4 = *(_DWORD *)(v3 + 60);
+        if ( v4 <= 0x10 && ((unsigned int)&loc_10028 & (1 << v4)) != 0 )
+        {
+          v5 = *(_DWORD *)(v2 + 22164);
+          switch ( v5 )
+          {
+            case 6:
+              v16 = 8;
+              v6 = (char *)&gMushroomGridPlacement;
+              goto LABEL_13;
+            case 7:
+              v16 = 32;
+              v6 = (char *)&gGreenhouseGridPlacement;
+LABEL_13:
+              v7 = (int *)(v6 + 12);
+              for ( i = 1; ; ++i )
+              {
+                if ( !Board::GetTopPlantAt(v2, *(v7 - 1), *v7, 4) )
+                {
+                  v9 = (Sexy::Image *)Sexy::IMAGE_PLANTSHADOW;
+                  v10 = Sexy::Scale((Sexy *)*(v7 - 3), (int)&Sexy::IMAGE_PLANTSHADOW);
+                  v11 = Sexy::ZenGarden_Backdrop_Offset_Position;
+                  v12 = Sexy::Scale((Sexy *)*(v7 - 2), (int)(v7 - 2));
+                  TodDrawImageCelScaled(a2, v9, v10 - v11, dword_5926F4 + v12, 0, 0, 1.7, 1.7);
+                }
+                if ( v16 == i )
+                  break;
+                v7 += 4;
+                v2 = *(_DWORD *)(v15 + 160);
+              }
+              goto LABEL_18;
+            case 8:
+              v16 = 8;
+              v6 = (char *)&gAquariumGridPlacement;
+              goto LABEL_13;
+          }
+          v6 = 0;
+          if ( v16 >= 1 )
+            goto LABEL_13;
+        }
+      }
+LABEL_18:
+      this = v13 + 24;
+      v13 = this;
+    }
+    while ( this != 660 );
+  }
+  return this;
+}
+
+
+3740. __ZN9ZenGarden24StinkyStartFallingAsleepEP8GridItem  (Address: 0x195380)
+伪c代码:
+int __fastcall ZenGarden::StinkyStartFallingAsleep(ZenGarden *this, GridItem *a2)
+{
+  Reanimation *v4; // r0
+  int result; // r0
+
+  v4 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 13));
+  Reanimation::PlayReanim(v4, ReanimTrackId_anim_in, 3, 20, 6.0);
+  result = *((_DWORD *)a2 + 3);
+  *((_DWORD *)this + 87) = result;
+  *((_DWORD *)a2 + 3) = 24;
+  return result;
+}
+
+
+3741. __ZN9ZenGarden25StinkyFinishFallingAsleepEP8GridItemi  (Address: 0x1953e0)
+伪c代码:
+void __fastcall ZenGarden::StinkyFinishFallingAsleep(ZenGarden *this, GridItem *a2, int a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  float32x2_t v5; // d8
+  float32x2_t v6; // d9
+  float *v8; // r8
+  int *v9; // r4
+  int TrackIndex; // r0
+  float v11; // r1
+  int *v12; // r8
+  int v13; // r11
+  float v14; // r1
+  int v15; // r0
+  unsigned int v16; // r1
+  int v17; // r5
+  float *v18; // r1
+  TodParticleSystem *v19; // r0
+  TodParticleSystem *v20; // r4
+  int v21; // r4
+  TodParticleSystem *v22; // [sp+Ch] [bp-ACh]
+  _BYTE v25[8]; // [sp+18h] [bp-A0h] BYREF
+  _BYTE v26[8]; // [sp+20h] [bp-98h] BYREF
+
+  v8 = (float *)LawnApp::ReanimationGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 13));
+  Reanimation::PlayReanim((Reanimation *)v8, ReanimTrackId_anim_out, 3, a3, 0.0);
+  v8[2] = 0.0;
+  v9 = LawnApp::AddReanimation(*((_DWORD *)this + 39), 0, 0, 0, 70, 1);
+  v9[4] = 0;
+  v9[2] = 1077936128;
+  TrackIndex = Reanimation::FindTrackIndex((Reanimation *)v8, (const char *)ReanimTrackId_shell);
+  v11 = v8[22];
+  v12 = (int *)(LODWORD(v11) + 96 * TrackIndex + 64);
+  v13 = Sexy::Scale((Sexy *)0x42080000, v11);
+  v15 = Sexy::Scale((Sexy *)0x421C0000, v14);
+  AttachReanim(v12, (int)v9, v13, v15);
+  *((_DWORD *)a2 + 3) = 23;
+  v22 = (TodParticleSystem *)LawnApp::ParticleTryToGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 14));
+  if ( v22 )
+    TodParticleSystem::ParticleSystemDie(v22);
+  v16 = 0;
+  *((_DWORD *)a2 + 14) = 0;
+  v17 = *((_DWORD *)this + 39);
+  if ( *((_DWORD *)this + 87) == 21 )
+    v16 = 1u;
+  v18 = &flt_195744[v16];
+  v5.f32[0] = *v18;
+  v6.i32[0] = Sexy::Inverse(*((Sexy **)a2 + 9), *(float *)&v18);
+  v4.i32[0] = -1039400960;
+  v3.i32[0] = Sexy::Inverse(*((Sexy **)a2 + 10), *((float *)a2 + 10));
+  v19 = LawnApp::AddTodParticle(v17, vadd_f32(v6, v5).i32[0], vadd_f32(v3, v4).i32[0], (int)&loc_61A80, 69);
+  if ( v19 )
+  {
+    v20 = v19;
+    TodParticleSystem::OverrideScale((int)v19, 0, 1.2);
+    *((_DWORD *)a2 + 14) = LawnApp::ParticleGetID(*((LawnApp **)this + 39), v20);
+  }
+  if ( !*(_DWORD *)(*(_DWORD *)(gLawnApp + 1936) + 1188) )
+  {
+    v21 = *(_DWORD *)(*((_DWORD *)this + 39) + 1828);
+    std::allocator<wchar_t>::allocator(v26);
+    std::wstring::basic_string(v25, "[", v26);
+    Board::DisplayAdvice(v21, (int)v25, 6, 58, 0);
+    std::wstring::~wstring(v25);
+    std::allocator<wchar_t>::~allocator(v26);
+  }
+}
+
+
+3742. __ZN9ZenGarden12StinkyWakeUpEP8GridItem  (Address: 0x195750)
+伪c代码:
+int __fastcall ZenGarden::StinkyWakeUp(ZenGarden *this, GridItem *a2)
+{
+  Reanimation *v4; // r6
+  int TrackInstanceByName; // r0
+  Reanimation *ReanimAttachment; // r0
+  TodParticleSystem *v7; // r0
+  int result; // r0
+
+  v4 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 13));
+  Reanimation::PlayReanim(v4, ReanimTrackId_anim_out, 3, 20, 6.0);
+  *((_DWORD *)a2 + 3) = 25;
+  TrackInstanceByName = Reanimation::GetTrackInstanceByName(v4, (const char *)ReanimTrackId_shell);
+  ReanimAttachment = (Reanimation *)FindReanimAttachment((int *)(TrackInstanceByName + 64));
+  Reanimation::ReanimationDie(ReanimAttachment);
+  *(_DWORD *)(*(_DWORD *)(gLawnApp + 1936) + 1188) = 1;
+  v7 = (TodParticleSystem *)LawnApp::ParticleTryToGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 14));
+  if ( v7 )
+    TodParticleSystem::ParticleSystemDie(v7);
+  result = 0;
+  *((_DWORD *)a2 + 14) = 0;
+  return result;
+}
+
+
+3743. __ZN9ZenGarden14StinkyPickGoalEP8GridItem  (Address: 0x19580c)
+伪c代码:
+int __fastcall ZenGarden::StinkyPickGoal(ZenGarden *this, GridItem *a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d3
+  float32x2_t v6; // d8
+  float32x2_t v7; // d9
+  float32x2_t v8; // d10
+  float32x2_t v9; // d12
+  __int64 v10; // r4
+  float32x2_t v11; // d0
+  float32x2_t v13; // d1
+  float32x2_t v14; // d1
+  float32x2_t v15; // d0
+  float v16; // s16
+  float32x2_t v17; // d0
+  __int32 v18; // r11
+  __int32 v19; // r0
+  float32x2_t v20; // d1
+  float32x2_t v21; // d0
+  float v22; // s26
+  int result; // r0
+  float v24; // r1
+  __int32 v25; // r11
+  __int32 v26; // r0
+  float32x2_t v27; // d0
+  float v28; // r1
+  float32x2_t v29; // d9
+  float32x2_t v30; // d0
+  float v31; // r1
+  __int32 v32; // r0
+  int v33; // r0
+  int v34; // r2
+  char *v35; // r2
+  int v36; // r1
+  int v37; // r1
+  int *v38; // r8
+  int v39; // r10
+  Plant *TopPlantAt; // r11
+  int v41; // r1
+  __int32 v42; // r0
+  int v43; // r1
+  float32x2_t v44; // d1
+  __int32 *v45; // r0
+  int v46; // r0
+  float v47; // s0
+  Reanimation *v48; // r0
+  Reanimation *v49; // r0
+  int v50; // [sp+Ch] [bp-2DCh]
+  _BYTE v51[8]; // [sp+10h] [bp-2D8h] BYREF
+  int v52; // [sp+18h] [bp-2D0h] BYREF
+  float v53[19]; // [sp+29Ch] [bp-4Ch] BYREF
+
+  v2.i32[0] = *((_DWORD *)a2 + 9);
+  v4.i32[0] = *((_DWORD *)a2 + 11);
+  v10 = (unsigned int)this;
+  v3.i32[0] = *((_DWORD *)a2 + 10);
+  v11 = vsub_f32(v2, v4);
+  v5.i32[0] = *((_DWORD *)a2 + 12);
+  v13 = vsub_f32(v3, v5);
+  v53[0] = 0.0;
+  v7.i32[0] = 0;
+  v8.i32[0] = 10.0;
+  v9.i32[0] = -20.0;
+  v14 = vmul_f32(v13, v13);
+  v15 = vadd_f32(vmul_f32(v11, v11), v14);
+  v16 = sqrtf(v15.f32[0]);
+LABEL_9:
+  v22 = v7.f32[0];
+  while ( 1 )
+  {
+    result = Board::IterateCoins(*(_DWORD *)(v10 + 160), (int)v53);
+    if ( !result )
+      break;
+    if ( !*(_BYTE *)(LODWORD(v53[0]) + 92) )
+    {
+      v7.i32[0] = *(_DWORD *)(LODWORD(v53[0]) + 84);
+      v7 = vcvt_f32_s32((int32x2_t)v7);
+      if ( *(float *)(LODWORD(v53[0]) + 52) == v7.f32[0] )
+      {
+        v25 = Sexy::Scale(*(Sexy **)(LODWORD(v53[0]) + 48), COERCE_FLOAT(*(_BYTE *)(LODWORD(v53[0]) + 92)));
+        v26 = Sexy::Scale(*(Sexy **)(LODWORD(v53[0]) + 52), v53[0]);
+        v15.i32[0] = *((_DWORD *)a2 + 9);
+        v4.i32[0] = v25;
+        v7.i32[0] = v26;
+        v14.i32[0] = *((_DWORD *)a2 + 10);
+        v27 = vsub_f32(v15, v4);
+        v28 = *(float *)(LODWORD(v53[0]) + 100);
+        v29 = vsub_f32(v14, vadd_f32(v7, v8));
+        v17 = vmul_f32(v27, v27);
+        v7 = vadd_f32(v17, vmul_f32(v29, v29));
+        v7.f32[0] = sqrtf(v7.f32[0]);
+        if ( LODWORD(v28) == 3 )
+        {
+          v17.i32[0] = -1029701632;
+        }
+        else
+        {
+          if ( LODWORD(v28) != 2 )
+            goto LABEL_4;
+          v17.i32[0] = -1038090240;
+        }
+        v7 = vadd_f32(v7, v17);
+LABEL_4:
+        v18 = Sexy::Scale(*(Sexy **)(LODWORD(v53[0]) + 48), v28);
+        v19 = Sexy::Scale(*(Sexy **)(LODWORD(v53[0]) + 52), v53[0]);
+        v14.i32[0] = *((_DWORD *)a2 + 11);
+        v5.i32[0] = v18;
+        v17.i32[0] = v19;
+        v4.i32[0] = *((_DWORD *)a2 + 12);
+        v20 = vsub_f32(v14, v5);
+        v21 = vsub_f32(v4, vadd_f32(v17, v8));
+        v14 = vmul_f32(v20, v20);
+        v15 = vadd_f32(v14, vmul_f32(v21, v21));
+        if ( sqrtf(v15.f32[0]) < 5.0 )
+        {
+          v15.i32[0] = TodAnimateCurve(3000, 6000, *(_DWORD *)(LODWORD(v53[0]) + 96), 0, NAN, 1);
+          v15 = vcvt_f32_s32((int32x2_t)v15);
+          v7 = vadd_f32(v15, vadd_f32(v7, v9));
+        }
+        if ( !HIDWORD(v10) || v7.f32[0] < v22 )
+        {
+          *((float *)&v10 + 1) = v53[0];
+          goto LABEL_9;
+        }
+      }
+    }
+  }
+  if ( HIDWORD(v10) )
+  {
+    v6.i32[0] = 0;
+    v15.i32[0] = Sexy::Scale(*(Sexy **)(HIDWORD(v10) + 48), v24);
+    v30 = vmax_f32(v6, v15);
+    *((_DWORD *)a2 + 11) = v30.i32[0];
+    v32 = Sexy::Scale(*(Sexy **)(HIDWORD(v10) + 52), v31);
+    v14.i32[0] = *((_DWORD *)a2 + 11);
+    v30.i32[0] = v32;
+    v8.i32[0] = vadd_f32(vmax_f32(v6, v30), v8).u32[0];
+    goto LABEL_38;
+  }
+  if ( v16 <= 10.0 )
+  {
+    v33 = *(_DWORD *)(v10 + 160);
+    v34 = *(_DWORD *)(v33 + 22164);
+    if ( v34 != 6 )
+    {
+      if ( v34 == 7 )
+      {
+        v37 = 32;
+        v35 = (char *)&gGreenhouseGridPlacement;
+      }
+      else
+      {
+        v36 = 0;
+        if ( v34 != 8 )
+          goto LABEL_34;
+        v37 = 8;
+        v35 = (char *)&gAquariumGridPlacement;
+      }
+      v50 = v37;
+      goto LABEL_26;
+    }
+    v50 = 8;
+    v35 = (char *)&gMushroomGridPlacement;
+LABEL_26:
+    HIDWORD(v10) = v35 + 8;
+    v38 = &v52;
+    v39 = 0;
+    while ( 1 )
+    {
+      TopPlantAt = Board::GetTopPlantAt(v33, *(_DWORD *)HIDWORD(v10), *(_DWORD *)(HIDWORD(v10) + 4), 5);
+      *(v38 - 2) = Sexy::Scale((Sexy *)(*(_DWORD *)(HIDWORD(v10) - 8) + 5), v41);
+      v42 = Sexy::Scale((Sexy *)(*(_DWORD *)(HIDWORD(v10) - 4) + 5), HIDWORD(v10) - 4);
+      *(v38 - 1) = v42;
+      v43 = 1;
+      if ( TopPlantAt )
+      {
+        v14.i32[0] = v42;
+        *v38 = 2000;
+        v8.i32[0] = *((_DWORD *)a2 + 10);
+        v44 = vsub_f32(vcvt_f32_s32((int32x2_t)v14), v8);
+        if ( v44.f32[0] < 0.0 )
+          v44 = vneg_f32(v44);
+        v8.i32[0] = 1157234688;
+        v14 = (float32x2_t)vcvt_s32_f32(vsub_f32(v8, v44));
+        v43 = v14.i32[0];
+      }
+      *v38 = v43;
+      v38 += 3;
+      if ( v50 == ++v39 )
+        break;
+      HIDWORD(v10) += 16;
+      v33 = *(_DWORD *)(v10 + 160);
+    }
+    v36 = v50;
+LABEL_34:
+    v45 = (__int32 *)TodPickFromWeightedGridArray((int)v51, v36);
+    v14.i32[0] = *v45;
+    v14.i32[0] = vcvt_f32_s32((int32x2_t)v14).u32[0];
+    if ( *v45 < 0 )
+      v14.i32[0] = 0;
+    *((_DWORD *)a2 + 11) = v14.i32[0];
+    v46 = v45[1];
+    v8.i32[0] = v46;
+    v8.i32[0] = vcvt_f32_s32((int32x2_t)v8).u32[0];
+    if ( v46 < 0 )
+      v8.i32[0] = 0;
+LABEL_38:
+    result = 100;
+    *((_DWORD *)a2 + 12) = v8.i32[0];
+    *((_DWORD *)a2 + 6) = 100;
+    v47 = *((float *)a2 + 9);
+    if ( v14.f32[0] < v47 )
+    {
+      result = *((_DWORD *)a2 + 3);
+      if ( result == 21 )
+      {
+        v48 = (Reanimation *)LawnApp::ReanimationGet(*(_DWORD *)(v10 + 156), *((_DWORD *)a2 + 13));
+        *((_DWORD *)a2 + 3) = 20;
+        Reanimation::PlayReanim(v48, ReanimTrackId_turn, 3, 10, 6.0);
+        goto LABEL_44;
+      }
+    }
+    if ( v14.f32[0] > v47 )
+    {
+      result = *((_DWORD *)a2 + 3);
+      if ( result == 19 )
+      {
+        v49 = (Reanimation *)LawnApp::ReanimationGet(*(_DWORD *)(v10 + 156), *((_DWORD *)a2 + 13));
+        *((_DWORD *)a2 + 3) = 22;
+        Reanimation::PlayReanim(v49, ReanimTrackId_turn, 3, 10, 6.0);
+LABEL_44:
+        result = 0;
+        *((_DWORD *)a2 + 57) = 0;
+      }
+    }
+  }
+  return result;
+}
+
+
+3744. __ZN9ZenGarden12StinkyUpdateEP8GridItem  (Address: 0x195c44)
+伪c代码:
+void __fastcall ZenGarden::StinkyUpdate(ZenGarden *this, GridItem *a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d3
+  float32x2_t v6; // d8
+  float32x2_t v7; // d9
+  float32x2_t v8; // d10
+  float32x2_t v9; // d11
+  float32x2_t v10; // d12
+  float32x2_t v11; // d13
+  int *v14; // r6
+  time_t v15; // r0
+  int v16; // r1
+  time_t v17; // r2
+  bool v18; // cc
+  time_t v19; // r10
+  int v20; // r11
+  int v21; // r8
+  bool v22; // zf
+  int v23; // r2
+  int TrackInstanceByName; // r0
+  Reanimation *ReanimAttachment; // r0
+  int v26; // r2
+  int v27; // r0
+  __int32 v28; // r11
+  __int32 v29; // r0
+  float32x2_t v30; // d1
+  float32x2_t v31; // d0
+  int v32; // r0
+  bool v33; // zf
+  int v34; // r0
+  int v35; // r0
+  Reanimation *v36; // r0
+  Reanimation *v37; // r0
+  float32x2_t v38; // d8
+  float32x2_t v39; // d9
+  float v40; // r8
+  int v41; // r2
+  __int32 v42; // r3
+  float32x2_t v43; // d0
+  int v44; // r0
+  int v45; // s22
+  float v46; // r1
+  int v47; // r0
+  float32x2_t v48; // d10
+  Sexy *v49; // r0
+  float v50; // s26
+  float v51; // s0
+  float v52; // s2
+  bool v53; // zf
+  int v54; // r8
+  time_t v55; // r0
+  int v56; // r2
+  float v57; // r1
+  float v58; // r1
+  Coin *v59[19]; // [sp+8h] [bp-4Ch] BYREF
+
+  v14 = (int *)LawnApp::ReanimationGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 13));
+  v15 = time(0);
+  v16 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+  v17 = *(_DWORD *)(v16 + 1196);
+  v18 = v17 <= v15;
+  if ( v17 <= v15 )
+    v18 = *(_DWORD *)(v16 + 964) <= v15;
+  if ( !v18 )
+  {
+    *(_DWORD *)(v16 + 964) = 2;
+    *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 1196) = 0;
+  }
+  v19 = time(0) - *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 1196);
+  v20 = LawnApp::ReanimationGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 13));
+  if ( v19 < 3600 )
+  {
+    v21 = *((_DWORD *)a2 + 3);
+    v22 = v21 == 19;
+    if ( v21 != 19 )
+      v22 = v21 == 21;
+    if ( v22 )
+    {
+      v23 = *((_DWORD *)a2 + 57);
+      if ( v23 == 12 )
+      {
+        v23 = 11;
+        *((_DWORD *)a2 + 57) = 11;
+      }
+      if ( v23 >= 1 )
+      {
+        memcpy((char *)a2 + 96, (char *)a2 + 84, 12 * v23);
+        v23 = *((_DWORD *)a2 + 57);
+      }
+      *((_DWORD *)a2 + 21) = *((_DWORD *)a2 + 9);
+      *((_DWORD *)a2 + 22) = *((_DWORD *)a2 + 10);
+      *((_DWORD *)a2 + 23) = *(_DWORD *)(v20 + 4);
+      *((_DWORD *)a2 + 57) = v23 + 1;
+    }
+    else
+    {
+      *((_DWORD *)a2 + 57) = 0;
+    }
+  }
+  else
+  {
+    *((_DWORD *)a2 + 57) = 0;
+    v21 = *((_DWORD *)a2 + 3);
+  }
+  switch ( v21 )
+  {
+    case 23:
+      TrackInstanceByName = Reanimation::GetTrackInstanceByName((Reanimation *)v14, "shell");
+      ReanimAttachment = (Reanimation *)FindReanimAttachment((int *)(TrackInstanceByName + 64));
+      if ( ReanimAttachment )
+      {
+        if ( *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 40) + 652) + 12) + 60) == 13 )
+          v26 = -1;
+        else
+          v26 = 0;
+        Reanimation::AssignRenderGroupToPrefix(ReanimAttachment, "z", v26);
+      }
+      if ( time(0) - *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 1196) < 3600
+        || time(0) - *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 964) <= 180 )
+      {
+        ZenGarden::StinkyWakeUp(this, a2);
+      }
+      break;
+    case 25:
+      if ( v14[23] >= 1 )
+      {
+        *((_DWORD *)a2 + 3) = 19;
+        Reanimation::PlayReanim((Reanimation *)v14, ReanimTrackId_anim_crawl, 0, 10, 6.0);
+        ZenGarden::StinkyPickGoal(this, a2);
+      }
+      break;
+    case 24:
+      if ( v14[23] >= 1 )
+        ZenGarden::StinkyFinishFallingAsleep(this, a2, 20);
+      return;
+    default:
+      if ( time(0) - *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 1196) >= 3600
+        && time(0) - *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 964) >= 181 )
+      {
+        if ( *((float *)a2 + 10) >= 210.0 )
+        {
+          v35 = *((_DWORD *)a2 + 3);
+          if ( v35 == 21 )
+          {
+            v37 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 13));
+            *((_DWORD *)a2 + 3) = 20;
+            Reanimation::PlayReanim(v37, ReanimTrackId_turn, 3, 10, 6.0);
+            *((_DWORD *)a2 + 57) = 0;
+            *((_DWORD *)a2 + 11) = *((_DWORD *)a2 + 9);
+            *((_DWORD *)a2 + 12) = *((_DWORD *)a2 + 10);
+            return;
+          }
+          if ( v35 == 19 )
+          {
+            v36 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 13));
+            Reanimation::PlayReanim(v36, ReanimTrackId_anim_in, 3, 20, 6.0);
+            *((_DWORD *)this + 87) = *((_DWORD *)a2 + 3);
+            *((_DWORD *)a2 + 3) = 24;
+            return;
+          }
+        }
+        else if ( *((float *)a2 + 12) != 210.0 )
+        {
+          *((_DWORD *)a2 + 12) = 1130102784;
+        }
+      }
+      v27 = *((_DWORD *)a2 + 6);
+      if ( v27 >= 1 )
+        *((_DWORD *)a2 + 6) = v27 - 1;
+      v59[0] = 0;
+      if ( Board::IterateCoins(*((_DWORD *)this + 40), (int)v59) )
+      {
+        v6.i32[0] = 10.0;
+        do
+        {
+          if ( !*((_BYTE *)v59[0] + 92) )
+          {
+            v28 = Sexy::Scale(*((Sexy **)v59[0] + 12), COERCE_FLOAT(*((_BYTE *)v59[0] + 92)));
+            v29 = Sexy::Scale(*((Sexy **)v59[0] + 13), *(float *)v59);
+            v3.i32[0] = *((_DWORD *)a2 + 9);
+            v5.i32[0] = v28;
+            v2.i32[0] = v29;
+            v4.i32[0] = *((_DWORD *)a2 + 10);
+            v30 = vsub_f32(v3, v5);
+            v31 = vsub_f32(v4, vadd_f32(v2, v6));
+            v3 = vmul_f32(v30, v30);
+            v2 = vadd_f32(v3, vmul_f32(v31, v31));
+            if ( sqrtf(v2.f32[0]) < 20.0 )
+            {
+              Coin::PlayCollectSound((_DWORD *)v59[0]);
+              Coin::Collect(v59[0]);
+            }
+          }
+        }
+        while ( Board::IterateCoins(*((_DWORD *)this + 40), (int)v59) );
+      }
+      v32 = *((_DWORD *)a2 + 3);
+      v33 = v32 == 19;
+      if ( v32 != 19 )
+        v33 = v32 == 21;
+      if ( v33 )
+      {
+        v34 = *(_DWORD *)(*((_DWORD *)this + 40) + 652);
+        if ( v34
+          && *(_DWORD *)(*(_DWORD *)(v34 + 12) + 60) == 13
+          && time(0) - *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 1196) >= 3600 )
+        {
+          if ( !Reanimation::IsAnimPlaying((Reanimation *)v14, (const char *)ReanimTrackId_anim_idle) )
+            Reanimation::PlayReanim((Reanimation *)v14, ReanimTrackId_anim_idle, 0, 10, 6.0);
+        }
+        else if ( !Reanimation::IsAnimPlaying((Reanimation *)v14, (const char *)ReanimTrackId_anim_crawl) )
+        {
+          Reanimation::PlayReanim((Reanimation *)v14, ReanimTrackId_anim_crawl, 0, 10, 6.0);
+        }
+      }
+      v6.i32[0] = *((_DWORD *)a2 + 9);
+      v10.i32[0] = 0.5;
+      v8.i32[0] = *((_DWORD *)a2 + 11);
+      v7.i32[0] = *((_DWORD *)a2 + 10);
+      v38 = vsub_f32(v6, v8);
+      v9.i32[0] = *((_DWORD *)a2 + 12);
+      v39 = vsub_f32(v7, v9);
+      v40 = COERCE_FLOAT(LawnApp::GetAdaptiveFrames(*((LawnApp **)this + 39), 1.0));
+      v11.i32[0] = Reanimation::GetTrackVelocity((__int32)v14, "_ground", v41, v42);
+      v2.i32[0] = 15.0;
+      v43 = vmul_f32(v11, v2);
+      v11.f32[0] = v43.f32[0] / COERCE_FLOAT(LawnApp::GetAdaptiveFrames(*((LawnApp **)this + 39), 1.0));
+      if ( v19 >= 3600 )
+      {
+        v8.f32[0] = 0.5 / v40;
+        v44 = *(_DWORD *)(*((_DWORD *)this + 40) + 652);
+        if ( v44 && *(_DWORD *)(*(_DWORD *)(v44 + 12) + 60) == 13 )
+        {
+          v11.i32[0] = 0;
+          v8.i32[0] = 0;
+        }
+      }
+      else
+      {
+        v8.i32[0] = 1.0;
+        v11 = vmax_f32(v10, v11);
+      }
+      v45 = vabs_f32(v39).u32[0];
+      v43.i32[0] = TodAnimateCurveFloatTime(1101004800, 1084227584, v45, 1065353216, 1045220557, 1);
+      v47 = *((_DWORD *)a2 + 3);
+      v48 = vmul_f32(v43, v8);
+      if ( v47 == 21 )
+      {
+        v10.i32[0] = *((_DWORD *)a2 + 9);
+        v43.i32[0] = Sexy::InvertAndScaleX((Sexy *)v11.i32[0], v46);
+        v43 = vadd_f32(v10, v43);
+        *((_DWORD *)a2 + 9) = v43.i32[0];
+        v52 = *((float *)a2 + 11);
+        if ( v43.f32[0] > v52 )
+          *((float *)a2 + 9) = v52;
+      }
+      else
+      {
+        if ( v47 != 19 )
+          goto LABEL_72;
+        v49 = (Sexy *)v11.i32[0];
+        v11.i32[0] = *((_DWORD *)a2 + 9);
+        v43.i32[0] = Sexy::InvertAndScaleX(v49, v46);
+        v50 = vsub_f32(v11, v43).f32[0];
+        *((float *)a2 + 9) = v50;
+        v51 = *((float *)a2 + 11);
+        if ( v50 < v51 )
+          *((float *)a2 + 9) = v51;
+      }
+      v47 = *((_DWORD *)a2 + 3);
+LABEL_72:
+      v53 = v47 == 19;
+      if ( v47 != 19 )
+        v53 = v47 == 21;
+      if ( v53 )
+      {
+        if ( *(float *)&v45 >= v48.f32[0] )
+        {
+          v43.i32[0] = *((_DWORD *)a2 + 10);
+          if ( v39.f32[0] <= 0.0 )
+            v43 = vadd_f32(v43, v48);
+          else
+            v43 = vsub_f32(v43, v48);
+          *((_DWORD *)a2 + 10) = v43.i32[0];
+        }
+        else
+        {
+          *((_DWORD *)a2 + 10) = *((_DWORD *)a2 + 12);
+        }
+        v3 = vabs_f32(v38);
+        if ( v3.f32[0] < 5.0 || !*((_DWORD *)a2 + 6) )
+          ZenGarden::StinkyPickGoal(this, a2);
+        v47 = *((_DWORD *)a2 + 3);
+      }
+      if ( v47 == 22 )
+      {
+        if ( v14[23] < 1 )
+        {
+LABEL_93:
+          v54 = LawnApp::ReanimationGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 13));
+          v55 = time(0);
+          v56 = *((_DWORD *)a2 + 3);
+          if ( v55 - *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 1196) >= 3600 )
+          {
+            switch ( v56 )
+            {
+              case 19:
+              case 20:
+              case 21:
+              case 22:
+                *(_DWORD *)(v54 + 8) = 1086324736;
+                break;
+              default:
+                break;
+            }
+          }
+          else
+          {
+            switch ( v56 )
+            {
+              case 19:
+              case 20:
+              case 21:
+              case 22:
+                *(_DWORD *)(v54 + 8) = 1094713344;
+                break;
+              default:
+                break;
+            }
+          }
+          if ( (unsigned int)(*((_DWORD *)a2 + 3) - 20) > 1 )
+          {
+            Reanimation::OverrideScale((int)v14, 1.0, 1.0);
+            v57 = *((float *)a2 + 9);
+          }
+          else
+          {
+            Reanimation::OverrideScale((int)v14, -1.0, 1.0);
+            v43.i32[0] = 1116340224;
+            v3.i32[0] = *((_DWORD *)a2 + 9);
+            v43 = vadd_f32(v3, v43);
+            v57 = v43.f32[0];
+          }
+          Reanimation::SetPosition((int)v14, v57, *((float *)a2 + 10));
+          v43.i32[0] = -20.0;
+          v3.i32[0] = Sexy::Inverse(*((Sexy **)a2 + 10), v58);
+          *((_DWORD *)a2 + 7) = Board::MakeRenderOrder(302000, 0, vcvt_s32_f32(vadd_f32(v3, v43)).i32[0]);
+          return;
+        }
+        *((_DWORD *)a2 + 3) = 21;
+        Reanimation::PlayReanim((Reanimation *)v14, ReanimTrackId_anim_crawl, 0, 10, 6.0);
+        v3.i32[0] = *((_DWORD *)a2 + 9);
+        v43.f32[0] = Sexy::ZenGarden_StinkyTurning_Offset_X;
+        v43 = vsub_f32(v3, vcvt_f32_s32((int32x2_t)v43));
+      }
+      else
+      {
+        if ( v47 != 20 || v14[23] < 1 )
+          goto LABEL_93;
+        *((_DWORD *)a2 + 3) = 19;
+        Reanimation::PlayReanim((Reanimation *)v14, ReanimTrackId_anim_crawl, 0, 10, 6.0);
+        v3.i32[0] = *((_DWORD *)a2 + 9);
+        v43.f32[0] = Sexy::ZenGarden_StinkyTurning_Offset_X;
+        v43 = vadd_f32(v3, vcvt_f32_s32((int32x2_t)v43));
+      }
+      *((_DWORD *)a2 + 9) = v43.i32[0];
+      goto LABEL_93;
+  }
+}
+
+
+3745. __ZN9ZenGarden21FindOpenZenGardenSpotERiS0_  (Address: 0x196530)
+伪c代码:
+int __fastcall ZenGarden::FindOpenZenGardenSpot(ZenGarden *this, int *a2, int *a3)
+{
+  int v3; // r3
+  int v5; // r0
+  int v6; // r1
+  int i; // r5
+  bool v8; // cc
+  int v9; // r6
+  int v10; // r9
+  _DWORD *v11; // r8
+  int v12; // r6
+  _DWORD *v13; // r10
+  int v14; // r6
+  _DWORD *v15; // r6
+  int *v16; // r0
+  int result; // r0
+  _DWORD v19[102]; // [sp+8h] [bp-198h] BYREF
+
+  v3 = 0;
+  v5 = *((_DWORD *)this + 39);
+  v6 = 0;
+  for ( i = 0; ; i = 0 )
+  {
+    do
+    {
+      if ( *(_DWORD *)(v5 + 1972) == -1 )
+        goto LABEL_8;
+      v8 = v3 < 2;
+      if ( v3 >= 2 )
+        v8 = i < 1;
+      if ( !v8 && i != 3 )
+      {
+LABEL_8:
+        v9 = *(_DWORD *)(v5 + 1936);
+        v10 = -1;
+        v11 = (_DWORD *)(v9 + 1276);
+        v12 = *(_DWORD *)(v9 + 1260);
+        while ( 1 )
+        {
+          ++v10;
+          v13 = v11;
+          if ( v12 <= v10 )
+            break;
+          v11 += 17;
+          if ( !*(v13 - 2) && v3 == *(v13 - 1) && i == *v13 )
+            goto LABEL_14;
+        }
+        v14 = 3 * v6++;
+        v19[v14] = v3;
+        v15 = &v19[v14];
+        v15[1] = i;
+        v15[2] = 1;
+      }
+LABEL_14:
+      ++i;
+    }
+    while ( i != 4 );
+    if ( ++v3 == 8 )
+      break;
+  }
+  v16 = (int *)TodPickFromWeightedGridArray((int)v19, v6);
+  *a2 = *v16;
+  result = v16[1];
+  *a3 = result;
+  return result;
+}
+
+
+3746. __ZN9ZenGarden9AddStinkyEv  (Address: 0x19663c)
+伪c代码:
+int __fastcall ZenGarden::AddStinky(int this)
+{
+  int32x2_t v1; // d0
+  float32x2_t v2; // d1
+  int v3; // r1
+  int *v4; // r4
+  int v5; // r5
+  int v6; // s16
+  float v7; // s2
+  int v8; // r5
+  Sexy *v9; // s4
+  int32x2_t v10; // d0
+  float32x2_t v11; // d0
+  float v12; // s0
+  int *v13; // r6
+  int v14; // s2
+
+  v3 = *(_DWORD *)(*(_DWORD *)(this + 156) + 1936);
+  if ( *(_DWORD *)(v3 + 964) )
+  {
+    v4 = (int *)this;
+    this = *(_DWORD *)(this + 164);
+    if ( !this )
+    {
+      if ( !*(_DWORD *)(v3 + 1248) )
+      {
+        *(_DWORD *)(v3 + 1248) = 1;
+        v5 = *(_DWORD *)(v4[39] + 1936);
+        *(_DWORD *)(v5 + 964) = time(0);
+      }
+      v6 = 0;
+      v7 = 0.0;
+      v8 = TodLib::DataArray<GridItem>::DataArrayAlloc((int *)(v4[40] + 300));
+      v9 = 0;
+      *(_DWORD *)(v8 + 8) = 10;
+      v1.i32[0] = *(_DWORD *)(*(_DWORD *)(v4[39] + 1936) + 1200);
+      v10 = (int32x2_t)vcvt_f32_s32(v1);
+      if ( *(float *)v10.i32 > 0.0 )
+        v7 = *(float *)v10.i32;
+      *(float *)(v8 + 36) = v7;
+      v10.i32[0] = *(_DWORD *)(*(_DWORD *)(v4[39] + 1936) + 1204);
+      v11 = vcvt_f32_s32(v10);
+      if ( v11.f32[0] > 0.0 )
+        v9 = (Sexy *)v11.i32[0];
+      v12 = 0.0;
+      *(_DWORD *)(v8 + 40) = v9;
+      if ( v7 > 0.0 )
+        v12 = v7;
+      *(float *)(v8 + 44) = v12;
+      *(_DWORD *)(v8 + 48) = v9;
+      v13 = LawnApp::AddReanimation(v4[39], (Sexy *)LODWORD(v7), v9, 0, 111, 1);
+      Reanimation::OverrideScale((int)v13, 1.0, 1.0);
+      *(_DWORD *)(v8 + 52) = LawnApp::ReanimationGetID((LawnApp *)v4[39], (Reanimation *)v13);
+      if ( !*(_DWORD *)(*(_DWORD *)(v4[39] + 1936) + 1200) )
+      {
+        ZenGarden::StinkyPickGoal((ZenGarden *)v4, (GridItem *)v8);
+        v14 = 0;
+        if ( *(float *)(v8 + 44) > 0.0 )
+          v14 = *(_DWORD *)(v8 + 44);
+        *(_DWORD *)(v8 + 36) = v14;
+        if ( *(float *)(v8 + 48) > 0.0 )
+          v6 = *(_DWORD *)(v8 + 48);
+        *(_DWORD *)(v8 + 40) = v6;
+      }
+      if ( time(0) - *(_DWORD *)(*(_DWORD *)(v4[39] + 1936) + 1196) >= 3600
+        && time(0) - *(_DWORD *)(*(_DWORD *)(v4[39] + 1936) + 964) > 180 )
+      {
+        *(_DWORD *)(v8 + 40) = 1129447424;
+        ZenGarden::StinkyFinishFallingAsleep((ZenGarden *)v4, (GridItem *)v8, 0);
+      }
+      else
+      {
+        Reanimation::PlayReanim((Reanimation *)v13, ReanimTrackId_anim_crawl, 0, 0, 6.0);
+        *(_DWORD *)(v8 + 12) = 19;
+      }
+      v11.i32[0] = -20.0;
+      v2.i32[0] = *(_DWORD *)(v8 + 40);
+      *(_DWORD *)(v8 + 28) = Board::MakeRenderOrder((int)&loc_49BB0, 0, vcvt_s32_f32(vadd_f32(v2, v11)).i32[0]);
+      return Reanimation::SetPosition((int)v13, *(float *)(v8 + 36), *(float *)(v8 + 40));
+    }
+  }
+  return this;
+}
+
+
+3747. __ZN9ZenGarden24MouseDownWithFeedingToolEii10CursorType  (Address: 0x196894)
+伪c代码:
+void __fastcall ZenGarden::MouseDownWithFeedingTool(int a1, Sexy *a2, Sexy *a3, int a4)
+{
+  float32x2_t v4; // d0
+  float32x2_t v5; // d1
+  float32x2_t v6; // d2
+  float32x2_t v7; // d3
+  bool v8; // zf
+  Board *v9; // r0
+  _DWORD *v10; // r6
+  int v11; // r8
+  int v12; // r10
+  float v13; // r1
+  int v14; // r8
+  int v15; // r2
+  int v16; // r0
+  int v17; // r5
+  _DWORD *v18; // r0
+  _DWORD *v19; // r4
+  int32x2_t v20; // d0
+  int32x2_t v21; // d0
+  int32x2_t v22; // d1
+  Sexy *v23; // r1
+  Sexy *v24; // r2
+  int *v25; // r8
+  int v26; // r0
+  int v27; // r1
+  int v28; // r0
+  int *v29; // r8
+  int *v30; // r1
+  int *v31; // r1
+  int *v32; // r0
+  const char *v33; // [sp+4h] [bp-C4h]
+  int v36; // [sp+10h] [bp-B8h]
+  _DWORD *v37; // [sp+14h] [bp-B4h]
+  int v39; // [sp+1Ch] [bp-ACh]
+  int v41; // [sp+24h] [bp-A4h] BYREF
+  _DWORD *v42; // [sp+28h] [bp-A0h] BYREF
+  int v43; // [sp+2Ch] [bp-9Ch]
+  char v44[4]; // [sp+30h] [bp-98h] BYREF
+  int v45; // [sp+34h] [bp-94h] BYREF
+
+  Board::ToolHitTest(*(_DWORD *)(*(_DWORD *)(a1 + 156) + 1828), a2, a3, &v42);
+  v36 = v43;
+  v37 = 0;
+  if ( v43 == 1 )
+    v37 = v42;
+  if ( a4 != 9 || (v39 = 1, !*(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 156) + 1936) + 936)) )
+    v39 = 0;
+  if ( v37 && v37[82] != -1 )
+    goto LABEL_12;
+  v8 = v39 == 1;
+  if ( v39 != 1 )
+    v8 = a4 == 13;
+  if ( v8 )
+  {
+LABEL_12:
+    v41 = 0;
+    while ( Board::IteratePlants(*(_DWORD *)(a1 + 160), (int)&v41) )
+    {
+      v10 = (_DWORD *)v41;
+      if ( *(_BYTE *)(v41 + 337) && *(_DWORD *)(v41 + 328) != -1 )
+        goto LABEL_17;
+    }
+    v10 = v37;
+LABEL_17:
+    if ( a4 == 13 )
+    {
+      v45 = 0;
+      while ( Board::IterateGridItems(*(_DWORD *)(a1 + 160), (int)&v45) )
+      {
+        v11 = v45;
+        if ( *(_DWORD *)(v45 + 8) == 10 )
+        {
+          if ( v45 && v36 == 21 )
+          {
+            *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 156) + 1936) + 964) = time(0);
+            (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)(a1 + 156) + 216))(
+              *(_DWORD *)(a1 + 156),
+              Sexy::SOUND_TAP);
+            Board::ClearAdvice(*(_DWORD *)(a1 + 160), 58);
+            *(_DWORD *)(*(_DWORD *)(gLawnApp + 1936) + 1188) = 1;
+            v12 = *(_DWORD *)(a1 + 156);
+            v4.i32[0] = 30.0;
+            v6.i32[0] = 1109393408;
+            v5.i32[0] = Sexy::Inverse(*(Sexy **)(v11 + 36), COERCE_FLOAT(1));
+            v7.i32[0] = Sexy::Inverse(*(Sexy **)(v11 + 40), v13);
+            v5 = vadd_f32(v5, v6);
+            v4 = vadd_f32(v7, v4);
+            LawnApp::AddTodParticle(v12, v5.i32[0], v4.i32[0], *(_DWORD *)(v11 + 28) + 1, 70);
+            v14 = *(_DWORD *)(*(_DWORD *)(a1 + 156) + 1936);
+            *(_DWORD *)(v14 + 1196) = time(0);
+            --*(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 156) + 1936) + 972);
+            LawnApp::PlayFoley(*(_DWORD *)(a1 + 156), 82);
+            (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)(a1 + 156) + 216))(
+              *(_DWORD *)(a1 + 156),
+              Sexy::SOUND_MINDCONTROLLED);
+            v15 = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 156) + 1936) + 972) - 1000;
+            if ( v15 < 0 )
+              v15 = 0;
+            Sexy::StrFormat((Sexy *)v44, "%d", v15);
+            v16 = std::string::c_str((std::string *)v44);
+            Sexy::LogEvent((Sexy *)0x69A, 14, v16, 0, 0, v33);
+            std::string::~string((std::string *)v44);
+          }
+          break;
+        }
+      }
+      if ( v10 )
+      {
+        --*(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 156) + 1936) + 972);
+        v17 = *(_DWORD *)(*(_DWORD *)(a1 + 156) + 1936) + 68 * v10[82];
+        *(_DWORD *)(v17 + 1316) = time(0);
+        v10[25] = 200;
+        v4.i32[0] = v10[2];
+        v5.i32[0] = v10[3];
+        v6.i32[0] = 1109393408;
+        v4 = vadd_f32(vcvt_f32_s32((int32x2_t)v4), v6);
+        v5 = vadd_f32(vcvt_f32_s32((int32x2_t)v5), v6);
+        LawnApp::AddTodParticle(*(_DWORD *)(a1 + 156), v4.i32[0], v5.i32[0], v10[8] + 1, 70);
+        LawnApp::PlayFoley(*(_DWORD *)(a1 + 156), 82);
+        goto LABEL_30;
+      }
+    }
+    else if ( v10 )
+    {
+      goto LABEL_30;
+    }
+    if ( !v39 )
+    {
+LABEL_41:
+      v9 = *(Board **)(a1 + 160);
+      goto LABEL_42;
+    }
+LABEL_30:
+    v18 = (_DWORD *)TodLib::DataArray<GridItem>::DataArrayAlloc((int *)(*(_DWORD *)(a1 + 160) + 300));
+    v19 = v18;
+    v18[2] = 9;
+    if ( v10 )
+    {
+      v18[4] = v10[13];
+      v18[5] = v10[7];
+      v4.i32[0] = v10[2] + 40;
+      v20 = (int32x2_t)vcvt_f32_s32((int32x2_t)v4);
+      v18[9] = v20.i32[0];
+      v20.i32[0] = v10[3] + 40;
+      v4 = vcvt_f32_s32(v20);
+      v18[10] = v4.i32[0];
+    }
+    v18[7] = 400000;
+    if ( v39 )
+    {
+      v4.i32[0] = (__int32)a2 - 14;
+      v5.i32[0] = (__int32)a3 - 14;
+      v21 = (int32x2_t)vcvt_f32_s32((int32x2_t)v4);
+      v22 = (int32x2_t)vcvt_f32_s32((int32x2_t)v5);
+      v23 = (Sexy *)v21.i32[0];
+      v21.i32[0] = (__int32)a2;
+      v24 = (Sexy *)v22.i32[0];
+      v22.i32[0] = (__int32)a3;
+      v18[9] = vcvt_f32_s32(v21).u32[0];
+      v18[10] = vcvt_f32_s32(v22).u32[0];
+      v25 = LawnApp::AddReanimation(*(_DWORD *)(a1 + 156), v23, v24, 0, 105, 0);
+      Reanimation::PlayReanim((Reanimation *)v25, ReanimTrackId_anim_water_area, 3, 0, 8.0);
+      v19[13] = LawnApp::ReanimationGetID(*(LawnApp **)(a1 + 156), (Reanimation *)v25);
+      v19[3] = 18;
+      v26 = *(_DWORD *)(a1 + 156);
+      v27 = 76;
+    }
+    else
+    {
+      switch ( a4 )
+      {
+        case 9:
+          v28 = *(_DWORD *)(a1 + 156);
+          if ( *(_DWORD *)(*(_DWORD *)(v28 + 1936) + 936) )
+            goto LABEL_41;
+          v5.i32[0] = v10[3] - 36;
+          v4.i32[0] = v10[2] + 37;
+          v29 = LawnApp::AddReanimation(
+                  v28,
+                  (Sexy *)vcvt_f32_s32((int32x2_t)v4).i32[0],
+                  (Sexy *)vcvt_f32_s32((int32x2_t)v5).i32[0],
+                  0,
+                  105,
+                  1);
+          Reanimation::PlayReanim((Reanimation *)v29, ReanimTrackId_anim_water, 3, 0, 0.0);
+          v19[13] = LawnApp::ReanimationGetID(*(LawnApp **)(a1 + 156), (Reanimation *)v29);
+          v19[3] = 14;
+          v26 = *(_DWORD *)(a1 + 156);
+          v27 = 76;
+          break;
+        case 10:
+          v5.i32[0] = v10[3] - 50;
+          v4.i32[0] = v10[2] + 15;
+          v30 = LawnApp::AddReanimation(
+                  *(_DWORD *)(a1 + 156),
+                  (Sexy *)vcvt_f32_s32((int32x2_t)v4).i32[0],
+                  (Sexy *)vcvt_f32_s32((int32x2_t)v5).i32[0],
+                  0,
+                  108,
+                  1);
+          v30[4] = 3;
+          v19[13] = LawnApp::ReanimationGetID(*(LawnApp **)(a1 + 156), (Reanimation *)v30);
+          v19[3] = 15;
+          LawnApp::PlayFoley(*(_DWORD *)(a1 + 156), 80);
+          --*(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 156) + 1936) + 940);
+          goto LABEL_41;
+        case 11:
+          v5.i32[0] = v10[3] - 50;
+          v4.i32[0] = v10[2] + 59;
+          v31 = LawnApp::AddReanimation(
+                  *(_DWORD *)(a1 + 156),
+                  (Sexy *)vcvt_f32_s32((int32x2_t)v4).i32[0],
+                  (Sexy *)vcvt_f32_s32((int32x2_t)v5).i32[0],
+                  0,
+                  106,
+                  1);
+          v31[4] = 3;
+          v19[13] = LawnApp::ReanimationGetID(*(LawnApp **)(a1 + 156), (Reanimation *)v31);
+          v19[3] = 16;
+          LawnApp::PlayFoley(*(_DWORD *)(a1 + 156), 83);
+          --*(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 156) + 1936) + 944);
+          goto LABEL_41;
+        case 12:
+          v5.i32[0] = v10[3] - 16;
+          v4.i32[0] = v10[2] + 25;
+          v32 = LawnApp::AddReanimation(
+                  *(_DWORD *)(a1 + 156),
+                  (Sexy *)vcvt_f32_s32((int32x2_t)v4).i32[0],
+                  (Sexy *)vcvt_f32_s32((int32x2_t)v5).i32[0],
+                  0,
+                  107,
+                  1);
+          v32[2] = 1101004800;
+          v32[4] = 0;
+          v19[13] = LawnApp::ReanimationGetID(*(LawnApp **)(a1 + 156), (Reanimation *)v32);
+          v19[3] = 17;
+          v27 = 98;
+          v26 = *(_DWORD *)(a1 + 156);
+          break;
+        default:
+          goto LABEL_41;
+      }
+    }
+    LawnApp::PlayFoley(v26, v27);
+    goto LABEL_41;
+  }
+  v9 = *(Board **)(a1 + 160);
+LABEL_42:
+  Board::ClearCursor(v9, 0);
+}
+
+
+3748. __ZN9ZenGarden16PlantFulfillNeedEP5Plant  (Address: 0x197130)
+伪c代码:
+int __fastcall ZenGarden::PlantFulfillNeed(ZenGarden *this, Plant *a2)
+{
+  _DWORD *v4; // r6
+  int v5; // r0
+  int result; // r0
+
+  v4 = (_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * *((_DWORD *)a2 + 82));
+  v4[327] = time(0);
+  v4[326] = 0;
+  v4[324] = 0;
+  v4[332] = 0;
+  v5 = v4[330] + 1;
+  if ( v5 <= 1 )
+    v5 = 1;
+  v4[330] = v5;
+  LawnApp::PlayFoley(*((_DWORD *)this + 39), 70);
+  LawnApp::PlayFoley(*((_DWORD *)this + 39), 4);
+  Board::AddCoin(*((_DWORD *)this + 40), *((_DWORD *)a2 + 2) + 40, *((_DWORD *)a2 + 3), 2, 3);
+  if ( Plant::IsNocturnal(*((_DWORD *)a2 + 12)) || (result = Plant::IsAquatic(*((_DWORD *)a2 + 12))) != 0 )
+  {
+    Board::AddCoin(*((_DWORD *)this + 40), *((_DWORD *)a2 + 2) + 10, *((_DWORD *)a2 + 3), 2, 3);
+    return Board::AddCoin(*((_DWORD *)this + 40), *((_DWORD *)a2 + 2) + 70, *((_DWORD *)a2 + 3), 2, 3);
+  }
+  return result;
+}
+
+
+3749. __ZN9ZenGarden17RefreshPlantNeedsEP11PottedPlant  (Address: 0x197228)
+伪c代码:
+int __fastcall ZenGarden::RefreshPlantNeeds(int a1, int a2)
+{
+  int result; // r0
+  tm v4; // [sp+0h] [bp-68h] BYREF
+  tm v5; // [sp+30h] [bp-38h] BYREF
+  time_t v6; // [sp+5Ch] [bp-Ch] BYREF
+
+  result = *(_DWORD *)(a2 + 28);
+  if ( result == 3 )
+  {
+    result = time(0);
+    v6 = result;
+    if ( result - *(_DWORD *)(a2 + 20) >= 3600 )
+    {
+      result -= *(_DWORD *)(a2 + 44);
+      if ( result >= 86400 )
+      {
+        localtime_r(&v6, &v5);
+        localtime_r((const time_t *)(a2 + 20), &v4);
+        if ( v5.tm_year > v4.tm_year || (result = v4.tm_yday, v5.tm_yday > v4.tm_yday) )
+        {
+          if ( Plant::IsAquatic(*(_DWORD *)a2) )
+          {
+            *(_DWORD *)(a2 + 20) = time(0);
+            result = RandRangeInt(3, 4);
+          }
+          else
+          {
+            result = 0;
+            *(_DWORD *)(a2 + 32) = 0;
+          }
+          *(_DWORD *)(a2 + 40) = result;
+        }
+      }
+    }
+  }
+  return result;
+}
+
+
+3750. __ZN9ZenGarden16UpdatePlantNeedsEv  (Address: 0x1972f8)
+伪c代码:
+_DWORD *__fastcall ZenGarden::UpdatePlantNeeds(ZenGarden *this)
+{
+  _DWORD *result; // r0
+  int v3; // r1
+  int v4; // r5
+  int v5; // r6
+  int v6; // r1
+
+  result = (_DWORD *)*((_DWORD *)this + 39);
+  v3 = result[484];
+  if ( v3 )
+  {
+    if ( *(int *)(v3 + 1260) >= 1 )
+    {
+      v4 = 0;
+      v5 = 1264;
+      do
+      {
+        v6 = v3 + v5;
+        v5 += 68;
+        ZenGarden::RefreshPlantNeeds((int)result, v6);
+        ++v4;
+        result = (_DWORD *)*((_DWORD *)this + 39);
+        v3 = result[484];
+      }
+      while ( *(_DWORD *)(v3 + 1260) > v4 );
+    }
+    result = (_DWORD *)result[457];
+    if ( result )
+    {
+      result = *(_DWORD **)(result[84] + 524);
+      if ( result == (_DWORD *)20 )
+        return (_DWORD *)Board::ShowCoinBank(*((_DWORD *)this + 40));
+    }
+  }
+  return result;
+}
+
+
+3751. __ZN9ZenGarden25UpdatePlantLaunchCountersEil  (Address: 0x197374)
+伪c代码:
+int __fastcall ZenGarden::UpdatePlantLaunchCounters(ZenGarden *this, int a2, time_t a3)
+{
+  int result; // r0
+  int v7; // r1
+  int v8; // r10
+  bool v9; // zf
+  time_t v10; // r0
+  time_t v11; // r1
+  int v12; // r1
+  int v13; // [sp+4h] [bp-7Ch] BYREF
+  tm v14; // [sp+8h] [bp-78h] BYREF
+  tm v15; // [sp+38h] [bp-48h] BYREF
+  time_t v16; // [sp+64h] [bp-1Ch] BYREF
+
+  v13 = 0;
+  for ( result = Board::IteratePlants(*((_DWORD *)this + 40), (int)&v13);
+        result;
+        result = Board::IteratePlants(*((_DWORD *)this + 40), (int)&v13) )
+  {
+    v7 = *(_DWORD *)(v13 + 328);
+    if ( v7 != -1 )
+    {
+      v8 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * v7;
+      if ( *(_DWORD *)(v8 + 1268) == *((_DWORD *)this + 41) )
+      {
+        v9 = *(_BYTE *)(v13 + 335) == 0;
+        if ( !*(_BYTE *)(v13 + 335) )
+          v9 = *(_DWORD *)(v8 + 1292) == 3;
+        if ( v9 )
+        {
+          v10 = time(0);
+          v11 = a3;
+          if ( !a3 )
+            v11 = v10;
+          v16 = v11;
+          if ( v11 - *(_DWORD *)(v8 + 1308) < 86400
+            || (localtime_r(&v16, &v15), localtime_r((const time_t *)(v8 + 1308), &v14), v15.tm_year <= v14.tm_year)
+            && v15.tm_yday <= v14.tm_yday )
+          {
+            if ( !*(_DWORD *)(v8 + 1328) )
+            {
+              v12 = *(_DWORD *)(v13 + 100) - a2;
+              if ( v12 <= 0 )
+                v12 = 0;
+              *(_DWORD *)(v13 + 100) = v12;
+            }
+          }
+        }
+      }
+    }
+  }
+  return result;
+}
+
+
+3752. __ZN9ZenGarden21GetNextPlantToProduceEll  (Address: 0x1974a8)
+伪c代码:
+int __fastcall ZenGarden::GetNextPlantToProduce(ZenGarden *this, int a2, time_t a3)
+{
+  int v3; // r8
+  int v7; // r0
+  int v8; // r5
+  time_t *v9; // r10
+  bool v10; // cc
+  time_t v11; // r0
+  bool v12; // zf
+  time_t v13; // r0
+  time_t v14; // r1
+  int v15; // r10
+  time_t v16; // r0
+  int v17; // r2
+  int v18; // r1
+  int v19; // r5
+  int v20; // r11
+  time_t v21; // r0
+  int v22; // r2
+  int v24; // [sp+0h] [bp-80h]
+  int v25; // [sp+4h] [bp-7Ch] BYREF
+  tm v26; // [sp+8h] [bp-78h] BYREF
+  tm v27; // [sp+38h] [bp-48h] BYREF
+  time_t v28; // [sp+64h] [bp-1Ch] BYREF
+
+  v3 = 0;
+  v25 = 0;
+  if ( Board::IteratePlants(*((_DWORD *)this + 40), (int)&v25) )
+  {
+    v24 = 100 * a2;
+    v3 = 0;
+    do
+    {
+      v7 = *(_DWORD *)(v25 + 328);
+      if ( v7 != -1 )
+      {
+        v8 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * v7;
+        v9 = (time_t *)(v8 + 1308);
+        if ( *(_DWORD *)(v8 + 1284) > a3 )
+          goto LABEL_10;
+        v10 = *v9 <= a3;
+        if ( *v9 <= a3 )
+          v10 = *(_DWORD *)(v8 + 1312) <= a3;
+        if ( !v10 || *(_DWORD *)(v8 + 1316) > a3 )
+        {
+LABEL_10:
+          v11 = time(0);
+          *(_DWORD *)(v8 + 1284) = 0;
+          *v9 = v11;
+          *(_DWORD *)(v8 + 1328) = 1;
+          *(_DWORD *)(v8 + 1312) = v11;
+          *(_DWORD *)(v8 + 1316) = 0;
+        }
+        if ( *(_DWORD *)(v8 + 1268) == *((_DWORD *)this + 41) )
+        {
+          v12 = *(_BYTE *)(v25 + 335) == 0;
+          if ( !*(_BYTE *)(v25 + 335) )
+            v12 = *(_DWORD *)(v8 + 1292) == 3;
+          if ( v12 )
+          {
+            v13 = time(0);
+            v14 = a3;
+            if ( !a3 )
+              v14 = v13;
+            v28 = v14;
+            if ( v14 - *(_DWORD *)(v8 + 1308) < 86400
+              || (localtime_r(&v28, &v27), localtime_r((const time_t *)(v8 + 1308), &v26), v27.tm_year <= v26.tm_year)
+              && v27.tm_yday <= v26.tm_yday )
+            {
+              if ( !*(_DWORD *)(v8 + 1328) )
+              {
+                v15 = *(_DWORD *)(v25 + 100);
+                v16 = time(0);
+                v17 = a3;
+                if ( !a3 )
+                  v17 = v16;
+                if ( v17 - *(_DWORD *)(v8 + 1316) < 300 )
+                  v15 /= 2;
+                if ( v3 )
+                {
+                  v18 = *(_DWORD *)(v3 + 328);
+                  if ( *(_DWORD *)(v25 + 328) != v18 )
+                  {
+                    v19 = *(_DWORD *)(v3 + 100);
+                    v20 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * v18;
+                    v21 = time(0);
+                    v22 = a3;
+                    if ( !a3 )
+                      v22 = v21;
+                    if ( v22 - *(_DWORD *)(v20 + 1316) < 300 )
+                      v19 /= 2;
+                    if ( v15 < v19 )
+                      v3 = v25;
+                  }
+                }
+                else
+                {
+                  v3 = 0;
+                  if ( v24 >= v15 )
+                    v3 = v25;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    while ( Board::IteratePlants(*((_DWORD *)this + 40), (int)&v25) );
+  }
+  return v3;
+}
+
+
+3753. __ZN9ZenGarden20CollectCoinsOnResumeEP10PlayerInfo  (Address: 0x1976e0)
+伪c代码:
+void __fastcall ZenGarden::CollectCoinsOnResume(ZenGarden *this, PlayerInfo *a2)
+{
+  int32x2_t v2; // d0
+  time_t v3; // r0
+  time_t v4; // r4
+  int v5; // r1
+  int v6; // r2
+  int v7; // r3
+  int v8; // r1
+  int v9; // r0
+  int NextPlantToProduce; // r0
+  int v11; // r5
+  int v12; // r6
+  int v13; // r8
+  time_t v14; // r0
+  time_t v15; // r2
+  float32x2_t v16; // d0
+  int v17; // r6
+  time_t v18; // r10
+  int v19; // r11
+  time_t v20; // r0
+  int v21; // r12
+  time_t v22; // r1
+  int v23; // r2
+  int v24; // r2
+  unsigned __int32 v25; // r0
+  int v26; // r1
+  int v27; // r6
+  int v28; // r5
+  time_t v29; // r10
+  int v30; // r11
+  time_t v31; // r0
+  time_t v32; // r1
+  int v33; // r5
+  time_t v34; // r2
+  int v35; // r2
+  int v36; // r5
+  int v37; // r0
+  PlayerInfo *v38; // r0
+  int v39; // r1
+  int v40; // r5
+  int v41; // [sp+Ch] [bp-D4h]
+  int v43; // [sp+10h] [bp-D0h]
+  _BYTE v45[8]; // [sp+18h] [bp-C8h] BYREF
+  _BYTE v46[8]; // [sp+20h] [bp-C0h] BYREF
+  _BYTE v47[8]; // [sp+28h] [bp-B8h] BYREF
+  _BYTE v48[8]; // [sp+30h] [bp-B0h] BYREF
+  _BYTE v49[8]; // [sp+38h] [bp-A8h] BYREF
+  _BYTE v50[8]; // [sp+40h] [bp-A0h] BYREF
+  _BYTE v51[8]; // [sp+48h] [bp-98h] BYREF
+
+  if ( a2 && *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 964) && !*((_DWORD *)this + 41) )
+  {
+    v41 = 0;
+    v3 = time(0);
+    v4 = *((_DWORD *)a2 + 3791);
+    v5 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+    v6 = (*(_DWORD *)(v5 + 964) - v4 + ((*(_DWORD *)(v5 + 964) - v4) >> 31)) ^ ((*(_DWORD *)(v5 + 964) - v4) >> 31);
+    v7 = 180;
+    if ( v4 - *(_DWORD *)(v5 + 1196) < 3600 )
+      v7 = 3600;
+    v8 = v7 - v6;
+    if ( v7 - v6 >= 0 )
+    {
+      if ( v8 >= 1 )
+      {
+        v9 = v3 - v4;
+        if ( v8 < v9 )
+          v9 = v7 - v6;
+        v41 = v9;
+      }
+      NextPlantToProduce = ZenGarden::GetNextPlantToProduce(this, v41, v4);
+      v43 = 0;
+      if ( NextPlantToProduce )
+      {
+        v11 = NextPlantToProduce;
+        do
+        {
+          v12 = *(_DWORD *)(v11 + 100);
+          v13 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * *(_DWORD *)(v11 + 328);
+          v14 = time(0);
+          v15 = v4;
+          if ( !v4 )
+            v15 = v14;
+          if ( v15 - *(_DWORD *)(v13 + 1316) < 300 )
+            v12 /= 2;
+          v2.i32[0] = v12;
+          v16 = vcvt_f32_s32(v2);
+          v16.i32[0] = ceilf(v16.f32[0] / 100.0);
+          v2 = vcvt_s32_f32(v16);
+          v4 += v2.i32[0];
+          ZenGarden::UpdatePlantLaunchCounters(this, v12, v4);
+          v17 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * *(_DWORD *)(v11 + 328);
+          v18 = time(0);
+          v19 = *(_DWORD *)(v17 + 1308);
+          v20 = time(0);
+          LOWORD(v21) = -30583;
+          v22 = v4;
+          if ( !v4 )
+            v22 = v18;
+          HIWORD(v21) = -30584;
+          v23 = ((unsigned __int64)((v22 - v19) * (__int64)v21) >> 32) + v22 - v19;
+          if ( !v22 )
+            v22 = v20;
+          v24 = (v23 >> 5) + ((unsigned int)v23 >> 31);
+          if ( v22 - *(_DWORD *)(v17 + 1316) < 300 )
+            v24 = 0;
+          v25 = TodAnimateCurve(5, 30, v24, 3000, COERCE_FLOAT(15000), 1);
+          *(_DWORD *)(v11 + 100) = RandRangeInt(1800, v25);
+          v27 = Sexy::Rand((Sexy *)0x3E8, v26);
+          v28 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * *(_DWORD *)(v11 + 328);
+          v29 = time(0);
+          v30 = *(_DWORD *)(v28 + 1308);
+          v31 = time(0);
+          v32 = v4;
+          if ( !v4 )
+            v32 = v29;
+          v33 = *(_DWORD *)(v28 + 1316);
+          v34 = v32 - v30;
+          if ( !v32 )
+            v32 = v31;
+          v35 = v34 / 60;
+          if ( v32 - v33 < 300 )
+            v35 = 0;
+          v36 = TodAnimateCurve(5, 30, v35, 0, COERCE_FLOAT(80), 1) + v27;
+          v37 = 1;
+          if ( v36 < 100 )
+            v37 = 2;
+          v43 += Coin::GetCoinValue(v37);
+          v41 -= v2.i32[0];
+          v11 = ZenGarden::GetNextPlantToProduce(this, v41, v4);
+        }
+        while ( v11 );
+      }
+      v38 = *(PlayerInfo **)(*((_DWORD *)this + 39) + 1936);
+      if ( v38 )
+      {
+        if ( *((_DWORD *)this + 40) )
+        {
+          v40 = *((_DWORD *)v38 + 3792) + v43;
+          PlayerInfo::AddCoins(v38, v40, 0);
+          *(_DWORD *)(*((_DWORD *)this + 40) + 22768) += v40;
+          v39 = v40;
+          *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 15168) = 0;
+        }
+        else
+        {
+          v39 = v43;
+        }
+      }
+      else
+      {
+        v39 = v43;
+      }
+      if ( v39 >= 1 )
+      {
+        LawnApp::GetMoneyString((LawnApp *)v47, v39);
+        if ( time(0) - *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 1196) >= 3600
+          && time(0) - *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 964) > 180 )
+        {
+          std::allocator<wchar_t>::allocator(v51);
+          std::wstring::basic_string(v50, "[", v51);
+          TodReplaceString((int)v45, (int)v50, (const __int32 *)"{");
+          std::wstring::~wstring(v50);
+          std::allocator<wchar_t>::~allocator(v51);
+          Board::DisplayAdvice(*(_DWORD *)(*((_DWORD *)this + 39) + 1828), (int)v45, 20, -1, 0);
+          std::wstring::~wstring(v45);
+        }
+        else
+        {
+          std::allocator<wchar_t>::allocator(v49);
+          std::wstring::basic_string(v48, "[", v49);
+          TodReplaceString((int)v46, (int)v48, (const __int32 *)"{");
+          std::wstring::~wstring(v48);
+          std::allocator<wchar_t>::~allocator(v49);
+          Board::DisplayAdvice(*(_DWORD *)(*((_DWORD *)this + 39) + 1828), (int)v46, 20, -1, 0);
+          std::wstring::~wstring(v46);
+        }
+        std::wstring::~wstring(v47);
+      }
+    }
+  }
+}
+
+
+3754. __ZN9ZenGarden13BackFromStoreEv  (Address: 0x197dd4)
+伪c代码:
+void __fastcall ZenGarden::BackFromStore(ZenGarden *this)
+{
+  int v1; // r4
+  int v2; // [sp+8h] [bp-B8h]
+  int v4[4]; // [sp+10h] [bp-B0h] BYREF
+  _BYTE v5[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v6[8]; // [sp+28h] [bp-98h] BYREF
+
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 39) + 296))(*((_DWORD *)this + 39), 4);
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 39) + 316))(*((_DWORD *)this + 39), 4);
+  Music::MakeSureMusicIsPlaying(*(_DWORD *)(*((_DWORD *)this + 39) + 1952), 12);
+  v2 = *((_DWORD *)this + 40);
+  if ( *(_DWORD *)(v2 + 22220) == 25 )
+  {
+    Board::GetZenButtonRect(v4, v2, 7);
+    Board::TutorialArrowShow(
+      *((Board **)this + 40),
+      (Sexy *)(Sexy::ZenGarden_TutorialArrowFromStore_Offset_Position + v4[0]),
+      (Sexy *)(dword_592704 + v4[1]));
+    v1 = *((_DWORD *)this + 40);
+    std::allocator<wchar_t>::allocator(v6);
+    std::wstring::basic_string(v5, "[", v6);
+    Board::DisplayAdvice(v1, (int)v5, 17, -1, 0);
+    std::wstring::~wstring(v5);
+    std::allocator<wchar_t>::~allocator(v6);
+    *(_DWORD *)(*((_DWORD *)this + 40) + 22220) = 26;
+  }
+  LawnApp::LoadInGameImages(*((LawnApp **)this + 39), 43, 1);
+  ZenGarden::AddStinky((int)this);
+  ZenGarden::CollectCoinsOnResume(this, *(PlayerInfo **)(*((_DWORD *)this + 39) + 1936));
+}
+
+
+3755. __ZN9ZenGarden13GetPlantsNeedEP11PottedPlant  (Address: 0x19803c)
+伪c代码:
+int __fastcall ZenGarden::GetPlantsNeed(int a1, int a2)
+{
+  int v3; // r5
+  time_t v4; // r0
+  const time_t *v5; // r8
+  int v6; // r10
+  time_t v7; // r6
+  int v8; // r5
+  __int64 v9; // r2
+  bool v10; // cc
+  time_t v11; // r0
+  time_t v12; // r0
+  int v13; // r0
+  tm v15; // [sp+8h] [bp-138h] BYREF
+  tm v16; // [sp+38h] [bp-108h] BYREF
+  time_t v17; // [sp+64h] [bp-DCh] BYREF
+  tm v18; // [sp+68h] [bp-D8h] BYREF
+  tm v19; // [sp+98h] [bp-A8h] BYREF
+  time_t v20; // [sp+C4h] [bp-7Ch] BYREF
+  tm v21; // [sp+C8h] [bp-78h] BYREF
+  tm v22; // [sp+F8h] [bp-48h] BYREF
+  time_t v23; // [sp+124h] [bp-1Ch] BYREF
+
+  if ( *(_DWORD *)(a2 + 28) )
+  {
+    if ( Plant::IsNocturnal(*(_DWORD *)a2) )
+    {
+      v3 = 0;
+      if ( !*(_DWORD *)(a2 + 4) )
+        return v3;
+    }
+  }
+  v4 = time(0);
+  v5 = (const time_t *)(a2 + 20);
+  v6 = *(_DWORD *)(a2 + 20);
+  v3 = 0;
+  v7 = v4;
+  if ( time(0) - *(_DWORD *)(a2 + 48) < 3600 )
+    return v3;
+  if ( *(_DWORD *)(a2 + 28) == 3 )
+  {
+    v17 = time(0);
+    v3 = 0;
+    if ( v17 - *(_DWORD *)(a2 + 44) < (int)&loc_15180 )
+      return v3;
+    localtime_r(&v17, &v16);
+    localtime_r((const time_t *)(a2 + 44), &v15);
+    if ( v16.tm_year <= v15.tm_year )
+    {
+      v3 = 0;
+      if ( v16.tm_yday <= v15.tm_yday )
+        return v3;
+    }
+  }
+  if ( !Plant::IsAquatic(*(_DWORD *)a2) )
+    goto LABEL_12;
+  v8 = *(_DWORD *)(a2 + 28);
+  if ( v8 == 3 )
+  {
+    v12 = time(0);
+    v20 = v12;
+    if ( v12 - *v5 < 3600 || v12 - *(_DWORD *)(a2 + 44) < 86400 )
+    {
+      return *(_DWORD *)(a2 + 40);
+    }
+    else
+    {
+      localtime_r(&v20, &v19);
+      v3 = 0;
+      localtime_r(v5, &v18);
+      if ( v19.tm_year <= v18.tm_year )
+      {
+        v3 = 0;
+        if ( v19.tm_yday <= v18.tm_yday )
+          return *(_DWORD *)(a2 + 40);
+      }
+    }
+  }
+  else
+  {
+    if ( !v8 )
+    {
+LABEL_12:
+      v3 = 0;
+      if ( v7 - v6 >= 16 )
+      {
+        v9 = *(_QWORD *)(a2 + 32);
+        v3 = 0;
+        v10 = (int)v9 < SHIDWORD(v9);
+        if ( (int)v9 >= SHIDWORD(v9) )
+          v10 = v7 - v6 < 3;
+        else
+          v3 = 1;
+        if ( !v10 )
+        {
+          v3 = 2;
+          if ( *(_DWORD *)(a2 + 28) == 3 )
+          {
+            if ( (v11 = time(0), v23 = v11, v11 - *v5 < 3600)
+              || v11 - *(_DWORD *)(a2 + 44) < 86400
+              || (localtime_r(&v23, &v22), localtime_r(v5, &v21), v22.tm_year <= v21.tm_year)
+              && v22.tm_yday <= v21.tm_yday
+              || (v3 = 0, *(_DWORD *)(a2 + 64)) )
+            {
+              v3 = 1;
+              if ( *(_DWORD *)(a2 + 40) )
+                return *(_DWORD *)(a2 + 40);
+            }
+          }
+        }
+      }
+      return v3;
+    }
+    v13 = *(_DWORD *)(a2 + 4);
+    if ( v13 != 1 || (v3 = 2, *(_DWORD *)a2 != 24) )
+    {
+      v3 = 0;
+      if ( v13 == 3 )
+        return 2;
+    }
+  }
+  return v3;
+}
+
+
+3756. __ZN9ZenGarden16CountHappyPlantsEv  (Address: 0x1982c8)
+伪c代码:
+int __fastcall ZenGarden::CountHappyPlants(ZenGarden *this)
+{
+  int v1; // r5
+  int v2; // r4
+  int v3; // r6
+  int v4; // r8
+  int v5; // r10
+  _DWORD *v6; // r11
+  const time_t *v7; // r4
+  int v8; // t1
+  int v9; // r4
+  bool v10; // zf
+  int v11; // r0
+  ZenGarden *v13; // [sp+4h] [bp-7Ch]
+  tm v14; // [sp+8h] [bp-78h] BYREF
+  tm v15; // [sp+38h] [bp-48h] BYREF
+  time_t v16; // [sp+64h] [bp-1Ch] BYREF
+
+  v1 = 0;
+  v2 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+  if ( *(int *)(v2 + 1260) >= 1 )
+  {
+    v3 = 0;
+    v4 = 1264;
+    v5 = 1308;
+    v1 = 0;
+    v13 = this;
+    do
+    {
+      v6 = (_DWORD *)(v2 + v4);
+      ++v3;
+      if ( ZenGarden::GetPlantsNeed((int)this, v2 + v4) )
+        goto LABEL_12;
+      v16 = time(0);
+      v8 = *(_DWORD *)(v2 + v5);
+      v7 = (const time_t *)(v2 + v5);
+      if ( v16 - v8 >= 86400 )
+      {
+        localtime_r(&v16, &v15);
+        localtime_r(v7, &v14);
+        if ( v15.tm_year > v14.tm_year || v15.tm_yday > v14.tm_yday )
+          goto LABEL_12;
+      }
+      v9 = v6[16];
+      v10 = v9 == 0;
+      if ( !v9 )
+        v10 = v6[7] == 3;
+      if ( v10 )
+        v11 = v6[14] > 0;
+      else
+LABEL_12:
+        v11 = 0;
+      v1 += v11;
+      v5 += 68;
+      v4 += 68;
+      v2 = *(_DWORD *)(*((_DWORD *)v13 + 39) + 1936);
+      this = *(ZenGarden **)(v2 + 1260);
+    }
+    while ( (int)this > v3 );
+  }
+  return v1;
+}
+
+
+3757. __ZN9ZenGarden16DrawPlantOverlayEPN4Sexy8GraphicsEP5Plant  (Address: 0x1983dc)
+伪c代码:
+int __fastcall ZenGarden::DrawPlantOverlay(int this, Sexy::Graphics *a2, Plant *a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  int v6; // r1
+  int v7; // r5
+  int v8; // r0
+  int PlantsNeed; // r6
+  int v10; // r1
+  bool v11; // zf
+  float32x2_t v12; // d0
+  int v13; // r8
+  float *v14; // r0
+  float32x2_t v15; // d0
+
+  v6 = *((_DWORD *)a3 + 82);
+  if ( v6 != -1 )
+  {
+    v7 = this;
+    v8 = *(_DWORD *)(*(_DWORD *)(this + 156) + 1936) + 68 * v6;
+    PlantsNeed = ZenGarden::GetPlantsNeed(v8, v8 + 1264);
+    v10 = *(_DWORD *)(*(_DWORD *)(v7 + 160) + 652);
+    if ( !v10 )
+      goto LABEL_34;
+    this = *(_DWORD *)(v10 + 12);
+    v11 = this == 0;
+    if ( this )
+    {
+      this = *(_DWORD *)(this + 60);
+      v11 = this == 0;
+    }
+    if ( v11
+      || PlantsNeed
+      && (PlantsNeed != 1 || this == 9)
+      && (PlantsNeed != 2 || this == 10)
+      && (PlantsNeed != 3 || this == 11)
+      && (PlantsNeed != 4 || this == 12) )
+    {
+LABEL_34:
+      if ( !(*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(v7 + 156) + 296))(*(_DWORD *)(v7 + 156), 3) )
+      {
+        v3.i32[0] = 5.0;
+        v4.i32[0] = *((_DWORD *)a2 + 2);
+        v12 = vadd_f32(v4, v3);
+        *((_DWORD *)a2 + 2) = v12.i32[0];
+        if ( *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(v7 + 156) + 1920) + 164) )
+          v4.i32[0] = -20.0;
+        else
+          v4.i32[0] = -1039138816;
+        v12.i32[0] = *((_DWORD *)a2 + 3);
+        v3 = vadd_f32(v12, v4);
+        *((_DWORD *)a2 + 3) = v3.i32[0];
+      }
+      switch ( PlantsNeed )
+      {
+        case 1:
+          Sexy::Graphics::DrawImage(
+            a2,
+            (Sexy::Image *)Sexy::IMAGE_WATERDROP,
+            SLODWORD(Sexy::ZenGarden_PlantOverlay_Y),
+            SLODWORD(Sexy::ZenGarden_PlantWaterOverlay_X));
+          break;
+        case 2:
+          Sexy::Graphics::DrawImageCel(
+            a2,
+            (Sexy::Image *)Sexy::IMAGE_ZEN_NEED_ICONS,
+            SLODWORD(Sexy::ZenGarden_PlantOverlay_Y),
+            SLODWORD(Sexy::ZenGarden_PlantFertilizerOverlay_X),
+            0,
+            0);
+          break;
+        case 3:
+          v13 = 1;
+          v14 = &Sexy::ZenGarden_PlantBugsprayOverlay_X;
+          goto LABEL_23;
+        case 4:
+          v13 = 2;
+          v14 = &Sexy::ZenGarden_PlantPhonographOverlay_X;
+LABEL_23:
+          Sexy::Graphics::DrawImageCel(
+            a2,
+            (Sexy::Image *)Sexy::IMAGE_ZEN_NEED_ICONS,
+            SLODWORD(Sexy::ZenGarden_PlantOverlay_Y),
+            *(_DWORD *)v14,
+            v13,
+            0);
+          break;
+        default:
+          break;
+      }
+      this = (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(v7 + 156) + 296))(*(_DWORD *)(v7 + 156), 3);
+      if ( !this )
+      {
+        v3.i32[0] = -5.0;
+        v4.i32[0] = *((_DWORD *)a2 + 2);
+        v15 = vadd_f32(v4, v3);
+        *((_DWORD *)a2 + 2) = v15.i32[0];
+        this = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(v7 + 156) + 1920) + 164);
+        if ( this )
+          v4.i32[0] = 20.0;
+        else
+          v4.i32[0] = 1108344832;
+        v15.i32[0] = *((_DWORD *)a2 + 3);
+        *((_DWORD *)a2 + 3) = vadd_f32(v15, v4).u32[0];
+      }
+    }
+  }
+  return this;
+}
+
+
+3758. __ZN9ZenGarden17PlantCanBeWateredEP5Plant  (Address: 0x198660)
+伪c代码:
+bool __fastcall ZenGarden::PlantCanBeWatered(ZenGarden *this, Plant *a2)
+{
+  int v2; // r1
+  int v3; // r2
+
+  v2 = *((_DWORD *)a2 + 82);
+  v3 = 0;
+  if ( v2 != -1 )
+    return ZenGarden::GetPlantsNeed(17 * v2, *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * v2 + 1264) == 1;
+  return v3;
+}
+
+
+3759. __ZN9ZenGarden14AddHappyEffectEP5Plant  (Address: 0x1986a4)
+伪c代码:
+TodParticleSystem *__fastcall ZenGarden::AddHappyEffect(ZenGarden *this, Plant *a2)
+{
+  Plant *TopPlantAt; // r0
+  int *v4; // r5
+  int v5; // r1
+  _DWORD *v6; // r0
+
+  TopPlantAt = Board::GetTopPlantAt(*((_DWORD *)this + 40), *((_DWORD *)a2 + 13), *((_DWORD *)a2 + 7), 9);
+  if ( !TopPlantAt )
+    return Plant::AddAttachedParticle(
+             (int *)a2,
+             Sexy::ZenGarden_HappyGlowNotPotted_Offset + *((_DWORD *)a2 + 2),
+             unk_5928BC + *((_DWORD *)a2 + 3),
+             *((_DWORD *)a2 + 8) - 1,
+             87);
+  v4 = (int *)TopPlantAt;
+  if ( Plant::IsAquatic(*((_DWORD *)a2 + 12)) )
+  {
+    v5 = 86;
+    v6 = &Sexy::ZenGarden_HappyGlowPottedAquatic_Offset;
+  }
+  else
+  {
+    v5 = 85;
+    v6 = &Sexy::ZenGarden_HappyGlowPottedNotAquatic_Offset;
+  }
+  return Plant::AddAttachedParticle(v4, *v6 + v4[2], v6[1] + v4[3], v4[8] - 1, v5);
+}
+
+
+3760. __ZN9ZenGarden9MovePlantEP5Plantii  (Address: 0x19876c)
+伪c代码:
+int __fastcall ZenGarden::MovePlant(ZenGarden *this, Plant *a2, int a3, int a4)
+{
+  int32x2_t v4; // d0
+  int32x2_t v5; // d1
+  float32x2_t v6; // d2
+  float32x2_t v7; // d3
+  int v12; // r10
+  int v13; // r4
+  Plant *TopPlantAt; // r5
+  int v15; // r11
+  int v16; // r0
+  bool v17; // zf
+  int v18; // r1
+  int v19; // r1
+  Plant *v20; // r0
+  int v21; // r1
+  TodParticleSystem *v22; // r0
+  Plant *v23; // r3
+  int v25; // [sp+0h] [bp-28h]
+  unsigned __int8 v26; // [sp+4h] [bp-24h]
+
+  v12 = Board::GridToPixelX(*((Board **)this + 40), a3, a4);
+  v13 = Board::GridToPixelY(*((Board **)this + 40), a3, a4);
+  v26 = *((_BYTE *)a2 + 335);
+  Plant::SetSleeping((signed __int32)a2, 0);
+  TopPlantAt = Board::GetTopPlantAt(*((_DWORD *)this + 40), *((_DWORD *)a2 + 13), *((_DWORD *)a2 + 7), 9);
+  if ( TopPlantAt )
+  {
+    *((_DWORD *)TopPlantAt + 2) = v12;
+    *((_DWORD *)TopPlantAt + 3) = v13;
+    *((_DWORD *)TopPlantAt + 13) = a3;
+    *((_DWORD *)TopPlantAt + 7) = a4;
+    *((_DWORD *)TopPlantAt + 8) = Board::MakeRenderOrder(302000, 0, v13);
+  }
+  v15 = *((_DWORD *)a2 + 3);
+  v25 = *((_DWORD *)a2 + 2);
+  *((_DWORD *)a2 + 2) = v12;
+  *((_DWORD *)a2 + 3) = v13;
+  *((_DWORD *)a2 + 13) = a3;
+  *((_DWORD *)a2 + 7) = a4;
+  *((_DWORD *)a2 + 8) = Board::MakeRenderOrder((int)&loc_49BB0, 0, v13 + 1);
+  Plant::SetSleeping((signed __int32)a2, v26);
+  v16 = LawnApp::ParticleTryToGet(*((_DWORD *)this + 39), *((_DWORD *)a2 + 38));
+  v17 = v16 == 0;
+  if ( v16 )
+    v17 = *(_DWORD *)(v16 + 20) == 0;
+  if ( !v17 )
+  {
+    v4.i32[0] = v13 - v15;
+    v5.i32[0] = v12 - v25;
+    v18 = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(v16 + 8) + 28) + 8 * (unsigned __int16)**(_DWORD **)(v16 + 12));
+    v6.i32[0] = *(_DWORD *)(v18 + 28);
+    v7.i32[0] = *(_DWORD *)(v18 + 32);
+    TodParticleSystem::SystemMove(v16, vadd_f32(v6, vcvt_f32_s32(v5)).f32[0], vadd_f32(v7, vcvt_f32_s32(v4)).f32[0]);
+  }
+  v19 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * *((_DWORD *)a2 + 82);
+  *(_DWORD *)(v19 + 1272) = a3;
+  *(_DWORD *)(v19 + 1276) = a4;
+  if ( *((_DWORD *)a2 + 18) == 45 )
+  {
+    v20 = Board::GetTopPlantAt(*((_DWORD *)this + 40), *((_DWORD *)a2 + 13), *((_DWORD *)a2 + 7), 9);
+    if ( v20 )
+      v21 = *((_DWORD *)v20 + 38);
+    else
+      v21 = *((_DWORD *)a2 + 38);
+    v22 = (TodParticleSystem *)LawnApp::ParticleTryToGet(*((_DWORD *)this + 39), v21);
+    if ( v22 )
+      TodParticleSystem::ParticleSystemDie(v22);
+    ZenGarden::AddHappyEffect(this, a2);
+  }
+  if ( TopPlantAt )
+    v23 = TopPlantAt;
+  else
+    v23 = a2;
+  return Board::DoPlantingEffects(*((Board **)this + 40), a3, a4, v23);
+}
+
+
+3761. __ZN9ZenGarden22UpdatePlantEffectStateEP5Plant  (Address: 0x198970)
+伪c代码:
+signed __int32 __fastcall ZenGarden::UpdatePlantEffectState(ZenGarden *this, Plant *a2)
+{
+  int v4; // r6
+  int v5; // r8
+  signed __int32 result; // r0
+  int v7; // r8
+  bool v8; // zf
+  Plant *TopPlantAt; // r8
+  Reanimation *v10; // r0
+  Image *v11; // r2
+  Plant *v12; // r0
+  int v13; // r1
+  TodParticleSystem *v14; // r0
+  int v15; // r0
+  int v16; // r1
+  tm v17; // [sp+0h] [bp-78h] BYREF
+  tm v18; // [sp+30h] [bp-48h] BYREF
+  time_t v19; // [sp+60h] [bp-18h] BYREF
+
+  v4 = *((_DWORD *)a2 + 18);
+  v5 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * *((_DWORD *)a2 + 82);
+  result = ZenGarden::GetPlantsNeed(17 * *((_DWORD *)a2 + 82), v5 + 1264);
+  if ( result )
+  {
+    if ( result == 1 )
+    {
+LABEL_3:
+      v7 = 0;
+      goto LABEL_15;
+    }
+    v7 = 44;
+  }
+  else
+  {
+    v19 = time(0);
+    if ( v19 - *(_DWORD *)(v5 + 1308) >= 86400 )
+    {
+      localtime_r(&v19, &v18);
+      localtime_r((const time_t *)(v5 + 1308), &v17);
+      result = v17.tm_year;
+      if ( v18.tm_year > v17.tm_year )
+        goto LABEL_42;
+      result = v17.tm_yday;
+      if ( v18.tm_yday > v17.tm_yday )
+        goto LABEL_42;
+    }
+    result = *(_DWORD *)(v5 + 1328);
+    v8 = result == 0;
+    if ( !result )
+    {
+      result = *(_DWORD *)(v5 + 1292);
+      v8 = result == 3;
+    }
+    if ( v8 && *(int *)(v5 + 1320) > 0 )
+    {
+      v7 = 45;
+    }
+    else
+    {
+LABEL_42:
+      if ( *((_BYTE *)a2 + 335) )
+        goto LABEL_3;
+      v7 = 43;
+    }
+  }
+LABEL_15:
+  *((_DWORD *)a2 + 18) = v7;
+  if ( v7 != v4 )
+  {
+    TopPlantAt = Board::GetTopPlantAt(*((_DWORD *)this + 40), *((_DWORD *)a2 + 13), *((_DWORD *)a2 + 7), 9);
+    if ( TopPlantAt && !Plant::IsAquatic(*((_DWORD *)a2 + 12)) )
+    {
+      v10 = (Reanimation *)LawnApp::ReanimationGet(*((_DWORD *)this + 39), *((_DWORD *)TopPlantAt + 40));
+      if ( (unsigned int)(*((_DWORD *)a2 + 18) - 43) > 2 )
+        v11 = 0;
+      else
+        v11 = (Image *)Sexy::IMAGE_REANIM_POT_TOP_DARK;
+      Reanimation::SetImageOverride(v10, (const char *)ReanimTrackId_pot_top, v11);
+    }
+    if ( v4 == 45 )
+    {
+      v12 = Board::GetTopPlantAt(*((_DWORD *)this + 40), *((_DWORD *)a2 + 13), *((_DWORD *)a2 + 7), 9);
+      v13 = v12 ? *((_DWORD *)v12 + 38) : *((_DWORD *)a2 + 38);
+      v14 = (TodParticleSystem *)LawnApp::ParticleTryToGet(*((_DWORD *)this + 39), v13);
+      if ( v14 )
+        TodParticleSystem::ParticleSystemDie(v14);
+    }
+    if ( *((_DWORD *)a2 + 18) == 45 )
+    {
+      Plant::SetSleeping((signed __int32)a2, 0);
+      return (signed __int32)ZenGarden::AddHappyEffect(this, a2);
+    }
+    else
+    {
+      result = Plant::IsNocturnal(*((_DWORD *)a2 + 12));
+      if ( result )
+      {
+        result = Board::StageIsNight(*((Board **)this + 40));
+        if ( !result )
+        {
+          v16 = 1;
+          if ( *((_DWORD *)a2 + 12) == 24 )
+          {
+            v15 = *((_DWORD *)this + 40);
+            if ( v15 )
+            {
+              if ( *(_DWORD *)(v15 + 22164) != 6 )
+                v16 = 0;
+            }
+          }
+          return Plant::SetSleeping((signed __int32)a2, v16);
+        }
+      }
+    }
+  }
+  return result;
+}
+
+
+3762. __ZN9ZenGarden17PottedPlantUpdateEP5Plant  (Address: 0x198bb8)
+伪c代码:
+signed __int32 __fastcall ZenGarden::PottedPlantUpdate(ZenGarden *this, Plant *a2)
+{
+  int v4; // r6
+  time_t *v5; // r8
+  time_t v6; // r0
+  bool v7; // cc
+  time_t v8; // r0
+  signed __int32 result; // r0
+  int v10; // r0
+  tm v11; // [sp+0h] [bp-78h] BYREF
+  tm v12; // [sp+30h] [bp-48h] BYREF
+  time_t v13; // [sp+5Ch] [bp-1Ch] BYREF
+
+  v4 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * *((_DWORD *)a2 + 82);
+  v5 = (time_t *)(v4 + 1308);
+  v6 = time(0);
+  if ( *(_DWORD *)(v4 + 1284) > v6 )
+    goto LABEL_7;
+  v7 = *v5 <= v6;
+  if ( *v5 <= v6 )
+    v7 = *(_DWORD *)(v4 + 1312) <= v6;
+  if ( !v7 || *(_DWORD *)(v4 + 1316) > v6 )
+  {
+LABEL_7:
+    v8 = time(0);
+    *(_DWORD *)(v4 + 1284) = 0;
+    *v5 = v8;
+    *(_DWORD *)(v4 + 1328) = 1;
+    *(_DWORD *)(v4 + 1312) = v8;
+    *(_DWORD *)(v4 + 1316) = 0;
+  }
+  result = *((unsigned __int8 *)a2 + 335);
+  if ( !*((_BYTE *)a2 + 335) )
+  {
+    v10 = *((_DWORD *)a2 + 24);
+    if ( v10 >= 1 )
+      *((_DWORD *)a2 + 24) = v10 - 1;
+    if ( *(_DWORD *)(v4 + 1292) == 3 )
+    {
+      v13 = time(0);
+      if ( v13 - *(_DWORD *)(v4 + 1308) < 86400
+        || (localtime_r(&v13, &v12), localtime_r((const time_t *)(v4 + 1308), &v11), v12.tm_year <= v11.tm_year)
+        && v12.tm_yday <= v11.tm_yday )
+      {
+        if ( !*(_DWORD *)(v4 + 1328) )
+          ZenGarden::PlantUpdateProduction(this, a2);
+      }
+    }
+    return ZenGarden::UpdatePlantEffectState(this, a2);
+  }
+  return result;
+}
+
+
+3763. __ZN9ZenGarden22MouseDownWithMoneySignEP5Plant  (Address: 0x198d04)
+伪c代码:
+void __fastcall ZenGarden::MouseDownWithMoneySign(Board **this, Plant *a2)
+{
+  int v2; // r4
+  int v3; // r1
+  int v4; // r0
+  int *v5; // r4
+  int v6; // t1
+  int v7; // r5
+  bool v8; // zf
+  bool v9; // zf
+  LawnApp *v10; // r0
+  int v11; // r1
+  int v12; // r4
+  int v13; // r6
+  int v14; // r5
+  int v15; // r1
+  Reanimation *v16; // r0
+  _BYTE v19[8]; // [sp+10h] [bp-E8h] BYREF
+  _BYTE v20[8]; // [sp+18h] [bp-E0h] BYREF
+  _BYTE v21[8]; // [sp+20h] [bp-D8h] BYREF
+  _BYTE v22[8]; // [sp+28h] [bp-D0h] BYREF
+  _BYTE v23[8]; // [sp+30h] [bp-C8h] BYREF
+  _BYTE v24[8]; // [sp+38h] [bp-C0h] BYREF
+  _BYTE v25[8]; // [sp+40h] [bp-B8h] BYREF
+  _BYTE v26[8]; // [sp+48h] [bp-B0h] BYREF
+  _BYTE v27[8]; // [sp+50h] [bp-A8h] BYREF
+  _BYTE v28[8]; // [sp+58h] [bp-A0h] BYREF
+  _BYTE v29[8]; // [sp+60h] [bp-98h] BYREF
+
+  Board::ClearCursor(this[40], 0);
+  TodStringTranslate((int)v22, (const __int32 *)"[");
+  TodStringTranslate((int)v21, (const __int32 *)"[");
+  v2 = *((_DWORD *)this[39] + 484) + 68 * *((_DWORD *)a2 + 82);
+  v3 = *(_DWORD *)(v2 + 1292);
+  v6 = *(_DWORD *)(v2 + 1264);
+  v5 = (int *)(v2 + 1264);
+  v4 = v6;
+  if ( v6 == 38 )
+  {
+    v7 = 1500;
+    if ( !v3 )
+      goto LABEL_17;
+    v8 = v3 == 1;
+    v7 = 2000;
+    if ( v3 != 1 )
+    {
+      v7 = 2500;
+      v8 = v3 == 2;
+    }
+    if ( v8 )
+      goto LABEL_17;
+    v7 = 3000;
+    if ( (v3 | 2) == 3 )
+      goto LABEL_17;
+LABEL_11:
+    v7 = 5000;
+    if ( v3 != 2 )
+    {
+      if ( v3 == 3 )
+      {
+        v7 = 10000;
+        if ( !Plant::IsNocturnal(v4) )
+        {
+          v7 = 10000;
+          if ( !Plant::IsAquatic(*v5) )
+            v7 = 8000;
+        }
+      }
+      else
+      {
+        v7 = -6660;
+      }
+    }
+    goto LABEL_17;
+  }
+  v9 = v3 == 0;
+  v7 = 1500;
+  if ( v3 )
+  {
+    v7 = 3000;
+    v9 = v3 == 1;
+  }
+  if ( !v9 )
+    goto LABEL_11;
+LABEL_17:
+  v10 = this[39];
+  if ( !*((_DWORD *)v10 + 490) )
+  {
+    LawnApp::CrazyDaveEnter(v10, COERCE_FLOAT(4));
+    v10 = this[39];
+  }
+  LawnApp::CrazyDaveAddConfirmationButtons(v10);
+  v11 = (int)this[39];
+  v12 = *((_DWORD *)a2 + 82);
+  v13 = *(_DWORD *)(v11 + 1936);
+  LawnApp::GetCrazyDaveText((LawnApp *)v20, v11, 1700);
+  Sexy::CommaSeperate((Sexy *)v25, v7);
+  v14 = std::wstring::c_str(v25);
+  std::allocator<wchar_t>::allocator(v26);
+  std::wstring::basic_string(v24, v14, v26);
+  TodReplaceString((int)v23, (int)v20, (const __int32 *)"{");
+  std::wstring::operator=(v20, v23);
+  std::wstring::~wstring(v23);
+  std::wstring::~wstring(v24);
+  std::allocator<wchar_t>::~allocator(v26);
+  std::wstring::~wstring(v25);
+  std::wstring::basic_string(v19);
+  v15 = *((_DWORD *)a2 + 12);
+  if ( v15 == 51 && *(_DWORD *)(v13 + 68 * v12 + 1264) == 38 )
+  {
+    TodStringTranslate((int)v27, (const __int32 *)"[");
+    std::wstring::operator=(v19, v27);
+    std::wstring::~wstring(v27);
+  }
+  else
+  {
+    Plant::GetNameString((int)v28, v15, *((_DWORD *)a2 + 81));
+    std::wstring::operator=(v19, v28);
+    std::wstring::~wstring(v28);
+  }
+  TodReplaceString((int)v29, (int)v20, (const __int32 *)"{");
+  std::wstring::operator=(v20, v29);
+  std::wstring::~wstring(v29);
+  LawnApp::CrazyDaveTalkMessage((int)this[39], (int)v20);
+  v16 = (Reanimation *)LawnApp::ReanimationGet((int)this[39], *((_DWORD *)this[39] + 489));
+  Reanimation::PlayReanim(v16, ReanimTrackId_anim_blahblah, 3, 20, 12.0);
+  Board::ShowCoinBank((int)this[40]);
+  this[88] = a2;
+  std::wstring::~wstring(v19);
+  std::wstring::~wstring(v20);
+  std::wstring::~wstring(v21);
+  std::wstring::~wstring(v22);
+}
+
+
+3764. __ZN9ZenGarden15IsZenGardenFullEb  (Address: 0x19939c)
+伪c代码:
+bool __fastcall ZenGarden::IsZenGardenFull(ZenGarden *this, int a2)
+{
+  int v2; // r2
+  int v3; // r4
+  int v5; // r0
+  int v6; // r6
+  int v7; // r1
+  int v8; // r2
+  int *v9; // r1
+  int v10; // r3
+  int v11; // t1
+
+  v2 = *((_DWORD *)this + 40);
+  v3 = 0;
+  v5 = 0;
+  if ( v2 )
+  {
+    v5 = 0;
+    if ( a2 )
+    {
+      v6 = Board::CountCoinByType(v2, 20);
+      v5 = Board::CountCoinByType(*((_DWORD *)this + 40), 15) + v6;
+    }
+  }
+  v7 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+  v8 = *(_DWORD *)(v7 + 1260);
+  if ( v8 >= 1 )
+  {
+    v9 = (int *)(v7 + 1268);
+    v10 = 0;
+    v3 = 0;
+    do
+    {
+      v11 = *v9;
+      v9 += 17;
+      ++v10;
+      v3 += v11 == 0;
+    }
+    while ( v10 < v8 );
+  }
+  return v3 + v5 > 31;
+}
+
+
+3765. __ZN9ZenGarden22CanDropPottedPlantLootEv  (Address: 0x199440)
+伪c代码:
+bool __fastcall ZenGarden::CanDropPottedPlantLoot(ZenGarden *this)
+{
+  LawnApp *v2; // r0
+  int v3; // r1
+  int v4; // r2
+  _BOOL4 HasFinishedAdventure; // r0
+  int v6; // r5
+  int v7; // r4
+  int v8; // r2
+  int v9; // r0
+  int v10; // r6
+  int v11; // r0
+  int v12; // r1
+  int *v13; // r0
+  int v14; // r3
+  int v15; // t1
+
+  v2 = (LawnApp *)*((_DWORD *)this + 39);
+  v3 = *((_DWORD *)v2 + 484);
+  if ( !v3 || (v4 = 0, *(_BYTE *)(v3 + 15159)) )
+  {
+    HasFinishedAdventure = LawnApp::HasFinishedAdventure(v2);
+    v4 = 0;
+    if ( HasFinishedAdventure )
+    {
+      v6 = 0;
+      v7 = *(_DWORD *)(*((_DWORD *)this + 39) + 1920);
+      v8 = 0;
+      v9 = *(_DWORD *)(v7 + 160);
+      if ( v9 )
+      {
+        v10 = Board::CountCoinByType(v9, 20);
+        v8 = Board::CountCoinByType(*(_DWORD *)(v7 + 160), 15) + v10;
+      }
+      v11 = *(_DWORD *)(*(_DWORD *)(v7 + 156) + 1936);
+      v12 = *(_DWORD *)(v11 + 1260);
+      if ( v12 >= 1 )
+      {
+        v13 = (int *)(v11 + 1268);
+        v14 = 0;
+        v6 = 0;
+        do
+        {
+          v15 = *v13;
+          v13 += 17;
+          ++v14;
+          v6 += v15 == 0;
+        }
+        while ( v14 < v12 );
+      }
+      return v6 + v8 < 32;
+    }
+  }
+  return v4;
+}
+
+
+3766. __ZN9ZenGarden17RemovePottedPlantEP5Plant  (Address: 0x199514)
+伪c代码:
+Plant *__fastcall ZenGarden::RemovePottedPlant(ZenGarden *this, Plant *a2)
+{
+  Plant *result; // r0
+
+  Plant::Die(a2);
+  result = Board::GetTopPlantAt(*((_DWORD *)this + 40), *((_DWORD *)a2 + 13), *((_DWORD *)a2 + 7), 9);
+  if ( result )
+    return (Plant *)Plant::Die(result);
+  return result;
+}
+
+
+3767. __ZN9ZenGarden11DoPlantSaleEb  (Address: 0x199550)
+伪c代码:
+Plant *__fastcall ZenGarden::DoPlantSale(ZenGarden *this, int a2)
+{
+  Plant *result; // r0
+  int v5; // r4
+  int v6; // r1
+  int v7; // r0
+  int *v8; // r4
+  int v9; // t1
+  int v10; // r6
+  bool v11; // zf
+  bool v12; // zf
+  PlayerInfo *v13; // r4
+  int v14; // r8
+  int v15; // r0
+  int v16; // r2
+  int v17; // r3
+  int v18; // r1
+  int v19; // r4
+  _DWORD v20[6]; // [sp+0h] [bp-18h] BYREF
+
+  result = (Plant *)LawnApp::CrazyDaveLeave(*((LawnApp **)this + 39));
+  if ( !a2 )
+    return result;
+  v5 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * *(_DWORD *)(*((_DWORD *)this + 88) + 328);
+  v6 = *(_DWORD *)(v5 + 1292);
+  v9 = *(_DWORD *)(v5 + 1264);
+  v8 = (int *)(v5 + 1264);
+  v7 = v9;
+  if ( v9 == 38 )
+  {
+    v10 = 150;
+    if ( !v6 )
+      goto LABEL_18;
+    v11 = v6 == 1;
+    v10 = 200;
+    if ( v6 != 1 )
+    {
+      v10 = 250;
+      v11 = v6 == 2;
+    }
+    if ( v11 )
+      goto LABEL_18;
+    v10 = 300;
+    if ( (v6 | 2) == 3 )
+      goto LABEL_18;
+  }
+  else
+  {
+    v12 = v6 == 0;
+    v10 = 150;
+    if ( v6 )
+    {
+      v10 = 300;
+      v12 = v6 == 1;
+    }
+    if ( v12 )
+      goto LABEL_18;
+  }
+  v10 = 500;
+  if ( v6 != 2 )
+  {
+    if ( v6 == 3 )
+    {
+      v10 = 1000;
+      if ( !Plant::IsNocturnal(v7) )
+      {
+        v10 = 1000;
+        if ( !Plant::IsAquatic(*v8) )
+          v10 = 800;
+      }
+    }
+    else
+    {
+      v10 = -666;
+    }
+  }
+LABEL_18:
+  v13 = *(PlayerInfo **)(*((_DWORD *)this + 39) + 1936);
+  v14 = *(_DWORD *)(*((_DWORD *)this + 88) + 328);
+  PlayerInfo::AddCoins(v13, v10, 0);
+  *(_DWORD *)(*((_DWORD *)this + 40) + 22768) += v10;
+  v15 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+  v16 = *(_DWORD *)(v15 + 1260);
+  v17 = v16 - *(_DWORD *)(*((_DWORD *)this + 88) + 328) - 1;
+  if ( v17 >= 1 )
+  {
+    memcpy((char *)v13 + 68 * v14 + 1264, (char *)v13 + 68 * v14 + 1332, 68 * v17);
+    v20[0] = 0;
+    while ( Board::IteratePlants(*((_DWORD *)this + 40), (int)v20) )
+    {
+      v18 = *(_DWORD *)(v20[0] + 328);
+      if ( v18 > *(_DWORD *)(*((_DWORD *)this + 88) + 328) )
+        *(_DWORD *)(v20[0] + 328) = v18 - 1;
+    }
+    v15 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+    v16 = *(_DWORD *)(v15 + 1260);
+  }
+  *(_DWORD *)(v15 + 1260) = v16 - 1;
+  LawnApp::PlayFoley(*((_DWORD *)this + 39), 8);
+  v19 = *((_DWORD *)this + 88);
+  Plant::Die((Plant *)v19);
+  result = Board::GetTopPlantAt(*((_DWORD *)this + 40), *(_DWORD *)(v19 + 52), *(_DWORD *)(v19 + 28), 9);
+  if ( result )
+    return (Plant *)Plant::Die(result);
+  return result;
+}
+
+
+3768. __ZN9ZenGarden16PlacePottedPlantEib  (Address: 0x19974c)
+伪c代码:
+int *__fastcall ZenGarden::PlacePottedPlant(ZenGarden *this, int a2, int a3)
+{
+  int v3; // r12
+  int v6; // r4
+  int v7; // r3
+  int v8; // r5
+  int *v9; // r10
+  int v10; // r10
+  int *v11; // r0
+  int v12; // r4
+  int *v13; // r10
+  int v14; // r0
+  int v15; // r0
+  int v16; // r6
+  int *v17; // r0
+  int v18; // r0
+  int v19; // r4
+  time_t v20; // r5
+  int v21; // r6
+  time_t v22; // r0
+  int v23; // r2
+  unsigned __int32 v24; // r0
+  _DWORD *v26; // [sp+8h] [bp-20h]
+
+  v3 = *((_DWORD *)this + 41);
+  v6 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+  v7 = v6 + 68 * a2;
+  v8 = *(_DWORD *)(v7 + 1264);
+  v26 = (_DWORD *)(v7 + 1264);
+  if ( !*(_DWORD *)(v7 + 1292) )
+    v8 = 51;
+  if ( v3 == 1 )
+  {
+    if ( !Plant::IsAquatic(v8) )
+      goto LABEL_11;
+    v3 = *((_DWORD *)this + 41);
+  }
+  if ( v3 != 3 )
+  {
+    v9 = (int *)Board::NewPlant(*((_DWORD *)this + 40));
+    v9[8] = Board::MakeRenderOrder((int)&loc_49BB0, 0, v9[3]);
+    v9[24] = 0;
+    v10 = LawnApp::ReanimationGet(*((_DWORD *)this + 39), v9[40]);
+    if ( Plant::IsAquatic(v8) )
+      v11 = &ReanimTrackId_anim_waterplants;
+    else
+      v11 = &ReanimTrackId_anim_zengarden;
+    Reanimation::SetFramesForLayer(v10, (const char *)*v11);
+  }
+LABEL_11:
+  v12 = v6 + 68 * a2;
+  v13 = (int *)Board::NewPlant(*((_DWORD *)this + 40));
+  v13[82] = a2;
+  v13[8] = Board::MakeRenderOrder(302000, 0, v13[3] + 1);
+  v13[24] = 0;
+  v14 = LawnApp::ReanimationTryToGet(*((_DWORD *)this + 39), v13[46]);
+  if ( v14 )
+    *(_DWORD *)(v14 + 104) = v13[8] + 2;
+  v15 = LawnApp::ReanimationTryToGet(*((_DWORD *)this + 39), v13[40]);
+  if ( v15 )
+  {
+    v16 = v15;
+    if ( v8 == 19 )
+    {
+      if ( *((_DWORD *)this + 41) == 3 )
+      {
+        v17 = &ReanimTrackId_anim_idle_aquarium;
+LABEL_23:
+        Reanimation::SetFramesForLayer(v16, (const char *)*v17);
+      }
+    }
+    else
+    {
+      if ( v8 != 24 )
+      {
+        if ( v8 != 51 || *v26 == 38 )
+          goto LABEL_24;
+        v17 = &ReanimTrackId_anim_idle_noflower;
+        goto LABEL_23;
+      }
+      if ( *((_DWORD *)this + 41) == 3 )
+      {
+        v17 = &ReanimTrackId_anim_idle_aquarium;
+        goto LABEL_23;
+      }
+    }
+LABEL_24:
+    Plant::UpdateReanim(v13, 1);
+    Reanimation::Update(v16, 1);
+  }
+  if ( a3 || (v18 = *(_DWORD *)(v12 + 1324), v18 == -1) )
+  {
+    v19 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * v13[82];
+    v20 = time(0);
+    v21 = (unsigned __int64)(2290649225LL * (v20 - *(_DWORD *)(v19 + 1308))) >> 32;
+    v22 = time(0);
+    if ( !v20 )
+      v20 = v22;
+    v23 = (v21 >> 5) + ((unsigned int)v21 >> 31);
+    if ( v20 - *(_DWORD *)(v19 + 1316) < 300 )
+      v23 = 0;
+    v24 = TodAnimateCurve(5, 30, v23, 3000, COERCE_FLOAT(15000), 1);
+    v18 = RandRangeInt(1800, v24);
+  }
+  v13[25] = v18;
+  ZenGarden::UpdatePlantEffectState(this, (Plant *)v13);
+  return v13;
+}
+
+
+3769. __ZN9ZenGarden28MouseDownWithFullWheelBarrowEii  (Address: 0x199a18)
+伪c代码:
+void __fastcall ZenGarden::MouseDownWithFullWheelBarrow(ZenGarden *this, Sexy *a2, Sexy *a3)
+{
+  int v3; // r4
+  int v4; // r0
+  int v5; // r1
+  unsigned int *v6; // r5
+  int v7; // r4
+  int v8; // r6
+  int v9; // r1
+  int v10; // r8
+  unsigned int v11; // r11
+  int v12; // r0
+  bool v13; // zf
+  int *v14; // r0
+  int v15; // r4
+  int v16; // [sp+8h] [bp-B8h]
+  int v17; // [sp+Ch] [bp-B4h]
+  _BYTE v21[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v22[8]; // [sp+28h] [bp-98h] BYREF
+
+  v17 = *((_DWORD *)this + 39);
+  v16 = *(_DWORD *)(v17 + 1936);
+  v3 = v16 + 1264;
+  v4 = -1;
+  v5 = v16 + 1264;
+  do
+  {
+    ++v4;
+    v6 = 0;
+    if ( *(_DWORD *)(v16 + 1260) <= v4 )
+      break;
+    v6 = (unsigned int *)v5;
+    v13 = *(_DWORD *)(v3 + 4) == 2;
+    v3 += 68;
+    v5 += 68;
+  }
+  while ( !v13 );
+  if ( *(_DWORD *)(*(_DWORD *)(v17 + 1920) + 164) == 3 && !Plant::IsAquatic(*v6) )
+  {
+    v15 = *((_DWORD *)this + 40);
+    std::allocator<wchar_t>::allocator(v22);
+    std::wstring::basic_string(v21, "[", v22);
+    Board::DisplayAdvice(v15, (int)v21, 9, -1, 0);
+    std::wstring::~wstring(v21);
+    std::allocator<wchar_t>::~allocator(v22);
+  }
+  else
+  {
+    v7 = -1;
+    v8 = Sexy::Inverse(a2, v5);
+    v10 = Sexy::Inverse(a3, v9);
+    v11 = Board::PixelToGridX(*((Board **)this + 40), v8, v10);
+    v12 = Board::PixelToGridY(*((Board **)this + 40), v8, v10);
+    v13 = v11 == -1;
+    if ( v11 != -1 )
+    {
+      v7 = v12;
+      v13 = v12 == -1;
+    }
+    if ( !v13 && !Board::CanPlantAt(*((Board **)this + 40), v11, v7, *v6) )
+    {
+      v6[1] = *((_DWORD *)this + 41);
+      v6[2] = v11;
+      v6[3] = v7;
+      v14 = ZenGarden::PlacePottedPlant(this, ((int)v6 - *(_DWORD *)(*((_DWORD *)this + 39) + 1936) - 1264) / 68, 1);
+      Board::DoPlantingEffects(*((Board **)this + 40), v6[2], v6[3], (Plant *)v14);
+    }
+  }
+}
+
+
+3770. __ZN9ZenGarden17MouseDownWithToolEii10CursorType  (Address: 0x199d10)
+伪c代码:
+void __fastcall ZenGarden::MouseDownWithTool(ZenGarden *this, Sexy *a2, Sexy *a3, int a4)
+{
+  _DWORD *v4; // r8
+  int v7; // r12
+  int v8; // r0
+  _DWORD *v9; // r3
+  int v10; // r0
+  _DWORD *v11; // lr
+  _DWORD *v12; // r6
+  Plant *v13; // r6
+  bool v14; // zf
+  int v15; // r0
+  int v16; // r1
+  int v17; // r4
+  Plant *TopPlantAt; // r0
+  _DWORD *v19; // r6
+  Plant *v20[6]; // [sp+0h] [bp-18h] BYREF
+
+  if ( a4 == 16 )
+  {
+    v7 = -1;
+    v8 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+    v9 = (_DWORD *)(v8 + 1268);
+    v10 = *(_DWORD *)(v8 + 1260);
+    v11 = v9;
+    while ( 1 )
+    {
+      ++v7;
+      v12 = v11;
+      if ( v10 <= v7 )
+        break;
+      v4 = v9 + 17;
+      v11 += 17;
+      v14 = *v9 == 2;
+      v9 += 17;
+      if ( v14 )
+      {
+        if ( v12 == (_DWORD *)4 )
+          break;
+        ZenGarden::MouseDownWithFullWheelBarrow(this, a2, a3);
+        goto LABEL_16;
+      }
+    }
+  }
+  if ( (unsigned int)(a4 - 9) < 5 )
+  {
+    ZenGarden::MouseDownWithFeedingTool((int)this, a2, a3, a4);
+    return;
+  }
+  Board::ToolHitTest(*(_DWORD *)(*((_DWORD *)this + 39) + 1828), a2, a3, v20);
+  if ( v20[1] != (Plant *)1 )
+    goto LABEL_14;
+  v13 = v20[0];
+  v14 = v20[0] == 0;
+  if ( v20[0] )
+  {
+    v4 = (_DWORD *)*((_DWORD *)v20[0] + 82);
+    v14 = (_DWORD *)((char *)v4 + 1) == 0;
+  }
+  if ( v14 )
+  {
+LABEL_14:
+    v15 = *((_DWORD *)this + 39);
+    v16 = 9;
+  }
+  else
+  {
+    if ( a4 == 14 )
+    {
+      *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 40) + 652) + 12) + 52) = *((_DWORD *)v20[0] + 12);
+      *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 40) + 652) + 12) + 56) = *((_DWORD *)v13 + 81);
+      *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 40) + 652) + 12) + 60) = 3;
+      *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 40) + 652) + 12) + 68) = *(_DWORD *)(*((_DWORD *)v13 + 88)
+                                                                                                + 4);
+      (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 39) + 216))(*((_DWORD *)this + 39), Sexy::SOUND_TAP);
+      return;
+    }
+    if ( a4 != 16 )
+    {
+      if ( a4 == 15 )
+        ZenGarden::MouseDownWithMoneySign((Board **)this, v20[0]);
+      return;
+    }
+    v17 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+    Plant::Die(v20[0]);
+    TopPlantAt = Board::GetTopPlantAt(*((_DWORD *)this + 40), *((_DWORD *)v13 + 13), *((_DWORD *)v13 + 7), 9);
+    if ( TopPlantAt )
+      Plant::Die(TopPlantAt);
+    v19 = (_DWORD *)(v17 + 68 * (_DWORD)v4);
+    v19[317] = 2;
+    v19[318] = 0;
+    v19[319] = 0;
+    v16 = 7;
+    v15 = *((_DWORD *)this + 39);
+  }
+  LawnApp::PlayFoley(v15, v16);
+LABEL_16:
+  Board::ClearCursor(*((Board **)this + 40), 0);
+}
+
+
+3771. __ZN9ZenGarden15PlantFertilizedEP5Plant  (Address: 0x199ef4)
+伪c代码:
+int __fastcall ZenGarden::PlantFertilized(ZenGarden *this, Plant *a2)
+{
+  _DWORD *v4; // r6
+  int v5; // r0
+  int *v6; // r10
+  Plant *TopPlantAt; // r0
+  int result; // r0
+  int v9; // r1
+  int v10; // r0
+
+  v4 = (_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 68 * *((_DWORD *)a2 + 82));
+  v4[328] = time(0);
+  v4[326] = 0;
+  v4[324] = 0;
+  v6 = v4 + 323;
+  v5 = v4[323];
+  v4[323] = v5 + 1;
+  v4[332] = 0;
+  if ( v5 )
+  {
+    *((_DWORD *)a2 + 24) = 100;
+    LawnApp::PlayFoley(*((_DWORD *)this + 39), 62);
+  }
+  else
+  {
+    Plant::Die(a2);
+    TopPlantAt = Board::GetTopPlantAt(*((_DWORD *)this + 40), *((_DWORD *)a2 + 13), *((_DWORD *)a2 + 7), 9);
+    if ( TopPlantAt )
+      Plant::Die(TopPlantAt);
+    ZenGarden::PlacePottedPlant(this, *((_DWORD *)a2 + 82), 1);
+    (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 39) + 216))(
+      *((_DWORD *)this + 39),
+      Sexy::SOUND_LOADINGBAR_FLOWER);
+  }
+  LawnApp::PlayFoley(*((_DWORD *)this + 39), 4);
+  result = *v6;
+  if ( *v6 == 3 )
+  {
+    v9 = *((_DWORD *)a2 + 2);
+    v10 = *((_DWORD *)this + 40);
+    if ( v4[316] == 38 )
+    {
+      return Board::AddCoin(v10, v9 + 40, *((_DWORD *)a2 + 3), 3, 3);
+    }
+    else
+    {
+      Board::AddCoin(v10, v9 + 10, *((_DWORD *)a2 + 3), 3, 3);
+      return Board::AddCoin(*((_DWORD *)this + 40), *((_DWORD *)a2 + 2) + 70, *((_DWORD *)a2 + 3), 3, 3);
+    }
+  }
+  else if ( result == 2 )
+  {
+    Board::AddCoin(*((_DWORD *)this + 40), *((_DWORD *)a2 + 2) + 30, *((_DWORD *)a2 + 3), 2, 3);
+    return Board::AddCoin(*((_DWORD *)this + 40), *((_DWORD *)a2 + 2) + 50, *((_DWORD *)a2 + 3), 2, 3);
+  }
+  else if ( result == 1 )
+  {
+    return Board::AddCoin(*((_DWORD *)this + 40), *((_DWORD *)a2 + 2) + 20, *((_DWORD *)a2 + 3), 2, 3);
+  }
+  return result;
+}
+
+
+3772. __ZN9ZenGarden13DoFeedingToolEii13GridItemState  (Address: 0x19a0b0)
+伪c代码:
+void __fastcall ZenGarden::DoFeedingTool(int a1, Sexy *a2, Sexy *a3, int a4)
+{
+  int v4; // r0
+  int v5; // r2
+  void *v6; // r1
+  int v7; // r12
+  int i; // lr
+  unsigned int v9; // r1
+  int v10; // r1
+  int v11; // r1
+  _DWORD *v12; // r3
+  int v13; // lr
+  int v14; // r2
+  int v15; // r2
+  Plant *TopPlantAt; // r0
+  Plant *v17; // r4
+  int PlantsNeed; // r0
+  bool v19; // zf
+  _BOOL4 v20; // r5
+  bool v21; // zf
+  bool v22; // zf
+  bool v23; // zf
+  int v24; // r0
+  bool v25; // zf
+  int v26; // r0
+  _DWORD *v27; // r1
+  int v28; // r2
+  int v29; // r12
+  int *v30; // r3
+  int v31; // lr
+  int v32; // t1
+  int v33; // r4
+  int v34; // r4
+  int v35; // [sp+4h] [bp-C4h]
+  Plant *v39; // [sp+14h] [bp-B4h] BYREF
+  _BYTE v40[8]; // [sp+18h] [bp-B0h] BYREF
+  _BYTE v41[8]; // [sp+20h] [bp-A8h] BYREF
+  _BYTE v42[8]; // [sp+28h] [bp-A0h] BYREF
+  _BYTE v43[8]; // [sp+30h] [bp-98h] BYREF
+
+  v35 = a4;
+  if ( a4 == 18 )
+  {
+    v39 = 0;
+    while ( Board::IteratePlants(*(_DWORD *)(a1 + 160), (int)&v39) )
+    {
+      if ( Board::IsPlantInGoldWateringCanRange(*(Board **)(a1 + 160), a2, a3, v39)
+        && ZenGarden::GetPlantsNeed(
+             *(_DWORD *)(*(_DWORD *)(a1 + 156) + 1936) + 68 * *((_DWORD *)v39 + 82),
+             *(_DWORD *)(*(_DWORD *)(a1 + 156) + 1936) + 68 * *((_DWORD *)v39 + 82) + 1264) == 1 )
+      {
+        ZenGarden::PlantWatered((ZenGarden *)a1, v39);
+      }
+    }
+  }
+  else
+  {
+    v4 = *(_DWORD *)(a1 + 160);
+    v5 = *(_DWORD *)(v4 + 22164);
+    switch ( v5 )
+    {
+      case 8:
+        a4 = 8;
+        v6 = &gAquariumGridPlacement;
+        break;
+      case 7:
+        a4 = 32;
+        v6 = &gGreenhouseGridPlacement;
+        break;
+      case 6:
+        a4 = 8;
+        v6 = &gMushroomGridPlacement;
+        break;
+      default:
+        v6 = 0;
+        break;
+    }
+    v7 = (int)v6 + 8;
+    for ( i = 0; ; ++i )
+    {
+      v9 = -1;
+      if ( i >= a4 )
+        break;
+      v10 = *(_DWORD *)(v7 - 8);
+      if ( v10 <= (int)a2 && v10 + 80 >= (int)a2 )
+      {
+        v11 = *(_DWORD *)(v7 - 4);
+        if ( v11 <= (int)a3 && v11 + 85 >= (int)a3 )
+        {
+          v9 = *(_DWORD *)v7;
+          break;
+        }
+      }
+      v7 += 16;
+    }
+    if ( v5 == 8 )
+    {
+      v7 = 8;
+      v12 = &gAquariumGridPlacement;
+      v13 = 0;
+    }
+    else if ( v5 == 7 )
+    {
+      v7 = 32;
+      v12 = &gGreenhouseGridPlacement;
+      v13 = 0;
+    }
+    else
+    {
+      if ( v5 == 6 )
+      {
+        v7 = 8;
+        v12 = &gMushroomGridPlacement;
+      }
+      else
+      {
+        v12 = 0;
+      }
+      v13 = 0;
+    }
+    while ( 1 )
+    {
+      v14 = -1;
+      if ( v13 >= v7 )
+        break;
+      if ( *v12 <= (int)a2 && *v12 + 80 >= (int)a2 )
+      {
+        v15 = v12[1];
+        if ( v15 <= (int)a3 && v15 + 85 >= (int)a3 )
+        {
+          v14 = v12[3];
+          break;
+        }
+      }
+      v12 += 4;
+      ++v13;
+    }
+    TopPlantAt = Board::GetTopPlantAt(v4, v9, v14, 4);
+    if ( TopPlantAt )
+    {
+      v17 = TopPlantAt;
+      PlantsNeed = ZenGarden::GetPlantsNeed(
+                     *(_DWORD *)(*(_DWORD *)(a1 + 156) + 1936) + 68 * *((_DWORD *)v17 + 82),
+                     *(_DWORD *)(*(_DWORD *)(a1 + 156) + 1936) + 68 * *((_DWORD *)v17 + 82) + 1264);
+      v19 = PlantsNeed == 1;
+      if ( PlantsNeed == 1 )
+        v19 = v35 == 14;
+      if ( v19 )
+      {
+        ZenGarden::PlantWatered((ZenGarden *)a1, v17);
+        v20 = v35 == 15;
+      }
+      else
+      {
+        v20 = v35 == 15;
+        v21 = PlantsNeed == 2;
+        if ( PlantsNeed == 2 )
+          v21 = v35 == 15;
+        if ( v21 )
+        {
+          ZenGarden::PlantFertilized((ZenGarden *)a1, v17);
+        }
+        else
+        {
+          v22 = PlantsNeed == 3;
+          if ( PlantsNeed == 3 )
+            v22 = v35 == 16;
+          if ( v22 )
+            goto LABEL_55;
+          v23 = PlantsNeed == 4;
+          if ( PlantsNeed == 4 )
+            v23 = v35 == 17;
+          if ( v23 )
+LABEL_55:
+            ZenGarden::PlantFulfillNeed((ZenGarden *)a1, v17);
+        }
+      }
+      v24 = *(_DWORD *)(*(_DWORD *)(a1 + 160) + 22220);
+      v25 = v24 == 26;
+      if ( v24 == 26 )
+        v25 = v20;
+      if ( v25 )
+      {
+        v26 = *(_DWORD *)(a1 + 156);
+        v27 = *(_DWORD **)(v26 + 1936);
+        v28 = v27[315];
+        if ( v28 < 1 )
+          goto LABEL_65;
+        v29 = 0;
+        v30 = v27 + 323;
+        v31 = 0;
+        do
+        {
+          v32 = *v30;
+          v30 += 17;
+          ++v29;
+          v31 += v32 != 0;
+        }
+        while ( v29 < v28 );
+        if ( v31 < 2 )
+        {
+LABEL_65:
+          if ( v27[235] == 1000 )
+          {
+            v27[235] = 1005;
+            v34 = *(_DWORD *)(*(_DWORD *)(a1 + 156) + 1828);
+            std::allocator<wchar_t>::allocator(v43);
+            std::wstring::basic_string(v42, "[", v43);
+            Board::DisplayAdvice(v34, (int)v42, 9, -1, 0);
+            std::wstring::~wstring(v42);
+            std::allocator<wchar_t>::~allocator(v43);
+          }
+        }
+        else
+        {
+          *(_DWORD *)(*(_DWORD *)(v26 + 1828) + 22220) = 27;
+          v33 = *(_DWORD *)(*(_DWORD *)(a1 + 156) + 1828);
+          std::allocator<wchar_t>::allocator(v41);
+          std::wstring::basic_string(v40, "[", v41);
+          Board::DisplayAdvice(v33, (int)v40, 13, -1, 0);
+          std::wstring::~wstring(v40);
+          std::allocator<wchar_t>::~allocator(v41);
+          *(_BYTE *)(*(_DWORD *)(*(_DWORD *)(a1 + 160) + 344) + 26) = 0;
+          *(_BYTE *)(*(_DWORD *)(*(_DWORD *)(a1 + 160) + 344) + 225) = 0;
+          Board::TutorialArrowRemove(*(Board **)(a1 + 160));
+        }
+      }
+    }
+  }
+}
+
+
+3773. __ZN9ZenGarden11LeaveGardenEb  (Address: 0x19a6e4)
+伪c代码:
+int __fastcall ZenGarden::LeaveGarden(ZenGarden *this, int a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  bool v4; // zf
+  int v6; // r0
+  GridItem *v7; // r0
+  int v8; // r1
+  float32x2_t v9; // d0
+  int CoinValue; // r0
+  int v11; // r1
+  int result; // r0
+  Coin *v13; // [sp+0h] [bp-18h] BYREF
+  GridItem *v14[5]; // [sp+4h] [bp-14h] BYREF
+
+  v4 = a2 == 0;
+  if ( a2 )
+    v4 = *((_DWORD *)this + 41) == 0;
+  if ( v4 )
+    ZenGarden::SaveGardenProductionState(this);
+  v6 = *((_DWORD *)this + 40);
+  if ( v6 )
+  {
+    v14[0] = 0;
+    if ( Board::IterateGridItems(v6, (int)v14) )
+    {
+      do
+      {
+        v7 = v14[0];
+        v8 = *((_DWORD *)v14[0] + 2);
+        if ( v8 == 9 )
+        {
+          v2.i32[0] = *((_DWORD *)v14[0] + 9);
+          v3.i32[0] = *((_DWORD *)v14[0] + 10);
+          v2 = (float32x2_t)vcvt_s32_f32(v2);
+          v3 = (float32x2_t)vcvt_s32_f32(v3);
+          ZenGarden::DoFeedingTool((int)this, (Sexy *)v2.i32[0], (Sexy *)v3.i32[0], *((_DWORD *)v14[0] + 3));
+          GridItem::GridItemDie(v14[0]);
+          v7 = v14[0];
+          v8 = *((_DWORD *)v14[0] + 2);
+        }
+        if ( v8 == 10 )
+        {
+          v2.i32[0] = *((_DWORD *)v7 + 9);
+          v9 = (float32x2_t)vcvt_s32_f32(v2);
+          *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 1200) = v9.i32[0];
+          v9.i32[0] = *((_DWORD *)v14[0] + 10);
+          v2 = (float32x2_t)vcvt_s32_f32(v9);
+          *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 1204) = v2.i32[0];
+          GridItem::GridItemDie(v14[0]);
+        }
+      }
+      while ( Board::IterateGridItems(*((_DWORD *)this + 40), (int)v14) );
+    }
+    v13 = 0;
+    while ( Board::IterateCoins(*((_DWORD *)this + 40), (int)&v13) )
+    {
+      if ( *((_BYTE *)v13 + 92) )
+      {
+        Coin::ScoreCoin(v13);
+      }
+      else
+      {
+        if ( *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 964)
+          && (time(0) - *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 1196) < 3600
+           || time(0) - *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 964) <= 180)
+          && !*((_DWORD *)this + 41) )
+        {
+          CoinValue = Coin::GetCoinValue(*((_DWORD *)v13 + 25));
+          v11 = *((_DWORD *)this + 40);
+          if ( v11 )
+            *(_DWORD *)(v11 + 22768) += CoinValue;
+          *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 15168) += CoinValue;
+        }
+        Coin::Die(v13);
+      }
+    }
+  }
+  result = *((unsigned __int8 *)this + 177);
+  if ( !*((_BYTE *)this + 177) )
+    return LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 39));
+  return result;
+}
+
+
+3774. __ZN9ZenGarden9OpenStoreEv  (Address: 0x19a8f8)
+伪c代码:
+void __fastcall ZenGarden::OpenStore(ZenGarden *this)
+{
+  Board *v1; // r0
+  StoreScreen *v2; // r0
+  StoreScreen *v3; // r5
+  int v4; // r4
+  _BYTE v6[8]; // [sp+8h] [bp-A0h] BYREF
+  _BYTE v7[8]; // [sp+10h] [bp-98h] BYREF
+
+  if ( !(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 39) + 296))(*((_DWORD *)this + 39), 4) )
+  {
+    v1 = (Board *)*((_DWORD *)this + 40);
+    if ( v1 )
+      Board::ClearCursor(v1, 1);
+    ZenGarden::LeaveGarden(this, 0);
+    v2 = (StoreScreen *)LawnApp::ShowStoreScreen(*((_DWORD *)this + 39), (int)this, 0);
+    v3 = v2;
+    if ( *(_DWORD *)(*((_DWORD *)this + 40) + 22220) == 25 )
+    {
+      StoreScreen::SetupForIntro(v2, 2600, 0);
+      *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 940) = 1005;
+    }
+    v4 = *((_DWORD *)v3 + 72);
+    std::allocator<wchar_t>::allocator(v7);
+    std::wstring::basic_string(v6, "[", v7);
+    NewLawnButton::SetLabel(v4, (int)v6);
+    std::wstring::~wstring(v6);
+    std::allocator<wchar_t>::~allocator(v7);
+    *((_DWORD *)v3 + 83) = 2;
+  }
+}
+
+
+3775. __ZN9ZenGarden15ZenGardenUpdateEb  (Address: 0x19ab14)
+伪c代码:
+void __fastcall ZenGarden::ZenGardenUpdate(ZenGarden *this, int a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  int v4; // r0
+  int v5; // r1
+  int v6; // r0
+  int v7; // r1
+  int v8; // r0
+  int v9; // r1
+  int v10; // r4
+  int v11; // r5
+  int v12; // r0
+  int *v13; // r0
+  int v14; // r1
+  int v15; // r2
+  int *v16; // r1
+  int v17; // r3
+  int v18; // r12
+  int v19; // t1
+  GridItem *v20; // r6
+  int v21; // r0
+  int v22; // r3
+  int v23; // r1
+  int v24; // r0
+  int v25; // r0
+  int v26; // r4
+  int v27; // r5
+  int v28; // r8
+  int PlantsNeed; // r0
+  int v30; // r4
+  GridItem *v33; // [sp+10h] [bp-A8h] BYREF
+  Plant *v34; // [sp+14h] [bp-A4h] BYREF
+  _BYTE v35[8]; // [sp+18h] [bp-A0h] BYREF
+  _BYTE v36[8]; // [sp+20h] [bp-98h] BYREF
+
+  ++*((_DWORD *)this + 42);
+  if ( !(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 39) + 296))(*((_DWORD *)this + 39), 4) )
+  {
+    LawnApp::UpdateCrazyDave(*((_DWORD *)this + 39), a2);
+    v4 = *((_DWORD *)this + 40);
+    v5 = *(_DWORD *)(v4 + 652);
+    v6 = *(_DWORD *)(v4 + 672);
+    if ( v5 && *(_DWORD *)(*(_DWORD *)(v5 + 12) + 60) )
+    {
+      *(_QWORD *)(v6 + 88) = 0xBB800000000LL;
+    }
+    else if ( !*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1828) + 22220) )
+    {
+      v7 = *(_DWORD *)(v6 + 92);
+      if ( v7 >= 1 )
+        *(_DWORD *)(v6 + 92) = v7 - 1;
+    }
+    v8 = *((_DWORD *)this + 39);
+    v9 = *(_DWORD *)(v8 + 1936);
+    if ( v9 )
+    {
+      if ( *(int *)(v9 + 1260) >= 1 )
+      {
+        v10 = 0;
+        v11 = 1264;
+        do
+        {
+          ZenGarden::RefreshPlantNeeds(v8, v9 + v11);
+          v11 += 68;
+          ++v10;
+          v8 = *((_DWORD *)this + 39);
+          v9 = *(_DWORD *)(v8 + 1936);
+        }
+        while ( *(_DWORD *)(v9 + 1260) > v10 );
+      }
+      v12 = *(_DWORD *)(v8 + 1828);
+      if ( v12 && *(_DWORD *)(*(_DWORD *)(v12 + 336) + 524) == 20 )
+        Board::ShowCoinBank(*((_DWORD *)this + 40));
+    }
+    ZenGarden::CheckForEnlightenment((int *)this);
+    v13 = (int *)*((_DWORD *)this + 40);
+    if ( v13[5548] >= 200 )
+    {
+      v14 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+      v15 = *(_DWORD *)(v14 + 1260);
+      if ( v15 >= 1 )
+      {
+        v16 = (int *)(v14 + 1292);
+        v17 = 0;
+        v18 = 0;
+        do
+        {
+          v19 = *v16;
+          v16 += 17;
+          ++v17;
+          v18 += v19 == 3;
+        }
+        while ( v17 < v15 );
+        if ( v18 >= 10 )
+        {
+          Board::GrantAchievement(v13, 33, 1);
+          v13 = (int *)*((_DWORD *)this + 40);
+        }
+      }
+    }
+    v34 = 0;
+    if ( Board::IteratePlants((int)v13, (int)&v34) )
+    {
+      do
+      {
+        if ( *((_DWORD *)v34 + 82) != -1 )
+          ZenGarden::PottedPlantUpdate(this, v34);
+      }
+      while ( Board::IteratePlants(*((_DWORD *)this + 40), (int)&v34) );
+    }
+    v33 = 0;
+    while ( Board::IterateGridItems(*((_DWORD *)this + 40), (int)&v33) )
+    {
+      v20 = v33;
+      if ( *((_DWORD *)v33 + 2) == 9 )
+      {
+        v21 = LawnApp::ReanimationTryToGet(*((_DWORD *)this + 39), *((_DWORD *)v33 + 13));
+        if ( v21 )
+        {
+          v22 = *((_DWORD *)v20 + 3);
+          v23 = 1;
+          v24 = *(_DWORD *)(v21 + 92);
+          if ( v22 == 17 )
+            v23 = 2;
+          if ( v24 >= v23 )
+          {
+            v2.i32[0] = *((_DWORD *)v20 + 9);
+            v3.i32[0] = *((_DWORD *)v20 + 10);
+            v2 = (float32x2_t)vcvt_s32_f32(v2);
+            v3 = (float32x2_t)vcvt_s32_f32(v3);
+            ZenGarden::DoFeedingTool((int)this, (Sexy *)v2.i32[0], (Sexy *)v3.i32[0], v22);
+            GridItem::GridItemDie(v20);
+          }
+        }
+      }
+      if ( *((_DWORD *)v33 + 2) == 10 )
+        ZenGarden::StinkyUpdate(this, v33);
+    }
+    if ( *(_DWORD *)(*((_DWORD *)this + 40) + 22220) == 24 )
+    {
+      v25 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+      if ( *(int *)(v25 + 1260) >= 1 )
+      {
+        v26 = 0;
+        v27 = 1264;
+        v28 = 0;
+        do
+        {
+          PlantsNeed = ZenGarden::GetPlantsNeed(v25, v25 + v27);
+          v27 += 68;
+          ++v26;
+          v28 += PlantsNeed == 2;
+          v25 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+        }
+        while ( *(_DWORD *)(v25 + 1260) > v26 );
+        if ( v28 >= 1 )
+        {
+          v30 = *((_DWORD *)this + 40);
+          std::allocator<wchar_t>::allocator(v36);
+          std::wstring::basic_string(v35, "[", v36);
+          Board::DisplayAdvice(v30, (int)v35, 12, -1, 0);
+          std::wstring::~wstring(v35);
+          std::allocator<wchar_t>::~allocator(v36);
+          *(_DWORD *)(*((_DWORD *)this + 40) + 22220) = 25;
+          *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 40) + 348) + 26) = 0;
+          *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 40) + 348) + 225) = 0;
+        }
+      }
+    }
+    ZenGarden::UpdateZenCursor(this);
+  }
+}
+
+
+3776. __ZN9ZenGarden14AddPottedPlantEP11PottedPlantii10GardenType  (Address: 0x19b054)
+伪c代码:
+int __fastcall ZenGarden::AddPottedPlant(ZenGarden *a1, const void *a2, int a3, int a4, int a5)
+{
+  int v8; // r0
+  int *v9; // r8
+  int *v10; // r10
+  bool v11; // zf
+  int result; // r0
+  int *v13; // r4
+  int v14; // [sp+0h] [bp-1Ch]
+
+  v8 = *(_DWORD *)(*((_DWORD *)a1 + 39) + 1936);
+  v14 = *(_DWORD *)(v8 + 1260);
+  v9 = (int *)(v8 + 68 * v14);
+  memcpy(v9 + 316, a2, 0x44u);
+  v10 = v9 + 318;
+  v9[317] = a5;
+  v11 = a3 == -1;
+  v9[321] = 0;
+  if ( a3 != -1 )
+    v11 = a4 == -1;
+  if ( v11 )
+  {
+    ZenGarden::FindOpenZenGardenSpot(a1, v9 + 318, v9 + 319);
+  }
+  else
+  {
+    *v10 = a3;
+    v9[319] = a4;
+  }
+  ++*(_DWORD *)(*(_DWORD *)(*((_DWORD *)a1 + 39) + 1936) + 1260);
+  result = *(_DWORD *)(*((_DWORD *)a1 + 39) + 1888);
+  if ( result == 43 )
+  {
+    result = *((_DWORD *)a1 + 40);
+    if ( result )
+    {
+      result = *((_DWORD *)a1 + 41);
+      if ( v9[317] == result )
+      {
+        v13 = ZenGarden::PlacePottedPlant(a1, v14, 1);
+        result = (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)a1 + 39) + 296))(*((_DWORD *)a1 + 39), 4);
+        if ( !result )
+          return Board::DoPlantingEffects(*((Board **)a1 + 40), *v10, v9[319], (Plant *)v13);
+      }
+    }
+  }
+  return result;
+}
+
+
+3777. __ZN9ZenGarden14AddPottedPlantEP11PottedPlant  (Address: 0x19b16c)
+伪c代码:
+int __fastcall ZenGarden::AddPottedPlant(ZenGarden *a1, const void *a2)
+{
+  return ZenGarden::AddPottedPlant(a1, a2, -1, -1, 0);
+}
+
+
+3778. __ZN9ZenGarden22AdvanceCrazyDaveDialogEv  (Address: 0x19b194)
+伪c代码:
+_DWORD *__fastcall ZenGarden::AdvanceCrazyDaveDialog(ZenGarden *this)
+{
+  _DWORD *result; // r0
+  LawnApp *v3; // r0
+  int v4; // r1
+  bool v5; // zf
+  int v6; // r0
+  int v7; // r1
+  bool v8; // zf
+  _DWORD v9[6]; // [sp+8h] [bp-58h] BYREF
+  int v10; // [sp+20h] [bp-40h]
+  int v11; // [sp+2Ch] [bp-34h]
+
+  result = (_DWORD *)*((_DWORD *)this + 39);
+  if ( result[493] != -1 )
+  {
+    result = (_DWORD *)(*(int (__fastcall **)(_DWORD *, int))(*result + 296))(result, 4);
+    if ( !result )
+    {
+      result = (_DWORD *)(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 39) + 296))(
+                           *((_DWORD *)this + 39),
+                           49);
+      if ( !result )
+      {
+        v3 = (LawnApp *)*((_DWORD *)this + 39);
+        v4 = *((_DWORD *)v3 + 493);
+        v5 = v4 == 2053;
+        if ( v4 != 2053 )
+          v5 = v4 == 2063;
+        if ( v5 )
+        {
+          ZenGarden::ShowTutorialArrowOnWateringCan(this);
+          v3 = (LawnApp *)*((_DWORD *)this + 39);
+        }
+        v6 = LawnApp::AdvanceCrazyDaveText(v3);
+        v7 = *((_DWORD *)this + 39);
+        if ( v6 )
+        {
+          result = *(_DWORD **)(v7 + 1972);
+          v8 = result == (_DWORD *)2052;
+          if ( result != (_DWORD *)2052 )
+            v8 = result == (_DWORD *)2062;
+          if ( v8 )
+          {
+            result = *(_DWORD **)(*(_DWORD *)(v7 + 1936) + 1260);
+            if ( !result )
+            {
+              PottedPlant::InitializePottedPlant(v9, 38);
+              v10 = RandRangeInt(2, 12);
+              v11 = 3;
+              ZenGarden::AddPottedPlant(*(ZenGarden **)(*((_DWORD *)this + 39) + 1920), v9, -1, -1, 0);
+              PottedPlant::InitializePottedPlant(v9, 38);
+              v10 = RandRangeInt(2, 12);
+              v11 = 3;
+              return (_DWORD *)ZenGarden::AddPottedPlant(*(ZenGarden **)(*((_DWORD *)this + 39) + 1920), v9, -1, -1, 0);
+            }
+          }
+        }
+        else
+        {
+          return (_DWORD *)LawnApp::CrazyDaveLeave(*((LawnApp **)this + 39));
+        }
+      }
+    }
+  }
+  return result;
+}
+
+
+3779. __ZN9ZenGarden18MouseDownZenGardenEiiiP9HitResult  (Address: 0x19b2ec)
+伪c代码:
+int __fastcall ZenGarden::MouseDownZenGarden(int *a1, int a2, int a3, int a4, int a5)
+{
+  int v8; // r1
+  int v9; // r0
+  int v10; // r2
+  bool v11; // zf
+  int v12; // r1
+  int result; // r0
+  int v14; // r2
+  int v15; // r0
+  _DWORD *v16; // r1
+  int v17; // r0
+  _DWORD *v18; // r3
+  _DWORD *v19; // r8
+  _DWORD *v20; // r0
+  int v21; // r1
+  int v22; // r0
+  Plant *v23; // r8
+  int v24; // r1
+  int v25; // r4
+  _DWORD *v26; // r0
+  int v27; // r3
+  int v28; // r12
+  int v29; // r5
+  Plant *TopPlantAt; // r0
+  _DWORD *v31; // r0
+  int v32; // [sp+0h] [bp-30h] BYREF
+  int v33; // [sp+4h] [bp-2Ch]
+  int v34; // [sp+8h] [bp-28h]
+  int v35; // [sp+Ch] [bp-24h]
+  int v36; // [sp+10h] [bp-20h] BYREF
+  int v37; // [sp+14h] [bp-1Ch]
+  int v38; // [sp+18h] [bp-18h]
+  int v39; // [sp+1Ch] [bp-14h]
+
+  a1[86] = 0;
+  v8 = *(_DWORD *)(a1[40] + 672);
+  if ( *(_DWORD *)(v8 + 88) == 8 )
+    *(_DWORD *)(v8 + 88) = 0;
+  *(_DWORD *)(v8 + 92) = 3000;
+  v9 = a1[40];
+  v10 = *(_DWORD *)(a5 + 4);
+  v11 = v10 == 21;
+  v12 = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(v9 + 652) + 12) + 60);
+  if ( v10 == 21 )
+    v11 = v12 == 0;
+  if ( v11 )
+  {
+    *(_DWORD *)(*(_DWORD *)(a1[39] + 1936) + 964) = time(0);
+    (*(void (__fastcall **)(int, int))(*(_DWORD *)a1[39] + 216))(a1[39], Sexy::SOUND_TAP);
+    Board::ClearAdvice(a1[40], 58);
+    *(_DWORD *)(*(_DWORD *)(gLawnApp + 1936) + 1188) = 1;
+  }
+  else if ( v12 == 3 )
+  {
+    if ( Board::CanUseGameObject(v9, 13) )
+    {
+      Board::GetZenButtonRect(&v32, a1[40], 13);
+      v20 = (_DWORD *)a1[40];
+      v21 = *(_DWORD *)(*(_DWORD *)(v20[163] + 12) + 68);
+      if ( v21 )
+      {
+        if ( v20[49] > (unsigned int)(unsigned __int16)v21 )
+        {
+          v22 = v20[47];
+          if ( *(_DWORD *)(v22 + 8 * (unsigned __int16)v21 + 4) == v21 )
+          {
+            v23 = *(Plant **)(v22 + 8 * (unsigned __int16)v21);
+            if ( v23 )
+            {
+              if ( v32 <= a2 && v34 + v32 > a2 && v33 <= a3 && v35 + v33 > a3 )
+              {
+                v24 = -1;
+                v25 = *(_DWORD *)(a1[39] + 1936);
+                v26 = (_DWORD *)(v25 + 1268);
+                v27 = v25 + 1268;
+                while ( 1 )
+                {
+                  ++v24;
+                  v28 = v27;
+                  if ( *(_DWORD *)(v25 + 1260) <= v24 )
+                    break;
+                  v27 += 68;
+                  v11 = *v26 == 2;
+                  v26 += 17;
+                  if ( v11 )
+                  {
+                    if ( v28 != 4 )
+                      goto LABEL_8;
+                    break;
+                  }
+                }
+                v29 = *((_DWORD *)v23 + 82);
+                Plant::Die(v23);
+                TopPlantAt = Board::GetTopPlantAt(a1[40], *((_DWORD *)v23 + 13), *((_DWORD *)v23 + 7), 9);
+                if ( TopPlantAt )
+                  Plant::Die(TopPlantAt);
+                v31 = (_DWORD *)(v25 + 68 * v29);
+                v31[317] = 2;
+                v31[318] = 0;
+                v31[319] = 0;
+                LawnApp::PlayFoley(a1[39], 7);
+                Board::ClearCursor((Board *)a1[40], 0);
+                return 1;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  else if ( v12 == 14 && Board::CanUseGameObject(v9, 13) )
+  {
+    Board::GetZenButtonRect(&v36, a1[40], 13);
+    v14 = -1;
+    v15 = *(_DWORD *)(a1[39] + 1936);
+    v16 = (_DWORD *)(v15 + 1264);
+    v17 = *(_DWORD *)(v15 + 1260);
+    v18 = v16;
+    do
+    {
+      ++v14;
+      v19 = 0;
+      if ( v17 <= v14 )
+        break;
+      v19 = v18;
+      v11 = v16[1] == 2;
+      v16 += 17;
+      v18 += 17;
+    }
+    while ( !v11 );
+    if ( v36 <= a2 && v38 + v36 > a2 && v37 <= a3 && v39 + v37 > a3 && v19 )
+    {
+      Board::ClearCursor((Board *)a1[40], 0);
+      *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1[40] + 652) + 12) + 52) = *v19;
+      *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1[40] + 652) + 12) + 56) = -1;
+      *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1[40] + 652) + 12) + 60) = 5;
+      return 1;
+    }
+  }
+LABEL_8:
+  result = 0;
+  if ( *(_DWORD *)(a1[39] + 1972) == -1 )
+    return result;
+  ZenGarden::AdvanceCrazyDaveDialog((ZenGarden *)a1);
+  return 1;
+}
+
+
+3780. __ZN9ZenGarden18ZenGardenInitLevelEb  (Address: 0x19b634)
+伪c代码:
+void __fastcall ZenGarden::ZenGardenInitLevel(ZenGarden *this, char *a2)
+{
+  _BOOL4 v2; // r4
+  int v3; // r0
+  int v4; // r5
+  int v5; // r6
+  int Coins; // r0
+  int v7; // r4
+  int v8; // r0
+  int v9; // r0
+  int v10; // r4
+  int v11; // r5
+  int v12; // r0
+  int v13; // r0
+  int v14; // r4
+  int v15; // r2
+  int v16; // r5
+  int v17; // r0
+  char *v19; // [sp+4h] [bp-C4h]
+  char *v20; // [sp+4h] [bp-C4h]
+  int v21; // [sp+8h] [bp-C0h]
+  _BYTE v23[8]; // [sp+10h] [bp-B8h] BYREF
+  _BYTE v24[8]; // [sp+18h] [bp-B0h] BYREF
+  _BYTE v25[8]; // [sp+20h] [bp-A8h] BYREF
+  _BYTE v26[8]; // [sp+28h] [bp-A0h] BYREF
+  _BYTE v27[8]; // [sp+30h] [bp-98h] BYREF
+
+  v21 = *((_DWORD *)this + 39);
+  *((_DWORD *)this + 40) = *(_DWORD *)(v21 + 1828);
+  if ( !a2 )
+  {
+    *(_DWORD *)(v21 + 2128) = time(0);
+    v21 = *((_DWORD *)this + 39);
+  }
+  v2 = 1;
+  v3 = *(_DWORD *)(v21 + 1936);
+  if ( v3 )
+    v2 = *(_DWORD *)(v3 + 15164) == 0;
+  if ( *(int *)(v3 + 1260) >= 1 )
+  {
+    v4 = 0;
+    v5 = 1268;
+    do
+    {
+      if ( *(_DWORD *)(v3 + v5) == *((_DWORD *)this + 41) )
+      {
+        ZenGarden::PlacePottedPlant(this, v4, v2);
+        v21 = *((_DWORD *)this + 39);
+      }
+      ++v4;
+      v5 += 68;
+      v3 = *(_DWORD *)(v21 + 1936);
+    }
+    while ( *(_DWORD *)(v3 + 1260) > v4 );
+  }
+  if ( !a2 )
+  {
+    if ( ZenGarden::CheckForCheater(this, 0) )
+      goto LABEL_14;
+    v21 = *((_DWORD *)this + 39);
+  }
+  ZenGarden::CollectCoinsOnResume(this, *(PlayerInfo **)(v21 + 1936));
+LABEL_14:
+  *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 40) + 672) + 92) = 3000;
+  ZenGarden::AddStinky((int)this);
+  Music::StartGameMusic(*(Music **)(*((_DWORD *)this + 39) + 1952));
+  if ( !a2 )
+  {
+    Coins = PlayerInfo::GetCoins(*(PlayerInfo **)(*((_DWORD *)this + 39) + 1936), 0, 1);
+    LawnApp::GetMoneyString_IPSP((LawnApp *)v23, Coins);
+    v7 = std::string::c_str((std::string *)v23);
+    v8 = std::string::c_str((std::string *)&unk_5E4A28);
+    Sexy::LogEvent((Sexy *)0x696, 14, v7, (const char *)0xF, v8, 0);
+    v9 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+    v10 = *(_DWORD *)(v9 + 940) - 1000;
+    if ( v10 < 0 )
+      v10 = 0;
+    Sexy::StrFormat((Sexy *)v24, "%d", *(_DWORD *)(v9 + 1260));
+    v11 = std::string::c_str((std::string *)v24);
+    Sexy::StrFormat((Sexy *)v25, "%d", v10);
+    v12 = std::string::c_str((std::string *)v25);
+    Sexy::LogEvent((Sexy *)0x697, 14, v11, (const char *)0xE, v12, v19);
+    std::string::~string((std::string *)v25);
+    std::string::~string((std::string *)v24);
+    v13 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+    v14 = *(_DWORD *)(v13 + 972) - 1000;
+    if ( v14 < 0 )
+      v14 = 0;
+    v15 = *(_DWORD *)(v13 + 944) - 1000;
+    if ( v15 < 0 )
+      v15 = 0;
+    Sexy::StrFormat((Sexy *)v26, "%d", v15);
+    v16 = std::string::c_str((std::string *)v26);
+    Sexy::StrFormat((Sexy *)v27, "%d", v14);
+    v17 = std::string::c_str((std::string *)v27);
+    Sexy::LogEvent((Sexy *)0x698, 14, v16, (const char *)0xE, v17, v20);
+    std::string::~string((std::string *)v27);
+    std::string::~string((std::string *)v26);
+    std::string::~string((std::string *)v23);
+  }
+}
+
+
+3781. __ZN9ZenGarden14GotoNextGardenEv  (Address: 0x19bb60)
+伪c代码:
+void __fastcall ZenGarden::GotoNextGarden(ZenGarden *this)
+{
+  _DWORD *v2; // r4
+  _DWORD *v3; // r0
+  int v4; // r6
+  int v5; // r2
+  _DWORD *v6; // r5
+  int v7; // r0
+  _DWORD *v8; // r6
+  _DWORD *v9; // r1
+  int v10; // r10
+  int v11; // r1
+  int v12; // r0
+  int v13; // r4
+  ZenGarden *v14; // r0
+  int v15; // r4
+  int v16; // r1
+  int v17; // r0
+  _BYTE *v18; // r0
+  int v19; // r4
+  int v20; // r0
+  bool v21; // zf
+  _DWORD *v23; // [sp+8h] [bp-D8h]
+  int v24; // [sp+Ch] [bp-D4h]
+  _BYTE v25[8]; // [sp+10h] [bp-D0h] BYREF
+  _BYTE v26[8]; // [sp+18h] [bp-C8h] BYREF
+  _BYTE v27[8]; // [sp+20h] [bp-C0h] BYREF
+  _BYTE v28[8]; // [sp+28h] [bp-B8h] BYREF
+  _BYTE v29[8]; // [sp+30h] [bp-B0h] BYREF
+  _BYTE v30[8]; // [sp+38h] [bp-A8h] BYREF
+  _BYTE v31[8]; // [sp+40h] [bp-A0h] BYREF
+  _BYTE v32[8]; // [sp+48h] [bp-98h] BYREF
+
+  ZenGarden::LeaveGarden(this, 1);
+  *((_DWORD *)this + 42) = 0;
+  Board::ClearAdvice(*((_DWORD *)this + 40), -1);
+  v23 = (_DWORD *)*((_DWORD *)this + 40);
+  v24 = v23[48];
+  if ( v24 > 0 )
+  {
+    v2 = (_DWORD *)v23[47];
+    v3 = v2;
+    do
+    {
+      if ( v2[1] >= 0x10000u )
+      {
+        v4 = *(_DWORD *)(*v2 + 352);
+        free(*(void **)v4);
+        *(_DWORD *)v4 = 0;
+        v5 = v23[50];
+        v23[50] = (unsigned __int16)*(_DWORD *)(v4 + 4);
+        *(_DWORD *)(v4 + 4) = v5;
+        --v23[51];
+        v3 = (_DWORD *)v23[47];
+        v24 = v23[48];
+      }
+      v2 += 2;
+    }
+    while ( &v3[2 * v24] > v2 );
+  }
+  v23[48] = 0;
+  v23[50] = 0;
+  v6 = (_DWORD *)*((_DWORD *)this + 40);
+  v7 = v6[62];
+  if ( v7 > 0 )
+  {
+    v8 = (_DWORD *)v6[61];
+    v9 = v8;
+    do
+    {
+      if ( v8[1] >= 0x10000u )
+      {
+        v10 = *(_DWORD *)(*v8 + 220);
+        Coin::~Coin(*(Coin **)v10);
+        free(*(void **)v10);
+        *(_DWORD *)v10 = 0;
+        v11 = v6[64];
+        v6[64] = (unsigned __int16)*(_DWORD *)(v10 + 4);
+        *(_DWORD *)(v10 + 4) = v11;
+        --v6[65];
+        v9 = (_DWORD *)v6[61];
+        v7 = v6[62];
+      }
+      v8 += 2;
+    }
+    while ( &v9[2 * v7] > v8 );
+  }
+  v6[62] = 0;
+  v6[64] = 0;
+  EffectSystem::EffectSystemFreeAll(*(EffectSystem **)(*((_DWORD *)this + 39) + 1924));
+  v12 = *((_DWORD *)this + 41);
+  if ( v12 != 3 )
+  {
+    if ( v12 == 1 )
+    {
+      v14 = this;
+      if ( !*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 968) )
+      {
+        v15 = 0;
+        v16 = 7;
+        goto LABEL_20;
+      }
+    }
+    else
+    {
+      if ( v12 )
+        goto LABEL_22;
+      v13 = *(_DWORD *)(*((_DWORD *)this + 39) + 1936);
+      if ( *(_DWORD *)(v13 + 956) )
+      {
+        v14 = this;
+        v15 = 1;
+        v16 = 6;
+LABEL_20:
+        *((_DWORD *)v14 + 41) = v15;
+        *(_DWORD *)(*((_DWORD *)v14 + 40) + 22164) = v16;
+        goto LABEL_22;
+      }
+      if ( !*(_DWORD *)(v13 + 968) )
+        goto LABEL_22;
+    }
+    v14 = this;
+    v15 = 3;
+    v16 = 8;
+    goto LABEL_20;
+  }
+  *((_DWORD *)this + 41) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 40) + 22164) = 7;
+LABEL_22:
+  v17 = *(_DWORD *)(*((_DWORD *)this + 40) + 22164);
+  switch ( v17 )
+  {
+    case 8:
+      std::allocator<char>::allocator(v30, 22164);
+      std::string::string(v29, "DelayLoad_Zombiquarium", v30);
+      TodLoadResources((const std::string *)v29, 1);
+      std::string::~string((std::string *)v29);
+      v18 = v30;
+      break;
+    case 7:
+      std::allocator<char>::allocator(v28, 22164);
+      std::string::string(v27, "DelayLoad_GreenHouseGarden", v28);
+      TodLoadResources((const std::string *)v27, 1);
+      std::string::~string((std::string *)v27);
+      v18 = v28;
+      break;
+    case 6:
+      std::allocator<char>::allocator(v26, 22164);
+      std::string::string(v25, "DelayLoad_MushroomGarden", v26);
+      TodLoadResources((const std::string *)v25, 1);
+      std::string::~string((std::string *)v25);
+      v18 = v26;
+      break;
+    default:
+      goto LABEL_29;
+  }
+  std::allocator<char>::~allocator(v18);
+LABEL_29:
+  v19 = *((_DWORD *)this + 40);
+  v20 = *(_DWORD *)(v19 + 22164);
+  v21 = v20 == 6;
+  if ( v20 != 6 )
+    v21 = v20 == 8;
+  if ( v21 && !*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 39) + 1936) + 960) )
+  {
+    std::allocator<wchar_t>::allocator(v32);
+    std::wstring::basic_string(v31, "[", v32);
+    Board::DisplayAdvice(v19, (int)v31, 9, 65, 0);
+    std::wstring::~wstring(v31);
+    std::allocator<wchar_t>::~allocator(v32);
+  }
+  ZenGarden::ZenGardenInitLevel(this, (char *)1);
+}
+
+
+3782. __ZN9ZenGarden15DrawPottedPlantEPN4Sexy8GraphicsEffP11PottedPlantfbbb  (Address: 0x19c124)
+伪c代码:
+void __fastcall ZenGarden::DrawPottedPlant(
+        int a1,
+        const Sexy::Graphics *a2,
+        float a3,
+        int a4,
+        int *a5,
+        float32_t a6,
+        int a7,
+        int a8)
+{
+  float32x2_t v8; // d0
+  float32x2_t v9; // d1
+  float32x2_t v10; // d2
+  float32x2_t v11; // d3
+  float32x2_t v12; // d4
+  float32x2_t v13; // d5
+  float32x2_t v14; // d8
+  float32x2_t v15; // d9
+  float32x2_t v16; // d10
+  int v17; // r6
+  bool v18; // zf
+  int v19; // r0
+  int v20; // r3
+  char *v21; // r0
+  int v22; // r0
+  int v25; // [sp+1Ch] [bp-124h]
+  _BYTE v26[16]; // [sp+20h] [bp-120h] BYREF
+  unsigned __int32 v27; // [sp+30h] [bp-110h]
+  unsigned __int32 v28; // [sp+34h] [bp-10Ch]
+
+  Sexy::Graphics::Graphics((Sexy::Graphics *)v26, a2);
+  v27 = LODWORD(a6);
+  v28 = LODWORD(a6);
+  v25 = *a5;
+  v14.i32[0] = a4;
+  v15.f32[0] = a3;
+  if ( a5[7] )
+  {
+    if ( v25 == 9 )
+    {
+      v17 = 18;
+      v25 = 9;
+      goto LABEL_15;
+    }
+    if ( v25 == 24 )
+    {
+      if ( a5[1] == 3 )
+      {
+        v19 = 24;
+        goto LABEL_11;
+      }
+    }
+    else if ( v25 == 19 && a5[1] == 3 )
+    {
+      v19 = 19;
+LABEL_11:
+      v17 = 17;
+      v25 = v19;
+      goto LABEL_15;
+    }
+    v17 = a5[6];
+    goto LABEL_15;
+  }
+  v17 = 15;
+  v18 = v25 == 38;
+  v25 = 51;
+  if ( v18 )
+    v17 = 19;
+LABEL_15:
+  if ( a7 )
+  {
+    v16.f32[0] = a6;
+    if ( a8 )
+    {
+      v27 = 1056964608;
+      v28 = 1056964608;
+      v16.i32[0] = 0.5;
+    }
+    v8.i32[0] = 8.0;
+    v8 = vadd_f32(vmul_f32(v16, v8), v14);
+    v18 = !Plant::IsAquatic(v25);
+    v20 = 14;
+    if ( v18 )
+      v20 = 13;
+    Plant::DrawSeedType((int)v26, 33, -1, v20, a3, v8.f32[0], 1);
+    v27 = LODWORD(a6);
+    v28 = LODWORD(a6);
+  }
+  v8.f32[0] = a6;
+  if ( a5[4] == 1 )
+  {
+    v8.f32[0] = a6;
+    v8 = vneg_f32(v8);
+    v27 = v8.i32[0];
+  }
+  if ( a7 )
+  {
+    v12.f32[0] = a6;
+    v11.i32[0] = 0;
+    v21 = (char *)&POTTED_PLANT_DRAW_OFFSETS + 24 * v25;
+    v9.i32[0] = *((_DWORD *)v21 + 4);
+    v10.i32[0] = *((_DWORD *)v21 + 5);
+    v12 = vmul_f32(vcvt_f32_s32((int32x2_t)v9), v12);
+    v9 = vadd_f32(vmul_f32(vcvt_f32_s32((int32x2_t)v10), v8), v11);
+    v10 = vadd_f32(v12, v11);
+  }
+  else
+  {
+    v9.i32[0] = 0;
+    v10.i32[0] = 0;
+  }
+  v22 = a5[7];
+  if ( v22 == 2 )
+  {
+    v11.i32[0] = 0.75;
+    v13.f32[0] = a6;
+    v12.i32[0] = -2.0;
+    v10 = vadd_f32(v10, v12);
+    v27 = vmul_f32(v8, v11).u32[0];
+    v28 = vmul_f32(v13, v11).u32[0];
+  }
+  else if ( v22 == 1 )
+  {
+    v11.i32[0] = -4.0;
+    v12.i32[0] = 0.5;
+    v10 = vadd_f32(v10, v11);
+    v11.f32[0] = a6;
+    v27 = vmul_f32(v8, v12).u32[0];
+    v28 = vmul_f32(v11, v12).u32[0];
+  }
+  Plant::DrawSeedType((int)v26, v25, -1, v17, vadd_f32(v9, v15).f32[0], vadd_f32(v10, v14).f32[0], 1);
+  Sexy::Graphics::~Graphics((Sexy::Graphics *)v26);
+}
+
+
+3783. __ZN9ZenGarden19DrawPottedPlantIconEPN4Sexy8GraphicsEffP11PottedPlantb  (Address: 0x19c490)
+伪c代码:
+void __fastcall ZenGarden::DrawPottedPlantIcon(int a1, const Sexy::Graphics *a2, float a3, int a4, int *a5)
+{
+  ZenGarden::DrawPottedPlant((int)a5, a2, a3, a4, a5, 0.8, 1, 0);
+}
+
+
+3784. __ZThn4_N9ZenGardenD0Ev  (Address: 0x19c4cc)
+伪c代码:
+void __fastcall `non-virtual thunk to'ZenGarden::~ZenGarden(ZenGarden *this)
+{
+  char *v1; // [sp+4h] [bp-9Ch]
+
+  *((_DWORD *)this - 1) = &off_541358;
+  *(_DWORD *)this = off_54136C;
+  v1 = (char *)this - 4;
+  Sexy::WidgetContainer::RemoveAllWidgets(this, 1, 1);
+  Sexy::Widget::~Widget(this);
+  operator delete(v1);
+}
+
+
+3785. __ZN9ZenGardenD0Ev  (Address: 0x19c600)
+伪c代码:
+void __fastcall ZenGarden::~ZenGarden(ZenGarden *this)
+{
+  *(_DWORD *)this = &off_541358;
+  *((_DWORD *)this + 1) = off_54136C;
+  Sexy::WidgetContainer::RemoveAllWidgets((ZenGarden *)((char *)this + 4), 1, 1);
+  Sexy::Widget::~Widget((ZenGarden *)((char *)this + 4));
+  operator delete(this);
+}
+
+
+3786. __ZN9ZenGardenD1Ev  (Address: 0x19c744)
+伪c代码:
+void __fastcall ZenGarden::~ZenGarden(ZenGarden *this)
+{
+  *(_DWORD *)this = &off_541358;
+  *((_DWORD *)this + 1) = off_54136C;
+  Sexy::WidgetContainer::RemoveAllWidgets((ZenGarden *)((char *)this + 4), 1, 1);
+  Sexy::Widget::~Widget((ZenGarden *)((char *)this + 4));
+}
+
+
+3787. __ZThn4_N9ZenGardenD1Ev  (Address: 0x19c880)
+伪c代码:
+void __fastcall `non-virtual thunk to'ZenGarden::~ZenGarden(ZenGarden *this)
+{
+  *((_DWORD *)this - 1) = &off_541358;
+  *(_DWORD *)this = off_54136C;
+  Sexy::WidgetContainer::RemoveAllWidgets(this, 1, 1);
+  Sexy::Widget::~Widget(this);
+}
+
+
+3788. __ZN9ZenGardenC2Ev  (Address: 0x19c9a8)
+伪c代码:
+void __fastcall ZenGarden::ZenGarden(ZenGarden *this)
+{
+  int v2; // r0
+  int v3; // r1
+  int v4; // r0
+  bool v5; // zf
+  int v6; // r0
+  int v7; // r1
+  int *v8; // r2
+
+  *(_DWORD *)this = &off_526C88;
+  Sexy::Widget::Widget((ZenGarden *)((char *)this + 4));
+  *(_DWORD *)this = &off_541358;
+  *((_DWORD *)this + 1) = off_54136C;
+  v2 = Sexy::gSexyAppBase;
+  v3 = 0;
+  *((_DWORD *)this + 39) = Sexy::gSexyAppBase;
+  *((_DWORD *)this + 40) = 0;
+  *((_DWORD *)this + 41) = 0;
+  *((_DWORD *)this + 43) = 0;
+  *((_BYTE *)this + 176) = 0;
+  *((_BYTE *)this + 177) = 0;
+  *((_DWORD *)this + 42) = 0;
+  *((_DWORD *)this + 11) = 0;
+  *((_DWORD *)this + 12) = 0;
+  *((_DWORD *)this + 13) = *(_DWORD *)(v2 + 108);
+  *((_DWORD *)this + 14) = *(_DWORD *)(v2 + 112);
+  v4 = 0;
+  *((_DWORD *)this + 85) = 0;
+  do
+  {
+    v5 = v4 == 33;
+    if ( v4 != 33 )
+      v5 = v4 == 38;
+    if ( !v5 )
+    {
+      *((_DWORD *)this + v3 + 45) = v4;
+      v3 = *((_DWORD *)this + 85) + 1;
+      *((_DWORD *)this + 85) = v3;
+    }
+    ++v4;
+  }
+  while ( v4 != 40 );
+  *((_DWORD *)this + 86) = 0;
+  *((_DWORD *)this + 87) = 0;
+  v6 = Sexy::ZenGarden_PottedPlant_Count;
+  if ( Sexy::ZenGarden_PottedPlant_Count )
+  {
+    v7 = Sexy::ZenGarden_PottedPlant_Cached_Offset_Y;
+    v8 = (int *)&unk_52C7D0;
+    do
+    {
+      *v8 = v7;
+      v8 += 6;
+      --v6;
+    }
+    while ( v6 );
+  }
+  dword_52CAD4 = Sexy::ZenGarden_PottedPlant_Cached_Offset1_X;
+  dword_52CB04 = Sexy::ZenGarden_PottedPlant_Cached_Offset1_X;
+  dword_52CB7C = Sexy::ZenGarden_PottedPlant_Cached_Offset1_X;
+  dword_52CBF4 = Sexy::ZenGarden_PottedPlant_Cached_Offset1_X;
+  dword_52CCB4 = Sexy::ZenGarden_PottedPlant_Cached_Offset1_X;
+  dword_52CABC = Sexy::ZenGarden_PottedPlant_Cached_Offset2_X;
+  dword_52C7D4 = Sexy::ZenGarden_PottedPlant_Cached_Offset3_X;
+  dword_52C87C = Sexy::ZenGarden_PottedPlant_Cached_Offset3_X;
+  dword_52C90C = Sexy::ZenGarden_PottedPlant_Cached_Offset3_X;
+  dword_52CB4C = Sexy::ZenGarden_PottedPlant_Cached_Offset3_X;
+  dword_52CC0C = Sexy::ZenGarden_PottedPlant_Cached_Offset3_X;
+  dword_52C84C = Sexy::ZenGarden_PottedPlant_Cached_Offset4_X;
+  dword_52CA44 = Sexy::ZenGarden_PottedPlant_Cached_Offset4_X;
+}
+
+
+3789. __ZN9ZenGardenC1Ev  (Address: 0x19cb3c)
+伪c代码:
+void __fastcall ZenGarden::ZenGarden(ZenGarden *this)
+{
+  ZenGarden::ZenGarden(this);
+}
+

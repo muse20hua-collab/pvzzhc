@@ -1,0 +1,126 @@
+
+6642. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL11VertexENS_22BaseOpenGLStateManagerILNS_14OPENGL_VERSIONE1EEENS_24iPhoneOSRenderDeviceES11EE17SetWorldTransformEPKNS_11SexyMatrix4E  (Address: 0x2a31cc)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>,Sexy::iPhoneOSRenderDeviceES11>::SetWorldTransform(
+        int a1,
+        int *a2)
+{
+  _BYTE v4[72]; // [sp+0h] [bp-48h] BYREF
+
+  if ( !a2 )
+  {
+    Sexy::SexyMatrix4::LoadIdentity((Sexy::SexyMatrix4 *)v4);
+    a2 = (int *)v4;
+  }
+  return Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>::SetTransform(*(_DWORD *)(a1 + 32888), 0, a2);
+}
+
+
+6643. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL11VertexENS_22BaseOpenGLStateManagerILNS_14OPENGL_VERSIONE1EEENS_24iPhoneOSRenderDeviceES11EE16SetViewTransformEPKNS_11SexyMatrix4E  (Address: 0x2a3214)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>,Sexy::iPhoneOSRenderDeviceES11>::SetViewTransform(
+        int a1,
+        int *a2)
+{
+  _BYTE v4[72]; // [sp+0h] [bp-48h] BYREF
+
+  if ( !a2 )
+  {
+    Sexy::SexyMatrix4::LoadIdentity((Sexy::SexyMatrix4 *)v4);
+    a2 = (int *)v4;
+  }
+  return Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>::SetTransform(*(_DWORD *)(a1 + 32888), 1, a2);
+}
+
+
+6644. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL11VertexENS_22BaseOpenGLStateManagerILNS_14OPENGL_VERSIONE1EEENS_24iPhoneOSRenderDeviceES11EE22SetProjectionTransformEPKNS_11SexyMatrix4E  (Address: 0x2a325c)
+伪c代码:
+int __fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>,Sexy::iPhoneOSRenderDeviceES11>::SetProjectionTransform(
+        int a1,
+        int *a2)
+{
+  _BYTE v4[72]; // [sp+0h] [bp-48h] BYREF
+
+  if ( !a2 )
+  {
+    Sexy::SexyMatrix4::LoadIdentity((Sexy::SexyMatrix4 *)v4);
+    a2 = (int *)v4;
+  }
+  return Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)1>::SetTransform(*(_DWORD *)(a1 + 32888), 2, a2);
+}
+
+
+7722. __ZN4Sexy11SexyMatrix412LoadIdentityEv  (Address: 0x30ea6c)
+伪c代码:
+_DWORD *__fastcall Sexy::SexyMatrix4::LoadIdentity(_DWORD *this)
+{
+  this[14] = 0;
+  this[13] = 0;
+  this[12] = 0;
+  this[11] = 0;
+  this[9] = 0;
+  this[8] = 0;
+  this[7] = 0;
+  this[6] = 0;
+  this[4] = 0;
+  this[3] = 0;
+  this[2] = 0;
+  this[1] = 0;
+  this[15] = 1065353216;
+  this[10] = 1065353216;
+  this[5] = 1065353216;
+  *this = 1065353216;
+  return this;
+}
+
+
+10161. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL20VertexENS_24iPhoneOSGL20StateManagerENS_24iPhoneOSRenderDeviceES20EE17SetWorldTransformEPKNS_11SexyMatrix4E  (Address: 0x3fda84)
+伪c代码:
+float *__fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::SetWorldTransform(
+        int a1,
+        _DWORD *a2)
+{
+  _DWORD v4[18]; // [sp+0h] [bp-48h] BYREF
+
+  if ( !a2 )
+  {
+    Sexy::SexyMatrix4::LoadIdentity(v4);
+    a2 = v4;
+  }
+  return Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)2>::SetTransform(*(_DWORD *)(a1 + 32888), 0, (int)a2);
+}
+
+
+10162. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL20VertexENS_24iPhoneOSGL20StateManagerENS_24iPhoneOSRenderDeviceES20EE16SetViewTransformEPKNS_11SexyMatrix4E  (Address: 0x3fdacc)
+伪c代码:
+float *__fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::SetViewTransform(
+        int a1,
+        _DWORD *a2)
+{
+  _DWORD v4[18]; // [sp+0h] [bp-48h] BYREF
+
+  if ( !a2 )
+  {
+    Sexy::SexyMatrix4::LoadIdentity(v4);
+    a2 = v4;
+  }
+  return Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)2>::SetTransform(*(_DWORD *)(a1 + 32888), 1, (int)a2);
+}
+
+
+10163. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL20VertexENS_24iPhoneOSGL20StateManagerENS_24iPhoneOSRenderDeviceES20EE22SetProjectionTransformEPKNS_11SexyMatrix4E  (Address: 0x3fdb14)
+伪c代码:
+float *__fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::SetProjectionTransform(
+        int a1,
+        _DWORD *a2)
+{
+  _DWORD v4[18]; // [sp+0h] [bp-48h] BYREF
+
+  if ( !a2 )
+  {
+    Sexy::SexyMatrix4::LoadIdentity(v4);
+    a2 = v4;
+  }
+  return Sexy::BaseOpenGLStateManager<(Sexy::OPENGL_VERSION)2>::SetTransform(*(_DWORD *)(a1 + 32888), 2, (int)a2);
+}
+

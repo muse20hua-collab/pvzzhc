@@ -1,0 +1,428 @@
+5885. -[GADSearchRequest hexStringFromColor:]  (Address: 0x25cb0c)
+伪c代码:
+id __cdecl -[GADSearchRequest hexStringFromColor:](GADSearchRequest *self, SEL a2, id a3)
+{
+  CGColor *v4; // r0
+  const CGFloat *Components; // r4
+  CGColor *v6; // r0
+  CGColorSpace *ColorSpace; // r0
+  CGColorSpaceModel Model; // r1
+  id result; // r0
+  float v10; // s17
+  float v11; // s16
+  float v12; // s18
+  NSString *v13; // r0
+  NSString *v14; // r0
+
+  v4 = (CGColor *)objc_msgSend(a3, "CGColor");
+  Components = CGColorGetComponents(v4);
+  v6 = (CGColor *)objc_msgSend(a3, "CGColor");
+  ColorSpace = CGColorGetColorSpace(v6);
+  Model = CGColorSpaceGetModel(ColorSpace);
+  if ( Model )
+  {
+    result = 0;
+    if ( Model != kCGColorSpaceModelRGB )
+      return result;
+    v10 = *Components;
+    v11 = Components[1];
+    v12 = Components[2];
+  }
+  else
+  {
+    v10 = *Components;
+    v11 = *Components;
+    v12 = *Components;
+  }
+  v13 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v14 = MEMORY[0x62187C](
+          v13,
+          "initWithFormat:",
+          CFSTR("#%02x%02x%02x"),
+          (int)(v10 * 255.0),
+          (int)(v11 * 255.0),
+          (int)(v12 * 255.0));
+  return MEMORY[0x621AFC](v14, "autorelease");
+}
+
+------------------------------
+
+5886. -[GADSearchRequest getBorderTypeString:]  (Address: 0x25cbf0)
+伪c代码:
+id __cdecl -[GADSearchRequest getBorderTypeString:](GADSearchRequest *self, SEL a2, int a3)
+{
+  id result; // r0
+
+  result = CFSTR("none");
+  switch ( a3 )
+  {
+    case 0:
+      return result;
+    case 1:
+      result = CFSTR("dashed");
+      break;
+    case 2:
+      result = CFSTR("dotted");
+      break;
+    case 3:
+      result = CFSTR("solid");
+      break;
+    default:
+      result = 0;
+      break;
+  }
+  return result;
+}
+
+------------------------------
+
+5887. -[GADSearchRequest request]  (Address: 0x25cc30)
+伪c代码:
+id __cdecl -[GADSearchRequest request](GADSearchRequest *self, SEL a2)
+{
+  id v3; // r11
+  NSString *v4; // r0
+  UIColor *v5; // r0
+  id v6; // r0
+  UIColor *v7; // r0
+  id v8; // r0
+  UIColor *v9; // r0
+  id v10; // r0
+  UIColor *v11; // r0
+  id v12; // r0
+  UIColor *v13; // r0
+  id v14; // r0
+  UIColor *v15; // r0
+  id v16; // r0
+  NSString *v17; // r0
+  id v18; // r0
+  NSString *v19; // r0
+  UIColor *v20; // r0
+  id v21; // r0
+  id v22; // r0
+  id v23; // r0
+  id v24; // r0
+  NSString *v25; // r0
+  NSString *v26; // r0
+  id v28; // [sp+0h] [bp-1Ch]
+
+  v28 = +[GADRequest request](&OBJC_CLASS___GADRequest, "request");
+  v3 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  if ( -[GADSearchRequest query](self, "query") )
+  {
+    v4 = -[GADSearchRequest query](self, "query");
+    objc_msgSend(v3, "setObject:forKey:", v4, kGADSearchParameterQuery[0]);
+  }
+  if ( -[GADSearchRequest backgroundColor](self, "backgroundColor") )
+  {
+    v5 = -[GADSearchRequest backgroundColor](self, "backgroundColor");
+    v6 = -[GADSearchRequest hexStringFromColor:](self, "hexStringFromColor:", v5);
+    objc_msgSend(v3, "setObject:forKey:", v6, kGADSearchParameterBackgroundColor[0]);
+  }
+  if ( -[GADSearchRequest gradientFrom](self, "gradientFrom") )
+  {
+    v7 = -[GADSearchRequest gradientFrom](self, "gradientFrom");
+    v8 = -[GADSearchRequest hexStringFromColor:](self, "hexStringFromColor:", v7);
+    objc_msgSend(v3, "setObject:forKey:", v8, kGADSearchParameterBackgroundGradientFrom[0]);
+  }
+  if ( -[GADSearchRequest gradientTo](self, "gradientTo") )
+  {
+    v9 = -[GADSearchRequest gradientTo](self, "gradientTo");
+    v10 = -[GADSearchRequest hexStringFromColor:](self, "hexStringFromColor:", v9);
+    objc_msgSend(v3, "setObject:forKey:", v10, kGADSearchParameterBackgroundGradientTo[0]);
+  }
+  if ( -[GADSearchRequest headerColor](self, "headerColor") )
+  {
+    v11 = -[GADSearchRequest headerColor](self, "headerColor");
+    v12 = -[GADSearchRequest hexStringFromColor:](self, "hexStringFromColor:", v11);
+    objc_msgSend(v3, "setObject:forKey:", v12, kGADSearchParameterHeaderColor[0]);
+  }
+  if ( -[GADSearchRequest descriptionTextColor](self, "descriptionTextColor") )
+  {
+    v13 = -[GADSearchRequest descriptionTextColor](self, "descriptionTextColor");
+    v14 = -[GADSearchRequest hexStringFromColor:](self, "hexStringFromColor:", v13);
+    objc_msgSend(v3, "setObject:forKey:", v14, kGADSearchParameterDescriptionTextColor[0]);
+  }
+  if ( -[GADSearchRequest anchorTextColor](self, "anchorTextColor") )
+  {
+    v15 = -[GADSearchRequest anchorTextColor](self, "anchorTextColor");
+    v16 = -[GADSearchRequest hexStringFromColor:](self, "hexStringFromColor:", v15);
+    objc_msgSend(v3, "setObject:forKey:", v16, kGADSearchParameterAnchorTextColor[0]);
+  }
+  if ( -[GADSearchRequest fontFamily](self, "fontFamily") )
+  {
+    v17 = -[GADSearchRequest fontFamily](self, "fontFamily");
+    objc_msgSend(v3, "setObject:forKey:", v17, kGADSearchParameterFontFamily[0]);
+  }
+  v18 = -[GADSearchRequest headerTextSize](self, "headerTextSize");
+  v19 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v18);
+  objc_msgSend(v3, "setObject:forKey:", v19, kGADSearchParameterFontSize[0]);
+  if ( -[GADSearchRequest borderColor](self, "borderColor") )
+  {
+    v20 = -[GADSearchRequest borderColor](self, "borderColor");
+    v21 = -[GADSearchRequest hexStringFromColor:](self, "hexStringFromColor:", v20);
+    objc_msgSend(v3, "setObject:forKey:", v21, kGADSearchParameterBorderColor[0]);
+  }
+  v22 = -[GADSearchRequest borderType](self, "borderType");
+  v23 = -[GADSearchRequest getBorderTypeString:](self, "getBorderTypeString:", v22);
+  objc_msgSend(v3, "setObject:forKey:", v23, kGADSearchParameterBorderType[0]);
+  v24 = -[GADSearchRequest borderThickness](self, "borderThickness");
+  v25 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v24);
+  objc_msgSend(v3, "setObject:forKey:", v25, kGADSearchParameterBorderThickness[0]);
+  if ( -[GADSearchRequest customChannels](self, "customChannels") )
+  {
+    v26 = -[GADSearchRequest customChannels](self, "customChannels");
+    objc_msgSend(v3, "setObject:forKey:", v26, kGADSearchParameterChannel);
+  }
+  objc_msgSend(v28, "setAdditionalParameters:", v3);
+  return v28;
+}
+
+------------------------------
+
+5888. -[GADSearchRequest setBackgroundSolid:]  (Address: 0x25d078)
+伪c代码:
+void __cdecl -[GADSearchRequest setBackgroundSolid:](GADSearchRequest *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+5889. -[GADSearchRequest setBackgroundGradientFrom:toColor:]  (Address: 0x25d07c)
+伪c代码:
+void __cdecl -[GADSearchRequest setBackgroundGradientFrom:toColor:](GADSearchRequest *self, SEL a2, id a3, id a4)
+{
+  ;
+}
+
+------------------------------
+
+5890. +[GADSearchRequest alloc]  (Address: 0x25d080)
+伪c代码:
+id __cdecl +[GADSearchRequest alloc](id a1, SEL a2)
+{
+  return +[GADSearchRequest allocWithZone:](&OBJC_CLASS___GADSearchRequestPrivate, "allocWithZone:", 0);
+}
+
+------------------------------
+
+5891. +[GADSearchRequest allocWithZone:]  (Address: 0x25d0a4)
+伪c代码:
+id __cdecl +[GADSearchRequest allocWithZone:](id a1, SEL a2, _NSZone *a3)
+{
+  objc_class *v4; // r0
+
+  v4 = (objc_class *)MEMORY[0x622094](&OBJC_CLASS___GADSearchRequestPrivate, "class");
+  return NSAllocateObject(v4, 0, a3);
+}
+
+------------------------------
+
+5892. -[GADSearchRequest query]  (Address: 0x25d0d0)
+伪c代码:
+NSString *__cdecl -[GADSearchRequest query](GADSearchRequest *self, SEL a2)
+{
+  return (NSString *)objc_getProperty(self, a2, 4, 0);
+}
+
+------------------------------
+
+5893. -[GADSearchRequest setQuery:]  (Address: 0x25d0e8)
+伪c代码:
+void __cdecl -[GADSearchRequest setQuery:](GADSearchRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 1);
+}
+
+------------------------------
+
+5894. -[GADSearchRequest backgroundColor]  (Address: 0x25d10c)
+伪c代码:
+UIColor *__cdecl -[GADSearchRequest backgroundColor](GADSearchRequest *self, SEL a2)
+{
+  return self->backgroundColor;
+}
+
+------------------------------
+
+5895. -[GADSearchRequest gradientFrom]  (Address: 0x25d11c)
+伪c代码:
+UIColor *__cdecl -[GADSearchRequest gradientFrom](GADSearchRequest *self, SEL a2)
+{
+  return self->gradientFrom;
+}
+
+------------------------------
+
+5896. -[GADSearchRequest gradientTo]  (Address: 0x25d12c)
+伪c代码:
+UIColor *__cdecl -[GADSearchRequest gradientTo](GADSearchRequest *self, SEL a2)
+{
+  return self->gradientTo;
+}
+
+------------------------------
+
+5897. -[GADSearchRequest headerColor]  (Address: 0x25d13c)
+伪c代码:
+UIColor *__cdecl -[GADSearchRequest headerColor](GADSearchRequest *self, SEL a2)
+{
+  return self->headerColor;
+}
+
+------------------------------
+
+5898. -[GADSearchRequest setHeaderColor:]  (Address: 0x25d14c)
+伪c代码:
+void __cdecl -[GADSearchRequest setHeaderColor:](GADSearchRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 20, a3, 0, 0);
+}
+
+------------------------------
+
+5899. -[GADSearchRequest descriptionTextColor]  (Address: 0x25d170)
+伪c代码:
+UIColor *__cdecl -[GADSearchRequest descriptionTextColor](GADSearchRequest *self, SEL a2)
+{
+  return self->descriptionTextColor;
+}
+
+------------------------------
+
+5900. -[GADSearchRequest setDescriptionTextColor:]  (Address: 0x25d180)
+伪c代码:
+void __cdecl -[GADSearchRequest setDescriptionTextColor:](GADSearchRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 24, a3, 0, 0);
+}
+
+------------------------------
+
+5901. -[GADSearchRequest anchorTextColor]  (Address: 0x25d1a4)
+伪c代码:
+UIColor *__cdecl -[GADSearchRequest anchorTextColor](GADSearchRequest *self, SEL a2)
+{
+  return self->anchorTextColor;
+}
+
+------------------------------
+
+5902. -[GADSearchRequest setAnchorTextColor:]  (Address: 0x25d1b4)
+伪c代码:
+void __cdecl -[GADSearchRequest setAnchorTextColor:](GADSearchRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 28, a3, 0, 0);
+}
+
+------------------------------
+
+5903. -[GADSearchRequest fontFamily]  (Address: 0x25d1d8)
+伪c代码:
+NSString *__cdecl -[GADSearchRequest fontFamily](GADSearchRequest *self, SEL a2)
+{
+  return (NSString *)objc_getProperty(self, a2, 32, 0);
+}
+
+------------------------------
+
+5904. -[GADSearchRequest setFontFamily:]  (Address: 0x25d1f0)
+伪c代码:
+void __cdecl -[GADSearchRequest setFontFamily:](GADSearchRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 32, a3, 0, 1);
+}
+
+------------------------------
+
+5905. -[GADSearchRequest headerTextSize]  (Address: 0x25d214)
+伪c代码:
+int __cdecl -[GADSearchRequest headerTextSize](GADSearchRequest *self, SEL a2)
+{
+  return self->headerTextSize;
+}
+
+------------------------------
+
+5906. -[GADSearchRequest setHeaderTextSize:]  (Address: 0x25d224)
+伪c代码:
+void __cdecl -[GADSearchRequest setHeaderTextSize:](GADSearchRequest *self, SEL a2, int a3)
+{
+  self->headerTextSize = a3;
+}
+
+------------------------------
+
+5907. -[GADSearchRequest borderColor]  (Address: 0x25d234)
+伪c代码:
+UIColor *__cdecl -[GADSearchRequest borderColor](GADSearchRequest *self, SEL a2)
+{
+  return self->borderColor;
+}
+
+------------------------------
+
+5908. -[GADSearchRequest setBorderColor:]  (Address: 0x25d244)
+伪c代码:
+void __cdecl -[GADSearchRequest setBorderColor:](GADSearchRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 40, a3, 0, 0);
+}
+
+------------------------------
+
+5909. -[GADSearchRequest borderType]  (Address: 0x25d268)
+伪c代码:
+int __cdecl -[GADSearchRequest borderType](GADSearchRequest *self, SEL a2)
+{
+  return self->borderType;
+}
+
+------------------------------
+
+5910. -[GADSearchRequest setBorderType:]  (Address: 0x25d278)
+伪c代码:
+void __cdecl -[GADSearchRequest setBorderType:](GADSearchRequest *self, SEL a2, int a3)
+{
+  self->borderType = a3;
+}
+
+------------------------------
+
+5911. -[GADSearchRequest borderThickness]  (Address: 0x25d288)
+伪c代码:
+int __cdecl -[GADSearchRequest borderThickness](GADSearchRequest *self, SEL a2)
+{
+  return self->borderThickness;
+}
+
+------------------------------
+
+5912. -[GADSearchRequest setBorderThickness:]  (Address: 0x25d298)
+伪c代码:
+void __cdecl -[GADSearchRequest setBorderThickness:](GADSearchRequest *self, SEL a2, int a3)
+{
+  self->borderThickness = a3;
+}
+
+------------------------------
+
+5913. -[GADSearchRequest customChannels]  (Address: 0x25d2a8)
+伪c代码:
+NSString *__cdecl -[GADSearchRequest customChannels](GADSearchRequest *self, SEL a2)
+{
+  return (NSString *)objc_getProperty(self, a2, 52, 0);
+}
+
+------------------------------
+
+5914. -[GADSearchRequest setCustomChannels:]  (Address: 0x25d2c0)
+伪c代码:
+void __cdecl -[GADSearchRequest setCustomChannels:](GADSearchRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 52, a3, 0, 1);
+}
+
+------------------------------
+

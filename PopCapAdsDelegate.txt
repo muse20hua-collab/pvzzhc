@@ -1,0 +1,126 @@
+4948. -[PopCapAdsDelegate shouldAutorotateToInterfaceOrientation:]  (Address: 0x2407f8)
+伪c代码:
+char __cdecl -[PopCapAdsDelegate shouldAutorotateToInterfaceOrientation:](PopCapAdsDelegate *self, SEL a2, int a3)
+{
+  return a3 == 1;
+}
+
+------------------------------
+
+4949. -[PopCapAdsDelegate interstitialDidReceiveAd:]  (Address: 0x240804)
+伪c代码:
+void __cdecl -[PopCapAdsDelegate interstitialDidReceiveAd:](PopCapAdsDelegate *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+4950. -[PopCapAdsDelegate interstitialDidDismissScreen:]  (Address: 0x240808)
+伪c代码:
+void __cdecl -[PopCapAdsDelegate interstitialDidDismissScreen:](PopCapAdsDelegate *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+4951. -[PopCapAdsDelegate initWithNibName:bundle:]  (Address: 0x24080c)
+伪c代码:
+PopCapAdsDelegate *__cdecl -[PopCapAdsDelegate initWithNibName:bundle:](PopCapAdsDelegate *self, SEL a2, id a3, id a4)
+{
+  objc_super v5; // [sp+0h] [bp-10h] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___PopCapAdsDelegate;
+  return -[PopCapAdsDelegate initWithNibName:bundle:](&v5, "initWithNibName:bundle:", a3, a4);
+}
+
+------------------------------
+
+4952. -[PopCapAdsDelegate interstitial:didFailToReceiveAdWithError:]  (Address: 0x24083c)
+伪c代码:
+void __cdecl -[PopCapAdsDelegate interstitial:didFailToReceiveAdWithError:](
+        PopCapAdsDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  id v5; // r0
+  UIAlertView *v6; // r6
+  id v7; // r0
+  UIAlertView *v8; // r0
+
+  v5 = objc_msgSend(a4, "localizedDescription", a3);
+  NSLog(&cfstr_ErrorFetchingI.isa, v5);
+  v6 = MEMORY[0x621480](&OBJC_CLASS___UIAlertView, "alloc");
+  v7 = objc_msgSend(a4, "localizedDescription");
+  v8 = MEMORY[0x62148C](
+         v6,
+         "initWithTitle:message:delegate:cancelButtonTitle:otherButtonTitles:",
+         CFSTR("GADRequestError"),
+         v7,
+         0,
+         CFSTR("No ad to show"),
+         0);
+  MEMORY[0x621494](v8, "show");
+}
+
+------------------------------
+
+4953. -[PopCapAdsDelegate adView:didFailToReceiveAdWithError:]  (Address: 0x2408dc)
+伪c代码:
+void __cdecl -[PopCapAdsDelegate adView:didFailToReceiveAdWithError:](PopCapAdsDelegate *self, SEL a2, id a3, id a4)
+{
+  id v4; // r0
+
+  v4 = objc_msgSend(a4, "localizedDescription", a3);
+  NSLog(&cfstr_ErrorFetchingB.isa, v4);
+}
+
+------------------------------
+
+4954. -[PopCapAdsDelegate adViewWillPresentScreen:]  (Address: 0x240904)
+伪c代码:
+void __cdecl -[PopCapAdsDelegate adViewWillPresentScreen:](PopCapAdsDelegate *self, SEL a2, id a3)
+{
+  NSLog(&cfstr_BannerAdReceiv.isa, a2, a3);
+}
+
+------------------------------
+
+4955. -[PopCapAdsDelegate adViewDidReceiveAd:]  (Address: 0x240918)
+伪c代码:
+void __cdecl -[PopCapAdsDelegate adViewDidReceiveAd:](PopCapAdsDelegate *self, SEL a2, id a3)
+{
+  NSLog(&cfstr_BannerAdReceiv.isa, a2, a3);
+}
+
+------------------------------
+
+4956. -[PopCapAdsDelegate viewDidUnload]  (Address: 0x24092c)
+伪c代码:
+void __cdecl -[PopCapAdsDelegate viewDidUnload](PopCapAdsDelegate *self, SEL a2)
+{
+  objc_super v2; // [sp+0h] [bp-10h] BYREF
+
+  v2.receiver = self;
+  v2.super_class = (Class)&OBJC_CLASS___PopCapAdsDelegate;
+  -[PopCapAdsDelegate viewDidUnload](&v2, "viewDidUnload");
+}
+
+------------------------------
+
+4957. -[PopCapAdsDelegate viewDidLoad]  (Address: 0x240958)
+伪c代码:
+void __cdecl -[PopCapAdsDelegate viewDidLoad](PopCapAdsDelegate *self, SEL a2)
+{
+  objc_super v2; // [sp+0h] [bp-10h] BYREF
+
+  v2.receiver = self;
+  v2.super_class = (Class)&OBJC_CLASS___PopCapAdsDelegate;
+  -[PopCapAdsDelegate viewDidLoad](&v2, "viewDidLoad");
+}
+
+------------------------------
+

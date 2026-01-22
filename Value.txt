@@ -1,0 +1,391 @@
+
+8600. __ZNK4Sexy14StructuredData5Value12ValueAtIndexEi  (Address: 0x35345c)
+伪c代码:
+char *__fastcall Sexy::StructuredData::Value::ValueAtIndex(Sexy::StructuredData::Value *this, int a2)
+{
+  char *result; // r0
+  int v4; // r2
+  bool v5; // cc
+
+  result = 0;
+  if ( *(_DWORD *)this == 6 )
+  {
+    result = 0;
+    if ( *((unsigned __int16 *)this + 4) > a2 )
+    {
+      result = (char *)this + 20;
+      if ( a2 >= 1 )
+      {
+        v4 = 1;
+        do
+        {
+          if ( (unsigned int)(*(_DWORD *)result - 5) < 2 )
+            result += 20 * *((unsigned __int16 *)result + 5);
+          v5 = (unsigned __int16)v4 < a2;
+          result += 20;
+          ++v4;
+        }
+        while ( v5 );
+      }
+    }
+  }
+  return result;
+}
+
+
+8604. __ZNK4Sexy14StructuredData5Value19AppendValueToStringERSs  (Address: 0x353508)
+伪c代码:
+int *__fastcall Sexy::StructuredData::Value::AppendValueToString(int *this, std::string *a2)
+{
+  int v2; // r2
+  const char *v4; // r1
+  double *v5; // r0
+  double v6; // d16
+  std::string *v7; // r0
+  _BYTE v8[40]; // [sp+4h] [bp-28h] BYREF
+
+  v2 = *this;
+  if ( *this == 1 )
+  {
+    v4 = (const char *)this[2];
+    goto LABEL_16;
+  }
+  if ( !v2 )
+  {
+    v4 = "null";
+LABEL_16:
+    v7 = a2;
+    return (int *)std::string::append(v7, v4);
+  }
+  if ( (unsigned int)(v2 - 2) > 1 )
+  {
+    if ( v2 == 4 )
+    {
+      v4 = "true";
+      if ( !*((_BYTE *)this + 8) )
+        v4 = "false";
+      goto LABEL_16;
+    }
+    if ( v2 != 3 )
+      return this;
+    xprintf::xsnprintf((xprintf *)v8, (char *)0x1F, (int *)"%I64d", (const char *)this[2], this[3]);
+  }
+  else
+  {
+    v5 = (double *)(this + 2);
+    if ( v2 == 2 )
+      v6 = *v5;
+    else
+      v6 = (double)*(__int64 *)v5;
+    xprintf::xsnprintf((xprintf *)v8, (char *)0x1F, (int *)"%#g", (const char *)LODWORD(v6), HIDWORD(v6));
+  }
+  v7 = a2;
+  v4 = v8;
+  return (int *)std::string::append(v7, v4);
+}
+
+
+8605. __ZNK4Sexy14StructuredData5Value11StringValueEv  (Address: 0x3535fc)
+伪c代码:
+void __fastcall Sexy::StructuredData::Value::StringValue(Sexy::StructuredData::Value *this, int *a2)
+{
+  std::string::string(this);
+  Sexy::StructuredData::Value::AppendValueToString(a2, this);
+}
+
+
+8606. __ZNK4Sexy14StructuredData5Value19AppendToQueryStringERSs  (Address: 0x353700)
+伪c代码:
+void __fastcall Sexy::StructuredData::Value::AppendToQueryString(Sexy::StructuredData::Value *this, std::string *a2)
+{
+  char *i; // r4
+  unsigned __int8 *v3; // r0
+  int v4; // r0
+  bool v5; // zf
+  char v6; // r2
+  int v7; // r11
+  int v8; // r1
+  int v9; // r4
+  int v10; // r6
+  unsigned __int16 *v11; // r5
+  int v12; // r4
+  int v13; // [sp+4h] [bp-CCh]
+  _BYTE v16[8]; // [sp+10h] [bp-C0h] BYREF
+  _BYTE v17[8]; // [sp+18h] [bp-B8h] BYREF
+  _BYTE v18[8]; // [sp+20h] [bp-B0h] BYREF
+  _BYTE v19[8]; // [sp+28h] [bp-A8h] BYREF
+  _BYTE v20[8]; // [sp+30h] [bp-A0h] BYREF
+  _BYTE v21[8]; // [sp+38h] [bp-98h] BYREF
+
+  v13 = *(_DWORD *)this;
+  if ( *(_DWORD *)this == 1 )
+  {
+    v12 = *((_DWORD *)this + 2);
+    std::allocator<char>::allocator(v21, a2);
+    std::string::string(v20, v12, v21);
+    Sexy::URLEncode((Sexy *)v19, (const std::string *)v20);
+    std::string::append(a2, (const std::string *)v19);
+    std::string::~string((std::string *)v19);
+    std::string::~string((std::string *)v20);
+    std::allocator<char>::~allocator(v21);
+  }
+  else if ( v13 == 6 )
+  {
+    if ( *((_WORD *)this + 4) )
+    {
+      v9 = -*((unsigned __int16 *)this + 4);
+      v10 = 0;
+      v11 = (unsigned __int16 *)((char *)this + 20);
+      do
+      {
+        if ( v10 )
+          std::string::append(a2, 1u, 44);
+        --v10;
+        Sexy::StructuredData::Value::AppendToQueryString((Sexy::StructuredData::Value *)v11, a2);
+        if ( (unsigned int)(*(_DWORD *)v11 - 5) < 2 )
+          v11 += 10 * v11[5];
+        v11 += 10;
+      }
+      while ( v9 != v10 );
+    }
+  }
+  else if ( v13 == 5 )
+  {
+    for ( i = (char *)this + 20; (char *)this + 20 * *((unsigned __int16 *)this + 5) + 20 != i; i += 20 )
+    {
+      v3 = (unsigned __int8 *)*((_DWORD *)i + 1);
+      if ( v3 )
+      {
+        v4 = *v3;
+        v5 = v4 == 0;
+        if ( v4 )
+          v5 = *(_DWORD *)i == 5;
+        if ( !v5 )
+        {
+          v5 = std::string::empty(a2) == 0;
+          v6 = 63;
+          if ( v5 )
+            v6 = 38;
+          std::string::append(a2, 1u, v6);
+          v7 = *((_DWORD *)i + 1);
+          std::allocator<char>::allocator(v18, v8);
+          std::string::string(v17, v7, v18);
+          Sexy::URLEncode((Sexy *)v16, (const std::string *)v17);
+          std::string::append(a2, (const std::string *)v16);
+          std::string::~string((std::string *)v16);
+          std::string::~string((std::string *)v17);
+          std::allocator<char>::~allocator(v18);
+          std::string::append(a2, 1u, 61);
+          Sexy::StructuredData::Value::AppendToQueryString((Sexy::StructuredData::Value *)i, a2);
+        }
+      }
+      if ( (unsigned int)(*(_DWORD *)i - 5) < 2 )
+        i += 20 * *((unsigned __int16 *)i + 5);
+    }
+  }
+  else
+  {
+    Sexy::StructuredData::Value::AppendValueToString((int *)this, a2);
+  }
+}
+
+
+8607. __ZNK4Sexy14StructuredData5Value12ValueForPathEPKc  (Address: 0x353b20)
+伪c代码:
+unsigned __int16 *__fastcall Sexy::StructuredData::Value::ValueForPath(
+        Sexy::StructuredData::Value *this,
+        const char *a2)
+{
+  unsigned __int16 *result; // r0
+  int v4; // r2
+  const char *v5; // r3
+  const char *i; // r12
+  int v7; // r0
+  const char *v8; // lr
+  Sexy::StructuredData::Value *v9; // r2
+  const char *v10; // r1
+  _BYTE *v11; // r0
+  const char *v12; // r1
+  int v13; // t1
+  int v14; // r5
+  bool v15; // zf
+  __int32 v16; // r1
+  __int32 v17; // r12
+  int v18; // r3
+  bool v19; // cc
+  char *v20; // [sp+0h] [bp-10h] BYREF
+
+  result = 0;
+  if ( !a2 )
+    return result;
+  v4 = *(unsigned __int8 *)a2;
+  if ( v4 == 91 )
+  {
+    if ( a2[1] == 39 )
+    {
+      v5 = a2 + 2;
+      v8 = a2 + 4;
+      for ( i = a2 + 2; *i; ++i )
+      {
+        if ( *i == 39 )
+        {
+          if ( *(v8 - 1) != 93 )
+            break;
+          goto LABEL_18;
+        }
+        ++v8;
+      }
+    }
+LABEL_35:
+    result = 0;
+    if ( v4 == 91 )
+    {
+      v16 = strtol(a2 + 1, &v20, 10);
+      result = 0;
+      if ( *v20 == 93 )
+      {
+        result = 0;
+        if ( v20 != (char *)-1 )
+        {
+          result = 0;
+          if ( *(_DWORD *)this == 6 )
+          {
+            v17 = *((unsigned __int16 *)this + 4);
+            result = 0;
+            if ( v17 > (unsigned int)v16 )
+            {
+              result = 0;
+              if ( v17 > v16 )
+              {
+                result = (unsigned __int16 *)((char *)this + 20);
+                if ( v16 >= 1 )
+                {
+                  v18 = 1;
+                  do
+                  {
+                    if ( (unsigned int)(*(_DWORD *)result - 5) < 2 )
+                      result += 10 * result[5];
+                    v19 = (unsigned __int16)v18 < v16;
+                    result += 10;
+                    ++v18;
+                  }
+                  while ( v19 );
+                }
+              }
+              if ( v20[1] )
+              {
+                v10 = v20 + 1;
+                return (unsigned __int16 *)Sexy::StructuredData::Value::ValueForPath(
+                                             (Sexy::StructuredData::Value *)result,
+                                             v10);
+              }
+            }
+          }
+        }
+      }
+    }
+    return result;
+  }
+  result = 0;
+  if ( v4 != 46 )
+    return result;
+  v5 = a2 + 1;
+  for ( i = a2 + 1; ; ++i )
+  {
+    v7 = *(unsigned __int8 *)i;
+    if ( !*i )
+    {
+      v8 = i;
+      goto LABEL_18;
+    }
+    if ( v7 == 46 )
+    {
+      v8 = i;
+      goto LABEL_18;
+    }
+    if ( v7 == 91 )
+      break;
+  }
+  v8 = i;
+LABEL_18:
+  if ( !v8 )
+    goto LABEL_35;
+  result = 0;
+  if ( *(_DWORD *)this == 5 )
+  {
+    v9 = (Sexy::StructuredData::Value *)((char *)this + 20 * *((unsigned __int16 *)this + 5) + 20);
+    while ( 2 )
+    {
+      this = (Sexy::StructuredData::Value *)((char *)this + 20);
+      result = 0;
+      if ( v9 != this )
+      {
+        v11 = (_BYTE *)*((_DWORD *)this + 1);
+        v12 = v5;
+        while ( v12 < i )
+        {
+          v14 = (unsigned __int8)*v11;
+          if ( !*v11 )
+            break;
+          v13 = *(unsigned __int8 *)v12++;
+          ++v11;
+          if ( v13 != v14 )
+            goto LABEL_22;
+        }
+        v15 = i == v12;
+        if ( i == v12 )
+          v15 = *v11 == 0;
+        if ( !v15 )
+        {
+LABEL_22:
+          if ( (unsigned int)(*(_DWORD *)this - 5) < 2 )
+            this = (Sexy::StructuredData::Value *)((char *)this + 20 * *((unsigned __int16 *)this + 5));
+          continue;
+        }
+        if ( *v8 )
+        {
+          result = (unsigned __int16 *)this;
+          v10 = v8;
+          return (unsigned __int16 *)Sexy::StructuredData::Value::ValueForPath(
+                                       (Sexy::StructuredData::Value *)result,
+                                       v10);
+        }
+        return (unsigned __int16 *)this;
+      }
+      break;
+    }
+  }
+  return result;
+}
+
+
+8613. __ZNK4Sexy14StructuredData5Value12ValueForNameEPKc  (Address: 0x353f1c)
+伪c代码:
+const char **__fastcall Sexy::StructuredData::Value::ValueForName(Sexy::StructuredData::Value *this, const char *__s2)
+{
+  int v3; // r3
+  const char **result; // r0
+  const char **v6; // r6
+  const char **v7; // r5
+
+  v3 = *(_DWORD *)this;
+  result = 0;
+  if ( v3 == 5 )
+  {
+    v6 = (const char **)((char *)this + 20);
+    v7 = (const char **)((char *)this + 20 * *((unsigned __int16 *)this + 5) + 20);
+    while ( 1 )
+    {
+      result = 0;
+      if ( v7 == v6 )
+        break;
+      if ( !strcmp(v6[1], __s2) )
+        return v6;
+      if ( (unsigned int)(*v6 - 5) < 2 )
+        v6 += 5 * *((unsigned __int16 *)v6 + 5);
+      v6 += 5;
+    }
+  }
+  return result;
+}
+

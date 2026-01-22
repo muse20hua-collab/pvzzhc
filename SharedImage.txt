@@ -1,0 +1,11 @@
+
+7771. __ZN4Sexy11SharedImageC1Ev  (Address: 0x3109cc)
+伪c代码:
+int __fastcall Sexy::SharedImage::SharedImage(int this)
+{
+  *(_DWORD *)this = 0;
+  *(_DWORD *)(this + 4) = 0;
+  *(_BYTE *)(this + 8) = 0;
+  return this;
+}
+

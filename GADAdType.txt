@@ -1,0 +1,189 @@
+6151. -[GADAdType initWithSize:]  (Address: 0x263fb4)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+GADAdType *__cdecl -[GADAdType initWithSize:](GADAdType *self, SEL a2, GADAdSize a3)
+{
+  CGFloat width; // r4
+  __int64 v4; // r8
+  GADAdType *result; // r0
+  objc_super v6; // [sp+0h] [bp-10h] BYREF
+
+  width = a3.size.width;
+  v6.receiver = self;
+  *(CGFloat *)&v4 = a3.size.height;
+  v6.super_class = (Class)&OBJC_CLASS___GADAdType;
+  result = MEMORY[0x622240](&v6, "init");
+  if ( result )
+  {
+    HIDWORD(v4) = a3.flags;
+    result->adSize_.size.width = width;
+    *(_QWORD *)&result->adSize_.size.height = v4;
+    result->isInterstitial_ = 0;
+  }
+  return result;
+}
+
+------------------------------
+
+6152. -[GADAdType initForInterstitial]  (Address: 0x264018)
+伪c代码:
+id __cdecl -[GADAdType initForInterstitial](GADAdType *self, SEL a2)
+{
+  id result; // r0
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADAdType;
+  result = MEMORY[0x622240](&v3, "init");
+  if ( result )
+  {
+    *((_BYTE *)result + 4) = 1;
+    *((_DWORD *)result + 2) = 0;
+    *(_QWORD *)((char *)result + 12) = 0;
+  }
+  return result;
+}
+
+------------------------------
+
+6153. +[GADAdType bannerAdTypeForSize:]  (Address: 0x26407c)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+id __cdecl +[GADAdType bannerAdTypeForSize:](id a1, SEL a2, GADAdSize a3)
+{
+  CGFloat height; // r4
+  CGFloat width; // r5
+  GADAdType *v5; // r0
+  GADAdType *v6; // r0
+
+  height = a3.size.height;
+  width = a3.size.width;
+  v5 = MEMORY[0x622244](&OBJC_CLASS___GADAdType, "alloc");
+  v6 = -[GADAdType initWithSize:](v5, "initWithSize:", width, height, a3.flags);
+  return MEMORY[0x621DC8](v6, "autorelease");
+}
+
+------------------------------
+
+6154. +[GADAdType interstitialAdType]  (Address: 0x2640d0)
+伪c代码:
+id __cdecl +[GADAdType interstitialAdType](id a1, SEL a2)
+{
+  GADAdType *v2; // r0
+  id v3; // r0
+
+  v2 = MEMORY[0x622244](&OBJC_CLASS___GADAdType, "alloc");
+  v3 = -[GADAdType initForInterstitial](v2, "initForInterstitial");
+  return objc_msgSend(v3, "autorelease");
+}
+
+------------------------------
+
+6155. -[GADAdType isEqual:]  (Address: 0x264114)
+伪c代码:
+char __cdecl -[GADAdType isEqual:](GADAdType *self, SEL a2, id a3)
+{
+  id v5; // r0
+  unsigned __int8 v6; // r1
+  char result; // r0
+  unsigned __int8 v8; // r1
+  double v9; // [sp+8h] [bp-24h] BYREF
+  int v10; // [sp+10h] [bp-1Ch]
+  double v11; // [sp+14h] [bp-18h] BYREF
+  int v12; // [sp+1Ch] [bp-10h]
+
+  v5 = MEMORY[0x622248](&OBJC_CLASS___GADAdType, "class");
+  v6 = (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v5);
+  result = 0;
+  if ( v6 )
+  {
+    if ( !(unsigned __int8)objc_msgSend(a3, "isInterstitial")
+      || (v8 = -[GADAdType isInterstitial](self, "isInterstitial"), result = 1, !v8) )
+    {
+      if ( a3 )
+      {
+        objc_msgSend_stret(&v11, (SEL)a3, "adSize");
+      }
+      else
+      {
+        v12 = 0;
+        v11 = 0.0;
+      }
+      if ( self )
+      {
+        objc_msgSend_stret(&v9, (SEL)self, "adSize");
+      }
+      else
+      {
+        v10 = 0;
+        v9 = 0.0;
+      }
+      return GADAdSizeEqualToSize(LODWORD(v11), HIDWORD(v11), v12, LODWORD(v9), HIDWORD(v9), v10);
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+6156. -[GADAdType description]  (Address: 0x2641e0)
+伪c代码:
+id __cdecl -[GADAdType description](GADAdType *self, SEL a2)
+{
+  unsigned __int8 v3; // r4
+  objc_class *v4; // r0
+  NSString *v5; // r5
+  int v7; // r0
+  double v8; // [sp+4h] [bp-1Ch] BYREF
+  int v9; // [sp+Ch] [bp-14h]
+
+  v3 = -[GADAdType isInterstitial](self, "isInterstitial");
+  v4 = (objc_class *)MEMORY[0x62224C](self, "class");
+  v5 = NSStringFromClass(v4);
+  if ( v3 )
+    return MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@ is an interstitial type."), v5);
+  if ( self )
+  {
+    objc_msgSend_stret(&v8, (SEL)self, "adSize");
+  }
+  else
+  {
+    v9 = 0;
+    v8 = 0.0;
+  }
+  v7 = NSStringFromGADAdSize(LODWORD(v8), HIDWORD(v8), v9);
+  return MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@ is banner with size: %@"), v5, v7);
+}
+
+------------------------------
+
+6157. -[GADAdType isInterstitial]  (Address: 0x264298)
+伪c代码:
+char __cdecl -[GADAdType isInterstitial](GADAdType *self, SEL a2)
+{
+  return self->isInterstitial_;
+}
+
+------------------------------
+
+6158. -[GADAdType adSize]  (Address: 0x2642a8)
+伪c代码:
+GADAdSize *__cdecl -[GADAdType adSize](GADAdSize *__return_ptr retstr, GADAdType *self, SEL a3)
+{
+  CGFloat width; // r2
+  GADAdSize *p_adSize; // r1
+  CGFloat height; // r4
+  unsigned int flags; // r1
+
+  width = self->adSize_.size.width;
+  p_adSize = &self->adSize_;
+  height = p_adSize->size.height;
+  flags = p_adSize->flags;
+  retstr->size.width = width;
+  retstr->size.height = height;
+  retstr->flags = flags;
+  return retstr;
+}
+
+------------------------------
+

@@ -1,0 +1,273 @@
+
+8703. __ZN4Sexy11IFileDriver16CreateFileDriverEv  (Address: 0x35970c)
+伪c代码:
+Sexy::iPhoneOSFileDriver *__fastcall Sexy::IFileDriver::CreateFileDriver(Sexy::IFileDriver *this)
+{
+  Sexy::iPhoneOSFileDriver *v2; // [sp+4h] [bp-94h]
+
+  v2 = (Sexy::iPhoneOSFileDriver *)operator new(0x10u);
+  Sexy::iPhoneOSFileDriver::iPhoneOSFileDriver(v2);
+  return v2;
+}
+
+
+8711. __ZN4Sexy11IFileDriver25SupportsMemoryMappedFilesEv  (Address: 0x359af0)
+伪c代码:
+int __fastcall Sexy::IFileDriver::SupportsMemoryMappedFiles(Sexy::IFileDriver *this)
+{
+  return 0;
+}
+
+
+8712. __ZN4Sexy11IFileDriver22CreateFileMemoryMappedERKSs  (Address: 0x359af8)
+伪c代码:
+int Sexy::IFileDriver::CreateFileMemoryMapped()
+{
+  return 0;
+}
+
+
+8713. __ZN4Sexy11IFileDriver8MoveFileERKSsS2_  (Address: 0x359b00)
+伪c代码:
+int Sexy::IFileDriver::MoveFile()
+{
+  return 0;
+}
+
+
+8716. __ZN4Sexy11IFileDriverD1Ev  (Address: 0x359b44)
+伪c代码:
+void __fastcall Sexy::IFileDriver::~IFileDriver(Sexy::IFileDriver *this)
+{
+  *(_DWORD *)this = off_535608;
+}
+
+
+8717. __ZN4Sexy11IFileDriverD0Ev  (Address: 0x359b5c)
+伪c代码:
+void __fastcall Sexy::IFileDriver::~IFileDriver(Sexy::IFileDriver *this)
+{
+  *(_DWORD *)this = off_535608;
+  operator delete(this);
+}
+
+
+8718. __ZN4Sexy11IFileDriver7FixPathERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x359b80)
+伪c代码:
+void __fastcall Sexy::IFileDriver::FixPath(Sexy *a1, int a2, int a3)
+{
+  void (__fastcall *v3)(_BYTE *, int, _BYTE *); // [sp+4h] [bp-ACh]
+  _BYTE v6[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE v7[8]; // [sp+18h] [bp-98h] BYREF
+
+  v3 = *(void (__fastcall **)(_BYTE *, int, _BYTE *))(*(_DWORD *)a2 + 16);
+  Sexy::WStringToString((std::string *)v7, a3, 0);
+  v3(v6, a2, v7);
+  Sexy::StringToWString(a1, (const std::string *)v6);
+  std::string::~string((std::string *)v6);
+  std::string::~string((std::string *)v7);
+}
+
+
+8719. __ZN4Sexy11IFileDriver10CreateFileERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x359d08)
+伪c代码:
+int __fastcall Sexy::IFileDriver::CreateFile(int a1, int a2)
+{
+  int v2; // r4
+  int (__fastcall *v4)(int, _BYTE *); // [sp+0h] [bp-A0h]
+  _BYTE v6[8]; // [sp+8h] [bp-98h] BYREF
+
+  v4 = *(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)a1 + 36);
+  Sexy::WStringToString((std::string *)v6, a2, 0);
+  v2 = v4(a1, v6);
+  std::string::~string((std::string *)v6);
+  return v2;
+}
+
+
+8720. __ZN4Sexy11IFileDriver20CreateFileWithBufferERKSbIwSt11char_traitsIwESaIwEEPhj  (Address: 0x359e2c)
+伪c代码:
+int __fastcall Sexy::IFileDriver::CreateFileWithBuffer(int a1, int a2, int a3, int a4)
+{
+  int v4; // r4
+  int (__fastcall *v6)(int, _BYTE *, int, int); // [sp+0h] [bp-A8h]
+  _BYTE v10[8]; // [sp+10h] [bp-98h] BYREF
+
+  v6 = *(int (__fastcall **)(int, _BYTE *, int, int))(*(_DWORD *)a1 + 44);
+  Sexy::WStringToString((std::string *)v10, a2, 0);
+  v4 = v6(a1, v10, a3, a4);
+  std::string::~string((std::string *)v10);
+  return v4;
+}
+
+
+8721. __ZN4Sexy11IFileDriver16CreateFileDirectERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x359f50)
+伪c代码:
+int __fastcall Sexy::IFileDriver::CreateFileDirect(int a1, int a2)
+{
+  int v2; // r4
+  int (__fastcall *v4)(int, _BYTE *); // [sp+0h] [bp-A0h]
+  _BYTE v6[8]; // [sp+8h] [bp-98h] BYREF
+
+  v4 = *(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)a1 + 52);
+  Sexy::WStringToString((std::string *)v6, a2, 0);
+  v2 = v4(a1, v6);
+  std::string::~string((std::string *)v6);
+  return v2;
+}
+
+
+8722. __ZN4Sexy11IFileDriver22CreateFileMemoryMappedERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x35a074)
+伪c代码:
+int __fastcall Sexy::IFileDriver::CreateFileMemoryMapped(int a1, int a2)
+{
+  int v2; // r4
+  int (__fastcall *v4)(int, _BYTE *); // [sp+0h] [bp-A0h]
+  _BYTE v6[8]; // [sp+8h] [bp-98h] BYREF
+
+  v4 = *(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)a1 + 64);
+  Sexy::WStringToString((std::string *)v6, a2, 0);
+  v2 = v4(a1, v6);
+  std::string::~string((std::string *)v6);
+  return v2;
+}
+
+
+8723. __ZN4Sexy11IFileDriver11GetFileSizeERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x35a198)
+伪c代码:
+unsigned __int64 __fastcall Sexy::IFileDriver::GetFileSize(int a1, int a2)
+{
+  __int64 v2; // r0
+  unsigned int v3; // r4
+  unsigned int v4; // r5
+  __int64 (__fastcall *v6)(int, _BYTE *); // [sp+0h] [bp-A0h]
+  _BYTE v8[8]; // [sp+8h] [bp-98h] BYREF
+
+  v6 = *(__int64 (__fastcall **)(int, _BYTE *))(*(_DWORD *)a1 + 72);
+  Sexy::WStringToString((std::string *)v8, a2, 0);
+  v2 = v6(a1, v8);
+  v3 = HIDWORD(v2);
+  v4 = v2;
+  std::string::~string((std::string *)v8);
+  return __PAIR64__(v3, v4);
+}
+
+
+8724. __ZN4Sexy11IFileDriver11GetFileTimeERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x35a2c4)
+伪c代码:
+unsigned __int64 __fastcall Sexy::IFileDriver::GetFileTime(int a1, int a2)
+{
+  __int64 v2; // r0
+  unsigned int v3; // r4
+  unsigned int v4; // r5
+  __int64 (__fastcall *v6)(int, _BYTE *); // [sp+0h] [bp-A0h]
+  _BYTE v8[8]; // [sp+8h] [bp-98h] BYREF
+
+  v6 = *(__int64 (__fastcall **)(int, _BYTE *))(*(_DWORD *)a1 + 80);
+  Sexy::WStringToString((std::string *)v8, a2, 0);
+  v2 = v6(a1, v8);
+  v3 = HIDWORD(v2);
+  v4 = v2;
+  std::string::~string((std::string *)v8);
+  return __PAIR64__(v3, v4);
+}
+
+
+8725. __ZN4Sexy11IFileDriver10FileExistsERKSbIwSt11char_traitsIwESaIwEEPb  (Address: 0x35a3f0)
+伪c代码:
+int __fastcall Sexy::IFileDriver::FileExists(int a1, int a2, int a3)
+{
+  int v3; // r4
+  int (__fastcall *v5)(int, _BYTE *, int); // [sp+4h] [bp-A4h]
+  _BYTE v8[8]; // [sp+10h] [bp-98h] BYREF
+
+  v5 = *(int (__fastcall **)(int, _BYTE *, int))(*(_DWORD *)a1 + 88);
+  Sexy::WStringToString((std::string *)v8, a2, 0);
+  v3 = v5(a1, v8, a3);
+  std::string::~string((std::string *)v8);
+  return v3;
+}
+
+
+8726. __ZN4Sexy11IFileDriver11MakeFoldersERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x35a51c)
+伪c代码:
+int __fastcall Sexy::IFileDriver::MakeFolders(int a1, int a2)
+{
+  int v2; // r4
+  int (__fastcall *v4)(int, _BYTE *); // [sp+0h] [bp-A0h]
+  _BYTE v6[8]; // [sp+8h] [bp-98h] BYREF
+
+  v4 = *(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)a1 + 96);
+  Sexy::WStringToString((std::string *)v6, a2, 0);
+  v2 = v4(a1, v6);
+  std::string::~string((std::string *)v6);
+  return v2;
+}
+
+
+8727. __ZN4Sexy11IFileDriver10DeleteTreeERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x35a640)
+伪c代码:
+int __fastcall Sexy::IFileDriver::DeleteTree(int a1, int a2)
+{
+  int v2; // r4
+  int (__fastcall *v4)(int, _BYTE *); // [sp+0h] [bp-A0h]
+  _BYTE v6[8]; // [sp+8h] [bp-98h] BYREF
+
+  v4 = *(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)a1 + 104);
+  Sexy::WStringToString((std::string *)v6, a2, 0);
+  v2 = v4(a1, v6);
+  std::string::~string((std::string *)v6);
+  return v2;
+}
+
+
+8728. __ZN4Sexy11IFileDriver10DeleteFileERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x35a764)
+伪c代码:
+int __fastcall Sexy::IFileDriver::DeleteFile(int a1, int a2)
+{
+  int v2; // r4
+  int (__fastcall *v4)(int, _BYTE *); // [sp+0h] [bp-A0h]
+  _BYTE v6[8]; // [sp+8h] [bp-98h] BYREF
+
+  v4 = *(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)a1 + 112);
+  Sexy::WStringToString((std::string *)v6, a2, 0);
+  v2 = v4(a1, v6);
+  std::string::~string((std::string *)v6);
+  return v2;
+}
+
+
+8729. __ZN4Sexy11IFileDriver8MoveFileERKSbIwSt11char_traitsIwESaIwEES6_  (Address: 0x35a888)
+伪c代码:
+int __fastcall Sexy::IFileDriver::MoveFile(int a1, int a2, int a3)
+{
+  int v3; // r4
+  int (__fastcall *v5)(int, _BYTE *, _BYTE *); // [sp+4h] [bp-ACh]
+  _BYTE v8[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE v9[8]; // [sp+18h] [bp-98h] BYREF
+
+  v5 = *(int (__fastcall **)(int, _BYTE *, _BYTE *))(*(_DWORD *)a1 + 120);
+  Sexy::WStringToString((std::string *)v8, a2, 0);
+  Sexy::WStringToString((std::string *)v9, a3, 0);
+  v3 = v5(a1, v8, v9);
+  std::string::~string((std::string *)v9);
+  std::string::~string((std::string *)v8);
+  return v3;
+}
+
+
+8730. __ZN4Sexy11IFileDriver15FileSearchStartERKSbIwSt11char_traitsIwESaIwEEPNS_14FileSearchInfoE  (Address: 0x35aa18)
+伪c代码:
+int __fastcall Sexy::IFileDriver::FileSearchStart(int a1, int a2, int a3)
+{
+  int v3; // r4
+  int (__fastcall *v5)(int, _BYTE *, int); // [sp+4h] [bp-A4h]
+  _BYTE v8[8]; // [sp+10h] [bp-98h] BYREF
+
+  v5 = *(int (__fastcall **)(int, _BYTE *, int))(*(_DWORD *)a1 + 128);
+  Sexy::WStringToString((std::string *)v8, a2, 0);
+  v3 = v5(a1, v8, a3);
+  std::string::~string((std::string *)v8);
+  return v3;
+}
+

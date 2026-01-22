@@ -1,0 +1,493 @@
+5796. +[GADMConfig intVal:numberOrString:]  (Address: 0x25a818)
+伪c代码:
+char __cdecl +[GADMConfig intVal:numberOrString:](id a1, SEL a2, int *a3, id a4)
+{
+  id v6; // r0
+  id v7; // r0
+  unsigned __int8 v8; // r1
+  char result; // r0
+
+  v6 = MEMORY[0x621ADC](&OBJC_CLASS___NSNumber, "class");
+  if ( (unsigned __int8)objc_msgSend(a4, "isKindOfClass:", v6)
+    || (v7 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class"),
+        v8 = (unsigned __int8)objc_msgSend(a4, "isKindOfClass:", v7),
+        result = 0,
+        v8) )
+  {
+    *a3 = (int)objc_msgSend(a4, "integerValue");
+    return 1;
+  }
+  return result;
+}
+
+------------------------------
+
+5797. -[GADMConfig initWithAppKey:configDict:errorReturn:]  (Address: 0x25a8a4)
+伪c代码:
+GADMConfig *__cdecl -[GADMConfig initWithAppKey:configDict:errorReturn:](
+        GADMConfig *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id *a5)
+{
+  GADMConfig *v7; // r6
+  GADMConfig *v8; // r5
+  NSMutableArray *v9; // r0
+  objc_super v11; // [sp+0h] [bp-20h] BYREF
+
+  v11.receiver = self;
+  v7 = 0;
+  v11.super_class = (Class)&OBJC_CLASS___GADMConfig;
+  v8 = MEMORY[0x621FBC](&v11, "init");
+  if ( v8 )
+  {
+    v8->appKey_ = (NSString *)objc_msgSend(a3, "retain");
+    v9 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+    v8->adNetworkConfigs_ = MEMORY[0x62184C](v9, "init");
+    v8->bannerAnimationType_ = 8;
+    LODWORD(v8->adNetworkTimeout_) = 0;
+    HIDWORD(v8->adNetworkTimeout_) = 1076101120;
+    if ( -[GADMConfig parseConfig:errorReturn:](v8, "parseConfig:errorReturn:", a4, a5) )
+    {
+      return v8;
+    }
+    else
+    {
+      v7 = 0;
+      MEMORY[0x621F24](v8, "release");
+    }
+  }
+  return v7;
+}
+
+------------------------------
+
+5798. -[GADMConfig description]  (Address: 0x25a998)
+伪c代码:
+id __cdecl -[GADMConfig description](GADMConfig *self, SEL a2)
+{
+  id v3; // r8
+  NSString *v4; // r0
+  objc_super v6; // [sp+10h] [bp-18h] BYREF
+
+  v6.receiver = self;
+  v6.super_class = (Class)&OBJC_CLASS___GADMConfig;
+  v3 = -[GADMConfig description](&v6, "description");
+  v4 = MEMORY[0x621344](
+         &OBJC_CLASS___NSString,
+         "stringWithFormat:",
+         CFSTR("qdata:%@ adTypeString:%@ refresh:%lf transition:%d"),
+         self->qdata_,
+         self->adType_,
+         LODWORD(self->refreshInterval_),
+         HIDWORD(self->refreshInterval_),
+         self->bannerAnimationType_);
+  return MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("%@:\n%@ ad_networks:%@"),
+           v3,
+           v4,
+           self->adNetworkConfigs_);
+}
+
+------------------------------
+
+5799. -[GADMConfig dealloc]  (Address: 0x25aa64)
+伪c代码:
+void __cdecl -[GADMConfig dealloc](GADMConfig *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-18h] BYREF
+
+  MEMORY[0x621E08](self->adType_, "release");
+  self->adType_ = 0;
+  MEMORY[0x621264](self->appKey_, "release");
+  self->appKey_ = 0;
+  MEMORY[0x6212D4](self->adNetworkConfigs_, "release");
+  self->adNetworkConfigs_ = 0;
+  MEMORY[0x6212D4](self->impressionUrls_, "release");
+  self->impressionUrls_ = 0;
+  MEMORY[0x6212D4](self->clickUrls_, "release");
+  self->clickUrls_ = 0;
+  MEMORY[0x6212D4](self->noFillUrls_, "release");
+  self->noFillUrls_ = 0;
+  MEMORY[0x621264](self->qdata_, "release");
+  self->qdata_ = 0;
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADMConfig;
+  -[GADMConfig dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5800. -[GADMConfig parseSettingsConfig:error:]  (Address: 0x25ab68)
+伪c代码:
+char __cdecl -[GADMConfig parseSettingsConfig:error:](GADMConfig *self, SEL a2, id a3, id *a4)
+{
+  int v6; // s0
+  int v7; // r1
+  id v8; // r5
+  id v9; // r0
+  id v10; // r5
+  id v11; // r0
+  id v12; // r5
+  id v13; // r0
+  _DWORD v15[6]; // [sp+0h] [bp-18h] BYREF
+
+  if ( objc_msgSend(a3, "objectForKey:", CFSTR("refresh"), a4) )
+  {
+    if ( +[GADMConfig intVal:numberOrString:](&OBJC_CLASS___GADMConfig, "intVal:numberOrString:", v15) )
+    {
+      v6 = v15[0];
+      self->refreshInterval_ = (double)v15[0];
+      if ( v6 >= 30000 )
+      {
+        LODWORD(self->refreshInterval_) = 0;
+        HIDWORD(self->refreshInterval_) = 0;
+      }
+    }
+  }
+  if ( objc_msgSend(a3, "objectForKey:", CFSTR("ad_network_timeout_millis"))
+    && +[GADMConfig intVal:numberOrString:](&OBJC_CLASS___GADMConfig, "intVal:numberOrString:", v15) )
+  {
+    self->adNetworkTimeout_ = (double)v15[0] / 1000.0;
+  }
+  if ( objc_msgSend(a3, "objectForKey:", CFSTR("ad_transition_anim"))
+    && +[GADMConfig intVal:numberOrString:](&OBJC_CLASS___GADMConfig, "intVal:numberOrString:", v15) )
+  {
+    switch ( v15[0] )
+    {
+      case 0:
+        v7 = 0;
+        goto LABEL_20;
+      case 1:
+        v7 = 1;
+        goto LABEL_20;
+      case 2:
+        v7 = 2;
+        goto LABEL_20;
+      case 3:
+        v7 = 3;
+        goto LABEL_20;
+      case 4:
+        v7 = 4;
+        goto LABEL_20;
+      case 5:
+        v7 = 5;
+        goto LABEL_20;
+      case 6:
+        v7 = 6;
+        goto LABEL_20;
+      case 7:
+        v7 = 7;
+        goto LABEL_20;
+      case 8:
+        v7 = 8;
+LABEL_20:
+        self->bannerAnimationType_ = v7;
+        break;
+      default:
+        break;
+    }
+  }
+  v8 = objc_msgSend(a3, "objectForKey:", CFSTR("imp_urls"));
+  if ( v8 )
+  {
+    v9 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class");
+    if ( (unsigned __int8)objc_msgSend(v8, "isKindOfClass:", v9) )
+    {
+      MEMORY[0x621FC0](self->impressionUrls_, "autorelease");
+      self->impressionUrls_ = (NSMutableArray *)objc_msgSend(v8, "copy");
+    }
+  }
+  v10 = objc_msgSend(a3, "objectForKey:", CFSTR("click_urls"));
+  if ( v10 )
+  {
+    v11 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class");
+    if ( (unsigned __int8)objc_msgSend(v10, "isKindOfClass:", v11) )
+    {
+      MEMORY[0x621FC0](self->clickUrls_, "autorelease");
+      self->clickUrls_ = (NSMutableArray *)objc_msgSend(v10, "copy");
+    }
+  }
+  v12 = objc_msgSend(a3, "objectForKey:", CFSTR("nofill_urls"));
+  if ( v12 )
+  {
+    v13 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class");
+    if ( (unsigned __int8)objc_msgSend(v12, "isKindOfClass:", v13) )
+    {
+      MEMORY[0x621FC0](self->noFillUrls_, "autorelease");
+      self->noFillUrls_ = (NSMutableArray *)objc_msgSend(v12, "copy");
+    }
+  }
+  return 1;
+}
+
+------------------------------
+
+5801. -[GADMConfig parseConfig:errorReturn:]  (Address: 0x25aea8)
+伪c代码:
+char __cdecl -[GADMConfig parseConfig:errorReturn:](GADMConfig *self, SEL a2, id a3, id *a4)
+{
+  id v6; // r0
+  id v7; // r6
+  id v8; // r0
+  unsigned __int8 v9; // r1
+  char result; // r0
+  id v11; // r5
+  id v12; // r0
+  id v13; // r1
+  id v14; // r8
+  int v15; // r4
+  id v16; // r0
+  NSString *v17; // r0
+  int v18; // r10
+  void *v19; // r6
+  id v20; // r0
+  GADMAdNetworkConfig *v21; // r0
+  GADMAdNetworkConfig *v22; // r0
+  GADMAdNetworkConfig *v23; // r6
+  GADRequestError *v24; // r0
+  id v27; // [sp+38h] [bp-7Ch] BYREF
+  _BYTE v28[64]; // [sp+3Ch] [bp-78h] BYREF
+  __int64 v29; // [sp+7Ch] [bp-38h] BYREF
+  __int64 v30; // [sp+84h] [bp-30h]
+  __int64 v31; // [sp+8Ch] [bp-28h]
+  __int64 v32; // [sp+94h] [bp-20h]
+
+  MEMORY[0x621E08](self->adType_, "release");
+  v6 = +[GADMConfig peekAdTypeFromConfig:](&OBJC_CLASS___GADMConfig, "peekAdTypeFromConfig:", a3);
+  self->adType_ = (GADAdType *)objc_msgSend(v6, "retain");
+  v7 = objc_msgSend(a3, "objectForKey:", CFSTR("settings"));
+  if ( !v7
+    || (v8 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class"),
+        !(unsigned __int8)objc_msgSend(v7, "isKindOfClass:", v8))
+    || (v9 = -[GADMConfig parseSettingsConfig:error:](self, "parseSettingsConfig:error:", v7, a4), result = 0, v9) )
+  {
+    if ( objc_msgSend(a3, "objectForKey:", CFSTR("qdata")) )
+      -[GADMConfig setQdata:](self, "setQdata:");
+    v11 = objc_msgSend(a3, "objectForKey:", CFSTR("ad_networks"));
+    if ( !v11
+      || (v12 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class"),
+          !(unsigned __int8)objc_msgSend(v11, "isKindOfClass:", v12)) )
+    {
+      v24 = +[GADRequestError errorWithCode:](&OBJC_CLASS___GADRequestError, "errorWithCode:", 7);
+      goto LABEL_22;
+    }
+    v13 = objc_msgSend(v11, "count");
+    result = 1;
+    if ( v13 )
+    {
+      v31 = 0;
+      v32 = 0;
+      v29 = 0;
+      v30 = 0;
+      v14 = objc_msgSend(v11, "countByEnumeratingWithState:objects:count:", &v29, v28, 16);
+      result = 1;
+      if ( v14 )
+      {
+        v15 = *(_DWORD *)v30;
+LABEL_15:
+        v18 = 0;
+        while ( 1 )
+        {
+          if ( *(_DWORD *)v30 != v15 )
+            objc_enumerationMutation(v11);
+          v19 = *(void **)(HIDWORD(v29) + 4 * v18);
+          v20 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+          if ( (unsigned __int8)objc_msgSend(v19, "isKindOfClass:", v20) )
+          {
+            v27 = 0;
+            v21 = MEMORY[0x621FC4](&OBJC_CLASS___GADMAdNetworkConfig, "alloc");
+            v22 = -[GADMAdNetworkConfig initWithDictionary:error:](v21, "initWithDictionary:error:", v19, &v27);
+            v23 = v22;
+            if ( v22 )
+            {
+              MEMORY[0x6212D0](self->adNetworkConfigs_, "addObject:", v22);
+              MEMORY[0x621F48](v23, "release");
+            }
+            else
+            {
+              if ( objc_msgSend(v27, "code") != (id)8 )
+              {
+                v24 = (GADRequestError *)v27;
+LABEL_22:
+                *a4 = v24;
+                return 0;
+              }
+              v16 = objc_msgSend(v27, "localizedDescription");
+              v17 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@"), v16);
+              +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v17);
+            }
+          }
+          if ( ++v18 >= (unsigned int)v14 )
+          {
+            v14 = objc_msgSend(v11, "countByEnumeratingWithState:objects:count:", &v29, v28, 16);
+            result = 1;
+            if ( !v14 )
+              return result;
+            goto LABEL_15;
+          }
+        }
+      }
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+5802. +[GADMConfig peekAdTypeFromConfig:]  (Address: 0x25b1e4)
+伪c代码:
+id __cdecl +[GADMConfig peekAdTypeFromConfig:](id a1, SEL a2, id a3)
+{
+  id v4; // r5
+
+  v4 = +[GADAdType bannerAdTypeForSize:](&OBJC_CLASS___GADAdType, "bannerAdTypeForSize:", 0, 0, 0);
+  if ( objc_msgSend(a3, "objectForKey:", CFSTR("ad_type")) )
+    return +[GADMConfig adTypeFromString:](&OBJC_CLASS___GADMConfig, "adTypeFromString:");
+  return v4;
+}
+
+------------------------------
+
+5803. +[GADMConfig adTypeFromString:]  (Address: 0x25b260)
+伪c代码:
+id __cdecl +[GADMConfig adTypeFromString:](id a1, SEL a2, id a3)
+{
+  id v4; // r5
+  int **v5; // r0
+
+  v4 = +[GADAdType bannerAdTypeForSize:](&OBJC_CLASS___GADAdType, "bannerAdTypeForSize:", 0, 0, 0);
+  if ( (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("banner")) )
+  {
+    v5 = kGADAdSizeBanner_ptr;
+    return +[GADAdType bannerAdTypeForSize:](&OBJC_CLASS___GADAdType, "bannerAdTypeForSize:", **v5, (*v5)[1], (*v5)[2]);
+  }
+  if ( (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("mrec")) )
+  {
+    v5 = kGADAdSizeMediumRectangle_ptr;
+    return +[GADAdType bannerAdTypeForSize:](&OBJC_CLASS___GADAdType, "bannerAdTypeForSize:", **v5, (*v5)[1], (*v5)[2]);
+  }
+  if ( (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("fullbanner")) )
+  {
+    v5 = kGADAdSizeFullBanner_ptr;
+    return +[GADAdType bannerAdTypeForSize:](&OBJC_CLASS___GADAdType, "bannerAdTypeForSize:", **v5, (*v5)[1], (*v5)[2]);
+  }
+  if ( (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("leaderboard")) )
+  {
+    v5 = kGADAdSizeLeaderboard_ptr;
+    return +[GADAdType bannerAdTypeForSize:](&OBJC_CLASS___GADAdType, "bannerAdTypeForSize:", **v5, (*v5)[1], (*v5)[2]);
+  }
+  if ( (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("skyscraper")) )
+  {
+    v5 = &kGADAdSizeSkyscraper_ptr;
+    return +[GADAdType bannerAdTypeForSize:](&OBJC_CLASS___GADAdType, "bannerAdTypeForSize:", **v5, (*v5)[1], (*v5)[2]);
+  }
+  if ( (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("interstitial")) )
+    return +[GADAdType interstitialAdType](&OBJC_CLASS___GADAdType, "interstitialAdType");
+  return v4;
+}
+
+------------------------------
+
+5804. -[GADMConfig adNetworkConfigs]  (Address: 0x25b3b0)
+伪c代码:
+NSArray *__cdecl -[GADMConfig adNetworkConfigs](GADMConfig *self, SEL a2)
+{
+  return &self->adNetworkConfigs_->super;
+}
+
+------------------------------
+
+5805. -[GADMConfig refreshInterval]  (Address: 0x25b3c0)
+伪c代码:
+double __cdecl -[GADMConfig refreshInterval](GADMConfig *self, SEL a2)
+{
+  return self->refreshInterval_;
+}
+
+------------------------------
+
+5806. -[GADMConfig bannerAnimationType]  (Address: 0x25b3d8)
+伪c代码:
+int __cdecl -[GADMConfig bannerAnimationType](GADMConfig *self, SEL a2)
+{
+  return self->bannerAnimationType_;
+}
+
+------------------------------
+
+5807. -[GADMConfig adNetworkTimeout]  (Address: 0x25b3e8)
+伪c代码:
+double __cdecl -[GADMConfig adNetworkTimeout](GADMConfig *self, SEL a2)
+{
+  return self->adNetworkTimeout_;
+}
+
+------------------------------
+
+5808. -[GADMConfig impressionUrls]  (Address: 0x25b400)
+伪c代码:
+NSArray *__cdecl -[GADMConfig impressionUrls](GADMConfig *self, SEL a2)
+{
+  return &self->impressionUrls_->super;
+}
+
+------------------------------
+
+5809. -[GADMConfig clickUrls]  (Address: 0x25b410)
+伪c代码:
+NSArray *__cdecl -[GADMConfig clickUrls](GADMConfig *self, SEL a2)
+{
+  return &self->clickUrls_->super;
+}
+
+------------------------------
+
+5810. -[GADMConfig noFillUrls]  (Address: 0x25b420)
+伪c代码:
+NSArray *__cdecl -[GADMConfig noFillUrls](GADMConfig *self, SEL a2)
+{
+  return &self->noFillUrls_->super;
+}
+
+------------------------------
+
+5811. -[GADMConfig qdata]  (Address: 0x25b430)
+伪c代码:
+NSString *__cdecl -[GADMConfig qdata](GADMConfig *self, SEL a2)
+{
+  return (NSString *)objc_getProperty(self, a2, 40, 0);
+}
+
+------------------------------
+
+5812. -[GADMConfig setQdata:]  (Address: 0x25b448)
+伪c代码:
+void __cdecl -[GADMConfig setQdata:](GADMConfig *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 40, a3, 0, 1);
+}
+
+------------------------------
+
+5813. -[GADMConfig adType]  (Address: 0x25b46c)
+伪c代码:
+GADAdType *__cdecl -[GADMConfig adType](GADMConfig *self, SEL a2)
+{
+  return self->adType_;
+}
+
+------------------------------
+
+5814. -[GADMConfig appKey]  (Address: 0x25b47c)
+伪c代码:
+NSString *__cdecl -[GADMConfig appKey](GADMConfig *self, SEL a2)
+{
+  return self->appKey_;
+}
+
+------------------------------
+

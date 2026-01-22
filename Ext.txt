@@ -1,0 +1,206 @@
+
+1773. __ZN4Sexy3Ext8ClearDirERKSs  (Address: 0xbfb40)
+伪c代码:
+int __fastcall Sexy::Ext::ClearDir(Sexy::Ext *this, const std::string *a2)
+{
+  unsigned __int8 v2; // r4
+  int v3; // r0
+  int v4; // r0
+  int v5; // r0
+  DIR **FirstFileA; // r5
+  const std::string *v7; // r1
+  int v8; // r11
+  void *v9; // r1
+  Win32Emulation *v11; // r0
+  unsigned int v12; // r2
+  Win32Emulation *v13; // r0
+  _BYTE v14[8]; // [sp+8h] [bp-4F0h] BYREF
+  int v15[11]; // [sp+10h] [bp-4E8h] BYREF
+  char v16[964]; // [sp+3Ch] [bp-4BCh] BYREF
+  _BYTE v17[8]; // [sp+450h] [bp-A8h] BYREF
+  _BYTE v18[8]; // [sp+458h] [bp-A0h] BYREF
+  _BYTE v19[12]; // [sp+460h] [bp-98h] BYREF
+
+  std::string::string((std::string *)v17, this);
+  v2 = 0;
+  if ( std::string::length((std::string *)v17) >= 2u )
+  {
+    v3 = std::string::length((std::string *)v17);
+    if ( *(_BYTE *)std::string::operator[](v17, v3 - 1) != 92 )
+    {
+      v4 = std::string::length((std::string *)v17);
+      if ( *(_BYTE *)std::string::operator[](v17, v4 - 1) != 47 )
+        std::string::operator+=(v17, "/");
+    }
+    std::string::string((std::string *)v18, (const std::string *)v17);
+    std::string::append((std::string *)v18, "*");
+    v5 = std::string::c_str((std::string *)v18);
+    FirstFileA = (DIR **)Win32Emulation::FindFirstFileA(v5, v15);
+    std::string::~string((std::string *)v18);
+    v2 = 0;
+    if ( FirstFileA != (DIR **)-1 )
+    {
+      v2 = 1;
+      do
+      {
+        if ( (v15[0] & 0x10) != 0 )
+        {
+          if ( strcmp(v16, ".") )
+          {
+            if ( strcmp(v16, "..") )
+            {
+              std::string::string((std::string *)v19, (const std::string *)v17);
+              std::string::append((std::string *)v19, v16);
+              v8 = Sexy::Deltree((Sexy *)v19, v7);
+              std::string::~string((std::string *)v19);
+              if ( !v8 )
+                v2 = 0;
+            }
+          }
+        }
+        else
+        {
+          std::string::string((std::string *)v14, (const std::string *)v17);
+          std::string::append((std::string *)v14, v16);
+          v11 = (Win32Emulation *)std::string::c_str((std::string *)v14);
+          Win32Emulation::SetFileAttributesA(v11, (const char *)0x20, v12);
+          v13 = (Win32Emulation *)std::string::c_str((std::string *)v14);
+          if ( !Win32Emulation::DeleteFileA(v13, (const char *)0x1B) )
+            v2 = 0;
+          std::string::~string((std::string *)v14);
+        }
+      }
+      while ( Win32Emulation::FindNextFileA(FirstFileA, v15) );
+      Win32Emulation::FindClose(FirstFileA, v9);
+    }
+  }
+  std::string::~string((std::string *)v17);
+  return v2;
+}
+
+
+1775. __ZN4Sexy3Ext10FileExistsERKSs  (Address: 0xc011c)
+伪c代码:
+int __fastcall Sexy::Ext::FileExists(Sexy::Ext *this, const std::string *a2, bool *a3)
+{
+  return Sexy::FileExists(this, 0, a3);
+}
+
+
+1776. __ZN4Sexy3Ext13CopyDirectoryERKSsS2_  (Address: 0xc0130)
+伪c代码:
+int __fastcall Sexy::Ext::CopyDirectory(Sexy::Ext *this, const std::string *a2, const std::string *a3)
+{
+  int v3; // r1
+  int v4; // r0
+  int v5; // r4
+  void *v6; // r1
+  int v8; // r1
+  const std::string *v9; // r2
+  int v10; // r10
+  _BYTE *v11; // r0
+  Win32Emulation *v12; // r10
+  int v13; // r1
+  const char *v14; // r0
+  bool v15; // r3
+  DIR **FirstFileA; // [sp+4h] [bp-554h]
+  int __b[272]; // [sp+10h] [bp-548h] BYREF
+  _BYTE v20[8]; // [sp+450h] [bp-108h] BYREF
+  _BYTE v21[8]; // [sp+458h] [bp-100h] BYREF
+  _BYTE v22[8]; // [sp+460h] [bp-F8h] BYREF
+  _BYTE v23[8]; // [sp+468h] [bp-F0h] BYREF
+  _BYTE v24[8]; // [sp+470h] [bp-E8h] BYREF
+  _BYTE v25[8]; // [sp+478h] [bp-E0h] BYREF
+  _BYTE v26[8]; // [sp+480h] [bp-D8h] BYREF
+  _BYTE v27[8]; // [sp+488h] [bp-D0h] BYREF
+  _BYTE v28[8]; // [sp+490h] [bp-C8h] BYREF
+  _BYTE v29[8]; // [sp+498h] [bp-C0h] BYREF
+  _BYTE v30[8]; // [sp+4A0h] [bp-B8h] BYREF
+  _BYTE v31[8]; // [sp+4A8h] [bp-B0h] BYREF
+  _BYTE v32[8]; // [sp+4B0h] [bp-A8h] BYREF
+  _BYTE v33[8]; // [sp+4B8h] [bp-A0h] BYREF
+  _BYTE v34[12]; // [sp+4C0h] [bp-98h] BYREF
+
+  memset(__b, 0, 0x43Cu);
+  std::allocator<char>::allocator(v22, v3);
+  std::string::string(v21, "*.*", v22);
+  Sexy::GetPathFrom((Sexy *)v20, (const std::string *)v21, this);
+  v4 = std::string::c_str((std::string *)v20);
+  FirstFileA = (DIR **)Win32Emulation::FindFirstFileA(v4, __b);
+  std::string::~string((std::string *)v20);
+  std::string::~string((std::string *)v21);
+  v5 = 0;
+  std::allocator<char>::~allocator(v22);
+  if ( (unsigned int)FirstFileA - 1 <= 0xFFFFFFFD )
+  {
+    Sexy::MkDir(a2, (const std::string *)0xFFFFFFFD);
+    do
+    {
+      if ( strcmp((const char *)&__b[11], ".") && strcmp((const char *)&__b[11], "..") )
+      {
+        if ( (__b[0] & 0x440) != 0 )
+          goto LABEL_8;
+        if ( (__b[0] & 0x10) != 0 )
+        {
+          std::allocator<char>::allocator(v25, v6);
+          std::string::string(v24, &__b[11], v25);
+          Sexy::GetPathFrom((Sexy *)v23, (const std::string *)v24, this);
+          std::allocator<char>::allocator(v28, v8);
+          std::string::string(v27, &__b[11], v28);
+          Sexy::GetPathFrom((Sexy *)v26, (const std::string *)v27, a2);
+          v10 = Sexy::Ext::CopyDirectory((Sexy::Ext *)v23, (const std::string *)v26, v9);
+          std::string::~string((std::string *)v26);
+          std::string::~string((std::string *)v27);
+          std::allocator<char>::~allocator(v28);
+          std::string::~string((std::string *)v23);
+          std::string::~string((std::string *)v24);
+          v11 = v25;
+        }
+        else
+        {
+          std::allocator<char>::allocator(v31, v6);
+          std::string::string(v30, &__b[11], v31);
+          Sexy::GetPathFrom((Sexy *)v29, (const std::string *)v30, this);
+          v12 = (Win32Emulation *)std::string::c_str((std::string *)v29);
+          std::allocator<char>::allocator(v34, v13);
+          std::string::string(v33, &__b[11], v34);
+          Sexy::GetPathFrom((Sexy *)v32, (const std::string *)v33, a2);
+          v14 = (const char *)std::string::c_str((std::string *)v32);
+          v10 = Win32Emulation::CopyFileA(v12, v14, 0, v15);
+          std::string::~string((std::string *)v32);
+          std::string::~string((std::string *)v33);
+          std::allocator<char>::~allocator(v34);
+          std::string::~string((std::string *)v29);
+          std::string::~string((std::string *)v30);
+          v11 = v31;
+        }
+        std::allocator<char>::~allocator(v11);
+        if ( !v10 )
+        {
+LABEL_8:
+          v5 = 0;
+          goto LABEL_9;
+        }
+      }
+    }
+    while ( Win32Emulation::FindNextFileA(FirstFileA, __b) );
+    v5 = 1;
+LABEL_9:
+    Win32Emulation::FindClose(FirstFileA, v6);
+  }
+  return v5;
+}
+
+
+1777. __GLOBAL__I__ZN4Sexy3Ext8ClearDirERKSs  (Address: 0xc07dc)
+伪c代码:
+int `global constructor keyed to'Sexy::Ext::ClearDir()
+{
+  dword_5E1438 = 0;
+  dword_5E1444 = 0;
+  dword_5E1434 = 0;
+  dword_5E143C = (int)&dword_5E1434;
+  dword_5E1440 = (int)&dword_5E1434;
+  return __cxa_atexit((void (__fastcall *)(void *))__tcf_0_28, 0, (void *)&_mh_execute_header);
+}
+

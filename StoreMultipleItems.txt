@@ -1,0 +1,640 @@
+847. +[StoreMultipleItems GetStore]  (Address: 0x449a0)
+伪c代码:
+id __cdecl +[StoreMultipleItems GetStore](id a1, SEL a2)
+{
+  return (id)gStore;
+}
+
+------------------------------
+
+848. -[StoreMultipleItems mMultipleFail]  (Address: 0x449b0)
+伪c代码:
+char __cdecl -[StoreMultipleItems mMultipleFail](StoreMultipleItems *self, SEL a2)
+{
+  return self->mMultipleFail;
+}
+
+------------------------------
+
+849. -[StoreMultipleItems storeFailed]  (Address: 0x449c8)
+伪c代码:
+char __cdecl -[StoreMultipleItems storeFailed](StoreMultipleItems *self, SEL a2)
+{
+  int v3; // r1
+  char result; // r0
+  objc_super v5; // [sp+0h] [bp-10h] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+  v3 = (unsigned __int8)-[Store storeFailed](&v5, "storeFailed");
+  result = 1;
+  if ( v3 != 1 )
+    return self->mMultipleFail == 1;
+  return result;
+}
+
+------------------------------
+
+850. +[StoreMultipleItems initialize]  (Address: 0x44a38)
+伪c代码:
+void __cdecl +[StoreMultipleItems initialize](id a1, SEL a2)
+{
+  StoreMultipleItems *v2; // r0
+
+  if ( !gStore )
+  {
+    v2 = MEMORY[0x6214DC](&OBJC_CLASS___StoreMultipleItems, "alloc");
+    gStore = -[StoreMultipleItems init](v2, "init");
+  }
+}
+
+------------------------------
+
+851. -[StoreMultipleItems mProductArray]  (Address: 0x44a94)
+伪c代码:
+NSArray *__cdecl -[StoreMultipleItems mProductArray](StoreMultipleItems *self, SEL a2)
+{
+  return (NSArray *)objc_getProperty(self, a2, 204, 1);
+}
+
+------------------------------
+
+852. -[StoreMultipleItems productsRequest:didReceiveResponse:]  (Address: 0x44ab4)
+伪c代码:
+void __cdecl -[StoreMultipleItems productsRequest:didReceiveResponse:](StoreMultipleItems *self, SEL a2, id a3, id a4)
+{
+  id v6; // r0
+  id v7; // r6
+  id v8; // r0
+  id v9; // r10
+  int v10; // r8
+  unsigned int i; // r11
+  id v12; // r0
+  id v13; // r0
+  int v15; // [sp+8h] [bp-78h] BYREF
+  int v16; // [sp+Ch] [bp-74h]
+  int *v17; // [sp+10h] [bp-70h]
+  int v18; // [sp+14h] [bp-6Ch]
+  int v19; // [sp+18h] [bp-68h]
+  int v20; // [sp+1Ch] [bp-64h]
+  int v21; // [sp+20h] [bp-60h]
+  int v22; // [sp+24h] [bp-5Ch]
+  _BYTE v23[88]; // [sp+28h] [bp-58h] BYREF
+
+  if ( a4 )
+  {
+    v6 = objc_msgSend(a4, "products");
+    if ( !objc_msgSend(v6, "count") )
+      self->mMultipleFail = 1;
+    v22 = 0;
+    v21 = 0;
+    v20 = 0;
+    v19 = 0;
+    v18 = 0;
+    v17 = 0;
+    v16 = 0;
+    v15 = 0;
+    v7 = objc_msgSend(a4, "products");
+    v8 = objc_msgSend(v7, "countByEnumeratingWithState:objects:count:", &v15, v23, 16);
+    if ( v8 )
+    {
+      v9 = v8;
+      v10 = *v17;
+      do
+      {
+        for ( i = 0; i < (unsigned int)v9; ++i )
+        {
+          if ( *v17 != v10 )
+          {
+            v12 = objc_msgSend(a4, "products");
+            objc_enumerationMutation(v12);
+          }
+          if ( *(_DWORD *)(v16 + 4 * i) )
+            MEMORY[0x6212D0](self->mProductArray, "addObject:");
+        }
+        v9 = objc_msgSend(v7, "countByEnumeratingWithState:objects:count:", &v15, v23, 16);
+      }
+      while ( v9 );
+    }
+    v13 = objc_msgSend(a4, "invalidProductIdentifiers");
+    if ( objc_msgSend(v13, "count") )
+      self->mMultipleFail = 1;
+    objc_msgSend(a3, "autorelease");
+  }
+  else
+  {
+    NSLog(&cfstr_Storemultiplei_4.isa, a2);
+  }
+}
+
+------------------------------
+
+853. -[StoreMultipleItems clear]  (Address: 0x44ca0)
+伪c代码:
+void __cdecl -[StoreMultipleItems clear](StoreMultipleItems *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+  -[Store clear](&v3, "clear");
+  MEMORY[0x6214E0](self->mProductArray, "removeAllObjects");
+  self->mMultipleFail = 0;
+}
+
+------------------------------
+
+854. -[StoreMultipleItems purchaseItem:]  (Address: 0x44d18)
+伪c代码:
+char __cdecl -[StoreMultipleItems purchaseItem:](StoreMultipleItems *self, SEL a2, id a3)
+{
+  id v5; // r4
+  char v6; // r6
+  SKPayment *v7; // r5
+  SKPaymentQueue *v8; // r0
+  objc_super v10[3]; // [sp+0h] [bp-18h] BYREF
+
+  v10[0].receiver = self;
+  v10[0].super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+  MEMORY[0x6214E4](v10, "clear");
+  v5 = -[StoreMultipleItems getProductDetails:](self, "getProductDetails:", a3);
+  if ( v5 )
+  {
+    v6 = 0;
+    self->mMultipleFail = 0;
+    if ( MEMORY[0x6214A0](&OBJC_CLASS___SKPaymentQueue, "canMakePayments") )
+    {
+      v6 = 1;
+      v7 = MEMORY[0x62149C](&OBJC_CLASS___SKPayment, "paymentWithProduct:", v5);
+      v8 = MEMORY[0x621484](&OBJC_CLASS___SKPaymentQueue, "defaultQueue");
+      MEMORY[0x6214A4](v8, "addPayment:", v7);
+    }
+    else
+    {
+      self->mMultipleFail = 1;
+    }
+  }
+  else
+  {
+    v10[0].receiver = self;
+    v10[0].super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+    if ( MEMORY[0x6214EC](v10, "product") )
+    {
+      v10[0].receiver = self;
+      v6 = 1;
+      v10[0].super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+      MEMORY[0x6214E8](v10, "purchase");
+    }
+    else
+    {
+      v6 = 0;
+      NSLog(&cfstr_Storemultiplei.isa);
+    }
+  }
+  return v6;
+}
+
+------------------------------
+
+855. -[StoreMultipleItems purchase]  (Address: 0x44ea8)
+伪c代码:
+void __cdecl -[StoreMultipleItems purchase](StoreMultipleItems *self, SEL a2)
+{
+  NSMutableArray *mProductArray; // r5
+  id v4; // r0
+  id v5; // r8
+  int v6; // r6
+  unsigned int v7; // r10
+  int v8; // r2
+  SKPayment *v9; // r11
+  SKPaymentQueue *v10; // r0
+  objc_super v11; // [sp+8h] [bp-80h] BYREF
+  int v12; // [sp+10h] [bp-78h] BYREF
+  int v13; // [sp+14h] [bp-74h]
+  int *v14; // [sp+18h] [bp-70h]
+  int v15; // [sp+1Ch] [bp-6Ch]
+  int v16; // [sp+20h] [bp-68h]
+  int v17; // [sp+24h] [bp-64h]
+  int v18; // [sp+28h] [bp-60h]
+  int v19; // [sp+2Ch] [bp-5Ch]
+  _BYTE v20[88]; // [sp+30h] [bp-58h] BYREF
+
+  if ( MEMORY[0x6214F0](self->mProductArray, "count") )
+  {
+    self->mMultipleFail = 0;
+    if ( MEMORY[0x6214A0](&OBJC_CLASS___SKPaymentQueue, "canMakePayments") )
+    {
+      v19 = 0;
+      v18 = 0;
+      v17 = 0;
+      v16 = 0;
+      v15 = 0;
+      v14 = 0;
+      v13 = 0;
+      v12 = 0;
+      mProductArray = self->mProductArray;
+      v4 = MEMORY[0x6214F4](mProductArray, "countByEnumeratingWithState:objects:count:", &v12, v20, 16);
+      if ( v4 )
+      {
+        v5 = v4;
+        v6 = *v14;
+        do
+        {
+          v7 = 0;
+          do
+          {
+            if ( *v14 != v6 )
+              objc_enumerationMutation(self->mProductArray);
+            v8 = *(_DWORD *)(v13 + 4 * v7++);
+            v9 = MEMORY[0x62149C](&OBJC_CLASS___SKPayment, "paymentWithProduct:", v8);
+            v10 = MEMORY[0x621484](&OBJC_CLASS___SKPaymentQueue, "defaultQueue");
+            MEMORY[0x6214A4](v10, "addPayment:", v9);
+          }
+          while ( v7 < (unsigned int)v5 );
+          v5 = MEMORY[0x6214F4](mProductArray, "countByEnumeratingWithState:objects:count:", &v12, v20, 16);
+        }
+        while ( v5 );
+      }
+    }
+    else
+    {
+      self->mMultipleFail = 1;
+    }
+  }
+  else
+  {
+    v11.receiver = self;
+    v11.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+    if ( -[Store product](&v11, "product") )
+    {
+      v11.receiver = self;
+      v11.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+      -[Store purchase](&v11, "purchase");
+    }
+    else
+    {
+      NSLog(&cfstr_Storemultiplei_3.isa);
+    }
+  }
+}
+
+------------------------------
+
+856. -[StoreMultipleItems getProductDetails:]  (Address: 0x450e0)
+伪c代码:
+id __cdecl -[StoreMultipleItems getProductDetails:](StoreMultipleItems *self, SEL a2, id a3)
+{
+  void *v5; // r4
+  id v6; // r2
+  id v7; // r0
+  id v8; // r6
+  id v9; // r0
+  id v10; // r10
+  int v11; // r8
+  int v12; // r11
+  id v13; // r0
+  NSMutableArray *mProductArray; // [sp+4h] [bp-8Ch]
+  objc_super v16; // [sp+8h] [bp-88h] BYREF
+  objc_super v17; // [sp+10h] [bp-80h] BYREF
+  int v18; // [sp+18h] [bp-78h] BYREF
+  int v19; // [sp+1Ch] [bp-74h]
+  int *v20; // [sp+20h] [bp-70h]
+  int v21; // [sp+24h] [bp-6Ch]
+  int v22; // [sp+28h] [bp-68h]
+  int v23; // [sp+2Ch] [bp-64h]
+  int v24; // [sp+30h] [bp-60h]
+  int v25; // [sp+34h] [bp-5Ch]
+  _BYTE v26[88]; // [sp+38h] [bp-58h] BYREF
+
+  if ( MEMORY[0x6214F0](self->mProductArray, "count") )
+  {
+    v17.receiver = self;
+    v6 = a3;
+    v17.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+    v5 = 0;
+    v7 = -[Store settingForItem:name:](&v17, "settingForItem:name:", v6, CFSTR("product-id"));
+    v25 = 0;
+    v24 = 0;
+    v23 = 0;
+    v8 = v7;
+    v22 = 0;
+    v21 = 0;
+    v20 = 0;
+    v19 = 0;
+    v18 = 0;
+    mProductArray = self->mProductArray;
+    v9 = MEMORY[0x6214F4](mProductArray, "countByEnumeratingWithState:objects:count:", &v18, v26, 16);
+    if ( v9 )
+    {
+      v10 = v9;
+      v11 = *v20;
+LABEL_5:
+      v12 = 0;
+      while ( 1 )
+      {
+        if ( *v20 != v11 )
+          objc_enumerationMutation(self->mProductArray);
+        v5 = *(void **)(v19 + 4 * v12);
+        v13 = objc_msgSend(v5, "productIdentifier");
+        if ( (unsigned __int8)objc_msgSend(v13, "isEqualToString:", v8) )
+          break;
+        if ( ++v12 >= (unsigned int)v10 )
+        {
+          v5 = 0;
+          v10 = MEMORY[0x6214F4](mProductArray, "countByEnumeratingWithState:objects:count:", &v18, v26, 16);
+          if ( v10 )
+            goto LABEL_5;
+          return v5;
+        }
+      }
+    }
+  }
+  else
+  {
+    v16.receiver = self;
+    v16.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+    return -[Store product](&v16, "product");
+  }
+  return v5;
+}
+
+------------------------------
+
+857. -[StoreMultipleItems requestProductDetailsForAllItems:]  (Address: 0x452ac)
+伪c代码:
+char __cdecl -[StoreMultipleItems requestProductDetailsForAllItems:](StoreMultipleItems *self, SEL a2, char a3)
+{
+  char v4; // r4
+  NSMutableArray *v5; // r5
+  id v6; // r0
+  NSMutableArray *v7; // r5
+  id v8; // r0
+  void *v9; // r4
+  id v10; // r0
+  id v11; // r8
+  int v12; // r6
+  unsigned int i; // r10
+  int v14; // r11
+  id v15; // r0
+  objc_super v18; // [sp+8h] [bp-88h] BYREF
+  objc_super v19; // [sp+10h] [bp-80h] BYREF
+  int v20; // [sp+18h] [bp-78h] BYREF
+  int v21; // [sp+1Ch] [bp-74h]
+  int *v22; // [sp+20h] [bp-70h]
+  int v23; // [sp+24h] [bp-6Ch]
+  int v24; // [sp+28h] [bp-68h]
+  int v25; // [sp+2Ch] [bp-64h]
+  int v26; // [sp+30h] [bp-60h]
+  int v27; // [sp+34h] [bp-5Ch]
+  _BYTE v28[88]; // [sp+38h] [bp-58h] BYREF
+
+  v18.receiver = self;
+  v18.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+  if ( -[Store count](&v18, "count") )
+  {
+    v5 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+    v19.receiver = self;
+    v19.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+    v6 = -[Store count](&v19, "count");
+    v7 = MEMORY[0x6212CC](v5, "initWithCapacity:", v6);
+    if ( a3 == 1 )
+    {
+      v19.receiver = self;
+      v19.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+      v8 = -[Store ids](&v19, "ids");
+      v27 = 0;
+      v26 = 0;
+      v9 = v8;
+      v25 = 0;
+      v24 = 0;
+      v23 = 0;
+      v22 = 0;
+      v21 = 0;
+      v20 = 0;
+      v10 = objc_msgSend(v8, "countByEnumeratingWithState:objects:count:", &v20, v28, 16);
+      if ( v10 )
+      {
+        v11 = v10;
+        v12 = *v22;
+        do
+        {
+          for ( i = 0; i < (unsigned int)v11; ++i )
+          {
+            if ( *v22 != v12 )
+              objc_enumerationMutation(v9);
+            v14 = *(_DWORD *)(v21 + 4 * i);
+            v19.receiver = self;
+            v19.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+            if ( -[Store purchaseDataForItem:](&v19, "purchaseDataForItem:", v14) )
+              MEMORY[0x6212D0](v7, "addObject:", v14);
+          }
+          v11 = objc_msgSend(v9, "countByEnumeratingWithState:objects:count:", &v20, v28, 16);
+        }
+        while ( v11 );
+      }
+    }
+    else
+    {
+      v19.receiver = self;
+      v19.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+      v15 = -[Store ids](&v19, "ids");
+      MEMORY[0x6214F8](v7, "addObjectsFromArray:", v15);
+    }
+    v4 = -[StoreMultipleItems requestMultipleProductDetails:](self, "requestMultipleProductDetails:", v7);
+    MEMORY[0x6212D4](v7, "release");
+  }
+  else
+  {
+    v4 = 0;
+    NSLog(&cfstr_Storemultiplei_2.isa);
+  }
+  return v4;
+}
+
+------------------------------
+
+858. -[StoreMultipleItems requestMultipleProductDetails:]  (Address: 0x4554c)
+伪c代码:
+char __cdecl -[StoreMultipleItems requestMultipleProductDetails:](StoreMultipleItems *self, SEL a2, id a3)
+{
+  char v4; // r1
+  id v5; // r0
+  id v6; // r6
+  int v7; // r5
+  unsigned int i; // r8
+  void *v9; // r11
+  id v10; // r0
+  int v11; // r1
+  int v12; // r0
+  id v13; // r0
+  NSMutableArray *v14; // r0
+  NSMutableArray *v15; // r5
+  id v16; // r0
+  id v17; // r10
+  int v18; // r6
+  unsigned int j; // r11
+  int v20; // r2
+  id v21; // r0
+  NSSet *v22; // r0
+  NSSet *v23; // r4
+  SKProductsRequest *v24; // r0
+  SKProductsRequest *v25; // r5
+  objc_super v28; // [sp+8h] [bp-E0h] BYREF
+  int v29; // [sp+10h] [bp-D8h] BYREF
+  int v30; // [sp+14h] [bp-D4h]
+  int *v31; // [sp+18h] [bp-D0h]
+  int v32; // [sp+1Ch] [bp-CCh]
+  int v33; // [sp+20h] [bp-C8h]
+  int v34; // [sp+24h] [bp-C4h]
+  int v35; // [sp+28h] [bp-C0h]
+  int v36; // [sp+2Ch] [bp-BCh]
+  _BYTE v37[64]; // [sp+30h] [bp-B8h] BYREF
+  int v38; // [sp+70h] [bp-78h] BYREF
+  int v39; // [sp+74h] [bp-74h]
+  int *v40; // [sp+78h] [bp-70h]
+  int v41; // [sp+7Ch] [bp-6Ch]
+  int v42; // [sp+80h] [bp-68h]
+  int v43; // [sp+84h] [bp-64h]
+  int v44; // [sp+88h] [bp-60h]
+  int v45; // [sp+8Ch] [bp-5Ch]
+  _BYTE v46[88]; // [sp+90h] [bp-58h] BYREF
+
+  if ( a3 && objc_msgSend(a3, "count") )
+  {
+    v36 = 0;
+    v35 = 0;
+    v34 = 0;
+    v33 = 0;
+    v32 = 0;
+    v31 = 0;
+    v30 = 0;
+    v29 = 0;
+    v5 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v29, v37, 16);
+    if ( v5 )
+    {
+      v6 = v5;
+      v7 = *v31;
+      while ( 2 )
+      {
+        for ( i = 0; i < (unsigned int)v6; ++i )
+        {
+          if ( *v31 != v7 )
+            objc_enumerationMutation(a3);
+          v9 = *(void **)(v30 + 4 * i);
+          v10 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+          if ( !(unsigned __int8)objc_msgSend(v9, "isKindOfClass:", v10) )
+          {
+            NSLog(&cfstr_Storemultiplei_1.isa, v11);
+            return 0;
+          }
+        }
+        v6 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v29, v37, 16);
+        if ( v6 )
+          continue;
+        break;
+      }
+    }
+    -[StoreMultipleItems clear](self, "clear");
+    v28.receiver = self;
+    v28.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+    v12 = -[Store count](&v28, "count");
+    v4 = 1;
+    if ( v12 >= 1 )
+    {
+      v13 = objc_msgSend(a3, "count");
+      v14 = MEMORY[0x621500](&OBJC_CLASS___NSMutableArray, "arrayWithCapacity:", v13);
+      v45 = 0;
+      v15 = v14;
+      v44 = 0;
+      v43 = 0;
+      v42 = 0;
+      v41 = 0;
+      v40 = 0;
+      v39 = 0;
+      v38 = 0;
+      v16 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v38, v46, 16);
+      if ( v16 )
+      {
+        v17 = v16;
+        v18 = *v40;
+        do
+        {
+          for ( j = 0; j < (unsigned int)v17; ++j )
+          {
+            if ( *v40 != v18 )
+              objc_enumerationMutation(a3);
+            v20 = *(_DWORD *)(v39 + 4 * j);
+            v28.receiver = self;
+            v28.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+            v21 = -[Store settingForItem:name:](&v28, "settingForItem:name:", v20, CFSTR("product-id"));
+            if ( v21 )
+              MEMORY[0x6212D0](v15, "addObject:", v21);
+          }
+          v17 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v38, v46, 16);
+        }
+        while ( v17 );
+      }
+      v22 = MEMORY[0x6214A8](&OBJC_CLASS___NSSet, "alloc");
+      v23 = MEMORY[0x621504](v22, "initWithArray:", v15);
+      v24 = MEMORY[0x6214AC](&OBJC_CLASS___SKProductsRequest, "alloc");
+      v25 = MEMORY[0x6214B4](v24, "initWithProductIdentifiers:", v23);
+      MEMORY[0x6214B8](v25, "setDelegate:", self);
+      MEMORY[0x6214BC](v25, "start");
+      MEMORY[0x6214C0](v23, "release");
+      return 1;
+    }
+  }
+  else
+  {
+    NSLog(&cfstr_Storemultiplei_0.isa, a2);
+    return 0;
+  }
+  return v4;
+}
+
+------------------------------
+
+859. -[StoreMultipleItems dealloc]  (Address: 0x45914)
+伪c代码:
+void __cdecl -[StoreMultipleItems dealloc](StoreMultipleItems *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  if ( self->mProductArray )
+  {
+    MEMORY[0x6212D4](self->mProductArray, "release");
+    self->mProductArray = 0;
+  }
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+  -[Store dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+860. -[StoreMultipleItems init]  (Address: 0x45998)
+伪c代码:
+StoreMultipleItems *__cdecl -[StoreMultipleItems init](StoreMultipleItems *self, SEL a2)
+{
+  StoreMultipleItems *v2; // r4
+  NSMutableArray *v3; // r6
+  id v4; // r0
+  objc_super v6[3]; // [sp+0h] [bp-18h] BYREF
+
+  v6[0].receiver = self;
+  v6[0].super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+  v2 = MEMORY[0x621508](v6, "init");
+  if ( v2 )
+  {
+    v3 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+    v6[0].receiver = v2;
+    v6[0].super_class = (Class)&OBJC_CLASS___StoreMultipleItems;
+    v4 = MEMORY[0x62150C](v6, "count");
+    v2->mProductArray = MEMORY[0x6212CC](v3, "initWithCapacity:", v4);
+    v2->mMultipleFail = 0;
+  }
+  return v2;
+}
+
+------------------------------
+

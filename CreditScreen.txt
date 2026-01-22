@@ -1,0 +1,692 @@
+
+1826. __ZN12CreditScreenC2EP7LawnApp  (Address: 0xc4d28)
+伪c代码:
+void __fastcall CreditScreen::CreditScreen(CreditScreen *this, LawnApp *a2)
+{
+  int32x2_t v2; // d0
+  CreditScreen *v3; // r0
+  char *v4; // r4
+  int i; // r0
+  int Button; // r0
+  int NewButton; // r0
+  CreditScreen *v8; // r4
+  _DWORD *v9; // r5
+  int v10; // r1
+  int v11; // r2
+  int v12; // r3
+  _DWORD *v13; // r5
+  int v14; // r1
+  int v15; // r2
+  int v16; // r3
+  CreditScreen *v17; // r4
+  int v18; // r2
+  int v19; // r11
+  int v20; // r11
+  int v21; // r11
+  int CreditsHeight; // r0
+  CreditScreen *v23; // [sp+10h] [bp-128h]
+  CreditScreen *v25; // [sp+18h] [bp-120h]
+  CreditScreen *v26; // [sp+18h] [bp-120h]
+  int v27; // [sp+1Ch] [bp-11Ch]
+  CreditScreen *v28; // [sp+1Ch] [bp-11Ch]
+  _BYTE v29[8]; // [sp+20h] [bp-118h] BYREF
+  mach_timebase_info info; // [sp+28h] [bp-110h] BYREF
+  _BYTE v31[8]; // [sp+30h] [bp-108h] BYREF
+  _BYTE v32[8]; // [sp+38h] [bp-100h] BYREF
+  _BYTE v33[8]; // [sp+40h] [bp-F8h] BYREF
+  _BYTE v34[8]; // [sp+48h] [bp-F0h] BYREF
+  _DWORD v35[4]; // [sp+50h] [bp-E8h] BYREF
+  _DWORD v36[4]; // [sp+60h] [bp-D8h] BYREF
+  _BYTE v37[8]; // [sp+70h] [bp-C8h] BYREF
+  _BYTE v38[8]; // [sp+78h] [bp-C0h] BYREF
+  char v39[4]; // [sp+80h] [bp-B8h] BYREF
+  CreditScreen *v40; // [sp+84h] [bp-B4h]
+  CreditScreen *v41; // [sp+88h] [bp-B0h]
+  CreditScreen *v42; // [sp+8Ch] [bp-ACh]
+  Sexy::Widget *v43; // [sp+90h] [bp-A8h]
+  char *v44; // [sp+94h] [bp-A4h]
+  int v45; // [sp+98h] [bp-A0h]
+  char *v46; // [sp+9Ch] [bp-9Ch]
+  int v47; // [sp+A0h] [bp-98h]
+  char *v48; // [sp+A4h] [bp-94h]
+
+  v40 = this;
+  v41 = this;
+  v42 = this;
+  v43 = this;
+  Sexy::Widget::Widget(this);
+  v25 = v40;
+  v3 = v40;
+  *(_DWORD *)v40 = off_53EDB8;
+  *((_DWORD *)v3 + 38) = &off_53EF28;
+  v44 = (char *)v40 + 176;
+  v23 = v40;
+  v27 = 0;
+  v4 = (char *)v25 + 152;
+  while ( 1 )
+  {
+    v45 = v27;
+    if ( v27 == 480 )
+      break;
+    std::wstring::basic_string((char *)v40 + v45 + 176);
+    v27 = v45 + 4;
+  }
+  v46 = (char *)v40 + 656;
+  for ( i = 0; ; i = v47 + 4 )
+  {
+    v47 = i;
+    if ( i == 480 )
+      break;
+    std::wstring::basic_string((char *)v40 + v47 + 656);
+  }
+  v48 = (char *)v40 + 1160;
+  *((_DWORD *)v40 + 290) = 0;
+  *((_DWORD *)v40 + 291) = 0;
+  *((_DWORD *)v40 + 292) = 0;
+  v26 = v40;
+  *((_DWORD *)v40 + 40) = a2;
+  std::allocator<wchar_t>::allocator(v32);
+  std::wstring::basic_string(v31, &unk_4DB998, v32);
+  Button = MakeButton(1, v4, v31);
+  v28 = v40;
+  *((_DWORD *)v40 + 41) = Button;
+  std::wstring::~wstring(v31);
+  std::allocator<wchar_t>::~allocator(v32);
+  (*(void (__fastcall **)(_DWORD, int, int, int, int))(**((_DWORD **)v28 + 41) + 184))(
+    *((_DWORD *)v28 + 41),
+    Sexy::CreditScreen_MainMenu,
+    dword_591D5C,
+    dword_591D60,
+    dword_591D64);
+  (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)v28 + 41) + 152))(*((_DWORD *)v28 + 41), 0);
+  std::allocator<wchar_t>::allocator(v34);
+  std::wstring::basic_string(v33, &unk_4DBA04, v34);
+  NewButton = MakeNewButton(0, v4, v33, Sexy::FONT_CONTINUUMBOLD14, Sexy::IMAGE_CREDITS_PLAYBUTTON, 0, 0);
+  v8 = v40;
+  *((_DWORD *)v40 + 42) = NewButton;
+  std::wstring::~wstring(v33);
+  std::allocator<wchar_t>::~allocator(v34);
+  *(_DWORD *)(*((_DWORD *)v8 + 42) + 320) = 1;
+  *(_DWORD *)(*((_DWORD *)v8 + 42) + 324) = 1;
+  v9 = *(_DWORD **)(*((_DWORD *)v8 + 42) + 84);
+  Sexy::Color::Color((Sexy::Color *)v35, 255, 255, 255);
+  v10 = v35[1];
+  v11 = v35[2];
+  v12 = v35[3];
+  *v9 = v35[0];
+  v9[1] = v10;
+  v9[2] = v11;
+  v9[3] = v12;
+  v13 = *(_DWORD **)(*((_DWORD *)v8 + 42) + 84);
+  Sexy::Color::Color((Sexy::Color *)v36, 213, 159, 43);
+  v14 = v36[1];
+  v15 = v36[2];
+  v16 = v36[3];
+  v13[4] = v36[0];
+  v13[5] = v14;
+  v13[6] = v15;
+  v13[7] = v16;
+  (*(void (__fastcall **)(_DWORD, int, int, int, int))(**((_DWORD **)v8 + 42) + 184))(
+    *((_DWORD *)v8 + 42),
+    Sexy::CreditScreen_ReplayButton,
+    dword_591D6C,
+    dword_591D70,
+    dword_591D74);
+  *(_DWORD *)(*((_DWORD *)v8 + 42) + 308) = Sexy::CreditScreen_ReplayButton_TextOffset;
+  *(_DWORD *)(*((_DWORD *)v8 + 42) + 312) = dword_591D7C;
+  (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)v8 + 42) + 152))(*((_DWORD *)v8 + 42), 0);
+  v17 = v40;
+  v18 = 1;
+  *((_DWORD *)v40 + 284) = 0;
+  while ( 1 )
+  {
+    Sexy::StrFormat(v29, &unk_4DBA64, v18);
+    v19 = 0;
+    if ( TodStringListExists((int)v29) )
+    {
+      v20 = *((_DWORD *)v17 + 284);
+      TodStringTranslate((int)v37, (int)v29);
+      std::wstring::operator=((char *)v40 + 4 * v20 + 176, v37);
+      std::wstring::~wstring(v37);
+      if ( !std::wstring::compare((char *)v40 + 4 * *((_DWORD *)v17 + 284) + 176, &unk_4DBAAC) )
+        std::wstring::operator=((char *)v40 + 4 * *((_DWORD *)v17 + 284) + 176, &unk_4DBAB4);
+      Sexy::StrFormat(v38, &unk_4DBABC, *((_DWORD *)v17 + 284) + 1);
+      std::wstring::operator=(v29, v38);
+      std::wstring::~wstring(v38);
+      v21 = *((_DWORD *)v17 + 284);
+      TodStringTranslate((int)v39, (int)v29);
+      std::wstring::operator=((char *)v40 + 4 * v21 + 656, v39);
+      std::wstring::~wstring(v39);
+      if ( !std::wstring::compare((char *)v40 + 4 * *((_DWORD *)v17 + 284) + 656, &unk_4DBAAC) )
+        std::wstring::operator=((char *)v40 + 4 * *((_DWORD *)v17 + 284) + 656, &unk_4DBAB4);
+      ++*((_DWORD *)v17 + 284);
+      v19 = 1;
+    }
+    std::wstring::~wstring(v29);
+    if ( !v19 )
+      break;
+    v18 = *((_DWORD *)v17 + 284) + 1;
+  }
+  CreditsHeight = CreditScreen::GetCreditsHeight(v23);
+  *((_DWORD *)v40 + 285) = CreditsHeight;
+  v2.i32[0] = Sexy::Global_Screen_Height;
+  *((_DWORD *)v40 + 286) = vcvt_f32_s32(v2).u32[0];
+  *((_DWORD *)v40 + 293) = Sexy::Global_Screen_Height;
+  if ( LawnApp::HasFinishedAdventure(*((LawnApp **)v26 + 40)) )
+  {
+    Music::StopAllMusic(*(Music **)(*((_DWORD *)v26 + 40) + 1952));
+    *((_BYTE *)v40 + 172) = 1;
+    *((_BYTE *)v40 + 173) = 0;
+    *((_BYTE *)v40 + 174) = 0;
+    *((_BYTE *)v40 + 175) = 1;
+  }
+  else
+  {
+    *((_BYTE *)v40 + 172) = 0;
+    *((_BYTE *)v40 + 173) = 1;
+    *((_BYTE *)v40 + 174) = 0;
+    *((_BYTE *)v40 + 175) = 0;
+    (*(void (__fastcall **)(_DWORD))(**((_DWORD **)v28 + 41) + 152))(*((_DWORD *)v28 + 41));
+    (*(void (__fastcall **)(_DWORD, int, _DWORD))(**((_DWORD **)v28 + 41) + 192))(
+      *((_DWORD *)v28 + 41),
+      *(_DWORD *)(*((_DWORD *)v26 + 40) + 108) / 2 - *(_DWORD *)(*((_DWORD *)v28 + 41) + 48) / 2,
+      *(_DWORD *)(*((_DWORD *)v28 + 41) + 44));
+  }
+  *((_DWORD *)v40 + 287) = 0;
+  mach_timebase_info(&info);
+  *((double *)v40 + 144) = (double)info.numer * 0.000000001 / (double)info.denom;
+}
+
+
+1827. __ZN12CreditScreen7MouseUpEiii  (Address: 0xc57ec)
+伪c代码:
+void __fastcall CreditScreen::MouseUp(CreditScreen *this, int a2, int a3, int a4)
+{
+  ;
+}
+
+
+1828. __ZThn152_N12CreditScreen11ButtonPressEi  (Address: 0xc57f0)
+伪c代码:
+int __fastcall `non-virtual thunk to'CreditScreen::ButtonPress(int this, int a2)
+{
+  int *v2; // r1
+
+  if ( a2 )
+  {
+    if ( a2 != 1 )
+      return this;
+    v2 = &Sexy::SOUND_GRAVEBUTTON;
+  }
+  else
+  {
+    v2 = &Sexy::SOUND_TAP;
+  }
+  return (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(this + 8) + 216))(*(_DWORD *)(this + 8), *v2);
+}
+
+
+1829. __ZN12CreditScreen11ButtonPressEi  (Address: 0xc583c)
+伪c代码:
+int __fastcall CreditScreen::ButtonPress(int this, int a2)
+{
+  int *v2; // r1
+
+  if ( a2 )
+  {
+    if ( a2 != 1 )
+      return this;
+    v2 = &Sexy::SOUND_GRAVEBUTTON;
+  }
+  else
+  {
+    v2 = &Sexy::SOUND_TAP;
+  }
+  return (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(this + 160) + 216))(*(_DWORD *)(this + 160), *v2);
+}
+
+
+1856. __ZThn152_N12CreditScreen13ButtonDepressEi  (Address: 0xc5c34)
+伪c代码:
+int __fastcall `non-virtual thunk to'CreditScreen::ButtonDepress(int this, int a2)
+{
+  int v2; // r4
+
+  v2 = this;
+  if ( a2 )
+  {
+    if ( a2 == 1 )
+    {
+      LawnApp::KillCreditScreen(*(LawnApp **)(this + 8));
+      return LawnApp::DoBackToMain(*(LawnApp **)(v2 + 8), (char *)1);
+    }
+  }
+  else
+  {
+    LawnApp::KillCreditScreen(*(LawnApp **)(this + 8));
+    return LawnApp::ShowCreditScreen(*(LawnApp **)(v2 + 8));
+  }
+  return this;
+}
+
+
+1857. __ZN12CreditScreen13ButtonDepressEi  (Address: 0xc5c7c)
+伪c代码:
+int __fastcall CreditScreen::ButtonDepress(int this, int a2)
+{
+  int v2; // r4
+
+  v2 = this;
+  if ( a2 )
+  {
+    if ( a2 == 1 )
+    {
+      LawnApp::KillCreditScreen(*(LawnApp **)(this + 160));
+      return LawnApp::DoBackToMain(*(LawnApp **)(v2 + 160), (char *)1);
+    }
+  }
+  else
+  {
+    LawnApp::KillCreditScreen(*(LawnApp **)(this + 160));
+    return LawnApp::ShowCreditScreen(*(LawnApp **)(v2 + 160));
+  }
+  return this;
+}
+
+
+1858. __ZN12CreditScreen6UpdateEv  (Address: 0xc5cc4)
+伪c代码:
+void __fastcall CreditScreen::Update(CreditScreen *this)
+{
+  float32x2_t v1; // d0
+  float32x2_t v2; // d1
+  float32x2_t v3; // d0
+  int32x2_t v4; // d0
+  int v5; // r1
+  int v6; // r0
+  int v7; // r1
+  int v8; // r0
+  int v9; // r1
+  int v10; // r0
+  int v11; // r1
+  float32x2_t v12; // [sp+0h] [bp-C0h]
+  float32x2_t v13; // [sp+8h] [bp-B8h]
+  _BYTE v15[8]; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v16[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v17[8]; // [sp+28h] [bp-98h] BYREF
+
+  v1.i32[0] = *((_DWORD *)this + 286);
+  v2.f32[0] = Sexy::CreditScreen_UpdateStep_Offset_Y;
+  v3 = vsub_f32(v1, v2);
+  *((_DWORD *)this + 286) = v3.i32[0];
+  v13 = v3;
+  v4.i32[0] = *((_DWORD *)this + 285);
+  v2.f32[0] = Sexy::CreditScreen_ScrollEnd_Offset_Y;
+  v12 = vadd_f32(vcvt_f32_s32(v4), v2);
+  v4.i32[1] = v13.i32[1];
+  if ( v13.f32[0] < vneg_f32(v12).f32[0] )
+  {
+    v4.i32[0] = Sexy::Global_Screen_Height;
+    *((_DWORD *)this + 286) = vcvt_f32_s32(v4).u32[0];
+    *((_DWORD *)this + 293) = Sexy::Global_Screen_Height;
+  }
+  if ( *((_BYTE *)this + 174) )
+  {
+    if ( !*((_BYTE *)this + 175) )
+      goto LABEL_19;
+    (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 40) + 348))(*((_DWORD *)this + 40));
+    std::allocator<char>::allocator(v17, v5);
+    std::string::string(v16, "/video/credits.mp4", v17);
+    Sexy::GetResourceDir((Sexy *)v15, (const std::string *)v16);
+    v6 = Sexy::Color::ToInt((Sexy::Color *)&Sexy::Color::Black);
+    Sexy::PlayMovie((std::string *)v15, 0, 0, v6);
+    std::string::~string((std::string *)v15);
+    std::string::~string((std::string *)v16);
+    std::allocator<char>::~allocator(v17);
+    *((_BYTE *)this + 175) = 0;
+    if ( *((_BYTE *)this + 174) )
+    {
+LABEL_19:
+      if ( LawnApp::HasFinishedAdventure(*((LawnApp **)this + 40)) )
+      {
+        v7 = *((_DWORD *)this + 287) + 1;
+        *((_DWORD *)this + 287) = v7;
+        if ( v7 == 100 )
+        {
+          (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 42) + 152))(*((_DWORD *)this + 42), 1);
+          *(_DWORD *)(*((_DWORD *)this + 42) + 44) += 50;
+          (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 41) + 152))(*((_DWORD *)this + 41), 1);
+          *(_DWORD *)(*((_DWORD *)this + 41) + 44) += 50;
+        }
+        v8 = *((_DWORD *)this + 42);
+        if ( *(_BYTE *)(v8 + 76) )
+        {
+          v9 = dword_591D6C;
+          if ( dword_591D6C < *(_DWORD *)(v8 + 44) - 5 )
+            v9 = *(_DWORD *)(v8 + 44) - 5;
+          *(_DWORD *)(v8 + 44) = v9;
+        }
+        v10 = *((_DWORD *)this + 41);
+        if ( *(_BYTE *)(v10 + 76) )
+        {
+          v11 = dword_591D5C;
+          if ( dword_591D5C < *(_DWORD *)(v10 + 44) - 5 )
+            v11 = *(_DWORD *)(v10 + 44) - 5;
+          *(_DWORD *)(v10 + 44) = v11;
+        }
+      }
+    }
+  }
+}
+
+
+1860. __ZN12CreditScreen11DrawCreditsEPN4Sexy8GraphicsE  (Address: 0xc6448)
+伪c代码:
+int __fastcall CreditScreen::DrawCredits(CreditScreen *this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  int v4; // r5
+  int result; // r0
+  int v6; // r10
+  int v7; // r11
+  int j; // r5
+  int v9; // r1
+  int i; // r4
+  int v12; // [sp+8h] [bp-1Ch]
+
+  v4 = *(_DWORD *)(gLawnApp + 108);
+  v12 = *(_DWORD *)(gLawnApp + 112);
+  Sexy::Graphics::SetClipRect(a2, 0, 0, *((_DWORD *)this + 12), Sexy::CreditScreen_TextClip);
+  result = *((_DWORD *)this + 284);
+  if ( result >= 1 )
+  {
+    if ( v4 < 1 )
+    {
+      for ( i = 0; i < result; ++i )
+        ;
+    }
+    else
+    {
+      v2.i32[0] = *((_DWORD *)this + 286);
+      v6 = 0;
+      v7 = 1;
+      for ( j = vcvt_s32_f32(v2).u32[0]; ; j += v9 )
+      {
+        if ( *(int *)(gLawnApp + 108) > 0 && *(_DWORD *)(*((_DWORD *)this + 290) + v6) + j >= 1 && j < v12 )
+        {
+          DrawSection((int)a2, (int)this + v6 + 176, (int)this + v6 + 656, j);
+          result = *((_DWORD *)this + 284);
+        }
+        if ( result <= v7 )
+          break;
+        ++v7;
+        v9 = *(_DWORD *)(*((_DWORD *)this + 290) + v6);
+        v6 += 4;
+      }
+    }
+  }
+  return result;
+}
+
+
+1861. __ZN12CreditScreen4DrawEPN4Sexy8GraphicsE  (Address: 0xc6574)
+伪c代码:
+int __fastcall CreditScreen::Draw(CreditScreen *this, Sexy::Graphics *a2)
+{
+  int result; // r0
+
+  Sexy::Graphics::SetLinearBlend(a2, 1);
+  Sexy::Graphics::SetColor(a2, (const Sexy::Color *)&Sexy::Color::Black);
+  Sexy::Graphics::FillRect(a2, 0, 0, *((_DWORD *)this + 12), *((_DWORD *)this + 13));
+  result = *((unsigned __int8 *)this + 172);
+  if ( !*((_BYTE *)this + 172) )
+    result = CreditScreen::DrawCredits(this, a2);
+  *((_BYTE *)this + 174) = 1;
+  return result;
+}
+
+
+1862. __ZN12CreditScreen13VideoFinishedEv  (Address: 0xc65ec)
+伪c代码:
+id __fastcall CreditScreen::VideoFinished(CreditScreen *this)
+{
+  int32x2_t v1; // d0
+  bool v3; // r1
+
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 40) + 344))(*((_DWORD *)this + 40));
+  *((_BYTE *)this + 173) = 1;
+  *((_BYTE *)this + 172) = 0;
+  (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 42) + 152))(*((_DWORD *)this + 42), 0);
+  (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 41) + 152))(*((_DWORD *)this + 41), 0);
+  Music::MakeSureMusicIsPlaying(*(_DWORD *)(*((_DWORD *)this + 40) + 1952), 1);
+  v1.i32[0] = Sexy::Global_Screen_Height;
+  *((_DWORD *)this + 286) = vcvt_f32_s32(v1).u32[0];
+  *((_DWORD *)this + 293) = Sexy::Global_Screen_Height;
+  *((_DWORD *)this + 287) = 0;
+  Sexy::SetIdleTimerDisabled(0, (_BYTE)this + 120);
+  return Sexy::SetIdleTimerDisabled((Sexy *)1, v3);
+}
+
+
+1863. __ZN12CreditScreen11VideoLoadedEb  (Address: 0xc6694)
+伪c代码:
+_BYTE *__fastcall CreditScreen::VideoLoaded(_BYTE *this, int a2)
+{
+  int32x2_t v2; // d0
+  _BYTE *v3; // r5
+  bool v4; // r1
+
+  this[172] = 0;
+  if ( !a2 )
+  {
+    v3 = this;
+    (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 40) + 344))(*((_DWORD *)this + 40));
+    v3[173] = 1;
+    v3[172] = 0;
+    (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)v3 + 42) + 152))(*((_DWORD *)v3 + 42), 0);
+    (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)v3 + 41) + 152))(*((_DWORD *)v3 + 41), 0);
+    Music::MakeSureMusicIsPlaying(*(_DWORD *)(*((_DWORD *)v3 + 40) + 1952), 1);
+    v2.i32[0] = Sexy::Global_Screen_Height;
+    *((_DWORD *)v3 + 286) = vcvt_f32_s32(v2).u32[0];
+    *((_DWORD *)v3 + 293) = Sexy::Global_Screen_Height;
+    *((_DWORD *)v3 + 287) = 0;
+    Sexy::SetIdleTimerDisabled(0, (_BYTE)v3 + 120);
+    return Sexy::SetIdleTimerDisabled((Sexy *)1, v4);
+  }
+  return this;
+}
+
+
+1864. __ZN12CreditScreen18RemovedFromManagerEPN4Sexy13WidgetManagerE  (Address: 0xc6744)
+伪c代码:
+int __fastcall CreditScreen::RemovedFromManager(CreditScreen *this, WidgetManager *a2)
+{
+  Sexy::WidgetContainer::RemovedFromManager(this, a2);
+  (*(void (__fastcall **)(CreditScreen *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 41));
+  return (*(int (__fastcall **)(CreditScreen *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 42));
+}
+
+
+1865. __ZN12CreditScreen14AddedToManagerEPN4Sexy13WidgetManagerE  (Address: 0xc6780)
+伪c代码:
+int __fastcall CreditScreen::AddedToManager(CreditScreen *this, WidgetManager *a2)
+{
+  Sexy::WidgetContainer::AddedToManager(this, a2);
+  (*(void (__fastcall **)(CreditScreen *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 41));
+  return (*(int (__fastcall **)(CreditScreen *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 42));
+}
+
+
+1866. __ZN12CreditScreen16GetCreditsHeightEv  (Address: 0xc67bc)
+伪c代码:
+int __fastcall CreditScreen::GetCreditsHeight(CreditScreen *this)
+{
+  int v1; // r8
+  int v2; // r10
+  char *v3; // r5
+  char *v4; // r6
+  int v5; // r11
+  int v6; // r8
+  int *v7; // r1
+  int v8; // r0
+  _BYTE v11[148]; // [sp+8h] [bp-128h] BYREF
+  int v12; // [sp+9Ch] [bp-94h]
+
+  Sexy::Graphics::Graphics((Sexy::Graphics *)v11, 0);
+  Sexy::Graphics::SetClipRect((Sexy::Graphics *)v11, 0, 0, 0, 0);
+  v1 = 0;
+  v2 = 0;
+  v3 = (char *)this + 656;
+  v4 = (char *)this + 176;
+  while ( *((_DWORD *)this + 284) > v2 )
+  {
+    v5 = DrawSection((int)v11, (int)v4, (int)v3, v1) - Sexy::CreditScreen_LineSpacing_Offset;
+    v6 = v5 - v1;
+    v12 = v6;
+    v7 = (int *)*((_DWORD *)this + 291);
+    if ( v7 == *((int **)this + 292) )
+    {
+      std::vector<int>::_M_insert_aux((int)this + 1160, v7);
+    }
+    else
+    {
+      v8 = 0;
+      if ( v7 )
+      {
+        *v7 = v6;
+        v8 = *((_DWORD *)this + 291);
+      }
+      *((_DWORD *)this + 291) = v8 + 4;
+    }
+    v3 += 4;
+    v4 += 4;
+    ++v2;
+    v1 = v5;
+  }
+  Sexy::Graphics::~Graphics((Sexy::Graphics *)v11);
+  return v1;
+}
+
+
+1867. __ZN12CreditScreenD0Ev  (Address: 0xc69a4)
+伪c代码:
+void __fastcall CreditScreen::~CreditScreen(CreditScreen *this)
+{
+  int v1; // r0
+  void *v2; // r0
+  int i; // r5
+  char *v4; // r0
+  char *v5; // r0
+  int v6; // r4
+  char *v7; // r8
+  int v8; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_53EDB8;
+  *((_DWORD *)this + 38) = &off_53EF28;
+  v8 = *((_DWORD *)this + 42);
+  if ( v8 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v8 + 4))(v8);
+  v1 = *((_DWORD *)this + 41);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  Sexy::WidgetContainer::RemoveAllWidgets(this, 1, 0);
+  v2 = (void *)*((_DWORD *)this + 290);
+  if ( v2 )
+    operator delete(v2);
+  if ( this != (CreditScreen *)-656 )
+  {
+    for ( i = 0; i != -480; i -= 4 )
+    {
+      v4 = (char *)this + i + 1132;
+      std::wstring::~wstring(v4);
+    }
+  }
+  if ( this != (CreditScreen *)-176 )
+  {
+    v5 = (char *)this + 652;
+    v6 = 0;
+    while ( (v6 & 0x3FFFFFFF) != 0x3FFFFF88 )
+    {
+      --v6;
+      v7 = v5 - 4;
+      std::wstring::~wstring(v5);
+      v5 = v7;
+    }
+  }
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+
+
+1868. __ZN12CreditScreenD1Ev  (Address: 0xc6ca8)
+伪c代码:
+void __fastcall CreditScreen::~CreditScreen(CreditScreen *this)
+{
+  CreditScreen::~CreditScreen(this);
+}
+
+
+1869. __ZN12CreditScreenD2Ev  (Address: 0xc6cb8)
+伪c代码:
+void __fastcall CreditScreen::~CreditScreen(CreditScreen *this)
+{
+  int v1; // r0
+  void *v2; // r0
+  int i; // r5
+  char *v4; // r0
+  char *v5; // r0
+  int v6; // r4
+  char *v7; // r8
+  int v8; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_53EDB8;
+  *((_DWORD *)this + 38) = &off_53EF28;
+  v8 = *((_DWORD *)this + 42);
+  if ( v8 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v8 + 4))(v8);
+  v1 = *((_DWORD *)this + 41);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  Sexy::WidgetContainer::RemoveAllWidgets(this, 1, 0);
+  v2 = (void *)*((_DWORD *)this + 290);
+  if ( v2 )
+    operator delete(v2);
+  if ( this != (CreditScreen *)-656 )
+  {
+    for ( i = 0; i != -480; i -= 4 )
+    {
+      v4 = (char *)this + i + 1132;
+      std::wstring::~wstring(v4);
+    }
+  }
+  if ( this != (CreditScreen *)-176 )
+  {
+    v5 = (char *)this + 652;
+    v6 = 0;
+    while ( (v6 & 0x3FFFFFFF) != 0x3FFFFF88 )
+    {
+      --v6;
+      v7 = v5 - 4;
+      std::wstring::~wstring(v5);
+      v5 = v7;
+    }
+  }
+  Sexy::Widget::~Widget(this);
+}
+
+
+1870. __ZN12CreditScreenC1EP7LawnApp  (Address: 0xc6fb4)
+伪c代码:
+void __fastcall CreditScreen::CreditScreen(CreditScreen *this, LawnApp *a2)
+{
+  CreditScreen::CreditScreen(this, a2);
+}
+
+
+1872. __GLOBAL__I__ZN12CreditScreenC2EP7LawnApp  (Address: 0xc7108)
+伪c代码:
+int __fastcall `global constructor keyed to'CreditScreen::CreditScreen(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

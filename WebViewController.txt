@@ -1,0 +1,741 @@
+861. -[WebViewController didReceiveMemoryWarning]  (Address: 0x45a78)
+伪c代码:
+void __cdecl -[WebViewController didReceiveMemoryWarning](WebViewController *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+862. -[WebViewController didRotateFromInterfaceOrientation:]  (Address: 0x45a7c)
+伪c代码:
+void __cdecl -[WebViewController didRotateFromInterfaceOrientation:](WebViewController *self, SEL a2, int a3)
+{
+  ;
+}
+
+------------------------------
+
+863. -[WebViewController isWebViewVisible]  (Address: 0x45a80)
+伪c代码:
+char __cdecl -[WebViewController isWebViewVisible](WebViewController *self, SEL a2)
+{
+  return self->mDisplayed == 1;
+}
+
+------------------------------
+
+864. -[WebViewController orientationToString:]  (Address: 0x45aa0)
+伪c代码:
+id __cdecl -[WebViewController orientationToString:](WebViewController *self, SEL a2, int a3)
+{
+  id result; // r0
+
+  result = CFSTR("landscape");
+  if ( (unsigned int)(a3 - 1) < 2 )
+    return CFSTR("portrait");
+  return result;
+}
+
+------------------------------
+
+865. -[WebViewController disableWebviewSelection]  (Address: 0x45ac8)
+伪c代码:
+void __cdecl -[WebViewController disableWebviewSelection](WebViewController *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+866. -[WebViewController alertView:clickedButtonAtIndex:]  (Address: 0x45acc)
+伪c代码:
+void __cdecl -[WebViewController alertView:clickedButtonAtIndex:](WebViewController *self, SEL a2, id a3, int a4)
+{
+  ;
+}
+
+------------------------------
+
+867. -[WebViewController mRecentUrl]  (Address: 0x45ad0)
+伪c代码:
+NSString *__cdecl -[WebViewController mRecentUrl](WebViewController *self, SEL a2)
+{
+  return self->mRecentUrl;
+}
+
+------------------------------
+
+868. -[WebViewController mConnection]  (Address: 0x45ae4)
+伪c代码:
+NSURLConnection *__cdecl -[WebViewController mConnection](WebViewController *self, SEL a2)
+{
+  return self->mConnection;
+}
+
+------------------------------
+
+877. -[WebViewController loadUrl:cachePolicy:]  (Address: 0x45bf4)
+伪c代码:
+void __cdecl -[WebViewController loadUrl:cachePolicy:](WebViewController *self, SEL a2, id a3, unsigned int a4)
+{
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  CustomUIWebView *mWebView; // r5
+  NSURL *v11; // r0
+  NSURLRequest *v12; // r0
+
+  if ( !MEMORY[0x621514](self->mWebView, "request")
+    || (v6 = MEMORY[0x621514](self->mWebView, "request"), !objc_msgSend(v6, "URL"))
+    || (v7 = MEMORY[0x621514](self->mWebView, "request"),
+        v8 = objc_msgSend(v7, "URL"),
+        v9 = objc_msgSend(v8, "absoluteString"),
+        objc_msgSend(v9, "compare:", a3))
+    || (unsigned __int8)MEMORY[0x621518](self->mWebView, "isLoading")
+    || self->mLoadCancelled )
+  {
+    -[WebViewController cancelLoad](self, "cancelLoad");
+    self->mLoadCancelled = 0;
+    mWebView = self->mWebView;
+    v11 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", a3);
+    v12 = MEMORY[0x621510](
+            &OBJC_CLASS___NSURLRequest,
+            "requestWithURL:cachePolicy:timeoutInterval:",
+            v11,
+            a4,
+            0,
+            1078853632);
+    MEMORY[0x62151C](mWebView, "loadRequest:", v12);
+  }
+  else
+  {
+    -[WebViewController webViewDidStartLoad:](self, "webViewDidStartLoad:", self->mWebView);
+    -[WebViewController webViewDidFinishLoad:](self, "webViewDidFinishLoad:", self->mWebView);
+  }
+}
+
+------------------------------
+
+878. -[WebViewController isLoading]  (Address: 0x45e10)
+伪c代码:
+char __cdecl -[WebViewController isLoading](WebViewController *self, SEL a2)
+{
+  return (unsigned __int8)MEMORY[0x621518](self->mWebView, "isLoading");
+}
+
+------------------------------
+
+879. -[WebViewController showWebView]  (Address: 0x45e3c)
+伪c代码:
+char __cdecl -[WebViewController showWebView](WebViewController *self, SEL a2)
+{
+  char v2; // r2
+
+  v2 = 0;
+  if ( self->mViewTransition != 1 )
+  {
+    v2 = 0;
+    if ( self->mLoadCancelled != 1 )
+    {
+      v2 = 1;
+      if ( !self->mDisplayed )
+      {
+        MEMORY[0x621520](self->mGameView, "resignFirstResponder");
+        MEMORY[0x621524](self->mWebView, "becomeFirstResponder");
+        -[WebViewController transitionViews](self, "transitionViews");
+        return 1;
+      }
+    }
+  }
+  return v2;
+}
+
+------------------------------
+
+880. -[WebViewController hideWebView]  (Address: 0x45efc)
+伪c代码:
+char __cdecl -[WebViewController hideWebView](WebViewController *self, SEL a2)
+{
+  char v2; // r2
+
+  v2 = 0;
+  if ( self->mViewTransition != 1 )
+  {
+    v2 = 1;
+    if ( self->mDisplayed )
+    {
+      MEMORY[0x621528](self->mWebView, "resignFirstResponder");
+      MEMORY[0x62152C](self->mGameView, "becomeFirstResponder");
+      -[WebViewController transitionViews](self, "transitionViews");
+      return 1;
+    }
+  }
+  return v2;
+}
+
+------------------------------
+
+881. -[WebViewController transitionViews]  (Address: 0x45fa0)
+伪c代码:
+char __cdecl -[WebViewController transitionViews](WebViewController *self, SEL a2)
+{
+  char v2; // r2
+  int mDisplayed; // r5
+  CustomUIWebView *mGameView; // r6
+  CustomUIWebView *mWebView; // r8
+  int v7; // lr
+  int v8; // r2
+  int v9; // r2
+  int v10; // r3
+  _DWORD v12[10]; // [sp+10h] [bp-28h] BYREF
+
+  v2 = 0;
+  if ( self->mViewTransition != 1 )
+  {
+    mDisplayed = (unsigned __int8)self->mDisplayed;
+    if ( self->mDisplayed )
+    {
+      mGameView = (CustomUIWebView *)self->mGameView;
+      mWebView = self->mWebView;
+    }
+    else
+    {
+      mGameView = self->mWebView;
+      mWebView = (CustomUIWebView *)self->mGameView;
+    }
+    if ( self->mbbAvailable == 1 )
+    {
+      -[WebViewController animationWillStart:context:](self, "animationWillStart:context:", 0, 0);
+      v7 = 0x200000;
+      v8 = (unsigned __int8)self->mDisplayed;
+      v12[2] = 0;
+      v12[0] = _NSConcreteStackBlock;
+      v12[1] = 1107296256;
+      v12[3] = ____WebViewController_transitionViews__block_invoke_1;
+      v12[4] = &__block_descriptor_tmp_1_418;
+      v12[5] = self;
+      if ( !v8 )
+        v7 = 0x100000;
+      MEMORY[0x621530](
+        &OBJC_CLASS___UIView,
+        "transitionFromView:toView:duration:options:completion:",
+        mWebView,
+        mGameView,
+        0,
+        1072168960,
+        v7,
+        v12);
+    }
+    else
+    {
+      MEMORY[0x621534](&OBJC_CLASS___UIView, "beginAnimations:context:", CFSTR("TransitionWebView"), 0);
+      MEMORY[0x621538](&OBJC_CLASS___UIView, "setAnimationDuration:", 0.75);
+      MEMORY[0x62153C](&OBJC_CLASS___UIView, "setAnimationsEnabled:", 1);
+      MEMORY[0x621540](&OBJC_CLASS___UIView, "setAnimationDelegate:", self);
+      MEMORY[0x621544](&OBJC_CLASS___UIView, "setAnimationDidStopSelector:", "animationDidStop:finished:context:");
+      MEMORY[0x621548](&OBJC_CLASS___UIView, "setAnimationWillStartSelector:", "animationWillStart:context:");
+      v9 = 2;
+      if ( !mDisplayed )
+        v9 = 1;
+      if ( self->mDisplayed )
+        v10 = 43;
+      else
+        v10 = 41;
+      MEMORY[0x62154C](
+        &OBJC_CLASS___UIView,
+        "setAnimationTransition:forView:cache:",
+        v9,
+        (&self->super.super.super.isa)[v10],
+        1);
+      MEMORY[0x621550](&OBJC_CLASS___UIView, "commitAnimations");
+    }
+    return 1;
+  }
+  return v2;
+}
+
+------------------------------
+
+885. -[WebViewController getGameView]  (Address: 0x46314)
+伪c代码:
+id __cdecl -[WebViewController getGameView](WebViewController *self, SEL a2)
+{
+  unsigned __int8 v2; // r0
+  void *v3; // r1
+  UIApplication *v4; // r0
+  UIWindow *v5; // r0
+  id v6; // r0
+
+  v2 = (unsigned __int8)MEMORY[0x621558](self->mWebView, "isHidden");
+  v3 = 0;
+  if ( v2 )
+  {
+    v4 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    v5 = MEMORY[0x62155C](v4, "keyWindow");
+    v6 = MEMORY[0x621560](v5, "subviews");
+    return objc_msgSend(v6, "objectAtIndex:", 0);
+  }
+  return v3;
+}
+
+------------------------------
+
+886. -[WebViewController isBlockAnimationsAvailable]  (Address: 0x463a4)
+伪c代码:
+char __cdecl -[WebViewController isBlockAnimationsAvailable](WebViewController *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = MEMORY[0x621564](&OBJC_CLASS___UIView, "class");
+  return (unsigned __int8)objc_msgSend(
+                            v2,
+                            "respondsToSelector:",
+                            "transitionFromView:toView:duration:options:completion:");
+}
+
+------------------------------
+
+887. -[WebViewController resetHtmlOrientation:]  (Address: 0x463e8)
+伪c代码:
+char __cdecl -[WebViewController resetHtmlOrientation:](WebViewController *self, SEL a2, id a3)
+{
+  char v4; // r1
+  id v6; // r0
+  NSString *v7; // r0
+
+  v4 = 0;
+  if ( a3 )
+  {
+    if ( objc_msgSend(a3, "compare:", CFSTR("landscape"))
+      || (v6 = objc_msgSend(a3, "compare:", CFSTR("portrait")), v4 = 0, v6) )
+    {
+      v7 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("overrideOrientation(\"%@\");"), a3, 0);
+      MEMORY[0x621568](self->mWebView, "stringByEvaluatingJavaScriptFromString:", v7);
+      return 1;
+    }
+  }
+  return v4;
+}
+
+------------------------------
+
+888. -[WebViewController wasCloseUrlTriggered]  (Address: 0x464c4)
+伪c代码:
+char __cdecl -[WebViewController wasCloseUrlTriggered](WebViewController *self, SEL a2)
+{
+  NSString *mRecentUrl; // r0
+
+  mRecentUrl = self->mRecentUrl;
+  return mRecentUrl && MEMORY[0x62156C](mRecentUrl, "compare:", CFSTR("http://WINDOW_CLOSE/")) == NSOrderedSame;
+}
+
+------------------------------
+
+889. -[WebViewController isUrlToAppStore:]  (Address: 0x46520)
+伪c代码:
+char __cdecl -[WebViewController isUrlToAppStore:](WebViewController *self, SEL a2, id a3)
+{
+  id v4; // r0
+  unsigned __int8 v5; // r0
+  char v6; // r1
+  id v7; // r0
+
+  if ( !a3 )
+    return 0;
+  v4 = objc_msgSend(a3, "absoluteString");
+  v5 = (unsigned __int8)objc_msgSend(v4, "hasPrefix:", CFSTR("http://click.linksynergy.com/"));
+  v6 = 1;
+  if ( !v5 )
+  {
+    v7 = objc_msgSend(a3, "absoluteString");
+    return (unsigned __int8)objc_msgSend(v7, "hasPrefix:", CFSTR("itms://itunes.apple.com/")) != 0;
+  }
+  return v6;
+}
+
+------------------------------
+
+890. -[WebViewController webView:shouldStartLoadWithRequest:navigationType:]  (Address: 0x465c0)
+伪c代码:
+char __cdecl -[WebViewController webView:shouldStartLoadWithRequest:navigationType:](
+        WebViewController *self,
+        SEL a2,
+        id a3,
+        id a4,
+        int a5)
+{
+  NSString *v7; // r8
+  id v8; // r0
+  id v9; // r0
+  NSURL *v10; // r0
+  unsigned __int8 v11; // r0
+  char v12; // r6
+  UIApplication *v13; // r6
+  id v14; // r0
+
+  if ( self->mRecentUrl )
+  {
+    MEMORY[0x621264](self->mRecentUrl, "release");
+    self->mRecentUrl = 0;
+  }
+  v7 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v8 = objc_msgSend(a4, "URL");
+  v9 = objc_msgSend(v8, "absoluteString");
+  self->mRecentUrl = MEMORY[0x6213AC](v7, "initWithString:", v9);
+  if ( -[WebViewController wasCloseUrlTriggered](self, "wasCloseUrlTriggered") )
+  {
+    -[WebViewController hideWebView](self, "hideWebView");
+    return 0;
+  }
+  v10 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", self->mRecentUrl);
+  v11 = -[WebViewController isUrlToAppStore:](self, "isUrlToAppStore:", v10);
+  v12 = 1;
+  if ( v11 )
+  {
+    v13 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    v14 = objc_msgSend(a4, "URL");
+    MEMORY[0x621570](v13, "openURL:", v14);
+    return 0;
+  }
+  return v12;
+}
+
+------------------------------
+
+891. -[WebViewController loadView]  (Address: 0x4676c)
+伪c代码:
+void __cdecl -[WebViewController loadView](WebViewController *self, SEL a2)
+{
+  UIScreen *v3; // r0
+  CustomUIWebView *v4; // r0
+  UIApplication *v5; // r0
+  UIWindow *v6; // r0
+  _DWORD v7[8]; // [sp+18h] [bp-20h] BYREF
+
+  self->mDisplayed = 0;
+  self->mViewTransition = 0;
+  v3 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+  objc_msgSend_stret(v7, (SEL)v3, "bounds");
+  v4 = MEMORY[0x621574](&OBJC_CLASS___CustomUIWebView, "alloc");
+  self->mWebView = -[CustomUIWebView initWithFrameAndProperties:preventScrolling:preventBouncing:preventZoom:](
+                     v4,
+                     "initWithFrameAndProperties:preventScrolling:preventBouncing:preventZoom:",
+                     v7[0],
+                     v7[1],
+                     v7[2],
+                     v7[3],
+                     1,
+                     1,
+                     1);
+  MEMORY[0x621578](self->mWebView, "setAutoresizingMask:", 0);
+  MEMORY[0x62157C](self->mWebView, "setAutoresizesSubviews:", 0);
+  MEMORY[0x621580](self->mWebView, "setHidden:", 1);
+  MEMORY[0x621584](self->mWebView, "setDelegate:", self);
+  MEMORY[0x621588](self, "setView:", self->mWebView);
+  self->mRecentUrl = 0;
+  self->mGameView = (UIView *)-[WebViewController getGameView](self, "getGameView");
+  self->mbbAvailable = -[WebViewController isBlockAnimationsAvailable](self, "isBlockAnimationsAvailable");
+  if ( !self->mbbAvailable )
+  {
+    v5 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    v6 = MEMORY[0x62155C](v5, "keyWindow");
+    MEMORY[0x62158C](v6, "addSubview:", self->mWebView);
+  }
+  self->mCurrentView = 0;
+  self->mLoadCancelled = 0;
+  -[WebViewController viewDidLoad](self, "viewDidLoad");
+}
+
+------------------------------
+
+892. -[WebViewController willRotateToInterfaceOrientation:duration:]  (Address: 0x469dc)
+伪c代码:
+void __cdecl -[WebViewController willRotateToInterfaceOrientation:duration:](
+        WebViewController *self,
+        SEL a2,
+        int a3,
+        double a4)
+{
+  int v4; // s0
+  UIScreen *v6; // r0
+  unsigned int v7; // r0
+  bool v8; // cf
+  int v9; // [sp+8h] [bp-18h] BYREF
+  int v10; // [sp+Ch] [bp-14h]
+  int v11; // [sp+10h] [bp-10h]
+  int v12; // [sp+14h] [bp-Ch]
+
+  self->mToOrientation = a3;
+  v6 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+  objc_msgSend_stret(&v9, (SEL)v6, "bounds");
+  v7 = self->mToOrientation - 3;
+  v8 = self->mToOrientation != 3;
+  if ( v7 <= 1 )
+  {
+    v4 = v11;
+    v11 = v12;
+  }
+  if ( v7 == 1 || !v8 )
+    v12 = v4;
+  MEMORY[0x621590](self->mWebView, "setFrame:", v9, v10, v11, v12);
+  MEMORY[0x621594](self->mWebView, "setBounds:", v9, v10, v11, v12);
+}
+
+------------------------------
+
+893. -[WebViewController cancelLoad]  (Address: 0x46acc)
+伪c代码:
+void __cdecl -[WebViewController cancelLoad](WebViewController *self, SEL a2)
+{
+  CustomUIWebView *mWebView; // r0
+  UIScreen *v4; // r0
+  CustomUIWebView *v5; // r0
+  _DWORD v6[8]; // [sp+18h] [bp-20h] BYREF
+
+  if ( (unsigned __int8)MEMORY[0x621518](self->mWebView, "isLoading") == 1 )
+  {
+    mWebView = self->mWebView;
+    if ( mWebView )
+    {
+      MEMORY[0x621584](mWebView, "setDelegate:", 0);
+      MEMORY[0x621598](self->mWebView, "release");
+      self->mWebView = 0;
+    }
+    v4 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+    objc_msgSend_stret(v6, (SEL)v4, "bounds");
+    v5 = MEMORY[0x621574](&OBJC_CLASS___CustomUIWebView, "alloc");
+    self->mWebView = -[CustomUIWebView initWithFrameAndProperties:preventScrolling:preventBouncing:preventZoom:](
+                       v5,
+                       "initWithFrameAndProperties:preventScrolling:preventBouncing:preventZoom:",
+                       v6[0],
+                       v6[1],
+                       v6[2],
+                       v6[3],
+                       1,
+                       1,
+                       1);
+    MEMORY[0x621578](self->mWebView, "setAutoresizingMask:", 0);
+    MEMORY[0x62157C](self->mWebView, "setAutoresizesSubviews:", 0);
+    MEMORY[0x621580](self->mWebView, "setHidden:", 1);
+    MEMORY[0x621584](self->mWebView, "setDelegate:", self);
+    MEMORY[0x621588](self, "setView:", self->mWebView);
+    -[WebViewController willRotateToInterfaceOrientation:duration:](
+      self,
+      "willRotateToInterfaceOrientation:duration:",
+      self->mToOrientation,
+      0,
+      0);
+    self->mLoadCancelled = 1;
+  }
+}
+
+------------------------------
+
+894. -[WebViewController dealloc]  (Address: 0x46cfc)
+伪c代码:
+void __cdecl -[WebViewController dealloc](WebViewController *self, SEL a2)
+{
+  NSString *mRecentUrl; // r0
+  objc_super v4; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x62159C](self->mConnection, "release");
+  MEMORY[0x621584](self->mWebView, "setDelegate:", 0);
+  mRecentUrl = self->mRecentUrl;
+  if ( mRecentUrl )
+  {
+    MEMORY[0x621264](mRecentUrl, "release");
+    self->mRecentUrl = 0;
+  }
+  v4.receiver = self;
+  v4.super_class = (Class)&OBJC_CLASS___WebViewController;
+  -[WebViewController dealloc](&v4, "dealloc");
+}
+
+------------------------------
+
+895. -[WebViewController setMConnection:]  (Address: 0x46dc0)
+伪c代码:
+void __cdecl -[WebViewController setMConnection:](WebViewController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 160, a3, 0, 0);
+}
+
+------------------------------
+
+896. -[WebViewController setMRecentUrl:]  (Address: 0x46df4)
+伪c代码:
+void __cdecl -[WebViewController setMRecentUrl:](WebViewController *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 168, a3, 0, 0);
+}
+
+------------------------------
+
+897. -[WebViewController webViewDidStartLoad:]  (Address: 0x46e28)
+伪c代码:
+void __cdecl -[WebViewController webViewDidStartLoad:](WebViewController *self, SEL a2, id a3)
+{
+  id v3; // r0
+  id v4; // r0
+  id v5; // r0
+  id v6; // r0
+
+  v3 = objc_msgSend(a3, "request");
+  v4 = objc_msgSend(v3, "URL");
+  v5 = objc_msgSend(v4, "absoluteString");
+  v6 = objc_msgSend(v5, "UTF8String");
+  IOSMoreGamesBridge_UrlLoadStartEvent((int)v6, 1);
+}
+
+------------------------------
+
+898. -[WebViewController webViewDidFinishLoad:]  (Address: 0x46e80)
+伪c代码:
+void __cdecl -[WebViewController webViewDidFinishLoad:](WebViewController *self, SEL a2, id a3)
+{
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+
+  -[WebViewController disableWebviewSelection](self, "disableWebviewSelection");
+  v5 = -[WebViewController orientationToString:](self, "orientationToString:", self->mToOrientation);
+  -[WebViewController resetHtmlOrientation:](self, "resetHtmlOrientation:", v5);
+  v6 = objc_msgSend(a3, "request");
+  v7 = objc_msgSend(v6, "URL");
+  v8 = objc_msgSend(v7, "absoluteString");
+  v9 = objc_msgSend(v8, "UTF8String");
+  IOSMoreGamesBridge_UrlLoadFinishEvent((int)v9, 1);
+}
+
+------------------------------
+
+899. -[WebViewController webView:didFailLoadWithError:]  (Address: 0x46f30)
+伪c代码:
+void __cdecl -[WebViewController webView:didFailLoadWithError:](WebViewController *self, SEL a2, id a3, id a4)
+{
+  id v7; // r8
+  UIAlertView *v8; // r0
+  UIAlertView *v9; // r0
+  UIAlertView *v10; // r4
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  id v14; // r4
+  id v15; // r0
+
+  if ( !-[WebViewController wasCloseUrlTriggered](self, "wasCloseUrlTriggered") && !self->mLoadCancelled )
+  {
+    v7 = objc_msgSend(a4, "localizedDescription");
+    if ( objc_msgSend(a4, "code") == (id)-1009 )
+    {
+      -[WebViewController webViewDidFinishLoad:](self, "webViewDidFinishLoad:", a3);
+    }
+    else
+    {
+      if ( IOSMoreGamesBridge_IsUserLoggerOn() )
+      {
+        v8 = MEMORY[0x621480](&OBJC_CLASS___UIAlertView, "alloc");
+        v9 = MEMORY[0x62148C](
+               v8,
+               "initWithTitle:message:delegate:cancelButtonTitle:otherButtonTitles:",
+               CFSTR("Error"),
+               v7,
+               0,
+               0,
+               0);
+        v10 = MEMORY[0x6215A0](v9, "autorelease");
+        MEMORY[0x6215A4](v10, "addButtonWithTitle:", CFSTR("Ok"));
+        MEMORY[0x621494](v10, "show");
+      }
+      v11 = objc_msgSend(a3, "request");
+      v12 = objc_msgSend(v11, "URL");
+      v13 = objc_msgSend(v12, "absoluteString");
+      v14 = objc_msgSend(v13, "UTF8String");
+      v15 = objc_msgSend(v7, "UTF8String");
+      IOSMoreGamesBridge_UrlLoadFailEvent((int)v14, (int)v15);
+      -[WebViewController hideWebView](self, "hideWebView");
+    }
+  }
+}
+
+------------------------------
+
+900. -[WebViewController animationDidStop:finished:context:]  (Address: 0x470f4)
+伪c代码:
+void __cdecl -[WebViewController animationDidStop:finished:context:](
+        WebViewController *self,
+        SEL a2,
+        id a3,
+        id a4,
+        void *a5)
+{
+  if ( (unsigned __int8)objc_msgSend(a4, "boolValue") == 1 )
+  {
+    self->mViewTransition = 0;
+    self->mDisplayed = self->mDisplayed == 0;
+    IOSMoreGamesBridge_ViewTransitionEnd(self->mDisplayed != 0);
+    if ( a3 && !objc_msgSend(a3, "compare:", CFSTR("TransitionWebView")) )
+    {
+      MEMORY[0x621540](&OBJC_CLASS___UIView, "setAnimationDelegate:", 0);
+      MEMORY[0x621544](&OBJC_CLASS___UIView, "setAnimationDidStopSelector:", 0);
+      MEMORY[0x621548](&OBJC_CLASS___UIView, "setAnimationWillStartSelector:", 0);
+    }
+    if ( !self->mbbAvailable )
+    {
+      if ( self->mDisplayed )
+        -[WebViewController didRotateFromInterfaceOrientation:](
+          self,
+          "didRotateFromInterfaceOrientation:",
+          self->mToOrientation);
+    }
+  }
+}
+
+------------------------------
+
+901. -[WebViewController animationWillStart:context:]  (Address: 0x47274)
+伪c代码:
+void __cdecl -[WebViewController animationWillStart:context:](WebViewController *self, SEL a2, id a3, void *a4)
+{
+  self->mViewTransition = 1;
+  IOSMoreGamesBridge_ViewTransitionStart(self->mDisplayed == 1);
+  if ( !self->mDisplayed )
+    MEMORY[0x621580](self->mWebView, "setHidden:", 0);
+}
+
+------------------------------
+
+902. -[WebViewController shouldAutorotateToInterfaceOrientation:]  (Address: 0x472f4)
+伪c代码:
+char __cdecl -[WebViewController shouldAutorotateToInterfaceOrientation:](WebViewController *self, SEL a2, int a3)
+{
+  return IOSMoreGamesBridge_IsOrientationSupported(a3) > 0;
+}
+
+------------------------------
+
+903. -[WebViewController viewDidLoad]  (Address: 0x47314)
+伪c代码:
+void __cdecl -[WebViewController viewDidLoad](WebViewController *self, SEL a2)
+{
+  objc_super v3; // [sp+8h] [bp-18h] BYREF
+
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___WebViewController;
+  -[WebViewController viewDidLoad](&v3, "viewDidLoad");
+  -[WebViewController willRotateToInterfaceOrientation:duration:](
+    self,
+    "willRotateToInterfaceOrientation:duration:",
+    4,
+    0,
+    0);
+  MEMORY[0x6215A8](self, "willAnimateRotationToInterfaceOrientation:duration:", 4, 0, 0);
+  -[WebViewController didRotateFromInterfaceOrientation:](self, "didRotateFromInterfaceOrientation:", 4);
+}
+
+------------------------------
+

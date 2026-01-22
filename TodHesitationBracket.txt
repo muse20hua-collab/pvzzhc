@@ -1,0 +1,310 @@
+
+282. __Z25ReanimatorLoadDefinitionsP17ReanimationParamsi  (Address: 0x1507c)
+伪c代码:
+void __fastcall ReanimatorLoadDefinitions(int a1, int a2)
+{
+  int v4; // r0
+  _QWORD *v5; // r1
+  int v6; // [sp+4h] [bp-19Ch]
+  _BYTE v7[264]; // [sp+8h] [bp-198h] BYREF
+
+  v6 = a2;
+  TodHesitationBracket::TodHesitationBracket((TodHesitationBracket *)v7, "ReanimatorLoadDefinitions");
+  gReanimationParamArray = a1;
+  gReanimationParamArraySize = a2;
+  gReanimatorDefCount = a2;
+  v4 = operator new[](16 * v6);
+  if ( v6 )
+  {
+    v5 = (_QWORD *)(v4 + 8);
+    do
+    {
+      *((_DWORD *)v5 - 2) = 0;
+      *((_DWORD *)v5 - 1) = 0;
+      *v5 = 1094713344;
+      v5 += 2;
+      --v6;
+    }
+    while ( v6 );
+  }
+  gReanimatorDefArray = v4;
+  TodHesitationBracket::~TodHesitationBracket((TodHesitationBracket *)v7);
+}
+
+
+394. __ZN20TodHesitationBracket10EndBracketEv  (Address: 0x2388c)
+伪c代码:
+int __fastcall TodHesitationBracket::EndBracket(int this)
+{
+  int v1; // r4
+
+  if ( byte_54EE30 )
+  {
+    v1 = this;
+    this = *(_DWORD *)(this + 256);
+    if ( this != -1 )
+    {
+      dword_54EE2C -= 2;
+      TodHesitationTrace("Exit %s (%d ms)", (const char *)v1, -*(_DWORD *)(v1 + 256));
+      this = -1;
+      *(_DWORD *)(v1 + 256) = -1;
+    }
+  }
+  return this;
+}
+
+
+395. __ZN20TodHesitationBracketD1Ev  (Address: 0x238f0)
+伪c代码:
+void __fastcall TodHesitationBracket::~TodHesitationBracket(TodHesitationBracket *this)
+{
+  if ( byte_54EE30 )
+  {
+    if ( *((_DWORD *)this + 64) != -1 )
+    {
+      dword_54EE2C -= 2;
+      TodHesitationTrace("Exit %s (%d ms)", (const char *)this, -*((_DWORD *)this + 64));
+      *((_DWORD *)this + 64) = -1;
+    }
+  }
+}
+
+
+396. __ZN20TodHesitationBracketC1EPKcz  (Address: 0x23954)
+伪c代码:
+void TodHesitationBracket::TodHesitationBracket(TodHesitationBracket *this, const char *a2, ...)
+{
+  va_list va; // [sp+14h] [bp+8h] BYREF
+
+  va_start(va, a2);
+  if ( byte_54EE30 )
+  {
+    TodVsnprintf((char *)this, 0x100u, a2, va);
+    TodHesitationTrace("Enter %s", (const char *)this);
+    dword_54EE2C += 2;
+    *((_DWORD *)this + 64) = 0;
+  }
+}
+
+
+486. __Z19TodParticleLoadADefP21TodParticleDefinitionPKc  (Address: 0x2b844)
+伪c代码:
+int __fastcall TodParticleLoadADef(_DWORD *a1, const char *a2)
+{
+  int v2; // r1
+  _BOOL4 XML; // r4
+  int v4; // r4
+  int v5; // r5
+  _DWORD *v6; // r11
+  int v7; // r11
+  _BYTE v11[264]; // [sp+10h] [bp-1A8h] BYREF
+  _BYTE v12[8]; // [sp+118h] [bp-A0h] BYREF
+  _BYTE v13[8]; // [sp+120h] [bp-98h] BYREF
+
+  TodHesitationBracket::TodHesitationBracket((TodHesitationBracket *)v11, "Load Particle '%s'", a2);
+  std::allocator<char>::allocator(v13, v2);
+  std::string::string(v12, a2, v13);
+  XML = DefinitionLoadXML((const std::string *)v12, &gParticleDefMap, a1);
+  std::string::~string((std::string *)v12);
+  std::allocator<char>::~allocator(v13);
+  if ( XML )
+  {
+    v4 = 0;
+    v5 = -1;
+    while ( 1 )
+    {
+      ++v5;
+      v7 = 1;
+      if ( a1[1] <= v5 )
+        break;
+      v6 = (_DWORD *)(*a1 + v4);
+      FloatTrackSetDefault(v6 + 9, 0.0);
+      FloatTrackSetDefault(v6 + 13, 0.0);
+      FloatTrackSetDefault(v6 + 15, -1.0);
+      FloatTrackSetDefault(v6 + 17, -1.0);
+      FloatTrackSetDefault(v6 + 19, -1.0);
+      FloatTrackSetDefault(v6 + 21, 0.0);
+      FloatTrackSetDefault(v6 + 23, 0.0);
+      FloatTrackSetDefault(v6 + 25, 0.0);
+      FloatTrackSetDefault(v6 + 27, 0.0);
+      FloatTrackSetDefault(v6 + 29, 0.0);
+      FloatTrackSetDefault(v6 + 31, 0.0);
+      FloatTrackSetDefault(v6 + 33, 0.0);
+      FloatTrackSetDefault(v6 + 37, 100.0);
+      FloatTrackSetDefault(v6 + 39, 0.0);
+      FloatTrackSetDefault(v6 + 43, 1.0);
+      FloatTrackSetDefault(v6 + 45, 1.0);
+      FloatTrackSetDefault(v6 + 47, 1.0);
+      FloatTrackSetDefault(v6 + 49, 1.0);
+      FloatTrackSetDefault(v6 + 51, 1.0);
+      FloatTrackSetDefault(v6 + 41, 0.0);
+      FloatTrackSetDefault(v6 + 11, 0.0);
+      FloatTrackSetDefault(v6 + 57, 1.0);
+      FloatTrackSetDefault(v6 + 59, 1.0);
+      FloatTrackSetDefault(v6 + 61, 1.0);
+      FloatTrackSetDefault(v6 + 63, 1.0);
+      FloatTrackSetDefault(v6 + 65, 1.0);
+      FloatTrackSetDefault(v6 + 67, 0.0);
+      FloatTrackSetDefault(v6 + 69, 0.0);
+      FloatTrackSetDefault(v6 + 71, 1.0);
+      FloatTrackSetDefault(v6 + 73, 1.0);
+      FloatTrackSetDefault(v6 + 75, 0.0);
+      FloatTrackSetDefault(v6 + 77, 0.0);
+      FloatTrackSetDefault(v6 + 79, 0.0);
+      FloatTrackSetDefault(v6 + 81, 0.0);
+      FloatTrackSetDefault(v6 + 83, 0.0);
+      FloatTrackSetDefault(v6 + 85, 0.0);
+      v4 += 356;
+      FloatTrackSetDefault(v6 + 87, 0.0);
+    }
+  }
+  else
+  {
+    v7 = 0;
+    sprintf(unk_5D9E08, "Failed to load particle '%s'", a2);
+    TodErrorMessageBox(unk_5D9E08, "Error");
+  }
+  TodHesitationBracket::~TodHesitationBracket((TodHesitationBracket *)v11);
+  return v7;
+}
+
+
+487. __Z26TodParticleLoadDefinitionsP14ParticleParamsi  (Address: 0x2be0c)
+伪c代码:
+void __fastcall TodParticleLoadDefinitions(int a1, int a2)
+{
+  int v4; // r0
+  _DWORD *v5; // r1
+  int v6; // r12
+  int v7; // r5
+  int v8; // r10
+  int v9; // r4
+  int v11; // [sp+Ch] [bp-19Ch]
+  _BYTE v12[264]; // [sp+10h] [bp-198h] BYREF
+
+  v11 = a2;
+  TodHesitationBracket::TodHesitationBracket((TodHesitationBracket *)v12, "TodParticleLoadDefinitions");
+  gParticleParamArray = a1;
+  gParticleParamArraySize = a2;
+  gParticleDefCount = a2;
+  v4 = operator new[](8 * v11);
+  if ( v11 )
+  {
+    v5 = (_DWORD *)(v4 + 4);
+    do
+    {
+      v6 = v11;
+      *(v5 - 1) = 0;
+      *v5 = 0;
+      v5 += 2;
+      --v11;
+    }
+    while ( v6 != 1 );
+  }
+  v7 = 0;
+  v8 = 0;
+  gParticleDefArray = v4;
+  v9 = a1 + 4;
+  while ( v8 < gParticleParamArraySize )
+  {
+    if ( !TodParticleLoadADef((_DWORD *)(gParticleDefArray + v7), *(const char **)(v9 + v7)) )
+    {
+      sprintf(unk_5D9F08, "Failed to load particle '%s'", *(const char **)(v9 + v7));
+      TodErrorMessageBox(unk_5D9F08, "Error");
+    }
+    v7 += 8;
+    ++v8;
+    *(_DWORD *)(Sexy::gSexyAppBase + 1412) += 12;
+  }
+  TodHesitationBracket::~TodHesitationBracket((TodHesitationBracket *)v12);
+}
+
+
+542. __Z13TrailLoadADefP15TrailDefinitionPKc  (Address: 0x320e0)
+伪c代码:
+int __fastcall TrailLoadADef(_DWORD *a1, const char *a2)
+{
+  int v2; // r1
+  _BOOL4 XML; // r4
+  int v4; // r5
+  _BYTE v8[264]; // [sp+10h] [bp-1A8h] BYREF
+  _BYTE v9[8]; // [sp+118h] [bp-A0h] BYREF
+  _BYTE v10[8]; // [sp+120h] [bp-98h] BYREF
+
+  TodHesitationBracket::TodHesitationBracket((TodHesitationBracket *)v8, "Load Trail '%s'", a2);
+  std::allocator<char>::allocator(v10, v2);
+  std::string::string(v9, a2, v10);
+  XML = DefinitionLoadXML((const std::string *)v9, &gTrailDefMap, a1);
+  std::string::~string((std::string *)v9);
+  v4 = 0;
+  std::allocator<char>::~allocator(v10);
+  if ( XML )
+  {
+    FloatTrackSetDefault(a1 + 6, 1.0);
+    FloatTrackSetDefault(a1 + 8, 1.0);
+    FloatTrackSetDefault(a1 + 4, 100.0);
+    FloatTrackSetDefault(a1 + 10, 1.0);
+    v4 = 1;
+    FloatTrackSetDefault(a1 + 12, 1.0);
+  }
+  TodHesitationBracket::~TodHesitationBracket((TodHesitationBracket *)v8);
+  return v4;
+}
+
+
+543. __Z20TrailLoadDefinitionsP11TrailParamsi  (Address: 0x32338)
+伪c代码:
+void __fastcall TrailLoadDefinitions(int a1, int a2)
+{
+  int *v4; // r0
+  int v5; // r4
+  _DWORD *v6; // r10
+  int v7; // r1
+  int v8; // r5
+  int v9; // r10
+  int v10; // r4
+  int v12; // [sp+Ch] [bp-29Ch]
+  char v13[256]; // [sp+10h] [bp-298h] BYREF
+  _BYTE v14[264]; // [sp+110h] [bp-198h] BYREF
+
+  v12 = a2;
+  TodHesitationBracket::TodHesitationBracket((TodHesitationBracket *)v14, "TrailLoadDefinitions");
+  gTrailParamArray = a1;
+  gTrailParamArraySize = a2;
+  gTrailDefCount = a2;
+  v4 = (int *)operator new[]((56 * v12) | 4);
+  *v4 = v12;
+  v5 = (int)(v4 + 1);
+  if ( v12 )
+  {
+    v6 = v4 + 1;
+    do
+    {
+      memset(v6, 0, 0x38u);
+      *v6 = 0;
+      v6[1] = 2;
+      v6[2] = 1065353216;
+      v7 = v12;
+      v6[3] = 0;
+      v6 += 14;
+      --v12;
+    }
+    while ( v7 != 1 );
+  }
+  v8 = 0;
+  v9 = 0;
+  gTrailDefArray = v5;
+  v10 = a1 + 4;
+  while ( v9 < gTrailParamArraySize )
+  {
+    if ( !TrailLoadADef((_DWORD *)(gTrailDefArray + v8), *(const char **)(v10 + 8 * v9)) )
+    {
+      sprintf(v13, "Failed to load trail '%s'", *(const char **)(v10 + 8 * v9));
+      TodErrorMessageBox(v13, "Error");
+    }
+    v8 += 56;
+    ++v9;
+  }
+  TodHesitationBracket::~TodHesitationBracket((TodHesitationBracket *)v14);
+}
+

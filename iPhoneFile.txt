@@ -1,0 +1,270 @@
+
+8674. __ZN4Sexy10iPhoneFile8IsLoadedEv  (Address: 0x357240)
+伪c代码:
+int __fastcall Sexy::iPhoneFile::IsLoaded(Sexy::iPhoneFile *this)
+{
+  int v1; // r1
+
+  v1 = *((unsigned __int8 *)this + 20);
+  if ( !*((_BYTE *)this + 20) && !*((_BYTE *)this + 21) )
+  {
+    (*(void (__fastcall **)(Sexy::iPhoneFile *))(*(_DWORD *)this + 16))(this);
+    return *((unsigned __int8 *)this + 20);
+  }
+  return v1;
+}
+
+
+8675. __ZN4Sexy10iPhoneFile8HasErrorEv  (Address: 0x357280)
+伪c代码:
+int __fastcall Sexy::iPhoneFile::HasError(Sexy::iPhoneFile *this)
+{
+  int v1; // r1
+
+  v1 = *((unsigned __int8 *)this + 20);
+  if ( !*((_BYTE *)this + 20) && !*((_BYTE *)this + 21) )
+  {
+    (*(void (__fastcall **)(Sexy::iPhoneFile *))(*(_DWORD *)this + 16))(this);
+    return *((unsigned __int8 *)this + 21);
+  }
+  return v1;
+}
+
+
+8676. __ZN4Sexy10iPhoneFile9ForceLoadEv  (Address: 0x3572c0)
+伪c代码:
+bool __fastcall Sexy::iPhoneFile::ForceLoad(Sexy::iPhoneFile *this)
+{
+  while ( !*((_WORD *)this + 10) )
+    (*(void (__fastcall **)(Sexy::iPhoneFile *))(*(_DWORD *)this + 16))(this);
+  return *((_BYTE *)this + 21) == 0;
+}
+
+
+8677. __ZN4Sexy10iPhoneFile9GetBufferEv  (Address: 0x357304)
+伪c代码:
+int __fastcall Sexy::iPhoneFile::GetBuffer(Sexy::iPhoneFile *this)
+{
+  return *((_DWORD *)this + 2);
+}
+
+
+8678. __ZN4Sexy10iPhoneFile7GetSizeEv  (Address: 0x35730c)
+伪c代码:
+int __fastcall Sexy::iPhoneFile::GetSize(Sexy::iPhoneFile *this)
+{
+  return *((_DWORD *)this + 4);
+}
+
+
+8679. __ZN4Sexy10iPhoneFile10DirectSeekEy  (Address: 0x357314)
+伪c代码:
+int __fastcall Sexy::iPhoneFile::DirectSeek(Sexy::iPhoneFile *this, unsigned __int64 a2)
+{
+  int v3; // r4
+  int result; // r0
+
+  v3 = a2;
+  result = (*(int (__fastcall **)(Sexy::iPhoneFile *))(*(_DWORD *)this + 44))(this);
+  if ( result != 1 )
+    *((_DWORD *)this + 19) = v3;
+  return result;
+}
+
+
+8680. __ZN4Sexy10iPhoneFile19DirectReadBlockSizeEv  (Address: 0x35733c)
+伪c代码:
+__int64 __fastcall Sexy::iPhoneFile::DirectReadBlockSize(Sexy::iPhoneFile *this)
+{
+  return 2048;
+}
+
+
+8704. __ZN4Sexy10iPhoneFile16DirectReadStatusEv  (Address: 0x3597f4)
+伪c代码:
+int __fastcall Sexy::iPhoneFile::DirectReadStatus(Sexy::iPhoneFile *this)
+{
+  int v1; // r1
+  int v3; // r0
+  int v4; // r6
+
+  v1 = 0;
+  if ( *((_DWORD *)this + 20) )
+  {
+    v1 = 2;
+    if ( !*((_BYTE *)this + 21) )
+    {
+      v3 = aio_error((const aiocb *)((char *)this + 24));
+      v1 = 1;
+      if ( v3 != 36 )
+      {
+        v4 = v3;
+        aio_return((aiocb *)((char *)this + 24));
+        if ( !v4 )
+        {
+          *((_DWORD *)this + 20) = 0;
+          return 0;
+        }
+        *((_BYTE *)this + 21) = 1;
+        return 2;
+      }
+    }
+  }
+  return v1;
+}
+
+
+8705. __ZN4Sexy10iPhoneFile9AsyncLoadEv  (Address: 0x359870)
+伪c代码:
+int __fastcall Sexy::iPhoneFile::AsyncLoad(int this)
+{
+  int v1; // r4
+  int v2; // r6
+
+  if ( !*(_BYTE *)(this + 20) )
+  {
+    v1 = this;
+    this = *(unsigned __int8 *)(this + 21);
+    if ( !this )
+    {
+      this = aio_error((const aiocb *)(v1 + 24));
+      if ( this != 36 )
+      {
+        v2 = this;
+        aio_return((aiocb *)(v1 + 24));
+        this = 1;
+        if ( v2 )
+          *(_BYTE *)(v1 + 21) = 1;
+        else
+          *(_BYTE *)(v1 + 20) = 1;
+      }
+    }
+  }
+  return this;
+}
+
+
+8706. __ZN4Sexy10iPhoneFile10DirectReadEPhy  (Address: 0x3598c8)
+伪c代码:
+int __fastcall Sexy::iPhoneFile::DirectRead(Sexy::iPhoneFile *this, unsigned __int8 *a2, unsigned __int64 a3)
+{
+  int v5; // r4
+  int v6; // r8
+  int v7; // r0
+
+  v5 = a3;
+  v6 = 0;
+  if ( (*(int (__fastcall **)(Sexy::iPhoneFile *))(*(_DWORD *)this + 44))(this) != 1 )
+  {
+    v6 = 0;
+    *((_BYTE *)this + 21) = 0;
+    *((_DWORD *)this + 20) = v5;
+    *((_DWORD *)this + 10) = v5;
+    v7 = *((_DWORD *)this + 19);
+    *((_DWORD *)this + 8) = 0;
+    *((_DWORD *)this + 7) = v7;
+    *((_DWORD *)this + 9) = a2;
+    if ( aio_read((aiocb *)((char *)this + 24)) )
+    {
+      *((_BYTE *)this + 21) = 1;
+    }
+    else
+    {
+      *((_DWORD *)this + 19) += v5;
+      return 1;
+    }
+  }
+  return v6;
+}
+
+
+8707. __ZN4Sexy10iPhoneFile5CloseEv  (Address: 0x359950)
+伪c代码:
+int __fastcall Sexy::iPhoneFile::Close(int this)
+{
+  int v1; // r4
+
+  if ( *(_DWORD *)(this + 24) != -1 )
+  {
+    v1 = this;
+    close(*(_DWORD *)(this + 24));
+    this = -1;
+    *(_DWORD *)(v1 + 24) = -1;
+  }
+  return this;
+}
+
+
+8708. __ZN4Sexy10iPhoneFileD0Ev  (Address: 0x35997c)
+伪c代码:
+void __fastcall Sexy::iPhoneFile::~iPhoneFile(void **this)
+{
+  int v2; // r0
+
+  *this = off_546088;
+  if ( *((_BYTE *)this + 4) )
+    free(this[2]);
+  v2 = (int)this[6];
+  if ( v2 != -1 )
+  {
+    close(v2);
+    this[6] = (void *)-1;
+  }
+  operator delete(this);
+}
+
+
+8709. __ZN4Sexy10iPhoneFileD1Ev  (Address: 0x3599d4)
+伪c代码:
+void __fastcall Sexy::iPhoneFile::~iPhoneFile(void **this)
+{
+  int v2; // r0
+
+  *this = off_546088;
+  if ( *((_BYTE *)this + 4) )
+    free(this[2]);
+  v2 = (int)this[6];
+  if ( v2 != -1 )
+  {
+    close(v2);
+    this[6] = (void *)-1;
+  }
+}
+
+
+8710. __ZN4Sexy10iPhoneFile8InitReadERKSsj  (Address: 0x359a24)
+伪c代码:
+int __fastcall Sexy::iPhoneFile::InitRead(Sexy::iPhoneFile *this, const std::string *a2, unsigned int a3)
+{
+  aiocb *v4; // r8
+  int v7; // r10
+  const char *v8; // r0
+  int v9; // r0
+
+  v4 = (aiocb *)((char *)this + 24);
+  v7 = 0;
+  memset((char *)this + 24, 0, 0x30u);
+  *((_DWORD *)this + 4) = a3;
+  *((_DWORD *)this + 6) = -1;
+  v8 = (const char *)std::string::c_str(a2);
+  v9 = open(v8, 4);
+  *((_DWORD *)this + 6) = v9;
+  fcntl(v9, 48, 1);
+  if ( *((_DWORD *)this + 6) == -1 )
+  {
+    *((_BYTE *)this + 21) = 1;
+  }
+  else if ( *((_BYTE *)this + 72)
+         || (*((_DWORD *)this + 10) = a3,
+             *((_DWORD *)this + 8) = 0,
+             *((_DWORD *)this + 7) = 0,
+             *((_DWORD *)this + 9) = (*(int (__fastcall **)(Sexy::iPhoneFile *))(*(_DWORD *)this + 24))(this),
+             v7 = 1,
+             aio_read(v4)) )
+  {
+    v7 = 0;
+    *((_BYTE *)this + 21) = 0;
+  }
+  return v7;
+}
+

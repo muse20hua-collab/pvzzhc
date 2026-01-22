@@ -1,0 +1,33 @@
+6140. -[GADAdMobExtras dealloc]  (Address: 0x263d70)
+伪c代码:
+void __cdecl -[GADAdMobExtras dealloc](GADAdMobExtras *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621460](self->additionalParameters_, "release");
+  self->additionalParameters_ = 0;
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADAdMobExtras;
+  -[GADAdMobExtras dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+6141. -[GADAdMobExtras additionalParameters]  (Address: 0x263dc4)
+伪c代码:
+NSDictionary *__cdecl -[GADAdMobExtras additionalParameters](GADAdMobExtras *self, SEL a2)
+{
+  return self->additionalParameters_;
+}
+
+------------------------------
+
+6142. -[GADAdMobExtras setAdditionalParameters:]  (Address: 0x263dd4)
+伪c代码:
+void __cdecl -[GADAdMobExtras setAdditionalParameters:](GADAdMobExtras *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 0);
+}
+
+------------------------------
+

@@ -1,0 +1,56 @@
+
+9319. __ZN4Sexy15ResourceManager10PopAnimRes14DeleteResourceEv  (Address: 0x37a040)
+伪c代码:
+int __fastcall Sexy::ResourceManager::PopAnimRes::DeleteResource(Sexy::ResourceManager::PopAnimRes *this)
+{
+  _DWORD *v1; // r1
+  int v3; // r0
+  _DWORD *v4; // r5
+  int v5; // r0
+  int result; // r0
+  _DWORD *v7; // r1
+
+  v1 = (_DWORD *)*((_DWORD *)this + 3);
+  if ( v1 )
+  {
+    v3 = v1[4] - 1;
+    v1[4] = v3;
+    if ( !v3 )
+      (*(void (__fastcall **)(_DWORD *))(*v1 + 8))(v1);
+    v4 = (_DWORD *)((char *)this + 100);
+    *((_DWORD *)this + 3) = 0;
+  }
+  else
+  {
+    v4 = (_DWORD *)((char *)this + 100);
+    v5 = *((_DWORD *)this + 25);
+    if ( v5 )
+      (*(void (__fastcall **)(int))(*(_DWORD *)v5 + 4))(v5);
+  }
+  result = 0;
+  *v4 = 0;
+  v7 = (_DWORD *)*((_DWORD *)this + 2);
+  if ( v7 )
+    *v7 = 0;
+  return result;
+}
+
+
+9403. __ZN4Sexy15ResourceManager10PopAnimResD1Ev  (Address: 0x38be34)
+伪c代码:
+void __fastcall Sexy::ResourceManager::PopAnimRes::~PopAnimRes(Sexy::ResourceManager::PopAnimRes *this)
+{
+  *(_DWORD *)this = off_5468F8;
+  Sexy::ResourceManager::BaseRes::~BaseRes(this);
+}
+
+
+9404. __ZN4Sexy15ResourceManager10PopAnimResD0Ev  (Address: 0x38be58)
+伪c代码:
+void __fastcall Sexy::ResourceManager::PopAnimRes::~PopAnimRes(Sexy::ResourceManager::PopAnimRes *this)
+{
+  *(_DWORD *)this = off_5468F8;
+  Sexy::ResourceManager::BaseRes::~BaseRes(this);
+  operator delete(this);
+}
+

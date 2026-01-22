@@ -1,0 +1,611 @@
+
+2736. __ZN5MusicC1Ev  (Address: 0x128654)
+伪c代码:
+void __fastcall Music::Music(Music *this)
+{
+  int v1; // r1
+
+  v1 = Sexy::gSexyAppBase;
+  *(_DWORD *)this = Sexy::gSexyAppBase;
+  *((_DWORD *)this + 1) = *(_DWORD *)(v1 + 832);
+  *((_BYTE *)this + 12) = 0;
+  *((_BYTE *)this + 13) = 0;
+  *((_DWORD *)this + 2) = -1;
+}
+
+
+2737. __ZN5Music18GetNumLoadingTasksEv  (Address: 0x128688)
+伪c代码:
+int __fastcall Music::GetNumLoadingTasks(Music *this)
+{
+  return 38500;
+}
+
+
+2738. __ZN5Music12StopAllMusicEv  (Address: 0x128690)
+伪c代码:
+int __fastcall Music::StopAllMusic(Music *this)
+{
+  int v1; // r1
+  Music *v2; // r4
+  bool v3; // zf
+  int result; // r0
+
+  v1 = *((_DWORD *)this + 2);
+  v2 = this;
+  v3 = v1 == -1;
+  if ( v1 != -1 )
+  {
+    this = (Music *)*((_DWORD *)this + 1);
+    v3 = this == 0;
+  }
+  if ( !v3 )
+  {
+    (*(void (__fastcall **)(Music *))(*(_DWORD *)this + 52))(this);
+    *((_DWORD *)v2 + 2) = -1;
+  }
+  result = 0;
+  *((_BYTE *)v2 + 12) = 0;
+  return result;
+}
+
+
+2739. __ZN5Music22MakeSureMusicIsPlayingE9MusicTune  (Address: 0x1286f0)
+伪c代码:
+int __fastcall Music::MakeSureMusicIsPlaying(int result, int a2)
+{
+  int v3; // r1
+  bool v4; // zf
+  int v5; // r5
+
+  v3 = *(_DWORD *)(result + 8);
+  if ( v3 != a2 )
+  {
+    v4 = v3 == -1;
+    v5 = result;
+    if ( v3 != -1 )
+    {
+      result = *(_DWORD *)(result + 4);
+      v4 = result == 0;
+    }
+    if ( !v4 )
+    {
+      (*(void (__fastcall **)(int))(*(_DWORD *)result + 52))(result);
+      *(_DWORD *)(v5 + 8) = -1;
+    }
+    *(_BYTE *)(v5 + 12) = 0;
+    result = *(unsigned __int8 *)(v5 + 13);
+    if ( !*(_BYTE *)(v5 + 13) )
+    {
+      *(_DWORD *)(v5 + 8) = a2;
+      result = *(_DWORD *)(v5 + 4);
+      if ( result )
+        return (*(int (__fastcall **)(int, int, int))(*(_DWORD *)result + 12))(result, a2, 1);
+    }
+  }
+  return result;
+}
+
+
+2740. __ZN5Music14GameMusicPauseEb  (Address: 0x128798)
+伪c代码:
+int __fastcall Music::GameMusicPause(int this, int a2)
+{
+  int v2; // r4
+  int v3; // r0
+
+  v2 = this;
+  if ( a2 )
+  {
+    if ( !*(_BYTE *)(this + 12) && *(_DWORD *)(this + 8) != -1 )
+    {
+      this = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(this + 4) + 68))(*(_DWORD *)(this + 4));
+      if ( this )
+        this = (*(int (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(v2 + 4) + 20))(
+                 *(_DWORD *)(v2 + 4),
+                 *(_DWORD *)(v2 + 8));
+      *(_BYTE *)(v2 + 12) = 1;
+    }
+  }
+  else if ( *(_BYTE *)(this + 12) )
+  {
+    if ( *(_DWORD *)(this + 8) != -1 )
+    {
+      if ( (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(this + 4) + 68))(*(_DWORD *)(this + 4)) )
+      {
+        (*(void (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(v2 + 4) + 24))(*(_DWORD *)(v2 + 4), *(_DWORD *)(v2 + 8));
+      }
+      else if ( !*(_BYTE *)(v2 + 13) )
+      {
+        *(_DWORD *)(v2 + 8) = *(_DWORD *)(v2 + 8);
+        v3 = *(_DWORD *)(v2 + 4);
+        if ( v3 )
+          (*(void (__fastcall **)(int))(*(_DWORD *)v3 + 12))(v3);
+      }
+    }
+    this = 0;
+    *(_BYTE *)(v2 + 12) = 0;
+  }
+  return this;
+}
+
+
+2741. __ZN5Music7FadeOutEi  (Address: 0x12888c)
+伪c代码:
+int __fastcall Music::FadeOut(int this, int a2)
+{
+  int32x2_t v2; // d1
+  int v3; // r12
+  int v4; // r4
+  double v5; // kr00_8
+
+  v3 = *(_DWORD *)(this + 8);
+  if ( v3 != -1 )
+  {
+    v2.i32[0] = a2;
+    v4 = this;
+    v5 = (float)(vcvt_f32_s32(v2).f32[0] / 100.0);
+    (*(void (__fastcall **)(_DWORD, int, int, _DWORD, _DWORD))(**(_DWORD **)(this + 4) + 52))(
+      *(_DWORD *)(this + 4),
+      v3,
+      1,
+      LODWORD(v5),
+      HIDWORD(v5));
+    this = -1;
+    *(_DWORD *)(v4 + 8) = -1;
+    *(_BYTE *)(v4 + 12) = 0;
+  }
+  return this;
+}
+
+
+2768. __ZN5Music14StartGameMusicEv  (Address: 0x128ca4)
+伪c代码:
+int __fastcall Music::StartGameMusic(Music *this)
+{
+  LawnApp *v1; // r1
+  int result; // r0
+  int v4; // r1
+  int (__fastcall *v5)(int, int); // r4
+  int v6; // r1
+  int v7; // r1
+  int v8; // r0
+  int v9; // r1
+  int v10; // r0
+  int v11; // r1
+  int v12; // r0
+  int IsStormyNightLevel; // r0
+  int v14; // r1
+  bool v15; // zf
+  int v16; // r1
+  int v17; // r0
+  int v18; // r1
+  int v19; // r0
+  int v20; // r1
+  int v21; // r0
+  int v22; // r1
+  int v23; // r0
+  int v24; // r1
+  int v25; // r0
+  int v26; // r0
+
+  v1 = *(LawnApp **)this;
+  result = *(_DWORD *)(*(_DWORD *)this + 1888);
+  if ( result == 43 )
+  {
+    v4 = *((_DWORD *)this + 2);
+    if ( v4 != -1 )
+    {
+      if ( v4 == 12 )
+        return result;
+      result = *((_DWORD *)this + 1);
+      if ( result )
+      {
+        result = (*(int (__fastcall **)(int))(*(_DWORD *)result + 52))(result);
+        *((_DWORD *)this + 2) = -1;
+      }
+    }
+    *((_BYTE *)this + 12) = 0;
+    if ( !*((_BYTE *)this + 13) )
+    {
+      *((_DWORD *)this + 2) = 12;
+      result = *((_DWORD *)this + 1);
+      if ( result )
+      {
+        v5 = *(int (__fastcall **)(int, int))(*(_DWORD *)result + 12);
+        v6 = 12;
+        return v5(result, v6);
+      }
+    }
+  }
+  else
+  {
+    result = LawnApp::IsFinalBossLevel(v1);
+    if ( result )
+    {
+      v7 = *((_DWORD *)this + 2);
+      if ( v7 != -1 )
+      {
+        if ( v7 == 11 )
+          return result;
+        v8 = *((_DWORD *)this + 1);
+        if ( v8 )
+        {
+          (*(void (__fastcall **)(int))(*(_DWORD *)v8 + 52))(v8);
+          *((_DWORD *)this + 2) = -1;
+        }
+      }
+      *((_BYTE *)this + 12) = 0;
+      result = *((unsigned __int8 *)this + 13);
+      if ( !*((_BYTE *)this + 13) )
+      {
+        *((_DWORD *)this + 2) = 11;
+        result = *((_DWORD *)this + 1);
+        if ( result )
+        {
+          v6 = 11;
+          v5 = *(int (__fastcall **)(int, int))(*(_DWORD *)result + 12);
+          return v5(result, v6);
+        }
+      }
+    }
+    else
+    {
+      result = LawnApp::IsWallnutBowlingLevel(*(LawnApp **)this);
+      if ( result
+        || (result = LawnApp::IsWhackAZombieLevel(*(LawnApp **)this)) != 0
+        || (result = LawnApp::IsLittleTroubleLevel(*(LawnApp **)this)) != 0
+        || (result = LawnApp::IsBungeeBlitzLevel(*(LawnApp **)this)) != 0
+        || (result = *(_DWORD *)this, *(_DWORD *)(*(_DWORD *)this + 1888) == 28) )
+      {
+        v11 = *((_DWORD *)this + 2);
+        if ( v11 != -1 )
+        {
+          if ( v11 == 9 )
+            return result;
+          v12 = *((_DWORD *)this + 1);
+          if ( v12 )
+          {
+            (*(void (__fastcall **)(int))(*(_DWORD *)v12 + 52))(v12);
+            *((_DWORD *)this + 2) = -1;
+          }
+        }
+        *((_BYTE *)this + 12) = 0;
+        result = *((unsigned __int8 *)this + 13);
+        if ( !*((_BYTE *)this + 13) )
+        {
+          *((_DWORD *)this + 2) = 9;
+          result = *((_DWORD *)this + 1);
+          if ( result )
+          {
+            v6 = 9;
+            v5 = *(int (__fastcall **)(int, int))(*(_DWORD *)result + 12);
+            return v5(result, v6);
+          }
+        }
+      }
+      else if ( (LawnApp::IsAdventureMode((LawnApp *)result) || LawnApp::IsQuickPlayMode(*(LawnApp **)this))
+             && ((result = PlayerInfo::GetLevel(*(PlayerInfo **)(*(_DWORD *)this + 1936), 0), result == 10)
+              || (result = PlayerInfo::GetLevel(*(PlayerInfo **)(*(_DWORD *)this + 1936), 0), result == 20)
+              || (result = PlayerInfo::GetLevel(*(PlayerInfo **)(*(_DWORD *)this + 1936), 0), result == 30))
+             || (result = *(_DWORD *)this, *(_DWORD *)(*(_DWORD *)this + 1888) == 26) )
+      {
+        v9 = *((_DWORD *)this + 2);
+        if ( v9 != -1 )
+        {
+          if ( v9 == 10 )
+            return result;
+          v10 = *((_DWORD *)this + 1);
+          if ( v10 )
+          {
+            (*(void (__fastcall **)(int))(*(_DWORD *)v10 + 52))(v10);
+            *((_DWORD *)this + 2) = -1;
+          }
+        }
+        *((_BYTE *)this + 12) = 0;
+        result = *((unsigned __int8 *)this + 13);
+        if ( !*((_BYTE *)this + 13) )
+        {
+          *((_DWORD *)this + 2) = 10;
+          result = *((_DWORD *)this + 1);
+          if ( result )
+          {
+            v6 = 10;
+            v5 = *(int (__fastcall **)(int, int))(*(_DWORD *)result + 12);
+            return v5(result, v6);
+          }
+        }
+      }
+      else
+      {
+        IsStormyNightLevel = LawnApp::IsStormyNightLevel((LawnApp *)result);
+        if ( IsStormyNightLevel )
+        {
+          v14 = *((_DWORD *)this + 2);
+          v15 = v14 == -1;
+          if ( v14 != -1 )
+          {
+            IsStormyNightLevel = *((_DWORD *)this + 1);
+            v15 = IsStormyNightLevel == 0;
+          }
+          if ( !v15 )
+          {
+            (*(void (__fastcall **)(int))(*(_DWORD *)IsStormyNightLevel + 52))(IsStormyNightLevel);
+            *((_DWORD *)this + 2) = -1;
+          }
+          result = 0;
+          *((_BYTE *)this + 12) = 0;
+        }
+        else
+        {
+          result = LawnApp::IsScaryPotterLevel(*(LawnApp **)this);
+          if ( result || (result = LawnApp::IsIZombieLevel(*(LawnApp **)this)) != 0 )
+          {
+            v18 = *((_DWORD *)this + 2);
+            if ( v18 != -1 )
+            {
+              if ( v18 == 8 )
+                return result;
+              v19 = *((_DWORD *)this + 1);
+              if ( v19 )
+              {
+                (*(void (__fastcall **)(int))(*(_DWORD *)v19 + 52))(v19);
+                *((_DWORD *)this + 2) = -1;
+              }
+            }
+            *((_BYTE *)this + 12) = 0;
+            result = *((unsigned __int8 *)this + 13);
+            if ( !*((_BYTE *)this + 13) )
+            {
+              *((_DWORD *)this + 2) = 8;
+              result = *((_DWORD *)this + 1);
+              if ( result )
+              {
+                v6 = 8;
+                v5 = *(int (__fastcall **)(int, int))(*(_DWORD *)result + 12);
+                return v5(result, v6);
+              }
+            }
+          }
+          else
+          {
+            result = *(_DWORD *)(*(_DWORD *)this + 1828);
+            if ( *(_DWORD *)(result + 22164) == 3 )
+            {
+              v16 = *((_DWORD *)this + 2);
+              if ( v16 != -1 )
+              {
+                if ( v16 == 4 )
+                  return result;
+                v17 = *((_DWORD *)this + 1);
+                if ( v17 )
+                {
+                  (*(void (__fastcall **)(int))(*(_DWORD *)v17 + 52))(v17);
+                  *((_DWORD *)this + 2) = -1;
+                }
+              }
+              *((_BYTE *)this + 12) = 0;
+              result = *((unsigned __int8 *)this + 13);
+              if ( !*((_BYTE *)this + 13) )
+              {
+                *((_DWORD *)this + 2) = 4;
+                result = *((_DWORD *)this + 1);
+                if ( result )
+                {
+                  v6 = 4;
+                  v5 = *(int (__fastcall **)(int, int))(*(_DWORD *)result + 12);
+                  return v5(result, v6);
+                }
+              }
+            }
+            else
+            {
+              result = Board::StageIsNight((Board *)result);
+              if ( result || (result = *(_DWORD *)this, *(_DWORD *)(*(_DWORD *)this + 1888) == 44) )
+              {
+                v22 = *((_DWORD *)this + 2);
+                if ( v22 != -1 )
+                {
+                  if ( v22 == 2 )
+                    return result;
+                  v23 = *((_DWORD *)this + 1);
+                  if ( v23 )
+                  {
+                    (*(void (__fastcall **)(int))(*(_DWORD *)v23 + 52))(v23);
+                    *((_DWORD *)this + 2) = -1;
+                  }
+                }
+                *((_BYTE *)this + 12) = 0;
+                result = *((unsigned __int8 *)this + 13);
+                if ( !*((_BYTE *)this + 13) )
+                {
+                  *((_DWORD *)this + 2) = 2;
+                  result = *((_DWORD *)this + 1);
+                  if ( result )
+                  {
+                    v6 = 2;
+                    v5 = *(int (__fastcall **)(int, int))(*(_DWORD *)result + 12);
+                    return v5(result, v6);
+                  }
+                }
+              }
+              else
+              {
+                result = Board::StageHasPool(*(Board **)(result + 1828));
+                if ( result )
+                {
+                  v20 = *((_DWORD *)this + 2);
+                  if ( v20 != -1 )
+                  {
+                    if ( v20 == 3 )
+                      return result;
+                    v21 = *((_DWORD *)this + 1);
+                    if ( v21 )
+                    {
+                      (*(void (__fastcall **)(int))(*(_DWORD *)v21 + 52))(v21);
+                      *((_DWORD *)this + 2) = -1;
+                    }
+                  }
+                  *((_BYTE *)this + 12) = 0;
+                  result = *((unsigned __int8 *)this + 13);
+                  if ( !*((_BYTE *)this + 13) )
+                  {
+                    *((_DWORD *)this + 2) = 3;
+                    result = *((_DWORD *)this + 1);
+                    if ( result )
+                    {
+                      v6 = 3;
+                      v5 = *(int (__fastcall **)(int, int))(*(_DWORD *)result + 12);
+                      return v5(result, v6);
+                    }
+                  }
+                }
+                else
+                {
+                  result = Board::StageHasRoof(*(Board **)(*(_DWORD *)this + 1828));
+                  v24 = *((_DWORD *)this + 2);
+                  if ( result )
+                  {
+                    if ( v24 != -1 )
+                    {
+                      if ( v24 == 5 )
+                        return result;
+                      v25 = *((_DWORD *)this + 1);
+                      if ( v25 )
+                      {
+                        (*(void (__fastcall **)(int))(*(_DWORD *)v25 + 52))(v25);
+                        *((_DWORD *)this + 2) = -1;
+                      }
+                    }
+                    *((_BYTE *)this + 12) = 0;
+                    result = *((unsigned __int8 *)this + 13);
+                    if ( !*((_BYTE *)this + 13) )
+                    {
+                      *((_DWORD *)this + 2) = 5;
+                      result = *((_DWORD *)this + 1);
+                      if ( result )
+                      {
+                        v6 = 5;
+                        v5 = *(int (__fastcall **)(int, int))(*(_DWORD *)result + 12);
+                        return v5(result, v6);
+                      }
+                    }
+                  }
+                  else
+                  {
+                    if ( v24 != -1 )
+                    {
+                      if ( v24 == 1 )
+                        return result;
+                      v26 = *((_DWORD *)this + 1);
+                      if ( v26 )
+                      {
+                        (*(void (__fastcall **)(int))(*(_DWORD *)v26 + 52))(v26);
+                        *((_DWORD *)this + 2) = -1;
+                      }
+                    }
+                    *((_BYTE *)this + 12) = 0;
+                    result = *((unsigned __int8 *)this + 13);
+                    if ( !*((_BYTE *)this + 13) )
+                    {
+                      *((_DWORD *)this + 2) = 1;
+                      result = *((_DWORD *)this + 1);
+                      if ( result )
+                        return (*(int (__fastcall **)(int, int, int))(*(_DWORD *)result + 12))(result, 1, 1);
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return result;
+}
+
+
+2769. __ZN5Music8LoadSongE9MusicTunePKc  (Address: 0x129398)
+伪c代码:
+void __fastcall Music::LoadSong(int a1, int a2, const char *a3)
+{
+  void (__fastcall *v3)(int, int, _BYTE *); // [sp+0h] [bp-B8h]
+  int v4; // [sp+4h] [bp-B4h]
+  _BYTE v7[8]; // [sp+10h] [bp-A8h] BYREF
+  _BYTE v8[8]; // [sp+18h] [bp-A0h] BYREF
+  _BYTE v9[8]; // [sp+20h] [bp-98h] BYREF
+
+  v4 = *(_DWORD *)(a1 + 4);
+  v3 = *(void (__fastcall **)(int, int, _BYTE *))(*(_DWORD *)v4 + 8);
+  Sexy::GetResourceDir((Sexy *)v9);
+  std::string::string((std::string *)v8, (const std::string *)v9);
+  std::string::append((std::string *)v8, "music/");
+  std::string::string((std::string *)v7, (const std::string *)v8);
+  std::string::append((std::string *)v7, a3);
+  v3(v4, a2, v7);
+  std::string::~string((std::string *)v7);
+  std::string::~string((std::string *)v8);
+  std::string::~string((std::string *)v9);
+}
+
+
+2770. __ZN5Music9MusicInitEv  (Address: 0x129620)
+伪c代码:
+int __fastcall Music::MusicInit(Music *this)
+{
+  int result; // r0
+
+  Music::LoadSong((int)this, 1, "day.caf");
+  *(_DWORD *)(*(_DWORD *)this + 1412) += 3500;
+  Music::LoadSong((int)this, 2, "night.caf");
+  *(_DWORD *)(*(_DWORD *)this + 1412) += 3500;
+  Music::LoadSong((int)this, 3, "pool.caf");
+  *(_DWORD *)(*(_DWORD *)this + 1412) += 3500;
+  Music::LoadSong((int)this, 4, "fog.caf");
+  *(_DWORD *)(*(_DWORD *)this + 1412) += 3500;
+  Music::LoadSong((int)this, 5, "roof.caf");
+  *(_DWORD *)(*(_DWORD *)this + 1412) += 3500;
+  Music::LoadSong((int)this, 6, "chooseyourseeds.caf");
+  *(_DWORD *)(*(_DWORD *)this + 1412) += 3500;
+  Music::LoadSong((int)this, 11, "boss.caf");
+  *(_DWORD *)(*(_DWORD *)this + 1412) += 3500;
+  Music::LoadSong((int)this, 8, "cerebrawl.caf");
+  *(_DWORD *)(*(_DWORD *)this + 1412) += 3500;
+  Music::LoadSong((int)this, 9, "loonboon.caf");
+  *(_DWORD *)(*(_DWORD *)this + 1412) += 3500;
+  Music::LoadSong((int)this, 10, "conveyor.caf");
+  *(_DWORD *)(*(_DWORD *)this + 1412) += 3500;
+  Music::LoadSong((int)this, 12, "zengarden.caf");
+  result = *(_DWORD *)this;
+  *(_DWORD *)(*(_DWORD *)this + 1412) += 3500;
+  return result;
+}
+
+
+2771. __ZN5Music20MusicTitleScreenInitEv  (Address: 0x1297e8)
+伪c代码:
+int __fastcall Music::MusicTitleScreenInit(Music *this)
+{
+  int result; // r0
+
+  Music::LoadSong((int)this, 7, "crazydave.caf");
+  result = *((unsigned __int8 *)this + 13);
+  if ( !*((_BYTE *)this + 13) )
+  {
+    *((_DWORD *)this + 2) = 7;
+    result = *((_DWORD *)this + 1);
+    if ( result )
+      return (*(int (__fastcall **)(int, int, int))(*(_DWORD *)result + 12))(result, 7, 1);
+  }
+  return result;
+}
+
+
+2772. __GLOBAL__I__ZN5MusicC2Ev  (Address: 0x129854)
+伪c代码:
+int __fastcall `global constructor keyed to'Music::Music(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

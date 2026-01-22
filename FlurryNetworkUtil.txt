@@ -1,0 +1,197 @@
+4894. +[FlurryNetworkUtil initNetworkReachability]  (Address: 0x23e5b4)
+伪c代码:
+void __cdecl +[FlurryNetworkUtil initNetworkReachability](id a1, SEL a2)
+{
+  NSNotificationCenter *v2; // r0
+  FlurryReachability *v3; // r0
+  FlurryReachability *v4; // r0
+  id v5; // r0
+  int v6; // r1
+  id v7; // [sp+14h] [bp-94h]
+
+  objc_sync_enter(a1);
+  if ( !gReachabilitySetup_b )
+  {
+    v2 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+    -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+      v2,
+      "addObserver:selector:name:object:",
+      a1,
+      "updateNetworkStatus:",
+      CFSTR("FlurryReachabilityChangedNotification"),
+      0);
+    v3 = +[FlurryReachability flurryReachabilityWithHostName:](
+           &OBJC_CLASS___FlurryReachability,
+           "flurryReachabilityWithHostName:",
+           CFSTR("ads.flurry.com"));
+    v4 = MEMORY[0x6219A8](v3, "retain");
+    -[FlurryReachability flurryStartNotifier](v4, "flurryStartNotifier");
+    v5 = +[FlurryReachability flurryReachabilityForInternetConnection](
+           &OBJC_CLASS___FlurryReachability,
+           "flurryReachabilityForInternetConnection");
+    v7 = objc_msgSend(v5, "flurryCurrentReachabilityStatus");
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+      NSLog(&cfstr_InitialNetwork.isa, v7);
+    if ( v7 == (id)2 )
+    {
+      gConnectedToNetwork_b = 0;
+      v6 = 3;
+    }
+    else if ( v7 == (id)1 )
+    {
+      gConnectedToNetwork_b = 0;
+      v6 = 2;
+    }
+    else
+    {
+      if ( v7 )
+      {
+LABEL_11:
+        gReachabilitySetup_b = 1;
+        goto LABEL_12;
+      }
+      gConnectedToNetwork_b = 1;
+      v6 = 0;
+    }
+    gNetworkStatus = v6;
+    goto LABEL_11;
+  }
+LABEL_12:
+  objc_sync_exit(a1);
+}
+
+------------------------------
+
+4895. +[FlurryNetworkUtil updateNetworkStatus:]  (Address: 0x23e7ec)
+伪c代码:
+void __cdecl +[FlurryNetworkUtil updateNetworkStatus:](id a1, SEL a2, id a3)
+{
+  id v3; // r4
+  int v4; // r1
+  NSNotificationCenter *v5; // r0
+  id v6; // [sp+4h] [bp-94h]
+
+  v3 = objc_msgSend(a3, "object");
+  objc_sync_enter(a1);
+  v6 = objc_msgSend(v3, "flurryCurrentReachabilityStatus");
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_UpdatedNetwork.isa, v6);
+  if ( v6 == (id)2 )
+  {
+    gConnectedToNetwork_b = 0;
+    v4 = 3;
+    goto LABEL_9;
+  }
+  if ( v6 == (id)1 )
+  {
+    gConnectedToNetwork_b = 0;
+    v4 = 2;
+    goto LABEL_9;
+  }
+  if ( !v6 )
+  {
+    gConnectedToNetwork_b = 1;
+    v4 = 0;
+LABEL_9:
+    gNetworkStatus = v4;
+  }
+  v5 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  MEMORY[0x6215CC](v5, "postNotificationName:object:", CFSTR("FlurryNetworkStatusChangedNotification"), a1);
+  objc_sync_exit(a1);
+}
+
+------------------------------
+
+4896. +[FlurryNetworkUtil isNetworkReachable]  (Address: 0x23e994)
+伪c代码:
+char __cdecl +[FlurryNetworkUtil isNetworkReachable](id a1, SEL a2)
+{
+  return gConnectedToNetwork_b ^ 1;
+}
+
+------------------------------
+
+4897. +[FlurryNetworkUtil networkStatus]  (Address: 0x23e9a8)
+伪c代码:
+int __cdecl +[FlurryNetworkUtil networkStatus](id a1, SEL a2)
+{
+  return gNetworkStatus;
+}
+
+------------------------------
+
+4898. +[FlurryNetworkUtil setAdServerUrl:]  (Address: 0x23e9b8)
+伪c代码:
+void __cdecl +[FlurryNetworkUtil setAdServerUrl:](id a1, SEL a2, id a3)
+{
+  if ( off_52DF90[0] != a3 )
+  {
+    MEMORY[0x621780](off_52DF90[0], "release");
+    off_52DF90[0] = (__CFString *)objc_msgSend(a3, "retain");
+  }
+}
+
+------------------------------
+
+4899. +[FlurryNetworkUtil adServerUrl]  (Address: 0x23eacc)
+伪c代码:
+id __cdecl +[FlurryNetworkUtil adServerUrl](id a1, SEL a2)
+{
+  return off_52DF90[0];
+}
+
+------------------------------
+
+4900. +[FlurryNetworkUtil setAdLogServerUrl:]  (Address: 0x23eadc)
+伪c代码:
+void __cdecl +[FlurryNetworkUtil setAdLogServerUrl:](id a1, SEL a2, id a3)
+{
+  if ( off_52DF94 != a3 )
+  {
+    objc_msgSend(off_52DF94, "release");
+    off_52DF94 = (__CFString *)objc_msgSend(a3, "retain");
+  }
+}
+
+------------------------------
+
+4901. +[FlurryNetworkUtil adLogServerUrl]  (Address: 0x23ebf0)
+伪c代码:
+id __cdecl +[FlurryNetworkUtil adLogServerUrl](id a1, SEL a2)
+{
+  return off_52DF94;
+}
+
+------------------------------
+
+4902. +[FlurryNetworkUtil setServerURL:]  (Address: 0x23ec00)
+伪c代码:
+void __cdecl +[FlurryNetworkUtil setServerURL:](id a1, SEL a2, id a3)
+{
+  MEMORY[0x621780](_MergedGlobals_3[0], "release");
+  _MergedGlobals_3[0] = (__CFString *)objc_msgSend(a3, "copy");
+}
+
+------------------------------
+
+4903. +[FlurryNetworkUtil setSecureTransportEnabled:]  (Address: 0x23ed10)
+伪c代码:
+void __cdecl +[FlurryNetworkUtil setSecureTransportEnabled:](id a1, SEL a2, char a3)
+{
+  if ( a3 )
+    objc_msgSend(a1, "setServerURL:", CFSTR("https://data.flurry.com/aas.do"));
+  else
+    objc_msgSend(a1, "setServerURL:", CFSTR("http://data.flurry.com/aas.do"));
+}
+
+------------------------------
+
+4904. +[FlurryNetworkUtil serverURL]  (Address: 0x23ee1c)
+伪c代码:
+id __cdecl +[FlurryNetworkUtil serverURL](id a1, SEL a2)
+{
+  return _MergedGlobals_3[0];
+}
+
+------------------------------
+

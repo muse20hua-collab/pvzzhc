@@ -1,0 +1,21 @@
+8833. -[CRDelayedGameEvent sendCompleteEvent]  (Address: 0x35ef6c)
+伪c代码:
+void __cdecl -[CRDelayedGameEvent sendCompleteEvent](CRDelayedGameEvent *self, SEL a2)
+{
+  int v3; // r0
+  objc_super v4; // [sp+0h] [bp-Ch] BYREF
+
+  v3 = *(int *)((char *)&self->super.super.super.isa + OBJC_IVAR___ChainedRequest_m_OriginalSuccessEvent);
+  if ( v3 < 0 )
+    v3 = *(int *)((char *)&self->super.super.super.isa + OBJC_IVAR___ChainedRequest_m_OriginalErrorEvent);
+  SBSendGameEvent(
+    v3,
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___ChainedRequest_m_OriginalRequestId),
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___CRDelayedCompleteEvent_m_Results));
+  v4.receiver = self;
+  v4.super_class = (Class)&OBJC_CLASS___CRDelayedGameEvent;
+  -[ChainedRequest finishChainedRequest](&v4, "finishChainedRequest");
+}
+
+------------------------------
+

@@ -1,0 +1,17 @@
+
+1184. __ZN10LevelStats5ResetEv  (Address: 0x62668)
+伪c代码:
+_DWORD *__fastcall LevelStats::Reset(_DWORD *this)
+{
+  *this = 0;
+  return this;
+}
+
+
+1185. __ZN10LevelStatsC1Ev  (Address: 0x62674)
+伪c代码:
+void __fastcall LevelStats::LevelStats(LevelStats *this)
+{
+  *(_DWORD *)this = 0;
+}
+

@@ -1,0 +1,24 @@
+
+1717. __ZN4Sexy12EditListener8AllowKeyEiNS_7KeyCodeE  (Address: 0xb6bfc)
+伪c代码:
+int Sexy::EditListener::AllowKey()
+{
+  return 1;
+}
+
+
+1718. __ZN4Sexy12EditListener9AllowTextEiRKSbIwSt11char_traitsIwESaIwEE  (Address: 0xb6c04)
+伪c代码:
+int Sexy::EditListener::AllowText()
+{
+  return 1;
+}
+
+
+1719. __ZN4Sexy12EditListener11ShouldClearEv  (Address: 0xb6c0c)
+伪c代码:
+int __fastcall Sexy::EditListener::ShouldClear(Sexy::EditListener *this)
+{
+  return 1;
+}
+

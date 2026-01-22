@@ -1,0 +1,315 @@
+7980. -[ES2Renderer getSysFBO]  (Address: 0x32a950)
+伪c代码:
+unsigned int __cdecl -[ES2Renderer getSysFBO](ES2Renderer *self, SEL a2)
+{
+  return self->defaultFramebuffer;
+}
+
+------------------------------
+
+7981. -[ES2Renderer render]  (Address: 0x32a964)
+伪c代码:
+void __cdecl -[ES2Renderer render](ES2Renderer *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+7982. -[ES2Renderer setLoadingContext]  (Address: 0x32a968)
+伪c代码:
+void __cdecl -[ES2Renderer setLoadingContext](ES2Renderer *self, SEL a2)
+{
+  MEMORY[0x622300](&OBJC_CLASS___EAGLContext, "setCurrentContext:", self->loadingContext);
+}
+
+------------------------------
+
+7983. -[ES2Renderer setCurrentContext]  (Address: 0x32a9a4)
+伪c代码:
+void __cdecl -[ES2Renderer setCurrentContext](ES2Renderer *self, SEL a2)
+{
+  MEMORY[0x622300](&OBJC_CLASS___EAGLContext, "setCurrentContext:", self->context);
+  pc_glBindFramebuffer(0x8D40u, self->defaultFramebuffer);
+}
+
+------------------------------
+
+7984. -[ES2Renderer init]  (Address: 0x32a9f8)
+伪c代码:
+ES2Renderer *__cdecl -[ES2Renderer init](ES2Renderer *self, SEL a2)
+{
+  ES2Renderer *v2; // r4
+  ES2Renderer *v3; // r0
+  EAGLContext *v4; // r0
+  EAGLContext *v5; // r6
+  EAGLSharegroup *v6; // r0
+  ES2Renderer *v7; // r0
+  const char *String; // r0
+  objc_super v10; // [sp+0h] [bp-18h] BYREF
+
+  v10.receiver = self;
+  v2 = 0;
+  v10.super_class = (Class)&OBJC_CLASS___ES2Renderer;
+  v3 = -[ES2Renderer init](&v10, "init");
+  if ( v3 )
+  {
+    v2 = v3;
+    v4 = MEMORY[0x622308](&OBJC_CLASS___EAGLContext, "alloc");
+    v2->context = MEMORY[0x62230C](v4, "initWithAPI:", 2);
+    v5 = MEMORY[0x622308](&OBJC_CLASS___EAGLContext, "alloc");
+    v6 = MEMORY[0x622310](v2->context, "sharegroup");
+    v2->loadingContext = MEMORY[0x622314](v5, "initWithAPI:sharegroup:", 2, v6);
+    if ( v2->context && MEMORY[0x622300](&OBJC_CLASS___EAGLContext, "setCurrentContext:") )
+    {
+      glGenFramebuffers(1, &v2->defaultFramebuffer);
+      glGenRenderbuffers(1, &v2->colorRenderbuffer);
+      pc_glBindFramebuffer(0x8D40u, v2->defaultFramebuffer);
+      pc_glBindRenderbuffer(36161, v2->colorRenderbuffer);
+      glFramebufferRenderbuffer(0x8D40u, 0x8CE0u, 0x8D41u, v2->colorRenderbuffer);
+      String = (const char *)glGetString(0x1F03u);
+      v2->hasDiscardEXT = strstr(String, "EXT_discard_framebuffer") != 0;
+      v2->backingWidth = -1;
+      v2->backingHeight = -1;
+    }
+    else
+    {
+      v7 = v2;
+      v2 = 0;
+      MEMORY[0x622328](v7, "release");
+    }
+  }
+  return v2;
+}
+
+------------------------------
+
+7985. -[ES2Renderer dealloc]  (Address: 0x32ac34)
+伪c代码:
+void __cdecl -[ES2Renderer dealloc](ES2Renderer *self, SEL a2)
+{
+  GLuint program; // r0
+  objc_super v4; // [sp+0h] [bp-10h] BYREF
+
+  if ( self->defaultFramebuffer )
+  {
+    glDeleteFramebuffers(1, &self->defaultFramebuffer);
+    self->defaultFramebuffer = 0;
+  }
+  if ( self->colorRenderbuffer )
+  {
+    glDeleteRenderbuffers(1, &self->colorRenderbuffer);
+    self->colorRenderbuffer = 0;
+  }
+  program = self->program;
+  if ( program )
+  {
+    glDeleteProgram(program);
+    self->program = 0;
+  }
+  if ( MEMORY[0x62231C](&OBJC_CLASS___EAGLContext, "currentContext") == self->context )
+    MEMORY[0x622300](&OBJC_CLASS___EAGLContext, "setCurrentContext:", 0);
+  MEMORY[0x622320](self->context, "release");
+  self->context = 0;
+  v4.receiver = self;
+  v4.super_class = (Class)&OBJC_CLASS___ES2Renderer;
+  -[ES2Renderer dealloc](&v4, "dealloc");
+}
+
+------------------------------
+
+7986. -[ES2Renderer resizeFromLayer:]  (Address: 0x32ad98)
+伪c代码:
+char __cdecl -[ES2Renderer resizeFromLayer:](ES2Renderer *self, SEL a2, id a3)
+{
+  char v4; // r1
+  GLenum v6; // r0
+  GLenum v7; // r0
+
+  if ( self->backingWidth < 1 || (v4 = 1, self->backingHeight <= 0) )
+  {
+    pc_glBindRenderbuffer(36161, self->colorRenderbuffer);
+    MEMORY[0x622324](self->context, "renderbufferStorage:fromDrawable:", 36161, a3);
+    glGetRenderbufferParameteriv(0x8D41u, 0x8D42u, &self->backingWidth);
+    glGetRenderbufferParameteriv(0x8D41u, 0x8D43u, &self->backingHeight);
+    v6 = glCheckFramebufferStatus(0x8D40u);
+    v4 = 1;
+    if ( v6 != 36053 )
+    {
+      v7 = glCheckFramebufferStatus(0x8D40u);
+      NSLog(&cfstr_FailedToMakeCo.isa, v7);
+      return 0;
+    }
+  }
+  return v4;
+}
+
+------------------------------
+
+7987. -[ES2Renderer loadShaders]  (Address: 0x32ae94)
+伪c代码:
+char __cdecl -[ES2Renderer loadShaders](ES2Renderer *self, SEL a2)
+{
+  NSBundle *v3; // r0
+  NSString *v4; // r0
+  char v5; // r1
+  NSBundle *v6; // r0
+  NSString *v7; // r0
+  GLuint program; // r0
+  GLuint v10; // [sp+4h] [bp-10h] BYREF
+  GLuint shader[3]; // [sp+8h] [bp-Ch] BYREF
+
+  self->program = glCreateProgram();
+  v3 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v4 = MEMORY[0x6212EC](v3, "pathForResource:ofType:", CFSTR("Shader"), CFSTR("vsh"));
+  if ( !-[ES2Renderer compileShader:type:file:](self, "compileShader:type:file:", shader, 35633, v4) )
+  {
+    NSLog(&cfstr_FailedToCompil.isa);
+    return 0;
+  }
+  v6 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v7 = MEMORY[0x6212EC](v6, "pathForResource:ofType:", CFSTR("Shader"), CFSTR("fsh"));
+  if ( !-[ES2Renderer compileShader:type:file:](self, "compileShader:type:file:", &v10, 35632, v7) )
+  {
+    NSLog(&cfstr_FailedToCompil_0.isa);
+    return 0;
+  }
+  glAttachShader(self->program, shader[0]);
+  glAttachShader(self->program, v10);
+  glBindAttribLocation(self->program, 0, "position");
+  glBindAttribLocation(self->program, 1u, "color");
+  if ( -[ES2Renderer linkProgram:](self, "linkProgram:", self->program) )
+  {
+    *off_5352C0 = glGetUniformLocation(self->program, "translate");
+    if ( shader[0] )
+      glDeleteShader(shader[0]);
+    v5 = 1;
+    if ( v10 )
+    {
+      glDeleteShader(v10);
+      return 1;
+    }
+  }
+  else
+  {
+    NSLog(&cfstr_FailedToLinkPr.isa, self->program);
+    if ( shader[0] )
+    {
+      glDeleteShader(shader[0]);
+      shader[0] = 0;
+    }
+    if ( v10 )
+    {
+      glDeleteShader(v10);
+      v10 = 0;
+    }
+    program = self->program;
+    v5 = 0;
+    if ( program )
+    {
+      glDeleteProgram(program);
+      v5 = 0;
+      self->program = 0;
+    }
+  }
+  return v5;
+}
+
+------------------------------
+
+7988. -[ES2Renderer validateProgram:]  (Address: 0x32b140)
+伪c代码:
+char __cdecl -[ES2Renderer validateProgram:](ES2Renderer *self, SEL a2, unsigned int a3)
+{
+  GLsizei v4; // r5
+  GLchar *v5; // r6
+  GLint v7; // [sp+0h] [bp-14h] BYREF
+  GLint params[4]; // [sp+4h] [bp-10h] BYREF
+
+  glValidateProgram(a3);
+  glGetProgramiv(a3, 0x8B84u, params);
+  v4 = params[0];
+  if ( params[0] >= 1 )
+  {
+    v5 = (GLchar *)malloc(params[0]);
+    glGetProgramInfoLog(a3, v4, params, v5);
+    NSLog(&cfstr_ProgramValidat.isa, v5);
+    free(v5);
+  }
+  glGetProgramiv(a3, 0x8B83u, &v7);
+  return v7 != 0;
+}
+
+------------------------------
+
+7989. -[ES2Renderer linkProgram:]  (Address: 0x32b1d8)
+伪c代码:
+char __cdecl -[ES2Renderer linkProgram:](ES2Renderer *self, SEL a2, unsigned int a3)
+{
+  GLint v5[2]; // [sp+0h] [bp-8h] BYREF
+
+  glLinkProgram(a3);
+  glGetProgramiv(a3, 0x8B82u, v5);
+  return v5[0] != 0;
+}
+
+------------------------------
+
+7990. -[ES2Renderer compileShader:type:file:]  (Address: 0x32b218)
+伪c代码:
+char __cdecl -[ES2Renderer compileShader:type:file:](
+        ES2Renderer *self,
+        SEL a2,
+        unsigned int *a3,
+        unsigned int a4,
+        id a5)
+{
+  char v7; // r6
+  NSString *v8; // r0
+  GLuint Shader; // r0
+  GLchar *string; // [sp+4h] [bp-14h] BYREF
+  GLint params[4]; // [sp+8h] [bp-10h] BYREF
+
+  v7 = 0;
+  v8 = MEMORY[0x621A3C](&OBJC_CLASS___NSString, "stringWithContentsOfFile:encoding:error:", a5, 4, 0);
+  string = MEMORY[0x6212F0](v8, "UTF8String");
+  if ( string )
+  {
+    v7 = 1;
+    Shader = glCreateShader(a4);
+    *a3 = Shader;
+    glShaderSource(Shader, 1, (const GLchar *const *)&string, 0);
+    glCompileShader(*a3);
+    glGetShaderiv(*a3, 0x8B81u, params);
+    if ( !params[0] )
+    {
+      v7 = 0;
+      glDeleteShader(*a3);
+    }
+  }
+  else
+  {
+    NSLog(&cfstr_FailedToLoadVe.isa);
+  }
+  return v7;
+}
+
+------------------------------
+
+7991. -[ES2Renderer swapBuffers]  (Address: 0x32b2e4)
+伪c代码:
+void __cdecl -[ES2Renderer swapBuffers](ES2Renderer *self, SEL a2)
+{
+  int v3; // [sp+0h] [bp-8h] BYREF
+
+  pc_glBindRenderbuffer(36161, self->colorRenderbuffer);
+  MEMORY[0x622304](self->context, "presentRenderbuffer:", 36161);
+  if ( self->hasDiscardEXT )
+  {
+    v3 = 36096;
+    glDiscardFramebufferEXT(36160, 1, &v3);
+  }
+}
+
+------------------------------
+

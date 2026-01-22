@@ -1,0 +1,923 @@
+
+316. __ZN6TodLib9DataArrayI11ReanimationE14DataArrayAllocEv  (Address: 0x18ab8)
+伪c代码:
+int __fastcall TodLib::DataArray<Reanimation>::DataArrayAlloc(int *a1)
+{
+  int v1; // r0
+  int v2; // r4
+  int v3; // r8
+  int v4; // r6
+  int v5; // r0
+  void *v6; // r0
+  int v7; // r5
+  int v8; // r2
+  int v9; // r3
+  int v10; // r12
+  int v11; // r2
+  int v12; // r3
+  int v13; // r12
+  int v14; // r1
+  int v15; // r2
+  int v16; // r3
+  int v18; // [sp+4h] [bp-9Ch]
+  int v20; // [sp+Ch] [bp-94h]
+
+  v18 = a1[3];
+  v20 = a1[1];
+  if ( v18 == v20 )
+  {
+    v1 = v20 + 1;
+    a1[1] = v20 + 1;
+    v2 = *a1;
+  }
+  else
+  {
+    v20 = a1[3];
+    v2 = *a1;
+    v1 = *(_DWORD *)(*a1 + 8 * v18 + 4);
+  }
+  v3 = 0;
+  a1[3] = v1;
+  v4 = v2 + 8 * v20;
+  *(_DWORD *)(v4 + 4) = v20 | (a1[5] << 16);
+  v5 = a1[5] + 1;
+  if ( a1[5] == 0xFFFF )
+    v5 = 1;
+  a1[5] = v5;
+  ++a1[4];
+  v6 = malloc(0xA4u);
+  *(_DWORD *)(v2 + 8 * v20) = v6;
+  memset(v6, 0, 0xA4u);
+  v7 = *(_DWORD *)(v2 + 8 * v20);
+  if ( v7 )
+  {
+    *(_DWORD *)v7 = -1;
+    *(_DWORD *)(v7 + 4) = 0;
+    *(_DWORD *)(v7 + 8) = 1094713344;
+    *(_DWORD *)(v7 + 12) = 0;
+    *(_DWORD *)(v7 + 16) = 2;
+    *(_BYTE *)(v7 + 20) = 0;
+    *(_DWORD *)(v7 + 24) = 0;
+    *(_DWORD *)(v7 + 28) = 0;
+    *(_DWORD *)(v7 + 32) = -1;
+    Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)(v7 + 36));
+    v8 = unk_53D4C4;
+    v9 = unk_53D4C8;
+    v10 = dword_53D4CC;
+    *(_DWORD *)(v7 + 72) = Sexy::Color::White;
+    *(_DWORD *)(v7 + 76) = v8;
+    *(_DWORD *)(v7 + 80) = v9;
+    *(_DWORD *)(v7 + 84) = v10;
+    *(_DWORD *)(v7 + 88) = 0;
+    *(_DWORD *)(v7 + 92) = 0;
+    *(_DWORD *)(v7 + 96) = 0;
+    *(_BYTE *)(v7 + 100) = 0;
+    *(_DWORD *)(v7 + 104) = 0;
+    v11 = unk_53D4C4;
+    v12 = unk_53D4C8;
+    v13 = dword_53D4CC;
+    *(_DWORD *)(v7 + 108) = Sexy::Color::White;
+    *(_DWORD *)(v7 + 112) = v11;
+    *(_DWORD *)(v7 + 116) = v12;
+    *(_DWORD *)(v7 + 120) = v13;
+    *(_BYTE *)(v7 + 124) = 0;
+    v14 = Sexy::Color::White;
+    v15 = unk_53D4C4;
+    v16 = unk_53D4C8;
+    *(_DWORD *)(v7 + 140) = dword_53D4CC;
+    *(_DWORD *)(v7 + 128) = v14;
+    *(_DWORD *)(v7 + 132) = v15;
+    *(_DWORD *)(v7 + 136) = v16;
+    *(_BYTE *)(v7 + 144) = 0;
+    *(_DWORD *)(v7 + 148) = -1082130432;
+    *(_DWORD *)(v7 + 152) = -1;
+    Sexy::SexyMatrix3::LoadIdentity((Sexy::SexyMatrix3 *)(v7 + 36));
+    v3 = *(_DWORD *)(v2 + 8 * v20);
+  }
+  *(_DWORD *)(v3 + 160) = v4;
+  return *(_DWORD *)(v2 + 8 * v20);
+}
+
+
+6576. __ZN4Sexy16BaseRenderDeviceINS_18iPhoneOSGL11VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoENS_24iPhoneOSRenderDeviceES11EE4BltFEPNS_5ImageEffRKNS_5TRectIiEESB_RKNS_5ColorEi  (Address: 0x29ac5c)
+伪c代码:
+int __fastcall Sexy::BaseRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES11>::BltF(
+        int a1,
+        int a2,
+        float a3,
+        float a4,
+        int a5,
+        __int32 *a6,
+        int a7,
+        int a8)
+{
+  int32x2_t v8; // d0
+  int32x2_t v9; // d1
+  int32x2_t v10; // d2
+  int32x2_t v11; // d3
+  int32x2_t v12; // d4
+  int32x2_t v13; // d5
+  float32x2_t v14; // d6
+  float32x2_t v15; // d8
+  float32x2_t v16; // d9
+  int result; // r0
+  float32x2_t v20; // d0
+  float32x2_t v21; // d4
+  bool v22; // nf
+  float32x2_t v23; // d3
+  float v24; // s14
+  float32x2_t v25; // d5
+  float32x2_t v26; // d0
+  float32x2_t v27; // d1
+  float32x2_t v28; // d0
+  float v29; // s4
+  float32x2_t v30; // d3
+  float32x2_t v31; // d0
+  _BYTE v32[8]; // [sp+20h] [bp-50h] BYREF
+  float32_t v33; // [sp+28h] [bp-48h]
+  unsigned __int32 v34; // [sp+34h] [bp-3Ch]
+
+  v15.f32[0] = a3;
+  result = a5;
+  v16.f32[0] = a4;
+  v8.i32[0] = *a6;
+  v20 = vcvt_f32_s32(v8);
+  v10.i32[0] = a6[2];
+  v12.i32[0] = *(_DWORD *)(a5 + 8);
+  v21 = vcvt_f32_s32(v12);
+  v9.i32[0] = a6[1];
+  v22 = v20.f32[0] < a3;
+  v14.i32[0] = v20.i32[0];
+  v11.i32[0] = a6[3];
+  v13.i32[0] = *(_DWORD *)(a5 + 12);
+  v23 = vcvt_f32_s32(v11);
+  LODWORD(v24) = vadd_f32(v21, v15).u32[0];
+  v25 = vcvt_f32_s32(v13);
+  v26 = vadd_f32(v20, vcvt_f32_s32(v10));
+  v27 = vcvt_f32_s32(v9);
+  if ( v22 )
+    v14.f32[0] = a3;
+  if ( v24 < v26.f32[0] )
+    v26.f32[0] = v24;
+  v28 = vsub_f32(v26, v14);
+  if ( v28.f32[0] < 0.0 )
+    goto LABEL_6;
+  LODWORD(v29) = vadd_f32(v25, v16).u32[0];
+  v30 = vadd_f32(v27, v23);
+  if ( v27.f32[0] < a4 )
+    v27.f32[0] = a4;
+  if ( v29 < v30.f32[0] )
+    v30.f32[0] = v29;
+  if ( vsub_f32(v30, v27).f32[0] < 0.0 )
+LABEL_6:
+    v28.i32[0] = 0;
+  if ( v28.f32[0] == v21.f32[0] )
+    return Sexy::BaseRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES11>::BltNoClipF(
+             a1,
+             a2,
+             LODWORD(a3),
+             LODWORD(a4),
+             a5,
+             a7,
+             a8,
+             0);
+  if ( v28.f32[0] != 0.0 )
+  {
+    Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)v32);
+    v28.f32[0] = v33;
+    v31 = vadd_f32(v28, v15);
+    v33 = v31.f32[0];
+    v31.i32[0] = v34;
+    v34 = vadd_f32(v31, v16).u32[0];
+    return Sexy::BaseRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES11>::BltTransformed(
+             a1,
+             a2,
+             (int)a6,
+             a7,
+             a8,
+             a5,
+             (int)v32,
+             0,
+             0.0,
+             0.0,
+             0);
+  }
+  return result;
+}
+
+
+6577. __ZN4Sexy16BaseRenderDeviceINS_18iPhoneOSGL11VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoENS_24iPhoneOSRenderDeviceES11EE10BltRotatedEPNS_5ImageEffRKNS_5TRectIiEESB_RKNS_5ColorEidff  (Address: 0x29adf4)
+伪c代码:
+int __fastcall Sexy::BaseRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES11>::BltRotated(
+        int a1,
+        int a2,
+        int a3,
+        int a4,
+        int a5,
+        int a6,
+        int a7,
+        int a8,
+        double a9,
+        float32_t a10,
+        float32_t a11)
+{
+  float32x2_t v11; // d0
+  float32x2_t v12; // d1
+  float32x2_t v13; // d2
+  float32x2_t v14; // d3
+  int v15; // s25
+  int v16; // s26
+  int v17; // s29
+  int v18; // s30
+  float v20; // r6
+  float32x2_t v21; // d0
+  float v22; // r8
+  float v23; // r6
+  float32x2_t v30; // d2
+  float32x2_t v32; // d0
+  float32x2_t v33; // d0
+  float v38[2]; // [sp+28h] [bp-D0h] BYREF
+  float32_t v39; // [sp+30h] [bp-C8h]
+  float v40; // [sp+34h] [bp-C4h]
+  unsigned __int32 v41; // [sp+3Ch] [bp-BCh]
+  float v42; // [sp+40h] [bp-B8h]
+  float v43; // [sp+50h] [bp-A8h] BYREF
+  int v44; // [sp+54h] [bp-A4h]
+  int v45; // [sp+58h] [bp-A0h]
+  float v46; // [sp+5Ch] [bp-9Ch]
+  int v47; // [sp+60h] [bp-98h]
+  int v48; // [sp+64h] [bp-94h]
+  float v49; // [sp+68h] [bp-90h]
+  int v50; // [sp+6Ch] [bp-8Ch]
+  int v51; // [sp+70h] [bp-88h]
+  float v52; // [sp+78h] [bp-80h] BYREF
+  float v53; // [sp+7Ch] [bp-7Ch]
+  float v54; // [sp+80h] [bp-78h]
+  unsigned int v55; // [sp+84h] [bp-74h]
+  float32_t v56; // [sp+88h] [bp-70h]
+  float v57; // [sp+8Ch] [bp-6Ch]
+  float v58; // [sp+90h] [bp-68h]
+  float v59; // [sp+94h] [bp-64h]
+  float v60; // [sp+98h] [bp-60h]
+
+  Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)v38);
+  v12.f32[0] = a10;
+  v11.f32[0] = a9;
+  v20 = v11.f32[0];
+  v11.f32[0] = v39;
+  v21 = vsub_f32(v11, v12);
+  v13.f32[0] = a11;
+  v39 = v21.f32[0];
+  v21.i32[0] = v41;
+  v41 = vsub_f32(v21, v13).u32[0];
+  v22 = cosf(v20);
+  v23 = sinf(v20);
+  Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)&v52);
+  v52 = v22;
+  v53 = v23;
+  v54 = 0.0;
+  v55 = LODWORD(v23) ^ 0x80000000;
+  v56 = v22;
+  v57 = 0.0;
+  v58 = 0.0;
+  v59 = 0.0;
+  v60 = 1.0;
+  Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)&v43);
+  __asm { VMRS            R0, FPSCR }
+  _R0 = _R0 & 0xFFC8FFFF | 0x30000;
+  __asm { VMSR            FPSCR, R0 }
+  v30.f32[1] = v56;
+  v43 = (float)((float)(v38[0] * v52) + (float)(v40 * v53)) + (float)(v42 * v54);
+  v44 = v15;
+  v45 = v16;
+  v21.f32[1] = v59;
+  v46 = (float)((float)(v38[0] * *(float *)&v55) + (float)(v40 * v56)) + (float)(v42 * v57);
+  v47 = v17;
+  v48 = v18;
+  v49 = (float)((float)(v38[0] * v58) + (float)(v40 * v59)) + (float)(v42 * v60);
+  v50 = v15;
+  v51 = v16;
+  __asm { VMRS            R0, FPSCR }
+  _R0 &= 0xFFC8FFFF;
+  __asm { VMSR            FPSCR, R0 }
+  Sexy::SexyTransform2D::operator=(v38, &v43);
+  v21.i32[0] = a3;
+  v12.f32[0] = a10;
+  v32 = vadd_f32(v21, v12);
+  v12.f32[0] = v39;
+  v30.f32[0] = a11;
+  v33 = vadd_f32(v12, v32);
+  v14.i32[0] = a4;
+  v39 = v33.f32[0];
+  v33.i32[0] = v41;
+  v41 = vadd_f32(v33, vadd_f32(v14, v30)).u32[0];
+  return Sexy::BaseRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES11>::BltTransformed(
+           a1,
+           a2,
+           a6,
+           a7,
+           a8,
+           a5,
+           (int)v38,
+           0,
+           0.0,
+           0.0,
+           0);
+}
+
+
+6580. __ZN4Sexy16BaseRenderDeviceINS_18iPhoneOSGL11VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoENS_24iPhoneOSRenderDeviceES11EE9BltMirrorEPNS_5ImageEiiRKNS_5TRectIiEERKNS_5ColorEi  (Address: 0x29b14c)
+伪c代码:
+int __fastcall Sexy::BaseRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES11>::BltMirror(
+        int a1,
+        int a2,
+        __int32 a3,
+        __int32 a4,
+        int a5,
+        int a6,
+        int a7)
+{
+  int32x2_t v7; // d0
+  int32x2_t v8; // d1
+  float32x2_t v9; // d2
+  float32x2_t v10; // d3
+  float32x2_t v11; // d4
+  int32x2_t v12; // d5
+  float32x2_t v13; // d6
+  float32x2_t v18; // d2
+  float32_t v20; // [sp+20h] [bp-38h] BYREF
+  unsigned __int32 v21; // [sp+24h] [bp-34h]
+  unsigned __int32 v22; // [sp+28h] [bp-30h]
+  unsigned __int32 v23; // [sp+34h] [bp-24h]
+
+  Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)&v20);
+  v7.i32[0] = a4;
+  v9.f32[0] = v20;
+  v8.i32[0] = a3;
+  v18 = vneg_f32(v9);
+  v10.i32[0] = v22;
+  v12.i32[0] = *(_DWORD *)(a5 + 8);
+  v11.i32[0] = v23;
+  v13.i32[0] = 0;
+  v20 = v18.f32[0];
+  v18.i32[0] = v21;
+  v21 = vneg_f32(v18).u32[0];
+  v22 = vsub_f32(vcvt_f32_s32(v8), vsub_f32(v10, vcvt_f32_s32(v12))).u32[0];
+  v23 = vadd_f32(vadd_f32(v11, v13), vcvt_f32_s32(v7)).u32[0];
+  return Sexy::BaseRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES11>::BltTransformed(
+           a1,
+           a2,
+           0,
+           a6,
+           a7,
+           a5,
+           (int)&v20,
+           0,
+           0.0,
+           0.0,
+           0);
+}
+
+
+6581. __ZN4Sexy16BaseRenderDeviceINS_18iPhoneOSGL11VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoENS_24iPhoneOSRenderDeviceES11EE12BltStretchedEPNS_5ImageERKNS_5TRectIiEESB_SB_RKNS_5ColorEibb  (Address: 0x29b218)
+伪c代码:
+int __fastcall Sexy::BaseRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES11>::BltStretched(
+        int a1,
+        int a2,
+        __int32 *a3,
+        int a4,
+        int a5,
+        int a6,
+        int a7,
+        int a8,
+        int a9)
+{
+  float32x2_t v9; // d4
+  int32x2_t v10; // d5
+  int32x2_t v11; // d8
+  int32x2_t v12; // d9
+  int32x2_t v13; // d10
+  int32x2_t v14; // d11
+  float32x2_t v19; // d2
+  float32x2_t v20; // d3
+  float32x2_t v21; // d0
+  float32x2_t v22; // d1
+  float32x2_t v23; // d3
+  float32x2_t v24; // d3
+  float32x2_t v25; // d3
+  float32x2_t v26; // d3
+  float32x2_t v27; // d3
+  float32x2_t v28; // d3
+  float32_t v30; // [sp+20h] [bp-58h] BYREF
+  float32_t v31; // [sp+24h] [bp-54h]
+  float32_t v32; // [sp+28h] [bp-50h]
+  float32_t v33; // [sp+2Ch] [bp-4Ch]
+  float32_t v34; // [sp+30h] [bp-48h]
+  float32_t v35; // [sp+34h] [bp-44h]
+
+  v11.i32[0] = a3[2];
+  v12.i32[0] = a3[3];
+  v13.i32[0] = *(_DWORD *)(a4 + 8);
+  v14.i32[0] = *(_DWORD *)(a4 + 12);
+  Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)&v30);
+  v21 = vcvt_f32_s32(v14);
+  v22 = vcvt_f32_s32(v12);
+  v19 = vcvt_f32_s32(v13);
+  v20 = vcvt_f32_s32(v11);
+  v21.f32[0] = v22.f32[0] / v21.f32[0];
+  v22.f32[0] = v20.f32[0] / v19.f32[0];
+  if ( a9 )
+  {
+    v10.i32[0] = *(_DWORD *)(a4 + 8);
+    v20.f32[0] = v32;
+    v9.f32[0] = v35;
+    v23 = vsub_f32(v20, vcvt_f32_s32(v10));
+    v30 = -(float)(v22.f32[0] * v30);
+    v19.f32[0] = -(float)(v22.f32[0] * v31);
+    v22.f32[0] = -(float)(v22.f32[0] * v23.f32[0]);
+    v23.i32[0] = 0;
+    v24 = vmul_f32(vadd_f32(v9, v23), v21);
+    v31 = v19.f32[0];
+    v32 = v22.f32[0];
+    v19.f32[0] = v33;
+    v19 = vmul_f32(v19, v21);
+    v33 = v19.f32[0];
+    v19.f32[0] = v34;
+    v21 = vmul_f32(v19, v21);
+    v34 = v21.f32[0];
+  }
+  else
+  {
+    v20.f32[0] = v30;
+    v25 = vmul_f32(v20, v22);
+    v30 = v25.f32[0];
+    v25.f32[0] = v31;
+    v26 = vmul_f32(v25, v22);
+    v31 = v26.f32[0];
+    v26.f32[0] = v32;
+    v22 = vmul_f32(v26, v22);
+    v32 = v22.f32[0];
+    v26.f32[0] = v33;
+    v27 = vmul_f32(v26, v21);
+    v33 = v27.f32[0];
+    v27.f32[0] = v34;
+    v28 = vmul_f32(v27, v21);
+    v34 = v28.f32[0];
+    v28.f32[0] = v35;
+    v24 = vmul_f32(v28, v21);
+  }
+  v35 = v24.f32[0];
+  v21.i32[0] = *a3;
+  v19.i32[0] = a3[1];
+  LODWORD(v32) = vadd_f32(v22, vcvt_f32_s32((int32x2_t)v21)).u32[0];
+  LODWORD(v35) = vadd_f32(v24, vcvt_f32_s32((int32x2_t)v19)).u32[0];
+  return Sexy::BaseRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES11>::BltTransformed(
+           a1,
+           a2,
+           a5,
+           a6,
+           a7,
+           a4,
+           (int)&v30,
+           0,
+           0.0,
+           0.0,
+           0);
+}
+
+
+7729. __ZN4Sexy15SexyTransform2DC1Ev  (Address: 0x30efc8)
+伪c代码:
+_DWORD *__fastcall Sexy::SexyTransform2D::SexyTransform2D(_DWORD *this)
+{
+  this[8] = 1065353216;
+  this[1] = 0;
+  this[2] = 0;
+  this[3] = 0;
+  this[4] = 1065353216;
+  this[5] = 0;
+  this[6] = 0;
+  this[7] = 0;
+  *this = 1065353216;
+  return this;
+}
+
+
+7730. __ZN4Sexy15SexyTransform2DC1ERKNS_11SexyMatrix3E  (Address: 0x30eff8)
+伪c代码:
+_DWORD *__fastcall Sexy::SexyTransform2D::SexyTransform2D(_DWORD *this, const Sexy::SexyMatrix3 *a2)
+{
+  int v2; // r2
+  int v3; // r3
+  int v4; // r12
+  int v5; // lr
+  int v6; // r4
+  int v7; // r2
+  int v8; // r3
+
+  v2 = *(_DWORD *)a2;
+  v3 = *((_DWORD *)a2 + 1);
+  v4 = *((_DWORD *)a2 + 2);
+  v5 = *((_DWORD *)a2 + 3);
+  v6 = *((_DWORD *)a2 + 4);
+  this[5] = *((_DWORD *)a2 + 5);
+  this[4] = v6;
+  *this = v2;
+  this[1] = v3;
+  this[2] = v4;
+  this[3] = v5;
+  v7 = *((_DWORD *)a2 + 6);
+  v8 = *((_DWORD *)a2 + 7);
+  this[8] = *((_DWORD *)a2 + 8);
+  this[7] = v8;
+  this[6] = v7;
+  return this;
+}
+
+
+10086. __ZN4Sexy16BaseRenderDeviceINS_18iPhoneOSGL20VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoENS_24iPhoneOSRenderDeviceES20EE4BltFEPNS_5ImageEffRKNS_5TRectIiEESB_RKNS_5ColorEi  (Address: 0x3f449c)
+伪c代码:
+int __fastcall Sexy::BaseRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES20>::BltF(
+        int a1,
+        int a2,
+        float a3,
+        float a4,
+        int a5,
+        __int32 *a6,
+        int a7,
+        int a8)
+{
+  int32x2_t v8; // d0
+  int32x2_t v9; // d1
+  int32x2_t v10; // d2
+  int32x2_t v11; // d3
+  int32x2_t v12; // d4
+  int32x2_t v13; // d5
+  float32x2_t v14; // d6
+  float32x2_t v15; // d8
+  float32x2_t v16; // d9
+  int result; // r0
+  float32x2_t v20; // d0
+  float32x2_t v21; // d4
+  bool v22; // nf
+  float32x2_t v23; // d3
+  float v24; // s14
+  float32x2_t v25; // d5
+  float32x2_t v26; // d0
+  float32x2_t v27; // d1
+  float32x2_t v28; // d0
+  float v29; // s4
+  float32x2_t v30; // d3
+  float32x2_t v31; // d0
+  _DWORD v32[2]; // [sp+20h] [bp-50h] BYREF
+  float32_t v33; // [sp+28h] [bp-48h]
+  unsigned __int32 v34; // [sp+34h] [bp-3Ch]
+
+  v15.f32[0] = a3;
+  result = a5;
+  v16.f32[0] = a4;
+  v8.i32[0] = *a6;
+  v20 = vcvt_f32_s32(v8);
+  v10.i32[0] = a6[2];
+  v12.i32[0] = *(_DWORD *)(a5 + 8);
+  v21 = vcvt_f32_s32(v12);
+  v9.i32[0] = a6[1];
+  v22 = v20.f32[0] < a3;
+  v14.i32[0] = v20.i32[0];
+  v11.i32[0] = a6[3];
+  v13.i32[0] = *(_DWORD *)(a5 + 12);
+  v23 = vcvt_f32_s32(v11);
+  LODWORD(v24) = vadd_f32(v21, v15).u32[0];
+  v25 = vcvt_f32_s32(v13);
+  v26 = vadd_f32(v20, vcvt_f32_s32(v10));
+  v27 = vcvt_f32_s32(v9);
+  if ( v22 )
+    v14.f32[0] = a3;
+  if ( v24 < v26.f32[0] )
+    v26.f32[0] = v24;
+  v28 = vsub_f32(v26, v14);
+  if ( v28.f32[0] < 0.0 )
+    goto LABEL_6;
+  LODWORD(v29) = vadd_f32(v25, v16).u32[0];
+  v30 = vadd_f32(v27, v23);
+  if ( v27.f32[0] < a4 )
+    v27.f32[0] = a4;
+  if ( v29 < v30.f32[0] )
+    v30.f32[0] = v29;
+  if ( vsub_f32(v30, v27).f32[0] < 0.0 )
+LABEL_6:
+    v28.i32[0] = 0;
+  if ( v28.f32[0] == v21.f32[0] )
+    return Sexy::BaseRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES20>::BltNoClipF(
+             a1,
+             a2,
+             LODWORD(a3),
+             LODWORD(a4),
+             a5,
+             a7,
+             a8,
+             0);
+  if ( v28.f32[0] != 0.0 )
+  {
+    Sexy::SexyTransform2D::SexyTransform2D(v32);
+    v28.f32[0] = v33;
+    v31 = vadd_f32(v28, v15);
+    v33 = v31.f32[0];
+    v31.i32[0] = v34;
+    v34 = vadd_f32(v31, v16).u32[0];
+    return Sexy::BaseRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES20>::BltTransformed(
+             a1,
+             a2,
+             (int)a6,
+             a7,
+             a8,
+             a5,
+             (int)v32,
+             0,
+             0.0,
+             0.0,
+             0);
+  }
+  return result;
+}
+
+
+10087. __ZN4Sexy16BaseRenderDeviceINS_18iPhoneOSGL20VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoENS_24iPhoneOSRenderDeviceES20EE10BltRotatedEPNS_5ImageEffRKNS_5TRectIiEESB_RKNS_5ColorEidff  (Address: 0x3f4634)
+伪c代码:
+int __fastcall Sexy::BaseRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES20>::BltRotated(
+        int a1,
+        int a2,
+        int a3,
+        int a4,
+        int a5,
+        int a6,
+        int a7,
+        int a8,
+        double a9,
+        float32_t a10,
+        float32_t a11)
+{
+  float32x2_t v11; // d0
+  float32x2_t v12; // d1
+  float32x2_t v13; // d2
+  float32x2_t v14; // d3
+  int v15; // s25
+  int v16; // s26
+  int v17; // s29
+  int v18; // s30
+  float v20; // r6
+  float32x2_t v21; // d0
+  float v22; // r8
+  float v23; // r6
+  float32x2_t v30; // d2
+  float32x2_t v32; // d0
+  float32x2_t v33; // d0
+  float v38[2]; // [sp+28h] [bp-D0h] BYREF
+  float32_t v39; // [sp+30h] [bp-C8h]
+  float v40; // [sp+34h] [bp-C4h]
+  unsigned __int32 v41; // [sp+3Ch] [bp-BCh]
+  float v42; // [sp+40h] [bp-B8h]
+  float v43; // [sp+50h] [bp-A8h] BYREF
+  int v44; // [sp+54h] [bp-A4h]
+  int v45; // [sp+58h] [bp-A0h]
+  float v46; // [sp+5Ch] [bp-9Ch]
+  int v47; // [sp+60h] [bp-98h]
+  int v48; // [sp+64h] [bp-94h]
+  float v49; // [sp+68h] [bp-90h]
+  int v50; // [sp+6Ch] [bp-8Ch]
+  int v51; // [sp+70h] [bp-88h]
+  float v52; // [sp+78h] [bp-80h] BYREF
+  float v53; // [sp+7Ch] [bp-7Ch]
+  float v54; // [sp+80h] [bp-78h]
+  unsigned int v55; // [sp+84h] [bp-74h]
+  float32_t v56; // [sp+88h] [bp-70h]
+  float v57; // [sp+8Ch] [bp-6Ch]
+  float v58; // [sp+90h] [bp-68h]
+  float v59; // [sp+94h] [bp-64h]
+  float v60; // [sp+98h] [bp-60h]
+
+  Sexy::SexyTransform2D::SexyTransform2D(v38);
+  v12.f32[0] = a10;
+  v11.f32[0] = a9;
+  v20 = v11.f32[0];
+  v11.f32[0] = v39;
+  v21 = vsub_f32(v11, v12);
+  v13.f32[0] = a11;
+  v39 = v21.f32[0];
+  v21.i32[0] = v41;
+  v41 = vsub_f32(v21, v13).u32[0];
+  v22 = cosf(v20);
+  v23 = sinf(v20);
+  Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)&v52);
+  v52 = v22;
+  v53 = v23;
+  v54 = 0.0;
+  v55 = LODWORD(v23) ^ 0x80000000;
+  v56 = v22;
+  v57 = 0.0;
+  v58 = 0.0;
+  v59 = 0.0;
+  v60 = 1.0;
+  Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)&v43);
+  __asm { VMRS            R0, FPSCR }
+  _R0 = _R0 & 0xFFC8FFFF | 0x30000;
+  __asm { VMSR            FPSCR, R0 }
+  v30.f32[1] = v56;
+  v43 = (float)((float)(v38[0] * v52) + (float)(v40 * v53)) + (float)(v42 * v54);
+  v44 = v15;
+  v45 = v16;
+  v21.f32[1] = v59;
+  v46 = (float)((float)(v38[0] * *(float *)&v55) + (float)(v40 * v56)) + (float)(v42 * v57);
+  v47 = v17;
+  v48 = v18;
+  v49 = (float)((float)(v38[0] * v58) + (float)(v40 * v59)) + (float)(v42 * v60);
+  v50 = v15;
+  v51 = v16;
+  __asm { VMRS            R0, FPSCR }
+  _R0 &= 0xFFC8FFFF;
+  __asm { VMSR            FPSCR, R0 }
+  Sexy::SexyTransform2D::operator=(v38, (int *)&v43);
+  v21.i32[0] = a3;
+  v12.f32[0] = a10;
+  v32 = vadd_f32(v21, v12);
+  v12.f32[0] = v39;
+  v30.f32[0] = a11;
+  v33 = vadd_f32(v12, v32);
+  v14.i32[0] = a4;
+  v39 = v33.f32[0];
+  v33.i32[0] = v41;
+  v41 = vadd_f32(v33, vadd_f32(v14, v30)).u32[0];
+  return Sexy::BaseRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES20>::BltTransformed(
+           a1,
+           a2,
+           a6,
+           a7,
+           a8,
+           a5,
+           (int)v38,
+           0,
+           0.0,
+           0.0,
+           0);
+}
+
+
+10090. __ZN4Sexy16BaseRenderDeviceINS_18iPhoneOSGL20VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoENS_24iPhoneOSRenderDeviceES20EE9BltMirrorEPNS_5ImageEiiRKNS_5TRectIiEERKNS_5ColorEi  (Address: 0x3f498c)
+伪c代码:
+int __fastcall Sexy::BaseRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES20>::BltMirror(
+        int a1,
+        int a2,
+        __int32 a3,
+        __int32 a4,
+        int a5,
+        int a6,
+        int a7)
+{
+  int32x2_t v7; // d0
+  int32x2_t v8; // d1
+  float32x2_t v9; // d2
+  float32x2_t v10; // d3
+  float32x2_t v11; // d4
+  int32x2_t v12; // d5
+  float32x2_t v13; // d6
+  float32x2_t v18; // d2
+  __int32 v20; // [sp+20h] [bp-38h] BYREF
+  unsigned __int32 v21; // [sp+24h] [bp-34h]
+  unsigned __int32 v22; // [sp+28h] [bp-30h]
+  unsigned __int32 v23; // [sp+34h] [bp-24h]
+
+  Sexy::SexyTransform2D::SexyTransform2D(&v20);
+  v7.i32[0] = a4;
+  v9.i32[0] = v20;
+  v8.i32[0] = a3;
+  v18 = vneg_f32(v9);
+  v10.i32[0] = v22;
+  v12.i32[0] = *(_DWORD *)(a5 + 8);
+  v11.i32[0] = v23;
+  v13.i32[0] = 0;
+  v20 = v18.i32[0];
+  v18.i32[0] = v21;
+  v21 = vneg_f32(v18).u32[0];
+  v22 = vsub_f32(vcvt_f32_s32(v8), vsub_f32(v10, vcvt_f32_s32(v12))).u32[0];
+  v23 = vadd_f32(vadd_f32(v11, v13), vcvt_f32_s32(v7)).u32[0];
+  return Sexy::BaseRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES20>::BltTransformed(
+           a1,
+           a2,
+           0,
+           a6,
+           a7,
+           a5,
+           (int)&v20,
+           0,
+           0.0,
+           0.0,
+           0);
+}
+
+
+10091. __ZN4Sexy16BaseRenderDeviceINS_18iPhoneOSGL20VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoENS_24iPhoneOSRenderDeviceES20EE12BltStretchedEPNS_5ImageERKNS_5TRectIiEESB_SB_RKNS_5ColorEibb  (Address: 0x3f4a58)
+伪c代码:
+int __fastcall Sexy::BaseRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES20>::BltStretched(
+        int a1,
+        int a2,
+        __int32 *a3,
+        int a4,
+        int a5,
+        int a6,
+        int a7,
+        int a8,
+        int a9)
+{
+  float32x2_t v9; // d4
+  int32x2_t v10; // d5
+  int32x2_t v11; // d8
+  int32x2_t v12; // d9
+  int32x2_t v13; // d10
+  int32x2_t v14; // d11
+  float32x2_t v19; // d2
+  float32x2_t v20; // d3
+  float32x2_t v21; // d0
+  float32x2_t v22; // d1
+  float32x2_t v23; // d3
+  float32x2_t v24; // d3
+  float32x2_t v25; // d3
+  float32x2_t v26; // d3
+  float32x2_t v27; // d3
+  float32x2_t v28; // d3
+  float v30; // [sp+20h] [bp-58h] BYREF
+  float32_t v31; // [sp+24h] [bp-54h]
+  float32_t v32; // [sp+28h] [bp-50h]
+  float32_t v33; // [sp+2Ch] [bp-4Ch]
+  float32_t v34; // [sp+30h] [bp-48h]
+  float32_t v35; // [sp+34h] [bp-44h]
+
+  v11.i32[0] = a3[2];
+  v12.i32[0] = a3[3];
+  v13.i32[0] = *(_DWORD *)(a4 + 8);
+  v14.i32[0] = *(_DWORD *)(a4 + 12);
+  Sexy::SexyTransform2D::SexyTransform2D(&v30);
+  v21 = vcvt_f32_s32(v14);
+  v22 = vcvt_f32_s32(v12);
+  v19 = vcvt_f32_s32(v13);
+  v20 = vcvt_f32_s32(v11);
+  v21.f32[0] = v22.f32[0] / v21.f32[0];
+  v22.f32[0] = v20.f32[0] / v19.f32[0];
+  if ( a9 )
+  {
+    v10.i32[0] = *(_DWORD *)(a4 + 8);
+    v20.f32[0] = v32;
+    v9.f32[0] = v35;
+    v23 = vsub_f32(v20, vcvt_f32_s32(v10));
+    v30 = -(float)(v22.f32[0] * v30);
+    v19.f32[0] = -(float)(v22.f32[0] * v31);
+    v22.f32[0] = -(float)(v22.f32[0] * v23.f32[0]);
+    v23.i32[0] = 0;
+    v24 = vmul_f32(vadd_f32(v9, v23), v21);
+    v31 = v19.f32[0];
+    v32 = v22.f32[0];
+    v19.f32[0] = v33;
+    v19 = vmul_f32(v19, v21);
+    v33 = v19.f32[0];
+    v19.f32[0] = v34;
+    v21 = vmul_f32(v19, v21);
+    v34 = v21.f32[0];
+  }
+  else
+  {
+    v20.f32[0] = v30;
+    v25 = vmul_f32(v20, v22);
+    v30 = v25.f32[0];
+    v25.f32[0] = v31;
+    v26 = vmul_f32(v25, v22);
+    v31 = v26.f32[0];
+    v26.f32[0] = v32;
+    v22 = vmul_f32(v26, v22);
+    v32 = v22.f32[0];
+    v26.f32[0] = v33;
+    v27 = vmul_f32(v26, v21);
+    v33 = v27.f32[0];
+    v27.f32[0] = v34;
+    v28 = vmul_f32(v27, v21);
+    v34 = v28.f32[0];
+    v28.f32[0] = v35;
+    v24 = vmul_f32(v28, v21);
+  }
+  v35 = v24.f32[0];
+  v21.i32[0] = *a3;
+  v19.i32[0] = a3[1];
+  LODWORD(v32) = vadd_f32(v22, vcvt_f32_s32((int32x2_t)v21)).u32[0];
+  LODWORD(v35) = vadd_f32(v24, vcvt_f32_s32((int32x2_t)v19)).u32[0];
+  return Sexy::BaseRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES20>::BltTransformed(
+           a1,
+           a2,
+           a5,
+           a6,
+           a7,
+           a4,
+           (int)&v30,
+           0,
+           0.0,
+           0.0,
+           0);
+}
+

@@ -1,0 +1,17 @@
+
+8826. __GLOBAL__I__ZN4Sexy9PerfTimer11GetCPUSpeedEv  (Address: 0x35ed44)
+伪c代码:
+int `global constructor keyed to'Sexy::PerfTimer::GetCPUSpeed()
+{
+  dword_61E0A8 = 0;
+  dword_61E0B4 = 0;
+  dword_61E0A4 = 0;
+  dword_61E0AC = (int)&dword_61E0A4;
+  dword_61E0B0 = (int)&dword_61E0A4;
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_0_84, 0, (void *)&_mh_execute_header);
+  gPerfRecordVector = 0;
+  dword_596684 = 0;
+  dword_596688 = 0;
+  return __cxa_atexit((void (__fastcall *)(void *))__tcf_1_83, 0, (void *)&_mh_execute_header);
+}
+

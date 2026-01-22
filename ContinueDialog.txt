@@ -1,0 +1,316 @@
+
+1778. __ZN14ContinueDialogC2EP7LawnApp  (Address: 0xc0834)
+伪c代码:
+void __fastcall ContinueDialog::ContinueDialog(ContinueDialog *this, LawnApp *a2)
+{
+  _BYTE *v2; // r0
+  _BYTE v5[8]; // [sp+20h] [bp-110h] BYREF
+  _BYTE v6[8]; // [sp+28h] [bp-108h] BYREF
+  _BYTE v7[8]; // [sp+30h] [bp-100h] BYREF
+  _BYTE v8[8]; // [sp+38h] [bp-F8h] BYREF
+  _BYTE v9[8]; // [sp+40h] [bp-F0h] BYREF
+  _BYTE v10[8]; // [sp+48h] [bp-E8h] BYREF
+  _BYTE v11[8]; // [sp+50h] [bp-E0h] BYREF
+  _BYTE v12[8]; // [sp+58h] [bp-D8h] BYREF
+  _BYTE v13[8]; // [sp+60h] [bp-D0h] BYREF
+  _BYTE v14[8]; // [sp+68h] [bp-C8h] BYREF
+  _BYTE v15[8]; // [sp+70h] [bp-C0h] BYREF
+  _BYTE v16[8]; // [sp+78h] [bp-B8h] BYREF
+  _BYTE v17[8]; // [sp+80h] [bp-B0h] BYREF
+  _BYTE v18[8]; // [sp+88h] [bp-A8h] BYREF
+  _BYTE v19[8]; // [sp+90h] [bp-A0h] BYREF
+  _BYTE v20[4]; // [sp+98h] [bp-98h] BYREF
+  LawnDialog *v21; // [sp+9Ch] [bp-94h]
+
+  v21 = this;
+  std::allocator<wchar_t>::allocator(v6);
+  std::wstring::basic_string(v5, &unk_4DB794, v6);
+  std::allocator<wchar_t>::allocator(v8);
+  std::wstring::basic_string(v7, &unk_4DB3E8, v8);
+  std::allocator<wchar_t>::allocator(v10);
+  std::wstring::basic_string(v9, &unk_4DB7F0, v10);
+  LawnDialog::LawnDialog(v21, a2, 0, 37, 1, v5, v7, v9, 3);
+  std::wstring::~wstring(v9);
+  std::allocator<wchar_t>::~allocator(v10);
+  std::wstring::~wstring(v7);
+  std::allocator<wchar_t>::~allocator(v8);
+  std::wstring::~wstring(v5);
+  std::allocator<wchar_t>::~allocator(v6);
+  *(_DWORD *)this = off_53EBD8;
+  *((_DWORD *)this + 38) = &off_53ED78;
+  if ( LawnApp::IsAdventureMode(a2) || LawnApp::IsQuickPlayMode(a2) )
+  {
+    TodStringTranslate((int)v11, unk_4DB84C);
+    std::wstring::operator=((char *)this + 188, v11);
+    std::wstring::~wstring(v11);
+    std::allocator<wchar_t>::allocator(v13);
+    std::wstring::basic_string(v12, &unk_4DB8B8, v13);
+    *((_DWORD *)this + 78) = MakeButton(0, (char *)this + 152, v12);
+    std::wstring::~wstring(v12);
+    std::allocator<wchar_t>::~allocator(v13);
+    std::allocator<wchar_t>::allocator(v15);
+    std::wstring::basic_string(v14, &unk_4DB694, v15);
+    *((_DWORD *)this + 79) = MakeButton(1, (char *)this + 152, v14);
+    std::wstring::~wstring(v14);
+    v2 = v15;
+  }
+  else
+  {
+    TodStringTranslate((int)v16, unk_4DB900);
+    std::wstring::operator=((char *)this + 188, v16);
+    std::wstring::~wstring(v16);
+    std::allocator<wchar_t>::allocator(v18);
+    std::wstring::basic_string(v17, &unk_4DB8B8, v18);
+    *((_DWORD *)this + 78) = MakeButton(0, (char *)this + 152, v17);
+    std::wstring::~wstring(v17);
+    std::allocator<wchar_t>::~allocator(v18);
+    std::allocator<wchar_t>::allocator(v20);
+    std::wstring::basic_string(v19, &unk_4DB74C, v20);
+    *((_DWORD *)this + 79) = MakeButton(1, (char *)this + 152, v19);
+    std::wstring::~wstring(v19);
+    v2 = v20;
+  }
+  std::allocator<wchar_t>::~allocator(v2);
+  *((_BYTE *)this + 308) = 1;
+  LawnDialog::CalcSize(v21, Sexy::ContinueDialog_Size, dword_59254C, 0);
+}
+
+
+1808. __ZN14ContinueDialog18RemovedFromManagerEPN4Sexy13WidgetManagerE  (Address: 0xc169c)
+伪c代码:
+int __fastcall ContinueDialog::RemovedFromManager(ContinueDialog *this, Sexy::WidgetManager *a2)
+{
+  LawnDialog::RemovedFromManager(this, a2);
+  (*(void (__fastcall **)(ContinueDialog *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 78));
+  return (*(int (__fastcall **)(ContinueDialog *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 79));
+}
+
+
+1810. __ZN14ContinueDialog14AddedToManagerEPN4Sexy13WidgetManagerE  (Address: 0xc1714)
+伪c代码:
+int __fastcall ContinueDialog::AddedToManager(ContinueDialog *this, Sexy::WidgetManager *a2)
+{
+  LawnDialog::AddedToManager(this, a2);
+  (*(void (__fastcall **)(ContinueDialog *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 78));
+  return (*(int (__fastcall **)(ContinueDialog *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 79));
+}
+
+
+1812. __ZN14ContinueDialog6ResizeEiiii  (Address: 0xc185c)
+伪c代码:
+int __fastcall ContinueDialog::Resize(ContinueDialog *this, int a2, int a3, int a4, int a5)
+{
+  _DWORD *v6; // r6
+  int v7; // r9
+  int v8; // r10
+  int v9; // r6
+  int v10; // r8
+
+  LawnDialog::Resize(this, a2, a3, a4, a5);
+  v6 = (_DWORD *)*((_DWORD *)this + 75);
+  v7 = v6[10];
+  v8 = v6[11];
+  v9 = v6[13];
+  v10 = *(_DWORD *)(Sexy::IMAGE_BUTTON_LEFT + 20)
+      + Sexy::ContinueDialog_ButtonMiddleMultiplier * *(_DWORD *)(Sexy::IMAGE_BUTTON_MIDDLE + 20)
+      + *(_DWORD *)(Sexy::IMAGE_BUTTON_RIGHT + 20);
+  (*(void (__fastcall **)(_DWORD, int, int, int, int))(**((_DWORD **)this + 78) + 184))(
+    *((_DWORD *)this + 78),
+    v7 - Sexy::ContinueDialog_ContinueButton_Offset_X,
+    v8 - v9 - Sexy::ContinueDialog_Button_Offset_Y,
+    v10,
+    v9);
+  (*(void (__fastcall **)(_DWORD, int, _DWORD, int, int))(**((_DWORD **)this + 79) + 184))(
+    *((_DWORD *)this + 79),
+    *(_DWORD *)(*((_DWORD *)this + 75) + 40)
+  - v10
+  + *(_DWORD *)(*((_DWORD *)this + 75) + 48)
+  + Sexy::ContinueDialog_NewGameButton_Offset_X,
+    *(_DWORD *)(*((_DWORD *)this + 78) + 44),
+    v10,
+    v9);
+  return (*(int (__fastcall **)(_DWORD, int, _DWORD, int, int))(**((_DWORD **)this + 75) + 184))(
+           *((_DWORD *)this + 75),
+           a4 / 2 - v10 / 2,
+           *(_DWORD *)(*((_DWORD *)this + 75) + 44),
+           v10,
+           v9);
+}
+
+
+1814. __ZN14ContinueDialog18GetPreferredHeightEi  (Address: 0xc19d0)
+伪c代码:
+int __fastcall ContinueDialog::GetPreferredHeight(ContinueDialog *this, int a2)
+{
+  return Sexy::ContinueDialog_PreferredHeight_Offset + Sexy::Dialog::GetPreferredHeight(this, a2);
+}
+
+
+1817. __ZN14ContinueDialogD0Ev  (Address: 0xc1cbc)
+伪c代码:
+void __fastcall ContinueDialog::~ContinueDialog(ContinueDialog *this)
+{
+  int v1; // r0
+  int v2; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_53EBD8;
+  *((_DWORD *)this + 38) = &off_53ED78;
+  v2 = *((_DWORD *)this + 78);
+  if ( v2 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v2 + 4))(v2);
+  v1 = *((_DWORD *)this + 79);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  LawnDialog::~LawnDialog(this);
+  operator delete(this);
+}
+
+
+1818. __ZN14ContinueDialogD1Ev  (Address: 0xc1e24)
+伪c代码:
+void __fastcall ContinueDialog::~ContinueDialog(ContinueDialog *this)
+{
+  int v1; // r0
+  int v2; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_53EBD8;
+  *((_DWORD *)this + 38) = &off_53ED78;
+  v2 = *((_DWORD *)this + 78);
+  if ( v2 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v2 + 4))(v2);
+  v1 = *((_DWORD *)this + 79);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  LawnDialog::~LawnDialog(this);
+}
+
+
+1819. __ZN14ContinueDialog13ButtonDepressEi  (Address: 0xc1f84)
+伪c代码:
+void __fastcall ContinueDialog::ButtonDepress(ContinueDialog *this, int a2)
+{
+  LawnApp *v2; // r0
+  int v3; // r4
+  int (__fastcall *v4)(int, int, int, _BYTE *, _BYTE *, _BYTE *, int); // r5
+  _DWORD *v5; // r4
+  int v6; // r5
+  int v7; // r4
+  int (__fastcall *v8)(int, int, int, _BYTE *, _BYTE *, _BYTE *, int); // r5
+  int v9; // r5
+  _BYTE v11[8]; // [sp+18h] [bp-108h] BYREF
+  _BYTE v12[8]; // [sp+20h] [bp-100h] BYREF
+  _BYTE v13[8]; // [sp+28h] [bp-F8h] BYREF
+  _BYTE v14[8]; // [sp+30h] [bp-F0h] BYREF
+  _BYTE v15[8]; // [sp+38h] [bp-E8h] BYREF
+  _BYTE v16[8]; // [sp+40h] [bp-E0h] BYREF
+  _BYTE v17[8]; // [sp+48h] [bp-D8h] BYREF
+  _BYTE v18[8]; // [sp+50h] [bp-D0h] BYREF
+  _BYTE v19[8]; // [sp+58h] [bp-C8h] BYREF
+  _BYTE v20[8]; // [sp+60h] [bp-C0h] BYREF
+  _BYTE v21[8]; // [sp+68h] [bp-B8h] BYREF
+  _BYTE v22[8]; // [sp+70h] [bp-B0h] BYREF
+  _BYTE v23[8]; // [sp+78h] [bp-A8h] BYREF
+  _BYTE v24[8]; // [sp+80h] [bp-A0h] BYREF
+  _BYTE v25[8]; // [sp+88h] [bp-98h] BYREF
+
+  if ( a2 == 1 )
+  {
+    if ( LawnApp::IsAdventureMode(*((LawnApp **)this + 71)) || LawnApp::IsQuickPlayMode(*((LawnApp **)this + 71)) )
+    {
+      v3 = *((_DWORD *)this + 71);
+      v4 = *(int (__fastcall **)(int, int, int, _BYTE *, _BYTE *, _BYTE *, int))(*(_DWORD *)v3 + 292);
+      std::allocator<wchar_t>::allocator(v13);
+      std::wstring::basic_string(v12, &unk_4DB5F8, v13);
+      std::allocator<wchar_t>::allocator(v15);
+      std::wstring::basic_string(v14, &unk_4DB654, v15);
+      std::allocator<wchar_t>::allocator(v17);
+      std::wstring::basic_string(v16, &unk_4DB3E8, v17);
+      v5 = (_DWORD *)v4(v3, 40, 1, v12, v14, v16, 2);
+      std::wstring::~wstring(v16);
+      std::allocator<wchar_t>::~allocator(v17);
+      std::wstring::~wstring(v14);
+      std::allocator<wchar_t>::~allocator(v15);
+      std::wstring::~wstring(v12);
+      std::allocator<wchar_t>::~allocator(v13);
+      v6 = v5[75];
+      TodStringTranslate((int)v18, unk_4DB694);
+      std::wstring::operator=(v6 + 156, v18);
+      std::wstring::~wstring(v18);
+    }
+    else
+    {
+      v7 = *((_DWORD *)this + 71);
+      v8 = *(int (__fastcall **)(int, int, int, _BYTE *, _BYTE *, _BYTE *, int))(*(_DWORD *)v7 + 292);
+      std::allocator<wchar_t>::allocator(v20);
+      std::wstring::basic_string(v19, &unk_4DB6D8, v20);
+      std::allocator<wchar_t>::allocator(v22);
+      std::wstring::basic_string(v21, &unk_4DB720, v22);
+      std::allocator<wchar_t>::allocator(v24);
+      std::wstring::basic_string(v23, &unk_4DB3E8, v24);
+      v5 = (_DWORD *)v8(v7, 40, 1, v19, v21, v23, 2);
+      std::wstring::~wstring(v23);
+      std::allocator<wchar_t>::~allocator(v24);
+      std::wstring::~wstring(v21);
+      std::allocator<wchar_t>::~allocator(v22);
+      std::wstring::~wstring(v19);
+      std::allocator<wchar_t>::~allocator(v20);
+      v9 = v5[75];
+      TodStringTranslate((int)v25, unk_4DB74C);
+      std::wstring::operator=(v9 + 156, v25);
+      std::wstring::~wstring(v25);
+    }
+    v5[62] = Sexy::ContinueDialog_SpaceAfterHeader;
+    (*(void (__fastcall **)(_DWORD *, int, int))(*v5 + 184))(
+      v5,
+      *(_DWORD *)(*((_DWORD *)this + 71) + 108) / 2 - Sexy::LawnDialog_GameRestartConfirm_Size / 2,
+      *(_DWORD *)(*((_DWORD *)this + 71) + 112) / 2 - dword_591F2C / 2);
+  }
+  else if ( a2 )
+  {
+    (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 71) + 316))(
+      *((_DWORD *)this + 71),
+      *((_DWORD *)this + 66));
+    LawnApp::UnloadInGameResources(*((LawnApp **)this + 71));
+    LawnApp::DoBackToMain(*((LawnApp **)this + 71), 0);
+  }
+  else
+  {
+    v2 = (LawnApp *)*((_DWORD *)this + 71);
+    if ( *(_DWORD *)(*((_DWORD *)v2 + 457) + 22356) != 1 )
+    {
+      GetSavedGameName(v11, *((_DWORD *)v2 + 472), *(_DWORD *)(*((_DWORD *)v2 + 484) + 44));
+      Sexy::SexyAppBase::EraseFile(*((Sexy::SexyAppBase **)this + 71), (const std::string *)v11);
+      std::string::~string((std::string *)v11);
+      v2 = (LawnApp *)*((_DWORD *)this + 71);
+    }
+    LawnApp::RestartLoopingSounds(v2);
+    (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 71) + 316))(
+      *((_DWORD *)this + 71),
+      *((_DWORD *)this + 66));
+  }
+}
+
+
+1820. __ZThn152_N14ContinueDialog13ButtonDepressEi  (Address: 0xc266c)
+伪c代码:
+void __fastcall `non-virtual thunk to'ContinueDialog::ButtonDepress(ContinueDialog *this, int a2)
+{
+  ContinueDialog::ButtonDepress((ContinueDialog *)((char *)this - 152), a2);
+}
+
+
+1823. __ZN14ContinueDialogC1EP7LawnApp  (Address: 0xc2bac)
+伪c代码:
+void __fastcall ContinueDialog::ContinueDialog(ContinueDialog *this, LawnApp *a2)
+{
+  ContinueDialog::ContinueDialog(this, a2);
+}
+
+
+1824. __GLOBAL__I__ZN14ContinueDialogC2EP7LawnApp  (Address: 0xc2bbc)
+伪c代码:
+int __fastcall `global constructor keyed to'ContinueDialog::ContinueDialog(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

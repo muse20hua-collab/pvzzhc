@@ -1,0 +1,9 @@
+
+6968. __ZN4Sexy10Graphics3D16ClearColorBufferERKNS_5ColorE  (Address: 0x2bf388)
+伪c代码:
+int __fastcall Sexy::Graphics3D::ClearColorBuffer(int a1, int a2)
+{
+  (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)(a1 + 4) + 16))(*(_DWORD *)(a1 + 4), a1 + 8);
+  return (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(a1 + 4) + 172))(*(_DWORD *)(a1 + 4), a2);
+}
+

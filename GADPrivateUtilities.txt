@@ -1,0 +1,44 @@
+5126. +[GADPrivateUtilities initialize]  (Address: 0x246014)
+伪c代码:
+void __cdecl +[GADPrivateUtilities initialize](id a1, SEL a2)
+{
+  CFHashCode (__cdecl *hash)(const void *); // r5
+  CFDictionaryKeyCallBacks v3; // [sp+0h] [bp-20h] BYREF
+
+  hash = kCFTypeDictionaryKeyCallBacks.hash;
+  v3.equal = kCFTypeDictionaryKeyCallBacks.equal;
+  v3.hash = hash;
+  v3.version = kCFTypeDictionaryKeyCallBacks.version;
+  memset(&v3.retain, 0, 12);
+  sPrivateObjects = (int)CFDictionaryCreateMutable(kCFAllocatorDefault, 0, &v3, &kCFTypeDictionaryValueCallBacks);
+}
+
+------------------------------
+
+5127. +[GADPrivateUtilities setPrivateObject:forKey:]  (Address: 0x246078)
+伪c代码:
+void __cdecl +[GADPrivateUtilities setPrivateObject:forKey:](id a1, SEL a2, id a3, id a4)
+{
+  CFDictionarySetValue((CFMutableDictionaryRef)sPrivateObjects, a4, a3);
+}
+
+------------------------------
+
+5128. +[GADPrivateUtilities privateObjectForKey:]  (Address: 0x246090)
+伪c代码:
+id __cdecl +[GADPrivateUtilities privateObjectForKey:](id a1, SEL a2, id a3)
+{
+  return (id)CFDictionaryGetValue((CFDictionaryRef)sPrivateObjects, a3);
+}
+
+------------------------------
+
+5129. +[GADPrivateUtilities removePrivateObjectForKey:]  (Address: 0x2460a8)
+伪c代码:
+void __cdecl +[GADPrivateUtilities removePrivateObjectForKey:](id a1, SEL a2, id a3)
+{
+  CFDictionaryRemoveValue((CFMutableDictionaryRef)sPrivateObjects, a3);
+}
+
+------------------------------
+

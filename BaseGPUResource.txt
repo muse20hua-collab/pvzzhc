@@ -1,0 +1,19 @@
+
+7178. __ZN4Sexy15BaseGPUResourceD1Ev  (Address: 0x2cfa98)
+伪c代码:
+void __fastcall Sexy::BaseGPUResource::~BaseGPUResource(Sexy::BaseGPUResource *this)
+{
+  *(_DWORD *)this = off_532D38;
+  std::string::~string((Sexy::BaseGPUResource *)((char *)this + 12));
+}
+
+
+7179. __ZN4Sexy15BaseGPUResourceD0Ev  (Address: 0x2cfabc)
+伪c代码:
+void __fastcall Sexy::BaseGPUResource::~BaseGPUResource(Sexy::BaseGPUResource *this)
+{
+  *(_DWORD *)this = off_532D38;
+  std::string::~string((Sexy::BaseGPUResource *)((char *)this + 12));
+  operator delete(this);
+}
+

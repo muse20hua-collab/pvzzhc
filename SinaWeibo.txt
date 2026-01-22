@@ -1,0 +1,876 @@
+4455. -[SinaWeibo isLoggedIn]  (Address: 0x22b704)
+伪c代码:
+char __cdecl -[SinaWeibo isLoggedIn](SinaWeibo *self, SEL a2)
+{
+  return self->userID && self->accessToken && self->expirationDate != 0;
+}
+
+------------------------------
+
+4456. -[SinaWeibo appRedirectURI]  (Address: 0x22b740)
+伪c代码:
+NSString *__cdecl -[SinaWeibo appRedirectURI](SinaWeibo *self, SEL a2)
+{
+  return self->appRedirectURI;
+}
+
+------------------------------
+
+4457. -[SinaWeibo appSecret]  (Address: 0x22b750)
+伪c代码:
+NSString *__cdecl -[SinaWeibo appSecret](SinaWeibo *self, SEL a2)
+{
+  return self->appSecret;
+}
+
+------------------------------
+
+4458. -[SinaWeibo appKey]  (Address: 0x22b760)
+伪c代码:
+NSString *__cdecl -[SinaWeibo appKey](SinaWeibo *self, SEL a2)
+{
+  return self->appKey;
+}
+
+------------------------------
+
+4459. -[SinaWeibo delegate]  (Address: 0x22b770)
+伪c代码:
+SinaWeiboDelegate *__cdecl -[SinaWeibo delegate](SinaWeibo *self, SEL a2)
+{
+  return self->delegate;
+}
+
+------------------------------
+
+4460. -[SinaWeibo setDelegate:]  (Address: 0x22b780)
+伪c代码:
+void __cdecl -[SinaWeibo setDelegate:](SinaWeibo *self, SEL a2, id a3)
+{
+  self->delegate = (SinaWeiboDelegate *)a3;
+}
+
+------------------------------
+
+4461. -[SinaWeibo ssoCallbackScheme]  (Address: 0x22b790)
+伪c代码:
+NSString *__cdecl -[SinaWeibo ssoCallbackScheme](SinaWeibo *self, SEL a2)
+{
+  return self->ssoCallbackScheme;
+}
+
+------------------------------
+
+4462. -[SinaWeibo refreshToken]  (Address: 0x22b7a0)
+伪c代码:
+NSString *__cdecl -[SinaWeibo refreshToken](SinaWeibo *self, SEL a2)
+{
+  return self->refreshToken;
+}
+
+------------------------------
+
+4463. -[SinaWeibo expirationDate]  (Address: 0x22b7b0)
+伪c代码:
+NSDate *__cdecl -[SinaWeibo expirationDate](SinaWeibo *self, SEL a2)
+{
+  return self->expirationDate;
+}
+
+------------------------------
+
+4464. -[SinaWeibo accessToken]  (Address: 0x22b7c0)
+伪c代码:
+NSString *__cdecl -[SinaWeibo accessToken](SinaWeibo *self, SEL a2)
+{
+  return self->accessToken;
+}
+
+------------------------------
+
+4465. -[SinaWeibo userID]  (Address: 0x22b7d0)
+伪c代码:
+NSString *__cdecl -[SinaWeibo userID](SinaWeibo *self, SEL a2)
+{
+  return self->userID;
+}
+
+------------------------------
+
+4466. -[SinaWeibo initWithAppKey:appSecret:appRedirectURI:andDelegate:]  (Address: 0x22b7e0)
+伪c代码:
+SinaWeibo *__cdecl -[SinaWeibo initWithAppKey:appSecret:appRedirectURI:andDelegate:](
+        SinaWeibo *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5,
+        id a6)
+{
+  return -[SinaWeibo initWithAppKey:appSecret:appRedirectURI:ssoCallbackScheme:andDelegate:](
+           self,
+           "initWithAppKey:appSecret:appRedirectURI:ssoCallbackScheme:andDelegate:",
+           a3,
+           a4,
+           a5,
+           0,
+           a6);
+}
+
+------------------------------
+
+4467. -[SinaWeibo requestAccessTokenWithAuthorizationCode:]  (Address: 0x22b810)
+伪c代码:
+void __cdecl -[SinaWeibo requestAccessTokenWithAuthorizationCode:](SinaWeibo *self, SEL a2, id a3)
+{
+  NSString *v5; // r10
+  NSString *v6; // r11
+  NSString *v7; // r0
+  NSDictionary *v8; // r4
+  SinaWeiboRequest *v9; // r0
+
+  v5 = -[SinaWeibo appKey](self, "appKey");
+  v6 = -[SinaWeibo appSecret](self, "appSecret");
+  v7 = -[SinaWeibo appRedirectURI](self, "appRedirectURI");
+  v8 = MEMORY[0x621390](
+         &OBJC_CLASS___NSDictionary,
+         "dictionaryWithObjectsAndKeys:",
+         v5,
+         CFSTR("client_id"),
+         v6,
+         CFSTR("client_secret"),
+         CFSTR("authorization_code"),
+         CFSTR("grant_type"),
+         v7,
+         CFSTR("redirect_uri"),
+         a3,
+         CFSTR("code"),
+         0);
+  -[SinaWeiboRequest disconnect](self->request, "disconnect");
+  MEMORY[0x6215EC](self->request, "release");
+  self->request = 0;
+  v9 = +[SinaWeiboRequest requestWithURL:httpMethod:params:delegate:](
+         &OBJC_CLASS___SinaWeiboRequest,
+         "requestWithURL:httpMethod:params:delegate:",
+         CFSTR("https://open.weibo.cn/2/oauth2/access_token"),
+         CFSTR("POST"),
+         v8,
+         self);
+  self->request = MEMORY[0x6215F0](v9, "retain");
+  -[SinaWeiboRequest connect](self->request, "connect");
+}
+
+------------------------------
+
+4468. -[SinaWeibo requestDidFinish:]  (Address: 0x22b97c)
+伪c代码:
+void __cdecl -[SinaWeibo requestDidFinish:](SinaWeibo *self, SEL a2, id a3)
+{
+  MEMORY[0x6215F4](self->requests, "removeObject:");
+  objc_msgSend(a3, "setSinaweibo:", 0);
+}
+
+------------------------------
+
+4469. -[SinaWeibo requestDidFailWithInvalidToken:]  (Address: 0x22b9bc)
+伪c代码:
+void __cdecl -[SinaWeibo requestDidFailWithInvalidToken:](SinaWeibo *self, SEL a2, id a3)
+{
+  if ( (unsigned __int8)MEMORY[0x6215FC](
+                          self->delegate,
+                          "respondsToSelector:",
+                          "sinaweibo:accessTokenInvalidOrExpired:") )
+    MEMORY[0x6215F8](self->delegate, "sinaweibo:accessTokenInvalidOrExpired:", self, a3);
+}
+
+------------------------------
+
+4470. -[SinaWeibo notifyTokenExpired:]  (Address: 0x22ba10)
+伪c代码:
+void __cdecl -[SinaWeibo notifyTokenExpired:](SinaWeibo *self, SEL a2, id a3)
+{
+  NSDictionary *v5; // r0
+  NSError *v6; // r6
+
+  v5 = MEMORY[0x621390](
+         &OBJC_CLASS___NSDictionary,
+         "dictionaryWithObjectsAndKeys:",
+         CFSTR("Token expired"),
+         NSLocalizedDescriptionKey,
+         0);
+  v6 = MEMORY[0x621600](
+         &OBJC_CLASS___NSError,
+         "errorWithDomain:code:userInfo:",
+         CFSTR("SinaWeiboSDKErrorDomain"),
+         21315,
+         v5);
+  if ( (unsigned __int8)MEMORY[0x6215FC](
+                          self->delegate,
+                          "respondsToSelector:",
+                          "sinaweibo:accessTokenInvalidOrExpired:") )
+    MEMORY[0x6215F8](self->delegate, "sinaweibo:accessTokenInvalidOrExpired:", self, v6);
+  if ( (unsigned __int8)objc_msgSend(a3, "respondsToSelector:", "request:didFailWithError:") )
+    objc_msgSend(a3, "request:didFailWithError:", 0, v6);
+}
+
+------------------------------
+
+4471. -[SinaWeibo logInDidCancel]  (Address: 0x22bb04)
+伪c代码:
+void __cdecl -[SinaWeibo logInDidCancel](SinaWeibo *self, SEL a2)
+{
+  if ( (unsigned __int8)MEMORY[0x6215FC](self->delegate, "respondsToSelector:", "sinaweiboLogInDidCancel:") )
+    MEMORY[0x621604](self->delegate, "sinaweiboLogInDidCancel:");
+}
+
+------------------------------
+
+4472. -[SinaWeibo logInDidFinishWithAuthInfo:]  (Address: 0x22bb4c)
+伪c代码:
+void __cdecl -[SinaWeibo logInDidFinishWithAuthInfo:](SinaWeibo *self, SEL a2, id a3)
+{
+  id v5; // r8
+  id v6; // r10
+  id v7; // r11
+  id v8; // r0
+  bool v9; // zf
+  id v10; // r4
+  id v11; // r0
+  NSDate *v12; // r2
+
+  v5 = objc_msgSend(a3, "objectForKey:", CFSTR("access_token"));
+  v6 = objc_msgSend(a3, "objectForKey:", CFSTR("uid"));
+  v7 = objc_msgSend(a3, "objectForKey:", CFSTR("remind_in"));
+  v8 = objc_msgSend(a3, "objectForKey:", CFSTR("refresh_token"));
+  v9 = v5 == 0;
+  if ( v5 )
+    v9 = v6 == 0;
+  if ( !v9 )
+  {
+    v10 = v8;
+    if ( v7 )
+    {
+      v11 = objc_msgSend(v7, "intValue");
+      if ( v11 )
+        v12 = MEMORY[0x621320](&OBJC_CLASS___NSDate, "dateWithTimeIntervalSinceNow:", (double)(int)v11);
+      else
+        v12 = MEMORY[0x621608](&OBJC_CLASS___NSDate, "distantFuture");
+      -[SinaWeibo setExpirationDate:](self, "setExpirationDate:", v12);
+    }
+    -[SinaWeibo setAccessToken:](self, "setAccessToken:", v5);
+    -[SinaWeibo setUserID:](self, "setUserID:", v6);
+    -[SinaWeibo setRefreshToken:](self, "setRefreshToken:", v10);
+    if ( (unsigned __int8)MEMORY[0x6215FC](self->delegate, "respondsToSelector:", "sinaweiboDidLogIn:") )
+      MEMORY[0x62160C](self->delegate, "sinaweiboDidLogIn:", self);
+  }
+}
+
+------------------------------
+
+4473. -[SinaWeibo logInDidFailWithErrorInfo:]  (Address: 0x22bcc0)
+伪c代码:
+void __cdecl -[SinaWeibo logInDidFailWithErrorInfo:](SinaWeibo *self, SEL a2, id a3)
+{
+  id v5; // r8
+  id v6; // r0
+  NSDictionary *v7; // r4
+  id v8; // r0
+  NSError *v9; // r0
+
+  v5 = objc_msgSend(a3, "objectForKey:", CFSTR("error_code"));
+  if ( (unsigned __int8)objc_msgSend(v5, "isEqualToString:", CFSTR("21330")) )
+  {
+    -[SinaWeibo logInDidCancel](self, "logInDidCancel");
+  }
+  else if ( (unsigned __int8)MEMORY[0x6215FC](self->delegate, "respondsToSelector:", "sinaweibo:logInDidFailWithError:") )
+  {
+    v6 = objc_msgSend(a3, "objectForKey:", CFSTR("error_description"));
+    v7 = MEMORY[0x621390](
+           &OBJC_CLASS___NSDictionary,
+           "dictionaryWithObjectsAndKeys:",
+           a3,
+           CFSTR("error"),
+           v6,
+           NSLocalizedDescriptionKey,
+           0);
+    v8 = objc_msgSend(v5, "intValue");
+    v9 = MEMORY[0x621600](
+           &OBJC_CLASS___NSError,
+           "errorWithDomain:code:userInfo:",
+           CFSTR("SinaWeiboSDKErrorDomain"),
+           v8,
+           v7);
+    MEMORY[0x621610](self->delegate, "sinaweibo:logInDidFailWithError:", self, v9);
+  }
+}
+
+------------------------------
+
+4474. -[SinaWeibo isAuthorizeExpired]  (Address: 0x22be14)
+伪c代码:
+char __cdecl -[SinaWeibo isAuthorizeExpired](SinaWeibo *self, SEL a2)
+{
+  NSDate *v3; // r0
+
+  v3 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+  return MEMORY[0x621614](v3, "compare:", self->expirationDate) == NSOrderedDescending;
+}
+
+------------------------------
+
+4475. -[SinaWeibo isAuthValid]  (Address: 0x22be60)
+伪c代码:
+char __cdecl -[SinaWeibo isAuthValid](SinaWeibo *self, SEL a2)
+{
+  return -[SinaWeibo isLoggedIn](self, "isLoggedIn") && -[SinaWeibo isAuthorizeExpired](self, "isAuthorizeExpired") == 0;
+}
+
+------------------------------
+
+4476. -[SinaWeibo logIn]  (Address: 0x22bea0)
+伪c代码:
+void __cdecl -[SinaWeibo logIn](SinaWeibo *self, SEL a2)
+{
+  if ( -[SinaWeibo isAuthValid](self, "isAuthValid") )
+  {
+    if ( (unsigned __int8)MEMORY[0x6215FC](self->delegate, "respondsToSelector:", "sinaweiboDidLogIn:") )
+      MEMORY[0x62160C](self->delegate, "sinaweiboDidLogIn:", self);
+  }
+  else
+  {
+    -[SinaWeibo reLogIn](self, "reLogIn");
+  }
+}
+
+------------------------------
+
+4477. -[SinaWeibo reLogIn]  (Address: 0x22bf10)
+伪c代码:
+void __cdecl -[SinaWeibo reLogIn](SinaWeibo *self, SEL a2)
+{
+  NSString *v3; // r10
+  NSString *v4; // r0
+  NSMutableDictionary *v5; // r5
+  SinaWeiboAuthorizeView *v6; // r0
+  SinaWeiboAuthorizeView *v7; // r4
+
+  -[SinaWeibo removeAuthData](self, "removeAuthData");
+  self->ssoLoggingIn = 0;
+  if ( !self->ssoLoggingIn )
+  {
+    v3 = -[SinaWeibo appKey](self, "appKey");
+    v4 = -[SinaWeibo appRedirectURI](self, "appRedirectURI");
+    v5 = MEMORY[0x6215E4](
+           &OBJC_CLASS___NSMutableDictionary,
+           "dictionaryWithObjectsAndKeys:",
+           v3,
+           CFSTR("client_id"),
+           CFSTR("code"),
+           CFSTR("response_type"),
+           v4,
+           CFSTR("redirect_uri"),
+           CFSTR("mobile"),
+           CFSTR("display"),
+           0);
+    v6 = MEMORY[0x621618](&OBJC_CLASS___SinaWeiboAuthorizeView, "alloc");
+    v7 = -[SinaWeiboAuthorizeView initWithAuthParams:delegate:](v6, "initWithAuthParams:delegate:", v5, self);
+    -[SinaWeiboAuthorizeView show](v7, "show");
+    MEMORY[0x62161C](v7, "release");
+  }
+}
+
+------------------------------
+
+4478. -[SinaWeibo logOut]  (Address: 0x22c040)
+伪c代码:
+void __cdecl -[SinaWeibo logOut](SinaWeibo *self, SEL a2)
+{
+  -[SinaWeibo removeAuthData](self, "removeAuthData");
+  if ( (unsigned __int8)MEMORY[0x6215FC](self->delegate, "respondsToSelector:", "sinaweiboDidLogOut:") )
+    MEMORY[0x621620](self->delegate, "sinaweiboDidLogOut:");
+}
+
+------------------------------
+
+4479. -[SinaWeibo requestWithURL:params:httpMethod:delegate:]  (Address: 0x22c098)
+伪c代码:
+id __cdecl -[SinaWeibo requestWithURL:params:httpMethod:delegate:](SinaWeibo *self, SEL a2, id a3, id a4, id a5, id a6)
+{
+  id v8; // r6
+  NSString *v9; // r0
+  id v10; // r0
+  SinaWeiboRequest *v11; // r4
+
+  if ( !a4 )
+    a4 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  v8 = a4;
+  if ( -[SinaWeibo isAuthValid](self, "isAuthValid") )
+  {
+    v9 = -[SinaWeibo accessToken](self, "accessToken");
+    objc_msgSend(v8, "setValue:forKey:", v9, CFSTR("access_token"));
+    v10 = objc_msgSend(CFSTR("https://open.weibo.cn/2/"), "stringByAppendingString:", a3);
+    v11 = +[SinaWeiboRequest requestWithURL:httpMethod:params:delegate:](
+            &OBJC_CLASS___SinaWeiboRequest,
+            "requestWithURL:httpMethod:params:delegate:",
+            v10,
+            a5,
+            v8,
+            a6);
+    -[SinaWeiboRequest setSinaweibo:](v11, "setSinaweibo:", self);
+    MEMORY[0x621624](self->requests, "addObject:", v11);
+    -[SinaWeiboRequest connect](v11, "connect");
+  }
+  else
+  {
+    v11 = 0;
+    MEMORY[0x621628](self, "performSelectorOnMainThread:withObject:waitUntilDone:", "notifyTokenExpired:", a6, 0);
+  }
+  return v11;
+}
+
+------------------------------
+
+4480. -[SinaWeibo authorizeView:didRecieveAuthorizationCode:]  (Address: 0x22c1d8)
+伪c代码:
+void __cdecl -[SinaWeibo authorizeView:didRecieveAuthorizationCode:](SinaWeibo *self, SEL a2, id a3, id a4)
+{
+  -[SinaWeibo requestAccessTokenWithAuthorizationCode:](self, "requestAccessTokenWithAuthorizationCode:", a4);
+}
+
+------------------------------
+
+4481. -[SinaWeibo authorizeView:didFailWithErrorInfo:]  (Address: 0x22c1f0)
+伪c代码:
+void __cdecl -[SinaWeibo authorizeView:didFailWithErrorInfo:](SinaWeibo *self, SEL a2, id a3, id a4)
+{
+  -[SinaWeibo logInDidFailWithErrorInfo:](self, "logInDidFailWithErrorInfo:", a4);
+}
+
+------------------------------
+
+4482. -[SinaWeibo authorizeViewDidCancel:]  (Address: 0x22c208)
+伪c代码:
+void __cdecl -[SinaWeibo authorizeViewDidCancel:](SinaWeibo *self, SEL a2, id a3)
+{
+  -[SinaWeibo logInDidCancel](self, "logInDidCancel", a3);
+}
+
+------------------------------
+
+4483. -[SinaWeibo request:didFailWithError:]  (Address: 0x22c220)
+伪c代码:
+void __cdecl -[SinaWeibo request:didFailWithError:](SinaWeibo *self, SEL a2, id a3, id a4)
+{
+  if ( self->request == a3 )
+  {
+    if ( (unsigned __int8)MEMORY[0x6215FC](self->delegate, "respondsToSelector:", "sinaweibo:logInDidFailWithError:") )
+      MEMORY[0x621610](self->delegate, "sinaweibo:logInDidFailWithError:", self, a4);
+    MEMORY[0x6215EC](self->request, "release");
+    self->request = 0;
+  }
+}
+
+------------------------------
+
+4484. -[SinaWeibo applicationDidBecomeActive]  (Address: 0x22c2a4)
+伪c代码:
+void __cdecl -[SinaWeibo applicationDidBecomeActive](SinaWeibo *self, SEL a2)
+{
+  if ( self->ssoLoggingIn )
+  {
+    self->ssoLoggingIn = 0;
+    if ( (unsigned __int8)MEMORY[0x6215FC](self->delegate, "respondsToSelector:", "sinaweiboLogInDidCancel:") )
+      MEMORY[0x621604](self->delegate, "sinaweiboLogInDidCancel:", self);
+  }
+}
+
+------------------------------
+
+4485. -[SinaWeibo handleOpenURL:]  (Address: 0x22c300)
+伪c代码:
+char __cdecl -[SinaWeibo handleOpenURL:](SinaWeibo *self, SEL a2, id a3)
+{
+  id v4; // r5
+  NSString *v5; // r0
+  const char *v6; // r1
+  SinaWeibo *v7; // r5
+  void *delegate; // r0
+  NSDictionary *v9; // r0
+  NSError *v10; // r0
+  id v11; // r8
+  id v12; // r10
+  id v13; // r11
+  id v14; // r0
+  NSDictionary *v15; // r2
+  id v16; // r8
+  id v17; // r10
+  id v18; // r11
+  id v19; // r4
+  SinaWeibo *v20; // r0
+  id v22; // [sp+1Ch] [bp-20h]
+
+  v4 = objc_msgSend(a3, "absoluteString");
+  v5 = -[SinaWeibo ssoCallbackScheme](self, "ssoCallbackScheme");
+  if ( (unsigned __int8)objc_msgSend(v4, "hasPrefix:", v5) && self->ssoLoggingIn )
+  {
+    self->ssoLoggingIn = 0;
+    if ( +[SinaWeiboRequest getParamValueFromUrl:paramName:](
+           &OBJC_CLASS___SinaWeiboRequest,
+           "getParamValueFromUrl:paramName:",
+           v4,
+           CFSTR("sso_error_user_cancelled")) )
+    {
+      if ( (unsigned __int8)MEMORY[0x6215FC](self->delegate, "respondsToSelector:", "sinaweiboLogInDidCancel:") )
+      {
+        v6 = "sinaweiboLogInDidCancel:";
+        v7 = self;
+        delegate = self->delegate;
+LABEL_22:
+        objc_msgSend(delegate, v6, v7);
+      }
+    }
+    else if ( +[SinaWeiboRequest getParamValueFromUrl:paramName:](
+                &OBJC_CLASS___SinaWeiboRequest,
+                "getParamValueFromUrl:paramName:",
+                v4,
+                CFSTR("sso_error_invalid_params")) )
+    {
+      if ( (unsigned __int8)MEMORY[0x6215FC](self->delegate, "respondsToSelector:", "sinaweibo:logInDidFailWithError:") )
+      {
+        v9 = MEMORY[0x621390](
+               &OBJC_CLASS___NSDictionary,
+               "dictionaryWithObjectsAndKeys:",
+               CFSTR("Invalid sso params"),
+               NSLocalizedDescriptionKey,
+               0);
+        v10 = MEMORY[0x621600](
+                &OBJC_CLASS___NSError,
+                "errorWithDomain:code:userInfo:",
+                CFSTR("SinaWeiboSDKErrorDomain"),
+                202,
+                v9);
+        MEMORY[0x621610](self->delegate, "sinaweibo:logInDidFailWithError:", self, v10);
+      }
+    }
+    else
+    {
+      if ( !+[SinaWeiboRequest getParamValueFromUrl:paramName:](
+              &OBJC_CLASS___SinaWeiboRequest,
+              "getParamValueFromUrl:paramName:",
+              v4,
+              CFSTR("error_code")) )
+      {
+        v16 = +[SinaWeiboRequest getParamValueFromUrl:paramName:](
+                &OBJC_CLASS___SinaWeiboRequest,
+                "getParamValueFromUrl:paramName:",
+                v4,
+                CFSTR("access_token"));
+        v17 = +[SinaWeiboRequest getParamValueFromUrl:paramName:](
+                &OBJC_CLASS___SinaWeiboRequest,
+                "getParamValueFromUrl:paramName:",
+                v4,
+                CFSTR("expires_in"));
+        v18 = +[SinaWeiboRequest getParamValueFromUrl:paramName:](
+                &OBJC_CLASS___SinaWeiboRequest,
+                "getParamValueFromUrl:paramName:",
+                v4,
+                CFSTR("remind_in"));
+        v22 = +[SinaWeiboRequest getParamValueFromUrl:paramName:](
+                &OBJC_CLASS___SinaWeiboRequest,
+                "getParamValueFromUrl:paramName:",
+                v4,
+                CFSTR("uid"));
+        v19 = +[SinaWeiboRequest getParamValueFromUrl:paramName:](
+                &OBJC_CLASS___SinaWeiboRequest,
+                "getParamValueFromUrl:paramName:",
+                v4,
+                CFSTR("refresh_token"));
+        v20 = (SinaWeibo *)MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+        v7 = v20;
+        if ( v16 )
+          MEMORY[0x62162C](v20, "setObject:forKey:", v16, CFSTR("access_token"));
+        if ( v17 )
+          MEMORY[0x62162C](v7, "setObject:forKey:", v17, CFSTR("expires_in"));
+        if ( v18 )
+          MEMORY[0x62162C](v7, "setObject:forKey:", v18, CFSTR("remind_in"));
+        if ( v19 )
+          MEMORY[0x62162C](v7, "setObject:forKey:", v19, CFSTR("refresh_token"));
+        if ( v22 )
+          MEMORY[0x62162C](v7, "setObject:forKey:", v22, CFSTR("uid"));
+        v6 = "logInDidFinishWithAuthInfo:";
+        delegate = self;
+        goto LABEL_22;
+      }
+      v11 = +[SinaWeiboRequest getParamValueFromUrl:paramName:](
+              &OBJC_CLASS___SinaWeiboRequest,
+              "getParamValueFromUrl:paramName:",
+              v4,
+              CFSTR("error_code"));
+      v12 = +[SinaWeiboRequest getParamValueFromUrl:paramName:](
+              &OBJC_CLASS___SinaWeiboRequest,
+              "getParamValueFromUrl:paramName:",
+              v4,
+              CFSTR("error"));
+      v13 = +[SinaWeiboRequest getParamValueFromUrl:paramName:](
+              &OBJC_CLASS___SinaWeiboRequest,
+              "getParamValueFromUrl:paramName:",
+              v4,
+              CFSTR("error_uri"));
+      v14 = +[SinaWeiboRequest getParamValueFromUrl:paramName:](
+              &OBJC_CLASS___SinaWeiboRequest,
+              "getParamValueFromUrl:paramName:",
+              v4,
+              CFSTR("error_description"));
+      v15 = MEMORY[0x621390](
+              &OBJC_CLASS___NSDictionary,
+              "dictionaryWithObjectsAndKeys:",
+              v12,
+              CFSTR("error"),
+              v13,
+              CFSTR("error_uri"),
+              v11,
+              CFSTR("error_code"),
+              v14,
+              CFSTR("error_description"),
+              0);
+      -[SinaWeibo logInDidFailWithErrorInfo:](self, "logInDidFailWithErrorInfo:", v15);
+    }
+  }
+  return 1;
+}
+
+------------------------------
+
+4487. -[SinaWeibo initWithAppKey:appSecret:appRedirectURI:ssoCallbackScheme:andDelegate:]  (Address: 0x22c728)
+伪c代码:
+SinaWeibo *__cdecl -[SinaWeibo initWithAppKey:appSecret:appRedirectURI:ssoCallbackScheme:andDelegate:](
+        SinaWeibo *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5,
+        id a6,
+        id a7)
+{
+  SinaWeibo *v9; // r0
+  SinaWeibo *v10; // r6
+  NSString *v11; // r10
+  NSString *v12; // r0
+  NSMutableSet *v13; // r0
+  objc_super v15; // [sp+0h] [bp-20h] BYREF
+
+  v15.receiver = self;
+  v15.super_class = (Class)&OBJC_CLASS___SinaWeibo;
+  v9 = MEMORY[0x621638](&v15, "init");
+  v10 = v9;
+  if ( v9 )
+  {
+    v11 = (NSString *)a6;
+    -[SinaWeibo setAppKey:](v9, "setAppKey:", a3);
+    -[SinaWeibo setAppSecret:](v10, "setAppSecret:", a4);
+    -[SinaWeibo setAppRedirectURI:](v10, "setAppRedirectURI:", a5);
+    -[SinaWeibo setDelegate:](v10, "setDelegate:", a7);
+    if ( !a6 )
+    {
+      v12 = -[SinaWeibo appKey](v10, "appKey");
+      v11 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("sinaweibosso.%@://"), v12);
+    }
+    -[SinaWeibo setSsoCallbackScheme:](v10, "setSsoCallbackScheme:", v11);
+    v13 = MEMORY[0x62163C](&OBJC_CLASS___NSMutableSet, "alloc");
+    v10->requests = MEMORY[0x621640](v13, "init");
+  }
+  return v10;
+}
+
+------------------------------
+
+4488. -[SinaWeibo setUserID:]  (Address: 0x22c85c)
+伪c代码:
+void __cdecl -[SinaWeibo setUserID:](SinaWeibo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 1);
+}
+
+------------------------------
+
+4489. -[SinaWeibo setAccessToken:]  (Address: 0x22c880)
+伪c代码:
+void __cdecl -[SinaWeibo setAccessToken:](SinaWeibo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 1);
+}
+
+------------------------------
+
+4490. -[SinaWeibo setExpirationDate:]  (Address: 0x22c8a4)
+伪c代码:
+void __cdecl -[SinaWeibo setExpirationDate:](SinaWeibo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 12, a3, 0, 1);
+}
+
+------------------------------
+
+4491. -[SinaWeibo setRefreshToken:]  (Address: 0x22c8c8)
+伪c代码:
+void __cdecl -[SinaWeibo setRefreshToken:](SinaWeibo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 48, a3, 0, 1);
+}
+
+------------------------------
+
+4492. -[SinaWeibo setSsoCallbackScheme:]  (Address: 0x22c8ec)
+伪c代码:
+void __cdecl -[SinaWeibo setSsoCallbackScheme:](SinaWeibo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 32, a3, 0, 1);
+}
+
+------------------------------
+
+4493. -[SinaWeibo setAppKey:]  (Address: 0x22c910)
+伪c代码:
+void __cdecl -[SinaWeibo setAppKey:](SinaWeibo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 20, a3, 0, 1);
+}
+
+------------------------------
+
+4494. -[SinaWeibo setAppSecret:]  (Address: 0x22c934)
+伪c代码:
+void __cdecl -[SinaWeibo setAppSecret:](SinaWeibo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 24, a3, 0, 1);
+}
+
+------------------------------
+
+4495. -[SinaWeibo setAppRedirectURI:]  (Address: 0x22c958)
+伪c代码:
+void __cdecl -[SinaWeibo setAppRedirectURI:](SinaWeibo *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 28, a3, 0, 1);
+}
+
+------------------------------
+
+4496. -[SinaWeibo request:didFinishLoadingWithResult:]  (Address: 0x22c97c)
+伪c代码:
+void __cdecl -[SinaWeibo request:didFinishLoadingWithResult:](SinaWeibo *self, SEL a2, id a3, id a4)
+{
+  if ( self->request == a3 )
+  {
+    NSLog(&cfstr_AccessTokenRes.isa, a4);
+    -[SinaWeibo logInDidFinishWithAuthInfo:](self, "logInDidFinishWithAuthInfo:", a4);
+    MEMORY[0x6215EC](self->request, "release");
+    self->request = 0;
+  }
+}
+
+------------------------------
+
+4497. -[SinaWeibo removeAuthData]  (Address: 0x22c9d8)
+伪c代码:
+void __cdecl -[SinaWeibo removeAuthData](SinaWeibo *self, SEL a2)
+{
+  NSHTTPCookieStorage *v3; // r4
+  NSURL *v4; // r0
+  NSArray *v5; // r5
+  id v6; // r0
+  id v7; // r10
+  int v8; // r6
+  unsigned int i; // r11
+  int v10; // r2
+  _DWORD __b[8]; // [sp+4h] [bp-78h] BYREF
+  _BYTE v12[88]; // [sp+24h] [bp-58h] BYREF
+
+  -[SinaWeibo setAccessToken:](self, "setAccessToken:", 0);
+  -[SinaWeibo setUserID:](self, "setUserID:", 0);
+  -[SinaWeibo setExpirationDate:](self, "setExpirationDate:", 0);
+  v3 = MEMORY[0x621644](&OBJC_CLASS___NSHTTPCookieStorage, "sharedHTTPCookieStorage");
+  v4 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", CFSTR("https://open.weibo.cn"));
+  v5 = MEMORY[0x621648](v3, "cookiesForURL:", v4);
+  memset(__b, 0, sizeof(__b));
+  v6 = MEMORY[0x621650](v5, "countByEnumeratingWithState:objects:count:", __b, v12, 16);
+  if ( v6 )
+  {
+    v7 = v6;
+    v8 = *(_DWORD *)__b[2];
+    do
+    {
+      for ( i = 0; i < (unsigned int)v7; ++i )
+      {
+        if ( v8 != *(_DWORD *)__b[2] )
+          objc_enumerationMutation(v5);
+        v10 = *(_DWORD *)(__b[1] + 4 * i);
+        MEMORY[0x62164C](v3, "deleteCookie:", v10);
+      }
+      v7 = MEMORY[0x621650](v5, "countByEnumeratingWithState:objects:count:", __b, v12, 16);
+    }
+    while ( v7 );
+  }
+}
+
+------------------------------
+
+4498. -[SinaWeibo dealloc]  (Address: 0x22cb0c)
+伪c代码:
+void __cdecl -[SinaWeibo dealloc](SinaWeibo *self, SEL a2)
+{
+  id v3; // r0
+  id v4; // r10
+  int v5; // r5
+  unsigned int i; // r11
+  void *v7; // r0
+  NSMutableSet *requests; // [sp+4h] [bp-84h]
+  objc_super v9; // [sp+8h] [bp-80h] BYREF
+  _DWORD __b[8]; // [sp+10h] [bp-78h] BYREF
+  _BYTE v11[88]; // [sp+30h] [bp-58h] BYREF
+
+  self->delegate = 0;
+  memset(__b, 0, sizeof(__b));
+  requests = self->requests;
+  v3 = MEMORY[0x621658](requests, "countByEnumeratingWithState:objects:count:", __b, v11, 16);
+  if ( v3 )
+  {
+    v4 = v3;
+    v5 = *(_DWORD *)__b[2];
+    do
+    {
+      for ( i = 0; i < (unsigned int)v4; ++i )
+      {
+        if ( v5 != *(_DWORD *)__b[2] )
+          objc_enumerationMutation(self->requests);
+        v7 = *(void **)(__b[1] + 4 * i);
+        objc_msgSend(v7, "setSinaweibo:", 0);
+      }
+      v4 = MEMORY[0x621658](requests, "countByEnumeratingWithState:objects:count:", __b, v11, 16);
+    }
+    while ( v4 );
+  }
+  -[SinaWeiboRequest disconnect](self->request, "disconnect");
+  MEMORY[0x6215EC](self->request, "release");
+  self->request = 0;
+  MEMORY[0x621264](self->userID, "release");
+  self->userID = 0;
+  MEMORY[0x621264](self->accessToken, "release");
+  self->accessToken = 0;
+  MEMORY[0x621654](self->expirationDate, "release");
+  self->expirationDate = 0;
+  MEMORY[0x621264](self->appKey, "release");
+  self->appKey = 0;
+  MEMORY[0x621264](self->appSecret, "release");
+  self->appSecret = 0;
+  MEMORY[0x621264](self->appRedirectURI, "release");
+  self->appRedirectURI = 0;
+  MEMORY[0x621264](self->ssoCallbackScheme, "release");
+  self->ssoCallbackScheme = 0;
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___SinaWeibo;
+  -[SinaWeibo dealloc](&v9, "dealloc");
+}
+
+------------------------------
+

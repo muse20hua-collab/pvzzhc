@@ -1,0 +1,284 @@
+
+905. __ZN14Win32Emulation10SetGenesisEv  (Address: 0x477c4)
+伪c代码:
+double __fastcall Win32Emulation::SetGenesis(Win32Emulation *this)
+{
+  double result; // r0
+
+  result = CFAbsoluteTimeGetCurrent();
+  dbl_5DA714 = result;
+  return result;
+}
+
+
+906. __ZN14Win32Emulation18SetFileAttributesAEPKcm  (Address: 0x477e8)
+伪c代码:
+int __fastcall Win32Emulation::SetFileAttributesA(Win32Emulation *this, const char *a2, unsigned int a3)
+{
+  return 0;
+}
+
+
+908. __ZN14Win32Emulation12GetTickCountEv  (Address: 0x4780c)
+伪c代码:
+unsigned int __fastcall Win32Emulation::GetTickCount(Win32Emulation *this)
+{
+  return (unsigned int)((CFAbsoluteTimeGetCurrent() - dbl_5DA714) * 1000.0);
+}
+
+
+909. __ZN14Win32Emulation11DeleteFileAEPKc  (Address: 0x4784c)
+伪c代码:
+bool __fastcall Win32Emulation::DeleteFileA(Win32Emulation *this, const char *a2)
+{
+  int v2; // r0
+  int v3; // r1
+
+  v2 = remove((const char *)this);
+  v3 = 1;
+  if ( v2 )
+    return *__error() == 2;
+  return v3;
+}
+
+
+910. __ZN14Win32Emulation9FindCloseEPv  (Address: 0x47880)
+伪c代码:
+int __fastcall Win32Emulation::FindClose(DIR **this, void *a2)
+{
+  int v3; // [sp+8h] [bp-98h]
+
+  v3 = 0;
+  if ( (unsigned int)this - 1 <= 0xFFFFFFFD )
+  {
+    closedir(*this);
+    v3 = 1;
+    if ( this )
+    {
+      v3 = 1;
+      std::string::~string((std::string *)(this + 2));
+      std::string::~string((std::string *)(this + 1));
+      operator delete(this);
+    }
+  }
+  return v3;
+}
+
+
+911. __ZN14Win32Emulation13FindNextFileAEPvP17_WIN32_FIND_DATAA  (Address: 0x479e0)
+伪c代码:
+int __fastcall Win32Emulation::FindNextFileA(DIR **a1, int *a2)
+{
+  dirent *v2; // r0
+  const char *d_name; // r10
+  const char *v4; // r0
+  const char *v5; // r0
+  int v6; // r11
+  int v7; // r4
+  int st_size; // r0
+  char st_mode; // r0
+  int v10; // r1
+  bool v11; // zf
+  int *v12; // r1
+  int v14; // [sp+4h] [bp-114h]
+  stat v17; // [sp+10h] [bp-108h] BYREF
+  _BYTE v18[8]; // [sp+80h] [bp-98h] BYREF
+
+  v14 = 0;
+  if ( (unsigned int)a1 - 1 <= 0xFFFFFFFD && a2 != 0 )
+  {
+    v14 = 0;
+    while ( 1 )
+    {
+      v2 = readdir(*a1);
+      if ( !v2 )
+        return v14;
+      d_name = v2->d_name;
+      v4 = (const char *)std::string::c_str((std::string *)(a1 + 1));
+      if ( !fnmatch(v4, d_name, 0) )
+      {
+        std::string::string((std::string *)v18, (const std::string *)(a1 + 2));
+        std::string::append((std::string *)v18, d_name);
+        v5 = (const char *)std::string::c_str((std::string *)v18);
+        v6 = stat(v5, &v17);
+        std::string::~string((std::string *)v18);
+        if ( !v6 )
+          break;
+      }
+    }
+    v7 = 0;
+    memset(a2, 0, 0x43Cu);
+    *(_QWORD *)(a2 + 1) = 10000000LL * v17.st_ctimespec.tv_sec + 116444736000000000LL;
+    *(_QWORD *)(a2 + 3) = 10000000LL * v17.st_atimespec.tv_sec + 116444736000000000LL;
+    *(_QWORD *)(a2 + 5) = 10000000LL * v17.st_mtimespec.tv_sec + 116444736000000000LL;
+    st_size = v17.st_size;
+    a2[7] = HIDWORD(v17.st_size);
+    a2[8] = st_size;
+    st_mode = v17.st_mode;
+    v10 = v17.st_mode & 0xF000;
+    v11 = v10 == 0x2000;
+    if ( v10 != 0x2000 )
+      v11 = v10 == 24576;
+    if ( v11 )
+    {
+      v12 = a2;
+      v7 = 64;
+    }
+    else
+    {
+      if ( v10 != 0x4000 )
+      {
+LABEL_13:
+        if ( (st_mode & 0x92) != 0 )
+        {
+          v7 |= 1u;
+          *a2 = v7;
+        }
+        if ( *d_name == 46 )
+          *a2 = v7 | 2;
+        strncpy((char *)a2 + 44, d_name, 0x400u);
+        return 1;
+      }
+      v12 = a2;
+      v7 = *a2 | 0x10;
+    }
+    *v12 = v7;
+    goto LABEL_13;
+  }
+  return v14;
+}
+
+
+912. __ZN14Win32Emulation14FindFirstFileAEPKcP17_WIN32_FIND_DATAA  (Address: 0x47d08)
+伪c代码:
+int __fastcall Win32Emulation::FindFirstFileA(int a1, int *a2)
+{
+  std::string *v2; // r4
+  const char *v3; // r0
+  DIR *v4; // r0
+  int v5; // r5
+  int NextFileA; // r0
+  _BYTE v10[8]; // [sp+8h] [bp-B8h] BYREF
+  _BYTE v11[8]; // [sp+10h] [bp-B0h] BYREF
+  _BYTE v12[8]; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v13[8]; // [sp+20h] [bp-A0h] BYREF
+  void *v14; // [sp+28h] [bp-98h]
+  std::string *v15; // [sp+2Ch] [bp-94h]
+
+  std::allocator<char>::allocator(v12, a2);
+  std::string::string(v11, a1, v12);
+  std::allocator<char>::~allocator(v12);
+  Sexy::GetFileDir((Sexy *)v10, (const std::string *)v11, 1);
+  Sexy::GetFileName((Sexy *)v13, (const std::string *)v11, 0);
+  std::string::operator=(v11, v13);
+  std::string::~string((std::string *)v13);
+  if ( !std::string::compare((std::string *)v11, "*.*") || !std::string::compare((std::string *)v11, "") )
+    std::string::operator=(v11, "*");
+  v14 = (void *)operator new(0xCu);
+  v15 = (std::string *)((char *)v14 + 4);
+  std::string::string((std::string *)((char *)v14 + 4));
+  v2 = (std::string *)((char *)v14 + 8);
+  std::string::string((std::string *)((char *)v14 + 8));
+  std::string::operator=(v2, v10);
+  v3 = (const char *)std::string::c_str((std::string *)v10);
+  v4 = opendir(v3);
+  *(_DWORD *)v14 = v4;
+  if ( v4 )
+  {
+    std::string::operator=(v15, v11);
+    NextFileA = Win32Emulation::FindNextFileA((DIR **)v14, a2);
+    v5 = (int)v14;
+    if ( !NextFileA )
+    {
+      if ( v14 )
+      {
+        std::string::~string(v2);
+        std::string::~string(v15);
+        operator delete(v14);
+      }
+      *__error() = 2;
+      goto LABEL_11;
+    }
+  }
+  else
+  {
+    v5 = -1;
+    if ( v14 )
+    {
+      std::string::~string(v2);
+      std::string::~string(v15);
+      operator delete(v14);
+LABEL_11:
+      v5 = -1;
+    }
+  }
+  std::string::~string((std::string *)v10);
+  std::string::~string((std::string *)v11);
+  return v5;
+}
+
+
+913. __ZN14Win32Emulation9CopyFileAEPKcS1_b  (Address: 0x481b0)
+伪c代码:
+bool __fastcall Win32Emulation::CopyFileA(Win32Emulation *this, const char *a2, const char *a3, bool a4)
+{
+  _BOOL4 v6; // r6
+  int v7; // r0
+  int v8; // r4
+  int v9; // r0
+  int v10; // r5
+  ssize_t v11; // r0
+  int v12; // r0
+  _BYTE v14[8212]; // [sp+0h] [bp-2014h] BYREF
+
+  if ( !a3 || (v6 = 0, access(a2, 0)) )
+  {
+    v7 = open((const char *)this, 0);
+    v6 = 0;
+    if ( v7 >= 0 )
+    {
+      v8 = v7;
+      chmod(a2, 0x1C0u);
+      v9 = open(a2, 1537, 448);
+      if ( v9 < 0 )
+      {
+        v12 = v8;
+        v6 = 0;
+      }
+      else
+      {
+        v10 = v9;
+        v6 = 0;
+        while ( 1 )
+        {
+          v11 = read(v8, v14, 0x2000u);
+          if ( v11 < 1 )
+            break;
+          if ( write(v10, v14, v11) < 0 )
+            goto LABEL_9;
+        }
+        v6 = v11 >= 0;
+LABEL_9:
+        close(v8);
+        v12 = v10;
+      }
+      close(v12);
+    }
+  }
+  return v6;
+}
+
+
+914. __GLOBAL__I__ZN14Win32Emulation10SetGenesisEv  (Address: 0x482a0)
+伪c代码:
+double `global constructor keyed to'Win32Emulation::SetGenesis()
+{
+  double result; // r0
+
+  std::ios_base::Init::Init((std::ios_base::Init *)&_MergedGlobals_34);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_0_23, 0, (void *)&_mh_execute_header);
+  result = CFAbsoluteTimeGetCurrent();
+  dbl_5DA714 = result;
+  return result;
+}
+

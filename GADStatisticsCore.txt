@@ -1,0 +1,357 @@
+5509. -[GADStatisticsCore userDefaultsKey]  (Address: 0x2518a8)
+伪c代码:
+id __cdecl -[GADStatisticsCore userDefaultsKey](GADStatisticsCore *self, SEL a2)
+{
+  NSString *v2; // r0
+
+  v2 = -[GADStatisticsCore identifier](self, "identifier");
+  return MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("google_stats_%@"), v2);
+}
+
+------------------------------
+
+5510. -[GADStatisticsCore loadPersistentStatistics]  (Address: 0x2518e8)
+伪c代码:
+void __cdecl -[GADStatisticsCore loadPersistentStatistics](GADStatisticsCore *self, SEL a2)
+{
+  NSUserDefaults *userDefaults; // r4
+  id v5; // r0
+  id v6; // r0
+  id v7; // r5
+  id v8; // r4
+  int v9; // r8
+  unsigned int i; // r11
+  int v11; // r2
+  _BYTE v12[64]; // [sp+8h] [bp-78h] BYREF
+  __int64 v13; // [sp+48h] [bp-38h] BYREF
+  __int64 v14; // [sp+50h] [bp-30h]
+  _BYTE v15[40]; // [sp+58h] [bp-28h] BYREF
+
+  userDefaults = self->userDefaults_;
+  v5 = -[GADStatisticsCore userDefaultsKey](self, "userDefaultsKey");
+  v6 = MEMORY[0x621290](userDefaults, "objectForKey:", v5);
+  MEMORY[0x621D8C](self->statistics_, "addEntriesFromDictionary:", v6);
+  memset(v15, 0, 16);
+  v13 = 0;
+  v14 = 0;
+  v7 = +[GADStatistics sessionStatsNames](&OBJC_CLASS___GADStatistics, "sessionStatsNames", v15);
+  v8 = objc_msgSend(v7, "countByEnumeratingWithState:objects:count:", &v13, v12, 16);
+  if ( v8 )
+  {
+    v9 = *(_DWORD *)v14;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v8; ++i )
+      {
+        if ( *(_DWORD *)v14 != v9 )
+          objc_enumerationMutation(v7);
+        v11 = *(_DWORD *)(HIDWORD(v13) + 4 * i);
+        MEMORY[0x621804](self->statistics_, "removeObjectForKey:", v11);
+      }
+      v8 = objc_msgSend(v7, "countByEnumeratingWithState:objects:count:", &v13, v12, 16);
+    }
+    while ( v8 );
+  }
+}
+
+------------------------------
+
+5511. -[GADStatisticsCore savePersistentStatistics]  (Address: 0x251a00)
+伪c代码:
+void __cdecl -[GADStatisticsCore savePersistentStatistics](GADStatisticsCore *self, SEL a2)
+{
+  id v3; // r4
+  int v4; // r6
+  unsigned int i; // r5
+  int v6; // r11
+  id v7; // r0
+  NSUserDefaults *userDefaults; // r4
+  id v9; // r0
+  id v11; // [sp+10h] [bp-80h]
+  id obj; // [sp+14h] [bp-7Ch]
+  _BYTE v13[64]; // [sp+18h] [bp-78h] BYREF
+  __int64 v14; // [sp+58h] [bp-38h] BYREF
+  __int64 v15; // [sp+60h] [bp-30h]
+  __int64 v16; // [sp+68h] [bp-28h]
+  __int64 v17; // [sp+70h] [bp-20h]
+
+  v11 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  objc_msgSend(v11, "addEntriesFromDictionary:", self->statistics_);
+  v16 = 0;
+  v17 = 0;
+  v14 = 0;
+  v15 = 0;
+  obj = MEMORY[0x62180C](self->statistics_, "allKeys");
+  v3 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v14, v13, 16);
+  if ( v3 )
+  {
+    v4 = *(_DWORD *)v15;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v3; ++i )
+      {
+        if ( *(_DWORD *)v15 != v4 )
+          objc_enumerationMutation(obj);
+        v6 = *(_DWORD *)(HIDWORD(v14) + 4 * i);
+        v7 = +[GADStatistics sessionStatsNames](&OBJC_CLASS___GADStatistics, "sessionStatsNames");
+        if ( (unsigned __int8)objc_msgSend(v7, "containsObject:", v6) )
+          objc_msgSend(v11, "removeObjectForKey:", v6);
+      }
+      v3 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v14, v13, 16);
+    }
+    while ( v3 );
+  }
+  userDefaults = self->userDefaults_;
+  v9 = -[GADStatisticsCore userDefaultsKey](self, "userDefaultsKey");
+  MEMORY[0x621474](userDefaults, "setObject:forKey:", v11, v9);
+  MEMORY[0x6215E0](self->userDefaults_, "synchronize");
+}
+
+------------------------------
+
+5512. -[GADStatisticsCore setObject:forKey:matchingClass:]  (Address: 0x251b70)
+伪c代码:
+void __cdecl -[GADStatisticsCore setObject:forKey:matchingClass:](
+        GADStatisticsCore *self,
+        SEL a2,
+        id a3,
+        id a4,
+        Class a5)
+{
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", a5) )
+    MEMORY[0x6213CC](self->statistics_, "setObject:forKey:", a3, a4);
+}
+
+------------------------------
+
+5513. -[GADStatisticsCore initWithIdentifier:]  (Address: 0x251bbc)
+伪c代码:
+GADStatisticsCore *__cdecl -[GADStatisticsCore initWithIdentifier:](GADStatisticsCore *self, SEL a2, id a3)
+{
+  GADStatisticsCore *v4; // r4
+  NSMutableDictionary *v5; // r0
+  NSUserDefaults *v6; // r0
+  NSNotificationCenter *v7; // r0
+  objc_super v9; // [sp+8h] [bp-14h] BYREF
+
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___GADStatisticsCore;
+  v4 = MEMORY[0x621D90](&v9, "init");
+  if ( v4 )
+  {
+    v4->identifier_ = (NSString *)objc_msgSend(a3, "copy");
+    v5 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v4->statistics_ = MEMORY[0x621848](v5, "init");
+    v6 = MEMORY[0x621A9C](&OBJC_CLASS___NSUserDefaults, "alloc");
+    v4->userDefaults_ = MEMORY[0x621AA0](v6, "init");
+    -[GADStatisticsCore loadPersistentStatistics](v4, "loadPersistentStatistics");
+    v7 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+    -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+      v7,
+      "addObserver:selector:name:object:",
+      v4,
+      "savePersistentStatistics",
+      UIApplicationWillTerminateNotification,
+      0);
+  }
+  return v4;
+}
+
+------------------------------
+
+5514. -[GADStatisticsCore dealloc]  (Address: 0x251ccc)
+伪c代码:
+void __cdecl -[GADStatisticsCore dealloc](GADStatisticsCore *self, SEL a2)
+{
+  NSNotificationCenter *v3; // r0
+  objc_super v4; // [sp+0h] [bp-10h] BYREF
+
+  v3 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  MEMORY[0x621AA8](v3, "removeObserver:", self);
+  -[GADStatisticsCore savePersistentStatistics](self, "savePersistentStatistics");
+  MEMORY[0x621AA4](self->userDefaults_, "release");
+  MEMORY[0x621358](self->statistics_, "release");
+  MEMORY[0x621264](self->identifier_, "release");
+  v4.receiver = self;
+  v4.super_class = (Class)&OBJC_CLASS___GADStatisticsCore;
+  -[GADStatisticsCore dealloc](&v4, "dealloc");
+}
+
+------------------------------
+
+5515. -[GADStatisticsCore synchronize]  (Address: 0x251d84)
+伪c代码:
+void __cdecl -[GADStatisticsCore synchronize](GADStatisticsCore *self, SEL a2)
+{
+  -[GADStatisticsCore savePersistentStatistics](self, "savePersistentStatistics");
+}
+
+------------------------------
+
+5516. -[GADStatisticsCore setString:forKey:]  (Address: 0x251d9c)
+伪c代码:
+void __cdecl -[GADStatisticsCore setString:forKey:](GADStatisticsCore *self, SEL a2, id a3, id a4)
+{
+  id v7; // r0
+
+  v7 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+  -[GADStatisticsCore setObject:forKey:matchingClass:](self, "setObject:forKey:matchingClass:", a3, a4, v7);
+}
+
+------------------------------
+
+5517. -[GADStatisticsCore setNumber:forKey:]  (Address: 0x251de0)
+伪c代码:
+void __cdecl -[GADStatisticsCore setNumber:forKey:](GADStatisticsCore *self, SEL a2, id a3, id a4)
+{
+  id v7; // r0
+
+  v7 = MEMORY[0x621ADC](&OBJC_CLASS___NSNumber, "class");
+  -[GADStatisticsCore setObject:forKey:matchingClass:](self, "setObject:forKey:matchingClass:", a3, a4, v7);
+}
+
+------------------------------
+
+5518. -[GADStatisticsCore setDate:forKey:]  (Address: 0x251e24)
+伪c代码:
+void __cdecl -[GADStatisticsCore setDate:forKey:](GADStatisticsCore *self, SEL a2, id a3, id a4)
+{
+  id v7; // r0
+
+  v7 = MEMORY[0x6218C8](&OBJC_CLASS___NSDate, "class");
+  -[GADStatisticsCore setObject:forKey:matchingClass:](self, "setObject:forKey:matchingClass:", a3, a4, v7);
+}
+
+------------------------------
+
+5519. -[GADStatisticsCore setArray:forKey:]  (Address: 0x251e68)
+伪c代码:
+void __cdecl -[GADStatisticsCore setArray:forKey:](GADStatisticsCore *self, SEL a2, id a3, id a4)
+{
+  id v7; // r0
+
+  v7 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class");
+  -[GADStatisticsCore setObject:forKey:matchingClass:](self, "setObject:forKey:matchingClass:", a3, a4, v7);
+}
+
+------------------------------
+
+5520. -[GADStatisticsCore setDictionary:forKey:]  (Address: 0x251eac)
+伪c代码:
+void __cdecl -[GADStatisticsCore setDictionary:forKey:](GADStatisticsCore *self, SEL a2, id a3, id a4)
+{
+  id v7; // r0
+
+  v7 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+  -[GADStatisticsCore setObject:forKey:matchingClass:](self, "setObject:forKey:matchingClass:", a3, a4, v7);
+}
+
+------------------------------
+
+5521. -[GADStatisticsCore stringForKey:]  (Address: 0x251ef0)
+伪c代码:
+id __cdecl -[GADStatisticsCore stringForKey:](GADStatisticsCore *self, SEL a2, id a3)
+{
+  return MEMORY[0x621384](self->statistics_, "objectForKey:", a3);
+}
+
+------------------------------
+
+5522. -[GADStatisticsCore numberForKey:]  (Address: 0x251f14)
+伪c代码:
+id __cdecl -[GADStatisticsCore numberForKey:](GADStatisticsCore *self, SEL a2, id a3)
+{
+  return MEMORY[0x621384](self->statistics_, "objectForKey:", a3);
+}
+
+------------------------------
+
+5523. -[GADStatisticsCore dateForKey:]  (Address: 0x251f38)
+伪c代码:
+id __cdecl -[GADStatisticsCore dateForKey:](GADStatisticsCore *self, SEL a2, id a3)
+{
+  return MEMORY[0x621384](self->statistics_, "objectForKey:", a3);
+}
+
+------------------------------
+
+5524. -[GADStatisticsCore arrayForKey:]  (Address: 0x251f5c)
+伪c代码:
+id __cdecl -[GADStatisticsCore arrayForKey:](GADStatisticsCore *self, SEL a2, id a3)
+{
+  return MEMORY[0x621384](self->statistics_, "objectForKey:", a3);
+}
+
+------------------------------
+
+5525. -[GADStatisticsCore dictionaryForKey:]  (Address: 0x251f80)
+伪c代码:
+id __cdecl -[GADStatisticsCore dictionaryForKey:](GADStatisticsCore *self, SEL a2, id a3)
+{
+  return MEMORY[0x621384](self->statistics_, "objectForKey:", a3);
+}
+
+------------------------------
+
+5526. -[GADStatisticsCore addValue:numberForKey:]  (Address: 0x251fa4)
+伪c代码:
+int __cdecl -[GADStatisticsCore addValue:numberForKey:](GADStatisticsCore *self, SEL a2, int a3, id a4)
+{
+  id v7; // r0
+  char *v8; // r0
+  NSNumber *v9; // r4
+
+  v7 = -[GADStatisticsCore numberForKey:](self, "numberForKey:", a4);
+  v8 = (char *)objc_msgSend(v7, "intValue");
+  v9 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", &v8[a3]);
+  MEMORY[0x6213CC](self->statistics_, "setObject:forKey:", v9, a4);
+  return MEMORY[0x6219A0](v9, "intValue");
+}
+
+------------------------------
+
+5527. -[GADStatisticsCore removeObjectForKey:]  (Address: 0x25202c)
+伪c代码:
+void __cdecl -[GADStatisticsCore removeObjectForKey:](GADStatisticsCore *self, SEL a2, id a3)
+{
+  MEMORY[0x621804](self->statistics_, "removeObjectForKey:", a3);
+}
+
+------------------------------
+
+5528. -[GADStatisticsCore removeAllObjects]  (Address: 0x252050)
+伪c代码:
+void __cdecl -[GADStatisticsCore removeAllObjects](GADStatisticsCore *self, SEL a2)
+{
+  MEMORY[0x6219A4](self->statistics_, "removeAllObjects");
+}
+
+------------------------------
+
+5529. -[GADStatisticsCore userDefaults]  (Address: 0x252074)
+伪c代码:
+NSUserDefaults *__cdecl -[GADStatisticsCore userDefaults](GADStatisticsCore *self, SEL a2)
+{
+  return self->userDefaults_;
+}
+
+------------------------------
+
+5530. -[GADStatisticsCore setUserDefaults:]  (Address: 0x252084)
+伪c代码:
+void __cdecl -[GADStatisticsCore setUserDefaults:](GADStatisticsCore *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 12, a3, 0, 0);
+}
+
+------------------------------
+
+5531. -[GADStatisticsCore identifier]  (Address: 0x2520a8)
+伪c代码:
+NSString *__cdecl -[GADStatisticsCore identifier](GADStatisticsCore *self, SEL a2)
+{
+  return self->identifier_;
+}
+
+------------------------------
+

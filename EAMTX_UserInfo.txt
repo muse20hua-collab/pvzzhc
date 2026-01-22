@@ -1,0 +1,105 @@
+10300. -[EAMTX_UserInfo initWithCoder:]  (Address: 0x4084c0)
+伪c代码:
+EAMTX_UserInfo *__cdecl -[EAMTX_UserInfo initWithCoder:](EAMTX_UserInfo *self, SEL a2, id a3)
+{
+  EAMTX_UserInfo *v4; // r4
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  id v14; // r0
+  id v15; // r0
+  id v16; // r0
+  id v17; // r0
+  id v18; // r0
+  id v19; // r0
+  id v20; // r0
+  id v21; // r0
+  id v22; // r0
+  id v23; // r0
+  id v24; // r0
+  id v25; // r0
+  unsigned __int8 v26; // r0
+  id v27; // r0
+  unsigned __int8 v28; // r0
+  id v29; // r0
+  unsigned __int8 v30; // r0
+  id v31; // r0
+  unsigned __int8 v32; // r0
+  id v33; // r0
+  id v34; // r0
+  id v35; // r0
+  objc_super v37; // [sp+0h] [bp-18h] BYREF
+
+  v37.receiver = self;
+  v37.super_class = (Class)&OBJC_CLASS___EAMTX_UserInfo;
+  v4 = -[CoreUserInfo init](&v37, "init");
+  if ( v4 )
+  {
+    v5 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("username"));
+    -[CoreUserInfo setM_UserName:](v4, "setM_UserName:", v5);
+    v6 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("email"));
+    -[CoreUserInfo setM_Email:](v4, "setM_Email:", v6);
+    v7 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("passcode"));
+    -[CoreUserInfo setM_Password:](v4, "setM_Password:", v7);
+    v8 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("dob"));
+    -[CoreUserInfo setM_DOB:](v4, "setM_DOB:", v8);
+    v9 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("langCode"));
+    -[CoreUserInfo setM_LangCode:](v4, "setM_LangCode:", v9);
+    v10 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("appVersion"));
+    -[CoreUserInfo setM_AppVersion:](v4, "setM_AppVersion:", v10);
+    v11 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("devToken"));
+    -[CoreUserInfo setM_DeviceToken:](v4, "setM_DeviceToken:", v11);
+    v12 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("listUpdatedTime"));
+    -[CoreUserInfo setM_ListLastUpdatedTime:](v4, "setM_ListLastUpdatedTime:", v12);
+    v13 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("itemsUpdatedTime"));
+    -[CoreUserInfo setM_ItemsLastUpdatedTime:](v4, "setM_ItemsLastUpdatedTime:", v13);
+    v14 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("trackingData"));
+    -[CoreUserInfo setM_TrackingData:](v4, "setM_TrackingData:", v14);
+    v15 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("eventsCounter"));
+    -[CoreUserInfo setM_EventsCounter:](v4, "setM_EventsCounter:", v15);
+    v16 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("country"));
+    -[CoreUserInfo setM_Country:](v4, "setM_Country:", v16);
+    v17 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("bundle_Id"));
+    -[CoreUserInfo setM_BundleId:](v4, "setM_BundleId:", v17);
+    v18 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("eauid"));
+    -[CoreUserInfo setM_EAUID:](v4, "setM_EAUID:", v18);
+    -[CoreUserInfo setM_iHWID:](v4, "setM_iHWID:", 0);
+    v19 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("dmgId"));
+    v20 = objc_msgSend(v19, "intValue");
+    -[CoreUserInfo setM_iDMGId:](v4, "setM_iDMGId:", v20);
+    v21 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("appProdId"));
+    v22 = objc_msgSend(v21, "intValue");
+    -[CoreUserInfo setM_iAppProdId:](v4, "setM_iAppProdId:", v22);
+    v23 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("appSellId"));
+    v24 = objc_msgSend(v23, "intValue");
+    -[CoreUserInfo setM_iAppSellId:](v4, "setM_iAppSellId:", v24);
+    v25 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("marketOpt"));
+    v26 = (unsigned __int8)objc_msgSend(v25, "boolValue");
+    -[CoreUserInfo setM_bMarketOpt:](v4, "setM_bMarketOpt:", v26 != 0);
+    v27 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("registered"));
+    v28 = (unsigned __int8)objc_msgSend(v27, "boolValue");
+    -[CoreUserInfo setM_bUserRegistered:](v4, "setM_bUserRegistered:", v28 != 0);
+    v29 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("userLoggingDisabled"));
+    v30 = (unsigned __int8)objc_msgSend(v29, "boolValue");
+    -[CoreUserInfo setM_bUserLoggingDisabled:](v4, "setM_bUserLoggingDisabled:", v30 != 0);
+    v31 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("appLoggingDisabled"));
+    v32 = (unsigned __int8)objc_msgSend(v31, "boolValue");
+    -[CoreUserInfo setM_bAppLoggingDisabled:](v4, "setM_bAppLoggingDisabled:", v32 != 0);
+    v33 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("disabledEvents"));
+    -[CoreUserInfo setM_DisabledEvents:](v4, "setM_DisabledEvents:", v33);
+    v34 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("messages"));
+    -[CoreUserInfo setM_Messages:](v4, "setM_Messages:", v34);
+    v35 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("excludedMessages"));
+    -[CoreUserInfo setM_ExcludedMessageIds:](v4, "setM_ExcludedMessageIds:", v35);
+  }
+  return v4;
+}
+
+------------------------------
+

@@ -1,0 +1,3496 @@
+
+7610. __ZN4Sexy17iPhoneOSAppDriver17InitPostAppLaunchEv  (Address: 0x308644)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::InitPostAppLaunch(Sexy::iPhoneOSAppDriver *this)
+{
+  return (*(int (__fastcall **)(Sexy::iPhoneOSAppDriver *))(*(_DWORD *)this + 284))(this);
+}
+
+
+7611. __ZN4Sexy17iPhoneOSAppDriver4InitEv  (Address: 0x30865c)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::Init(Sexy::iPhoneOSAppDriver *this)
+{
+  ;
+}
+
+
+7612. __ZN4Sexy17iPhoneOSAppDriver19InvalidateTimeStampEv  (Address: 0x308660)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::InvalidateTimeStamp(int this)
+{
+  *(_DWORD *)(this + 52) = 0;
+  *(_DWORD *)(this + 48) = 0;
+  *(_DWORD *)(this + 64) = 0;
+  *(_BYTE *)(this + 56) = 0;
+  return this;
+}
+
+
+7613. __ZN4Sexy17iPhoneOSAppDriver8ShutdownEv  (Address: 0x308678)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::Shutdown(Sexy::iPhoneOSAppDriver *this)
+{
+  ;
+}
+
+
+7614. __ZN4Sexy17iPhoneOSAppDriver6DoExitEi  (Address: 0x30867c)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::DoExit(Sexy::iPhoneOSAppDriver *this, int a2)
+{
+  ;
+}
+
+
+7615. __ZN4Sexy17iPhoneOSAppDriver12Remove3DDataEPNS_11MemoryImageE  (Address: 0x308680)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::Remove3DData(int a1)
+{
+  int result; // r0
+
+  result = *(_DWORD *)(a1 + 12);
+  if ( result )
+    return (*(int (__fastcall **)(int))(*(_DWORD *)result + 44))(result);
+  return result;
+}
+
+
+7616. __ZN4Sexy17iPhoneOSAppDriver10BeginPopupEv  (Address: 0x3086a4)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::BeginPopup(Sexy::iPhoneOSAppDriver *this)
+{
+  ;
+}
+
+
+7617. __ZN4Sexy17iPhoneOSAppDriver8EndPopupEv  (Address: 0x3086a8)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::EndPopup(Sexy::iPhoneOSAppDriver *this)
+{
+  ;
+}
+
+
+7618. __ZN4Sexy17iPhoneOSAppDriver6MsgBoxERKSsS2_i  (Address: 0x3086ac)
+伪c代码:
+int Sexy::iPhoneOSAppDriver::MsgBox()
+{
+  return 0;
+}
+
+
+7619. __ZN4Sexy17iPhoneOSAppDriver6MsgBoxERKSbIwSt11char_traitsIwESaIwEES6_i  (Address: 0x3086b4)
+伪c代码:
+int Sexy::iPhoneOSAppDriver::MsgBox()
+{
+  return 0;
+}
+
+
+7620. __ZN4Sexy17iPhoneOSAppDriver5PopupERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x3086bc)
+伪c代码:
+void Sexy::iPhoneOSAppDriver::Popup()
+{
+  ;
+}
+
+
+7621. __ZN4Sexy17iPhoneOSAppDriver14DoParseCmdLineEv  (Address: 0x3086c0)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::DoParseCmdLine(Sexy::iPhoneOSAppDriver *this)
+{
+  ;
+}
+
+
+7622. __ZN4Sexy17iPhoneOSAppDriver12ParseCmdLineERKSs  (Address: 0x3086c4)
+伪c代码:
+void Sexy::iPhoneOSAppDriver::ParseCmdLine()
+{
+  ;
+}
+
+
+7623. __ZN4Sexy17iPhoneOSAppDriver18HandleCmdLineParamERKSsS2_  (Address: 0x3086c8)
+伪c代码:
+void Sexy::iPhoneOSAppDriver::HandleCmdLineParam()
+{
+  ;
+}
+
+
+7624. __ZN4Sexy17iPhoneOSAppDriver15CopyToClipboardERKSs  (Address: 0x3086cc)
+伪c代码:
+void Sexy::iPhoneOSAppDriver::CopyToClipboard()
+{
+  ;
+}
+
+
+7625. __ZN4Sexy17iPhoneOSAppDriver9SetCursorEi  (Address: 0x3086d0)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::SetCursor(Sexy::iPhoneOSAppDriver *this, int a2)
+{
+  ;
+}
+
+
+7626. __ZN4Sexy17iPhoneOSAppDriver9GetCursorEv  (Address: 0x3086d4)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::GetCursor(Sexy::iPhoneOSAppDriver *this)
+{
+  return 0;
+}
+
+
+7627. __ZN4Sexy17iPhoneOSAppDriver19EnableCustomCursorsEb  (Address: 0x3086dc)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::EnableCustomCursors(Sexy::iPhoneOSAppDriver *this, bool a2)
+{
+  ;
+}
+
+
+7628. __ZN4Sexy17iPhoneOSAppDriver14SetCursorImageEiPNS_5ImageE  (Address: 0x3086e0)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::SetCursorImage(Sexy::iPhoneOSAppDriver *this, int a2, Image *a3)
+{
+  ;
+}
+
+
+7629. __ZN4Sexy17iPhoneOSAppDriver16SwitchScreenModeEv  (Address: 0x3086e4)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::SwitchScreenMode(Sexy::iPhoneOSAppDriver *this)
+{
+  ;
+}
+
+
+7630. __ZN4Sexy17iPhoneOSAppDriver16SwitchScreenModeEb  (Address: 0x3086e8)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::SwitchScreenMode(Sexy::iPhoneOSAppDriver *this, bool a2)
+{
+  ;
+}
+
+
+7631. __ZN4Sexy17iPhoneOSAppDriver16SwitchScreenModeEbbb  (Address: 0x3086ec)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::SwitchScreenMode(Sexy::iPhoneOSAppDriver *this, bool a2, bool a3, bool a4)
+{
+  ;
+}
+
+
+7632. __ZN4Sexy17iPhoneOSAppDriver12DebugKeyDownEi  (Address: 0x3086f0)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::DebugKeyDown(Sexy::iPhoneOSAppDriver *this, int a2)
+{
+  int v2; // r2
+
+  if ( a2 == 44 )
+  {
+    *((_BYTE *)this + 169) = *((_BYTE *)this + 169) == 0;
+    return 1;
+  }
+  v2 = 0;
+  if ( a2 == 63 )
+  {
+    *((_BYTE *)this + 168) = *((_BYTE *)this + 168) == 0;
+    return 1;
+  }
+  return v2;
+}
+
+
+7633. __ZN4Sexy17iPhoneOSAppDriver17DebugKeyDownAsyncEibb  (Address: 0x30873c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::DebugKeyDownAsync(Sexy::iPhoneOSAppDriver *this, int a2, bool a3, bool a4)
+{
+  return 0;
+}
+
+
+7634. __ZN4Sexy17iPhoneOSAppDriver15Is3DAcceleratedEv  (Address: 0x308744)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::Is3DAccelerated(Sexy::iPhoneOSAppDriver *this)
+{
+  return 1;
+}
+
+
+7635. __ZN4Sexy17iPhoneOSAppDriver25Is3DAccelerationSupportedEv  (Address: 0x30874c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::Is3DAccelerationSupported(Sexy::iPhoneOSAppDriver *this)
+{
+  return 1;
+}
+
+
+7636. __ZN4Sexy17iPhoneOSAppDriver27Is3DAccelerationRecommendedEv  (Address: 0x308754)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::Is3DAccelerationRecommended(Sexy::iPhoneOSAppDriver *this)
+{
+  return 1;
+}
+
+
+7637. __ZN4Sexy17iPhoneOSAppDriver15Set3DAccleratedEbb  (Address: 0x30875c)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::Set3DAcclerated(Sexy::iPhoneOSAppDriver *this, bool a2, bool a3)
+{
+  ;
+}
+
+
+7638. __ZN4Sexy17iPhoneOSAppDriver14CheckSignatureERKNS_6BufferERKSs  (Address: 0x308760)
+伪c代码:
+int Sexy::iPhoneOSAppDriver::CheckSignature()
+{
+  return 1;
+}
+
+
+7639. __ZN4Sexy17iPhoneOSAppDriver18ReloadAllResourcesEv  (Address: 0x308768)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ReloadAllResources(Sexy::iPhoneOSAppDriver *this)
+{
+  return 1;
+}
+
+
+7640. __ZN4Sexy17iPhoneOSAppDriver16ConfigGetSubKeysERKSsPSt6vectorISsSaISsEE  (Address: 0x308770)
+伪c代码:
+int Sexy::iPhoneOSAppDriver::ConfigGetSubKeys()
+{
+  return 0;
+}
+
+
+7641. __ZN4Sexy17iPhoneOSAppDriver14ConfigReadDataERKSsPhPm  (Address: 0x308778)
+伪c代码:
+int Sexy::iPhoneOSAppDriver::ConfigReadData()
+{
+  return 0;
+}
+
+
+7642. __ZN4Sexy17iPhoneOSAppDriver16ConfigEraseValueERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x308780)
+伪c代码:
+void Sexy::iPhoneOSAppDriver::ConfigEraseValue()
+{
+  ;
+}
+
+
+7643. __ZN4Sexy17iPhoneOSAppDriver24DeviceOrientationChangedENS_17DeviceOrientationE  (Address: 0x308784)
+伪c代码:
+void Sexy::iPhoneOSAppDriver::DeviceOrientationChanged()
+{
+  ;
+}
+
+
+7644. __ZN4Sexy17iPhoneOSAppDriver26AccelerometerDidAccelerateEdddd  (Address: 0x308788)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::AccelerometerDidAccelerate(
+        Sexy::iPhoneOSAppDriver *this,
+        double a2,
+        double a3,
+        double a4,
+        double a5)
+{
+  ;
+}
+
+
+7645. __ZN4Sexy17iPhoneOSAppDriver28MapLogicalPointToScreenPointEffPfS1_  (Address: 0x30878c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::MapLogicalPointToScreenPoint(
+        int this,
+        float a2,
+        float a3,
+        float *a4,
+        float *a5)
+{
+  float32x2_t v5; // d0
+  float32x2_t v6; // d1
+  int32x2_t v7; // d2
+  int32x2_t v8; // d1
+
+  v6.f32[0] = a2;
+  v5.f32[0] = a3;
+  switch ( *(_DWORD *)(this + 152) )
+  {
+    case 1:
+      *a4 = a2;
+      *a5 = a3;
+      break;
+    case 2:
+      v7.i32[0] = *(_DWORD *)(this + 20);
+      v8 = (int32x2_t)vsub_f32(vcvt_f32_s32(v7), v6);
+      *a4 = *(float *)v8.i32;
+      v8.i32[0] = *(_DWORD *)(this + 24);
+      *(_DWORD *)a5 = vsub_f32(vcvt_f32_s32(v8), v5).u32[0];
+      break;
+    case 3:
+      v7.i32[0] = *(_DWORD *)(this + 20);
+      *(_DWORD *)a4 = vsub_f32(vcvt_f32_s32(v7), v5).u32[0];
+      *a5 = a2;
+      break;
+    case 4:
+      *a4 = a3;
+      v5.i32[0] = *(_DWORD *)(this + 24);
+      *(_DWORD *)a5 = vsub_f32(vcvt_f32_s32((int32x2_t)v5), v6).u32[0];
+      break;
+    default:
+      this = -1082130432;
+      *a4 = -1.0;
+      *a5 = -1.0;
+      break;
+  }
+  return this;
+}
+
+
+7646. __ZN4Sexy17iPhoneOSAppDriver15GetScreenMatrixEv  (Address: 0x308854)
+伪c代码:
+char *__fastcall Sexy::iPhoneOSAppDriver::GetScreenMatrix(Sexy::iPhoneOSAppDriver *this)
+{
+  return (char *)this + 68;
+}
+
+
+7647. __ZN4Sexy17iPhoneOSAppDriver18ShouldPauseUpdatesEv  (Address: 0x30885c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ShouldPauseUpdates(Sexy::iPhoneOSAppDriver *this)
+{
+  return *((unsigned __int8 *)this + 36);
+}
+
+
+7648. __ZN4Sexy17iPhoneOSAppDriver20OnAppEnterForegroundEv  (Address: 0x308864)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::OnAppEnterForeground(Sexy::iPhoneOSAppDriver *this)
+{
+  int v2; // r0
+  int result; // r0
+
+  v2 = *((_DWORD *)this + 1);
+  if ( v2 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v2 + 116))(v2);
+  result = 0;
+  *((_BYTE *)this + 184) = 0;
+  return result;
+}
+
+
+7649. __ZN4Sexy17iPhoneOSAppDriver20OnAppEnterBackgroundEv  (Address: 0x308894)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::OnAppEnterBackground(Sexy::iPhoneOSAppDriver *this)
+{
+  int v2; // r0
+  int result; // r0
+
+  v2 = *((_DWORD *)this + 1);
+  if ( v2 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v2 + 112))(v2);
+  result = 1;
+  *((_BYTE *)this + 184) = 1;
+  return result;
+}
+
+
+7650. __ZN4Sexy17iPhoneOSAppDriver20OnAppDidBecomeActiveEv  (Address: 0x3088c4)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::OnAppDidBecomeActive(Sexy::iPhoneOSAppDriver *this)
+{
+  int result; // r0
+
+  result = *((_DWORD *)this + 1);
+  if ( result )
+    return (*(int (__fastcall **)(int))(*(_DWORD *)result + 120))(result);
+  return result;
+}
+
+
+7651. __ZN4Sexy17iPhoneOSAppDriver21OnAppWillResignActiveEv  (Address: 0x3088e8)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::OnAppWillResignActive(Sexy::iPhoneOSAppDriver *this)
+{
+  int result; // r0
+
+  result = *((_DWORD *)this + 1);
+  if ( result )
+    return (*(int (__fastcall **)(int))(*(_DWORD *)result + 124))(result);
+  return result;
+}
+
+
+7652. __ZN4Sexy17iPhoneOSAppDriver12GetClipboardEv  (Address: 0x30890c)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::GetClipboard(Sexy::iPhoneOSAppDriver *this, int a2)
+{
+  _BYTE v3[8]; // [sp+8h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v3, a2);
+  std::string::string(this, "", v3);
+  std::allocator<char>::~allocator(v3);
+}
+
+
+7653. __ZN4Sexy17iPhoneOSAppDriver14GetGameSEHInfoEv  (Address: 0x3089fc)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::GetGameSEHInfo(Sexy::iPhoneOSAppDriver *this, int a2)
+{
+  _BYTE v3[8]; // [sp+8h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v3, a2);
+  std::string::string(this, "", v3);
+  std::allocator<char>::~allocator(v3);
+}
+
+
+7654. __ZN4Sexy17iPhoneOSAppDriver24GetLoadingThreadProgressEv  (Address: 0x308aec)
+伪c代码:
+double __fastcall Sexy::iPhoneOSAppDriver::GetLoadingThreadProgress(Sexy::iPhoneOSAppDriver *this)
+{
+  int v1; // r0
+  int v3; // r1
+  int *v4; // r0
+  double v5; // d16
+
+  v1 = *((_DWORD *)this + 1);
+  if ( *(_BYTE *)(v1 + 1379) )
+    return 1.0;
+  if ( !*(_BYTE *)(v1 + 1377) )
+    return 0.0;
+  v3 = *(_DWORD *)(v1 + 1408);
+  if ( !v3 )
+    return 0.0;
+  v4 = (int *)(v1 + 1412);
+  v5 = 1.0;
+  if ( (double)*v4 / (double)v3 < 1.0 )
+    return (double)*v4 / (double)v3;
+  return v5;
+}
+
+
+7655. __ZN4Sexy17iPhoneOSAppDriver15TouchesCanceledEv  (Address: 0x308b74)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::TouchesCanceled(Sexy::iPhoneOSAppDriver *this)
+{
+  int result; // r0
+
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 1) + 420))(*((_DWORD *)this + 1));
+  result = *((_DWORD *)this + 39);
+  *((_DWORD *)this + 40) = result;
+  return result;
+}
+
+
+7656. __ZN4Sexy17iPhoneOSAppDriver8RotateUIENS_14UI_ORIENTATIONES1_  (Address: 0x308b9c)
+伪c代码:
+unsigned __int64 __fastcall Sexy::iPhoneOSAppDriver::RotateUI(int a1, int a2, int a3)
+{
+  float *v4; // r0
+  float v5; // s2
+  uint64_t v6; // kr00_8
+  int v7; // r0
+  unsigned __int64 result; // r0
+  float v9; // [sp+4h] [bp-20h] BYREF
+  float v10[7]; // [sp+8h] [bp-1Ch] BYREF
+
+  *(_DWORD *)(a1 + 148) = a3;
+  v4 = (float *)((char *)&Sexy::iPhoneOSAppDriver::RotateUI(Sexy::UI_ORIENTATION,Sexy::UI_ORIENTATION)::RotationTab
+               + 40 * a2
+               + 8 * a3);
+  v5 = v4[1];
+  v10[0] = *v4;
+  v9 = v5;
+  Sexy::KeyInterpolator<float>::SetKey(*(_DWORD *)(a1 + 140), 0, v10, 1, 1);
+  Sexy::KeyInterpolator<float>::SetKey(*(_DWORD *)(a1 + 140), 300, &v9, 1, 1);
+  v6 = mach_absolute_time();
+  v7 = dword_5331B4;
+  if ( !dword_5331B4 )
+  {
+    mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v7 = dword_5331B4;
+  }
+  result = v6
+         / ((unsigned int)v7
+          * (unsigned __int64)(unsigned int)&loc_F4240
+          / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+  *(_QWORD *)(a1 + 132) = result;
+  *(_BYTE *)(a1 + 36) = 1;
+  *(_BYTE *)(a1 + 144) = 0;
+  return result;
+}
+
+
+7657. __ZN4Sexy17iPhoneOSAppDriver18ClearUpdateBacklogEb  (Address: 0x308c94)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ClearUpdateBacklog(Sexy::iPhoneOSAppDriver *this, int a2)
+{
+  int v4; // r6
+  uint64_t v5; // kr00_8
+  int v6; // r0
+  unsigned __int64 v7; // r0
+
+  v4 = *((_DWORD *)this + 1);
+  v5 = mach_absolute_time();
+  v6 = dword_5331B4;
+  if ( !dword_5331B4 )
+  {
+    mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v6 = dword_5331B4;
+  }
+  v7 = v5
+     / ((unsigned int)v6
+      * (unsigned __int64)(unsigned int)&loc_F4240
+      / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+  *(_QWORD *)(v4 + 1224) = v7;
+  LODWORD(v7) = *((_DWORD *)this + 1);
+  if ( a2 )
+    HIDWORD(v7) = 1000;
+  *(_DWORD *)(v7 + 1216) = 0;
+  *(_DWORD *)(v7 + 1220) = 0;
+  if ( a2 )
+  {
+    LODWORD(v7) = *((_DWORD *)this + 1);
+    *(_DWORD *)(v7 + 80) = HIDWORD(v7);
+  }
+  return v7;
+}
+
+
+7658. __ZN4Sexy17iPhoneOSAppDriver5StartEv  (Address: 0x308d40)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::Start(Sexy::iPhoneOSAppDriver *this)
+{
+  uint64_t v2; // kr00_8
+  int v3; // r0
+  unsigned __int64 v4; // r2
+  unsigned __int64 v5; // r0
+
+  if ( *(_BYTE *)(*((_DWORD *)this + 1) + 1376) )
+    (*(void (__fastcall **)(Sexy::iPhoneOSAppDriver *))(*(_DWORD *)this + 92))(this);
+  v2 = mach_absolute_time();
+  v3 = dword_5331B4;
+  if ( !dword_5331B4 )
+  {
+    mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v3 = dword_5331B4;
+  }
+  v4 = (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1333) = 1;
+  v5 = v2 / ((unsigned int)v3 * (unsigned __int64)(unsigned int)&loc_F4240 / v4);
+  *(_QWORD *)(*((_DWORD *)this + 1) + 1232) = v5;
+  *(_QWORD *)(*((_DWORD *)this + 1) + 1240) = v5;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 912) = v5;
+  return v5;
+}
+
+
+7659. __ZN4Sexy17iPhoneOSAppDriver17GetOptimizedImageERKSsbb  (Address: 0x308e08)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::GetOptimizedImage(
+        Sexy::iPhoneOSGraphicsDriver **this,
+        const std::string *a2,
+        bool a3,
+        bool a4)
+{
+  return Sexy::iPhoneOSGraphicsDriver::GetOptimizedImage(this[3], a2, a3, a4);
+}
+
+
+7660. __ZN4Sexy17iPhoneOSAppDriver14TransformTouchEPNS_5TouchE  (Address: 0x308e1c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::TransformTouch(Sexy::iPhoneOSAppDriver *this, Touch *a2)
+{
+  int32x2_t v2; // d0
+  int32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d3
+  __int32 v7; // kr0C_4
+  float32x2_t v8; // d1
+  float32x2_t v9; // d0
+  unsigned __int32 v10; // s2
+  int32x2_t v11; // d0
+  int *p_mY; // r5
+  int32x2_t v13; // d1
+  TPoint<int> *p_var3; // r6
+  __int32 v15; // kr1C_4
+  float32x2_t v16; // d1
+  float32x2_t v17; // d0
+  unsigned __int32 v18; // s2
+
+  v2.i32[0] = a2->var2.mX;
+  v3.i32[0] = a2->var2.mY;
+  v7 = v2.i32[1];
+  v8 = vcvt_f32_s32(v3);
+  v9 = vcvt_f32_s32(v2);
+  v4.i32[0] = v8.i32[0];
+  switch ( *((_DWORD *)this + 38) )
+  {
+    case 1:
+      break;
+    case 2:
+      v4.i32[0] = *((_DWORD *)this + 5);
+      v5.i32[0] = *((_DWORD *)this + 6);
+      v5 = vcvt_f32_s32((int32x2_t)v5);
+      v9 = vsub_f32(vcvt_f32_s32((int32x2_t)v4), v9);
+      v4 = vsub_f32(v5, v8);
+      break;
+    case 3:
+      v4.i32[0] = *((_DWORD *)this + 5);
+      v4 = vsub_f32(vcvt_f32_s32((int32x2_t)v4), v9);
+      v9.i32[0] = v8.i32[0];
+      break;
+    case 4:
+      v4.i32[0] = *((_DWORD *)this + 6);
+      v4 = vcvt_f32_s32((int32x2_t)v4);
+      v10 = vsub_f32(v4, v8).u32[0];
+      v4.i32[0] = v9.i32[0];
+      v9.i32[0] = v10;
+      break;
+    default:
+      v4.i32[0] = -1.0;
+      v9 = (float32x2_t)__PAIR64__(v7, -1.0);
+      break;
+  }
+  v11 = vcvt_s32_f32(v9);
+  p_mY = &a2->var3.mY;
+  v13 = vcvt_s32_f32(v4);
+  p_var3 = &a2->var3;
+  a2->var2.mX = v11.i32[0];
+  a2->var2.mY = v13.i32[0];
+  v11.i32[0] = a2->var3.mX;
+  v13.i32[0] = a2->var3.mY;
+  v15 = v11.i32[1];
+  v16 = vcvt_f32_s32(v13);
+  v17 = vcvt_f32_s32(v11);
+  v4.i32[0] = v16.i32[0];
+  switch ( *((_DWORD *)this + 38) )
+  {
+    case 1:
+      break;
+    case 2:
+      v4.i32[0] = *((_DWORD *)this + 5);
+      v5.i32[0] = *((_DWORD *)this + 6);
+      v17 = vsub_f32(vcvt_f32_s32((int32x2_t)v4), v17);
+      v4 = vsub_f32(vcvt_f32_s32((int32x2_t)v5), v16);
+      break;
+    case 3:
+      v4.i32[0] = *((_DWORD *)this + 5);
+      v4 = vsub_f32(vcvt_f32_s32((int32x2_t)v4), v17);
+      v17.i32[0] = v16.i32[0];
+      break;
+    case 4:
+      v4.i32[0] = *((_DWORD *)this + 6);
+      v4 = vcvt_f32_s32((int32x2_t)v4);
+      v18 = vsub_f32(v4, v16).u32[0];
+      v4.i32[0] = v17.i32[0];
+      v17.i32[0] = v18;
+      break;
+    default:
+      v4.i32[0] = -1.0;
+      v17 = (float32x2_t)__PAIR64__(v15, -1.0);
+      break;
+  }
+  p_var3->mX = vcvt_s32_f32(v17).u32[0];
+  *p_mY = vcvt_s32_f32(v4).u32[0];
+  Sexy::WidgetManager::RemapMouse(*(Sexy::WidgetManager **)(*((_DWORD *)this + 1) + 768), &a2->var2.mX, &a2->var2.mY);
+  return Sexy::WidgetManager::RemapMouse(*(Sexy::WidgetManager **)(*((_DWORD *)this + 1) + 768), &p_var3->mX, p_mY);
+}
+
+
+7661. __ZN4Sexy17iPhoneOSAppDriver10TouchEndedEPNS_5TouchE  (Address: 0x308fb0)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::TouchEnded(Sexy::iPhoneOSAppDriver *this, Touch *a2)
+{
+  __int64 v4; // r0
+  int v5; // r8
+  int v6; // r2
+  int i; // r12
+  int v8; // r2
+  void *v9; // r9
+  void *var0; // r4
+  int v11; // r0
+  int v12; // r1
+  int v13; // r0
+  int v14; // r1
+  int v15; // r2
+  int v16; // r3
+  int v17; // r12
+  int v18; // lr
+  int v19; // r6
+  int v20; // r0
+  int v21; // r2
+
+  Sexy::iPhoneOSAppDriver::TransformTouch(this, a2);
+  (*(void (__fastcall **)(_DWORD, Touch *))(**((_DWORD **)this + 1) + 412))(*((_DWORD *)this + 1), a2);
+  v4 = *(_QWORD *)((char *)this + 156);
+  v5 = *((_DWORD *)this + 39);
+  v6 = (((HIDWORD(v4) - (int)v4) / 40) >> 2) + 1;
+  for ( i = 0; ; ++i )
+  {
+    if ( --v6 <= 0 )
+    {
+      LODWORD(v4) = (HIDWORD(v4) - v5) / 40;
+      switch ( (_DWORD)v4 )
+      {
+        case 3:
+          var0 = a2->var0;
+          LODWORD(v4) = *(_DWORD *)v5;
+          if ( var0 == *(void **)v5 )
+            goto LABEL_24;
+          v5 += 40;
+          break;
+        case 2:
+          var0 = a2->var0;
+          break;
+        case 1:
+          var0 = a2->var0;
+          goto LABEL_21;
+        default:
+          return v4;
+      }
+      LODWORD(v4) = *(_DWORD *)v5;
+      if ( var0 == *(void **)v5 )
+        goto LABEL_24;
+      v5 += 40;
+LABEL_21:
+      LODWORD(v4) = *(_DWORD *)v5;
+      if ( var0 != *(void **)v5 )
+        return v4;
+      goto LABEL_24;
+    }
+    v9 = a2->var0;
+    if ( a2->var0 == *(void **)v5 )
+    {
+      v5 = v4 + 160 * i;
+      goto LABEL_24;
+    }
+    if ( v9 == *(void **)(v5 + 40) )
+      break;
+    if ( v9 == *(void **)(v5 + 80) )
+    {
+      v8 = (4 * i) | 2;
+      goto LABEL_2;
+    }
+    if ( v9 == *(void **)(v5 + 120) )
+    {
+      v8 = (4 * i) | 3;
+LABEL_2:
+      v5 = v4 + 40 * v8;
+      goto LABEL_24;
+    }
+    v5 += 160;
+  }
+  v5 += 40;
+LABEL_24:
+  if ( v5 != HIDWORD(v4) )
+  {
+    if ( v5 + 40 != HIDWORD(v4) )
+    {
+      v11 = HIDWORD(v4) - (v5 + 40);
+      if ( v11 >= 1 )
+      {
+        v12 = v11 / 40;
+        v13 = v11 / -40;
+        if ( v12 > 0 )
+          v13 = -1;
+        v14 = v12 + v13 + 1;
+        do
+        {
+          v15 = *(_DWORD *)(v5 + 48);
+          v16 = *(_DWORD *)(v5 + 52);
+          v17 = *(_DWORD *)(v5 + 56);
+          v18 = *(_DWORD *)(v5 + 60);
+          --v14;
+          v19 = *(_DWORD *)(v5 + 40);
+          *(_DWORD *)(v5 + 4) = *(_DWORD *)(v5 + 44);
+          *(_DWORD *)(v5 + 8) = v15;
+          *(_DWORD *)(v5 + 12) = v16;
+          *(_DWORD *)(v5 + 16) = v17;
+          *(_DWORD *)(v5 + 20) = v18;
+          *(_DWORD *)v5 = v19;
+          v20 = *(_DWORD *)(v5 + 64);
+          v21 = *(_DWORD *)(v5 + 68);
+          *(_QWORD *)(v5 + 32) = *(_QWORD *)(v5 + 72);
+          *(_DWORD *)(v5 + 28) = v21;
+          *(_DWORD *)(v5 + 24) = v20;
+          v5 += 40;
+        }
+        while ( v14 );
+        HIDWORD(v4) = *((_DWORD *)this + 40);
+      }
+    }
+    LODWORD(v4) = HIDWORD(v4) - 40;
+    *((_DWORD *)this + 40) = HIDWORD(v4) - 40;
+  }
+  return v4;
+}
+
+
+7662. __ZN4Sexy17iPhoneOSAppDriver10TouchMovedEPNS_5TouchE  (Address: 0x309188)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::TouchMoved(Sexy::iPhoneOSAppDriver *this, Touch *a2)
+{
+  __int64 v4; // r0
+  int v5; // r6
+  int v6; // r2
+  int i; // r12
+  int v8; // r2
+  void *var0; // r8
+  void *var1; // r1
+  int mX; // r2
+  int mY; // r3
+  int v13; // r12
+  int v14; // lr
+
+  Sexy::iPhoneOSAppDriver::TransformTouch(this, a2);
+  (*(void (__fastcall **)(_DWORD, Touch *))(**((_DWORD **)this + 1) + 416))(*((_DWORD *)this + 1), a2);
+  v4 = *(_QWORD *)((char *)this + 156);
+  v5 = v4;
+  v6 = (((HIDWORD(v4) - (int)v4) / 40) >> 2) + 1;
+  for ( i = 0; ; ++i )
+  {
+    if ( --v6 <= 0 )
+    {
+      LODWORD(v4) = (HIDWORD(v4) - v5) / 40;
+      switch ( (_DWORD)v4 )
+      {
+        case 3:
+          LODWORD(v4) = a2->var0;
+          if ( a2->var0 == *(void **)v5 )
+            goto LABEL_24;
+          v5 += 40;
+          break;
+        case 2:
+          LODWORD(v4) = a2->var0;
+          break;
+        case 1:
+          LODWORD(v4) = a2->var0;
+          goto LABEL_21;
+        default:
+          return v4;
+      }
+      if ( (_DWORD)v4 == *(_DWORD *)v5 )
+        goto LABEL_24;
+      v5 += 40;
+LABEL_21:
+      if ( (_DWORD)v4 != *(_DWORD *)v5 )
+        return v4;
+      goto LABEL_24;
+    }
+    var0 = a2->var0;
+    if ( a2->var0 == *(void **)v5 )
+    {
+      v5 = v4 + 160 * i;
+      goto LABEL_24;
+    }
+    if ( var0 == *(void **)(v5 + 40) )
+      break;
+    if ( var0 == *(void **)(v5 + 80) )
+    {
+      v8 = (4 * i) | 2;
+      goto LABEL_2;
+    }
+    if ( var0 == *(void **)(v5 + 120) )
+    {
+      v8 = (4 * i) | 3;
+LABEL_2:
+      v5 = v4 + 40 * v8;
+      goto LABEL_24;
+    }
+    v5 += 160;
+  }
+  v5 += 40;
+LABEL_24:
+  if ( v5 != HIDWORD(v4) )
+  {
+    var1 = a2->var1;
+    mX = a2->var2.mX;
+    mY = a2->var2.mY;
+    v13 = a2->var3.mX;
+    v14 = a2->var3.mY;
+    *(_DWORD *)v5 = a2->var0;
+    *(_DWORD *)(v5 + 4) = var1;
+    *(_DWORD *)(v5 + 8) = mX;
+    *(_DWORD *)(v5 + 12) = mY;
+    *(_DWORD *)(v5 + 16) = v13;
+    *(_DWORD *)(v5 + 20) = v14;
+    v4 = *(_QWORD *)&a2->var4;
+    *(double *)(v5 + 32) = *(double *)((char *)&a2->var5 + 4);
+    *(_QWORD *)(v5 + 24) = v4;
+  }
+  return v4;
+}
+
+
+7663. __ZN4Sexy17iPhoneOSAppDriver10TouchBeganEPNS_5TouchE  (Address: 0x309304)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::TouchBegan(Sexy::iPhoneOSAppDriver *this, Touch *a2)
+{
+  int v4; // r1
+  int result; // r0
+
+  Sexy::iPhoneOSAppDriver::TransformTouch(this, a2);
+  (*(void (__fastcall **)(_DWORD, Touch *))(**((_DWORD **)this + 1) + 408))(*((_DWORD *)this + 1), a2);
+  v4 = *((_DWORD *)this + 40);
+  if ( v4 == *((_DWORD *)this + 41) )
+    return std::vector<Sexy::Touch>::_M_insert_aux((char *)this + 156);
+  result = 0;
+  if ( v4 )
+  {
+    *(_DWORD *)v4 = a2->var0;
+    *(_DWORD *)(v4 + 4) = a2->var1;
+    *(_DWORD *)(v4 + 8) = a2->var2.mX;
+    *(_DWORD *)(v4 + 12) = a2->var2.mY;
+    *(_DWORD *)(v4 + 16) = a2->var3.mX;
+    *(_DWORD *)(v4 + 20) = a2->var3.mY;
+    *(_DWORD *)(v4 + 24) = a2->var4;
+    *(double *)(v4 + 28) = a2->var5;
+    *(_DWORD *)(v4 + 36) = a2->var6;
+    result = *((_DWORD *)this + 40);
+  }
+  *((_DWORD *)this + 40) = result + 40;
+  return result;
+}
+
+
+7664. __ZN4Sexy17iPhoneOSAppDriverD0Ev  (Address: 0x3093b0)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::~iPhoneOSAppDriver(Sexy::iPhoneOSAppDriver *this)
+{
+  void *v1; // r0
+
+  *(_DWORD *)this = off_5455B8;
+  std::wstring::~wstring((char *)this + 180);
+  std::wstring::~wstring((char *)this + 176);
+  v1 = (void *)*((_DWORD *)this + 39);
+  if ( v1 )
+    operator delete(v1);
+  operator delete(this);
+}
+
+
+7665. __ZN4Sexy17iPhoneOSAppDriverD1Ev  (Address: 0x309520)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::~iPhoneOSAppDriver(Sexy::iPhoneOSAppDriver *this)
+{
+  void *v1; // r0
+
+  *(_DWORD *)this = off_5455B8;
+  std::wstring::~wstring((char *)this + 180);
+  std::wstring::~wstring((char *)this + 176);
+  v1 = (void *)*((_DWORD *)this + 39);
+  if ( v1 )
+    operator delete(v1);
+}
+
+
+7666. __ZN4Sexy17iPhoneOSAppDriver13InitAppDriverEv  (Address: 0x309688)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::InitAppDriver(Sexy::iPhoneOSAppDriver *this)
+{
+  int v1; // r5
+  uint64_t v2; // kr00_8
+  int v3; // r0
+  int v4; // r0
+  int v5; // r0
+  int v6; // r0
+  int v7; // r0
+  int v8; // r5
+  uint64_t v9; // r0
+  unsigned int v10; // r4
+  int v11; // r0
+  unsigned int v12; // r6
+  int v13; // r8
+  int v14; // r4
+  uint64_t v15; // r0
+  unsigned int v16; // r6
+  int v17; // r0
+  unsigned int v18; // r10
+  int v19; // r0
+  int v20; // r0
+  int v21; // r0
+  int v22; // r0
+  int *v23; // r3
+  int v24; // r0
+  int v25; // r1
+  int v26; // r4
+  int v27; // r0
+  int v28; // r4
+  int v29; // r4
+  int v30; // r1
+  int v31; // r4
+  int v32; // r1
+  int v33; // r4
+  int v34; // r1
+  int v35; // r4
+  int v36; // r1
+  int v37; // r4
+  int v38; // r1
+  int v40; // [sp+8h] [bp-160h]
+  _BYTE v42[8]; // [sp+10h] [bp-158h] BYREF
+  _BYTE v43[8]; // [sp+18h] [bp-150h] BYREF
+  _BYTE v44[8]; // [sp+20h] [bp-148h] BYREF
+  _BYTE v45[8]; // [sp+28h] [bp-140h] BYREF
+  _BYTE v46[8]; // [sp+30h] [bp-138h] BYREF
+  _BYTE v47[8]; // [sp+38h] [bp-130h] BYREF
+  _BYTE v48[8]; // [sp+40h] [bp-128h] BYREF
+  _BYTE v49[8]; // [sp+48h] [bp-120h] BYREF
+  _BYTE v50[8]; // [sp+50h] [bp-118h] BYREF
+  _BYTE v51[8]; // [sp+58h] [bp-110h] BYREF
+  _BYTE v52[8]; // [sp+60h] [bp-108h] BYREF
+  _BYTE v53[8]; // [sp+68h] [bp-100h] BYREF
+  _BYTE v54[8]; // [sp+70h] [bp-F8h] BYREF
+  _BYTE v55[8]; // [sp+78h] [bp-F0h] BYREF
+  _BYTE v56[8]; // [sp+80h] [bp-E8h] BYREF
+  _BYTE v57[8]; // [sp+88h] [bp-E0h] BYREF
+  _BYTE v58[8]; // [sp+90h] [bp-D8h] BYREF
+  _BYTE v59[8]; // [sp+98h] [bp-D0h] BYREF
+  _BYTE v60[8]; // [sp+A0h] [bp-C8h] BYREF
+  _BYTE v61[8]; // [sp+A8h] [bp-C0h] BYREF
+  _BYTE v62[8]; // [sp+B0h] [bp-B8h] BYREF
+  _BYTE v63[8]; // [sp+B8h] [bp-B0h] BYREF
+  _BYTE v64[8]; // [sp+C0h] [bp-A8h] BYREF
+  _BYTE v65[8]; // [sp+C8h] [bp-A0h] BYREF
+  _BYTE v66[8]; // [sp+D0h] [bp-98h] BYREF
+
+  *(_BYTE *)(*((_DWORD *)this + 1) + 158) = 0;
+  *((_DWORD *)this + 43) = 0;
+  v40 = *((_DWORD *)this + 1);
+  Sexy::SysGetProductVersion((Sexy *)v42);
+  std::string::operator=(v40 + 844, v42);
+  std::string::~string((std::string *)v42);
+  std::string::operator=(*((_DWORD *)this + 1) + 76, "");
+  *(_BYTE *)(*((_DWORD *)this + 1) + 827) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 828) = 1;
+  v1 = *((_DWORD *)this + 1);
+  v2 = mach_absolute_time();
+  v3 = dword_5331B4;
+  if ( !dword_5331B4 )
+  {
+    mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v3 = dword_5331B4;
+  }
+  *(_DWORD *)(v1 + 820) = v2
+                        / ((unsigned int)v3
+                         * (unsigned __int64)(unsigned int)&loc_F4240
+                         / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+  *(_BYTE *)(*((_DWORD *)this + 1) + 808) = 0;
+  std::string::operator=(*((_DWORD *)this + 1) + 64, "Product");
+  std::wstring::operator=(*((_DWORD *)this + 1) + 68, &unk_4E8618);
+  *(_BYTE *)(*((_DWORD *)this + 1) + 809) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 810) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 108) = 640;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 112) = 480;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 116) = 16;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 811) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 812) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 813) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 92) = -1;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 96) = -1;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 100) = -1;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 104) = -1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 824) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 825) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 826) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 832) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1200) = 1092616192;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1196) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1252) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1248) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1256) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1260) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1264) = 0;
+  v4 = *((_DWORD *)this + 1);
+  *(_DWORD *)(v4 + 1208) = 0;
+  *(_DWORD *)(v4 + 1212) = 0;
+  v5 = *((_DWORD *)this + 1);
+  *(_DWORD *)(v5 + 1216) = 0;
+  *(_DWORD *)(v5 + 1220) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1206) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1204) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1205) = 0;
+  v6 = *((_DWORD *)this + 1);
+  *(_DWORD *)(v6 + 1224) = 0;
+  *(_DWORD *)(v6 + 1228) = 0;
+  v7 = *((_DWORD *)this + 1);
+  *(_DWORD *)(v7 + 1272) = 0;
+  *(_DWORD *)(v7 + 1276) = 1072693248;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1268) = 10;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1280) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1284) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1288) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1289) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1316) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1312) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1332) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1333) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1334) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 817) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1335) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1336) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1337) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1379) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1380) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1384) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1396) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1397) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1377) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1376) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1378) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1398) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1408) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1412) = 0;
+  v8 = *((_DWORD *)this + 1);
+  v9 = mach_absolute_time();
+  v10 = v9;
+  v11 = dword_5331B4;
+  v12 = HIDWORD(v9);
+  if ( !dword_5331B4 )
+  {
+    mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v11 = dword_5331B4;
+  }
+  v13 = 0;
+  *(_QWORD *)(v8 + 1292) = __PAIR64__(v12, v10)
+                         / ((unsigned int)v11
+                          * (unsigned __int64)(unsigned int)&loc_F4240
+                          / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+  v14 = *((_DWORD *)this + 1);
+  v15 = mach_absolute_time();
+  v16 = v15;
+  v17 = dword_5331B4;
+  v18 = HIDWORD(v15);
+  if ( !dword_5331B4 )
+  {
+    mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v17 = dword_5331B4;
+  }
+  *(_QWORD *)(v14 + 1300) = __PAIR64__(v18, v16)
+                          / ((unsigned int)v17
+                           * (unsigned __int64)(unsigned int)&loc_F4240
+                           / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1399) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 814) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 815) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1338) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1400) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1401) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 900) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 816) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1402) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 836) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 154) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 155) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1418) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1419) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1420) = 1;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1308) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1192) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 156) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 157) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1417) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1404) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1405) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1406) = 1;
+  *(_QWORD *)(*((_DWORD *)this + 1) + 120) = 0x3FEB333333333333LL;
+  *(_QWORD *)(*((_DWORD *)this + 1) + 128) = 0x3FEB333333333333LL;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 936) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 940) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 944) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 945) = 1;
+  v19 = *((_DWORD *)this + 1);
+  *(_DWORD *)(v19 + 1344) = 0;
+  *(_DWORD *)(v19 + 1348) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1352) = 0;
+  v20 = *((_DWORD *)this + 1);
+  *(_DWORD *)(v20 + 1356) = 0;
+  *(_DWORD *)(v20 + 1360) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1364) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1368) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1340) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1372) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1416) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 152) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 153) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1424) = 100;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1428) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1429) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1430) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1432) = 0;
+  v21 = *((_DWORD *)this + 1);
+  *(_DWORD *)(v21 + 1436) = 0;
+  *(_DWORD *)(v21 + 1440) = 0;
+  v22 = *((_DWORD *)this + 1);
+  *(_DWORD *)(v22 + 1444) = 0;
+  *(_DWORD *)(v22 + 1448) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1452) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1453) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1454) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1455) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1456) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1460) = 6;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1464) = 14;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 80) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1468) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1469) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1488) = 0;
+  Sexy::Ratio::Set((Sexy::Ratio *)(*((_DWORD *)this + 1) + 1492), 4, 3);
+  Sexy::Ratio::Set((Sexy::Ratio *)(*((_DWORD *)this + 1) + 1500), 4, 3);
+  Sexy::Ratio::Set((Sexy::Ratio *)(*((_DWORD *)this + 1) + 1508), 16, 10);
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1403) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1712) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1704) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1708) = 0;
+  Sexy::GetScreenSizeInPixels(
+    this,
+    (Sexy::iPhoneOSAppDriver *)(*((_DWORD *)this + 1) + 1520),
+    (int *)(*((_DWORD *)this + 1) + 1524),
+    v23);
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1528) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 848) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 852) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 856) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 860) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 864) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 868) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 872) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 876) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 880) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 884) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 888) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 892) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 896) = 0;
+  v24 = -256;
+  do
+  {
+    v25 = *((_DWORD *)this + 1) + v24++;
+    *(_BYTE *)(v25 + 509) = v13++;
+  }
+  while ( v24 );
+  v26 = *((_DWORD *)this + 1);
+  v27 = -256;
+  do
+  {
+    v28 = v26 + v27++;
+    *(_BYTE *)(v28 + 765) = -1;
+    v26 = *((_DWORD *)this + 1);
+  }
+  while ( v27 );
+  std::allocator<char>::allocator(v44, -1);
+  std::string::string(v43, "UPDATE_CHECK_TITLE", v44);
+  std::allocator<wchar_t>::allocator(v46);
+  std::wstring::basic_string(v45, &unk_4E8638, v46);
+  Sexy::SexyAppBase::SetString(v26, (const std::string *)v43, (int)v45);
+  std::wstring::~wstring(v45);
+  std::allocator<wchar_t>::~allocator(v46);
+  std::string::~string((std::string *)v43);
+  std::allocator<char>::~allocator(v44);
+  v29 = *((_DWORD *)this + 1);
+  std::allocator<char>::allocator(v48, v30);
+  std::string::string(v47, "UPDATE_CHECK_BODY", v48);
+  std::allocator<wchar_t>::allocator(v50);
+  std::wstring::basic_string(v49, &unk_4E866C, v50);
+  Sexy::SexyAppBase::SetString(v29, (const std::string *)v47, (int)v49);
+  std::wstring::~wstring(v49);
+  std::allocator<wchar_t>::~allocator(v50);
+  std::string::~string((std::string *)v47);
+  std::allocator<char>::~allocator(v48);
+  v31 = *((_DWORD *)this + 1);
+  std::allocator<char>::allocator(v52, v32);
+  std::string::string(v51, "UP_TO_DATE_TITLE", v52);
+  std::allocator<wchar_t>::allocator(v54);
+  std::wstring::basic_string(v53, &unk_4E8770, v54);
+  Sexy::SexyAppBase::SetString(v31, (const std::string *)v51, (int)v53);
+  std::wstring::~wstring(v53);
+  std::allocator<wchar_t>::~allocator(v54);
+  std::string::~string((std::string *)v51);
+  std::allocator<char>::~allocator(v52);
+  v33 = *((_DWORD *)this + 1);
+  std::allocator<char>::allocator(v56, v34);
+  std::string::string(v55, "UP_TO_DATE_BODY", v56);
+  std::allocator<wchar_t>::allocator(v58);
+  std::wstring::basic_string(v57, &unk_4E879C, v58);
+  Sexy::SexyAppBase::SetString(v33, (const std::string *)v55, (int)v57);
+  std::wstring::~wstring(v57);
+  std::allocator<wchar_t>::~allocator(v58);
+  std::string::~string((std::string *)v55);
+  std::allocator<char>::~allocator(v56);
+  v35 = *((_DWORD *)this + 1);
+  std::allocator<char>::allocator(v60, v36);
+  std::string::string(v59, "NEW_VERSION_TITLE", v60);
+  std::allocator<wchar_t>::allocator(v62);
+  std::wstring::basic_string(v61, &unk_4E8894, v62);
+  Sexy::SexyAppBase::SetString(v35, (const std::string *)v59, (int)v61);
+  std::wstring::~wstring(v61);
+  std::allocator<wchar_t>::~allocator(v62);
+  std::string::~string((std::string *)v59);
+  std::allocator<char>::~allocator(v60);
+  v37 = *((_DWORD *)this + 1);
+  std::allocator<char>::allocator(v64, v38);
+  std::string::string(v63, "NEW_VERSION_BODY", v64);
+  std::allocator<wchar_t>::allocator(v66);
+  std::wstring::basic_string(v65, &unk_4E88C4, v66);
+  Sexy::SexyAppBase::SetString(v37, (const std::string *)v63, (int)v65);
+  std::wstring::~wstring(v65);
+  std::allocator<wchar_t>::~allocator(v66);
+  std::string::~string((std::string *)v63);
+  std::allocator<char>::~allocator(v64);
+  Sexy::gIs3D = 1;
+  *((_BYTE *)this + 28) = 0;
+  *((_BYTE *)this + 29) = 0;
+  *((_BYTE *)this + 170) = 0;
+  _MergedGlobals_100 = 0;
+  dword_5E9354 = 0;
+  (*(void (__fastcall **)(Sexy::iPhoneOSAppDriver *))(*(_DWORD *)this + 288))(this);
+  *((_DWORD *)this + 15) = 2;
+  return 1;
+}
+
+
+7667. __ZN4Sexy17iPhoneOSAppDriver13UpdateAppStepEPb  (Address: 0x30a5e0)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::UpdateAppStep(Sexy::iPhoneOSAppDriver *this, bool *a2)
+{
+  float32x2_t v2; // d0
+  bool v3; // zf
+  bool *v4; // r4
+  int result; // r0
+  int v7; // r1
+  _DWORD *v8; // r0
+  int v9; // r0
+  int v10; // r1
+  int v11; // r0
+  int v12; // r6
+
+  v3 = a2 == 0;
+  v4 = a2;
+  if ( a2 )
+    LOBYTE(a2) = 0;
+  result = 0;
+  if ( !v3 )
+    *v4 = (char)a2;
+  v7 = *((_DWORD *)this + 1);
+  if ( !*(_BYTE *)(v7 + 810) )
+  {
+    if ( *(_DWORD *)(v7 + 1260) == 3 )
+    {
+      *(_DWORD *)(v7 + 1260) = 0;
+      v7 = *((_DWORD *)this + 1);
+    }
+    ++*(_DWORD *)(v7 + 1264);
+    v8 = (_DWORD *)*((_DWORD *)this + 1);
+    if ( v8[315] )
+    {
+      v10 = v8[327];
+      if ( v10 )
+      {
+        if ( v10 == 2 )
+        {
+          v2.i32[0] = v8[300];
+          usleep(1000 * vcvt_u32_f32(v2).u32[0]);
+          *(_DWORD *)(*((_DWORD *)this + 1) + 1260) = 3;
+        }
+        else
+        {
+          v8[327] = 2;
+          Sexy::iPhoneOSAppDriver::DoUpdateFrames(this, 1);
+          v11 = *((_DWORD *)this + 1);
+          if ( *(_BYTE *)(v11 + 1428) && !*(_BYTE *)(v11 + 1335) )
+            Sexy::WidgetManager::UpdateFrameF(*(Sexy::WidgetManager **)(v11 + 768), 1.0);
+          Sexy::iPhoneOSAppDriver::DrawDirtyStuff(this, 0);
+        }
+      }
+      else
+      {
+        v12 = v8[314];
+        Sexy::iPhoneOSAppDriver::Process(this, 1);
+        if ( v4 )
+          *v4 = *(_DWORD *)(*((_DWORD *)this + 1) + 1256) != v12;
+      }
+    }
+    else
+    {
+      Sexy::ProcessUIEvents(this, 0);
+      v9 = *((_DWORD *)this + 1);
+      if ( !*(_DWORD *)(v9 + 1260) )
+        *(_DWORD *)(v9 + 1260) = 1;
+    }
+    --*(_DWORD *)(*((_DWORD *)this + 1) + 1264);
+    return 1;
+  }
+  return result;
+}
+
+
+7668. __ZN4Sexy17iPhoneOSAppDriver5PopupERKSs  (Address: 0x30a734)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::Popup(Sexy::iPhoneOSAppDriver *this, const std::string *a2)
+{
+  const char *v2; // r0
+
+  v2 = (const char *)std::string::c_str(a2);
+  return printf("iPhoneOSAppDriver::Popup: %s\n", v2);
+}
+
+
+7669. __ZN4Sexy17iPhoneOSAppDriver7OpenURLERKSsb  (Address: 0x30a75c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::OpenURL(Sexy::iPhoneOSAppDriver *this, const std::string *a2, bool a3)
+{
+  _BYTE *v4; // r2
+  int v7; // r8
+  int v8; // r4
+  uint64_t v9; // r10
+  int v10; // r0
+  unsigned __int64 v11; // r0
+  int v12; // r0
+  int v13; // r2
+
+  v4 = (_BYTE *)*((_DWORD *)this + 1);
+  if ( v4[900] )
+  {
+    v7 = 1;
+    if ( !std::string::compare((std::string *)(v4 + 904), a2) )
+      return v7;
+    v4 = (_BYTE *)*((_DWORD *)this + 1);
+  }
+  v4[901] = a3;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 900) = 1;
+  std::string::operator=(*((_DWORD *)this + 1) + 904, a2);
+  v8 = *((_DWORD *)this + 1);
+  v9 = mach_absolute_time();
+  v10 = dword_5331B4;
+  if ( !dword_5331B4 )
+  {
+    mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v10 = dword_5331B4;
+  }
+  v7 = 0;
+  v11 = v9
+      / ((unsigned int)v10
+       * (unsigned __int64)(unsigned int)&loc_F4240
+       / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+  *(_DWORD *)(v8 + 908) = v11;
+  v12 = Sexy::iPhoneOSSysOpenURL(a2, (const std::string *)HIDWORD(v11));
+  v13 = **((_DWORD **)this + 1);
+  if ( v12 )
+  {
+    (*(void (__fastcall **)(_DWORD, const std::string *))(v13 + 164))(*((_DWORD *)this + 1), a2);
+    *(_BYTE *)(*((_DWORD *)this + 1) + 900) = 0;
+    return 1;
+  }
+  else
+  {
+    (*(void (__fastcall **)(_DWORD, const std::string *))(v13 + 160))(*((_DWORD *)this + 1), a2);
+    *(_BYTE *)(*((_DWORD *)this + 1) + 900) = 0;
+  }
+  return v7;
+}
+
+
+7670. __ZN4Sexy17iPhoneOSAppDriver18StartLoadingThreadEv  (Address: 0x30a88c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::StartLoadingThread(int this)
+{
+  int v1; // r1
+  int v2; // r4
+  pthread_attr_t v3; // [sp+0h] [bp-38h] BYREF
+
+  v1 = *(_DWORD *)(this + 4);
+  if ( !*(_BYTE *)(v1 + 1377) )
+  {
+    v2 = this;
+    *(_BYTE *)(v1 + 1396) = 1;
+    pthread_attr_init(&v3);
+    pthread_create(
+      (pthread_t *)(v2 + 16),
+      &v3,
+      (void *(__cdecl *)(void *))_mac_loading_thread_start_routine,
+      (void *)v2);
+    pthread_attr_destroy(&v3);
+    this = *(_DWORD *)(v2 + 4);
+    *(_BYTE *)(this + 1377) = 1;
+  }
+  return this;
+}
+
+
+7671. __ZN4Sexy17iPhoneOSAppDriver7KeyDownEi  (Address: 0x30a8f8)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::KeyDown(Sexy::iPhoneOSAppDriver *this, int a2)
+{
+  Sexy::WidgetManager::KeyDown(*(_DWORD *)(*((_DWORD *)this + 1) + 768));
+  Sexy::WidgetManager::KeyChar(*(_DWORD *)(*((_DWORD *)this + 1) + 768), a2);
+  return 0;
+}
+
+
+7672. __ZN4Sexy17iPhoneOSAppDriver22IsUIOrientationAllowedENS_14UI_ORIENTATIONE  (Address: 0x30a92c)
+伪c代码:
+bool __fastcall Sexy::iPhoneOSAppDriver::IsUIOrientationAllowed(Sexy *a1, int a2)
+{
+  int StartupUIOrientation; // r0
+  _BOOL4 result; // r0
+  unsigned int v5; // r1
+
+  StartupUIOrientation = Sexy::GetStartupUIOrientation(a1);
+  if ( (unsigned int)(StartupUIOrientation - 3) <= 1 )
+    return (unsigned int)(a2 - 3) < 2;
+  v5 = StartupUIOrientation - 1;
+  result = 0;
+  if ( v5 <= 1 )
+    return (unsigned int)(a2 - 1) < 2;
+  return result;
+}
+
+
+7673. __ZN4Sexy17iPhoneOSAppDriver12ShowKeyboardEv  (Address: 0x30a980)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ShowKeyboard(Sexy::iPhoneOSAppDriver *this)
+{
+  return Sexy::ShowKeyboard(this);
+}
+
+
+7674. __ZN4Sexy17iPhoneOSAppDriver12HideKeyboardEv  (Address: 0x30a990)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::HideKeyboard(Sexy::iPhoneOSAppDriver *this)
+{
+  return Sexy::HideKeyboard(this);
+}
+
+
+7675. __ZN4Sexy17iPhoneOSAppDriver16ConfigReadStringERKSsPSs  (Address: 0x30a9a0)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ConfigReadString(
+        Sexy::iPhoneOSAppDriver *this,
+        const std::string *a2,
+        std::string *a3)
+{
+  const char *v3; // r0
+  const __CFString *v4; // r4
+  CFTypeID v5; // r8
+  CFIndex Length; // r8
+  UniChar *v7; // r10
+  CFRange v8; // r1
+  CFIndex v9; // r0
+  char *v10; // r1
+  char v11; // t1
+  UniChar v14[4]; // [sp+0h] [bp-B0h] BYREF
+  int inited; // [sp+8h] [bp-A8h]
+  std::string *v16; // [sp+Ch] [bp-A4h]
+  int v17; // [sp+10h] [bp-A0h]
+  const std::string *v18; // [sp+14h] [bp-9Ch]
+  _BYTE v19[152]; // [sp+18h] [bp-98h] BYREF
+
+  v16 = a3;
+  v18 = a2;
+  inited = Sexy::iPhoneOSAppDriver::InitConfig(this);
+  v17 = 0;
+  if ( inited )
+  {
+    std::string::string((std::string *)v19, v18);
+    v3 = (const char *)std::string::c_str((std::string *)v19);
+    v4 = CFStringCreateWithCString(kCFAllocatorDefault, v3, 0x600u);
+    v18 = (const std::string *)CFPreferencesCopyAppValue(v4, (CFStringRef)_MergedGlobals_100);
+    CFRelease(v4);
+    std::string::~string((std::string *)v19);
+    v17 = 0;
+    if ( v18 )
+    {
+      v5 = CFGetTypeID(v18);
+      if ( CFStringGetTypeID() == v5 )
+      {
+        Length = CFStringGetLength((CFStringRef)v18);
+        std::string::reserve(v16, Length);
+        v7 = v14;
+        v8.location = 0;
+        v8.length = Length;
+        CFStringGetCharacters((CFStringRef)v18, v8, v14);
+        if ( Length >= 1 )
+        {
+          v9 = Length;
+          v10 = (char *)v14 - ((Length + 4) & 0xFFFFFFFC);
+          do
+          {
+            v11 = *(_BYTE *)v7++;
+            --v9;
+            *v10++ = v11;
+          }
+          while ( v9 );
+        }
+        *((_BYTE *)v14 + Length - ((Length + 4) & 0xFFFFFFFC)) = 0;
+        std::string::operator=(v16, (char *)v14 - ((Length + 4) & 0xFFFFFFFC));
+        CFRelease(v18);
+        return 1;
+      }
+      else
+      {
+        CFRelease(v18);
+        return 0;
+      }
+    }
+  }
+  return v17;
+}
+
+
+7676. __ZN4Sexy17iPhoneOSAppDriver16ConfigReadStringERKSsPSbIwSt11char_traitsIwESaIwEE  (Address: 0x30ac70)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ConfigReadString(Sexy::iPhoneOSAppDriver *a1, const std::string *a2, int a3)
+{
+  const char *v3; // r0
+  const __CFString *v4; // r4
+  CFTypeID v5; // r8
+  int Length; // r8
+  UniChar *v7; // r10
+  CFRange v8; // r1
+  int v9; // r0
+  UniChar *v10; // r1
+  int v11; // t1
+  UniChar v14[4]; // [sp+0h] [bp-B0h] BYREF
+  int inited; // [sp+8h] [bp-A8h]
+  int v16; // [sp+Ch] [bp-A4h]
+  int v17; // [sp+10h] [bp-A0h]
+  const std::string *v18; // [sp+14h] [bp-9Ch]
+  _BYTE v19[152]; // [sp+18h] [bp-98h] BYREF
+
+  v16 = a3;
+  v18 = a2;
+  inited = Sexy::iPhoneOSAppDriver::InitConfig(a1);
+  v17 = 0;
+  if ( inited )
+  {
+    std::string::string((std::string *)v19, v18);
+    v3 = (const char *)std::string::c_str((std::string *)v19);
+    v4 = CFStringCreateWithCString(kCFAllocatorDefault, v3, 0x600u);
+    v18 = (const std::string *)CFPreferencesCopyAppValue(v4, (CFStringRef)_MergedGlobals_100);
+    CFRelease(v4);
+    std::string::~string((std::string *)v19);
+    v17 = 0;
+    if ( v18 )
+    {
+      v5 = CFGetTypeID(v18);
+      if ( CFStringGetTypeID() == v5 )
+      {
+        Length = CFStringGetLength((CFStringRef)v18);
+        std::wstring::reserve(v16, Length);
+        v7 = v14;
+        v8.location = 0;
+        v8.length = Length;
+        CFStringGetCharacters((CFStringRef)v18, v8, v14);
+        if ( Length >= 1 )
+        {
+          v9 = Length;
+          v10 = &v14[-2 * Length - 2];
+          do
+          {
+            v11 = *v7++;
+            --v9;
+            *(_DWORD *)v10 = v11;
+            v10 += 2;
+          }
+          while ( v9 );
+        }
+        *(_DWORD *)&v14[2 * Length - 2 + -2 * Length] = 0;
+        std::wstring::operator=(v16, &v14[-2 * Length - 2]);
+        CFRelease(v18);
+        return 1;
+      }
+      else
+      {
+        CFRelease(v18);
+        return 0;
+      }
+    }
+  }
+  return v17;
+}
+
+
+7677. __ZN4Sexy17iPhoneOSAppDriver17ConfigReadIntegerERKSsPi  (Address: 0x30af3c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ConfigReadInteger(
+        Sexy::iPhoneOSAppDriver *this,
+        const std::string *a2,
+        int *a3)
+{
+  const char *v3; // r0
+  const __CFString *v4; // r4
+  CFPropertyListRef v5; // r5
+  CFTypeID v6; // r6
+  int v11; // [sp+Ch] [bp-9Ch]
+  _BYTE v12[8]; // [sp+10h] [bp-98h] BYREF
+
+  v11 = 0;
+  if ( Sexy::iPhoneOSAppDriver::InitConfig(this) )
+  {
+    std::string::string((std::string *)v12, a2);
+    v3 = (const char *)std::string::c_str((std::string *)v12);
+    v4 = CFStringCreateWithCString(kCFAllocatorDefault, v3, 0x600u);
+    v5 = CFPreferencesCopyAppValue(v4, (CFStringRef)_MergedGlobals_100);
+    CFRelease(v4);
+    std::string::~string((std::string *)v12);
+    v11 = 0;
+    if ( v5 )
+    {
+      v6 = CFGetTypeID(v5);
+      if ( CFNumberGetTypeID() == v6 && CFNumberGetValue((CFNumberRef)v5, kCFNumberIntType, a3) )
+      {
+        CFRelease(v5);
+        return 1;
+      }
+      else
+      {
+        CFRelease(v5);
+        return 0;
+      }
+    }
+  }
+  return v11;
+}
+
+
+7678. __ZN4Sexy17iPhoneOSAppDriver17ConfigReadBooleanERKSsPb  (Address: 0x30b140)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ConfigReadBoolean(
+        Sexy::iPhoneOSAppDriver *this,
+        const std::string *a2,
+        bool *a3)
+{
+  const char *v3; // r0
+  const __CFString *v4; // r4
+  CFPropertyListRef v5; // r5
+  CFTypeID v6; // r6
+  int v11; // [sp+Ch] [bp-9Ch]
+  _BYTE v12[8]; // [sp+10h] [bp-98h] BYREF
+
+  v11 = 0;
+  if ( Sexy::iPhoneOSAppDriver::InitConfig(this) )
+  {
+    std::string::string((std::string *)v12, a2);
+    v3 = (const char *)std::string::c_str((std::string *)v12);
+    v4 = CFStringCreateWithCString(kCFAllocatorDefault, v3, 0x600u);
+    v5 = CFPreferencesCopyAppValue(v4, (CFStringRef)_MergedGlobals_100);
+    CFRelease(v4);
+    std::string::~string((std::string *)v12);
+    v11 = 0;
+    if ( v5 )
+    {
+      v6 = CFGetTypeID(v5);
+      if ( CFBooleanGetTypeID() == v6 )
+      {
+        *a3 = CFBooleanGetValue((CFBooleanRef)v5) != 0;
+        CFRelease(v5);
+        return 1;
+      }
+      else
+      {
+        CFRelease(v5);
+        return 0;
+      }
+    }
+  }
+  return v11;
+}
+
+
+7679. __ZN4Sexy17iPhoneOSAppDriver17ConfigWriteStringERKSsS2_  (Address: 0x30b348)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ConfigWriteString(
+        Sexy::iPhoneOSAppDriver *this,
+        const std::string *a2,
+        const std::string *a3)
+{
+  int inited; // r0
+  int v7; // r1
+  const char *v8; // r0
+  const __CFString *v9; // r8
+  const char *v10; // r0
+  CFStringRef v11; // r4
+  int v12; // r0
+
+  inited = Sexy::iPhoneOSAppDriver::InitConfig(this);
+  v7 = 0;
+  if ( inited )
+  {
+    v8 = (const char *)std::string::c_str(a2);
+    v9 = CFStringCreateWithCString(kCFAllocatorDefault, v8, 0x600u);
+    v10 = (const char *)std::string::c_str(a3);
+    v11 = CFStringCreateWithCString(kCFAllocatorDefault, v10, 0x600u);
+    CFPreferencesSetValue(v9, v11, (CFStringRef)_MergedGlobals_100, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+    CFRelease(v11);
+    CFRelease(v9);
+    v12 = Sexy::iPhoneOSAppDriver::InitConfig(this);
+    v7 = 1;
+    if ( v12 )
+    {
+      CFPreferencesSynchronize((CFStringRef)_MergedGlobals_100, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+      if ( dword_5E9354 )
+        CFRelease((CFTypeRef)dword_5E9354);
+      dword_5E9354 = (int)CFPreferencesCopyKeyList(
+                            (CFStringRef)_MergedGlobals_100,
+                            kCFPreferencesCurrentUser,
+                            kCFPreferencesAnyHost);
+      return 1;
+    }
+  }
+  return v7;
+}
+
+
+7680. __ZN4Sexy17iPhoneOSAppDriver17ConfigWriteStringERKSsRKSbIwSt11char_traitsIwESaIwEE  (Address: 0x30b484)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ConfigWriteString(Sexy::iPhoneOSAppDriver *a1, std::string *a2, int a3)
+{
+  int inited; // r0
+  int v6; // r1
+  const char *v7; // r0
+  const __CFString *v8; // r6
+  const UniChar *v9; // r8
+  unsigned int v10; // r10
+  UniChar *v11; // r11
+  _DWORD *v12; // r0
+  CFIndex v13; // r0
+  CFStringRef v14; // r4
+  int v15; // r0
+  Sexy::iPhoneOSAppDriver *v17; // [sp+0h] [bp-20h] BYREF
+
+  v17 = a1;
+  inited = Sexy::iPhoneOSAppDriver::InitConfig(a1);
+  v6 = 0;
+  if ( inited )
+  {
+    v7 = (const char *)std::string::c_str(a2);
+    v8 = CFStringCreateWithCString(kCFAllocatorDefault, v7, 0x600u);
+    v9 = (const UniChar *)((char *)&v17 - ((2 * std::wstring::length(a3) + 5) & 0xFFFFFFFC));
+    if ( std::wstring::length(a3) )
+    {
+      v10 = 0;
+      v11 = (UniChar *)v9;
+      do
+      {
+        v12 = (_DWORD *)std::wstring::operator[](a3, v10++);
+        *v11++ = *v12;
+      }
+      while ( v10 < std::wstring::length(a3) );
+    }
+    v9[std::wstring::length(a3)] = 0;
+    v13 = std::wstring::length(a3);
+    v14 = CFStringCreateWithCharacters(kCFAllocatorDefault, v9, v13);
+    CFPreferencesSetValue(v8, v14, (CFStringRef)_MergedGlobals_100, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+    CFRelease(v14);
+    CFRelease(v8);
+    v15 = Sexy::iPhoneOSAppDriver::InitConfig(v17);
+    v6 = 1;
+    if ( v15 )
+    {
+      CFPreferencesSynchronize((CFStringRef)_MergedGlobals_100, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+      if ( dword_5E9354 )
+        CFRelease((CFTypeRef)dword_5E9354);
+      dword_5E9354 = (int)CFPreferencesCopyKeyList(
+                            (CFStringRef)_MergedGlobals_100,
+                            kCFPreferencesCurrentUser,
+                            kCFPreferencesAnyHost);
+      return 1;
+    }
+  }
+  return v6;
+}
+
+
+7681. __ZN4Sexy17iPhoneOSAppDriver18ConfigWriteIntegerERKSsi  (Address: 0x30b634)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ConfigWriteInteger(
+        Sexy::iPhoneOSAppDriver *this,
+        const std::string *a2,
+        int a3)
+{
+  int inited; // r0
+  int v6; // r1
+  const char *v7; // r0
+  const __CFString *v8; // r6
+  CFNumberRef v9; // r4
+  int v10; // r0
+  int valuePtr[6]; // [sp+4h] [bp-18h] BYREF
+
+  valuePtr[0] = a3;
+  inited = Sexy::iPhoneOSAppDriver::InitConfig(this);
+  v6 = 0;
+  if ( inited )
+  {
+    v7 = (const char *)std::string::c_str(a2);
+    v8 = CFStringCreateWithCString(kCFAllocatorDefault, v7, 0x600u);
+    v9 = CFNumberCreate(kCFAllocatorDefault, kCFNumberIntType, valuePtr);
+    CFPreferencesSetValue(v8, v9, (CFStringRef)_MergedGlobals_100, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+    CFRelease(v9);
+    CFRelease(v8);
+    v10 = Sexy::iPhoneOSAppDriver::InitConfig(this);
+    v6 = 1;
+    if ( v10 )
+    {
+      CFPreferencesSynchronize((CFStringRef)_MergedGlobals_100, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+      if ( dword_5E9354 )
+        CFRelease((CFTypeRef)dword_5E9354);
+      dword_5E9354 = (int)CFPreferencesCopyKeyList(
+                            (CFStringRef)_MergedGlobals_100,
+                            kCFPreferencesCurrentUser,
+                            kCFPreferencesAnyHost);
+      return 1;
+    }
+  }
+  return v6;
+}
+
+
+7682. __ZN4Sexy17iPhoneOSAppDriver18ConfigWriteBooleanERKSsb  (Address: 0x30b768)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ConfigWriteBoolean(
+        Sexy::iPhoneOSAppDriver *this,
+        const std::string *a2,
+        int a3)
+{
+  int inited; // r0
+  int v7; // r1
+  const char *v8; // r0
+  const __CFString *v9; // r0
+  const __CFString *v10; // r5
+  CFPropertyListRef *v11; // r12
+  int v12; // r0
+
+  inited = Sexy::iPhoneOSAppDriver::InitConfig(this);
+  v7 = 0;
+  if ( inited )
+  {
+    v8 = (const char *)std::string::c_str(a2);
+    v9 = CFStringCreateWithCString(kCFAllocatorDefault, v8, 0x600u);
+    v10 = v9;
+    v11 = (CFPropertyListRef *)&kCFBooleanTrue;
+    if ( !a3 )
+      v11 = (CFPropertyListRef *)&kCFBooleanFalse;
+    CFPreferencesSetValue(v9, *v11, (CFStringRef)_MergedGlobals_100, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+    CFRelease(v10);
+    v12 = Sexy::iPhoneOSAppDriver::InitConfig(this);
+    v7 = 1;
+    if ( v12 )
+    {
+      CFPreferencesSynchronize((CFStringRef)_MergedGlobals_100, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+      if ( dword_5E9354 )
+        CFRelease((CFTypeRef)dword_5E9354);
+      dword_5E9354 = (int)CFPreferencesCopyKeyList(
+                            (CFStringRef)_MergedGlobals_100,
+                            kCFPreferencesCurrentUser,
+                            kCFPreferencesAnyHost);
+      return 1;
+    }
+  }
+  return v7;
+}
+
+
+7683. __ZN4Sexy17iPhoneOSAppDriver15ConfigWriteDataERKSsPKhm  (Address: 0x30b898)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ConfigWriteData(
+        Sexy::iPhoneOSAppDriver *this,
+        const std::string *a2,
+        const unsigned __int8 *a3,
+        CFIndex a4)
+{
+  const char *v8; // r0
+  const __CFString *v9; // r10
+  CFDataRef v10; // r4
+
+  if ( Sexy::iPhoneOSAppDriver::InitConfig(this) )
+  {
+    v8 = (const char *)std::string::c_str(a2);
+    v9 = CFStringCreateWithCString(kCFAllocatorDefault, v8, 0x600u);
+    v10 = CFDataCreate(kCFAllocatorDefault, a3, a4);
+    CFPreferencesSetValue(v9, v10, (CFStringRef)_MergedGlobals_100, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+    CFRelease(v10);
+    CFRelease(v9);
+    if ( Sexy::iPhoneOSAppDriver::InitConfig(this) )
+    {
+      CFPreferencesSynchronize((CFStringRef)_MergedGlobals_100, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+      if ( dword_5E9354 )
+        CFRelease((CFTypeRef)dword_5E9354);
+      dword_5E9354 = (int)CFPreferencesCopyKeyList(
+                            (CFStringRef)_MergedGlobals_100,
+                            kCFPreferencesCurrentUser,
+                            kCFPreferencesAnyHost);
+    }
+  }
+  return 0;
+}
+
+
+7684. __ZN4Sexy17iPhoneOSAppDriver14ConfigEraseKeyERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x30b9c4)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ConfigEraseKey(Sexy::iPhoneOSAppDriver *a1)
+{
+  Sexy::iPhoneOSAppDriver::InitConfig(a1);
+  return 0;
+}
+
+
+7685. __ZN4Sexy17iPhoneOSAppDriver17WriteBufferToFileERKSsPKNS_6BufferE  (Address: 0x30b9d8)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::WriteBufferToFile(int a1, int a2, Sexy::Buffer *this)
+{
+  int (__fastcall *v6)(int, int, int, int); // r8
+  int DataPtr; // r10
+  int DataLen; // r0
+
+  v6 = *(int (__fastcall **)(int, int, int, int))(*(_DWORD *)a1 + 260);
+  DataPtr = Sexy::Buffer::GetDataPtr(this);
+  DataLen = Sexy::Buffer::GetDataLen(this);
+  return v6(a1, a2, DataPtr, DataLen);
+}
+
+
+7686. __ZN4Sexy17iPhoneOSAppDriver18ReadBufferFromFileERKSsPNS_6BufferEb  (Address: 0x30ba28)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ReadBufferFromFile(
+        Sexy::iPhoneOSAppDriver *this,
+        const std::string *a2,
+        Sexy::Buffer *a3,
+        bool a4)
+{
+  int v4; // r1
+  PakInterface *v5; // r0
+  _DWORD *v6; // r0
+  void *v7; // r4
+  int v8; // r5
+  int v9; // r4
+  int v10; // r1
+  bool v11; // zf
+  int v12; // r0
+  bool v13; // zf
+  unsigned int v14; // r6
+  bool v15; // zf
+  void *v16; // r0
+  bool v17; // zf
+  void *v18; // r8
+  int v19; // r1
+  size_t v20; // r10
+  unsigned int v21; // r0
+  bool v22; // cc
+  size_t v23; // r3
+  const void *v24; // r1
+  int v25; // r0
+  int v26; // r4
+  bool v27; // zf
+  int v28; // r1
+  _BYTE v33[8]; // [sp+18h] [bp-D8h] BYREF
+  _BYTE v34[8]; // [sp+20h] [bp-D0h] BYREF
+  _BYTE v35[8]; // [sp+28h] [bp-C8h] BYREF
+  _BYTE v36[8]; // [sp+30h] [bp-C0h] BYREF
+  _BYTE v37[8]; // [sp+38h] [bp-B8h] BYREF
+  _BYTE v38[8]; // [sp+40h] [bp-B0h] BYREF
+  _BYTE v39[8]; // [sp+48h] [bp-A8h] BYREF
+  _BYTE v40[8]; // [sp+50h] [bp-A0h] BYREF
+  _BYTE v41[8]; // [sp+58h] [bp-98h] BYREF
+
+  if ( *(_BYTE *)(*((_DWORD *)this + 1) + 1405) )
+  {
+    Sexy::GetFullPath((Sexy *)v33, a2);
+    std::allocator<char>::allocator(v35, v4);
+    std::string::string(v34, "Buffer", v35);
+    std::string::~string((std::string *)v34);
+    std::allocator<char>::~allocator(v35);
+    std::string::~string((std::string *)v33);
+  }
+  v5 = (PakInterface *)std::string::c_str(a2);
+  if ( gPakInterface )
+    v6 = (_DWORD *)(*(int (__fastcall **)(int, PakInterface *, const char *, int))(*(_DWORD *)gPakInterface + 4))(
+                     gPakInterface,
+                     v5,
+                     "rb",
+                     -1);
+  else
+    v6 = PakInterface::FOpen_File(v5, "rb", "rb");
+  v7 = v6;
+  if ( v6 )
+  {
+    v11 = gPakInterface == 0;
+    if ( gPakInterface )
+      v11 = *v6 == 0;
+    if ( v11 )
+      v6[5] = v6[4];
+    else
+      (*(void (__fastcall **)(int, _DWORD *, _DWORD, int))(*(_DWORD *)gPakInterface + 16))(gPakInterface, v6, 0, 2);
+    v12 = gPakInterface;
+    v13 = gPakInterface == 0;
+    if ( gPakInterface )
+      v13 = *(_DWORD *)v7 == 0;
+    if ( v13 )
+    {
+      v14 = *((_DWORD *)v7 + 5);
+    }
+    else
+    {
+      v14 = (*(int (__fastcall **)(int, void *))(*(_DWORD *)gPakInterface + 20))(gPakInterface, v7);
+      v12 = gPakInterface;
+    }
+    v15 = v12 == 0;
+    if ( v12 )
+      v15 = *(_DWORD *)v7 == 0;
+    if ( v15 )
+      *((_DWORD *)v7 + 5) = 0;
+    else
+      (*(void (__fastcall **)(int, void *, _DWORD, _DWORD))(*(_DWORD *)v12 + 16))(v12, v7, 0, 0);
+    v16 = (void *)operator new[](v14);
+    v17 = gPakInterface == 0;
+    v18 = v16;
+    if ( gPakInterface )
+      v17 = *(_DWORD *)v7 == 0;
+    if ( v17 )
+    {
+      v19 = *((_DWORD *)v7 + 5);
+      v20 = v14;
+      v21 = *((_DWORD *)v7 + 4);
+      v22 = v19 + v14 > v21;
+      v23 = v21 - v19;
+      v24 = (const void *)(*((_DWORD *)v7 + 3) + v19);
+      if ( v22 )
+        v20 = v23;
+      memcpy(v18, v24, v20);
+      *((_DWORD *)v7 + 5) += v20;
+    }
+    else
+    {
+      (*(void (__fastcall **)(int, void *, int, unsigned int, void *))(*(_DWORD *)gPakInterface + 24))(
+        gPakInterface,
+        v16,
+        1,
+        v14,
+        v7);
+    }
+    if ( v7 )
+    {
+      if ( !*(_DWORD *)v7 )
+      {
+        v25 = *((_DWORD *)v7 + 2);
+        if ( v25 )
+          (*(void (__fastcall **)(int))(*(_DWORD *)v25 + 4))(v25);
+      }
+      if ( *((_BYTE *)v7 + 24) )
+        operator delete(*((void **)v7 + 3));
+      operator delete(v7);
+    }
+    Sexy::Buffer::Clear(a3);
+    Sexy::Buffer::SetData(a3, (unsigned __int8 *)v18, v14);
+    v26 = *((_DWORD *)this + 1);
+    v27 = *(_BYTE *)(v26 + 1404) == 0;
+    if ( *(_BYTE *)(v26 + 1404) )
+      v27 = *(_BYTE *)(v26 + 1405) == 0;
+    if ( !v27 )
+    {
+      Sexy::GetFullPath((Sexy *)v39, a2);
+      std::allocator<char>::allocator(v41, v28);
+      std::string::string(v40, "Buffer", v41);
+      std::string::~string((std::string *)v40);
+      std::allocator<char>::~allocator(v41);
+      std::string::~string((std::string *)v39);
+    }
+    v8 = 1;
+    if ( v18 )
+    {
+      v8 = 1;
+      operator delete[](v18);
+    }
+  }
+  else
+  {
+    v8 = 0;
+    v9 = *((_DWORD *)this + 1);
+    if ( *(_BYTE *)(v9 + 1404) )
+    {
+      v8 = 0;
+      if ( *(_BYTE *)(v9 + 1405) )
+      {
+        Sexy::GetFullPath((Sexy *)v36, a2);
+        std::allocator<char>::allocator(v38, v10);
+        std::string::string(v37, "Buffer", v38);
+        std::string::~string((std::string *)v37);
+        std::allocator<char>::~allocator(v38);
+        v8 = 0;
+        std::string::~string((std::string *)v36);
+      }
+    }
+  }
+  return v8;
+}
+
+
+7687. __ZN4Sexy17iPhoneOSAppDriver16WriteBytesToFileERKSsPKvm  (Address: 0x30bf9c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::WriteBytesToFile(
+        Sexy::iPhoneOSAppDriver *this,
+        const std::string *a2,
+        const void *a3,
+        size_t a4)
+{
+  const char *v4; // r0
+  FILE *v5; // r4
+  int v6; // r5
+  int v7; // r0
+  int v8; // r1
+  _BYTE v14[8]; // [sp+10h] [bp-B8h] BYREF
+  _BYTE v15[8]; // [sp+18h] [bp-B0h] BYREF
+  _BYTE v16[8]; // [sp+20h] [bp-A8h] BYREF
+  _BYTE v17[8]; // [sp+28h] [bp-A0h] BYREF
+  _BYTE v18[8]; // [sp+30h] [bp-98h] BYREF
+
+  (*(void (__fastcall **)(_BYTE *))(**(_DWORD **)(*((_DWORD *)this + 1) + 20) + 16))(v14);
+  Sexy::GetFileDir((Sexy *)v15, (const std::string *)v14, 0);
+  Sexy::MkDir((int)v15);
+  std::string::~string((std::string *)v15);
+  v4 = (const char *)std::string::c_str((std::string *)v14);
+  v5 = fopen(v4, "w+b");
+  v6 = 0;
+  if ( v5 )
+  {
+    v6 = 1;
+    fwrite(a3, 1u, a4, v5);
+    fclose(v5);
+    v7 = *((_DWORD *)this + 1);
+    if ( *(_BYTE *)(v7 + 1405) )
+    {
+      v6 = 1;
+      if ( *(_BYTE *)(v7 + 1404) )
+      {
+        Sexy::GetFullPath((Sexy *)v16, a2);
+        std::allocator<char>::allocator(v18, v8);
+        std::string::string(v17, "Buffer", v18);
+        std::string::~string((std::string *)v17);
+        std::allocator<char>::~allocator(v18);
+        v6 = 1;
+        std::string::~string((std::string *)v16);
+      }
+    }
+  }
+  std::string::~string((std::string *)v14);
+  return v6;
+}
+
+
+7688. __ZN4Sexy17iPhoneOSAppDriver16InitPreAppLaunchEv  (Address: 0x30c25c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::InitPreAppLaunch(int this)
+{
+  _BYTE *v1; // r1
+  Sexy::iPhoneOSAppDriver *v2; // r4
+  _BYTE *v3; // r0
+  int v4; // r1
+  __int64 v5; // r2
+  int v6; // r0
+  __int64 v7; // r2
+  int v8; // r5
+  _DWORD *v9; // r5
+  _DWORD v10[2]; // [sp+0h] [bp-28h] BYREF
+  __int64 v11; // [sp+8h] [bp-20h]
+  _DWORD v12[2]; // [sp+10h] [bp-18h] BYREF
+  __int64 v13; // [sp+18h] [bp-10h]
+
+  v1 = *(_BYTE **)(this + 4);
+  if ( !v1[809] )
+  {
+    v2 = (Sexy::iPhoneOSAppDriver *)this;
+    (*(void (__fastcall **)(_DWORD))(*(_DWORD *)v1 + 392))(*(_DWORD *)(this + 4));
+    (*(void (__fastcall **)(_DWORD))(**((_DWORD **)v2 + 1) + 80))(*((_DWORD *)v2 + 1));
+    (*(void (__fastcall **)(_DWORD))(**(_DWORD **)(*((_DWORD *)v2 + 1) + 20) + 12))(*(_DWORD *)(*((_DWORD *)v2 + 1) + 20));
+    v3 = (_BYTE *)*((_DWORD *)v2 + 1);
+    if ( !v3[154] )
+    {
+      (*(void (__fastcall **)(Sexy::iPhoneOSAppDriver *))(*(_DWORD *)v2 + 80))(v2);
+      v3 = (_BYTE *)*((_DWORD *)v2 + 1);
+    }
+    (*(void (__fastcall **)(_BYTE *))(*(_DWORD *)v3 + 88))(v3);
+    v4 = *((_DWORD *)v2 + 1);
+    v5 = *(_QWORD *)(v4 + 108);
+    v6 = *(_DWORD *)(v4 + 768);
+    v10[0] = 0;
+    v10[1] = 0;
+    v11 = v5;
+    v7 = *(_QWORD *)(v4 + 108);
+    v12[0] = 0;
+    v12[1] = 0;
+    v13 = v7;
+    Sexy::WidgetManager::Resize(v6, v10, v12);
+    v8 = *((_DWORD *)v2 + 1);
+    *(_DWORD *)(v8 + 1316) = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(v8 + 12) + 12))(*(_DWORD *)(v8 + 12));
+    (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD))(**((_DWORD **)v2 + 1) + 248))(
+      *((_DWORD *)v2 + 1),
+      *(_DWORD *)(*((_DWORD *)v2 + 1) + 128),
+      *(_DWORD *)(*((_DWORD *)v2 + 1) + 132));
+    v9 = (_DWORD *)*((_DWORD *)v2 + 1);
+    v9[208] = (*(int (__fastcall **)(_DWORD *))(*v9 + 56))(v9);
+    (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD))(**((_DWORD **)v2 + 1) + 244))(
+      *((_DWORD *)v2 + 1),
+      *(_DWORD *)(*((_DWORD *)v2 + 1) + 120),
+      *(_DWORD *)(*((_DWORD *)v2 + 1) + 124));
+    Sexy::iPhoneOSAppDriver::ActivateAudioSession(v2);
+    return (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(*((_DWORD *)v2 + 1) + 28) + 8))(*(_DWORD *)(*((_DWORD *)v2 + 1) + 28));
+  }
+  return this;
+}
+
+
+7689. __ZN4Sexy17iPhoneOSAppDriver9LaunchAppEv  (Address: 0x30c3a8)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::LaunchApp(Sexy::iPhoneOSAppDriver *this, Sexy::iPhoneOSAppDriver *a2)
+{
+  return Sexy::RunApplication(this, a2);
+}
+
+
+7690. __ZN4Sexy17iPhoneOSAppDriver17InitWindowCreatedEv  (Address: 0x30c3b8)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::InitWindowCreated(Sexy::iPhoneOSAppDriver *this)
+{
+  Sexy *v1; // r0
+  int *v2; // r3
+  Sexy::iPhoneOSGraphicsDriver *v4; // [sp+Ch] [bp-94h]
+
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 1) + 204))(*((_DWORD *)this + 1));
+  v4 = (Sexy::iPhoneOSGraphicsDriver *)operator new(0xCC4u);
+  Sexy::iPhoneOSGraphicsDriver::iPhoneOSGraphicsDriver(v4, this, *((Sexy::SexyAppBase **)this + 1));
+  *((_DWORD *)this + 3) = v4;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 16) = v4;
+  v1 = (Sexy *)(*(int (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(*((_DWORD *)this + 1) + 28) + 12))(
+                 *(_DWORD *)(*((_DWORD *)this + 1) + 28),
+                 *((_DWORD *)this + 3));
+  *((_DWORD *)this + 38) = Sexy::GetStartupUIOrientation(v1);
+  Sexy::iPhoneOSGraphicsDriver::Init(*((_DWORD *)this + 3));
+  Sexy::GetGLViewSize(this, (Sexy::iPhoneOSAppDriver *)((char *)this + 20), (int *)this + 6, v2);
+  Sexy::iPhoneOSAppDriver::SetupOrientation(this);
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 1) + 208))(*((_DWORD *)this + 1));
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 1) + 60))(*((_DWORD *)this + 1));
+  *(_BYTE *)(*((_DWORD *)this + 1) + 816) = 1;
+}
+
+
+7691. __ZN4Sexy17iPhoneOSAppDriver10InitConfigEv  (Address: 0x30c55c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::InitConfig(Sexy::iPhoneOSAppDriver *this)
+{
+  int v1; // r4
+  int v2; // r1
+  int v3; // r0
+  unsigned int i; // r2
+  unsigned int v5; // r11
+  int v6; // r11
+  unsigned int v7; // r1
+  char *v8; // r4
+  char *v9; // r5
+  _BYTE *v10; // r0
+  int v11; // r5
+  _BYTE *v12; // r8
+  const char *v13; // r0
+  _BYTE v16[8]; // [sp+8h] [bp-B8h] BYREF
+  _BYTE v17[8]; // [sp+10h] [bp-B0h] BYREF
+  _BYTE v18[8]; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v19[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v20[8]; // [sp+28h] [bp-98h] BYREF
+
+  v1 = 1;
+  if ( !*((_BYTE *)this + 170) )
+  {
+    v1 = 0;
+    if ( std::string::length((std::string *)(*((_DWORD *)this + 1) + 72)) )
+    {
+      std::allocator<char>::allocator(v17, v2);
+      std::string::string(v16, "com.", v17);
+      std::allocator<char>::~allocator(v17);
+      v3 = std::string::find((std::string *)(*((_DWORD *)this + 1) + 72), 92, 0);
+      for ( i = 0; ; i = v5 )
+      {
+        v6 = v3;
+        v7 = *((_DWORD *)this + 1) + 72;
+        if ( v3 == -1 )
+          break;
+        std::string::substr((std::string *)v19, v7, i);
+        std::string::string((std::string *)v18, (const std::string *)v19);
+        std::string::append((std::string *)v18, ".");
+        std::string::operator+=(v16, v18);
+        std::string::~string((std::string *)v18);
+        std::string::~string((std::string *)v19);
+        v5 = v6 + 1;
+        v3 = std::string::find((std::string *)(*((_DWORD *)this + 1) + 72), 92, v5);
+      }
+      std::string::substr((std::string *)v20, v7, i);
+      std::string::operator+=(v16, v20);
+      std::string::~string((std::string *)v20);
+      v8 = (char *)std::string::begin((std::string *)v16);
+      v9 = (char *)std::string::end((std::string *)v16);
+      v10 = (_BYTE *)std::string::begin((std::string *)v16);
+      if ( v8 != v9 )
+      {
+        v11 = v9 - v8;
+        v12 = v10;
+        do
+        {
+          *v12++ = __tolower(*v8);
+          --v11;
+          ++v8;
+        }
+        while ( v11 );
+      }
+      v13 = (const char *)std::string::c_str((std::string *)v16);
+      _MergedGlobals_100 = (int)CFStringCreateWithCString(kCFAllocatorDefault, v13, 0x600u);
+      v1 = 1;
+      dword_5E9354 = (int)CFPreferencesCopyKeyList(
+                            (CFStringRef)_MergedGlobals_100,
+                            kCFPreferencesCurrentUser,
+                            kCFPreferencesAnyHost);
+      *((_BYTE *)this + 170) = 1;
+      std::string::~string((std::string *)v16);
+    }
+  }
+  return v1;
+}
+
+
+7693. __ZN4Sexy17iPhoneOSAppDriver14DrawDirtyStuffEb  (Address: 0x30ca0c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::DrawDirtyStuff(Sexy::iPhoneOSAppDriver *this, int a2)
+{
+  bool v2; // r1
+  uint64_t v3; // r4
+  int v4; // r0
+  unsigned __int64 v5; // r2
+  unsigned __int64 v6; // r4
+  int v7; // r0
+  int v8; // r1
+  unsigned __int64 v9; // kr00_8
+  _BOOL4 v10; // r3
+  bool v11; // zf
+  uint64_t v12; // kr08_8
+  int v13; // r1
+  uint64_t v14; // kr10_8
+  int v15; // r1
+  unsigned __int64 v16; // r0
+  int v17; // r5
+  uint64_t v18; // kr18_8
+  int v19; // r1
+  unsigned __int64 v20; // r0
+  int v21; // r2
+  int v22; // r3
+  double *v23; // r2
+  double v24; // d17
+  int v25; // r12
+  int v26; // r3
+  uint64_t v27; // kr20_8
+  int v28; // r1
+  unsigned __int64 v29; // r0
+  int v30; // r2
+  int v31; // r4
+  int v32; // r3
+  int v33; // r5
+  int v34; // r12
+  int v35; // lr
+  int v36; // r2
+  unsigned __int64 *v37; // r2
+  int v38; // t1
+  int v41; // [sp+8h] [bp-98h]
+
+  v41 = 0;
+  if ( !*((_BYTE *)this + 184) )
+  {
+    Sexy::SetGLViewContext(this, (Sexy::iPhoneOSAppDriver *)&loc_30CA78);
+    Sexy::MTRand::SetRandAllowed(0, v2);
+    v3 = mach_absolute_time();
+    v4 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v4 = dword_5331B4;
+    }
+    v5 = (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo;
+    *(_BYTE *)(*((_DWORD *)this + 1) + 1204) = 1;
+    v6 = v3 / ((unsigned int)v4 * (unsigned __int64)(unsigned int)&loc_F4240 / v5);
+    v7 = Sexy::WidgetManager::DrawScreen(*(Sexy::WidgetManager **)(*((_DWORD *)this + 1) + 768));
+    *(_BYTE *)(*((_DWORD *)this + 1) + 1204) = 0;
+    if ( a2 )
+    {
+      v8 = *((_DWORD *)this + 1);
+    }
+    else
+    {
+      v8 = *((_DWORD *)this + 1);
+      if ( !v7 )
+      {
+        v9 = v6 - *(_QWORD *)(v8 + 1292);
+        if ( HIDWORD(v9) )
+          v10 = 1;
+        else
+          v10 = (unsigned int)v9 >= 0x3E8;
+        v11 = !v10;
+        if ( !v10 )
+          v11 = *(_BYTE *)(v8 + 1401) == 0;
+        if ( v11 )
+          goto LABEL_41;
+      }
+      if ( (int)v6 - *(_DWORD *)(v8 + 1300) < 0 )
+      {
+LABEL_41:
+        *(_BYTE *)(v8 + 1206) = 0;
+        v41 = 0;
+        LOBYTE(v8) = 1;
+        *(_BYTE *)(*((_DWORD *)this + 1) + 1205) = 1;
+LABEL_42:
+        Sexy::MTRand::SetRandAllowed((Sexy::MTRand *)1, v8);
+        return v41;
+      }
+    }
+    *(_BYTE *)(v8 + 1205) = 0;
+    ++*(_DWORD *)(*((_DWORD *)this + 1) + 1252);
+    v12 = mach_absolute_time();
+    v13 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v13 = dword_5331B4;
+    }
+    *(_DWORD *)(*((_DWORD *)this + 1) + 1340) += v12
+                                               / ((unsigned int)v13
+                                                * (unsigned __int64)(unsigned int)&loc_F4240
+                                                / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo)
+                                               - v6;
+    v14 = mach_absolute_time();
+    v15 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v15 = dword_5331B4;
+    }
+    v16 = v14
+        / ((unsigned int)v15
+         * (unsigned __int64)(unsigned int)&loc_F4240
+         / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v17 = v16;
+    *(_QWORD *)(*((_DWORD *)this + 1) + 1292) = v16;
+    if ( !*((_BYTE *)this + 184) )
+      (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 3) + 56))(*((_DWORD *)this + 3), 0);
+    v18 = mach_absolute_time();
+    v19 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v19 = dword_5331B4;
+    }
+    v20 = v18
+        / ((unsigned int)v19
+         * (unsigned __int64)(unsigned int)&loc_F4240
+         / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v21 = *((_DWORD *)this + 1);
+    if ( *(_QWORD *)(v21 + 1224) )
+    {
+      v22 = v20 - *(_DWORD *)(v21 + 1224);
+      v23 = (double *)(v21 + 1216);
+      v24 = 200.0;
+      if ( *v23 + (double)v22 < 200.0 )
+        v24 = *v23 + (double)v22;
+      *v23 = v24;
+      v21 = *((_DWORD *)this + 1);
+      v25 = *(_DWORD *)(v21 + 80);
+      if ( v25 >= 1 )
+      {
+        v26 = v25 - v22;
+        if ( v26 <= 0 )
+          v26 = 0;
+        *(_DWORD *)(v21 + 80) = v26;
+        v21 = *((_DWORD *)this + 1);
+      }
+    }
+    *(_QWORD *)(v21 + 1224) = v20;
+    v27 = mach_absolute_time();
+    v28 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v28 = dword_5331B4;
+    }
+    v29 = v27
+        / ((unsigned int)v28
+         * (unsigned __int64)(unsigned int)&loc_F4240
+         / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    *(_DWORD *)(*((_DWORD *)this + 1) + 1372) = v29 - v17;
+    v30 = *((_DWORD *)this + 1);
+    if ( !*(_BYTE *)(v30 + 1377) || *(_BYTE *)(v30 + 1378) )
+    {
+      *(_QWORD *)(v30 + 1300) = v29;
+    }
+    else
+    {
+      v31 = v29 - v6;
+      v32 = 0;
+      v33 = v31 + 35;
+      v34 = *(_DWORD *)(v30 + 1300);
+      if ( v31 <= 15 )
+        v33 = 50;
+      else
+        v32 = v33 >> 31;
+      v35 = *(_DWORD *)(v30 + 1304);
+      *(_DWORD *)(v30 + 1300) = v34 + v33;
+      *(_DWORD *)(v30 + 1304) = v32 + __CFADD__(v34, v33) + v35;
+      v36 = *((_DWORD *)this + 1);
+      v38 = *(_DWORD *)(v36 + 1300);
+      v37 = (unsigned __int64 *)(v36 + 1300);
+      if ( (int)v29 - v38 >= 0 )
+        *v37 = v29;
+    }
+    *(_BYTE *)(*((_DWORD *)this + 1) + 1206) = 0;
+    v8 = *((_DWORD *)this + 1);
+    v41 = 1;
+    *(_BYTE *)(v8 + 1401) = 0;
+    goto LABEL_42;
+  }
+  return v41;
+}
+
+
+7694. __ZN4Sexy17iPhoneOSAppDriver11DoVibrationEv  (Address: 0x30cffc)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::DoVibration(Sexy::iPhoneOSAppDriver *this)
+{
+  AudioServicesPlaySystemSound(0xFFFu);
+}
+
+
+7695. __ZN4Sexy17iPhoneOSAppDriver22DeactivateAudioSessionEv  (Address: 0x30d010)
+伪c代码:
+OSStatus __fastcall Sexy::iPhoneOSAppDriver::DeactivateAudioSession(Sexy::iPhoneOSAppDriver *this)
+{
+  OSStatus result; // r0
+
+  result = AudioSessionSetActive(0);
+  *((_BYTE *)this + 28) = 0;
+  return result;
+}
+
+
+7696. __ZN4Sexy17iPhoneOSAppDriver11EnableMusicEb  (Address: 0x30d030)
+伪c代码:
+const void **__fastcall Sexy::iPhoneOSAppDriver::EnableMusic(const void **this, int a2)
+{
+  const void **v2; // r4
+  Sexy::CoreAudioSoundManager *v3; // r0
+  const void *v4; // r2
+  int v5; // r4
+  const void *v6; // r4
+  int v7[3]; // [sp+0h] [bp-Ch] BYREF
+
+  v2 = this;
+  if ( a2 )
+  {
+    if ( !*((_BYTE *)this + 29) )
+    {
+      v3 = (Sexy::CoreAudioSoundManager *)*((_DWORD *)this[1] + 329);
+      if ( v3 )
+        Sexy::CoreAudioSoundManager::Enable(v3, 0);
+      AudioSessionSetActive(0);
+      v7[0] = 1936682095;
+      AudioSessionSetProperty(0x61636174u, 4u, v7);
+      AudioSessionSetActive(1u);
+      v4 = v2[1];
+      this = (const void **)*((_DWORD *)v4 + 329);
+      if ( this )
+      {
+        this = (const void **)Sexy::CoreAudioSoundManager::Enable((Sexy::CoreAudioSoundManager *)this, 1);
+        v4 = v2[1];
+      }
+      *((_BYTE *)v2 + 29) = 1;
+      v5 = *((_DWORD *)v4 + 208);
+      if ( v5 )
+      {
+        this = (const void **)__dynamic_cast(
+                                *((const void **)v4 + 208),
+                                (const struct __class_type_info *)&`typeinfo for'Sexy::MusicInterface,
+                                (const struct __class_type_info *)&`typeinfo for'Sexy::CoreAudioMusicInterface,
+                                0);
+        if ( this )
+          return (const void **)(*(int (__fastcall **)(int, int))(*(_DWORD *)v5 + 120))(v5, 1);
+      }
+    }
+  }
+  else if ( *((_BYTE *)this + 29) )
+  {
+    *((_BYTE *)this + 29) = 0;
+    this = (const void **)this[1];
+    v6 = this[208];
+    if ( v6 )
+    {
+      this = (const void **)__dynamic_cast(
+                              this[208],
+                              (const struct __class_type_info *)&`typeinfo for'Sexy::MusicInterface,
+                              (const struct __class_type_info *)&`typeinfo for'Sexy::CoreAudioMusicInterface,
+                              0);
+      if ( this )
+        return (const void **)(*(int (__fastcall **)(const void *, _DWORD))(*(_DWORD *)v6 + 120))(v6, 0);
+    }
+  }
+  return this;
+}
+
+
+7697. __ZN4Sexy17iPhoneOSAppDriver9LostFocusEv  (Address: 0x30d178)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::LostFocus(Sexy::iPhoneOSAppDriver *this)
+{
+  int v1; // r4
+  _BYTE *v3; // r5
+  char v4; // r8
+  Sexy::CoreAudioSoundManager *v5; // r0
+
+  v1 = *((_DWORD *)this + 1);
+  v3 = *(_BYTE **)(v1 + 832);
+  if ( v3
+    && __dynamic_cast(
+         *(const void **)(v1 + 832),
+         (const struct __class_type_info *)&`typeinfo for'Sexy::MusicInterface,
+         (const struct __class_type_info *)&`typeinfo for'Sexy::CoreAudioMusicInterface,
+         0) )
+  {
+    v4 = v3[4];
+    (*(void (__fastcall **)(_BYTE *, _DWORD))(*(_DWORD *)v3 + 120))(v3, 0);
+    *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 1) + 832) + 4) = v4;
+    v1 = *((_DWORD *)this + 1);
+  }
+  v5 = *(Sexy::CoreAudioSoundManager **)(v1 + 1316);
+  if ( v5 )
+    Sexy::CoreAudioSoundManager::Enable(v5, 0);
+  AudioSessionSetActive(0);
+  *((_BYTE *)this + 28) = 0;
+  return (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 1) + 348))(*((_DWORD *)this + 1));
+}
+
+
+7698. __ZN4Sexy17iPhoneOSAppDriver20ActivateAudioSessionEv  (Address: 0x30d228)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::ActivateAudioSession(int this)
+{
+  int v1; // r4
+  int v2; // [sp+0h] [bp-14h] BYREF
+  int outData; // [sp+4h] [bp-10h] BYREF
+  UInt32 ioDataSize[3]; // [sp+8h] [bp-Ch] BYREF
+
+  if ( !*(_BYTE *)(this + 28) )
+  {
+    v1 = this;
+    ioDataSize[0] = 4;
+    AudioSessionGetProperty(0x6F746872u, ioDataSize, &outData);
+    if ( outData )
+    {
+      v2 = 1634558569;
+      AudioSessionSetProperty(0x61636174u, 4u, &v2);
+      AudioSessionSetActive(1u);
+      *(_BYTE *)(v1 + 29) = 0;
+    }
+    else
+    {
+      v2 = 1936682095;
+      AudioSessionSetProperty(0x61636174u, 4u, &v2);
+      AudioSessionSetActive(1u);
+      *(_BYTE *)(v1 + 29) = 1;
+    }
+    this = 1;
+    *(_BYTE *)(v1 + 28) = 1;
+  }
+  return this;
+}
+
+
+7699. __ZN4Sexy17iPhoneOSAppDriver8GotFocusEv  (Address: 0x30d2e0)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::GotFocus(Sexy::iPhoneOSAppDriver *this)
+{
+  int v2; // r5
+  Sexy::CoreAudioSoundManager *v3; // r0
+  int v4; // r6
+
+  Sexy::iPhoneOSAppDriver::ActivateAudioSession((int)this);
+  v2 = *((_DWORD *)this + 1);
+  v3 = *(Sexy::CoreAudioSoundManager **)(v2 + 1316);
+  if ( v3 )
+  {
+    Sexy::CoreAudioSoundManager::Enable(v3, 1);
+    v2 = *((_DWORD *)this + 1);
+  }
+  v4 = *(_DWORD *)(v2 + 832);
+  if ( v4
+    && __dynamic_cast(
+         *(const void **)(v2 + 832),
+         (const struct __class_type_info *)&`typeinfo for'Sexy::MusicInterface,
+         (const struct __class_type_info *)&`typeinfo for'Sexy::CoreAudioMusicInterface,
+         0) )
+  {
+    (*(void (__fastcall **)(int, _DWORD))(*(_DWORD *)v4 + 120))(v4, *((unsigned __int8 *)this + 29));
+    v2 = *((_DWORD *)this + 1);
+  }
+  return (*(int (__fastcall **)(int))(*(_DWORD *)v2 + 344))(v2);
+}
+
+
+7700. __ZN4Sexy17iPhoneOSAppDriver16SetupOrientationEv  (Address: 0x30d370)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::SetupOrientation(Sexy::iPhoneOSAppDriver *this)
+{
+  int32x2_t v1; // d0
+  int32x2_t v2; // d1
+  int32x2_t v3; // d2
+  int v4; // r2
+  int v6; // r1
+  int *v7; // r12
+  int *v8; // r2
+  int *v9; // r3
+  int v10; // r4
+  int v11; // r5
+  int v12; // r1
+  int v13; // r0
+  int v14; // r0
+  int v15; // r0
+  int32x2_t v16; // d1
+  int v17; // r0
+  int32x2_t v18; // d1
+  int v19; // r0
+  int32x2_t v20; // d1
+  int v21; // r1
+  int v22; // r0
+  int v23; // r4
+  _DWORD v25[10]; // [sp+0h] [bp-28h] BYREF
+
+  v4 = *((_DWORD *)this + 3);
+  v6 = *((_DWORD *)this + 1);
+  v7 = (int *)(v4 + 3156);
+  v8 = (int *)(v4 + 3152);
+  v9 = v8;
+  if ( (unsigned int)(*((_DWORD *)this + 38) - 3) < 2 )
+  {
+    v9 = v7;
+    v7 = v8;
+  }
+  v10 = *v9;
+  v11 = *v7;
+  if ( *(_BYTE *)(v6 + 1469) )
+  {
+    *(_DWORD *)(v6 + 1472) = (*(_DWORD *)(v6 + 108) - v10) / 2;
+    v12 = *((_DWORD *)this + 1);
+    v13 = (*(_DWORD *)(v12 + 112) - v11) / 2;
+  }
+  else
+  {
+    v13 = 0;
+    *(_DWORD *)(v6 + 1472) = 0;
+    v12 = *((_DWORD *)this + 1);
+  }
+  *(_DWORD *)(v12 + 1476) = v13;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1480) = v10;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1484) = v11;
+  v14 = *((_DWORD *)this + 38);
+  if ( v14 == 4 )
+  {
+    Sexy::SexyMatrix4::LoadIdentity((Sexy::iPhoneOSAppDriver *)((char *)this + 68));
+    v17 = *((_DWORD *)this + 1);
+    v1.i32[0] = *(_DWORD *)(v17 + 1480) / -2;
+    v2.i32[0] = *(_DWORD *)(v17 + 1484) / -2;
+    v18 = (int32x2_t)vcvt_f32_s32(v2);
+    Sexy::SexyTransform3D::Translate(
+      (Sexy::iPhoneOSAppDriver *)((char *)this + 68),
+      vcvt_f32_s32(v1).f32[0],
+      *(float *)v18.i32,
+      0.0);
+    Sexy::SexyTransform3D::RotateRadZ((Sexy::iPhoneOSAppDriver *)((char *)this + 68), -1.5708);
+    v3.i32[0] = *((_DWORD *)this + 6) / 2;
+    v18.i32[0] = *((_DWORD *)this + 5) / 2;
+    Sexy::SexyTransform3D::Scale(
+      (Sexy::iPhoneOSAppDriver *)((char *)this + 68),
+      1.0 / vcvt_f32_s32(v18).f32[0],
+      -1.0 / vcvt_f32_s32(v3).f32[0],
+      1.0);
+    *((_DWORD *)this + 8) = -1028390912;
+  }
+  else if ( v14 == 3 )
+  {
+    Sexy::SexyMatrix4::LoadIdentity((Sexy::iPhoneOSAppDriver *)((char *)this + 68));
+    v15 = *((_DWORD *)this + 1);
+    v1.i32[0] = *(_DWORD *)(v15 + 1480) / -2;
+    v2.i32[0] = *(_DWORD *)(v15 + 1484) / -2;
+    v16 = (int32x2_t)vcvt_f32_s32(v2);
+    Sexy::SexyTransform3D::Translate(
+      (Sexy::iPhoneOSAppDriver *)((char *)this + 68),
+      vcvt_f32_s32(v1).f32[0],
+      *(float *)v16.i32,
+      0.0);
+    Sexy::SexyTransform3D::RotateRadZ((Sexy::iPhoneOSAppDriver *)((char *)this + 68), 1.5708);
+    v3.i32[0] = *((_DWORD *)this + 6) / 2;
+    v16.i32[0] = *((_DWORD *)this + 5) / 2;
+    Sexy::SexyTransform3D::Scale(
+      (Sexy::iPhoneOSAppDriver *)((char *)this + 68),
+      1.0 / vcvt_f32_s32(v16).f32[0],
+      -1.0 / vcvt_f32_s32(v3).f32[0],
+      1.0);
+    *((_DWORD *)this + 8) = 1119092736;
+  }
+  else
+  {
+    Sexy::SexyMatrix4::LoadIdentity((Sexy::iPhoneOSAppDriver *)((char *)this + 68));
+    v19 = *((_DWORD *)this + 1);
+    v1.i32[0] = *(_DWORD *)(v19 + 1480) / -2;
+    v2.i32[0] = *(_DWORD *)(v19 + 1484) / -2;
+    v20 = (int32x2_t)vcvt_f32_s32(v2);
+    Sexy::SexyTransform3D::Translate(
+      (Sexy::iPhoneOSAppDriver *)((char *)this + 68),
+      vcvt_f32_s32(v1).f32[0],
+      *(float *)v20.i32,
+      0.0);
+    Sexy::SexyTransform3D::RotateRadZ((Sexy::iPhoneOSAppDriver *)((char *)this + 68), 0.0);
+    v3.i32[0] = *((_DWORD *)this + 6) / 2;
+    v20.i32[0] = *((_DWORD *)this + 5) / 2;
+    Sexy::SexyTransform3D::Scale(
+      (Sexy::iPhoneOSAppDriver *)((char *)this + 68),
+      1.0 / vcvt_f32_s32(v20).f32[0],
+      -1.0 / vcvt_f32_s32(v3).f32[0],
+      1.0);
+    *((_DWORD *)this + 8) = 0;
+  }
+  v21 = *((_DWORD *)this + 1);
+  v22 = *(_DWORD *)(v21 + 768);
+  v25[0] = 0;
+  v25[1] = 0;
+  v25[2] = v10;
+  v25[3] = v11;
+  Sexy::WidgetManager::Resize(v22, v21 + 1472, v25);
+  v23 = *(_DWORD *)(*((_DWORD *)this + 1) + 768);
+  *(_DWORD *)(v23 + 88) = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 3) + 48))(*((_DWORD *)this + 3));
+  return (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(*((_DWORD *)this + 1) + 768) + 44))(*(_DWORD *)(*((_DWORD *)this + 1) + 768));
+}
+
+
+7701. __ZN4Sexy17iPhoneOSAppDriver14DoUpdateFramesEb  (Address: 0x30d694)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::DoUpdateFrames(Sexy::iPhoneOSAppDriver *this, int a2)
+{
+  int32x2_t v2; // d0
+  int32x2_t v3; // d1
+  int32x2_t v4; // d2
+  char v5; // r4
+  int v7; // r0
+  uint64_t v8; // kr08_8
+  int v9; // r0
+  _BOOL4 v10; // r10
+  unsigned __int64 v11; // kr10_8
+  float v12; // r6
+  int v13; // r0
+  int Tick; // kr00_4
+  _BOOL4 v15; // r2
+  int v16; // r0
+  int32x2_t v17; // d1
+  float v18; // s0
+  int v19; // r0
+
+  v5 = a2;
+  if ( a2 )
+  {
+    v7 = *((_DWORD *)this + 1);
+    if ( *(_BYTE *)(v7 + 1378) && !*(_BYTE *)(v7 + 1379) )
+    {
+      *(_BYTE *)(v7 + 1379) = 1;
+      *(_BYTE *)(*((_DWORD *)this + 1) + 1396) = 0;
+      (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 1) + 40))(*((_DWORD *)this + 1));
+    }
+    if ( *((_BYTE *)this + 36) )
+    {
+      v8 = mach_absolute_time();
+      v9 = dword_5331B4;
+      if ( !dword_5331B4 )
+      {
+        mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+        v9 = dword_5331B4;
+      }
+      v10 = 0;
+      v11 = v8
+          / ((unsigned int)v9
+           * (unsigned __int64)(unsigned int)&loc_F4240
+           / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo)
+          - *(_QWORD *)((char *)this + 132);
+      v12 = COERCE_FLOAT(Sexy::KeyInterpolator<float>::operator()(*((_DWORD *)this + 35), COERCE__INT32((float)v11)));
+      if ( !*((_BYTE *)this + 144) )
+      {
+        Tick = Sexy::KeyInterpolator<float>::LastTick(*((_DWORD *)this + 35));
+        v13 = Tick + ((unsigned int)Tick >> 31);
+        v15 = (unsigned int)(v13 >> 31) > HIDWORD(v11);
+        if ( HIDWORD(v11) == v13 >> 31 )
+          v15 = Tick / 2 > (unsigned int)v11;
+        if ( !v15 )
+        {
+          *((_DWORD *)this + 38) = *((_DWORD *)this + 37);
+          Sexy::iPhoneOSGraphicsDriver::ReInitForDeviceRotation(*((_DWORD *)this + 3));
+          Sexy::iPhoneOSAppDriver::SetupOrientation(this);
+          (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 1) + 96))(
+            *((_DWORD *)this + 1),
+            *((_DWORD *)this + 37));
+          *((_BYTE *)this + 144) = 1;
+        }
+      }
+      Sexy::SexyMatrix4::LoadIdentity((Sexy::iPhoneOSAppDriver *)((char *)this + 68));
+      v16 = *((_DWORD *)this + 1);
+      v2.i32[0] = *(_DWORD *)(v16 + 1480) / -2;
+      v3.i32[0] = *(_DWORD *)(v16 + 1484) / -2;
+      v17 = (int32x2_t)vcvt_f32_s32(v3);
+      Sexy::SexyTransform3D::Translate(
+        (Sexy::iPhoneOSAppDriver *)((char *)this + 68),
+        vcvt_f32_s32(v2).f32[0],
+        *(float *)v17.i32,
+        0.0);
+      v18 = v12 * 3.14159265 / 180.0;
+      Sexy::SexyTransform3D::RotateRadZ((Sexy::iPhoneOSAppDriver *)((char *)this + 68), v18);
+      v4.i32[0] = *((_DWORD *)this + 6) / 2;
+      v17.i32[0] = *((_DWORD *)this + 5) / 2;
+      Sexy::SexyTransform3D::Scale(
+        (Sexy::iPhoneOSAppDriver *)((char *)this + 68),
+        1.0 / vcvt_f32_s32(v17).f32[0],
+        -1.0 / vcvt_f32_s32(v4).f32[0],
+        1.0);
+      *((float *)this + 8) = v12;
+      v19 = Sexy::KeyInterpolator<float>::LastTick(*((_DWORD *)this + 35));
+      if ( (unsigned int)(v19 >> 31) >= HIDWORD(v11) )
+        v10 = 1;
+      if ( HIDWORD(v11) == v19 >> 31 )
+        v10 = v19 >= (unsigned int)v11;
+      if ( !v10 )
+        *((_BYTE *)this + 36) = 0;
+    }
+  }
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1112) = v5;
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 1) + 44))(*((_DWORD *)this + 1));
+  return 1;
+}
+
+
+7702. __ZN4Sexy17iPhoneOSAppDriver24DisplayLinkUpdateAppStepEd  (Address: 0x30d93c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::DisplayLinkUpdateAppStep(Sexy::iPhoneOSAppDriver *this, double a2)
+{
+  int32x2_t v2; // d0
+  float32x2_t v3; // d1
+  int result; // r0
+  int v6; // r5
+  double v7; // d17
+  signed __int32 v8; // s2
+  __int64 v9; // r0
+  int v10; // r5
+  bool v11; // zf
+  int v12; // r3
+  int v13; // r0
+  bool v14; // r1
+
+  result = *((unsigned __int8 *)this + 184);
+  if ( result )
+    return result;
+  if ( *((_BYTE *)this + 56) )
+    *((double *)this + 6) = a2 - *((double *)this + 5);
+  *((double *)this + 5) = a2;
+  *((_BYTE *)this + 56) = 1;
+  Sexy::SetGLViewContext(this, (Sexy::iPhoneOSAppDriver *)LODWORD(a2));
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 3) + 124))(*((_DWORD *)this + 3));
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1204) = 1;
+  v6 = 0;
+  Sexy::WidgetManager::DrawScreen(*(Sexy::WidgetManager **)(*((_DWORD *)this + 1) + 768));
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1204) = 0;
+  v7 = *((double *)this + 6);
+  v3.i32[0] = *(_DWORD *)(*((_DWORD *)this + 1) + 1200);
+  v8 = vcvt_s32_f32(v3).u32[0];
+  LODWORD(v9) = ((int)(v7 * 1000.0) + *((_DWORD *)this + 16)) / v8;
+  HIDWORD(v9) = ((int)(v7 * 1000.0) + *((_DWORD *)this + 16)) % v8;
+  *(_QWORD *)((char *)this + 60) = v9;
+  if ( (int)v9 >= 11 )
+  {
+    v10 = 10;
+LABEL_8:
+    *((_DWORD *)this + 15) = v10;
+    v6 = 0;
+    goto LABEL_9;
+  }
+  if ( (int)v9 <= 0 )
+  {
+    v10 = 1;
+    goto LABEL_8;
+  }
+  do
+  {
+LABEL_9:
+    v11 = v6++ == 0;
+    Sexy::iPhoneOSAppDriver::DoUpdateFrames(this, v11);
+    v12 = *((_DWORD *)this + 15);
+  }
+  while ( v12 > v6 );
+  v13 = *((_DWORD *)this + 1);
+  if ( *(_BYTE *)(v13 + 1428) && !*(_BYTE *)(v13 + 1335) )
+  {
+    v2.i32[0] = *((_DWORD *)this + 15);
+    Sexy::WidgetManager::UpdateFrameF(*(Sexy::WidgetManager **)(v13 + 768), vcvt_f32_s32(v2).f32[0]);
+    v13 = *((_DWORD *)this + 1);
+    v12 = *((_DWORD *)this + 15);
+  }
+  Sexy::WidgetManager::PostUpdateFrame(*(Sexy::WidgetManager **)(v13 + 768), 0.01, v12);
+  Sexy::SexyAppBase::ProcessSafeDeleteList(*((Sexy::SexyAppBase **)this + 1), v14);
+  result = *((unsigned __int8 *)this + 184);
+  if ( !*((_BYTE *)this + 184) )
+    return (*(int (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 3) + 56))(*((_DWORD *)this + 3), 0);
+  return result;
+}
+
+
+7703. __ZN4Sexy17iPhoneOSAppDriver7ProcessEb  (Address: 0x30dacc)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::Process(Sexy::iPhoneOSAppDriver *this, int a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d2
+  int v5; // r1
+  bool v6; // zf
+  _BOOL4 v7; // r5
+  double v8; // d16
+  double v9; // d17
+  double v10; // d8
+  double v11; // d9
+  uint64_t v12; // kr08_8
+  int v13; // r0
+  unsigned __int64 v14; // r0
+  unsigned __int64 v15; // kr10_8
+  uint64_t v16; // r0
+  unsigned int v17; // r6
+  int v18; // r0
+  unsigned int v19; // r8
+  int v20; // r2
+  int v21; // r3
+  double *v22; // r2
+  double v23; // d17
+  int v24; // r12
+  int v25; // r3
+  int v26; // r6
+  int v27; // r0
+  int v28; // r8
+  double v29; // d10
+  double v30; // d9
+  bool v31; // fnf
+  float32x2_t v32; // d8
+  unsigned int v33; // r0
+  unsigned int v34; // kr00_4
+  int v35; // r5
+  unsigned __int64 v36; // r0
+  unsigned int v37; // r2
+  _BOOL4 v38; // r6
+  _BOOL4 v39; // r0
+  unsigned __int64 v40; // kr18_8
+  _BOOL4 v41; // r3
+  int v42; // r5
+  int v43; // r5
+  bool v44; // r1
+  bool v45; // r1
+  int v46; // r0
+  float v47; // s0
+  double *v48; // r6
+  double v49; // d8
+  double v50; // d16
+  bool v51; // cc
+  int *v52; // r6
+  int v53; // r3
+  int result; // r0
+
+  v5 = *((_DWORD *)this + 1);
+  if ( *(_BYTE *)(v5 + 1397) )
+  {
+    (*(void (__fastcall **)(_DWORD))(*(_DWORD *)v5 + 176))(*((_DWORD *)this + 1));
+    v5 = *((_DWORD *)this + 1);
+  }
+  if ( !*(_BYTE *)(v5 + 1428) )
+    goto LABEL_11;
+  v6 = *(_BYTE *)(v5 + 1205) == 0;
+  if ( !*(_BYTE *)(v5 + 1205) )
+    v6 = *(_BYTE *)(v5 + 1430) == 0;
+  if ( !v6 )
+    goto LABEL_11;
+  v7 = 1;
+  if ( !*(_BYTE *)(v5 + 812) )
+    goto LABEL_12;
+  if ( *(_BYTE *)(v5 + 1452) )
+    v7 = *(_BYTE *)(v5 + 1453) == 0;
+  else
+LABEL_11:
+    v7 = 0;
+LABEL_12:
+  if ( *(_BYTE *)(v5 + 1428) )
+  {
+    v2.i32[0] = *(_DWORD *)(v5 + 1424);
+    v8 = (double)v2.i32[0];
+    v9 = *(double *)(v5 + 1272);
+    v3.i32[0] = *(_DWORD *)(v5 + 1200);
+    v2 = vmul_f32(v3, vcvt_f32_s32((int32x2_t)v2));
+    v10 = 1000.0 / v8 / v9;
+    v11 = (float)(1000.0 / v2.f32[0]);
+  }
+  else
+  {
+    v11 = 1.0;
+    v9 = *(double *)(v5 + 1272);
+    v10 = *(float *)(v5 + 1200) / v9;
+  }
+  if ( !*(_BYTE *)(v5 + 1280) && v9 > 0.0 )
+  {
+    v12 = mach_absolute_time();
+    v13 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v13 = dword_5331B4;
+    }
+    v14 = v12
+        / ((unsigned int)v13
+         * (unsigned __int64)(unsigned int)&loc_F4240
+         / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v15 = v14;
+    if ( !v7 )
+    {
+      v16 = mach_absolute_time();
+      v17 = v16;
+      v18 = dword_5331B4;
+      v19 = HIDWORD(v16);
+      if ( !dword_5331B4 )
+      {
+        mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+        v18 = dword_5331B4;
+      }
+      v14 = __PAIR64__(v19, v17)
+          / ((unsigned int)v18
+           * (unsigned __int64)(unsigned int)&loc_F4240
+           / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v20 = *((_DWORD *)this + 1);
+      if ( *(_QWORD *)(v20 + 1224) )
+      {
+        v21 = v14 - *(_DWORD *)(v20 + 1224);
+        v22 = (double *)(v20 + 1216);
+        v23 = 200.0;
+        if ( *v22 + (double)v21 < 200.0 )
+          v23 = *v22 + (double)v21;
+        *v22 = v23;
+        v20 = *((_DWORD *)this + 1);
+        v24 = *(_DWORD *)(v20 + 80);
+        if ( v24 >= 1 )
+        {
+          v25 = v24 - v21;
+          if ( v25 <= 0 )
+            v25 = 0;
+          *(_DWORD *)(v20 + 80) = v25;
+          v20 = *((_DWORD *)this + 1);
+        }
+      }
+      *(_QWORD *)(v20 + 1224) = v14;
+    }
+    v26 = *((_DWORD *)this + 1);
+    v27 = *(_DWORD *)(v26 + 1260);
+    if ( v27 == 2 )
+    {
+      *(_DWORD *)(v26 + 1260) = 3;
+      *(double *)(*((_DWORD *)this + 1) + 1208) = *(double *)(*((_DWORD *)this + 1) + 1208) + v11;
+      *(double *)(*((_DWORD *)this + 1) + 1208) = *(double *)(*((_DWORD *)this + 1) + 1208) + -1.0;
+      Sexy::SexyAppBase::ProcessSafeDeleteList(*((Sexy::SexyAppBase **)this + 1), SBYTE4(v14));
+      while ( 1 )
+      {
+        v46 = *((_DWORD *)this + 1);
+        if ( *(double *)(v46 + 1208) < 1.0 )
+          break;
+        ++*(_DWORD *)(v46 + 1196);
+        Sexy::iPhoneOSAppDriver::DoUpdateFrames(this, 1);
+        Sexy::SexyAppBase::ProcessSafeDeleteList(*((Sexy::SexyAppBase **)this + 1), v45);
+        *(double *)(*((_DWORD *)this + 1) + 1208) = *(double *)(*((_DWORD *)this + 1) + 1208) + -1.0;
+      }
+      if ( *(_BYTE *)(v46 + 1428) && !*(_BYTE *)(v46 + 1335) )
+      {
+        v47 = v11;
+        Sexy::WidgetManager::UpdateFrameF(*(Sexy::WidgetManager **)(v46 + 768), v47);
+        v46 = *((_DWORD *)this + 1);
+      }
+      Sexy::SexyAppBase::ProcessSafeDeleteList((Sexy::SexyAppBase *)v46, v44);
+      v48 = (double *)(*((_DWORD *)this + 1) + 1216);
+      v49 = *v48 - v10;
+      if ( v7 )
+      {
+        v50 = v49 + -0.200000003;
+        v51 = v49 + -0.200000003 <= 0.0;
+        v49 = 0.0;
+        if ( !v51 )
+          v49 = v50;
+      }
+      *v48 = v49;
+      v52 = (int *)*((_DWORD *)this + 1);
+      if ( v52[20] >= 1 )
+      {
+        v52[304] = 0;
+        v52[305] = 0;
+      }
+      goto LABEL_70;
+    }
+    if ( v27 == 1 )
+    {
+      v28 = *(_DWORD *)(v26 + 1196) + 1;
+      *(_DWORD *)(v26 + 1196) = v28;
+      v26 = *((_DWORD *)this + 1);
+      v29 = *(double *)(v26 + 1272);
+      v30 = ceil((double)*(int *)(v26 + 1268) * v29);
+      if ( v28 < (int)v30 || !*(_BYTE *)(v26 + 1379) )
+      {
+        if ( v7 )
+        {
+          if ( !*(_BYTE *)(v26 + 1206) )
+          {
+LABEL_39:
+            v32 = COERCE_FLOAT32X2_T(1.0);
+            if ( v29 == 1.0 )
+            {
+              v2.i32[0] = -1.0;
+              v33 = *(_DWORD *)(v26 + 1448);
+              v34 = *(_DWORD *)(v26 + 1444);
+              *(_DWORD *)(v26 + 1444) = v34 + 1;
+              v32.i32[0] = 1148846080;
+              *(_DWORD *)(v26 + 1448) = (__PAIR64__(v33, v34) + 1) >> 32;
+              v35 = *((_DWORD *)this + 1);
+              LODWORD(v30) = *(_DWORD *)(v35 + 1200);
+              v36 = (unsigned __int64)(float)(vadd_f32(vadd_f32(*(float32x2_t *)&v30, v32), v2).f32[0] / *(float *)&v30);
+              v37 = *(_DWORD *)(v35 + 1448);
+              v38 = *(_DWORD *)(v35 + 1444) < (unsigned int)v36;
+              v39 = v37 < HIDWORD(v36);
+              if ( v37 == HIDWORD(v36) )
+                v39 = v38;
+              if ( !v39 )
+              {
+                v40 = v15 - *(_QWORD *)(v35 + 1436);
+                if ( HIDWORD(v40) )
+                  v41 = 1;
+                else
+                  v41 = (unsigned int)v40 > 0x320;
+                if ( v41 )
+                {
+                  *(_DWORD *)(v35 + 1432) = 0;
+                }
+                else
+                {
+                  ++*(_DWORD *)(v35 + 1432);
+                  v42 = *((_DWORD *)this + 1);
+                  if ( *(int *)(v42 + 1432) >= 3 )
+                    *(_BYTE *)(v42 + 1430) = 1;
+                }
+                *(_QWORD *)(*((_DWORD *)this + 1) + 1436) = v15;
+                v43 = *((_DWORD *)this + 1);
+                *(_DWORD *)(v43 + 1444) = 0;
+                *(_DWORD *)(v43 + 1448) = 0;
+              }
+            }
+            Sexy::iPhoneOSAppDriver::DoUpdateFrames(this, 1);
+            ++dword_5E9358;
+            *(_DWORD *)(*((_DWORD *)this + 1) + 1260) = 2;
+            *(_BYTE *)(*((_DWORD *)this + 1) + 1206) = 1;
+            goto LABEL_70;
+          }
+          v30 = (double)(int)(v10 * 0.75);
+          v31 = *(double *)(v26 + 1216) < v30;
+        }
+        else
+        {
+          v30 = *(double *)(v26 + 1216);
+          v31 = v30 < v10;
+        }
+        if ( !v31 )
+          goto LABEL_39;
+      }
+    }
+    *(_DWORD *)(v26 + 1260) = 3;
+    *(_DWORD *)(*((_DWORD *)this + 1) + 1196) = 0;
+    v53 = *((_DWORD *)this + 1);
+    if ( *(_BYTE *)(v53 + 1206) )
+    {
+      Sexy::WidgetManager::PostUpdateFrame(*(Sexy::WidgetManager **)(v53 + 768), 0.01, dword_5E9358);
+      Sexy::iPhoneOSAppDriver::DrawDirtyStuff(this, 0);
+      dword_5E9358 = 0;
+    }
+    else
+    {
+      v5 = (int)(v10 - *(double *)(v53 + 1216));
+      if ( v5 >= 1 )
+      {
+        result = 0;
+        if ( !a2 )
+          return result;
+        ++*(_DWORD *)(v53 + 1248);
+        usleep(1000 * v5);
+      }
+    }
+  }
+LABEL_70:
+  Sexy::SexyAppBase::ProcessSafeDeleteList(*((Sexy::SexyAppBase **)this + 1), v5);
+  return 1;
+}
+
+
+7704. __ZN4Sexy17iPhoneOSAppDriverC2EPNS_11SexyAppBaseE  (Address: 0x30e110)
+伪c代码:
+void __fastcall Sexy::iPhoneOSAppDriver::iPhoneOSAppDriver(Sexy::iPhoneOSAppDriver *this, Sexy::SexyAppBase *a2)
+{
+  Sexy::Interpolator *v4; // [sp+1Ch] [bp-94h]
+
+  *(_DWORD *)this = off_5455B8;
+  Sexy::SexyTransform3D::SexyTransform3D((Sexy::iPhoneOSAppDriver *)((char *)this + 68));
+  *((_DWORD *)this + 39) = 0;
+  *((_DWORD *)this + 40) = 0;
+  *((_DWORD *)this + 41) = 0;
+  std::wstring::basic_string((char *)this + 176);
+  std::wstring::basic_string((char *)this + 180);
+  *((_DWORD *)this + 4) = -1;
+  *((_DWORD *)this + 1) = a2;
+  *((_DWORD *)this + 2) = 0;
+  *((_BYTE *)this + 36) = 0;
+  *((_DWORD *)this + 33) = 0;
+  *((_DWORD *)this + 34) = 0;
+  *((_BYTE *)this + 144) = 0;
+  v4 = (Sexy::Interpolator *)operator new(0x44u);
+  Sexy::Interpolator::Interpolator(v4);
+  *((_DWORD *)v4 + 12) = 0;
+  *((_DWORD *)v4 + 13) = 0;
+  *((_DWORD *)v4 + 14) = 0;
+  *((_DWORD *)v4 + 15) = 0;
+  *((_DWORD *)v4 + 11) = 0;
+  *((_DWORD *)v4 + 13) = (char *)v4 + 44;
+  *((_DWORD *)v4 + 14) = (char *)v4 + 44;
+  *((_DWORD *)v4 + 16) = 0;
+  *((_DWORD *)this + 35) = v4;
+  *((_DWORD *)this + 37) = 0;
+  *((_DWORD *)this + 38) = 0;
+  *((_BYTE *)this + 168) = 0;
+  *((_BYTE *)this + 169) = 0;
+  *((_DWORD *)this + 11) = 0;
+  *((_DWORD *)this + 10) = 0;
+  *((_DWORD *)this + 13) = 0;
+  *((_DWORD *)this + 12) = 0;
+  *((_DWORD *)this + 16) = 0;
+  *((_BYTE *)this + 184) = 0;
+}
+
+
+7713. __ZN4Sexy17iPhoneOSAppDriver16GetUIOrientationEv  (Address: 0x30e4e0)
+伪c代码:
+int __fastcall Sexy::iPhoneOSAppDriver::GetUIOrientation(Sexy::iPhoneOSAppDriver *this)
+{
+  return *((_DWORD *)this + 38);
+}
+

@@ -1,0 +1,210 @@
+
+10331. __ZN4Sexy7SysFont6ReInitEv  (Address: 0x40a28c)
+伪c代码:
+void __fastcall Sexy::SysFont::ReInit(Sexy::SysFont *this)
+{
+  int v1; // r0
+  int v2; // r2
+  int v3; // r1
+  int v4; // r12
+  unsigned int v5; // lr
+  int v6; // r8
+  int v7; // r4
+  int v8; // r10
+  unsigned int v9; // r5
+  int *v10; // r8
+  unsigned int v11; // r9
+  bool v12; // zf
+  int v13; // r11
+  Sexy::ImageFont *v14; // r5
+  int v15; // r0
+  int v16; // r5
+  int v17; // r6
+  _DWORD *CharData; // r0
+  int v19; // r10
+  int v20; // r8
+  char *v21; // r11
+  int v22; // t1
+  _DWORD *v24; // [sp+4h] [bp-9Ch]
+  int v25; // [sp+4h] [bp-9Ch]
+  Sexy::MemoryImage *v26; // [sp+8h] [bp-98h]
+
+  v24 = (_DWORD *)_MergedGlobals_115;
+  if ( !_MergedGlobals_115 )
+  {
+    v26 = (Sexy::MemoryImage *)operator new(0x84u);
+    Sexy::MemoryImage::MemoryImage(v26);
+    (*(void (__fastcall **)(Sexy::MemoryImage *, int, int))(*(_DWORD *)v26 + 76))(v26, 192, 256);
+    v1 = (*(int (__fastcall **)(Sexy::MemoryImage *))(*(_DWORD *)v26 + 80))(v26);
+    v2 = 0;
+    v3 = -(int)&gs_font_image_data;
+    do
+    {
+      v4 = 0;
+      v5 = 0;
+      do
+      {
+        if ( v5 <= 0xBF )
+        {
+          v6 = 191 - v5;
+          v7 = *(_DWORD *)(v4 - v3);
+          if ( 191 - v5 <= 0x1F )
+            v6 = 31;
+          v8 = 31;
+          v9 = 223 - v5 - v6;
+          v10 = (int *)(v1 + 4 * (v2 + v5));
+          v11 = v5 - 192;
+          do
+          {
+            v12 = (v7 & (1 << v8)) == 0;
+            v13 = -1;
+            --v8;
+            if ( v12 )
+              v13 = 0xFFFFFF;
+            *v10++ = v13;
+            --v9;
+          }
+          while ( v9 );
+          if ( v11 <= 0xFFFFFFE0 )
+            v11 = -32;
+          v5 -= v11;
+        }
+        v4 += 4;
+      }
+      while ( v4 != 24 );
+      v2 += 192;
+      v3 -= 24;
+    }
+    while ( v2 != 49152 );
+    v14 = (Sexy::ImageFont *)operator new(0x44u);
+    Sexy::ImageFont::ImageFont(v14, v26);
+    _MergedGlobals_115 = (int)v14;
+    v15 = *(_DWORD *)(*((_DWORD *)v14 + 5) + 116);
+    v16 = v15 + 76;
+    *(_DWORD *)(v15 + 184) = 5;
+    v25 = 0;
+    v17 = 0;
+    *(_DWORD *)(v15 + 192) = 16;
+    do
+    {
+      v21 = &gs_font_char_data[v17];
+      v20 = 0;
+      v19 = v25 >> 24;
+      do
+      {
+        CharData = (_DWORD *)Sexy::CharDataHashTable::GetCharData(v16, v19++, 1);
+        *CharData = v20;
+        v20 += 12;
+        CharData[1] = v17;
+        CharData[2] = 12;
+        CharData[3] = 16;
+        v22 = (unsigned __int8)*v21++;
+        CharData[7] = v22;
+        CharData[5] = -1;
+        CharData[4] = -1;
+      }
+      while ( v20 != 192 );
+      v17 += 16;
+      v25 += 0x10000000;
+    }
+    while ( v17 != 256 );
+    (*(void (__fastcall **)(int))(*(_DWORD *)_MergedGlobals_115 + 56))(_MergedGlobals_115);
+    *(_BYTE *)(_MergedGlobals_115 + 41) = 1;
+    v24 = (_DWORD *)_MergedGlobals_115;
+  }
+  *((_DWORD *)this + 5) = v24;
+  *((_DWORD *)this + 3) = v24[3];
+  *((_DWORD *)this + 1) = v24[1];
+  *((_DWORD *)this + 2) = v24[2];
+  *((_DWORD *)this + 4) = v24[4];
+  *((_QWORD *)this + 3) = *(_QWORD *)&dword_61FF6C;
+}
+
+
+10332. __ZN4Sexy7SysFont10DrawStringEPNS_8GraphicsEiiRKSbIwSt11char_traitsIwESaIwEERKNS_5ColorERKNS_5TRectIiEE  (Address: 0x40a5e4)
+伪c代码:
+int __fastcall Sexy::SysFont::DrawString(Sexy::SysFont *this, int a2, int a3, int a4, int a5, int a6, int a7)
+{
+  if ( *((_QWORD *)this + 3) != dword_61FF6C )
+    Sexy::SysFont::ReInit(this);
+  return (*(int (__fastcall **)(_DWORD, int, int, int, int, int, int))(**((_DWORD **)this + 5) + 48))(
+           *((_DWORD *)this + 5),
+           a2,
+           a3,
+           a4,
+           a5,
+           a6,
+           a7);
+}
+
+
+10333. __ZN4Sexy7SysFont11StringWidthERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x40a668)
+伪c代码:
+int __fastcall Sexy::SysFont::StringWidth(Sexy::SysFont *this, int a2)
+{
+  if ( *((_QWORD *)this + 3) != dword_61FF6C )
+    Sexy::SysFont::ReInit(this);
+  return (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 5) + 36))(*((_DWORD *)this + 5), a2);
+}
+
+
+10334. __ZN4Sexy7SysFontD0Ev  (Address: 0x40a6c0)
+伪c代码:
+void __fastcall Sexy::SysFont::~SysFont(Sexy::SysFont *this)
+{
+  *(_DWORD *)this = off_546E88;
+  Sexy::Font::~Font(this);
+  operator delete(this);
+}
+
+
+10335. __ZN4Sexy7SysFontD1Ev  (Address: 0x40a6f0)
+伪c代码:
+void __fastcall Sexy::SysFont::~SysFont(Sexy::SysFont *this)
+{
+  *(_DWORD *)this = off_546E88;
+  Sexy::Font::~Font(this);
+}
+
+
+10336. __ZN4Sexy7SysFont9DuplicateEv  (Address: 0x40a714)
+伪c代码:
+Sexy::SysFont *__fastcall Sexy::SysFont::Duplicate(Sexy::SysFont *this)
+{
+  Sexy::SysFont *v2; // [sp+8h] [bp-98h]
+
+  v2 = (Sexy::SysFont *)operator new(0x28u);
+  Sexy::Font::Font(v2);
+  *(_DWORD *)v2 = off_546E88;
+  Sexy::SysFont::ReInit(v2);
+  return v2;
+}
+
+
+10337. __ZN4Sexy7SysFontC1EPNS_11SexyAppBaseERKSsiibbb  (Address: 0x40a884)
+伪c代码:
+void __fastcall Sexy::SysFont::SysFont(
+        Sexy::SysFont *this,
+        Sexy::SexyAppBase *a2,
+        const std::string *a3,
+        int a4,
+        int a5,
+        bool a6,
+        bool a7,
+        bool a8)
+{
+  Sexy::Font::Font(this);
+  *(_DWORD *)this = off_546E88;
+  Sexy::SysFont::ReInit(this);
+}
+
+
+10338. __ZN4Sexy7SysFontC1ERKSsibbb  (Address: 0x40a994)
+伪c代码:
+void __fastcall Sexy::SysFont::SysFont(Sexy::SysFont *this, const std::string *a2, int a3, bool a4, bool a5, bool a6)
+{
+  Sexy::Font::Font(this);
+  *(_DWORD *)this = off_546E88;
+  Sexy::SysFont::ReInit(this);
+}
+

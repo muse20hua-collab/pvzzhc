@@ -1,0 +1,19 @@
+5884. -[GADSearchBannerView commonInitializer]  (Address: 0x25caa0)
+伪c代码:
+void __cdecl -[GADSearchBannerView commonInitializer](GADSearchBannerView *self, SEL a2)
+{
+  GADSearchObjectPrivate *v3; // r0
+  GADSearchObjectPrivate *v4; // r5
+
+  v3 = MEMORY[0x62208C](&OBJC_CLASS___GADSearchObjectPrivate, "alloc");
+  v4 = -[GADObjectPrivate initWithView:](v3, "initWithView:", self);
+  +[GADPrivateUtilities setPrivateObject:forKey:](
+    &OBJC_CLASS___GADPrivateUtilities,
+    "setPrivateObject:forKey:",
+    v4,
+    self);
+  MEMORY[0x622090](v4, "release");
+}
+
+------------------------------
+

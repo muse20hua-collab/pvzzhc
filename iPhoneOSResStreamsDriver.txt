@@ -1,0 +1,482 @@
+
+10965. __ZN4Sexy24iPhoneOSResStreamsDriver18IsPoolInstanceBusyEPNS_14ResStreamsPoolEi  (Address: 0x44acac)
+伪c代码:
+int __fastcall Sexy::iPhoneOSResStreamsDriver::IsPoolInstanceBusy(
+        Sexy::iPhoneOSResStreamsDriver *this,
+        Sexy::ResStreamsPool *a2,
+        int a3)
+{
+  return 0;
+}
+
+
+10966. __ZN4Sexy24iPhoneOSResStreamsDriver27CanReadGPUResourcesDirectlyEv  (Address: 0x44acb4)
+伪c代码:
+int __fastcall Sexy::iPhoneOSResStreamsDriver::CanReadGPUResourcesDirectly(Sexy::iPhoneOSResStreamsDriver *this)
+{
+  return 0;
+}
+
+
+10967. __ZN4Sexy24iPhoneOSResStreamsDriver24GetGPUDataSizeForTextureEPNS_26ResStreamTextureDescriptorE  (Address: 0x44acbc)
+伪c代码:
+int __fastcall Sexy::iPhoneOSResStreamsDriver::GetGPUDataSizeForTexture(int a1, _DWORD *a2)
+{
+  __int64 v3; // r0
+  int v4; // r2
+
+  if ( (unsigned int)(a2[3] - 21) >= 3 )
+    return a2[1] * a2[2];
+  v3 = *(_QWORD *)(a2 + 1);
+  v4 = v3 + 32 - (v3 & 0x1F);
+  if ( (v3 & 0x1F) == 0 )
+    v4 = v3;
+  return v4 * HIDWORD(v3);
+}
+
+
+10968. __ZN4Sexy24iPhoneOSResStreamsDriver24GetGPUTileSizeForTextureEPNS_26ResStreamTextureDescriptorE  (Address: 0x44acf4)
+伪c代码:
+int __fastcall Sexy::iPhoneOSResStreamsDriver::GetGPUTileSizeForTexture(int a1, _DWORD *a2)
+{
+  int result; // r0
+
+  result = 4096;
+  if ( a2 )
+  {
+    result = 2048;
+    if ( (unsigned int)(a2[3] - 21) >= 3 )
+      return a2[2] / *a2;
+  }
+  return result;
+}
+
+
+10970. __ZN4Sexy24iPhoneOSResStreamsDriver16CreateDecodeTaskEPNS_17IResStreamsDriver12TaskResourceEjPNS_26ResStreamTextureDescriptorEPvjj  (Address: 0x44ad4c)
+伪c代码:
+unsigned __int8 *__fastcall Sexy::iPhoneOSResStreamsDriver::CreateDecodeTask(
+        int a1,
+        int a2,
+        int a3,
+        _DWORD *a4,
+        int a5,
+        int a6,
+        int a7)
+{
+  unsigned __int8 *Memory; // [sp+18h] [bp-98h]
+
+  Memory = (unsigned __int8 *)Sexy::SimpleMemPool::GetMemory(
+                                (Sexy::SimpleMemPool *)&iPhoneOSDecodeTask::msPool,
+                                0x103Cu);
+  *((_DWORD *)Memory + 1) = -1;
+  *((_DWORD *)Memory + 2) = 0;
+  *(_DWORD *)Memory = off_53D038;
+  *((_DWORD *)Memory + 3) = a1;
+  *((_DWORD *)Memory + 4) = 2;
+  Memory[20] = 0;
+  Memory[21] = 0;
+  *((_DWORD *)Memory + 6) = a2;
+  *((_DWORD *)Memory + 14) = 0;
+  if ( a2 )
+  {
+    (*(void (__fastcall **)(int))(*(_DWORD *)a2 + 16))(a2);
+    *((_DWORD *)Memory + 14) = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)Memory + 6) + 24))(*((_DWORD *)Memory + 6))
+                             + a3;
+  }
+  *((_DWORD *)Memory + 7) = a3;
+  *((_DWORD *)Memory + 8) = a4;
+  *((_DWORD *)Memory + 9) = a5;
+  *((_DWORD *)Memory + 10) = a6;
+  *((_DWORD *)Memory + 11) = a7;
+  *((_DWORD *)Memory + 12) = *a4 >> 5;
+  *((_DWORD *)Memory + 13) = a4[1] >> 5;
+  return Memory;
+}
+
+
+10971. __ZN4Sexy24iPhoneOSResStreamsDriver21GetImageFromResStreamESsPvPNS_28ResStreamFileGPULocationInfoEPNS_26ResStreamTextureDescriptorE  (Address: 0x44afb8)
+伪c代码:
+Sexy::DeviceImage *__fastcall Sexy::iPhoneOSResStreamsDriver::GetImageFromResStream(
+        int a1,
+        int a2,
+        int a3,
+        int a4,
+        int a5)
+{
+  Sexy::DeviceImage *result; // r0
+
+  result = Sexy::iPhoneOSGraphicsDriver::GetImageFromResStream(*(_DWORD *)(a1 + 296), a2, a3, a4);
+  if ( result )
+  {
+    if ( *(_DWORD *)(a5 + 12) == 2 )
+    {
+      *((_BYTE *)result + 82) = 0;
+      *((_BYTE *)result + 81) = 0;
+    }
+  }
+  return result;
+}
+
+
+10972. __ZN4Sexy24iPhoneOSResStreamsDriver11DestroyPoolEPNS_14ResStreamsPoolE  (Address: 0x44afec)
+伪c代码:
+int __fastcall Sexy::iPhoneOSResStreamsDriver::DestroyPool(
+        Sexy::iPhoneOSResStreamsDriver *this,
+        Sexy::ResStreamsPool *a2)
+{
+  void *v4; // r0
+  int v5; // r0
+  int v6; // r0
+  unsigned int v7; // r0
+  int v8; // r1
+
+  v4 = (void *)*((_DWORD *)a2 + 9);
+  if ( v4 )
+    free(v4);
+  v5 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 74) + 88))(*((_DWORD *)this + 74));
+  (*(void (__fastcall **)(int, int))(*(_DWORD *)v5 + 92))(v5, 16);
+  v6 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 74) + 88))(*((_DWORD *)this + 74));
+  (*(void (__fastcall **)(int, _DWORD, _DWORD))(*(_DWORD *)v6 + 260))(v6, 0, 0);
+  glBindTexture(0xDE1u, 0);
+  if ( *((_DWORD *)a2 + 2) )
+  {
+    v7 = 0;
+    do
+    {
+      *(_DWORD *)(*((_DWORD *)a2 + 8) + 8 * v7) = 0;
+      v8 = *((_DWORD *)a2 + 8) + 8 * v7++;
+      *(_DWORD *)(v8 + 4) = 0;
+    }
+    while ( *((_DWORD *)a2 + 2) > v7 );
+  }
+  return 1;
+}
+
+
+10973. __ZN4Sexy24iPhoneOSResStreamsDriver17AttachGroupToPoolEPNS_14ResStreamsPoolEiPNS_15ResStreamsGroupES4_  (Address: 0x44b09c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSResStreamsDriver::AttachGroupToPool(int a1, const GLuint *a2, int a3, int a4, int a5)
+{
+  bool v6; // zf
+  int v7; // r5
+  void *v8; // r0
+  bool v9; // zf
+  int v10; // r0
+  int v11; // r0
+  unsigned int v12; // r6
+  unsigned int v13; // r8
+  int v14; // r10
+  int v15; // r11
+  GLuint v16; // r6
+  GLuint v17; // r1
+  int v18; // r0
+  GLenum v19; // r1
+  GLint v20; // r2
+  int v21; // r8
+  int v22; // r0
+  GLenum v23; // r12
+  GLsizei v24; // r3
+  GLsizei height; // lr
+  int v26; // r0
+  int v27; // r8
+  int v28; // r9
+  int v29; // r9
+  int v30; // r0
+  int v31; // r3
+  int v32; // r8
+  int v33; // r0
+
+  v6 = a4 == 0;
+  v7 = a1;
+  if ( a4 )
+  {
+    a2 = *(const GLuint **)(a4 + 104);
+    v6 = a2 == 0;
+  }
+  if ( !v6 )
+  {
+    glDeleteTextures(*(_DWORD *)(a4 + 92), a2);
+    v8 = *(void **)(a4 + 104);
+    if ( v8 )
+      operator delete[](v8);
+    a1 = 0;
+    *(_DWORD *)(a4 + 104) = 0;
+  }
+  v9 = a5 == 0;
+  if ( a5 )
+  {
+    a1 = *(_DWORD *)(a5 + 92);
+    v9 = a1 == 0;
+  }
+  if ( !v9 )
+  {
+    *(_DWORD *)(a5 + 104) = operator new[](4 * a1);
+    v10 = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(v7 + 296) + 88))(*(_DWORD *)(v7 + 296));
+    (*(void (__fastcall **)(int, int))(*(_DWORD *)v10 + 92))(v10, 16);
+    v11 = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(v7 + 296) + 88))(*(_DWORD *)(v7 + 296));
+    (*(void (__fastcall **)(int, _DWORD, _DWORD))(*(_DWORD *)v11 + 260))(v11, 0, 0);
+    glGenTextures(*(_DWORD *)(a5 + 92), *(GLuint **)(a5 + 104));
+    if ( *(_DWORD *)(a5 + 92) )
+    {
+      v12 = 0;
+      while ( 1 )
+      {
+        v13 = v12;
+        v14 = *(_DWORD *)(a5 + 96);
+        v15 = *(_DWORD *)(a5 + 100);
+        v16 = *(_DWORD *)(*(_DWORD *)(a5 + 104) + 4 * v12);
+        glPixelStorei(0xCF5u, 1);
+        v17 = v16;
+        v12 = v13 + 1;
+        glBindTexture(0xDE1u, v17);
+        glTexParameteri(0xDE1u, 0x2802u, 33071);
+        glTexParameteri(0xDE1u, 0x2803u, 33071);
+        glTexParameteri(0xDE1u, 0x8191u, 0);
+        v18 = v14 + v15 * v13;
+        v19 = 6408;
+        v20 = 32819;
+        v21 = v15 * v13;
+        v22 = *(_DWORD *)(v18 + 12);
+        if ( v22 <= 20 )
+        {
+          v23 = 32819;
+          switch ( v22 )
+          {
+            case 0:
+              v23 = 5121;
+              v19 = 32993;
+              v20 = 6408;
+              break;
+            case 1:
+              goto LABEL_21;
+            case 2:
+              goto LABEL_23;
+            case 3:
+              goto LABEL_18;
+            default:
+              goto LABEL_25;
+          }
+          goto LABEL_25;
+        }
+        if ( v22 == 21 )
+        {
+          glTexParameteri(0xDE1u, 0x2800u, 9729);
+          glTexParameteri(0xDE1u, 0x2801u, 9729);
+LABEL_21:
+          v23 = 32819;
+          v20 = 6408;
+          goto LABEL_24;
+        }
+        if ( v22 == 22 )
+          break;
+        v23 = 32819;
+        if ( v22 == 23 )
+        {
+          glTexParameteri(0xDE1u, 0x2800u, 9729);
+          glTexParameteri(0xDE1u, 0x2801u, 9729);
+LABEL_18:
+          v23 = 32820;
+          v20 = 6408;
+LABEL_24:
+          v19 = v20;
+        }
+LABEL_25:
+        v24 = *(_DWORD *)(v14 + v21);
+        height = *(_DWORD *)(v14 + v21 + 4);
+        if ( *(_BYTE *)(v7 + 292) )
+        {
+          v26 = 0;
+          v27 = *(_DWORD *)(v14 + v21);
+          v28 = 1;
+          if ( v24 >= 1 )
+          {
+            do
+            {
+              v29 = v27 & 1;
+              v27 >>= 1;
+              v26 += v29;
+            }
+            while ( v27 > 0 );
+            if ( v26 == 1 )
+            {
+              v28 = v24;
+            }
+            else
+            {
+              v28 = 1;
+              if ( v24 >= 2 )
+              {
+                do
+                  v28 *= 2;
+                while ( v28 < v24 );
+              }
+            }
+          }
+          v30 = 0;
+          v31 = height;
+          if ( height >= 1 )
+          {
+            do
+            {
+              v32 = v31 & 1;
+              v31 >>= 1;
+              v30 += v32;
+            }
+            while ( v31 > 0 );
+            if ( v30 == 1 )
+            {
+              v24 = v28;
+            }
+            else
+            {
+              v33 = 1;
+              if ( height >= 2 )
+              {
+                do
+                  v33 *= 2;
+                while ( v33 < height );
+              }
+              v24 = v28;
+              height = v33;
+            }
+          }
+          else
+          {
+            v24 = v28;
+            height = 1;
+          }
+        }
+        glTexImage2D(0xDE1u, 0, v20, v24, height, 0, v19, v23, 0);
+        if ( *(_DWORD *)(a5 + 92) <= v12 )
+          return 1;
+      }
+      glTexParameteri(0xDE1u, 0x2800u, 9729);
+      glTexParameteri(0xDE1u, 0x2801u, 9729);
+LABEL_23:
+      v23 = 33635;
+      v20 = 6407;
+      goto LABEL_24;
+    }
+  }
+  return 1;
+}
+
+
+10974. __ZN4Sexy24iPhoneOSResStreamsDriver12AllocatePoolEPNS_14ResStreamsPoolE  (Address: 0x44b3bc)
+伪c代码:
+int __fastcall Sexy::iPhoneOSResStreamsDriver::AllocatePool(
+        Sexy::iPhoneOSResStreamsDriver *this,
+        Sexy::ResStreamsPool *a2)
+{
+  __int64 v3; // r8
+  char *v4; // r0
+  unsigned int v5; // r2
+  int v6; // r12
+
+  v3 = *((_QWORD *)a2 + 1);
+  v4 = (char *)malloc(v3 * HIDWORD(v3));
+  *((_DWORD *)a2 + 9) = v4;
+  if ( (_DWORD)v3 )
+  {
+    v5 = 0;
+    do
+    {
+      *(_DWORD *)(*((_DWORD *)a2 + 8) + 8 * v5) = v4;
+      v6 = *((_DWORD *)a2 + 8) + 8 * v5++;
+      v4 += *((_DWORD *)a2 + 3);
+      *(_DWORD *)(v6 + 4) = 0;
+    }
+    while ( *((_DWORD *)a2 + 2) > v5 );
+  }
+  return 1;
+}
+
+
+10975. __ZN4Sexy24iPhoneOSResStreamsDriver20AttachGraphicsDriverEPNS_15IGraphicsDriverE  (Address: 0x44b424)
+伪c代码:
+int __fastcall Sexy::iPhoneOSResStreamsDriver::AttachGraphicsDriver(Sexy::iPhoneOSResStreamsDriver *this, Sexy **a2)
+{
+  const char *String; // r0
+
+  *((_DWORD *)this + 74) = a2;
+  if ( Sexy::IsOpenGLES20(a2[784], (Sexy::iPhoneOSAppDriver *)a2) )
+  {
+    *((_BYTE *)this + 292) = 0;
+  }
+  else
+  {
+    String = (const char *)glGetString(0x1F03u);
+    *((_BYTE *)this + 292) = strstr(String, "GL_APPLE_texture_2D_limited_npot") == 0;
+  }
+  return 1;
+}
+
+
+10976. __ZN4Sexy24iPhoneOSResStreamsDriver11InitWithAppEPNS_11SexyAppBaseE  (Address: 0x44b484)
+伪c代码:
+int __fastcall Sexy::iPhoneOSResStreamsDriver::InitWithApp(Sexy::iPhoneOSResStreamsDriver *this, Sexy::SexyAppBase *a2)
+{
+  int v3; // r0
+  int v4; // r1
+
+  v3 = Sexy::BaseResStreamsDriver::InitWithApp(this, a2);
+  v4 = 0;
+  if ( v3 )
+  {
+    *((_DWORD *)this + 74) = 0;
+    return 1;
+  }
+  return v4;
+}
+
+
+10977. __ZN4Sexy24iPhoneOSResStreamsDriverD0Ev  (Address: 0x44b4b0)
+伪c代码:
+void __fastcall Sexy::iPhoneOSResStreamsDriver::~iPhoneOSResStreamsDriver(Sexy::iPhoneOSResStreamsDriver *this)
+{
+  *(_DWORD *)this = off_5477D8;
+  Sexy::BaseResStreamsDriver::~BaseResStreamsDriver(this);
+  operator delete(this);
+}
+
+
+10978. __ZN4Sexy24iPhoneOSResStreamsDriverD1Ev  (Address: 0x44b4e0)
+伪c代码:
+void __fastcall Sexy::iPhoneOSResStreamsDriver::~iPhoneOSResStreamsDriver(Sexy::iPhoneOSResStreamsDriver *this)
+{
+  *(_DWORD *)this = off_5477D8;
+  Sexy::BaseResStreamsDriver::~BaseResStreamsDriver(this);
+}
+
+
+10988. __ZN4Sexy24iPhoneOSResStreamsDriver17GetReadBufferSizeEv  (Address: 0x44b578)
+伪c代码:
+int __fastcall Sexy::iPhoneOSResStreamsDriver::GetReadBufferSize(Sexy::iPhoneOSResStreamsDriver *this)
+{
+  return 0x20000;
+}
+
+
+10989. __ZN4Sexy24iPhoneOSResStreamsDriver23GetDecompressBufferSizeEv  (Address: 0x44b580)
+伪c代码:
+int __fastcall Sexy::iPhoneOSResStreamsDriver::GetDecompressBufferSize(Sexy::iPhoneOSResStreamsDriver *this)
+{
+  return 0x80000;
+}
+
+
+10990. __ZN4Sexy24iPhoneOSResStreamsDriver18GetReadBufferCountEv  (Address: 0x44b588)
+伪c代码:
+int __fastcall Sexy::iPhoneOSResStreamsDriver::GetReadBufferCount(Sexy::iPhoneOSResStreamsDriver *this)
+{
+  return 4;
+}
+
+
+10991. __ZN4Sexy24iPhoneOSResStreamsDriver24GetDecompressBufferCountEv  (Address: 0x44b590)
+伪c代码:
+int __fastcall Sexy::iPhoneOSResStreamsDriver::GetDecompressBufferCount(Sexy::iPhoneOSResStreamsDriver *this)
+{
+  return 4;
+}
+

@@ -1,0 +1,189 @@
+
+3269. __ZN15ReanimatorCache25ReanimatorCacheInitializeEv  (Address: 0x162e34)
+伪c代码:
+void __fastcall ReanimatorCache::ReanimatorCacheInitialize(ReanimatorCache *this)
+{
+  ;
+}
+
+
+3270. __ZN15ReanimatorCache22ReanimatorCacheDisposeEv  (Address: 0x162e38)
+伪c代码:
+void __fastcall ReanimatorCache::ReanimatorCacheDispose(ReanimatorCache *this)
+{
+  ;
+}
+
+
+3297. __ZN15ReanimatorCache16DrawCachedZombieEPN4Sexy8GraphicsEff10ZombieType  (Address: 0x1631e8)
+伪c代码:
+int __fastcall ReanimatorCache::DrawCachedZombie(int a1, float *a2, float a3, float a4, int a5)
+{
+  Image *ImageById; // r0
+  int *v9; // r0
+  int *v10; // r0
+
+  ImageById = (Image *)Sexy::GetImageById((Sexy *)(a5 + 2699), (int)a2);
+  if ( a5 == 34 )
+  {
+    v9 = &Sexy::IMAGE_CACHED_ZOMBIE_34;
+  }
+  else
+  {
+    if ( a5 != 33 )
+      goto LABEL_6;
+    v9 = &Sexy::IMAGE_CACHED_ZOMBIE_33;
+  }
+  ImageById = (Image *)*v9;
+LABEL_6:
+  if ( (unsigned int)(*(_DWORD *)(gLawnApp + 1888) - 122) <= 3 )
+  {
+    if ( a5 > 19 )
+    {
+      if ( a5 == 20 )
+      {
+        v10 = &Sexy::IMAGE_CACHED_ZOMBIE_BUNGEE_CHINESE;
+      }
+      else
+      {
+        if ( a5 != 25 )
+          return TodDrawImageScaledF((Sexy::Graphics *)a2, ImageById, a3, a4, a2[4], a2[5]);
+        v10 = &Sexy::IMAGE_CACHED_ZOMBIE_EMPEROR;
+      }
+LABEL_20:
+      ImageById = (Image *)*v10;
+      return TodDrawImageScaledF((Sexy::Graphics *)a2, ImageById, a3, a4, a2[4], a2[5]);
+    }
+    switch ( a5 )
+    {
+      case 0:
+        v10 = &Sexy::IMAGE_CACHED_ZOMBIE_NORMAL_CHINESE;
+        goto LABEL_20;
+      case 1:
+        v10 = &Sexy::IMAGE_CACHED_ZOMBIE_FLAG_CHINESE;
+        goto LABEL_20;
+      case 2:
+        v10 = &Sexy::IMAGE_CACHED_ZOMBIE_TRAFFIC_CONE_CHINESE;
+        goto LABEL_20;
+      case 3:
+        v10 = &Sexy::IMAGE_CACHED_ZOMBIE_POLEVAULTER_CHINESE;
+        goto LABEL_20;
+      case 4:
+        v10 = &Sexy::IMAGE_CACHED_ZOMBIE_PAIL_CHINESE;
+        goto LABEL_20;
+      case 7:
+        v10 = &Sexy::IMAGE_CACHED_ZOMBIE_FOOTBALL_CHINESE;
+        goto LABEL_20;
+      case 10:
+        v10 = &Sexy::IMAGE_CACHED_ZOMBIE_DUCK_CHINESE;
+        goto LABEL_20;
+      default:
+        return TodDrawImageScaledF((Sexy::Graphics *)a2, ImageById, a3, a4, a2[4], a2[5]);
+    }
+  }
+  return TodDrawImageScaledF((Sexy::Graphics *)a2, ImageById, a3, a4, a2[4], a2[5]);
+}
+
+
+3298. __ZN15ReanimatorCache15DrawCachedPlantEPN4Sexy8GraphicsEff8SeedType13DrawVariationb  (Address: 0x163384)
+伪c代码:
+Sexy *__fastcall ReanimatorCache::DrawCachedPlant(int a1, float *a2, __int32 a3, __int32 a4, int a5, int a6, int a7)
+{
+  int32x2_t v7; // d0
+  int32x2_t v8; // d1
+  float32x2_t v9; // d2
+  float32x2_t v10; // d3
+  float32x2_t v11; // d4
+  float32x2_t v12; // d6
+  float32x2_t v13; // d7
+  float32x2_t v14; // d8
+  float32x2_t v15; // d9
+  Sexy **v16; // r12
+  Sexy *result; // r0
+  int ImageById; // r0
+  int *v20; // r0
+  int v21; // r1
+  int32x2_t v22; // d0
+  int32x2_t v23; // d1
+  unsigned int v24; // r0
+  unsigned int v25; // r3
+  float32x2_t v26; // d2
+  float32x2_t v27; // d3
+  float v28[4]; // [sp+8h] [bp-40h] BYREF
+  _DWORD v29[2]; // [sp+18h] [bp-30h] BYREF
+  unsigned __int64 v30; // [sp+20h] [bp-28h]
+
+  v16 = (Sexy **)((char *)&POTTED_PLANT_IMGS + 8 * a5 + 4);
+  if ( a5 == 52 )
+    v16 = (Sexy **)&unk_4E117C;
+  result = *v16;
+  if ( *v16 != (Sexy *)-1 )
+  {
+    v14.i32[0] = a4;
+    v15.i32[0] = a3;
+    ImageById = Sexy::GetImageById(result, (int)a2);
+    if ( a6 == 19 )
+    {
+      v20 = &Sexy::IMAGE_CACHED_MARIGOLD_SPROUT;
+    }
+    else
+    {
+      if ( a6 != 15 )
+      {
+LABEL_9:
+        v21 = ImageById;
+        if ( a6 == 20 && a5 == 33 )
+          v21 = Sexy::IMAGE_CACHED_CHINESE_POT;
+        if ( a7 )
+        {
+          v7.i32[0] = *(_DWORD *)(v21 + 24);
+          v10.f32[0] = a2[5];
+          v9.f32[0] = a2[4];
+          v8.i32[0] = *(_DWORD *)(v21 + 20) / 2;
+          v14 = vsub_f32(v14, vmul_f32(vcvt_f32_s32(v7), v10));
+          v15 = vsub_f32(v15, vmul_f32(vcvt_f32_s32(v8), v9));
+        }
+        v22 = vcvt_s32_f32(v15);
+        v23 = vcvt_s32_f32(v14);
+        if ( a5 != 52 )
+          return (Sexy *)TodDrawImageScaledF(
+                           (Sexy::Graphics *)a2,
+                           (Image *)v21,
+                           vcvt_f32_s32(v22).f32[0],
+                           vcvt_f32_s32(v23).f32[0],
+                           a2[4],
+                           a2[5]);
+        v24 = *(_DWORD *)(v21 + 20);
+        v25 = *(_DWORD *)(v21 + 24);
+        v11.i32[0] = 0.5;
+        v29[0] = 0;
+        v29[1] = 0;
+        v30 = __PAIR64__(v25, v24);
+        v9.i32[0] = *(_DWORD *)(v21 + 20);
+        v10.i32[0] = *(_DWORD *)(v21 + 24);
+        v26 = vcvt_f32_s32((int32x2_t)v9);
+        v27 = vcvt_f32_s32((int32x2_t)v10);
+        v12.f32[0] = a2[4];
+        v13.f32[0] = a2[5];
+        LODWORD(v28[0]) = vcvt_s32_f32(vadd_f32(vmul_f32(vmul_f32(v26, v11), v12), vcvt_f32_s32(v22))).u32[0];
+        LODWORD(v28[1]) = vcvt_s32_f32(vadd_f32(vmul_f32(vmul_f32(v27, v11), v13), vcvt_f32_s32(v23))).u32[0];
+        LODWORD(v28[2]) = vcvt_s32_f32(vmul_f32(v26, v12)).u32[0];
+        LODWORD(v28[3]) = vcvt_s32_f32(vmul_f32(v27, v13)).u32[0];
+        return (Sexy *)Sexy::Graphics::DrawImageMirror(a2, v21, v28, v29, 1);
+      }
+      v20 = &Sexy::IMAGE_CACHED_SPROUT;
+    }
+    ImageById = *v20;
+    goto LABEL_9;
+  }
+  return result;
+}
+
+
+3299. __GLOBAL__I__ZN15ReanimatorCache25ReanimatorCacheInitializeEv  (Address: 0x163570)
+伪c代码:
+int __fastcall `global constructor keyed to'ReanimatorCache::ReanimatorCacheInitialize(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

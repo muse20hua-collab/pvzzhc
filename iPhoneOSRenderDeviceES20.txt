@@ -1,0 +1,913 @@
+
+10030. __ZN4Sexy24iPhoneOSRenderDeviceES2012GetCapsFlagsEv  (Address: 0x3f270c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSRenderDeviceES20::GetCapsFlags(Sexy::iPhoneOSRenderDeviceES20 *this)
+{
+  return 270;
+}
+
+
+10031. __ZN4Sexy24iPhoneOSRenderDeviceES2015CopyScreenImageEPNS_11DeviceImageEj  (Address: 0x3f2714)
+伪c代码:
+void Sexy::iPhoneOSRenderDeviceES20::CopyScreenImage()
+{
+  ;
+}
+
+
+10032. __ZN4Sexy24iPhoneOSRenderDeviceES2018UnbindVertexStreamEv  (Address: 0x3f2718)
+伪c代码:
+void __fastcall Sexy::iPhoneOSRenderDeviceES20::UnbindVertexStream(Sexy::iPhoneOSRenderDeviceES20 *this)
+{
+  ;
+}
+
+
+10035. __ZN4Sexy24iPhoneOSRenderDeviceES2019AdjustVertsForAtlasEiPvijii  (Address: 0x3f2758)
+伪c代码:
+__int32 *__fastcall Sexy::iPhoneOSRenderDeviceES20::AdjustVertsForAtlas(
+        Sexy::iPhoneOSRenderDeviceES20 *this,
+        int a2,
+        char *a3,
+        int a4,
+        char a5,
+        int a6,
+        int a7)
+{
+  float32x2_t v7; // d0
+  float32x2_t v8; // d1
+  float32x2_t v9; // d2
+  float32x2_t v10; // d3
+  float32x2_t v11; // d4
+  float32x2_t v12; // d5
+  float32x2_t v13; // d6
+  float32x2_t v14; // d8
+  __int32 *result; // r0
+  int v16; // r12
+  __int32 *v17; // r2
+  float32x2_t v18; // d9
+  float32x2_t v19; // d7
+  float32x2_t v20; // d5
+  float32x2_t v21; // d4
+  float32x2_t v22; // d3
+  float32x2_t v23; // d2
+  float32x2_t v24; // d1
+  float32x2_t v25; // d0
+  unsigned __int32 v26; // s10
+  unsigned __int32 v27; // s8
+  char *v28; // r2
+  unsigned __int32 v29; // s6
+  unsigned __int32 v30; // s4
+  unsigned __int16 v31; // d1.h[0]
+  unsigned __int16 v32; // d0.h[0]
+  int v33; // lr
+  int v34; // r10
+
+  result = *(__int32 **)(*((_DWORD *)this + 8222) + 412);
+  v16 = result[75] + 124 * a2;
+  if ( *(float *)(v16 + 32) >= 0.5 )
+  {
+    result = (__int32 *)(result[78] + 124 * a2);
+    v7.i32[0] = *(_DWORD *)(v16 + 40);
+    v8.i32[0] = *(_DWORD *)(v16 + 44);
+    v9.i32[0] = result[8];
+    v10.i32[0] = result[9];
+    v11.i32[0] = result[10];
+    v12.i32[0] = result[11];
+    if ( (a5 & 1) != 0 )
+    {
+      v13.i32[0] = 1174405120;
+      v20 = vmul_f32(v12, v13);
+      v21 = vmul_f32(v11, v13);
+      v22 = vmul_f32(v10, v13);
+      v23 = vmul_f32(v9, v13);
+      v24 = vmul_f32(v8, v13);
+      v25 = vmul_f32(v7, v13);
+      if ( a4 >= 1 )
+      {
+        v26 = vcvt_s32_f32(v20).u32[0];
+        v27 = vcvt_s32_f32(v21).u32[0];
+        v28 = &a3[a7 + 2];
+        v29 = vcvt_s32_f32(v22).u32[0];
+        v30 = vcvt_s32_f32(v23).u32[0];
+        v31 = vcvt_s32_f32(v24).u16[0];
+        v32 = vcvt_s32_f32(v25).u16[0];
+        result = (__int32 *)v26;
+        do
+        {
+          v33 = *((__int16 *)v28 - 1);
+          --a4;
+          v34 = *(__int16 *)v28;
+          *((_WORD *)v28 - 1) = v32 + ((v33 * v30 + v34 * v27) >> 13);
+          *(_WORD *)v28 = v31 + ((v33 * v29 + v34 * v26) >> 13);
+          v28 += a6;
+        }
+        while ( a4 );
+      }
+    }
+    else if ( a4 >= 1 )
+    {
+      v17 = (__int32 *)&a3[a7 + 4];
+      do
+      {
+        result = v17 - 1;
+        v14.i32[0] = *v17;
+        --a4;
+        v13.i32[0] = *(v17 - 1);
+        v18 = vmul_f32(v12, v14);
+        v14 = vmul_f32(v11, v14);
+        v19 = vmul_f32(v9, v13);
+        v13 = vadd_f32(vadd_f32(v8, vmul_f32(v10, v13)), v18);
+        *(v17 - 1) = vadd_f32(vadd_f32(v7, v19), v14).u32[0];
+        *v17 = v13.i32[0];
+        v17 = (__int32 *)((char *)v17 + a6);
+      }
+      while ( a4 );
+    }
+  }
+  return result;
+}
+
+
+10054. __ZN4Sexy22BaseOpenGLRenderDeviceINS_18iPhoneOSGL20VertexENS_24iPhoneOSGL20StateManagerENS_24iPhoneOSRenderDeviceES20EE17AdjustVertexUVsExEmPNS_10SexyVertexEii  (Address: 0x3f344c)
+伪c代码:
+__int32 *__fastcall Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::AdjustVertexUVsEx(
+        Sexy::iPhoneOSRenderDeviceES20 *a1,
+        int a2,
+        char *a3,
+        int a4,
+        int a5)
+{
+  char v8; // r6
+  __int32 *result; // r0
+
+  v8 = a2;
+  result = (__int32 *)(*(int (__fastcall **)(Sexy::iPhoneOSRenderDeviceES20 *, int, _DWORD))(*(_DWORD *)a1 + 356))(
+                        a1,
+                        a2,
+                        0);
+  if ( (int)result >= 0 )
+    return Sexy::iPhoneOSRenderDeviceES20::AdjustVertsForAtlas(a1, 0, a3, a4, v8, a5, (int)result);
+  return result;
+}
+
+
+10116. __ZN4Sexy24iPhoneOSRenderDeviceES209GetEffectEPNS_22RenderEffectDefinitionE  (Address: 0x3f8120)
+伪c代码:
+Sexy::iPhoneOSGL20RenderEffect *__fastcall Sexy::iPhoneOSRenderDeviceES20::GetEffect(
+        Sexy::iPhoneOSRenderDeviceES20 *this,
+        char **a2)
+{
+  _Rb_tree_node_base *v2; // r4
+  _Rb_tree_node_base **p_M_right; // r5
+  _Rb_tree_node_base **p_M_left; // r0
+  _Rb_tree_node_base *v5; // r1
+  _Rb_tree_node_base *v6; // r2
+  _Rb_tree_node_base *v8; // r1
+  _Rb_tree_node_base *v9; // r0
+  _Rb_tree_node_base *inserted; // r0
+  int v14[3]; // [sp+8h] [bp-A0h] BYREF
+  Sexy::iPhoneOSGL20RenderEffect *v15; // [sp+14h] [bp-94h]
+
+  v2 = (_Rb_tree_node_base *)((char *)this + 32936);
+  p_M_right = (_Rb_tree_node_base **)((char *)this + 32940);
+  p_M_left = (_Rb_tree_node_base **)((char *)this + 32940);
+  v5 = (_Rb_tree_node_base *)((char *)this + 32936);
+  while ( 1 )
+  {
+    v6 = *p_M_left;
+    if ( !*p_M_left )
+      break;
+    if ( v6[1]._M_color >= (unsigned int)a2 )
+    {
+      v5 = *p_M_left;
+      p_M_left = &v6->_M_left;
+    }
+    else
+    {
+      p_M_left = &v6->_M_right;
+    }
+  }
+  if ( v5 != v2 && v5[1]._M_color <= (unsigned int)a2 && v5 != v2 )
+    return (Sexy::iPhoneOSGL20RenderEffect *)v5[1]._M_parent;
+  v15 = (Sexy::iPhoneOSGL20RenderEffect *)operator new(0x48u);
+  Sexy::iPhoneOSGL20RenderEffect::iPhoneOSGL20RenderEffect(v15, this, a2);
+  v8 = (_Rb_tree_node_base *)((char *)this + 32936);
+  while ( 1 )
+  {
+    v9 = *p_M_right;
+    if ( !*p_M_right )
+      break;
+    if ( v9[1]._M_color >= (unsigned int)a2 )
+    {
+      v8 = *p_M_right;
+      p_M_right = &v9->_M_left;
+    }
+    else
+    {
+      p_M_right = &v9->_M_right;
+    }
+  }
+  if ( v8 == v2 || v8[1]._M_color > (unsigned int)a2 )
+  {
+    v14[0] = (int)a2;
+    v14[1] = 0;
+    inserted = std::_Rb_tree<Sexy::RenderEffectDefinition *,std::pair<Sexy::RenderEffectDefinition * const,Sexy::iPhoneOSGL20RenderEffect *>,std::_Select1st<std::pair<Sexy::RenderEffectDefinition * const,Sexy::iPhoneOSGL20RenderEffect *>>,std::less<Sexy::RenderEffectDefinition *>,std::allocator<std::pair<Sexy::RenderEffectDefinition * const,Sexy::iPhoneOSGL20RenderEffect *>>>::_M_insert_unique(
+                 (int)this + 32932,
+                 v8,
+                 v14);
+  }
+  else
+  {
+    inserted = v8;
+  }
+  inserted[1]._M_parent = (_Rb_tree_node_base *)v15;
+  return v15;
+}
+
+
+10117. __ZN4Sexy24iPhoneOSRenderDeviceES2014SetOrthoMatrixEPNS_5ImageE  (Address: 0x3f82fc)
+伪c代码:
+int __fastcall Sexy::iPhoneOSRenderDeviceES20::SetOrthoMatrix(int this, Sexy::Image *a2)
+{
+  Sexy::Image *v2; // r5
+  int32x2_t v3; // d1
+  _DWORD *v4; // r4
+  Sexy::Image *v5; // r2
+  bool v6; // zf
+  int v7; // r5
+  int (__fastcall *v8)(int, char *); // r8
+  char *ScreenMatrix; // r0
+  __int32 v10; // r3
+  int32x2_t v11; // d1
+  __int32 v12; // r1
+  float __b[20]; // [sp+10h] [bp-50h] BYREF
+
+  v4 = (_DWORD *)this;
+  v5 = *(Sexy::Image **)(this + 32956);
+  v6 = v5 == a2;
+  if ( v5 != a2 )
+  {
+    v2 = a2;
+    v6 = a2 == 0;
+  }
+  if ( v6 )
+  {
+    (*(void (__fastcall **)(_DWORD))(**(_DWORD **)(this + 32888) + 44))(*(_DWORD *)(this + 32888));
+    v7 = v4[8222];
+    v8 = *(int (__fastcall **)(int, char *))(*(_DWORD *)v7 + 52);
+    ScreenMatrix = Sexy::iPhoneOSAppDriver::GetScreenMatrix(*(Sexy::iPhoneOSAppDriver **)(v4[8231] + 3136));
+    this = v8(v7, ScreenMatrix);
+    if ( (unsigned int)(*(_DWORD *)(*(_DWORD *)(v4[8231] + 3136) + 152) - 1) > 1 )
+    {
+      v4[14] = v4[13];
+      v4[15] = v4[12];
+    }
+    else
+    {
+      v4[14] = v4[12];
+      v4[15] = v4[13];
+    }
+  }
+  else if ( v2 )
+  {
+    *(_DWORD *)(this + 56) = *((_DWORD *)v2 + 5);
+    *(_DWORD *)(this + 60) = *((_DWORD *)v2 + 6);
+    memset(__b, 0, 0x40u);
+    v10 = *((_DWORD *)v2 + 5);
+    v3.i32[0] = v10;
+    v11 = (int32x2_t)vcvt_f32_s32(v3);
+    __b[0] = 2.0 / *(float *)v11.i32;
+    v12 = *((_DWORD *)v2 + 6);
+    v11.i32[0] = v12;
+    __b[5] = 2.0 / vcvt_f32_s32(v11).f32[0];
+    __b[10] = 1.0;
+    __b[14] = 0.0;
+    __b[15] = 1.0;
+    __b[12] = -1.0;
+    __b[13] = -1.0;
+    (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD, __int32, __int32, _DWORD, int))(*(_DWORD *)v4[8222] + 44))(
+      v4[8222],
+      0,
+      0,
+      v10,
+      v12,
+      0,
+      1065353216);
+    return (*(int (__fastcall **)(_DWORD, float *))(*(_DWORD *)v4[8222] + 52))(v4[8222], __b);
+  }
+  return this;
+}
+
+
+10120. __ZN4Sexy24iPhoneOSRenderDeviceES2018SetRenderTargetFBOEj  (Address: 0x3f8690)
+伪c代码:
+int __fastcall Sexy::iPhoneOSRenderDeviceES20::SetRenderTargetFBO(Sexy::iPhoneOSRenderDeviceES20 *this, GLuint a2)
+{
+  int v4; // r0
+  int v5; // r1
+  GLuint *v6; // r6
+  GLuint GLViewSysFBO; // r0
+  GLuint v8; // r1
+  GLuint v9; // r8
+  GLuint v10; // r1
+  bool v11; // zf
+
+  v4 = Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::PreDraw((int)this);
+  v5 = 0;
+  if ( v4 )
+  {
+    v6 = (GLuint *)((char *)this + 32900);
+    v5 = 1;
+    if ( *((_DWORD *)this + 8225) != a2 )
+    {
+      (*(void (__fastcall **)(Sexy::iPhoneOSRenderDeviceES20 *))(*(_DWORD *)this + 340))(this);
+      *((_DWORD *)this + 8224) = 0;
+      GLViewSysFBO = Sexy::GetGLViewSysFBO(
+                       *(Sexy **)(*((_DWORD *)this + 8231) + 3136),
+                       *((Sexy::iPhoneOSAppDriver **)this + 8231));
+      v8 = *v6;
+      v9 = GLViewSysFBO;
+      if ( a2 )
+      {
+        v11 = GLViewSysFBO == a2;
+        if ( GLViewSysFBO == a2 )
+          v11 = v8 == 0;
+        if ( v11 )
+          goto LABEL_15;
+        if ( *((_BYTE *)this + 32960) )
+          glDiscardFramebufferEXT(36160, 2, &discards_81439);
+        v10 = a2;
+      }
+      else
+      {
+        if ( v8 == GLViewSysFBO )
+        {
+LABEL_15:
+          v5 = 1;
+          *v6 = a2;
+          return v5;
+        }
+        if ( *((_BYTE *)this + 32960) )
+          glDiscardFramebufferEXT(36160, 2, &discards_81439);
+        v10 = v9;
+      }
+      pc_glBindFramebuffer(0x8D40u, v10);
+      goto LABEL_15;
+    }
+  }
+  return v5;
+}
+
+
+10123. __ZN4Sexy24iPhoneOSRenderDeviceES2016BindVertexStreamEPv  (Address: 0x3f8854)
+伪c代码:
+GLuint __fastcall Sexy::iPhoneOSRenderDeviceES20::BindVertexStream(Sexy::iPhoneOSRenderDeviceES20 *this, char *a2)
+{
+  _DWORD *v2; // r2
+  GLuint result; // r0
+  _DWORD *v4; // r4
+  int v5; // r5
+  int v7; // r6
+  GLsizei stride; // r8
+  char *v9; // r5
+  GLuint v10; // r0
+  GLenum v11; // r2
+
+  v2 = *(_DWORD **)(*((_DWORD *)this + 8222) + 412);
+  v4 = (_DWORD *)((char *)this + 32964);
+  result = *((_DWORD *)this + 8241);
+  v5 = *(_DWORD *)(*v2 + 32);
+  if ( result == v5 )
+    return result;
+  v7 = 4;
+  stride = *(_DWORD *)(v2[3] + 32);
+  pc_glDisableVertexAttribArray(0);
+  pc_glDisableVertexAttribArray(1u);
+  pc_glDisableVertexAttribArray(2u);
+  pc_glDisableVertexAttribArray(3u);
+  pc_glDisableVertexAttribArray(4u);
+  *v4 = v5;
+  if ( (v5 & 0x2000) != 0 )
+  {
+    glVertexAttribPointer(0, 2, 0x1402u, 0, stride, a2);
+LABEL_10:
+    pc_glEnableVertexAttribArray(0);
+    goto LABEL_11;
+  }
+  if ( (v5 & 0x1000) != 0 )
+  {
+    glVertexAttribPointer(0, 2, 0x1406u, 0, stride, a2);
+    pc_glEnableVertexAttribArray(0);
+    v7 = 8;
+  }
+  else if ( (v5 & 2) != 0 )
+  {
+    glVertexAttribPointer(0, 3, 0x1406u, 0, stride, a2);
+    pc_glEnableVertexAttribArray(0);
+    v7 = 12;
+  }
+  else
+  {
+    v7 = 0;
+    if ( (v5 & 4) != 0 )
+    {
+      glVertexAttribPointer(0, 4, 0x1406u, 0, stride, a2);
+      v7 = 16;
+      goto LABEL_10;
+    }
+  }
+LABEL_11:
+  if ( (v5 & 0x10) != 0 )
+  {
+    glVertexAttribPointer(4u, 2, 0x1402u, 0, stride, &a2[v7]);
+    v7 += 12;
+    pc_glEnableVertexAttribArray(4u);
+  }
+  if ( (v5 & 0x40) != 0 )
+  {
+    glVertexAttribPointer(1u, 4, 0x1401u, 1u, stride, &a2[v7]);
+    v7 += 4;
+    pc_glEnableVertexAttribArray(1u);
+  }
+  result = v7 + 4;
+  if ( (v5 & 0x80) == 0 )
+    result = v7;
+  if ( (v5 & 0x200) != 0 )
+  {
+    v9 = &a2[result];
+    glVertexAttribPointer(2u, 2, 0x1406u, 0, stride, &a2[result]);
+    pc_glEnableVertexAttribArray(2u);
+    glVertexAttribPointer(3u, 2, 0x1406u, 0, stride, v9 + 8);
+    v10 = 3;
+  }
+  else
+  {
+    if ( (v5 & 0x100) == 0 )
+      return result;
+    if ( (v5 & 1) != 0 )
+      v11 = 5122;
+    else
+      v11 = 5126;
+    glVertexAttribPointer(2u, 2, v11, 0, stride, &a2[result]);
+    v10 = 2;
+  }
+  return pc_glEnableVertexAttribArray(v10);
+}
+
+
+10125. __ZN4Sexy24iPhoneOSRenderDeviceES2015SetDefaultStateEPNS_5ImageEb  (Address: 0x3f8aa4)
+伪c代码:
+int __fastcall Sexy::iPhoneOSRenderDeviceES20::SetDefaultState(
+        Sexy::iPhoneOSRenderDeviceES20 *this,
+        Sexy::Image *a2,
+        bool a3)
+{
+  _DWORD *v5; // r6
+  int v6; // r8
+  float **v7; // r1
+  float *v8; // r0
+  float *v9; // r0
+  float *v11[6]; // [sp+0h] [bp-40h] BYREF
+  float *v12[10]; // [sp+18h] [bp-28h] BYREF
+
+  v5 = (_DWORD *)((char *)this + 32888);
+  v6 = *((_DWORD *)this + 8222);
+  v7 = *(float ***)(v6 + 412);
+  v8 = *v7;
+  if ( *((_DWORD *)*v7 + 8) != 4416 )
+  {
+    v12[0] = 0;
+    v12[1] = (float *)(&stru_1114 + 44);
+    Sexy::RenderStateManager::State::SetValue(v8, v12);
+    v7 = *(float ***)(v6 + 412);
+  }
+  v9 = v7[3];
+  if ( *((_DWORD *)v9 + 8) != 20 )
+  {
+    v11[0] = 0;
+    v11[1] = (float *)20;
+    Sexy::RenderStateManager::State::SetValue(v9, v11);
+  }
+  (*(void (__fastcall **)(_DWORD))(*(_DWORD *)*v5 + 56))(*v5);
+  return Sexy::iPhoneOSRenderDeviceES20::SetOrthoMatrix((int)this, a2);
+}
+
+
+10138. __ZN4Sexy24iPhoneOSRenderDeviceES2026ReleaseExtraRenderDataInfoEPNS_16BaseRenderDeviceINS_18iPhoneOSGL20VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoES0_E11TextureDataERS4_  (Address: 0x3f965c)
+伪c代码:
+GLuint __fastcall Sexy::iPhoneOSRenderDeviceES20::ReleaseExtraRenderDataInfo(int a1, int a2, GLuint *framebuffers)
+{
+  GLuint result; // r0
+  const GLuint *v5; // r4
+  GLuint v6; // t1
+
+  if ( *((_BYTE *)framebuffers + 8) )
+  {
+    if ( *framebuffers )
+    {
+      glDeleteFramebuffers(1, framebuffers);
+      *framebuffers = 0;
+    }
+    v6 = framebuffers[1];
+    v5 = framebuffers + 1;
+    result = v6;
+    if ( v6 )
+    {
+      glDeleteTextures(1, v5);
+      result = 0;
+      *v5 = 0;
+    }
+  }
+  else
+  {
+    result = 0;
+    *framebuffers = 0;
+    framebuffers[1] = 0;
+  }
+  return result;
+}
+
+
+10143. __ZN4Sexy24iPhoneOSRenderDeviceES2020CreateTextureSurfaceEiiNS_11PixelFormatEbPNS_16BaseRenderDeviceINS_18iPhoneOSGL20VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoES0_E11TextureDataEPNS6_16TextureDataPieceE  (Address: 0x3f9c0c)
+伪c代码:
+void __fastcall Sexy::iPhoneOSRenderDeviceES20::CreateTextureSurface(
+        GLuint *a1,
+        int a2,
+        GLsizei a3,
+        GLsizei a4,
+        int a5,
+        int a6,
+        int a7,
+        int a8)
+{
+  int v11; // r0
+  GLenum type; // r5
+  GLenum format; // r8
+  float *v14; // r0
+  float *v16[12]; // [sp+18h] [bp-30h] BYREF
+
+  (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD, int))(**(_DWORD **)(a2 + 32888) + 36))(
+    *(_DWORD *)(a2 + 32888),
+    0,
+    0,
+    3553);
+  v11 = *(_DWORD *)(a2 + 32888);
+  type = 32819;
+  format = 6408;
+  v14 = *(float **)(*(_DWORD *)(v11 + 412) + 240);
+  v16[0] = (float *)3;
+  v16[1] = (float *)1065353216;
+  v16[2] = (float *)1065353216;
+  v16[3] = (float *)1065353216;
+  v16[4] = (float *)1065353216;
+  Sexy::RenderStateManager::State::SetValue(v14, v16);
+  *(_QWORD *)a1 = 0xDE100000000LL;
+  glGenTextures(1, a1);
+  a1[1] = 3553;
+  if ( a5 == 16 )
+  {
+    type = 33635;
+    format = 6407;
+  }
+  if ( a8 )
+    *(_DWORD *)(a8 + 24) = format;
+  if ( a6 )
+  {
+    glGenFramebuffers(1, (GLuint *)(a7 + 16));
+    pc_glBindFramebuffer(0x8D40u, *(_DWORD *)(a7 + 16));
+    glBindTexture(0xDE1u, *a1);
+    glTexParameteri(0xDE1u, 0x2802u, 33071);
+    glTexParameteri(0xDE1u, 0x2803u, 33071);
+    glTexParameteri(0xDE1u, 0x2800u, 9729);
+    glTexParameteri(0xDE1u, 0x2801u, 9729);
+    glTexParameteri(0xDE1u, 0x8191u, 0);
+    glTexImage2D(0xDE1u, 0, format, a3, a4, 0, format, type, 0);
+    glFramebufferTexture2D(0x8D40u, 0x8CE0u, 0xDE1u, *a1, 0);
+    glCheckFramebufferStatus(0x8D40u);
+    pc_glBindFramebuffer(0x8D40u, 0);
+    glBindTexture(a1[1], 0);
+  }
+}
+
+
+10171. __ZN4Sexy24iPhoneOSRenderDeviceES20C2EPNS_15IGraphicsDriverE  (Address: 0x3fed5c)
+伪c代码:
+void __fastcall Sexy::iPhoneOSRenderDeviceES20::iPhoneOSRenderDeviceES20(
+        Sexy::iPhoneOSRenderDeviceES20 *this,
+        Sexy::IGraphicsDriver *a2)
+{
+  Sexy::iPhoneOSRenderDeviceES20 *v3; // r1
+  Sexy::iPhoneOSRenderDeviceES20 *v4; // r3
+  char *v5; // r0
+  Sexy::iPhoneOSRenderDeviceES20 *v6; // r5
+  const std::string *v7; // r1
+  char IsOSVersionSupported; // r0
+  int v9; // r0
+  _BYTE v10[8]; // [sp+0h] [bp-A8h] BYREF
+  _BYTE v11[4]; // [sp+8h] [bp-A0h] BYREF
+  Sexy::iPhoneOSRenderDeviceES20 *v12; // [sp+Ch] [bp-9Ch]
+  Sexy::iPhoneOSRenderDeviceES20 *v13; // [sp+10h] [bp-98h]
+  Sexy::iPhoneOSGL20StateManager *v14; // [sp+14h] [bp-94h]
+
+  v12 = this;
+  Sexy::BaseOpenGLRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::iPhoneOSGL20StateManager,Sexy::iPhoneOSRenderDeviceES20>::BaseOpenGLRenderDevice(
+    (int)this,
+    (int)a2);
+  v13 = v12;
+  *(_DWORD *)v12 = off_539F08;
+  v3 = v12;
+  v4 = v12;
+  v5 = (char *)v12 + 32936;
+  *((_DWORD *)v12 + 8238) = 0;
+  *((_DWORD *)v3 + 8237) = 0;
+  *((_DWORD *)v3 + 8236) = 0;
+  *((_DWORD *)v3 + 8235) = 0;
+  *((_DWORD *)v3 + 8234) = 0;
+  *((_DWORD *)v4 + 8236) = v5;
+  *((_DWORD *)v12 + 8237) = v5;
+  *((_DWORD *)v12 + 8231) = a2;
+  v14 = (Sexy::iPhoneOSGL20StateManager *)operator new(0x238u);
+  Sexy::iPhoneOSGL20StateManager::iPhoneOSGL20StateManager(v14);
+  v6 = v12;
+  *((_DWORD *)v12 + 8232) = v14;
+  v6 = (Sexy::iPhoneOSRenderDeviceES20 *)((char *)v6 + 32928);
+  *((_DWORD *)v12 + 2) = 16;
+  *((_DWORD *)v12 + 3) = 16;
+  *((_DWORD *)v12 + 4) = 2048;
+  *((_DWORD *)v12 + 5) = 2048;
+  *((_DWORD *)v12 + 6) = 0x10000;
+  *((_DWORD *)v12 + 8) = 1;
+  *((_BYTE *)v12 + 36) = 0;
+  *((_BYTE *)v12 + 32912) = 1;
+  *((_DWORD *)v12 + 8239) = 0;
+  std::allocator<char>::allocator(v11, 32956);
+  std::string::string(v10, "4.0", v11);
+  IsOSVersionSupported = Sexy::IsOSVersionSupported((Sexy *)v10, v7);
+  *((_BYTE *)v12 + 32960) = IsOSVersionSupported;
+  std::string::~string((std::string *)v10);
+  std::allocator<char>::~allocator(v11);
+  v9 = *(_DWORD *)v6;
+  *((_DWORD *)v12 + 8222) = *(_DWORD *)v6;
+  (*(void (__fastcall **)(int))(*(_DWORD *)v9 + 12))(v9);
+  *((_DWORD *)v12 + 8241) = -1;
+}
+
+
+10172. __ZN4Sexy24iPhoneOSRenderDeviceES2015SwapScreenImageERPNS_11DeviceImageERPNS_13RenderSurfaceEj  (Address: 0x3ff0c0)
+伪c代码:
+int __fastcall Sexy::iPhoneOSRenderDeviceES20::SwapScreenImage(
+        Sexy::iPhoneOSRenderDeviceES20 *this,
+        Sexy::DeviceImage **a2,
+        Sexy::RenderSurface **a3,
+        unsigned int a4)
+{
+  int v4; // r3
+  _DWORD *v8; // r10
+  Sexy::RenderSurface *v9; // r0
+  void (__fastcall *v10)(Sexy::iPhoneOSRenderDeviceES20 *, _BYTE *); // r8
+  int v11; // r8
+  Sexy::RenderSurface *v12; // r0
+  _BYTE v14[40]; // [sp+0h] [bp-28h] BYREF
+
+  v4 = 0;
+  if ( *a2 )
+  {
+    if ( *a3 )
+    {
+      v8 = (_DWORD *)((char *)this + 32896);
+      (*(void (__fastcall **)(Sexy::iPhoneOSRenderDeviceES20 *, _DWORD))(*(_DWORD *)this + 372))(
+        this,
+        *((_DWORD *)*a3 + 1));
+    }
+    else
+    {
+      *((_DWORD *)this + 8224) = 0;
+      v8 = (_DWORD *)((char *)this + 32896);
+      (*(void (__fastcall **)(Sexy::iPhoneOSRenderDeviceES20 *, _DWORD))(*(_DWORD *)this + 368))(this, *a2);
+      v9 = (Sexy::RenderSurface *)operator new(0x10u);
+      *(_DWORD *)v9 = off_535B68;
+      *((_DWORD *)v9 + 1) = 0;
+      *((_DWORD *)v9 + 2) = 0;
+      *((_DWORD *)v9 + 3) = 0;
+      *a3 = v9;
+      ++*((_DWORD *)v9 + 3);
+      *((_DWORD *)*a3 + 1) = *((_DWORD *)this + 8225);
+      v10 = *(void (__fastcall **)(Sexy::iPhoneOSRenderDeviceES20 *, _BYTE *))(*(_DWORD *)this + 172);
+      Sexy::Color::FromInt((Sexy::Color *)v14, 0xFF000000);
+      v10(this, v14);
+    }
+    v11 = *(_DWORD *)((*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 23) + 48))(*((_DWORD *)this + 23)) + 8);
+    *(_DWORD *)((*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 23) + 48))(*((_DWORD *)this + 23)) + 8) = *((_DWORD *)*a2 + 2);
+    *((_DWORD *)*a2 + 2) = v11;
+    v12 = (Sexy::RenderSurface *)*((_DWORD *)this + 8226);
+    *((_DWORD *)this + 8226) = *a3;
+    *a3 = v12;
+    *v8 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 23) + 48))(*((_DWORD *)this + 23));
+    return (int)*a2;
+  }
+  return v4;
+}
+
+
+10173. __ZN4Sexy24iPhoneOSRenderDeviceES2016ClearColorBufferERKNS_5ColorE  (Address: 0x3ff220)
+伪c代码:
+int __fastcall Sexy::iPhoneOSRenderDeviceES20::ClearColorBuffer(
+        Sexy::iPhoneOSRenderDeviceES20 *this,
+        const Sexy::Color *a2)
+{
+  int32x2_t v2; // d0
+  int32x2_t v3; // d10
+  float v6; // s16
+  float v7; // s18
+
+  (*(void (__fastcall **)(Sexy::iPhoneOSRenderDeviceES20 *))(*(_DWORD *)this + 340))(this);
+  Sexy::RenderStateManager::Context::PushState(*(Sexy::RenderStateManager::Context **)(*((_DWORD *)this + 8222) + 252));
+  Sexy::RenderStateManager::CommitState(*((Sexy::RenderStateManager **)this + 8222));
+  v2.i32[0] = Sexy::Color::GetRed(a2);
+  v6 = vcvt_f32_s32(v2).f32[0];
+  v2.i32[0] = Sexy::Color::GetGreen(a2);
+  v7 = vcvt_f32_s32(v2).f32[0];
+  v3.i32[0] = Sexy::Color::GetBlue(a2);
+  v2.i32[0] = Sexy::Color::GetAlpha(a2);
+  pc_glClearColor(v6 / 255.0, v7 / 255.0, vcvt_f32_s32(v3).f32[0] / 255.0, vcvt_f32_s32(v2).f32[0] / 255.0);
+  glClear(0x4000u);
+  return Sexy::RenderStateManager::Context::PopState(*(Sexy::RenderStateManager::Context **)(*((_DWORD *)this + 8222)
+                                                                                           + 252));
+}
+
+
+10174. __ZN4Sexy24iPhoneOSRenderDeviceES2016ClearDepthBufferEv  (Address: 0x3ff2e0)
+伪c代码:
+int __fastcall Sexy::iPhoneOSRenderDeviceES20::ClearDepthBuffer(Sexy::iPhoneOSRenderDeviceES20 *this)
+{
+  int v2; // r0
+  float *v4[8]; // [sp+0h] [bp-20h] BYREF
+
+  (*(void (__fastcall **)(Sexy::iPhoneOSRenderDeviceES20 *))(*(_DWORD *)this + 340))(this);
+  Sexy::RenderStateManager::Context::PushState(*(Sexy::RenderStateManager::Context **)(*((_DWORD *)this + 8222) + 252));
+  v2 = *(_DWORD *)(*((_DWORD *)this + 8222) + 316);
+  v4[0] = 0;
+  v4[1] = (float *)1;
+  Sexy::RenderStateManager::State::SetValue((float *)(v2 + 1736), v4);
+  Sexy::RenderStateManager::CommitState(*((Sexy::RenderStateManager **)this + 8222));
+  glClearDepthf(1.0);
+  glClear(0x100u);
+  return Sexy::RenderStateManager::Context::PopState(*(Sexy::RenderStateManager::Context **)(*((_DWORD *)this + 8222)
+                                                                                           + 252));
+}
+
+
+10175. __ZN4Sexy24iPhoneOSRenderDeviceES2011SetViewportEiiiiff  (Address: 0x3ff364)
+伪c代码:
+int __fastcall Sexy::iPhoneOSRenderDeviceES20::SetViewport(
+        Sexy::iPhoneOSRenderDeviceES20 *this,
+        int a2,
+        int a3,
+        int a4,
+        int a5,
+        float a6,
+        float a7)
+{
+  int32x2_t v7; // d0
+  int32x2_t v8; // d1
+  float32x2_t v9; // d2
+  float32x2_t v10; // d4
+  int v15; // r10
+  int32x2_t v16; // d0
+  __int32 v17; // r5
+  int32x2_t v18; // d1
+  float32x2_t v19; // d0
+  float32x2_t v20; // d1
+  float v21; // s6
+  float32x2_t v22; // d0
+  float32x2_t v23; // d1
+  float32_t v25; // [sp+Ch] [bp-38h] BYREF
+  float v26; // [sp+10h] [bp-34h] BYREF
+  float v27; // [sp+14h] [bp-30h] BYREF
+  float v28[11]; // [sp+18h] [bp-2Ch] BYREF
+
+  v15 = *((_DWORD *)this + 8224);
+  if ( v15 != (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 23) + 48))(*((_DWORD *)this + 23)) )
+    return (*(int (__fastcall **)(_DWORD, int, int, int, int, _DWORD, _DWORD))(**((_DWORD **)this + 8222) + 44))(
+             *((_DWORD *)this + 8222),
+             a2,
+             a3,
+             a4,
+             a5,
+             LODWORD(a6),
+             LODWORD(a7));
+  v7.i32[0] = a2;
+  v16 = (int32x2_t)vcvt_f32_s32(v7);
+  v17 = *((_DWORD *)this + 13) - a3;
+  v8.i32[0] = v17;
+  v18 = (int32x2_t)vcvt_f32_s32(v8);
+  Sexy::iPhoneOSAppDriver::MapLogicalPointToScreenPoint(
+    *(_DWORD *)(*((_DWORD *)this + 8231) + 3136),
+    *(float *)v16.i32,
+    *(float *)v18.i32,
+    v28,
+    &v27);
+  v16.i32[0] = a4 + a2;
+  v19 = vcvt_f32_s32(v16);
+  v18.i32[0] = v17 - a5;
+  v20 = vcvt_f32_s32(v18);
+  Sexy::iPhoneOSAppDriver::MapLogicalPointToScreenPoint(
+    *(_DWORD *)(*((_DWORD *)this + 8231) + 3136),
+    v19.f32[0],
+    v20.f32[0],
+    &v26,
+    &v25);
+  v19.f32[0] = v26;
+  v20.f32[0] = v28[0];
+  if ( v28[0] > v26 )
+  {
+    v28[0] = v26;
+    v9.f32[0] = v26;
+    v19.i32[0] = v20.i32[0];
+    v26 = v20.f32[0];
+  }
+  else
+  {
+    v9.f32[0] = v28[0];
+  }
+  v20.f32[0] = v25;
+  v21 = v27;
+  if ( v27 > v25 )
+  {
+    v27 = v25;
+    v10.f32[0] = v25;
+    v20.f32[0] = v21;
+    v25 = v21;
+  }
+  else
+  {
+    v10.f32[0] = v27;
+  }
+  v22 = vsub_f32(v19, v9);
+  v23 = vsub_f32(v20, v10);
+  return (*(int (__fastcall **)(_DWORD, unsigned __int32, unsigned __int32, unsigned __int32, unsigned __int32, _DWORD, _DWORD, __int32, __int32, float, float))(**((_DWORD **)this + 8222) + 44))(
+           *((_DWORD *)this + 8222),
+           vcvt_u32_f32(v9).u32[0],
+           vcvt_u32_f32(v10).u32[0],
+           vcvt_u32_f32(v22).u32[0],
+           vcvt_u32_f32(v23).u32[0],
+           LODWORD(a6),
+           LODWORD(a7),
+           v23.i32[0],
+           v22.i32[0],
+           COERCE_FLOAT(LODWORD(v27)),
+           COERCE_FLOAT(LODWORD(v28[0])));
+}
+
+
+10176. __ZN4Sexy24iPhoneOSRenderDeviceES20D1Ev  (Address: 0x3ff514)
+伪c代码:
+void __fastcall Sexy::iPhoneOSRenderDeviceES20::~iPhoneOSRenderDeviceES20(Sexy::iPhoneOSRenderDeviceES20 *this)
+{
+  void *v2; // r0
+  void *v3; // r0
+
+  *(_DWORD *)this = off_539F08;
+  std::_Rb_tree<Sexy::RenderEffectDefinition *,std::pair<Sexy::RenderEffectDefinition * const,Sexy::iPhoneOSGL20RenderEffect *>,std::_Select1st<std::pair<Sexy::RenderEffectDefinition * const,Sexy::iPhoneOSGL20RenderEffect *>>,std::less<Sexy::RenderEffectDefinition *>,std::allocator<std::pair<Sexy::RenderEffectDefinition * const,Sexy::iPhoneOSGL20RenderEffect *>>>::_M_erase(
+    (int)this + 32932,
+    *((_DWORD **)this + 8235));
+  *(_DWORD *)this = off_539D58;
+  v2 = (void *)*((_DWORD *)this + 20);
+  if ( v2 )
+    operator delete[](v2);
+  *(_DWORD *)this = off_539BE8;
+  std::_Rb_tree<Sexy::MemoryImage *,Sexy::MemoryImage *,std::_Identity<Sexy::MemoryImage *>,std::less<Sexy::MemoryImage *>,std::allocator<Sexy::MemoryImage *>>::_M_erase(
+    (int)this + 96,
+    *((_DWORD **)this + 26));
+  v3 = (void *)*((_DWORD *)this + 17);
+  if ( v3 )
+    operator delete(v3);
+}
+
+
+10177. __ZN4Sexy24iPhoneOSRenderDeviceES20D0Ev  (Address: 0x3ff5a0)
+伪c代码:
+void __fastcall Sexy::iPhoneOSRenderDeviceES20::~iPhoneOSRenderDeviceES20(Sexy::iPhoneOSRenderDeviceES20 *this)
+{
+  void *v2; // r0
+  void *v3; // r0
+
+  *(_DWORD *)this = off_539F08;
+  std::_Rb_tree<Sexy::RenderEffectDefinition *,std::pair<Sexy::RenderEffectDefinition * const,Sexy::iPhoneOSGL20RenderEffect *>,std::_Select1st<std::pair<Sexy::RenderEffectDefinition * const,Sexy::iPhoneOSGL20RenderEffect *>>,std::less<Sexy::RenderEffectDefinition *>,std::allocator<std::pair<Sexy::RenderEffectDefinition * const,Sexy::iPhoneOSGL20RenderEffect *>>>::_M_erase(
+    (int)this + 32932,
+    *((_DWORD **)this + 8235));
+  *(_DWORD *)this = off_539D58;
+  v2 = (void *)*((_DWORD *)this + 20);
+  if ( v2 )
+    operator delete[](v2);
+  *(_DWORD *)this = off_539BE8;
+  std::_Rb_tree<Sexy::MemoryImage *,Sexy::MemoryImage *,std::_Identity<Sexy::MemoryImage *>,std::less<Sexy::MemoryImage *>,std::allocator<Sexy::MemoryImage *>>::_M_erase(
+    (int)this + 96,
+    *((_DWORD **)this + 26));
+  v3 = (void *)*((_DWORD *)this + 17);
+  if ( v3 )
+    operator delete(v3);
+  operator delete(this);
+}
+

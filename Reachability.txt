@@ -1,0 +1,343 @@
+929. -[Reachability startNotifier]  (Address: 0x488b4)
+伪c代码:
+char __cdecl -[Reachability startNotifier](Reachability *self, SEL a2)
+{
+  char v2; // r5
+  __SCNetworkReachability *reachabilityRef; // r5
+  __CFRunLoop *Current; // r0
+  SCNetworkReachabilityContext v7; // [sp+0h] [bp-20h] BYREF
+
+  v2 = 0;
+  v7.version = 0;
+  v7.info = self;
+  memset(&v7.retain, 0, 12);
+  if ( SCNetworkReachabilitySetCallback(self->reachabilityRef, (SCNetworkReachabilityCallBack)ReachabilityCallback, &v7) )
+  {
+    reachabilityRef = self->reachabilityRef;
+    Current = CFRunLoopGetCurrent();
+    return SCNetworkReachabilityScheduleWithRunLoop(reachabilityRef, Current, kCFRunLoopDefaultMode) != 0;
+  }
+  return v2;
+}
+
+------------------------------
+
+931. +[Reachability reachabilityForLocalWiFi]  (Address: 0x48b90)
+伪c代码:
+id __cdecl +[Reachability reachabilityForLocalWiFi](id a1, SEL a2)
+{
+  id result; // r0
+  _BYTE v4[4]; // [sp+0h] [bp-20h] BYREF
+  int v5; // [sp+4h] [bp-1Ch]
+
+  bzero(v4, 0x10u);
+  v4[0] = 16;
+  v4[1] = 2;
+  v5 = 65193;
+  result = objc_msgSend(a1, "reachabilityWithAddress:", v4);
+  if ( result )
+    *((_BYTE *)result + 4) = 1;
+  return result;
+}
+
+------------------------------
+
+932. +[Reachability reachabilityForInternetConnection]  (Address: 0x48c08)
+伪c代码:
+id __cdecl +[Reachability reachabilityForInternetConnection](id a1, SEL a2)
+{
+  _BYTE v4[32]; // [sp+0h] [bp-20h] BYREF
+
+  bzero(v4, 0x10u);
+  v4[0] = 16;
+  v4[1] = 2;
+  return objc_msgSend(a1, "reachabilityWithAddress:", v4);
+}
+
+------------------------------
+
+933. +[Reachability reachabilityWithAddress:]  (Address: 0x48c5c)
+伪c代码:
+id __cdecl +[Reachability reachabilityWithAddress:](id a1, SEL a2, const sockaddr_in *a3)
+{
+  SCNetworkReachabilityRef v4; // r5
+  id result; // r0
+  id v6; // r0
+  id v7; // r0
+
+  v4 = SCNetworkReachabilityCreateWithAddress(kCFAllocatorDefault, (const sockaddr *)a3);
+  result = 0;
+  if ( v4 )
+  {
+    v6 = objc_msgSend(a1, "alloc");
+    v7 = objc_msgSend(v6, "init");
+    result = objc_msgSend(v7, "autorelease");
+    if ( result )
+    {
+      *((_DWORD *)result + 2) = v4;
+      *((_BYTE *)result + 4) = 0;
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+934. +[Reachability reachabilityWithHostName:]  (Address: 0x48cf4)
+伪c代码:
+id __cdecl +[Reachability reachabilityWithHostName:](id a1, SEL a2, id a3)
+{
+  const char *v4; // r0
+  void *v5; // r5
+  SCNetworkReachabilityRef v6; // r6
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+
+  v4 = (const char *)objc_msgSend(a3, "UTF8String");
+  v5 = 0;
+  v6 = SCNetworkReachabilityCreateWithName(0, v4);
+  if ( v6 )
+  {
+    v7 = objc_msgSend(a1, "alloc");
+    v8 = objc_msgSend(v7, "init");
+    v9 = objc_msgSend(v8, "autorelease");
+    v5 = v9;
+    if ( v9 )
+    {
+      *((_DWORD *)v9 + 2) = v6;
+      *((_BYTE *)v9 + 4) = 0;
+      return v9;
+    }
+  }
+  return v5;
+}
+
+------------------------------
+
+935. -[Reachability currentReachabilityStatus]  (Address: 0x48da0)
+伪c代码:
+int __cdecl -[Reachability currentReachabilityStatus](Reachability *self, SEL a2)
+{
+  NSAssertionHandler *v4; // r6
+  NSString *v5; // r0
+  int v6; // r0
+  int v7; // r1
+  SCNetworkReachabilityFlags flags[5]; // [sp+Ch] [bp-14h] BYREF
+
+  if ( !self->reachabilityRef )
+  {
+    v4 = MEMORY[0x6215C0](&OBJC_CLASS___NSAssertionHandler, "currentHandler");
+    v5 = MEMORY[0x6212C4](
+           &OBJC_CLASS___NSString,
+           "stringWithUTF8String:",
+           "/Users/popcap/liusw_dev/games/IOSGames/PVZ_GreatWall/Lawn/projects/iphone/Extensions/Reachability.m");
+    MEMORY[0x6215D4](
+      v4,
+      "handleFailureInMethod:object:file:lineNumber:description:",
+      a2,
+      self,
+      v5,
+      257,
+      CFSTR("currentNetworkStatus called with NULL reachabilityRef"));
+  }
+  v6 = SCNetworkReachabilityGetFlags(self->reachabilityRef, flags);
+  v7 = 0;
+  if ( v6 )
+  {
+    if ( self->localWiFiRef )
+      return -[Reachability localWiFiStatusForFlags:](self, "localWiFiStatusForFlags:", flags[0]);
+    else
+      return -[Reachability networkStatusForFlags:](self, "networkStatusForFlags:", flags[0]);
+  }
+  return v7;
+}
+
+------------------------------
+
+936. -[Reachability connectionRequired]  (Address: 0x48ec8)
+伪c代码:
+char __cdecl -[Reachability connectionRequired](Reachability *self, SEL a2)
+{
+  NSAssertionHandler *v4; // r6
+  NSString *v5; // r0
+  int v6; // r0
+  char v7; // r1
+  SCNetworkReachabilityFlags flags[5]; // [sp+Ch] [bp-14h] BYREF
+
+  if ( !self->reachabilityRef )
+  {
+    v4 = MEMORY[0x6215C0](&OBJC_CLASS___NSAssertionHandler, "currentHandler");
+    v5 = MEMORY[0x6212C4](
+           &OBJC_CLASS___NSString,
+           "stringWithUTF8String:",
+           "/Users/popcap/liusw_dev/games/IOSGames/PVZ_GreatWall/Lawn/projects/iphone/Extensions/Reachability.m");
+    MEMORY[0x6215D4](
+      v4,
+      "handleFailureInMethod:object:file:lineNumber:description:",
+      a2,
+      self,
+      v5,
+      246,
+      CFSTR("connectionRequired called with NULL reachabilityRef"));
+  }
+  v6 = SCNetworkReachabilityGetFlags(self->reachabilityRef, flags);
+  v7 = 0;
+  if ( v6 )
+    return flags[0] & 4;
+  return v7;
+}
+
+------------------------------
+
+937. -[Reachability networkStatusForFlags:]  (Address: 0x48fb0)
+伪c代码:
+int __cdecl -[Reachability networkStatusForFlags:](Reachability *self, SEL a2, unsigned int a3)
+{
+  bool v4; // zf
+  int v5; // r2
+  int v6; // r3
+  int v7; // r12
+  int v8; // lr
+  int v9; // r6
+  int v10; // r9
+  int v11; // r1
+  int v12; // r3
+  int v13; // r2
+  int result; // r0
+  int v15; // [sp+10h] [bp-20h]
+  int v16; // [sp+14h] [bp-1Ch]
+
+  v4 = (a3 & 0x20000) == 0;
+  v5 = 100;
+  v6 = 108;
+  if ( v4 )
+    v5 = 45;
+  v7 = 68;
+  v8 = 105;
+  if ( (a3 & 0x10000) == 0 )
+    v6 = 45;
+  v9 = 67;
+  v10 = 99;
+  if ( (a3 & 0x20) == 0 )
+    v7 = 45;
+  v11 = 87;
+  if ( (a3 & 0x10) == 0 )
+    v8 = 45;
+  if ( (a3 & 8) == 0 )
+    v9 = 45;
+  if ( (a3 & 4) == 0 )
+    v10 = 45;
+  v15 = v6;
+  v12 = 116;
+  if ( (a3 & 1) == 0 )
+    v12 = 45;
+  v16 = v5;
+  v13 = 82;
+  if ( (a3 & 0x40000) == 0 )
+    v11 = 45;
+  if ( (a3 & 2) == 0 )
+    v13 = 45;
+  NSLog(&cfstr_ReachabilityFl.isa, v11, v13, v12, v10, v9, v8, v7, v15, v16, "networkStatusForFlags");
+  result = 0;
+  if ( (a3 & 2) != 0 )
+  {
+    result = ((unsigned __int8)(a3 & 4) >> 2) ^ 1;
+    if ( (a3 & 0x28) != 0 && (a3 & 0x10) == 0 )
+      result = 1;
+    if ( (a3 & 0x40000) != 0 )
+      return 2;
+  }
+  return result;
+}
+
+------------------------------
+
+938. -[Reachability localWiFiStatusForFlags:]  (Address: 0x490ac)
+伪c代码:
+int __cdecl -[Reachability localWiFiStatusForFlags:](Reachability *self, SEL a2, unsigned int a3)
+{
+  bool v4; // zf
+  int v5; // r2
+  int v6; // r3
+  int v7; // lr
+  int v8; // r5
+  int v9; // r6
+  int v10; // r8
+  int v11; // r1
+  int v12; // r3
+  int v13; // r2
+  int v15; // [sp+10h] [bp-1Ch]
+  int v16; // [sp+14h] [bp-18h]
+
+  v4 = (a3 & 0x20000) == 0;
+  v5 = 100;
+  v6 = 108;
+  if ( v4 )
+    v5 = 45;
+  v7 = 68;
+  v8 = 105;
+  if ( (a3 & 0x10000) == 0 )
+    v6 = 45;
+  v9 = 67;
+  v10 = 99;
+  if ( (a3 & 0x20) == 0 )
+    v7 = 45;
+  v11 = 87;
+  if ( (a3 & 0x10) == 0 )
+    v8 = 45;
+  if ( (a3 & 8) == 0 )
+    v9 = 45;
+  if ( (a3 & 4) == 0 )
+    v10 = 45;
+  if ( (a3 & 0x40000) == 0 )
+    v11 = 45;
+  v15 = v6;
+  v12 = 116;
+  v16 = v5;
+  v13 = 82;
+  if ( (a3 & 2) == 0 )
+    v13 = 45;
+  if ( (a3 & 1) == 0 )
+    v12 = 45;
+  NSLog(&cfstr_ReachabilityFl.isa, v11, v13, v12, v10, v9, v8, v7, v15, v16, "localWiFiStatusForFlags");
+  return (a3 & ((unsigned int)&loc_20000 + 2)) == (_DWORD)&loc_20000 + 2;
+}
+
+------------------------------
+
+939. -[Reachability dealloc]  (Address: 0x4918c)
+伪c代码:
+void __cdecl -[Reachability dealloc](Reachability *self, SEL a2)
+{
+  __SCNetworkReachability *reachabilityRef; // r0
+  objc_super v4; // [sp+0h] [bp-10h] BYREF
+
+  -[Reachability stopNotifier](self, "stopNotifier");
+  reachabilityRef = self->reachabilityRef;
+  if ( reachabilityRef )
+    CFRelease(reachabilityRef);
+  v4.receiver = self;
+  v4.super_class = (Class)&OBJC_CLASS___Reachability;
+  -[Reachability dealloc](&v4, "dealloc");
+}
+
+------------------------------
+
+940. -[Reachability stopNotifier]  (Address: 0x491fc)
+伪c代码:
+void __cdecl -[Reachability stopNotifier](Reachability *self, SEL a2)
+{
+  __SCNetworkReachability *reachabilityRef; // r4
+  __CFRunLoop *Current; // r0
+
+  reachabilityRef = self->reachabilityRef;
+  if ( reachabilityRef )
+  {
+    Current = CFRunLoopGetCurrent();
+    SCNetworkReachabilityUnscheduleFromRunLoop(reachabilityRef, Current, kCFRunLoopDefaultMode);
+  }
+}
+
+------------------------------
+

@@ -1,0 +1,27 @@
+
+11483. __ZNKSt19basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv  (Address: 0x484f54)
+伪c代码:
+// attributes: thunk
+int __fastcall std::ostringstream::str(int a1, int a2)
+{
+  return __imp___ZNKSt19basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv(a1, a2);
+}
+
+
+11559. __ZNSt19basic_ostringstreamIcSt11char_traitsIcESaIcEEC1ESt13_Ios_Openmode  (Address: 0x485414)
+伪c代码:
+// attributes: thunk
+int __fastcall std::ostringstream::basic_ostringstream(int a1, int a2)
+{
+  return __imp___ZNSt19basic_ostringstreamIcSt11char_traitsIcESaIcEEC1ESt13_Ios_Openmode(a1, a2);
+}
+
+
+11560. __ZNSt19basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev  (Address: 0x485424)
+伪c代码:
+// attributes: thunk
+int __fastcall std::ostringstream::~ostringstream(int a1)
+{
+  return __imp___ZNSt19basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev(a1);
+}
+

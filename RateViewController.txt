@@ -1,0 +1,446 @@
+
+3230. __ZN18RateViewControllerC2Ev  (Address: 0x15fc28)
+伪c代码:
+void __fastcall RateViewController::RateViewController(RateViewController *this)
+{
+  int v2; // r4
+  _DWORD *v3; // r8
+  int v4; // r1
+  int v5; // r2
+  int v6; // r3
+  _DWORD *v7; // r8
+  int v8; // r1
+  int v9; // r2
+  int v10; // r3
+  _DWORD *v11; // r8
+  int v12; // r1
+  int v13; // r2
+  int v14; // r3
+  _DWORD *v15; // r8
+  int v16; // r1
+  int v17; // r2
+  int v18; // r3
+  _DWORD *v19; // r4
+  int v20; // r1
+  int v21; // r2
+  int v22; // r3
+  _DWORD *v23; // r4
+  int v24; // r1
+  int v25; // r2
+  int v26; // r3
+  Sexy::ButtonListener *v27; // [sp+10h] [bp-138h]
+  _BYTE v29[8]; // [sp+18h] [bp-130h] BYREF
+  _BYTE v30[8]; // [sp+20h] [bp-128h] BYREF
+  _BYTE v31[8]; // [sp+28h] [bp-120h] BYREF
+  _DWORD v32[4]; // [sp+30h] [bp-118h] BYREF
+  _DWORD v33[4]; // [sp+40h] [bp-108h] BYREF
+  _BYTE v34[8]; // [sp+50h] [bp-F8h] BYREF
+  _BYTE v35[8]; // [sp+58h] [bp-F0h] BYREF
+  _DWORD v36[4]; // [sp+60h] [bp-E8h] BYREF
+  _DWORD v37[4]; // [sp+70h] [bp-D8h] BYREF
+  _BYTE v38[8]; // [sp+80h] [bp-C8h] BYREF
+  _BYTE v39[8]; // [sp+88h] [bp-C0h] BYREF
+  _DWORD v40[4]; // [sp+90h] [bp-B8h] BYREF
+  _DWORD v41[5]; // [sp+A0h] [bp-A8h] BYREF
+  char *v42; // [sp+B4h] [bp-94h]
+
+  v41[4] = this;
+  Sexy::Widget::Widget(this);
+  *(_DWORD *)this = off_540678;
+  *((_DWORD *)this + 38) = &off_5407E4;
+  v27 = (RateViewController *)((char *)this + 152);
+  v42 = (char *)this + 160;
+  std::wstring::basic_string((char *)this + 160);
+  *((_DWORD *)this + 41) = 0;
+  *((_DWORD *)this + 42) = 0;
+  *((_DWORD *)this + 43) = 0;
+  *((_DWORD *)this + 44) = 0;
+  *((_DWORD *)this + 39) = Sexy::gSexyAppBase;
+  TodStringTranslate((int)v29, (const __int32 *)"[");
+  std::wstring::operator=(v42, v29);
+  std::wstring::~wstring(v29);
+  *((_DWORD *)this + 45) = 1065353216;
+  *((_DWORD *)this + 46) = 1065353216;
+  *((_BYTE *)this + 188) = 1;
+  *((_DWORD *)this + 48) = 0;
+  *((_DWORD *)this + 49) = 1065353216;
+  v2 = Sexy::FONT_BRIANNETOD16;
+  std::allocator<wchar_t>::allocator(v31);
+  std::wstring::basic_string(v30, "[", v31);
+  *((_DWORD *)this + 50) = MakeNewButton(
+                             0,
+                             v27,
+                             (int)v30,
+                             v2,
+                             Sexy::IMAGE_RATE_BUTTON,
+                             Sexy::IMAGE_RATE_BUTTON,
+                             Sexy::IMAGE_RATE_BUTTON);
+  std::wstring::~wstring(v30);
+  std::allocator<wchar_t>::~allocator(v31);
+  (*(void (__fastcall **)(_DWORD, int, int, _DWORD, _DWORD))(**((_DWORD **)this + 50) + 184))(
+    *((_DWORD *)this + 50),
+    Sexy::RateViewController_RateNowButtonPosition_X,
+    Sexy::RateViewController_ButtonPosition_Y,
+    *(_DWORD *)(Sexy::IMAGE_RATE_BUTTON + 20),
+    *(_DWORD *)(Sexy::IMAGE_RATE_BUTTON + 24));
+  v3 = *(_DWORD **)(*((_DWORD *)this + 50) + 84);
+  Sexy::Color::Color((Sexy::Color *)v32, 0, 0, 0);
+  v4 = v32[1];
+  v5 = v32[2];
+  v6 = v32[3];
+  *v3 = v32[0];
+  v3[1] = v4;
+  v3[2] = v5;
+  v3[3] = v6;
+  v7 = *(_DWORD **)(*((_DWORD *)this + 50) + 84);
+  Sexy::Color::Color((Sexy::Color *)v33, 0, 0, 0);
+  v8 = v33[1];
+  v9 = v33[2];
+  v10 = v33[3];
+  v7[4] = v33[0];
+  v7[5] = v8;
+  v7[6] = v9;
+  v7[7] = v10;
+  std::allocator<wchar_t>::allocator(v35);
+  std::wstring::basic_string(v34, "[", v35);
+  *((_DWORD *)this + 51) = MakeNewButton(
+                             1,
+                             v27,
+                             (int)v34,
+                             v2,
+                             Sexy::IMAGE_RATE_BUTTON,
+                             Sexy::IMAGE_RATE_BUTTON,
+                             Sexy::IMAGE_RATE_BUTTON);
+  std::wstring::~wstring(v34);
+  std::allocator<wchar_t>::~allocator(v35);
+  (*(void (__fastcall **)(_DWORD, int, int, _DWORD, _DWORD))(**((_DWORD **)this + 51) + 184))(
+    *((_DWORD *)this + 51),
+    Sexy::RateViewController_RateLaterButtonPosition_X,
+    Sexy::RateViewController_ButtonPosition_Y,
+    *(_DWORD *)(Sexy::IMAGE_RATE_BUTTON + 20),
+    *(_DWORD *)(Sexy::IMAGE_RATE_BUTTON + 24));
+  v11 = *(_DWORD **)(*((_DWORD *)this + 51) + 84);
+  Sexy::Color::Color((Sexy::Color *)v36, 0, 0, 0);
+  v12 = v36[1];
+  v13 = v36[2];
+  v14 = v36[3];
+  *v11 = v36[0];
+  v11[1] = v12;
+  v11[2] = v13;
+  v11[3] = v14;
+  v15 = *(_DWORD **)(*((_DWORD *)this + 51) + 84);
+  Sexy::Color::Color((Sexy::Color *)v37, 0, 0, 0);
+  v16 = v37[1];
+  v17 = v37[2];
+  v18 = v37[3];
+  v15[4] = v37[0];
+  v15[5] = v16;
+  v15[6] = v17;
+  v15[7] = v18;
+  std::allocator<wchar_t>::allocator(v39);
+  std::wstring::basic_string(v38, "[", v39);
+  *((_DWORD *)this + 52) = MakeNewButton(
+                             2,
+                             v27,
+                             (int)v38,
+                             v2,
+                             Sexy::IMAGE_RATE_BUTTON,
+                             Sexy::IMAGE_RATE_BUTTON,
+                             Sexy::IMAGE_RATE_BUTTON);
+  std::wstring::~wstring(v38);
+  std::allocator<wchar_t>::~allocator(v39);
+  (*(void (__fastcall **)(_DWORD, int, int, _DWORD, _DWORD))(**((_DWORD **)this + 52) + 184))(
+    *((_DWORD *)this + 52),
+    Sexy::RateViewController_RateNoButtonPosition_X,
+    Sexy::RateViewController_ButtonPosition_Y,
+    *(_DWORD *)(Sexy::IMAGE_RATE_BUTTON + 20),
+    *(_DWORD *)(Sexy::IMAGE_RATE_BUTTON + 24));
+  v19 = *(_DWORD **)(*((_DWORD *)this + 52) + 84);
+  Sexy::Color::Color((Sexy::Color *)v40, 0, 0, 0);
+  v20 = v40[1];
+  v21 = v40[2];
+  v22 = v40[3];
+  *v19 = v40[0];
+  v19[1] = v20;
+  v19[2] = v21;
+  v19[3] = v22;
+  v23 = *(_DWORD **)(*((_DWORD *)this + 52) + 84);
+  Sexy::Color::Color((Sexy::Color *)v41, 0, 0, 0);
+  v24 = v41[1];
+  v25 = v41[2];
+  v26 = v41[3];
+  v23[4] = v41[0];
+  v23[5] = v24;
+  v23[6] = v25;
+  v23[7] = v26;
+}
+
+
+3231. __ZN18RateViewController6UpdateEv  (Address: 0x1602d0)
+伪c代码:
+int __fastcall RateViewController::Update(int this)
+{
+  float32x2_t v1; // d0
+  float32x2_t v2; // d1
+  float32x2_t v3; // d2
+
+  v1.i32[0] = *(_DWORD *)(this + 180);
+  if ( *(_BYTE *)(this + 188) )
+  {
+    if ( v1.f32[0] < 1.0 )
+    {
+      v3.i32[0] = 1036831949;
+      v1 = vadd_f32(v1, v3);
+      *(_DWORD *)(this + 180) = v1.i32[0];
+    }
+    v3.i32[0] = *(_DWORD *)(this + 184);
+    if ( v3.f32[0] < 1.0 )
+    {
+      v2.i32[0] = 1036831949;
+      v2 = vadd_f32(v3, v2);
+      *(_DWORD *)(this + 184) = v2.i32[0];
+    }
+  }
+  if ( v1.f32[0] >= 1.0 || *(float *)(this + 184) >= 1.0 )
+    *(_BYTE *)(this + 188) = 0;
+  v1.i32[0] = *(_DWORD *)(this + 192);
+  if ( *(float *)(this + 196) != 0.0 )
+  {
+    v2.i32[0] = 10.0;
+    v1.i32[0] = vadd_f32(v1, v2).u32[0];
+    *(_DWORD *)(this + 192) = v1.i32[0];
+  }
+  if ( v1.f32[0] >= 100.0 )
+    *(_DWORD *)(this + 196) = 0;
+  return this;
+}
+
+
+3257. __ZThn152_N18RateViewController13ButtonDepressEi  (Address: 0x160718)
+伪c代码:
+int __fastcall `non-virtual thunk to'RateViewController::ButtonDepress(RateViewController *this, int a2)
+{
+  return RateViewController::ButtonDepress((RateViewController *)((char *)this - 152), a2);
+}
+
+
+3258. __ZN18RateViewController13ButtonDepressEi  (Address: 0x16072c)
+伪c代码:
+void __fastcall RateViewController::ButtonDepress(RateViewController *this, int a2)
+{
+  const std::string *v2; // r1
+  _BYTE v4[8]; // [sp+8h] [bp-A0h] BYREF
+  _BYTE v5[8]; // [sp+10h] [bp-98h] BYREF
+
+  if ( a2 == 2 )
+  {
+    Sexy::AppDidDeclineToRate(0);
+  }
+  else if ( a2 == 1 )
+  {
+    Sexy::ResetAppLaunchCount(0);
+  }
+  else
+  {
+    if ( a2 )
+      return;
+    Sexy::GetBundleAppIdString((Sexy *)v5);
+    Sexy::ToString(v4, v5);
+    Sexy::AppDidRate((Sexy *)v4, v2);
+    std::string::~string((std::string *)v4);
+    std::wstring::~wstring(v5);
+  }
+  *((_BYTE *)this + 76) = 0;
+  *((_BYTE *)this + 188) = 0;
+}
+
+
+3259. __ZN18RateViewController18RemovedFromManagerEPN4Sexy13WidgetManagerE  (Address: 0x1608f0)
+伪c代码:
+void __fastcall RateViewController::RemovedFromManager(RateViewController *this, WidgetManager *a2)
+{
+  int v2; // r1
+  _BYTE v4[8]; // [sp+8h] [bp-A0h] BYREF
+  _BYTE v5[8]; // [sp+10h] [bp-98h] BYREF
+
+  Sexy::WidgetContainer::RemovedFromManager(this, a2);
+  std::allocator<char>::allocator(v5, v2);
+  std::string::string(v4, "DelayLoad_ZombieNote", v5);
+  TodDeleteResources((const std::string *)v4);
+  std::string::~string((std::string *)v4);
+  std::allocator<char>::~allocator(v5);
+  (*(void (__fastcall **)(RateViewController *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 50));
+  (*(void (__fastcall **)(RateViewController *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 51));
+  (*(void (__fastcall **)(RateViewController *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 52));
+}
+
+
+3260. __ZN18RateViewController14AddedToManagerEPN4Sexy13WidgetManagerE  (Address: 0x160a9c)
+伪c代码:
+int __fastcall RateViewController::AddedToManager(RateViewController *this, WidgetManager *a2)
+{
+  Sexy::WidgetContainer::AddedToManager(this, a2);
+  (*(void (__fastcall **)(RateViewController *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 50));
+  (*(void (__fastcall **)(RateViewController *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 51));
+  return (*(int (__fastcall **)(RateViewController *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 52));
+}
+
+
+3261. __ZN18RateViewController6ResizeEiiii  (Address: 0x160aec)
+伪c代码:
+int __fastcall RateViewController::Resize(RateViewController *this, int a2, int a3, int a4, int a5)
+{
+  int v6; // r2
+  int v7; // r3
+  int result; // r0
+
+  Sexy::Widget::Resize(this, a2, a3, a4, a5);
+  v6 = dword_5926BC;
+  v7 = dword_5926C0;
+  result = dword_5926C4;
+  *((_DWORD *)this + 41) = Sexy::RateViewController_RateContent_Rect;
+  *((_DWORD *)this + 42) = v6;
+  *((_DWORD *)this + 43) = v7;
+  *((_DWORD *)this + 44) = result;
+  return result;
+}
+
+
+3262. __ZN18RateViewController4DrawEPN4Sexy8GraphicsE  (Address: 0x160b30)
+伪c代码:
+int __fastcall RateViewController::Draw(RateViewController *this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  int32x2_t v3; // d1
+  int32x2_t v6; // d0
+  int result; // r0
+  Sexy::Font *Font; // r10
+  int *Color; // r0
+  int v10; // r1
+  int v11; // r2
+  int v12; // r3
+  _DWORD v13[4]; // [sp+10h] [bp-48h] BYREF
+  _DWORD v14[2]; // [sp+20h] [bp-38h] BYREF
+  __int64 v15; // [sp+28h] [bp-30h]
+  _BYTE v16[40]; // [sp+30h] [bp-28h] BYREF
+
+  Sexy::Widget::Draw(this, a2);
+  v14[0] = Sexy::Color::Black;
+  v14[1] = *(_DWORD *)algn_53D4B4;
+  v15 = unk_53D4B8;
+  v2.i32[0] = *((_DWORD *)this + 48);
+  v6 = vcvt_s32_f32(v2);
+  HIDWORD(v15) = v6.i32[0];
+  Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v14);
+  Sexy::Graphics::FillRect(a2, 0, 0, Sexy::Global_Screen_Width, Sexy::Global_Screen_Height);
+  *(float *)v6.i32 = Sexy::RateViewController_ZombieNotePosition;
+  *(float *)v3.i32 = flt_5926AC;
+  result = TodDrawImageScaledF(
+             a2,
+             (Image *)Sexy::IMAGE_ZOMBIE_NOTE,
+             vcvt_f32_s32(v6).f32[0],
+             vcvt_f32_s32(v3).f32[0],
+             *((float *)this + 45),
+             *((float *)this + 46));
+  if ( *((float *)this + 45) > 0.5 || *((float *)this + 46) > 0.5 )
+  {
+    Font = (Sexy::Font *)Sexy::Graphics::GetFont(a2);
+    Color = (int *)Sexy::Graphics::GetColor(a2);
+    v10 = *Color;
+    v11 = Color[1];
+    v12 = Color[2];
+    v13[3] = Color[3];
+    v13[0] = v10;
+    v13[1] = v11;
+    v13[2] = v12;
+    Sexy::Color::Color((Sexy::Color *)v16, 0, 0, 0, 255);
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v16);
+    Sexy::Graphics::SetFont(a2, (Sexy::Font *)Sexy::FONT_BRIANNETOD16);
+    TodDrawStringWrapped(
+      (int)a2,
+      (int)this + 160,
+      (int *)this + 41,
+      Sexy::FONT_BRIANNETOD16,
+      &Sexy::Color::Black,
+      3,
+      0,
+      1);
+    Sexy::Graphics::SetFont(a2, Font);
+    return Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v13);
+  }
+  return result;
+}
+
+
+3263. __ZN18RateViewControllerD0Ev  (Address: 0x160ce8)
+伪c代码:
+void __fastcall RateViewController::~RateViewController(RateViewController *this)
+{
+  int v1; // r0
+  int v2; // r0
+  int v3; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_540678;
+  *((_DWORD *)this + 38) = &off_5407E4;
+  v3 = *((_DWORD *)this + 50);
+  if ( v3 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v3 + 4))(v3);
+  v1 = *((_DWORD *)this + 51);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  v2 = *((_DWORD *)this + 52);
+  if ( v2 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v2 + 4))(v2);
+  std::wstring::~wstring((char *)this + 160);
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+
+
+3264. __ZN18RateViewControllerD1Ev  (Address: 0x160ecc)
+伪c代码:
+void __fastcall RateViewController::~RateViewController(RateViewController *this)
+{
+  RateViewController::~RateViewController(this);
+}
+
+
+3265. __ZN18RateViewControllerD2Ev  (Address: 0x160edc)
+伪c代码:
+void __fastcall RateViewController::~RateViewController(RateViewController *this)
+{
+  int v1; // r0
+  int v2; // r0
+  int v3; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_540678;
+  *((_DWORD *)this + 38) = &off_5407E4;
+  v3 = *((_DWORD *)this + 50);
+  if ( v3 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v3 + 4))(v3);
+  v1 = *((_DWORD *)this + 51);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  v2 = *((_DWORD *)this + 52);
+  if ( v2 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v2 + 4))(v2);
+  std::wstring::~wstring((char *)this + 160);
+  Sexy::Widget::~Widget(this);
+}
+
+
+3266. __ZN18RateViewControllerC1Ev  (Address: 0x1610b8)
+伪c代码:
+void __fastcall RateViewController::RateViewController(RateViewController *this)
+{
+  RateViewController::RateViewController(this);
+}
+
+
+3267. __GLOBAL__I__ZN18RateViewControllerC2Ev  (Address: 0x1610c8)
+伪c代码:
+int __fastcall `global constructor keyed to'RateViewController::RateViewController(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

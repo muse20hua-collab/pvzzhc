@@ -1,0 +1,333 @@
+5730. -[GADMAdNetworkConfig initWithDictionary:error:]  (Address: 0x25895c)
+伪c代码:
+GADMAdNetworkConfig *__cdecl -[GADMAdNetworkConfig initWithDictionary:error:](
+        GADMAdNetworkConfig *self,
+        SEL a2,
+        id a3,
+        id *a4)
+{
+  GADMAdNetworkConfig *v6; // r4
+  GADMAdNetworkConfig *result; // r0
+  id v8; // r8
+  id v9; // r0
+  NSString *v10; // r0
+  NSString *v11; // r0
+  id v12; // r0
+  NSString *v13; // r5
+  id v14; // r0
+  id v15; // r6
+  id v16; // r0
+  NSDictionary *v17; // r0
+  NSDictionary *v18; // r0
+  id v19; // r0
+  NSDictionary *v20; // r5
+  NSString *v21; // r0
+  id v22; // r6
+  id v23; // r0
+  NSArray *v24; // r0
+  NSArray *adapterList; // r6
+  id v26; // r11
+  int v27; // r8
+  int v28; // r5
+  Class adapterClass; // r0
+  NSString *v30; // r3
+  NSString *v31; // r3
+  id v32; // r0
+  id v33; // [sp+4h] [bp-90h]
+  id *v34; // [sp+8h] [bp-8Ch]
+  _BYTE v35[64]; // [sp+14h] [bp-80h] BYREF
+  __int64 v36; // [sp+54h] [bp-40h] BYREF
+  __int64 v37; // [sp+5Ch] [bp-38h]
+  __int64 v38; // [sp+64h] [bp-30h]
+  __int64 v39; // [sp+6Ch] [bp-28h]
+  objc_super v40; // [sp+74h] [bp-20h] BYREF
+
+  v40.receiver = self;
+  v40.super_class = (Class)&OBJC_CLASS___GADMAdNetworkConfig;
+  v6 = MEMORY[0x621F44](&v40, "init");
+  result = 0;
+  if ( !v6 )
+    return result;
+  v33 = a3;
+  v8 = objc_msgSend(a3, "objectForKey:", CFSTR("id"));
+  if ( !v8 )
+  {
+    if ( a4 )
+      *a4 = +[GADRequestError errorWithCode:customMessage:](
+              &OBJC_CLASS___GADRequestError,
+              "errorWithCode:customMessage:",
+              7,
+              CFSTR("The AdMob Mediation response was invalid: An ad network config has no network id."));
+LABEL_5:
+    MEMORY[0x621F48](v6, "release");
+    return 0;
+  }
+  v9 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+  if ( (unsigned __int8)objc_msgSend(v8, "isKindOfClass:", v9) )
+  {
+    v10 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+    v11 = MEMORY[0x6213AC](v10, "initWithString:", v8);
+  }
+  else
+  {
+    v12 = MEMORY[0x621ADC](&OBJC_CLASS___NSNumber, "class");
+    if ( !(unsigned __int8)objc_msgSend(v8, "isKindOfClass:", v12) )
+      goto LABEL_11;
+    v13 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+    v14 = objc_msgSend(v8, "stringValue");
+    v11 = MEMORY[0x6213AC](v13, "initWithString:", v14);
+  }
+  v6->nid_ = v11;
+LABEL_11:
+  if ( !v6->nid_ )
+  {
+    if ( a4 )
+      *a4 = +[GADRequestError errorWithCode:customMessage:](
+              &OBJC_CLASS___GADRequestError,
+              "errorWithCode:customMessage:",
+              7,
+              CFSTR("The AdMob Mediation response was invalid: An ad network config has an invalid network id."));
+    goto LABEL_5;
+  }
+  v34 = a4;
+  v15 = objc_msgSend(v33, "objectForKey:", CFSTR("data"));
+  if ( !v15 )
+    goto LABEL_21;
+  v16 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+  if ( (unsigned __int8)objc_msgSend(v15, "isKindOfClass:", v16) )
+  {
+    v17 = MEMORY[0x62146C](&OBJC_CLASS___NSDictionary, "alloc");
+    v18 = MEMORY[0x621F4C](v17, "initWithDictionary:copyItems:", v15, 1);
+  }
+  else
+  {
+    v19 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+    if ( !(unsigned __int8)objc_msgSend(v15, "isKindOfClass:", v19) )
+      goto LABEL_21;
+    v20 = MEMORY[0x62146C](&OBJC_CLASS___NSDictionary, "alloc");
+    v21 = MEMORY[0x6217A8](&OBJC_CLASS___NSString, "stringWithString:", v15);
+    v18 = MEMORY[0x621478](v20, "initWithObjectsAndKeys:", v21, CFSTR("pubid"), 0);
+  }
+  v6->credentials_ = v18;
+LABEL_21:
+  v22 = objc_msgSend(v33, "objectForKey:", CFSTR("adapters"));
+  if ( v22 )
+  {
+    v23 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class");
+    if ( (unsigned __int8)objc_msgSend(v22, "isKindOfClass:", v23) )
+    {
+      v24 = MEMORY[0x62189C](&OBJC_CLASS___NSArray, "alloc");
+      v6->adapterList_ = MEMORY[0x621F50](v24, "initWithArray:copyItems:", v22, 1);
+    }
+  }
+  v38 = 0;
+  v39 = 0;
+  v36 = 0;
+  v37 = 0;
+  adapterList = v6->adapterList_;
+  v26 = MEMORY[0x621650](adapterList, "countByEnumeratingWithState:objects:count:", &v36, v35, 16);
+  if ( v26 )
+  {
+    v27 = *(_DWORD *)v37;
+LABEL_26:
+    v28 = 0;
+    while ( 1 )
+    {
+      if ( *(_DWORD *)v37 != v27 )
+        objc_enumerationMutation(adapterList);
+      v6->adapterClass_ = NSClassFromString(*(NSString **)(HIDWORD(v36) + 4 * v28));
+      if ( v6->adapterClass_ )
+        break;
+      if ( ++v28 >= (unsigned int)v26 )
+      {
+        v26 = MEMORY[0x621650](adapterList, "countByEnumeratingWithState:objects:count:", &v36, v35, 16);
+        if ( v26 )
+          goto LABEL_26;
+        break;
+      }
+    }
+  }
+  adapterClass = v6->adapterClass_;
+  if ( !adapterClass )
+  {
+    v30 = MEMORY[0x621344](
+            &OBJC_CLASS___NSString,
+            "stringWithFormat:",
+            CFSTR("Cannot find an ad network adapter with the name(s): %@. Remember to link all required ad network adapters and SDKs, and set -ObjC -all_load in the 'Other Linker Flags' setting of your build target."),
+            v6->adapterList_);
+    if ( v34 )
+      *v34 = +[GADRequestError errorWithCode:customMessage:](
+               &OBJC_CLASS___GADRequestError,
+               "errorWithCode:customMessage:",
+               8,
+               v30);
+    goto LABEL_5;
+  }
+  if ( !(unsigned __int8)MEMORY[0x621F54](adapterClass, "instancesRespondToSelector:", "getBannerWithSize:") )
+  {
+    v31 = MEMORY[0x621344](
+            &OBJC_CLASS___NSString,
+            "stringWithFormat:",
+            CFSTR("Ad Network adapter %@ implements an old API. Please update to the latest version. Requests to this ad network will not be made until you update."),
+            v6->adapterList_);
+    if ( v34 )
+      *v34 = +[GADRequestError errorWithCode:customMessage:](
+               &OBJC_CLASS___GADRequestError,
+               "errorWithCode:customMessage:",
+               8,
+               v31);
+    goto LABEL_5;
+  }
+  v32 = objc_msgSend(v33, "objectForKey:", CFSTR("allocation_id"));
+  v6->allocationId_ = (NSString *)objc_msgSend(v32, "retain");
+  return v6;
+}
+
+------------------------------
+
+5731. -[GADMAdNetworkConfig pubId]  (Address: 0x258e54)
+伪c代码:
+NSString *__cdecl -[GADMAdNetworkConfig pubId](GADMAdNetworkConfig *self, SEL a2)
+{
+  NSDictionary *credentials; // r0
+  NSString *v3; // r1
+
+  credentials = self->credentials_;
+  v3 = 0;
+  if ( credentials )
+    return (NSString *)MEMORY[0x621280](credentials, "objectForKey:", CFSTR("pubid"));
+  return v3;
+}
+
+------------------------------
+
+5732. -[GADMAdNetworkConfig description]  (Address: 0x258e8c)
+伪c代码:
+id __cdecl -[GADMAdNetworkConfig description](GADMAdNetworkConfig *self, SEL a2)
+{
+  GADMAdNetworkConfig *v2; // r5
+  NSString *v3; // r0
+  id v4; // r4
+  __CFString *v5; // r6
+  int v6; // r11
+  unsigned int i; // r5
+  int v8; // r10
+  id v9; // r0
+  GADMAdNetworkConfig *v11; // [sp+10h] [bp-80h]
+  NSEnumerator *obj; // [sp+14h] [bp-7Ch]
+  _BYTE v13[64]; // [sp+18h] [bp-78h] BYREF
+  __int64 v14; // [sp+58h] [bp-38h] BYREF
+  __int64 v15; // [sp+60h] [bp-30h]
+  __int64 v16; // [sp+68h] [bp-28h]
+  __int64 v17; // [sp+70h] [bp-20h]
+
+  v2 = self;
+  v3 = -[GADMAdNetworkConfig pubId](self, "pubId");
+  if ( !v3 )
+  {
+    v16 = 0;
+    v17 = 0;
+    v14 = 0;
+    v15 = 0;
+    v11 = v2;
+    obj = MEMORY[0x621454](v2->credentials_, "keyEnumerator");
+    v4 = MEMORY[0x6217B0](obj, "countByEnumeratingWithState:objects:count:", &v14, v13, 16);
+    v5 = CFSTR("{");
+    if ( v4 )
+    {
+      v6 = *(_DWORD *)v15;
+      v5 = CFSTR("{");
+      do
+      {
+        for ( i = 0; i < (unsigned int)v4; ++i )
+        {
+          if ( *(_DWORD *)v15 != v6 )
+            objc_enumerationMutation(obj);
+          v8 = *(_DWORD *)(HIDWORD(v14) + 4 * i);
+          v9 = MEMORY[0x621280](v11->credentials_, "objectForKey:", v8);
+          v5 = (__CFString *)MEMORY[0x621F58](v5, "stringByAppendingFormat:", CFSTR("%@:%@ "), v8, v9);
+        }
+        v4 = MEMORY[0x6217B0](obj, "countByEnumeratingWithState:objects:count:", &v14, v13, 16);
+      }
+      while ( v4 );
+    }
+    v3 = (NSString *)MEMORY[0x621F5C](v5, "stringByAppendingString:", CFSTR("}"));
+    v2 = v11;
+  }
+  return MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("nid:%@ adapter:%@ data:%@"),
+           v2->nid_,
+           v2->adapterClass_,
+           v3);
+}
+
+------------------------------
+
+5733. -[GADMAdNetworkConfig dealloc]  (Address: 0x25900c)
+伪c代码:
+void __cdecl -[GADMAdNetworkConfig dealloc](GADMAdNetworkConfig *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-1Ch] BYREF
+
+  MEMORY[0x621264](self->nid_, "release");
+  self->nid_ = 0;
+  MEMORY[0x621460](self->credentials_, "release");
+  self->credentials_ = 0;
+  MEMORY[0x6218A4](self->adapterList_, "release");
+  self->adapterList_ = 0;
+  MEMORY[0x621264](self->allocationId_, "release");
+  self->allocationId_ = 0;
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADMAdNetworkConfig;
+  -[GADMAdNetworkConfig dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5734. -[GADMAdNetworkConfig nid]  (Address: 0x2590c0)
+伪c代码:
+NSString *__cdecl -[GADMAdNetworkConfig nid](GADMAdNetworkConfig *self, SEL a2)
+{
+  return self->nid_;
+}
+
+------------------------------
+
+5735. -[GADMAdNetworkConfig credentials]  (Address: 0x2590d0)
+伪c代码:
+NSDictionary *__cdecl -[GADMAdNetworkConfig credentials](GADMAdNetworkConfig *self, SEL a2)
+{
+  return self->credentials_;
+}
+
+------------------------------
+
+5736. -[GADMAdNetworkConfig adapterList]  (Address: 0x2590e0)
+伪c代码:
+NSArray *__cdecl -[GADMAdNetworkConfig adapterList](GADMAdNetworkConfig *self, SEL a2)
+{
+  return self->adapterList_;
+}
+
+------------------------------
+
+5737. -[GADMAdNetworkConfig adapterClass]  (Address: 0x2590f0)
+伪c代码:
+Class __cdecl -[GADMAdNetworkConfig adapterClass](GADMAdNetworkConfig *self, SEL a2)
+{
+  return self->adapterClass_;
+}
+
+------------------------------
+
+5738. -[GADMAdNetworkConfig allocationId]  (Address: 0x259100)
+伪c代码:
+NSString *__cdecl -[GADMAdNetworkConfig allocationId](GADMAdNetworkConfig *self, SEL a2)
+{
+  return self->allocationId_;
+}
+
+------------------------------
+

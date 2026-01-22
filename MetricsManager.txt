@@ -1,0 +1,31 @@
+
+6729. __GLOBAL__I__ZN4Sexy14MetricsManager22sThrottlesSchemaBase64E  (Address: 0x2b0af4)
+伪c代码:
+void __fastcall `global constructor keyed to'Sexy::MetricsManager::sThrottlesSchemaBase64(int a1, int a2)
+{
+  int v2; // r1
+  int v3; // r1
+  int v4; // r1
+  _BYTE v5[8]; // [sp+0h] [bp-B0h] BYREF
+  _BYTE v6[8]; // [sp+8h] [bp-A8h] BYREF
+  _BYTE v7[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE v8[8]; // [sp+18h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v5, a2);
+  std::string::string(&_MergedGlobals_94, "http://gats.popcap.com", v5);
+  std::allocator<char>::~allocator(v5);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_0_74, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v6, v2);
+  std::string::string(&unk_5E8D8C, "GATS", v6);
+  std::allocator<char>::~allocator(v6);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_1_76, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v7, v3);
+  std::string::string(&unk_5E8D90, "http://stats.popcap.com/", v7);
+  std::allocator<char>::~allocator(v7);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_2_74, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v8, v4);
+  std::string::string(&unk_5E8D94, "MetricsCache", v8);
+  std::allocator<char>::~allocator(v8);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_3_74, 0, (void *)&_mh_execute_header);
+}
+

@@ -1,0 +1,385 @@
+
+1677. __ZN11CheatDialogC2EP7LawnApp  (Address: 0xb5874)
+伪c代码:
+void __fastcall CheatDialog::CheatDialog(CheatDialog *this, PlayerInfo **a2)
+{
+  int EditWidget; // r0
+  LawnApp *v3; // r0
+  int v4; // r2
+  int HasFinishedAdventure; // r0
+  PlayerInfo *v6; // r2
+  int v7; // r0
+  _BYTE v10[8]; // [sp+20h] [bp-E8h] BYREF
+  _BYTE v11[8]; // [sp+28h] [bp-E0h] BYREF
+  _BYTE v12[8]; // [sp+30h] [bp-D8h] BYREF
+  _BYTE v13[8]; // [sp+38h] [bp-D0h] BYREF
+  _BYTE v14[8]; // [sp+40h] [bp-C8h] BYREF
+  _BYTE v15[8]; // [sp+48h] [bp-C0h] BYREF
+  _BYTE v16[8]; // [sp+50h] [bp-B8h] BYREF
+  _BYTE v17[8]; // [sp+58h] [bp-B0h] BYREF
+  _BYTE v18[8]; // [sp+60h] [bp-A8h] BYREF
+  _BYTE v19[8]; // [sp+68h] [bp-A0h] BYREF
+  _BYTE v20[4]; // [sp+70h] [bp-98h] BYREF
+  LawnDialog *v21; // [sp+74h] [bp-94h]
+
+  v21 = this;
+  std::allocator<wchar_t>::allocator(v12);
+  std::wstring::basic_string(v11, "C", v12);
+  std::allocator<wchar_t>::allocator(v14);
+  std::wstring::basic_string(v13, "E", v14);
+  std::allocator<wchar_t>::allocator(v16);
+  std::wstring::basic_string(v15, &unk_4DB050, v16);
+  LawnDialog::LawnDialog(v21, a2, 0, 35, 1, v11, v13, v15, 2);
+  std::wstring::~wstring(v15);
+  std::allocator<wchar_t>::~allocator(v16);
+  std::wstring::~wstring(v13);
+  std::allocator<wchar_t>::~allocator(v14);
+  std::wstring::~wstring(v11);
+  std::allocator<wchar_t>::~allocator(v12);
+  *(_DWORD *)this = off_53E7E8;
+  *((_DWORD *)this + 38) = &off_53E990;
+  *((_DWORD *)this + 78) = off_53E9B4;
+  *((_DWORD *)this + 79) = a2;
+  *((_BYTE *)this + 309) = 0;
+  EditWidget = CreateEditWidget(0, (CheatDialog *)((char *)this + 312), this);
+  *((_DWORD *)this + 80) = EditWidget;
+  *(_DWORD *)(EditWidget + 176) = 12;
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 80) + 352))(
+    *((_DWORD *)this + 80),
+    Sexy::FONT_BRIANNETOD16);
+  *(_BYTE *)(*((_DWORD *)this + 80) + 204) = 1;
+  std::wstring::basic_string(v10);
+  v3 = (LawnApp *)*((_DWORD *)this + 79);
+  v4 = *((_DWORD *)v3 + 472);
+  if ( v4 )
+  {
+    Sexy::StrFormat(v17, "C", v4);
+    std::wstring::operator=(v10, v17);
+    std::wstring::~wstring(v17);
+  }
+  else
+  {
+    HasFinishedAdventure = LawnApp::HasFinishedAdventure(v3);
+    v6 = a2[484];
+    if ( HasFinishedAdventure )
+    {
+      PlayerInfo::GetLevel(v6, 0);
+      LawnApp::GetStageString((LawnApp *)v19, *((_DWORD *)this + 79));
+      v7 = std::wstring::c_str(v19);
+      Sexy::StrFormat(v18, "F", v7);
+      std::wstring::operator=(v10, v18);
+      std::wstring::~wstring(v18);
+      std::wstring::~wstring(v19);
+    }
+    else
+    {
+      PlayerInfo::GetLevel(v6, 0);
+      LawnApp::GetStageString((LawnApp *)v20, *((_DWORD *)this + 79));
+      std::wstring::operator=(v10, v20);
+      std::wstring::~wstring(v20);
+    }
+  }
+  (*(void (__fastcall **)(_DWORD, _BYTE *))(**((_DWORD **)this + 80) + 356))(*((_DWORD *)this + 80), v10);
+  LawnDialog::CalcSize(v21, Sexy::CheatDialog_Size, dword_592534, 0);
+  std::wstring::~wstring(v10);
+}
+
+
+1678. __ZThn312_N11CheatDialog14EditWidgetTextEiRKSbIwSt11char_traitsIwESaIwEE  (Address: 0xb5e6c)
+伪c代码:
+int __fastcall `non-virtual thunk to'CheatDialog::EditWidgetText(int a1)
+{
+  return (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(a1 + 4) + 8))(
+           *(_DWORD *)(a1 + 4),
+           *(_DWORD *)(a1 - 48) + 2000);
+}
+
+
+1679. __ZN11CheatDialog14EditWidgetTextEiRKSbIwSt11char_traitsIwESaIwEE  (Address: 0xb5e98)
+伪c代码:
+int __fastcall CheatDialog::EditWidgetText(int a1)
+{
+  return (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(a1 + 316) + 8))(
+           *(_DWORD *)(a1 + 316),
+           *(_DWORD *)(a1 + 264) + 2000);
+}
+
+
+1680. __ZThn312_N11CheatDialog9AllowCharEiw  (Address: 0xb5ebc)
+伪c代码:
+bool __fastcall `non-virtual thunk to'CheatDialog::AllowChar(int a1, int a2, int a3)
+{
+  _BOOL4 result; // r0
+  bool v4; // zf
+
+  if ( (unsigned int)a3 > 0xFF )
+  {
+    result = 1;
+    if ( a3 <= 66 )
+      return a3 == 45;
+  }
+  else
+  {
+    result = 1;
+    if ( (_DefaultRuneLocale.__runetype[a3] & 0x400) != 0 || a3 == 45 )
+      return result;
+    result = 1;
+  }
+  if ( a3 > 98 )
+  {
+    if ( a3 == 99 || a3 == 102 )
+      return result;
+    return 0;
+  }
+  v4 = a3 == 67;
+  if ( a3 != 67 )
+    v4 = a3 == 70;
+  if ( !v4 )
+    return 0;
+  return result;
+}
+
+
+1681. __ZN11CheatDialog9AllowCharEiw  (Address: 0xb5f38)
+伪c代码:
+bool __fastcall CheatDialog::AllowChar(int a1, int a2, int a3)
+{
+  _BOOL4 result; // r0
+  bool v4; // zf
+
+  if ( (unsigned int)a3 > 0xFF )
+  {
+    result = 1;
+    if ( a3 <= 66 )
+      return a3 == 45;
+  }
+  else
+  {
+    result = 1;
+    if ( (_DefaultRuneLocale.__runetype[a3] & 0x400) != 0 || a3 == 45 )
+      return result;
+    result = 1;
+  }
+  if ( a3 > 98 )
+  {
+    if ( a3 == 99 || a3 == 102 )
+      return result;
+    return 0;
+  }
+  v4 = a3 == 67;
+  if ( a3 != 67 )
+    v4 = a3 == 70;
+  if ( !v4 )
+    return 0;
+  return result;
+}
+
+
+1708. __ZN11CheatDialog10ApplyCheatEv  (Address: 0xb6360)
+伪c代码:
+int __fastcall CheatDialog::ApplyCheat(CheatDialog *this)
+{
+  const __int32 *v1; // r0
+  const __int32 *v2; // r0
+  const __int32 *v3; // r0
+  const __int32 *v4; // r0
+  int v5; // r4
+  const __int32 *v6; // r0
+  const __int32 *v7; // r0
+  const __int32 *v8; // r0
+  int v9; // r0
+  int v10; // r2
+  int v11; // r0
+  const __int32 *v12; // r0
+  _DWORD *v13; // r5
+  void (__fastcall *v14)(_DWORD *, int, int, _BYTE *, _BYTE *, _BYTE *, int); // r4
+  int v15; // r4
+  int v18; // [sp+18h] [bp-D0h] BYREF
+  int v19; // [sp+1Ch] [bp-CCh] BYREF
+  int v20; // [sp+20h] [bp-C8h] BYREF
+  int v21; // [sp+24h] [bp-C4h] BYREF
+  _BYTE v22[8]; // [sp+28h] [bp-C0h] BYREF
+  _BYTE v23[8]; // [sp+30h] [bp-B8h] BYREF
+  _BYTE v24[8]; // [sp+38h] [bp-B0h] BYREF
+  _BYTE v25[8]; // [sp+40h] [bp-A8h] BYREF
+  _BYTE v26[8]; // [sp+48h] [bp-A0h] BYREF
+  _BYTE v27[8]; // [sp+50h] [bp-98h] BYREF
+
+  v1 = (const __int32 *)std::wstring::c_str(*((_DWORD *)this + 80) + 160);
+  if ( swscanf(v1, (const __int32 *)"c", &v21) == 1
+    || (v2 = (const __int32 *)std::wstring::c_str(*((_DWORD *)this + 80) + 160),
+        swscanf(v2, (const __int32 *)"C", &v21) == 1) )
+  {
+    v10 = 0;
+    v11 = v21;
+    if ( v21 >= 1 )
+    {
+      if ( v21 >= 126 )
+        v11 = 126;
+      v10 = v11;
+    }
+    *(_DWORD *)(*((_DWORD *)this + 79) + 1888) = v10;
+    return 1;
+  }
+  v20 = -1;
+  v3 = (const __int32 *)std::wstring::c_str(*((_DWORD *)this + 80) + 160);
+  if ( swscanf(v3, (const __int32 *)"f", &v19, &v18) == 2
+    || (v4 = (const __int32 *)std::wstring::c_str(*((_DWORD *)this + 80) + 160),
+        swscanf(v4, (const __int32 *)"F", &v19, &v18) == 2) )
+  {
+    v9 = v18 + 10 * v19 - 10;
+    v20 = v9;
+    v5 = 1;
+  }
+  else
+  {
+    v5 = 1;
+    v6 = (const __int32 *)std::wstring::c_str(*((_DWORD *)this + 80) + 160);
+    if ( swscanf(v6, (const __int32 *)"f", &v20) != 1 )
+    {
+      v5 = 1;
+      v7 = (const __int32 *)std::wstring::c_str(*((_DWORD *)this + 80) + 160);
+      if ( swscanf(v7, (const __int32 *)"F", &v20) != 1 )
+      {
+        v8 = (const __int32 *)std::wstring::c_str(*((_DWORD *)this + 80) + 160);
+        if ( swscanf(v8, (const __int32 *)"%", &v19, &v18) == 2 )
+        {
+          v9 = v18 + 10 * v19 - 10;
+          v20 = v9;
+          v5 = 0;
+          goto LABEL_17;
+        }
+        v5 = 0;
+        v12 = (const __int32 *)std::wstring::c_str(*((_DWORD *)this + 80) + 160);
+        swscanf(v12, (const __int32 *)"%", &v20);
+      }
+    }
+    v9 = v20;
+  }
+LABEL_17:
+  v13 = (_DWORD *)*((_DWORD *)this + 79);
+  if ( v9 > 0 )
+  {
+    v13[472] = 0;
+    PlayerInfo::SetLevel(*(PlayerInfo **)(*((_DWORD *)this + 79) + 1936), v20);
+    *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 79) + 1936) + 52) = v5;
+    LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 79));
+    return 1;
+  }
+  v14 = *(void (__fastcall **)(_DWORD *, int, int, _BYTE *, _BYTE *, _BYTE *, int))(*v13 + 292);
+  std::allocator<wchar_t>::allocator(v23);
+  std::wstring::basic_string(v22, "E", v23);
+  std::allocator<wchar_t>::allocator(v25);
+  std::wstring::basic_string(v24, "I", v25);
+  std::allocator<wchar_t>::allocator(v27);
+  std::wstring::basic_string(v26, "O", v27);
+  v14(v13, 36, 1, v22, v24, v26, 3);
+  std::wstring::~wstring(v26);
+  std::allocator<wchar_t>::~allocator(v27);
+  std::wstring::~wstring(v24);
+  std::allocator<wchar_t>::~allocator(v25);
+  std::wstring::~wstring(v22);
+  v15 = 0;
+  std::allocator<wchar_t>::~allocator(v23);
+  return v15;
+}
+
+
+1709. __ZN11CheatDialog4DrawEPN4Sexy8GraphicsE  (Address: 0xb6840)
+伪c代码:
+int __fastcall CheatDialog::Draw(Sexy::EditWidget **this, Sexy::Graphics *a2)
+{
+  LawnDialog::Draw((LawnDialog *)this, a2);
+  return DrawEditBox(a2, this[80]);
+}
+
+
+1710. __ZN11CheatDialog6ResizeEiiii  (Address: 0xb6864)
+伪c代码:
+int __fastcall CheatDialog::Resize(CheatDialog *this, int a2, int a3, int a4, int a5)
+{
+  LawnDialog::Resize(this, a2, a3, a4, a5);
+  return (*(int (__fastcall **)(_DWORD, int, int, int, int))(**((_DWORD **)this + 80) + 184))(
+           *((_DWORD *)this + 80),
+           Sexy::CheatDialog_LevelEditDialog + *((_DWORD *)this + 58),
+           *((_DWORD *)this + 13) - dword_59253C,
+           *((_DWORD *)this + 12) - *((_DWORD *)this + 58) - *((_DWORD *)this + 60) - dword_592540,
+           dword_592544);
+}
+
+
+1711. __ZN11CheatDialog18RemovedFromManagerEPN4Sexy13WidgetManagerE  (Address: 0xb68d8)
+伪c代码:
+int __fastcall CheatDialog::RemovedFromManager(CheatDialog *this, Sexy::WidgetManager *a2)
+{
+  LawnDialog::RemovedFromManager(this, a2);
+  return (*(int (__fastcall **)(CheatDialog *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 80));
+}
+
+
+1712. __ZN11CheatDialog14AddedToManagerEPN4Sexy13WidgetManagerE  (Address: 0xb6900)
+伪c代码:
+int __fastcall CheatDialog::AddedToManager(CheatDialog *this, Sexy::WidgetManager *a2)
+{
+  LawnDialog::AddedToManager(this, a2);
+  (*(void (__fastcall **)(CheatDialog *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 80));
+  return (*(int (__fastcall **)(Sexy::WidgetManager *, _DWORD))(*(_DWORD *)a2 + 36))(a2, *((_DWORD *)this + 80));
+}
+
+
+1713. __ZN11CheatDialog18GetPreferredHeightEi  (Address: 0xb6940)
+伪c代码:
+int __fastcall CheatDialog::GetPreferredHeight(CheatDialog *this, int a2)
+{
+  return Sexy::Dialog::GetPreferredHeight(this, a2) + 40;
+}
+
+
+1714. __ZN11CheatDialogD0Ev  (Address: 0xb6954)
+伪c代码:
+void __fastcall CheatDialog::~CheatDialog(CheatDialog *this)
+{
+  int v1; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_53E7E8;
+  *((_DWORD *)this + 38) = &off_53E990;
+  *((_DWORD *)this + 78) = off_53E9B4;
+  v1 = *((_DWORD *)this + 80);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  LawnDialog::~LawnDialog(this);
+  operator delete(this);
+}
+
+
+1715. __ZN11CheatDialogD1Ev  (Address: 0xb6aa4)
+伪c代码:
+void __fastcall CheatDialog::~CheatDialog(CheatDialog *this)
+{
+  int v1; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_53E7E8;
+  *((_DWORD *)this + 38) = &off_53E990;
+  *((_DWORD *)this + 78) = off_53E9B4;
+  v1 = *((_DWORD *)this + 80);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  LawnDialog::~LawnDialog(this);
+}
+
+
+1716. __ZN11CheatDialogC1EP7LawnApp  (Address: 0xb6bec)
+伪c代码:
+void __fastcall CheatDialog::CheatDialog(CheatDialog *this, PlayerInfo **a2)
+{
+  CheatDialog::CheatDialog(this, a2);
+}
+
+
+1720. __GLOBAL__I__ZN11CheatDialogC2EP7LawnApp  (Address: 0xb6c14)
+伪c代码:
+int __fastcall `global constructor keyed to'CheatDialog::CheatDialog(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

@@ -1,0 +1,15 @@
+
+9601. __ZN4Sexy21FilesystemProfileData11ReadSummaryERKNS_6BufferE  (Address: 0x39ce38)
+伪c代码:
+int __fastcall Sexy::FilesystemProfileData::ReadSummary(Sexy::FilesystemProfileData *this, const Sexy::Buffer *a2)
+{
+  _BYTE v5[8]; // [sp+8h] [bp-98h] BYREF
+
+  Sexy::Buffer::ReadSexyString((Sexy::Buffer *)v5, a2);
+  std::wstring::operator=((char *)this + 16, v5);
+  std::wstring::~wstring(v5);
+  *((_DWORD *)this + 2) = Sexy::Buffer::ReadLong(a2);
+  *((_DWORD *)this + 3) = Sexy::Buffer::ReadLong(a2);
+  return 1;
+}
+

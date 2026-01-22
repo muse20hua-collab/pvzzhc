@@ -1,0 +1,144 @@
+9185. -[ErrorMessageLog mRequestIdMessageMap]  (Address: 0x36f2e0)
+伪c代码:
+NSMutableDictionary *__cdecl -[ErrorMessageLog mRequestIdMessageMap](ErrorMessageLog *self, SEL a2)
+{
+  return *(NSMutableDictionary **)((char *)&self->super.isa + OBJC_IVAR___ErrorMessageLog_mRequestIdMessageMap);
+}
+
+------------------------------
+
+9204. +[ErrorMessageLog getInstance]  (Address: 0x370858)
+伪c代码:
+id __cdecl +[ErrorMessageLog getInstance](id a1, SEL a2)
+{
+  ErrorMessageLog *v2; // r0
+
+  if ( !+[ErrorMessageLog getInstance]::s_errorMessageLog )
+  {
+    v2 = MEMORY[0x6225A8](&OBJC_CLASS___ErrorMessageLog, "alloc");
+    +[ErrorMessageLog getInstance]::s_errorMessageLog = -[ErrorMessageLog init](v2, "init");
+  }
+  return (id)+[ErrorMessageLog getInstance]::s_errorMessageLog;
+}
+
+------------------------------
+
+9205. -[ErrorMessageLog getAllMessages]  (Address: 0x37089c)
+伪c代码:
+id __cdecl -[ErrorMessageLog getAllMessages](ErrorMessageLog *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___ErrorMessageLog_mRequestIdMessageMap), "copy");
+  return objc_msgSend(v2, "autorelease");
+}
+
+------------------------------
+
+9206. -[ErrorMessageLog getNumMessages]  (Address: 0x3708cc)
+伪c代码:
+int __cdecl -[ErrorMessageLog getNumMessages](ErrorMessageLog *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___ErrorMessageLog_mRequestIdMessageMap), "allKeys");
+  return (int)objc_msgSend(v2, "count");
+}
+
+------------------------------
+
+9207. -[ErrorMessageLog getMessage:]  (Address: 0x3708fc)
+伪c代码:
+id __cdecl -[ErrorMessageLog getMessage:](ErrorMessageLog *self, SEL a2, int a3)
+{
+  void *v3; // r5
+  NSString *v4; // r0
+
+  v3 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ErrorMessageLog_mRequestIdMessageMap);
+  v4 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), a3);
+  return objc_msgSend(v3, "objectForKey:", v4);
+}
+
+------------------------------
+
+9208. -[ErrorMessageLog removeMessage:]  (Address: 0x370944)
+伪c代码:
+void __cdecl -[ErrorMessageLog removeMessage:](ErrorMessageLog *self, SEL a2, int a3)
+{
+  void *v3; // r5
+  NSString *v4; // r0
+
+  v3 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ErrorMessageLog_mRequestIdMessageMap);
+  v4 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), a3);
+  objc_msgSend(v3, "removeObjectForKey:", v4);
+}
+
+------------------------------
+
+9209. -[ErrorMessageLog dealloc]  (Address: 0x37098c)
+伪c代码:
+void __cdecl -[ErrorMessageLog dealloc](ErrorMessageLog *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  -[ErrorMessageLog setMRequestIdMessageMap:](self, "setMRequestIdMessageMap:", 0);
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___ErrorMessageLog;
+  -[ErrorMessageLog dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+9210. -[ErrorMessageLog init]  (Address: 0x3709c8)
+伪c代码:
+ErrorMessageLog *__cdecl -[ErrorMessageLog init](ErrorMessageLog *self, SEL a2)
+{
+  ErrorMessageLog *v2; // r4
+  int v3; // r6
+  NSMutableDictionary *v4; // r0
+  objc_super v6; // [sp+0h] [bp-14h] BYREF
+
+  v6.receiver = self;
+  v6.super_class = (Class)&OBJC_CLASS___ErrorMessageLog;
+  v2 = -[ErrorMessageLog init](&v6, "init");
+  if ( v2 )
+  {
+    v3 = OBJC_IVAR___ErrorMessageLog_mRequestIdMessageMap;
+    v4 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    *(Class *)((char *)&v2->super.isa + v3) = (Class)MEMORY[0x621848](v4, "init");
+  }
+  return v2;
+}
+
+------------------------------
+
+9211. -[ErrorMessageLog setMRequestIdMessageMap:]  (Address: 0x370a24)
+伪c代码:
+void __cdecl -[ErrorMessageLog setMRequestIdMessageMap:](ErrorMessageLog *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___ErrorMessageLog_mRequestIdMessageMap, a3, 0, 0);
+}
+
+------------------------------
+
+9249. -[ErrorMessageLog logMessage:requestId:]  (Address: 0x375c0c)
+伪c代码:
+void __cdecl -[ErrorMessageLog logMessage:requestId:](ErrorMessageLog *self, SEL a2, id a3, int a4)
+{
+  void *v5; // r6
+  NSString *v6; // r0
+
+  if ( a3 )
+  {
+    v5 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___ErrorMessageLog_mRequestIdMessageMap);
+    v6 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), a4);
+    objc_msgSend(v5, "setObject:forKey:", a3, v6);
+  }
+  else
+  {
+    PRINT_LOG(&cfstr_AttemptToLogNi.isa);
+  }
+}
+
+------------------------------
+

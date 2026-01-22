@@ -1,0 +1,39 @@
+777. -[NSCachedURLResponse encodeWithCoder:]  (Address: 0x3f99c)
+伪c代码:
+void __cdecl -[NSCachedURLResponse encodeWithCoder:](NSCachedURLResponse *self, SEL a2, id a3)
+{
+  NSData *v5; // r0
+  NSURLResponse *v6; // r0
+  NSDictionary *v7; // r0
+  id v8; // r0
+
+  v5 = MEMORY[0x6212F4](self, "data");
+  objc_msgSend(a3, "encodeDataObject:", v5);
+  v6 = MEMORY[0x6212F8](self, "response");
+  objc_msgSend(a3, "encodeObject:forKey:", v6, CFSTR("response"));
+  v7 = MEMORY[0x6212FC](self, "userInfo");
+  objc_msgSend(a3, "encodeObject:forKey:", v7, CFSTR("userInfo"));
+  v8 = MEMORY[0x621300](self, "storagePolicy");
+  objc_msgSend(a3, "encodeInt:forKey:", v8, CFSTR("storagePolicy"));
+}
+
+------------------------------
+
+778. -[NSCachedURLResponse initWithCoder:]  (Address: 0x3fa90)
+伪c代码:
+NSCachedURLResponse *__cdecl -[NSCachedURLResponse initWithCoder:](NSCachedURLResponse *self, SEL a2, id a3)
+{
+  id v5; // r8
+  id v6; // r10
+  id v7; // r11
+  id v8; // r0
+
+  v5 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("response"));
+  v6 = objc_msgSend(a3, "decodeDataObject");
+  v7 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("userInfo"));
+  v8 = objc_msgSend(a3, "decodeIntForKey:", CFSTR("storagePolicy"));
+  return MEMORY[0x621304](self, "initWithResponse:data:userInfo:storagePolicy:", v5, v6, v7, v8);
+}
+
+------------------------------
+

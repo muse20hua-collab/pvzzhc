@@ -1,0 +1,739 @@
+
+46. __ZN4Sexy12ButtonWidget7MouseUpEiii  (Address: 0x4e0c)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::MouseUp(Sexy::ButtonWidget *this, int a2, int a3, int a4)
+{
+  return Sexy::Widget::MouseUp(this, a2, a3, a4);
+}
+
+
+47. __ZN4Sexy12ButtonWidget7MouseUpEii  (Address: 0x4e1c)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::MouseUp(Sexy::ButtonWidget *this, int a2, int a3)
+{
+  return Sexy::Widget::MouseUp(this, a2, a3);
+}
+
+
+49. __ZN4Sexy12ButtonWidget9MouseDownEiii  (Address: 0x4e3c)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::MouseDown(Sexy::ButtonWidget *this, int a2, int a3, int a4)
+{
+  return Sexy::Widget::MouseDown(this, a2, a3, a4);
+}
+
+
+7256. __ZN4Sexy12ButtonWidgetC2EiPNS_14ButtonListenerE  (Address: 0x2d6bc8)
+伪c代码:
+void __fastcall Sexy::ButtonWidget::ButtonWidget(Sexy::ButtonWidget *this, int a2, Sexy::ButtonListener *a3)
+{
+  Sexy::Widget::Widget(this);
+  *(_DWORD *)this = off_5451A8;
+  std::wstring::basic_string((char *)this + 156);
+  memset((char *)this + 188, 0, 0x40u);
+  *((_DWORD *)this + 38) = a2;
+  *((_DWORD *)this + 41) = 0;
+  *((_DWORD *)this + 40) = 0;
+  *((_DWORD *)this + 42) = 0;
+  *((_DWORD *)this + 43) = 0;
+  *((_DWORD *)this + 44) = 0;
+  *((_DWORD *)this + 45) = 0;
+  *((_DWORD *)this + 46) = 0;
+  *((_BYTE *)this + 252) = 0;
+  *((_BYTE *)this + 253) = 0;
+  *((_BYTE *)this + 254) = 0;
+  *((_DWORD *)this + 64) = a3;
+  *((_BYTE *)this + 56) = 1;
+  *((_DWORD *)this + 66) = 0;
+  *((_DWORD *)this + 67) = 0;
+  *((_DWORD *)this + 68) = 0;
+  *((_DWORD *)this + 69) = 0;
+  *((_DWORD *)this + 70) = 0;
+  *((_DWORD *)this + 71) = 0;
+  *((_DWORD *)this + 72) = 0;
+  *((_DWORD *)this + 73) = 0;
+  Sexy::Widget::SetColors(this, gButtonWidgetColors, 6);
+  *((_DWORD *)this + 65) = -1;
+}
+
+
+7257. __ZN4Sexy12ButtonWidget7SetFontEPNS_4FontE  (Address: 0x2d6dc4)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::SetFont(Sexy::ButtonWidget *this, Sexy::Font *a2)
+{
+  int v4; // r0
+  int result; // r0
+
+  v4 = *((_DWORD *)this + 41);
+  if ( v4 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v4 + 4))(v4);
+  result = (*(int (__fastcall **)(Sexy::Font *))(*(_DWORD *)a2 + 52))(a2);
+  *((_DWORD *)this + 41) = result;
+  return result;
+}
+
+
+7258. __ZN4Sexy12ButtonWidget12IsButtonDownEv  (Address: 0x2d6e04)
+伪c代码:
+bool __fastcall Sexy::ButtonWidget::IsButtonDown(Sexy::ButtonWidget *this)
+{
+  bool v1; // zf
+
+  v1 = *((_BYTE *)this + 80) == 0;
+  if ( *((_BYTE *)this + 80) )
+    v1 = *((_BYTE *)this + 81) == 0;
+  return !v1 && *((_BYTE *)this + 78) == 0;
+}
+
+
+7259. __ZN4Sexy12ButtonWidget15HaveButtonImageEPNS_5ImageERKNS_5TRectIiEE  (Address: 0x2d6e34)
+伪c代码:
+bool __fastcall Sexy::ButtonWidget::HaveButtonImage(int a1, int a2, int a3)
+{
+  _BOOL4 result; // r0
+
+  result = 1;
+  if ( !a2 )
+    return *(_DWORD *)(a3 + 8) != 0;
+  return result;
+}
+
+
+7260. __ZN4Sexy12ButtonWidget9OnPressedEv  (Address: 0x2d6e54)
+伪c代码:
+void __fastcall Sexy::ButtonWidget::OnPressed(Sexy::ButtonWidget *this)
+{
+  ;
+}
+
+
+7261. __ZN4Sexy12ButtonWidget15GamepadButtonUpENS_13GamepadButtonEij  (Address: 0x2d6e58)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::GamepadButtonUp(int a1, int a2, int a3)
+{
+  int result; // r0
+  int v5; // r0
+
+  if ( a2 != 6 )
+    return Sexy::Widget::GamepadButtonUp(a1);
+  result = *(unsigned __int8 *)(a1 + 80);
+  if ( *(_BYTE *)(a1 + 80) )
+  {
+    *(_DWORD *)(a1 + 260) = a3;
+    v5 = *(_DWORD *)(a1 + 256);
+    if ( v5 )
+      (*(void (__fastcall **)(int, _DWORD))(*(_DWORD *)v5 + 8))(v5, *(_DWORD *)(a1 + 152));
+    *(_BYTE *)(a1 + 80) = 0;
+    return (*(int (__fastcall **)(int))(*(_DWORD *)a1 + 68))(a1);
+  }
+  return result;
+}
+
+
+7262. __ZN4Sexy12ButtonWidget17GamepadButtonDownENS_13GamepadButtonEij  (Address: 0x2d6ec0)
+伪c代码:
+_DWORD *__fastcall Sexy::ButtonWidget::GamepadButtonDown(_DWORD *result, int a2, int a3, char a4)
+{
+  _DWORD *v4; // r4
+  int v5; // r0
+
+  v4 = result;
+  if ( a2 == 6 )
+  {
+    if ( (a4 & 1) == 0 )
+    {
+      result[65] = a3;
+      (*(void (__fastcall **)(_DWORD *))(*result + 368))(result);
+      *((_BYTE *)v4 + 80) = 1;
+      v5 = v4[64];
+      if ( v5 )
+        (*(void (__fastcall **)(int, _DWORD, int))(*(_DWORD *)v5 + 4))(v5, v4[38], 1);
+      return (_DWORD *)(*(int (__fastcall **)(_DWORD *))(*v4 + 68))(v4);
+    }
+  }
+  else if ( *((_BYTE *)result + 80) )
+  {
+    result = (_DWORD *)result[32];
+    if ( result )
+      return (_DWORD *)(*(int (__fastcall **)(_DWORD *))(*result + 304))(result);
+  }
+  else
+  {
+    return (_DWORD *)Sexy::Widget::GamepadButtonDown(result);
+  }
+  return result;
+}
+
+
+7263. __ZN4Sexy12ButtonWidget20LostGamepadSelectionEv  (Address: 0x2d6f60)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::LostGamepadSelection(Sexy::ButtonWidget *this)
+{
+  int result; // r0
+
+  Sexy::Widget::LostGamepadSelection(this);
+  result = 0;
+  *((_BYTE *)this + 81) = 0;
+  *((_BYTE *)this + 80) = 0;
+  return result;
+}
+
+
+7264. __ZN4Sexy12ButtonWidget19GotGamepadSelectionENS_13WidgetLinkDirE  (Address: 0x2d6f80)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::GotGamepadSelection(int a1)
+{
+  int result; // r0
+
+  Sexy::Widget::GotGamepadSelection();
+  result = 1;
+  *(_BYTE *)(a1 + 81) = 1;
+  return result;
+}
+
+
+7265. __ZN4Sexy12ButtonWidget6UpdateEv  (Address: 0x2d6f9c)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::Update(Sexy::ButtonWidget *this)
+{
+  int result; // r0
+  double v3; // d16
+  double v4; // d17
+  double v5; // d16
+  double v6; // d16
+  double v7; // d18
+  double v8; // d16
+
+  Sexy::Widget::Update(this);
+  if ( !*((_BYTE *)this + 80) )
+    goto LABEL_4;
+  result = *((unsigned __int8 *)this + 81);
+  if ( !*((_BYTE *)this + 81) )
+    return result;
+  (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 64) + 12))(
+    *((_DWORD *)this + 64),
+    *((_DWORD *)this + 38));
+  if ( *((_BYTE *)this + 80) )
+  {
+    result = *((unsigned __int8 *)this + 81);
+    if ( !*((_BYTE *)this + 81) )
+      return result;
+  }
+  else
+  {
+LABEL_4:
+    result = *((unsigned __int8 *)this + 81);
+    if ( !*((_BYTE *)this + 81) )
+    {
+      v3 = *((double *)this + 33);
+      if ( v3 <= 0.0 )
+        return result;
+      v4 = *((double *)this + 34);
+      if ( v4 <= 0.0 || (v5 = v3 - v4, *((double *)this + 33) = v5, v5 < 0.0) )
+      {
+        *((_DWORD *)this + 66) = 0;
+        *((_DWORD *)this + 67) = 0;
+      }
+      return (*(int (__fastcall **)(Sexy::ButtonWidget *))(*(_DWORD *)this + 68))(this);
+    }
+  }
+  v6 = *((double *)this + 35);
+  if ( v6 > 0.0 )
+  {
+    v7 = *((double *)this + 33);
+    if ( v7 < 1.0 )
+    {
+      v8 = v7 + v6;
+      if ( v8 > 1.0 )
+        v8 = 1.0;
+      *((double *)this + 33) = v8;
+      return (*(int (__fastcall **)(Sexy::ButtonWidget *))(*(_DWORD *)this + 68))(this);
+    }
+  }
+  return result;
+}
+
+
+7266. __ZN4Sexy12ButtonWidget7MouseUpEiiii  (Address: 0x2d7090)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::MouseUp(Sexy::ButtonWidget *this, int a2, int a3, int a4, int a5)
+{
+  Sexy::Widget::MouseUp(this, a2, a3, a4, a5);
+  if ( *((_BYTE *)this + 81) && *(_BYTE *)(*((_DWORD *)this + 3) + 120) )
+    (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 64) + 8))(
+      *((_DWORD *)this + 64),
+      *((_DWORD *)this + 38));
+  return (*(int (__fastcall **)(Sexy::ButtonWidget *))(*(_DWORD *)this + 68))(this);
+}
+
+
+7267. __ZN4Sexy12ButtonWidget9MouseDownEiiii  (Address: 0x2d70f4)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::MouseDown(Sexy::ButtonWidget *this, int a2, int a3, int a4, int a5)
+{
+  Sexy::Widget::MouseDown(this, a2, a3, a4, a5);
+  (*(void (__fastcall **)(_DWORD, _DWORD, int))(**((_DWORD **)this + 64) + 4))(
+    *((_DWORD *)this + 64),
+    *((_DWORD *)this + 38),
+    a5);
+  return (*(int (__fastcall **)(Sexy::ButtonWidget *))(*(_DWORD *)this + 68))(this);
+}
+
+
+7268. __ZN4Sexy12ButtonWidget9MouseMoveEii  (Address: 0x2d7140)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::MouseMove(Sexy::ButtonWidget *this, int a2, int a3)
+{
+  Sexy::Widget::MouseMove(this, a2, a3);
+  return (*(int (__fastcall **)(_DWORD, _DWORD, int, int))(**((_DWORD **)this + 64) + 24))(
+           *((_DWORD *)this + 64),
+           *((_DWORD *)this + 38),
+           a2,
+           a3);
+}
+
+
+7269. __ZN4Sexy12ButtonWidget10MouseLeaveEv  (Address: 0x2d7178)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::MouseLeave(Sexy::ButtonWidget *this)
+{
+  double v2; // d16
+  double v3; // d16
+
+  Sexy::Widget::MouseLeave(this);
+  v2 = *((double *)this + 34);
+  if ( v2 == 0.0 && *((double *)this + 33) > 0.0 )
+  {
+    *((_DWORD *)this + 66) = 0;
+    *((_DWORD *)this + 67) = 0;
+  }
+  else if ( v2 > 0.0 && *((double *)this + 33) == 0.0 && *(_BYTE *)(Sexy::gSexyAppBase + 1338) )
+  {
+    v3 = v2 * 10.0;
+    if ( v3 > 1.0 )
+      v3 = 1.0;
+    *((double *)this + 33) = v3;
+  }
+  if ( *((_BYTE *)this + 80)
+    || (*(int (__fastcall **)(Sexy::ButtonWidget *, _DWORD, char *))(*(_DWORD *)this + 352))(
+         this,
+         *((_DWORD *)this + 44),
+         (char *)this + 204)
+    || Sexy::operator!=(*((_DWORD *)this + 21) + 16, *((_DWORD *)this + 21)) )
+  {
+    (*(void (__fastcall **)(Sexy::ButtonWidget *))(*(_DWORD *)this + 68))(this);
+  }
+  return (*(int (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 64) + 20))(
+           *((_DWORD *)this + 64),
+           *((_DWORD *)this + 38));
+}
+
+
+7270. __ZN4Sexy12ButtonWidget10MouseEnterEv  (Address: 0x2d7278)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::MouseEnter(Sexy::ButtonWidget *this)
+{
+  Sexy::Widget::MouseEnter(this);
+  if ( *((double *)this + 35) == 0.0 && *((double *)this + 33) > 0.0 )
+  {
+    *((_DWORD *)this + 66) = 0;
+    *((_DWORD *)this + 67) = 0;
+  }
+  if ( *((_BYTE *)this + 80)
+    || (*(int (__fastcall **)(Sexy::ButtonWidget *, _DWORD, char *))(*(_DWORD *)this + 352))(
+         this,
+         *((_DWORD *)this + 44),
+         (char *)this + 204)
+    || Sexy::operator!=(*((_DWORD *)this + 21) + 16, *((_DWORD *)this + 21)) )
+  {
+    (*(void (__fastcall **)(Sexy::ButtonWidget *))(*(_DWORD *)this + 68))(this);
+  }
+  return (*(int (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 64) + 16))(
+           *((_DWORD *)this + 64),
+           *((_DWORD *)this + 38));
+}
+
+
+7271. __ZN4Sexy12ButtonWidget11SetDisabledEb  (Address: 0x2d731c)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::SetDisabled(Sexy::ButtonWidget *this, bool a2)
+{
+  int result; // r0
+
+  Sexy::Widget::SetDisabled(this, a2);
+  result = (*(int (__fastcall **)(Sexy::ButtonWidget *, _DWORD, char *))(*(_DWORD *)this + 352))(
+             this,
+             *((_DWORD *)this + 46),
+             (char *)this + 236);
+  if ( result )
+    return (*(int (__fastcall **)(Sexy::ButtonWidget *))(*(_DWORD *)this + 68))(this);
+  return result;
+}
+
+
+7272. __ZN4Sexy12ButtonWidget4DrawEPNS_8GraphicsE  (Address: 0x2d7360)
+伪c代码:
+void __fastcall Sexy::ButtonWidget::Draw(Sexy::ButtonWidget *this, Sexy::Graphics *a2)
+{
+  int v2; // r1
+  int v3; // r4
+  int v4; // r0
+  unsigned __int8 v5; // r5
+  int v6; // r8
+  Sexy::Image *v7; // r0
+  int v8; // r8
+  int v9; // r10
+  int v10; // r2
+  int v11; // r8
+  int v12; // r10
+  char v13; // r0
+  const Sexy::Color *v14; // r1
+  Sexy::Image *v15; // r1
+  const Sexy::Color *v16; // r1
+  Sexy::Graphics *v17; // r0
+  int v18; // r3
+  int v19; // r2
+  Sexy::ButtonWidget *v20; // r4
+  const Sexy::Color *v21; // r1
+  int v22; // r0
+  int v23; // r3
+  int v24; // r0
+  void (__fastcall *v25)(Sexy::ButtonWidget *, Sexy::Graphics *, _DWORD, char *, int, int); // r12
+  int v26; // [sp+14h] [bp-C4h]
+  _BYTE v29[8]; // [sp+20h] [bp-B8h] BYREF
+  _BYTE v30[8]; // [sp+28h] [bp-B0h] BYREF
+  _BYTE v31[20]; // [sp+30h] [bp-A8h] BYREF
+  Sexy::SysFont *v32; // [sp+44h] [bp-94h]
+
+  if ( !*((_BYTE *)this + 253) )
+  {
+    if ( !*((_DWORD *)this + 41) && std::wstring::length((char *)this + 156) )
+    {
+      std::allocator<char>::allocator(v30, v2);
+      std::string::string(v29, "Arial Unicode MS", v30);
+      v32 = (Sexy::SysFont *)operator new(0x28u);
+      Sexy::SysFont::SysFont(
+        v32,
+        *(Sexy::SexyAppBase **)(*((_DWORD *)this + 3) + 84),
+        (const std::string *)v29,
+        10,
+        0,
+        0,
+        0,
+        0);
+      *((_DWORD *)this + 41) = v32;
+      std::string::~string((std::string *)v29);
+      std::allocator<char>::~allocator(v30);
+    }
+    v3 = *((_BYTE *)this + 80) && *((_BYTE *)this + 81) && *((_BYTE *)this + 78) == 0;
+    v26 = 0;
+    v4 = *((_DWORD *)this + 41);
+    v5 = *((_BYTE *)this + 252);
+    if ( v4 )
+    {
+      if ( *((_DWORD *)this + 40) <= 1u )
+        (*(int (__fastcall **)(int, char *))(*(_DWORD *)v4 + 36))(v4, (char *)this + 156);
+      (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 41) + 12))(*((_DWORD *)this + 41));
+      (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 41) + 12))(*((_DWORD *)this + 41));
+    }
+    v6 = 0;
+    v7 = (Sexy::Image *)*((_DWORD *)this + 43);
+    if ( !v7 )
+    {
+LABEL_20:
+      Sexy::Graphics::SetFont((int)a2, *((Sexy::Font **)this + 41));
+      if ( !*((_DWORD *)this + 42) && !*((_DWORD *)this + 45) )
+      {
+        v13 = *((_BYTE *)this + 254);
+        if ( !v13 )
+        {
+          Sexy::Graphics::SetColor(a2, (const Sexy::Color *)(*((_DWORD *)this + 21) + 80));
+          Sexy::Graphics::FillRect((int)a2, 0, 0, *((_DWORD *)this + 12), *((_DWORD *)this + 13));
+          v13 = *((_BYTE *)this + 254);
+        }
+        if ( v5 != v3 )
+        {
+          if ( !v13 )
+          {
+            Sexy::Graphics::SetColor(a2, (const Sexy::Color *)(*((_DWORD *)this + 21) + 32));
+            Sexy::Graphics::FillRect((int)a2, 0, 0, *((_DWORD *)this + 12) - 1, 1);
+            Sexy::Graphics::FillRect((int)a2, 0, 0, 1, *((_DWORD *)this + 13) - 1);
+            Sexy::Graphics::SetColor(a2, (const Sexy::Color *)(*((_DWORD *)this + 21) + 48));
+            Sexy::Graphics::FillRect((int)a2, 0, *((_DWORD *)this + 13) - 1, *((_DWORD *)this + 12), 1);
+            Sexy::Graphics::FillRect((int)a2, *((_DWORD *)this + 12) - 1, 0, 1, *((_DWORD *)this + 13));
+            Sexy::Graphics::SetColor(a2, (const Sexy::Color *)(*((_DWORD *)this + 21) + 64));
+            Sexy::Graphics::FillRect((int)a2, 1, 1, *((_DWORD *)this + 12) - 3, 1);
+            Sexy::Graphics::FillRect((int)a2, 1, 1, 1, *((_DWORD *)this + 13) - 3);
+          }
+          v14 = (const Sexy::Color *)*((_DWORD *)this + 21);
+          if ( *((_BYTE *)this + 81) )
+            v14 = (const Sexy::Color *)((char *)v14 + 16);
+          Sexy::Graphics::SetColor(a2, v14);
+          v15 = (Sexy::Image *)*((_DWORD *)this + 43);
+          if ( v15 )
+            goto LABEL_65;
+          goto LABEL_36;
+        }
+        if ( !v13 )
+        {
+          Sexy::Graphics::SetColor(a2, (const Sexy::Color *)(*((_DWORD *)this + 21) + 48));
+          Sexy::Graphics::FillRect((int)a2, 0, 0, *((_DWORD *)this + 12) - 1, 1);
+          Sexy::Graphics::FillRect((int)a2, 0, 0, 1, *((_DWORD *)this + 13) - 1);
+          Sexy::Graphics::SetColor(a2, (const Sexy::Color *)(*((_DWORD *)this + 21) + 32));
+          Sexy::Graphics::FillRect((int)a2, 0, *((_DWORD *)this + 13) - 1, *((_DWORD *)this + 12), 1);
+          Sexy::Graphics::FillRect((int)a2, *((_DWORD *)this + 12) - 1, 0, 1, *((_DWORD *)this + 13));
+          Sexy::Graphics::SetColor(a2, (const Sexy::Color *)(*((_DWORD *)this + 21) + 64));
+          Sexy::Graphics::FillRect((int)a2, 1, *((_DWORD *)this + 13) - 2, *((_DWORD *)this + 12) - 2, 1);
+          Sexy::Graphics::FillRect((int)a2, *((_DWORD *)this + 12) - 2, 1, 1, *((_DWORD *)this + 13) - 2);
+        }
+        v16 = (const Sexy::Color *)*((_DWORD *)this + 21);
+        if ( *((_BYTE *)this + 81) )
+          v16 = (const Sexy::Color *)((char *)v16 + 16);
+        Sexy::Graphics::SetColor(a2, v16);
+        v15 = (Sexy::Image *)*((_DWORD *)this + 43);
+        if ( !v15 )
+          goto LABEL_36;
+LABEL_37:
+        v17 = a2;
+        v18 = v6;
+        v19 = v26;
+LABEL_66:
+        Sexy::Graphics::DrawImage(v17, v15, v19, v18);
+        return;
+      }
+      if ( v5 != v3 )
+      {
+        v22 = (*(int (__fastcall **)(Sexy::ButtonWidget *, _DWORD, char *))(*(_DWORD *)this + 352))(
+                this,
+                *((_DWORD *)this + 45),
+                (char *)this + 220);
+        v23 = *(_DWORD *)this;
+        if ( v22 )
+        {
+          (*(void (__fastcall **)(Sexy::ButtonWidget *, Sexy::Graphics *, _DWORD, char *, _DWORD, _DWORD))(v23 + 356))(
+            this,
+            a2,
+            *((_DWORD *)this + 45),
+            (char *)this + 220,
+            0,
+            0);
+        }
+        else
+        {
+          v24 = (*(int (__fastcall **)(Sexy::ButtonWidget *, _DWORD, char *))(v23 + 352))(
+                  this,
+                  *((_DWORD *)this + 44),
+                  (char *)this + 204);
+          v25 = *(void (__fastcall **)(Sexy::ButtonWidget *, Sexy::Graphics *, _DWORD, char *, int, int))(*(_DWORD *)this + 356);
+          if ( v24 )
+            v25(this, a2, *((_DWORD *)this + 44), (char *)this + 204, 1, 1);
+          else
+            v25(this, a2, *((_DWORD *)this + 42), (char *)this + 188, 1, 1);
+        }
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)(*((_DWORD *)this + 21) + 16));
+        v15 = (Sexy::Image *)*((_DWORD *)this + 43);
+        if ( v15 )
+        {
+LABEL_65:
+          v18 = v6 + 1;
+          v17 = a2;
+          v19 = v26 + 1;
+          goto LABEL_66;
+        }
+LABEL_36:
+        Sexy::Graphics::DrawString((int)a2);
+        return;
+      }
+      if ( *((_BYTE *)this + 78)
+        && (*(int (__fastcall **)(Sexy::ButtonWidget *, _DWORD, char *))(*(_DWORD *)this + 352))(
+             this,
+             *((_DWORD *)this + 46),
+             (char *)this + 236) )
+      {
+        (*(void (__fastcall **)(Sexy::ButtonWidget *, Sexy::Graphics *, _DWORD, char *, _DWORD, _DWORD))(*(_DWORD *)this + 356))(
+          this,
+          a2,
+          *((_DWORD *)this + 46),
+          (char *)this + 236,
+          0,
+          0);
+      }
+      else if ( *((double *)this + 33) > 0.0
+             && (*(int (__fastcall **)(Sexy::ButtonWidget *, _DWORD, char *))(*(_DWORD *)this + 352))(
+                  this,
+                  *((_DWORD *)this + 44),
+                  (char *)this + 204) )
+      {
+        if ( (*(int (__fastcall **)(Sexy::ButtonWidget *, _DWORD, char *))(*(_DWORD *)this + 352))(
+               this,
+               *((_DWORD *)this + 42),
+               (char *)this + 188)
+          && *((double *)this + 33) < 1.0 )
+        {
+          (*(void (__fastcall **)(Sexy::ButtonWidget *, Sexy::Graphics *, _DWORD, char *, _DWORD, _DWORD))(*(_DWORD *)this + 356))(
+            this,
+            a2,
+            *((_DWORD *)this + 42),
+            (char *)this + 188,
+            0,
+            0);
+        }
+        Sexy::Graphics::SetColorizeImages((int)a2, 1);
+        Sexy::Color::Color((Sexy::Color *)v31, 255, 255, 255, (int)(*((double *)this + 33) * 255.0));
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v31);
+        (*(void (__fastcall **)(Sexy::ButtonWidget *, Sexy::Graphics *, _DWORD, char *, _DWORD, _DWORD))(*(_DWORD *)this + 356))(
+          this,
+          a2,
+          *((_DWORD *)this + 44),
+          (char *)this + 204,
+          0,
+          0);
+        Sexy::Graphics::SetColorizeImages((int)a2, 0);
+      }
+      else
+      {
+        if ( *((_WORD *)this + 40) )
+        {
+          v20 = this;
+          if ( (*(int (__fastcall **)(Sexy::ButtonWidget *, _DWORD, char *))(*(_DWORD *)this + 352))(
+                 this,
+                 *((_DWORD *)this + 44),
+                 (char *)this + 204) )
+          {
+            (*(void (__fastcall **)(Sexy::ButtonWidget *, Sexy::Graphics *, _DWORD, char *, _DWORD, _DWORD))(*(_DWORD *)this + 356))(
+              this,
+              a2,
+              *((_DWORD *)this + 44),
+              (char *)this + 204,
+              0,
+              0);
+            goto LABEL_54;
+          }
+        }
+        else
+        {
+          v20 = this;
+        }
+        if ( (*(int (__fastcall **)(Sexy::ButtonWidget *, _DWORD, char *))(*(_DWORD *)v20 + 352))(
+               this,
+               *((_DWORD *)this + 42),
+               (char *)this + 188) )
+        {
+          (*(void (__fastcall **)(Sexy::ButtonWidget *, Sexy::Graphics *, _DWORD, char *, _DWORD, _DWORD))(*(_DWORD *)v20 + 356))(
+            this,
+            a2,
+            *((_DWORD *)this + 42),
+            (char *)this + 188,
+            0,
+            0);
+        }
+      }
+LABEL_54:
+      v21 = (const Sexy::Color *)*((_DWORD *)this + 21);
+      if ( *((_BYTE *)this + 81) )
+        v21 = (const Sexy::Color *)((char *)v21 + 16);
+      Sexy::Graphics::SetColor(a2, v21);
+      v15 = (Sexy::Image *)*((_DWORD *)this + 43);
+      if ( !v15 )
+        goto LABEL_36;
+      goto LABEL_37;
+    }
+    v8 = *((_DWORD *)this + 40);
+    if ( v8 == 1 )
+    {
+      v11 = *((_DWORD *)this + 12);
+      v10 = v11 - Sexy::Image::GetWidth(v7);
+    }
+    else
+    {
+      v26 = 0;
+      if ( v8 )
+      {
+LABEL_19:
+        v12 = *((_DWORD *)this + 13);
+        v6 = *((_DWORD *)this + 73) + (v12 - Sexy::Image::GetHeight(*((Sexy::Image **)this + 43))) / 2;
+        goto LABEL_20;
+      }
+      v9 = *((_DWORD *)this + 12);
+      v10 = *((_DWORD *)this + 72) + (v9 - Sexy::Image::GetWidth(v7)) / 2;
+    }
+    v26 = v10;
+    goto LABEL_19;
+  }
+}
+
+
+7273. __ZN4Sexy12ButtonWidget15DrawButtonImageEPNS_8GraphicsEPNS_5ImageERKNS_5TRectIiEEii  (Address: 0x2d7f08)
+伪c代码:
+int __fastcall Sexy::ButtonWidget::DrawButtonImage(
+        int a1,
+        Sexy::Graphics *this,
+        Sexy::Image *a3,
+        _DWORD *a4,
+        int a5,
+        int a6)
+{
+  Sexy::Image *v6; // r4
+
+  if ( !a4[2] )
+    return Sexy::Graphics::DrawImage(this, a3, a5, a6);
+  v6 = *(Sexy::Image **)(a1 + 168);
+  if ( !v6 )
+    v6 = a3;
+  return Sexy::Graphics::DrawImage((int)this, v6, a5, a6, a4);
+}
+
+
+7274. __ZN4Sexy12ButtonWidgetD0Ev  (Address: 0x2d7f70)
+伪c代码:
+void __fastcall Sexy::ButtonWidget::~ButtonWidget(Sexy::ButtonWidget *this)
+{
+  int v1; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_5451A8;
+  v1 = *((_DWORD *)this + 41);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  std::wstring::~wstring((char *)this + 156);
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+
+
+7275. __ZN4Sexy12ButtonWidgetD1Ev  (Address: 0x2d80f8)
+伪c代码:
+void __fastcall Sexy::ButtonWidget::~ButtonWidget(Sexy::ButtonWidget *this)
+{
+  int v1; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_5451A8;
+  v1 = *((_DWORD *)this + 41);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  std::wstring::~wstring((char *)this + 156);
+  Sexy::Widget::~Widget(this);
+}
+
+
+7276. __ZN4Sexy12ButtonWidgetD2Ev  (Address: 0x2d8278)
+伪c代码:
+void __fastcall Sexy::ButtonWidget::~ButtonWidget(Sexy::ButtonWidget *this)
+{
+  int v1; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_5451A8;
+  v1 = *((_DWORD *)this + 41);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  std::wstring::~wstring((char *)this + 156);
+  Sexy::Widget::~Widget(this);
+}
+
+
+7277. __ZN4Sexy12ButtonWidgetC1EiPNS_14ButtonListenerE  (Address: 0x2d83f8)
+伪c代码:
+void __fastcall Sexy::ButtonWidget::ButtonWidget(Sexy::ButtonWidget *this, int a2, Sexy::ButtonListener *a3)
+{
+  Sexy::ButtonWidget::ButtonWidget(this, a2, a3);
+}
+

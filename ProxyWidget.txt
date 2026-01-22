@@ -1,0 +1,48 @@
+
+10439. __ZN4Sexy11ProxyWidget4DrawEPNS_8GraphicsE  (Address: 0x417f0c)
+伪c代码:
+int __fastcall Sexy::ProxyWidget::Draw(int this, Sexy::Graphics *a2)
+{
+  int (__fastcall ***v2)(_DWORD, Sexy::Graphics *, int); // r3
+
+  v2 = *(int (__fastcall ****)(_DWORD, Sexy::Graphics *, int))(this + 152);
+  if ( v2 )
+    return (**v2)(*(_DWORD *)(this + 152), a2, this);
+  return this;
+}
+
+
+10440. __ZN4Sexy11ProxyWidgetC1EPNS_19ProxyWidgetListenerE  (Address: 0x417f38)
+伪c代码:
+void (__fastcall **__fastcall Sexy::ProxyWidget::ProxyWidget(
+        Sexy::Widget *a1,
+        int a2))(Sexy::ProxyWidget *__hidden this)
+{
+  void (__fastcall **result)(Sexy::ProxyWidget *__hidden); // r0
+
+  Sexy::Widget::Widget(a1);
+  result = off_546F68;
+  *(_DWORD *)a1 = off_546F68;
+  *((_DWORD *)a1 + 38) = a2;
+  return result;
+}
+
+
+10441. __ZN4Sexy11ProxyWidgetD0Ev  (Address: 0x417f68)
+伪c代码:
+void __fastcall Sexy::ProxyWidget::~ProxyWidget(Sexy::ProxyWidget *this)
+{
+  *(_DWORD *)this = off_546F68;
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+
+
+10442. __ZN4Sexy11ProxyWidgetD1Ev  (Address: 0x417f98)
+伪c代码:
+void __fastcall Sexy::ProxyWidget::~ProxyWidget(Sexy::ProxyWidget *this)
+{
+  *(_DWORD *)this = off_546F68;
+  Sexy::Widget::~Widget(this);
+}
+

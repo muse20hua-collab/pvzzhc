@@ -1,0 +1,10 @@
+3039. __GLOBAL__I_Precompile.cpp  (Address: 0x1493d0)
+伪c代码:
+int `global constructor keyed to'_Precompile.cpp()
+{
+  std::ios_base::Init::Init((std::ios_base::Init *)&std::__ioinit);
+  return __cxa_atexit((void (__fastcall *)(void *))__tcf_0_48, 0, (void *)&_mh_execute_header);
+}
+
+------------------------------
+

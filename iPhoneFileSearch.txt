@@ -1,0 +1,38 @@
+
+8731. __ZN4Sexy16iPhoneFileSearchD0Ev  (Address: 0x35ab44)
+伪c代码:
+void __fastcall Sexy::iPhoneFileSearch::~iPhoneFileSearch(Sexy::iPhoneFileSearch *this)
+{
+  *(_DWORD *)this = off_5356A8;
+  std::string::~string((Sexy::iPhoneFileSearch *)((char *)this + 16));
+  std::string::~string((Sexy::iPhoneFileSearch *)((char *)this + 12));
+  operator delete(this);
+}
+
+
+8732. __ZN4Sexy16iPhoneFileSearchD1Ev  (Address: 0x35ac78)
+伪c代码:
+void __fastcall Sexy::iPhoneFileSearch::~iPhoneFileSearch(Sexy::iPhoneFileSearch *this)
+{
+  *(_DWORD *)this = off_5356A8;
+  std::string::~string((Sexy::iPhoneFileSearch *)((char *)this + 16));
+  std::string::~string((Sexy::iPhoneFileSearch *)((char *)this + 12));
+}
+
+
+8733. __ZN4Sexy16iPhoneFileSearchC2ESsSsP3DIR  (Address: 0x35ada4)
+伪c代码:
+void __fastcall Sexy::iPhoneFileSearch::iPhoneFileSearch(_DWORD *a1, int a2, int a3, int a4)
+{
+  std::string *v8; // [sp+18h] [bp-98h]
+
+  a1[1] = 0;
+  *a1 = off_5356A8;
+  v8 = (std::string *)(a1 + 3);
+  std::string::string((std::string *)(a1 + 3));
+  std::string::string((std::string *)(a1 + 4));
+  std::string::operator=(a1 + 4, a2);
+  std::string::operator=(v8, a3);
+  a1[2] = a4;
+}
+

@@ -1,0 +1,294 @@
+
+10992. __ZN18iPhoneOSDecodeTask7GetTypeEv  (Address: 0x44b598)
+伪c代码:
+int __fastcall iPhoneOSDecodeTask::GetType(iPhoneOSDecodeTask *this)
+{
+  return *((_DWORD *)this + 4);
+}
+
+
+10993. __ZN18iPhoneOSDecodeTask11IsExecutingEv  (Address: 0x44b5a0)
+伪c代码:
+int __fastcall iPhoneOSDecodeTask::IsExecuting(iPhoneOSDecodeTask *this)
+{
+  return *((unsigned __int8 *)this + 20);
+}
+
+
+10994. __ZN18iPhoneOSDecodeTask6IsDoneEv  (Address: 0x44b5a8)
+伪c代码:
+int __fastcall iPhoneOSDecodeTask::IsDone(iPhoneOSDecodeTask *this)
+{
+  return *((unsigned __int8 *)this + 21);
+}
+
+
+10995. __ZN18iPhoneOSDecodeTask8HasErrorEv  (Address: 0x44b5b0)
+伪c代码:
+int __fastcall iPhoneOSDecodeTask::HasError(iPhoneOSDecodeTask *this)
+{
+  return 0;
+}
+
+
+10996. __ZN18iPhoneOSDecodeTask10CanExecuteEv  (Address: 0x44b5b8)
+伪c代码:
+int __fastcall iPhoneOSDecodeTask::CanExecute(iPhoneOSDecodeTask *this)
+{
+  return 1;
+}
+
+
+10997. __ZN18iPhoneOSDecodeTask6UpdateEv  (Address: 0x44b5c0)
+伪c代码:
+void __fastcall iPhoneOSDecodeTask::Update(iPhoneOSDecodeTask *this)
+{
+  ;
+}
+
+
+10998. __ZN18iPhoneOSDecodeTask6FinishEv  (Address: 0x44b5c4)
+伪c代码:
+int __fastcall iPhoneOSDecodeTask::Finish(iPhoneOSDecodeTask *this)
+{
+  int v1; // r0
+
+  v1 = *((_DWORD *)this + 6);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 20))(v1);
+  return 1;
+}
+
+
+10999. __ZN18iPhoneOSDecodeTask7ExecuteEv  (Address: 0x44b5ec)
+伪c代码:
+int __fastcall iPhoneOSDecodeTask::Execute(iPhoneOSDecodeTask *this)
+{
+  int v2; // r0
+  int v3; // r1
+  int v4; // r4
+  int v5; // r1
+  int v6; // r5
+  int v7; // r4
+  int v8; // r4
+  int v9; // r0
+  int v10; // r0
+  unsigned int v11; // r4
+  unsigned int v12; // r8
+  int v13; // r0
+  unsigned int v14; // r4
+  unsigned int v15; // r8
+  int v16; // r11
+  char *pixels; // r6
+  GLint v18; // r2
+  bool v19; // cf
+  __int64 v20; // r0
+  unsigned int v21; // r4
+  unsigned int v22; // r0
+  int v23; // r5
+  unsigned int v24; // r8
+  unsigned int v25; // r0
+  GLint v26; // r10
+  unsigned int v27; // r4
+  int v28; // r0
+  GLuint v29; // r4
+  unsigned int height; // r4
+  unsigned int *v31; // r0
+  int v32; // r0
+  _DWORD *v34; // [sp+14h] [bp-3Ch]
+  int v35; // [sp+18h] [bp-38h]
+  unsigned int xoffset; // [sp+1Ch] [bp-34h]
+  char *v37; // [sp+20h] [bp-30h]
+  unsigned int v38; // [sp+24h] [bp-2Ch]
+  GLuint texturea; // [sp+28h] [bp-28h]
+  GLuint texture; // [sp+28h] [bp-28h]
+  GLenum format; // [sp+30h] [bp-20h]
+  GLenum type; // [sp+34h] [bp-1Ch]
+
+  *((_BYTE *)this + 21) = 1;
+  v2 = (*(int (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 3) + 60))(
+         *((_DWORD *)this + 3),
+         *((_DWORD *)this + 8));
+  v38 = v2;
+  v3 = *((_DWORD *)this + 8);
+  type = 32819;
+  v4 = 0;
+  format = 6408;
+  v5 = *(_DWORD *)(v3 + 12);
+  if ( v5 > 20 )
+  {
+    if ( v5 == 21 )
+    {
+      v6 = 2048;
+      v7 = 32819;
+    }
+    else
+    {
+      if ( v5 == 22 )
+      {
+        v6 = 2048;
+        type = 33635;
+        v8 = 6407;
+        goto LABEL_13;
+      }
+      v6 = v2;
+      if ( v5 != 23 )
+        goto LABEL_16;
+      v6 = 2048;
+      v7 = 32820;
+    }
+    type = v7;
+    v8 = 6408;
+LABEL_13:
+    format = v8;
+    v4 = 1;
+    goto LABEL_16;
+  }
+  if ( v5 )
+  {
+    if ( v5 == 2 )
+    {
+      type = 33635;
+      v4 = 0;
+      format = 6407;
+      v6 = v2;
+    }
+    else
+    {
+      v6 = v2;
+      if ( v5 == 3 )
+      {
+        type = 32820;
+        v4 = 0;
+        format = 6408;
+      }
+    }
+  }
+  else
+  {
+    type = 5121;
+    v4 = 0;
+    v6 = v2;
+    format = 32993;
+  }
+LABEL_16:
+  texturea = *((_DWORD *)this + 9);
+  v9 = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(*((_DWORD *)this + 3) + 296) + 88))(*(_DWORD *)(*((_DWORD *)this + 3) + 296));
+  (*(void (__fastcall **)(int, int))(*(_DWORD *)v9 + 92))(v9, 16);
+  v10 = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(*((_DWORD *)this + 3) + 296) + 88))(*(_DWORD *)(*((_DWORD *)this + 3) + 296));
+  (*(void (__fastcall **)(int, _DWORD, _DWORD))(*(_DWORD *)v10 + 260))(v10, 0, 0);
+  glPixelStorei(0xCF5u, 1);
+  glBindTexture(0xDE1u, texturea);
+  if ( v4 == 1 )
+  {
+    v11 = *((_DWORD *)this + 10);
+    v12 = *((_DWORD *)this + 12);
+    v13 = v11 / v12;
+    if ( *((_DWORD *)this + 11) )
+    {
+      v14 = v11 % v12;
+      v15 = 0;
+      v16 = v13;
+      pixels = (char *)*((_DWORD *)this + 14);
+      do
+      {
+        v18 = 32 * v14++;
+        ++v15;
+        glTexSubImage2D(0xDE1u, 0, v18, 32 * v16, 32, 32, format, type, pixels);
+        pixels += v6;
+        v20 = *(_QWORD *)((char *)this + 44);
+        v19 = v14 >= HIDWORD(v20);
+        HIDWORD(v20) = 0;
+        if ( v19 )
+        {
+          HIDWORD(v20) = 1;
+          v14 = 0;
+        }
+        v16 += HIDWORD(v20);
+      }
+      while ( (unsigned int)v20 > v15 );
+    }
+  }
+  else
+  {
+    v34 = (_DWORD *)*((_DWORD *)this + 8);
+    v21 = *((_DWORD *)this + 10);
+    v37 = (char *)*((_DWORD *)this + 14);
+    v35 = v34[2];
+    v22 = v35 / v6;
+    v23 = *((_DWORD *)this + 11) * v6;
+    v24 = v22;
+    v25 = v21 / v22;
+    texture = v25;
+    v26 = v21 - v25 * v24;
+    if ( v21 == v25 * v24 )
+    {
+      xoffset = v21 - v25 * v24;
+    }
+    else if ( v25 < v34[1] )
+    {
+      v27 = v35 - v26 * v38;
+      if ( v23 < (int)v27 )
+        v27 = v23;
+      v23 -= v27;
+      xoffset = 0;
+      glTexSubImage2D(0xDE1u, 0, v26, v25, v27 / v38, 1, format, type, v37);
+      v37 += v27;
+      v34 = (_DWORD *)*((_DWORD *)this + 8);
+      v28 = 0;
+      if ( v27 / v38 + v26 < *v34 )
+        xoffset = v27 / v38 + v26;
+      else
+        v28 = 1;
+      texture += v28;
+    }
+    else
+    {
+      xoffset = v21 - v25 * v24;
+    }
+    if ( v23 >= 1 )
+    {
+      v29 = v34[1];
+      if ( texture < v29 )
+      {
+        height = v29 - texture;
+        if ( v23 / v35 < height )
+          height = v23 / v35;
+        v23 -= height * v35;
+        glTexSubImage2D(0xDE1u, 0, xoffset, texture, v35 / (int)v38, height, format, type, v37);
+        texture += height;
+        v37 += height * v35;
+      }
+      if ( v23 >= 1 )
+      {
+        v31 = (unsigned int *)*((_DWORD *)this + 8);
+        if ( texture < v31[1] && xoffset < *v31 )
+        {
+          v32 = v35 - xoffset * v38;
+          if ( v23 < v32 )
+            v32 = v23;
+          glTexSubImage2D(0xDE1u, 0, xoffset, texture, v32 / v38, 1, format, type, v37);
+        }
+      }
+    }
+  }
+  return 1;
+}
+
+
+11000. __ZN18iPhoneOSDecodeTaskD1Ev  (Address: 0x44ba54)
+伪c代码:
+void __fastcall iPhoneOSDecodeTask::~iPhoneOSDecodeTask(iPhoneOSDecodeTask *this)
+{
+  *(_DWORD *)this = off_53D038;
+}
+
+
+11001. __ZN18iPhoneOSDecodeTaskD0Ev  (Address: 0x44ba6c)
+伪c代码:
+void __fastcall iPhoneOSDecodeTask::~iPhoneOSDecodeTask(iPhoneOSDecodeTask *this)
+{
+  *(_DWORD *)this = off_53D038;
+  Sexy::SimpleMemPool::ReturnMemory((Sexy::SimpleMemPool *)&iPhoneOSDecodeTask::msPool, (unsigned __int8 *)this);
+}
+

@@ -1,0 +1,25 @@
+9547. -[customUITextField clearButtonRectForBounds:]  (Address: 0x396a24)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+CGRect *__cdecl -[customUITextField clearButtonRectForBounds:](
+        CGRect *__return_ptr retstr,
+        customUITextField *self,
+        SEL a3,
+        CGRect a4)
+{
+  _DWORD v5[4]; // [sp+10h] [bp-10h] BYREF
+
+  v5[0] = self;
+  v5[1] = &OBJC_CLASS___customUITextField;
+  return (CGRect *)objc_msgSendSuper2_stret(
+                     retstr,
+                     (const char *)v5,
+                     "clearButtonRectForBounds:",
+                     a4.origin.x,
+                     a4.origin.y,
+                     a4.size.width,
+                     a4.size.height);
+}
+
+------------------------------
+

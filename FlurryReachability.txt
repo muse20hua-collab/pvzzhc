@@ -1,0 +1,413 @@
+4649. +[FlurryReachability accessInstanceVariablesDirectly]  (Address: 0x233af4)
+伪c代码:
+char __cdecl +[FlurryReachability accessInstanceVariablesDirectly](id a1, SEL a2)
+{
+  return 0;
+}
+
+------------------------------
+
+4650. -[FlurryReachability dealloc]  (Address: 0x233af8)
+伪c代码:
+void __cdecl -[FlurryReachability dealloc](FlurryReachability *self, SEL a2)
+{
+  __SCNetworkReachability *flurryReachabilityRef; // r0
+  objc_super v4; // [sp+0h] [bp-10h] BYREF
+
+  -[FlurryReachability flurryStopNotifier](self, "flurryStopNotifier");
+  flurryReachabilityRef = self->_flurryReachabilityRef;
+  if ( flurryReachabilityRef )
+  {
+    CFRelease(flurryReachabilityRef);
+    self->_flurryReachabilityRef = 0;
+  }
+  -[FlurryReachability setKey:](self, "setKey:", 0);
+  v4.receiver = self;
+  v4.super_class = (Class)&OBJC_CLASS___FlurryReachability;
+  -[FlurryReachability dealloc](&v4, "dealloc");
+}
+
+------------------------------
+
+4651. -[FlurryReachability initWithFlurryReachabilityRef:]  (Address: 0x233b64)
+伪c代码:
+FlurryReachability *__cdecl -[FlurryReachability initWithFlurryReachabilityRef:](
+        FlurryReachability *self,
+        SEL a2,
+        __SCNetworkReachability *a3)
+{
+  FlurryReachability *result; // r0
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___FlurryReachability;
+  result = MEMORY[0x6217EC](&v5, "init");
+  if ( result )
+    result->_flurryReachabilityRef = a3;
+  return result;
+}
+
+------------------------------
+
+4652. -[FlurryReachability flurryStartNotifier]  (Address: 0x233ba4)
+伪c代码:
+char __cdecl -[FlurryReachability flurryStartNotifier](FlurryReachability *self, SEL a2)
+{
+  __SCNetworkReachability *flurryReachabilityRef; // r4
+  __CFRunLoop *Current; // r0
+  SCNetworkReachabilityContext v6; // [sp+0h] [bp-20h] BYREF
+
+  v6.version = 0;
+  v6.info = self;
+  memset(&v6.retain, 0, 12);
+  if ( !SCNetworkReachabilitySetCallback(
+          self->_flurryReachabilityRef,
+          (SCNetworkReachabilityCallBack)FlurryReachabilityCallback,
+          &v6) )
+    return 0;
+  flurryReachabilityRef = self->_flurryReachabilityRef;
+  Current = CFRunLoopGetCurrent();
+  return SCNetworkReachabilityScheduleWithRunLoop(flurryReachabilityRef, Current, kCFRunLoopDefaultMode) != 0;
+}
+
+------------------------------
+
+4654. -[FlurryReachability flurryStopNotifier]  (Address: 0x233ca8)
+伪c代码:
+void __cdecl -[FlurryReachability flurryStopNotifier](FlurryReachability *self, SEL a2)
+{
+  __SCNetworkReachability *flurryReachabilityRef; // r4
+  __CFRunLoop *Current; // r0
+
+  flurryReachabilityRef = self->_flurryReachabilityRef;
+  if ( flurryReachabilityRef )
+  {
+    Current = CFRunLoopGetCurrent();
+    SCNetworkReachabilityUnscheduleFromRunLoop(flurryReachabilityRef, Current, kCFRunLoopDefaultMode);
+  }
+}
+
+------------------------------
+
+4655. -[FlurryReachability isFlurryReachabilityEqual:]  (Address: 0x233cdc)
+伪c代码:
+char __cdecl -[FlurryReachability isFlurryReachabilityEqual:](FlurryReachability *self, SEL a2, id a3)
+{
+  id v4; // r4
+  NSString *v5; // r0
+
+  v4 = objc_msgSend(a3, "key");
+  v5 = -[FlurryReachability key](self, "key");
+  return (unsigned __int8)objc_msgSend(v4, "isEqualToString:", v5);
+}
+
+------------------------------
+
+4656. +[FlurryReachability flurryReachabilityWithHostName:]  (Address: 0x233d18)
+伪c代码:
+id __cdecl +[FlurryReachability flurryReachabilityWithHostName:](id a1, SEL a2, id a3)
+{
+  const char *v5; // r0
+  id v6; // r6
+  SCNetworkReachabilityRef v7; // r4
+  id v8; // r0
+  id v9; // r0
+
+  v5 = (const char *)objc_msgSend(a3, "UTF8String");
+  v6 = 0;
+  v7 = SCNetworkReachabilityCreateWithName(0, v5);
+  if ( v7 )
+  {
+    v8 = objc_msgSend(a1, "alloc");
+    v9 = objc_msgSend(v8, "initWithFlurryReachabilityRef:", v7);
+    v6 = objc_msgSend(v9, "autorelease");
+    objc_msgSend(v6, "setKey:", a3);
+  }
+  return v6;
+}
+
+------------------------------
+
+4657. +[FlurryReachability flurryMakeAddressKey:]  (Address: 0x233d98)
+伪c代码:
+id __cdecl +[FlurryReachability flurryMakeAddressKey:](id a1, SEL a2, unsigned int a3)
+{
+  unsigned int v3; // r9
+
+  v3 = bswap32(a3);
+  return MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("%d.%d.%d.%d"),
+           HIBYTE(v3),
+           BYTE2(v3),
+           BYTE1(v3),
+           (unsigned __int8)v3);
+}
+
+------------------------------
+
+4658. +[FlurryReachability flurryReachabilityWithAddress:]  (Address: 0x233de4)
+伪c代码:
+id __cdecl +[FlurryReachability flurryReachabilityWithAddress:](id a1, SEL a2, const sockaddr_in *a3)
+{
+  SCNetworkReachabilityRef v5; // r4
+  id v6; // r6
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+
+  v5 = SCNetworkReachabilityCreateWithAddress(kCFAllocatorDefault, (const sockaddr *)a3);
+  v6 = 0;
+  if ( v5 )
+  {
+    v7 = objc_msgSend(a1, "alloc");
+    v8 = objc_msgSend(v7, "initWithFlurryReachabilityRef:", v5);
+    v6 = objc_msgSend(v8, "autorelease");
+    v9 = objc_msgSend(a1, "flurryMakeAddressKey:", a3->sin_addr.s_addr);
+    objc_msgSend(v6, "setKey:", v9);
+  }
+  return v6;
+}
+
+------------------------------
+
+4659. +[FlurryReachability flurryReachabilityForInternetConnection]  (Address: 0x233e70)
+伪c代码:
+id __cdecl +[FlurryReachability flurryReachabilityForInternetConnection](id a1, SEL a2)
+{
+  id v2; // r4
+  _QWORD v4[2]; // [sp+0h] [bp-14h] BYREF
+
+  v4[0] = 528;
+  v4[1] = 0;
+  v2 = objc_msgSend(a1, "flurryReachabilityWithAddress:", v4);
+  objc_msgSend(v2, "setKey:", CFSTR("InternetConnection"));
+  return v2;
+}
+
+------------------------------
+
+4660. +[FlurryReachability flurryReachabilityForLocalWiFi]  (Address: 0x233ec0)
+伪c代码:
+id __cdecl +[FlurryReachability flurryReachabilityForLocalWiFi](id a1, SEL a2)
+{
+  id v2; // r4
+  char v4; // [sp+0h] [bp-14h]
+  char v5; // [sp+1h] [bp-13h]
+  __int16 v6; // [sp+2h] [bp-12h]
+  int v7; // [sp+4h] [bp-10h]
+  __int64 v8; // [sp+8h] [bp-Ch]
+
+  v6 = 0;
+  v8 = 0;
+  v4 = 16;
+  v5 = 2;
+  v7 = 65193;
+  v2 = objc_msgSend(a1, "flurryReachabilityWithAddress:");
+  objc_msgSend(v2, "setKey:", CFSTR("LocalWiFiConnection"));
+  return v2;
+}
+
+------------------------------
+
+4661. -[FlurryReachability flurryNetworkStatusForFlags:]  (Address: 0x233f18)
+伪c代码:
+int __cdecl -[FlurryReachability flurryNetworkStatusForFlags:](FlurryReachability *self, SEL a2, unsigned int a3)
+{
+  int result; // r0
+
+  result = 0;
+  if ( (a3 & 2) != 0 )
+  {
+    if ( -[FlurryReachability key](self, "key") == (NSString *)CFSTR("LocalWiFiConnection") )
+    {
+      return (a3 >> 17) & 1;
+    }
+    else
+    {
+      result = 2;
+      if ( (a3 & 0x40000) == 0 )
+      {
+        result = 0;
+        if ( (a3 & 0xFFFCFFFD) != 5 )
+        {
+          result = 1;
+          if ( (a3 & 1) == 0 && (a3 & 0xFFFCFFFD) != 0 )
+            return (a3 >> 2) & 1;
+        }
+      }
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+4662. -[FlurryReachability flurryCurrentReachabilityStatus]  (Address: 0x233f7c)
+伪c代码:
+int __cdecl -[FlurryReachability flurryCurrentReachabilityStatus](FlurryReachability *self, SEL a2)
+{
+  int v3; // r5
+  SCNetworkReachabilityFlags v5[3]; // [sp+0h] [bp-Ch] BYREF
+
+  v3 = 0;
+  v5[0] = 0;
+  if ( SCNetworkReachabilityGetFlags(self->_flurryReachabilityRef, v5) )
+    return -[FlurryReachability flurryNetworkStatusForFlags:](self, "flurryNetworkStatusForFlags:", v5[0]);
+  return v3;
+}
+
+------------------------------
+
+4663. -[FlurryReachability isFlurryReachable]  (Address: 0x233fbc)
+伪c代码:
+char __cdecl -[FlurryReachability isFlurryReachable](FlurryReachability *self, SEL a2)
+{
+  char v3; // r4
+  SCNetworkReachabilityFlags v5[3]; // [sp+0h] [bp-Ch] BYREF
+
+  v3 = 0;
+  v5[0] = 0;
+  if ( SCNetworkReachabilityGetFlags(self->_flurryReachabilityRef, v5) )
+    return -[FlurryReachability flurryNetworkStatusForFlags:](self, "flurryNetworkStatusForFlags:", v5[0]) != 0;
+  return v3;
+}
+
+------------------------------
+
+4664. -[FlurryReachability isFlurryConnectionRequired]  (Address: 0x234004)
+伪c代码:
+char __cdecl -[FlurryReachability isFlurryConnectionRequired](FlurryReachability *self, SEL a2)
+{
+  int Flags; // r1
+  char result; // r0
+  SCNetworkReachabilityFlags v4; // [sp+0h] [bp-Ch] BYREF
+
+  Flags = SCNetworkReachabilityGetFlags(self->_flurryReachabilityRef, &v4);
+  result = 0;
+  if ( Flags )
+    return v4 & 4;
+  return result;
+}
+
+------------------------------
+
+4665. -[FlurryReachability isFlurryConnectionOnDemand]  (Address: 0x234030)
+伪c代码:
+char __cdecl -[FlurryReachability isFlurryConnectionOnDemand](FlurryReachability *self, SEL a2)
+{
+  int Flags; // r1
+  char result; // r0
+  SCNetworkReachabilityFlags v4; // [sp+0h] [bp-Ch] BYREF
+
+  Flags = SCNetworkReachabilityGetFlags(self->_flurryReachabilityRef, &v4);
+  result = 0;
+  if ( Flags )
+  {
+    result = 0;
+    if ( (v4 & 4) != 0 )
+    {
+      result = v4 & 0x28;
+      if ( (v4 & 0x28) != 0 )
+        return 1;
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+4666. -[FlurryReachability isFlurryUserInterventionRequired]  (Address: 0x234068)
+伪c代码:
+char __cdecl -[FlurryReachability isFlurryUserInterventionRequired](FlurryReachability *self, SEL a2)
+{
+  int Flags; // r1
+  int v3; // r0
+  SCNetworkReachabilityFlags v5; // [sp+0h] [bp-Ch] BYREF
+
+  Flags = SCNetworkReachabilityGetFlags(self->_flurryReachabilityRef, &v5);
+  LOBYTE(v3) = 0;
+  if ( Flags )
+  {
+    LOBYTE(v3) = 0;
+    if ( (v5 & 4) != 0 )
+      return (v5 >> 4) & 1;
+  }
+  return v3;
+}
+
+------------------------------
+
+4667. -[FlurryReachability isFlurryReachableViaWWAN]  (Address: 0x23409c)
+伪c代码:
+char __cdecl -[FlurryReachability isFlurryReachableViaWWAN](FlurryReachability *self, SEL a2)
+{
+  char v3; // r4
+  SCNetworkReachabilityFlags v5[3]; // [sp+0h] [bp-Ch] BYREF
+
+  v3 = 0;
+  v5[0] = 0;
+  if ( SCNetworkReachabilityGetFlags(self->_flurryReachabilityRef, v5) )
+    return -[FlurryReachability flurryNetworkStatusForFlags:](self, "flurryNetworkStatusForFlags:", v5[0]) == 2;
+  return v3;
+}
+
+------------------------------
+
+4668. -[FlurryReachability isFlurryReachableViaWiFi]  (Address: 0x2340e0)
+伪c代码:
+char __cdecl -[FlurryReachability isFlurryReachableViaWiFi](FlurryReachability *self, SEL a2)
+{
+  id v3; // r4
+  SCNetworkReachabilityFlags v5[3]; // [sp+0h] [bp-Ch] BYREF
+
+  LOBYTE(v3) = 0;
+  v5[0] = 0;
+  if ( SCNetworkReachabilityGetFlags(self->_flurryReachabilityRef, v5) )
+  {
+    v3 = -[FlurryReachability flurryNetworkStatusForFlags:](self, "flurryNetworkStatusForFlags:", v5[0]);
+    if ( v3 != (id)1 )
+      LOBYTE(v3) = 0;
+  }
+  return (char)v3;
+}
+
+------------------------------
+
+4669. -[FlurryReachability flurryReachabilityFlags]  (Address: 0x234128)
+伪c代码:
+unsigned int __cdecl -[FlurryReachability flurryReachabilityFlags](FlurryReachability *self, SEL a2)
+{
+  int Flags; // r1
+  unsigned int result; // r0
+  SCNetworkReachabilityFlags v4; // [sp+0h] [bp-Ch] BYREF
+
+  v4 = 0;
+  Flags = SCNetworkReachabilityGetFlags(self->_flurryReachabilityRef, &v4);
+  result = v4;
+  if ( !Flags )
+    return 0;
+  return result;
+}
+
+------------------------------
+
+4670. -[FlurryReachability key]  (Address: 0x234154)
+伪c代码:
+NSString *__cdecl -[FlurryReachability key](FlurryReachability *self, SEL a2)
+{
+  return (NSString *)objc_getProperty(self, a2, 4, 1);
+}
+
+------------------------------
+
+4671. -[FlurryReachability setKey:]  (Address: 0x23416c)
+伪c代码:
+void __cdecl -[FlurryReachability setKey:](FlurryReachability *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 1, 1);
+}
+
+------------------------------
+

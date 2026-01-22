@@ -1,0 +1,97 @@
+
+8380. __ZN4Sexy11NullGamepadD1Ev  (Address: 0x343e78)
+伪c代码:
+void __fastcall Sexy::NullGamepad::~NullGamepad(Sexy::NullGamepad *this)
+{
+  *(_DWORD *)this = off_5354B8;
+}
+
+
+8381. __ZN4Sexy11NullGamepadD0Ev  (Address: 0x343e90)
+伪c代码:
+void __fastcall Sexy::NullGamepad::~NullGamepad(Sexy::NullGamepad *this)
+{
+  *(_DWORD *)this = off_5354B8;
+  operator delete(this);
+}
+
+
+8382. __ZN4Sexy11NullGamepad11IsConnectedEv  (Address: 0x343eb4)
+伪c代码:
+int __fastcall Sexy::NullGamepad::IsConnected(Sexy::NullGamepad *this)
+{
+  return 0;
+}
+
+
+8383. __ZN4Sexy11NullGamepad15GetGamepadIndexEv  (Address: 0x343ebc)
+伪c代码:
+int __fastcall Sexy::NullGamepad::GetGamepadIndex(Sexy::NullGamepad *this)
+{
+  return *((_DWORD *)this + 1);
+}
+
+
+8384. __ZN4Sexy11NullGamepad12IsButtonDownENS_13GamepadButtonE  (Address: 0x343ec4)
+伪c代码:
+int Sexy::NullGamepad::IsButtonDown()
+{
+  return 0;
+}
+
+
+8385. __ZN4Sexy11NullGamepad17GetButtonPressureENS_13GamepadButtonE  (Address: 0x343ecc)
+伪c代码:
+int Sexy::NullGamepad::GetButtonPressure()
+{
+  return 0;
+}
+
+
+8386. __ZN4Sexy11NullGamepad16GetAxisXPositionEv  (Address: 0x343ed4)
+伪c代码:
+int __fastcall Sexy::NullGamepad::GetAxisXPosition(Sexy::NullGamepad *this)
+{
+  return 0;
+}
+
+
+8387. __ZN4Sexy11NullGamepad16GetAxisYPositionEv  (Address: 0x343edc)
+伪c代码:
+int __fastcall Sexy::NullGamepad::GetAxisYPosition(Sexy::NullGamepad *this)
+{
+  return 0;
+}
+
+
+8388. __ZN4Sexy11NullGamepad21GetRightAxisXPositionEv  (Address: 0x343ee4)
+伪c代码:
+int __fastcall Sexy::NullGamepad::GetRightAxisXPosition(Sexy::NullGamepad *this)
+{
+  return 0;
+}
+
+
+8389. __ZN4Sexy11NullGamepad21GetRightAxisYPositionEv  (Address: 0x343eec)
+伪c代码:
+int __fastcall Sexy::NullGamepad::GetRightAxisYPosition(Sexy::NullGamepad *this)
+{
+  return 0;
+}
+
+
+8390. __ZN4Sexy11NullGamepad6UpdateEv  (Address: 0x343ef4)
+伪c代码:
+void __fastcall Sexy::NullGamepad::Update(Sexy::NullGamepad *this)
+{
+  ;
+}
+
+
+8391. __ZN4Sexy11NullGamepad15AddRumbleEffectEfff  (Address: 0x343ef8)
+伪c代码:
+void __fastcall Sexy::NullGamepad::AddRumbleEffect(Sexy::NullGamepad *this, float a2, float a3, float a4)
+{
+  ;
+}
+

@@ -1,0 +1,321 @@
+5032. -[GADTiming elapsedMilliseconds]  (Address: 0x242128)
+伪c代码:
+unsigned int __cdecl -[GADTiming elapsedMilliseconds](GADTiming *self, SEL a2)
+{
+  double *p_startSeconds; // r1
+  double *p_endSeconds; // r0
+  double startSeconds; // d17
+  double v6; // d16
+  int v7; // r1
+
+  p_startSeconds = &self->startSeconds_;
+  p_endSeconds = &self->endSeconds_;
+  startSeconds = *p_startSeconds;
+  v6 = *p_endSeconds;
+  if ( *p_endSeconds < *p_startSeconds )
+  {
+    LODWORD(v6) = +[GADTiming counter](&OBJC_CLASS___GADTiming, "counter");
+    HIDWORD(v6) = v7;
+    startSeconds = self->startSeconds_;
+  }
+  return (unsigned int)((v6 - startSeconds) * 1000.0);
+}
+
+------------------------------
+
+5033. -[GADTiming elapsedMillisecondsString]  (Address: 0x2421a4)
+伪c代码:
+NSString *__cdecl -[GADTiming elapsedMillisecondsString](GADTiming *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADTiming elapsedMilliseconds](self, "elapsedMilliseconds");
+  return MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v2);
+}
+
+------------------------------
+
+5034. -[GADTiming keysAndValues]  (Address: 0x2421e4)
+伪c代码:
+NSDictionary *__cdecl -[GADTiming keysAndValues](GADTiming *self, SEL a2)
+{
+  return MEMORY[0x621A78](&OBJC_CLASS___NSDictionary, "dictionaryWithDictionary:", self->userData_);
+}
+
+------------------------------
+
+5035. -[GADTiming isActive]  (Address: 0x242218)
+伪c代码:
+char __cdecl -[GADTiming isActive](GADTiming *self, SEL a2)
+{
+  double *p_startSeconds; // r2
+  char result; // r0
+
+  p_startSeconds = &self->startSeconds_;
+  result = 0;
+  if ( *p_startSeconds > 0.0 )
+    return self->endSeconds_ == 0.0;
+  return result;
+}
+
+------------------------------
+
+5036. +[GADTiming counter]  (Address: 0x24225c)
+伪c代码:
+double __cdecl +[GADTiming counter](id a1, SEL a2)
+{
+  mach_timebase_info v3; // [sp+0h] [bp-14h] BYREF
+
+  if ( +[GADTiming counter].timeScale < 0.0 )
+  {
+    mach_timebase_info(&v3);
+    +[GADTiming counter].timeScale = (double)v3.numer / ((double)v3.denom * 1000000000.0);
+  }
+  return +[GADTiming counter].timeScale * (double)(__int64)mach_absolute_time();
+}
+
+------------------------------
+
+5037. -[GADTiming initWithCategory:]  (Address: 0x2422c8)
+伪c代码:
+GADTiming *__cdecl -[GADTiming initWithCategory:](GADTiming *self, SEL a2, id a3)
+{
+  GADTiming *v4; // r4
+  GADTiming *v5; // r0
+  objc_super v7; // [sp+0h] [bp-10h] BYREF
+
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___GADTiming;
+  v4 = MEMORY[0x621A7C](&v7, "init");
+  if ( v4 )
+  {
+    v4->category_ = (NSString *)objc_msgSend(a3, "copy");
+    if ( !v4->category_ )
+    {
+      v5 = v4;
+      v4 = 0;
+      MEMORY[0x621A80](v5, "release");
+    }
+  }
+  return v4;
+}
+
+------------------------------
+
+5038. -[GADTiming initWithDictionaryRepresentation:]  (Address: 0x242338)
+伪c代码:
+GADTiming *__cdecl -[GADTiming initWithDictionaryRepresentation:](GADTiming *self, SEL a2, id a3)
+{
+  GADTiming *v4; // r4
+  id v5; // r0
+  id v6; // r0
+  int v7; // r1
+  id v8; // r0
+  int v9; // r1
+  id v10; // r5
+  NSMutableDictionary *v11; // r0
+  objc_super v13; // [sp+0h] [bp-18h] BYREF
+
+  v13.receiver = self;
+  v13.super_class = (Class)&OBJC_CLASS___GADTiming;
+  v4 = MEMORY[0x621A7C](&v13, "init");
+  if ( v4 )
+  {
+    v5 = objc_msgSend(a3, "objectForKey:", CFSTR("category"));
+    v4->category_ = (NSString *)objc_msgSend(v5, "retain");
+    v6 = objc_msgSend(a3, "objectForKey:", CFSTR("start"));
+    LODWORD(v4->startSeconds_) = objc_msgSend(v6, "doubleValue");
+    HIDWORD(v4->startSeconds_) = v7;
+    v8 = objc_msgSend(a3, "objectForKey:", CFSTR("end"));
+    LODWORD(v4->endSeconds_) = objc_msgSend(v8, "doubleValue");
+    HIDWORD(v4->endSeconds_) = v9;
+    v10 = objc_msgSend(a3, "objectForKey:", CFSTR("userData"));
+    if ( v10 )
+    {
+      v11 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+      v4->userData_ = MEMORY[0x621A84](v11, "initWithDictionary:", v10);
+    }
+  }
+  return v4;
+}
+
+------------------------------
+
+5039. -[GADTiming dealloc]  (Address: 0x242464)
+伪c代码:
+void __cdecl -[GADTiming dealloc](GADTiming *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621264](self->category_, "release");
+  MEMORY[0x621358](self->userData_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADTiming;
+  -[GADTiming dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5040. -[GADTiming description]  (Address: 0x2424c8)
+伪c代码:
+id __cdecl -[GADTiming description](GADTiming *self, SEL a2)
+{
+  objc_class *v3; // r0
+  NSString *v4; // r5
+  id v5; // r0
+
+  v3 = (objc_class *)MEMORY[0x621A88](self, "class");
+  v4 = NSStringFromClass(v3);
+  v5 = -[GADTiming dictionaryRepresentation](self, "dictionaryRepresentation");
+  return MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@ (%p): %@"), v4, self, v5);
+}
+
+------------------------------
+
+5041. -[GADTiming copyWithZone:]  (Address: 0x242530)
+伪c代码:
+id __cdecl -[GADTiming copyWithZone:](GADTiming *self, SEL a2, _NSZone *a3)
+{
+  id v3; // r4
+  GADTiming *v4; // r0
+
+  v3 = -[GADTiming dictionaryRepresentation](self, "dictionaryRepresentation", a3);
+  v4 = MEMORY[0x621A8C](&OBJC_CLASS___GADTiming, "alloc");
+  return -[GADTiming initWithDictionaryRepresentation:](v4, "initWithDictionaryRepresentation:", v3);
+}
+
+------------------------------
+
+5042. -[GADTiming dictionaryRepresentation]  (Address: 0x242578)
+伪c代码:
+id __cdecl -[GADTiming dictionaryRepresentation](GADTiming *self, SEL a2)
+{
+  id v3; // r4
+  NSNumber *v4; // r0
+  NSNumber *v5; // r0
+  NSDictionary *v6; // r0
+
+  v3 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  objc_msgSend(v3, "setObject:forKey:", self->category_, CFSTR("category"));
+  v4 = MEMORY[0x621A90](
+         &OBJC_CLASS___NSNumber,
+         "numberWithDouble:",
+         LODWORD(self->startSeconds_),
+         HIDWORD(self->startSeconds_));
+  objc_msgSend(v3, "setObject:forKey:", v4, CFSTR("start"));
+  v5 = MEMORY[0x621A90](
+         &OBJC_CLASS___NSNumber,
+         "numberWithDouble:",
+         LODWORD(self->endSeconds_),
+         HIDWORD(self->endSeconds_));
+  objc_msgSend(v3, "setObject:forKey:", v5, CFSTR("end"));
+  if ( self->userData_ )
+  {
+    v6 = MEMORY[0x621A78](&OBJC_CLASS___NSDictionary, "dictionaryWithDictionary:");
+    objc_msgSend(v3, "setObject:forKey:", v6, CFSTR("userData"));
+  }
+  return v3;
+}
+
+------------------------------
+
+5043. -[GADTiming start]  (Address: 0x242694)
+伪c代码:
+void __cdecl -[GADTiming start](GADTiming *self, SEL a2)
+{
+  int v3; // r1
+
+  LODWORD(self->startSeconds_) = +[GADTiming counter](&OBJC_CLASS___GADTiming, "counter");
+  HIDWORD(self->startSeconds_) = v3;
+  self->endSeconds_ = 0.0;
+}
+
+------------------------------
+
+5044. -[GADTiming end]  (Address: 0x2426e0)
+伪c代码:
+void __cdecl -[GADTiming end](GADTiming *self, SEL a2)
+{
+  int v3; // r1
+
+  if ( self->startSeconds_ > 0.0 )
+  {
+    LODWORD(self->endSeconds_) = +[GADTiming counter](&OBJC_CLASS___GADTiming, "counter");
+    HIDWORD(self->endSeconds_) = v3;
+  }
+}
+
+------------------------------
+
+5045. -[GADTiming reset]  (Address: 0x242734)
+伪c代码:
+void __cdecl -[GADTiming reset](GADTiming *self, SEL a2)
+{
+  self->endSeconds_ = 0.0;
+  self->startSeconds_ = 0.0;
+}
+
+------------------------------
+
+5046. -[GADTiming setValue:forKey:]  (Address: 0x24275c)
+伪c代码:
+void __cdecl -[GADTiming setValue:forKey:](GADTiming *self, SEL a2, id a3, id a4)
+{
+  NSMutableDictionary *v7; // r0
+
+  if ( !self->userData_ )
+  {
+    v7 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    self->userData_ = MEMORY[0x621848](v7, "init");
+  }
+  if ( a3 )
+    MEMORY[0x6213CC](self->userData_, "setObject:forKey:", a3, a4);
+}
+
+------------------------------
+
+5047. -[GADTiming valueForKey:]  (Address: 0x2427cc)
+伪c代码:
+id __cdecl -[GADTiming valueForKey:](GADTiming *self, SEL a2, id a3)
+{
+  return MEMORY[0x621384](self->userData_, "objectForKey:", a3);
+}
+
+------------------------------
+
+5048. -[GADTiming removeValueForKey:]  (Address: 0x2427f0)
+伪c代码:
+void __cdecl -[GADTiming removeValueForKey:](GADTiming *self, SEL a2, id a3)
+{
+  MEMORY[0x621804](self->userData_, "removeObjectForKey:", a3);
+}
+
+------------------------------
+
+5049. -[GADTiming category]  (Address: 0x242814)
+伪c代码:
+NSString *__cdecl -[GADTiming category](GADTiming *self, SEL a2)
+{
+  return self->category_;
+}
+
+------------------------------
+
+5050. -[GADTiming startSeconds]  (Address: 0x242824)
+伪c代码:
+double __cdecl -[GADTiming startSeconds](GADTiming *self, SEL a2)
+{
+  return self->startSeconds_;
+}
+
+------------------------------
+
+5051. -[GADTiming endSeconds]  (Address: 0x24283c)
+伪c代码:
+double __cdecl -[GADTiming endSeconds](GADTiming *self, SEL a2)
+{
+  return self->endSeconds_;
+}
+
+------------------------------
+

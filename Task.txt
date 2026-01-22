@@ -1,0 +1,65 @@
+
+10979. __ZN4Sexy17IResStreamsDriver4TaskD1Ev  (Address: 0x44b504)
+伪c代码:
+void __fastcall Sexy::IResStreamsDriver::Task::~Task(Sexy::IResStreamsDriver::Task *this)
+{
+  *(_DWORD *)this = off_53CFE8;
+}
+
+
+10980. __ZN4Sexy17IResStreamsDriver4TaskD0Ev  (Address: 0x44b51c)
+伪c代码:
+void __fastcall Sexy::IResStreamsDriver::Task::~Task(Sexy::IResStreamsDriver::Task *this)
+{
+  *(_DWORD *)this = off_53CFE8;
+  operator delete(this);
+}
+
+
+10981. __ZN4Sexy17IResStreamsDriver4Task11GetInBufferEv  (Address: 0x44b540)
+伪c代码:
+int __fastcall Sexy::IResStreamsDriver::Task::GetInBuffer(Sexy::IResStreamsDriver::Task *this)
+{
+  return 0;
+}
+
+
+10982. __ZN4Sexy17IResStreamsDriver4Task12GetOutBufferEv  (Address: 0x44b548)
+伪c代码:
+int __fastcall Sexy::IResStreamsDriver::Task::GetOutBuffer(Sexy::IResStreamsDriver::Task *this)
+{
+  return 0;
+}
+
+
+10983. __ZN4Sexy17IResStreamsDriver4Task22DidFinishDecompressionEv  (Address: 0x44b550)
+伪c代码:
+int __fastcall Sexy::IResStreamsDriver::Task::DidFinishDecompression(Sexy::IResStreamsDriver::Task *this)
+{
+  return 0;
+}
+
+
+10984. __ZN4Sexy17IResStreamsDriver4Task29GetRemainingBytesToDecompressEv  (Address: 0x44b558)
+伪c代码:
+int __fastcall Sexy::IResStreamsDriver::Task::GetRemainingBytesToDecompress(Sexy::IResStreamsDriver::Task *this)
+{
+  return 0;
+}
+
+
+10985. __ZN4Sexy17IResStreamsDriver4Task15GetNumBytesReadEv  (Address: 0x44b560)
+伪c代码:
+int __fastcall Sexy::IResStreamsDriver::Task::GetNumBytesRead(Sexy::IResStreamsDriver::Task *this)
+{
+  return 0;
+}
+
+
+10986. __ZN4Sexy17IResStreamsDriver4Task23CanExecuteOffMainThreadEv  (Address: 0x44b568)
+伪c代码:
+int __fastcall Sexy::IResStreamsDriver::Task::CanExecuteOffMainThread(Sexy::IResStreamsDriver::Task *this)
+{
+  return 0;
+}
+

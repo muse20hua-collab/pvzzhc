@@ -1,0 +1,182 @@
+7087. -[GameView setLockCenter:]  (Address: 0x2cc4a4)
+伪c代码:
+void __cdecl -[GameView setLockCenter:](GameView *self, SEL a2, char a3)
+{
+  self->mLockCenter = a3;
+}
+
+------------------------------
+
+7088. -[GameView setLockBounds:]  (Address: 0x2cc4b8)
+伪c代码:
+void __cdecl -[GameView setLockBounds:](GameView *self, SEL a2, char a3)
+{
+  self->mLockBounds = a3;
+}
+
+------------------------------
+
+7089. -[GameView setTransform:]  (Address: 0x2cc4cc)
+伪c代码:
+void __cdecl -[GameView setTransform:](GameView *self, SEL a2, CGAffineTransform a3)
+{
+  ;
+}
+
+------------------------------
+
+7090. -[GameView setEventDelegate:]  (Address: 0x2cc4d0)
+伪c代码:
+void __cdecl -[GameView setEventDelegate:](GameView *self, SEL a2, id a3)
+{
+  self->mEventDelegate = a3;
+}
+
+------------------------------
+
+7091. -[GameView canBecomeFirstResponder]  (Address: 0x2cc4e4)
+伪c代码:
+char __cdecl -[GameView canBecomeFirstResponder](GameView *self, SEL a2)
+{
+  return 1;
+}
+
+------------------------------
+
+7092. -[GameView canResignFirstResponder]  (Address: 0x2cc4ec)
+伪c代码:
+char __cdecl -[GameView canResignFirstResponder](GameView *self, SEL a2)
+{
+  return 1;
+}
+
+------------------------------
+
+7093. -[GameView initWithFrame:pixelFormat:]  (Address: 0x2cc4f4)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+GameView *__cdecl -[GameView initWithFrame:pixelFormat:](GameView *self, SEL a2, CGRect a3, id a4)
+{
+  objc_super v5; // [sp+10h] [bp-10h] BYREF
+
+  self->mLockBounds = 0;
+  self->mLockCenter = 1;
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GameView;
+  return -[EAGLView initWithFrame:pixelFormat:](
+           &v5,
+           "initWithFrame:pixelFormat:",
+           a3.origin.x,
+           a3.origin.y,
+           a3.size.width,
+           a3.size.height,
+           a4);
+}
+
+------------------------------
+
+7094. -[GameView motionCancelled:withEvent:]  (Address: 0x2cc574)
+伪c代码:
+void __cdecl -[GameView motionCancelled:withEvent:](GameView *self, SEL a2, int a3, id a4)
+{
+  objc_msgSend(self->mEventDelegate, "motionCancelled:withEvent:", a3, a4);
+}
+
+------------------------------
+
+7095. -[GameView motionEnded:withEvent:]  (Address: 0x2cc5a0)
+伪c代码:
+void __cdecl -[GameView motionEnded:withEvent:](GameView *self, SEL a2, int a3, id a4)
+{
+  objc_msgSend(self->mEventDelegate, "motionEnded:withEvent:", a3, a4);
+}
+
+------------------------------
+
+7096. -[GameView motionBegan:withEvent:]  (Address: 0x2cc5cc)
+伪c代码:
+void __cdecl -[GameView motionBegan:withEvent:](GameView *self, SEL a2, int a3, id a4)
+{
+  objc_msgSend(self->mEventDelegate, "motionBegan:withEvent:", a3, a4);
+}
+
+------------------------------
+
+7097. -[GameView touchesCancelled:withEvent:]  (Address: 0x2cc5f8)
+伪c代码:
+void __cdecl -[GameView touchesCancelled:withEvent:](GameView *self, SEL a2, id a3, id a4)
+{
+  objc_msgSend(self->mEventDelegate, "touchesCancelled:withEvent:", a3, a4);
+}
+
+------------------------------
+
+7098. -[GameView touchesEnded:withEvent:]  (Address: 0x2cc624)
+伪c代码:
+void __cdecl -[GameView touchesEnded:withEvent:](GameView *self, SEL a2, id a3, id a4)
+{
+  objc_msgSend(self->mEventDelegate, "touchesEnded:withEvent:", a3, a4);
+}
+
+------------------------------
+
+7099. -[GameView touchesMoved:withEvent:]  (Address: 0x2cc650)
+伪c代码:
+void __cdecl -[GameView touchesMoved:withEvent:](GameView *self, SEL a2, id a3, id a4)
+{
+  objc_msgSend(self->mEventDelegate, "touchesMoved:withEvent:", a3, a4);
+}
+
+------------------------------
+
+7100. -[GameView touchesBegan:withEvent:]  (Address: 0x2cc67c)
+伪c代码:
+void __cdecl -[GameView touchesBegan:withEvent:](GameView *self, SEL a2, id a3, id a4)
+{
+  objc_msgSend(self->mEventDelegate, "touchesBegan:withEvent:", a3, a4);
+}
+
+------------------------------
+
+7101. -[GameView setCenter:]  (Address: 0x2cc6a8)
+伪c代码:
+void __cdecl -[GameView setCenter:](GameView *self, SEL a2, CGPoint a3)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  if ( !self->mLockCenter )
+  {
+    v3.receiver = self;
+    v3.super_class = (Class)&OBJC_CLASS___GameView;
+    -[GameView setCenter:](&v3, "setCenter:", a3.x, a3.y);
+  }
+}
+
+------------------------------
+
+7102. -[GameView setBounds:]  (Address: 0x2cc700)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[GameView setBounds:](GameView *self, SEL a2, CGRect a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  CGFloat x; // r8
+  CGFloat y; // r6
+  objc_super v8; // [sp+8h] [bp-20h] BYREF
+
+  if ( !self->mLockBounds )
+  {
+    x = a3.origin.x;
+    v4.i32[0] = LODWORD(a3.size.height);
+    v3.i32[0] = LODWORD(a3.size.width);
+    y = a3.origin.y;
+    printf("Setting Bounds: %dx%d\n", vcvt_s32_f32(v3).u32[0], vcvt_s32_f32(v4).u32[0]);
+    v8.receiver = self;
+    v8.super_class = (Class)&OBJC_CLASS___GameView;
+    -[GameView setBounds:](&v8, "setBounds:", x, y, a3.size.width, a3.size.height);
+  }
+}
+
+------------------------------
+

@@ -1,0 +1,104 @@
+8517. -[FBLoginDialog initWithURL:loginParams:delegate:]  (Address: 0x34ec2c)
+伪c代码:
+FBLoginDialog *__cdecl -[FBLoginDialog initWithURL:loginParams:delegate:](
+        FBLoginDialog *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5)
+{
+  FBLoginDialog *v7; // r6
+  objc_super v9; // [sp+0h] [bp-18h] BYREF
+
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___FBLoginDialog;
+  v7 = -[FBDialog init](&v9, "init");
+  v7->super._serverURL = (NSString *)objc_msgSend(a3, "retain");
+  v7->super._params = (NSMutableDictionary *)objc_msgSend(a4, "retain");
+  v7->_loginDelegate = (FBLoginDialogDelegate *)a5;
+  return v7;
+}
+
+------------------------------
+
+8518. -[FBLoginDialog webView:didFailLoadWithError:]  (Address: 0x34ece8)
+伪c代码:
+void __cdecl -[FBLoginDialog webView:didFailLoadWithError:](FBLoginDialog *self, SEL a2, id a3, id a4)
+{
+  id v7; // r0
+  id v8; // r0
+  objc_super v9; // [sp+0h] [bp-18h] BYREF
+
+  v7 = objc_msgSend(a4, "domain");
+  if ( !(unsigned __int8)objc_msgSend(v7, "isEqualToString:", CFSTR("NSURLErrorDomain"))
+    || objc_msgSend(a4, "code") != (id)-999 )
+  {
+    v8 = objc_msgSend(a4, "domain");
+    if ( !(unsigned __int8)objc_msgSend(v8, "isEqualToString:", CFSTR("WebKitErrorDomain"))
+      || objc_msgSend(a4, "code") != (id)102 )
+    {
+      v9.receiver = self;
+      v9.super_class = (Class)&OBJC_CLASS___FBLoginDialog;
+      -[FBDialog webView:didFailLoadWithError:](&v9, "webView:didFailLoadWithError:", a3, a4);
+      if ( (unsigned __int8)MEMORY[0x6224C0](self->_loginDelegate, "respondsToSelector:", "fbDialogNotLogin:") )
+        MEMORY[0x6224BC](self->_loginDelegate, "fbDialogNotLogin:", 0);
+    }
+  }
+}
+
+------------------------------
+
+8519. -[FBLoginDialog dialogDidCancel:]  (Address: 0x34ee44)
+伪c代码:
+void __cdecl -[FBLoginDialog dialogDidCancel:](FBLoginDialog *self, SEL a2, id a3)
+{
+  -[FBDialog dismissWithSuccess:animated:](self, "dismissWithSuccess:animated:", 0, 1);
+  if ( (unsigned __int8)MEMORY[0x6224C0](self->_loginDelegate, "respondsToSelector:", "fbDialogNotLogin:") )
+    MEMORY[0x6224BC](self->_loginDelegate, "fbDialogNotLogin:", 1);
+}
+
+------------------------------
+
+8520. -[FBLoginDialog dialogDidSucceed:]  (Address: 0x34eec4)
+伪c代码:
+void __cdecl -[FBLoginDialog dialogDidSucceed:](FBLoginDialog *self, SEL a2, id a3)
+{
+  id v5; // r6
+  id v6; // r0
+  id v7; // r2
+  id v8; // r8
+  NSDate *v9; // r6
+  id v10; // r0
+  id v11; // r0
+  NSDate *v12; // r0
+
+  v5 = objc_msgSend(a3, "absoluteString");
+  v6 = -[FBDialog getStringFromUrl:needle:](self, "getStringFromUrl:needle:", v5, CFSTR("access_token="));
+  v7 = v5;
+  v8 = v6;
+  v9 = 0;
+  v10 = -[FBDialog getStringFromUrl:needle:](self, "getStringFromUrl:needle:", v7, CFSTR("expires_in="));
+  if ( v10 )
+  {
+    v11 = objc_msgSend(v10, "intValue");
+    if ( v11 )
+      v12 = MEMORY[0x621320](&OBJC_CLASS___NSDate, "dateWithTimeIntervalSinceNow:", (double)(int)v11);
+    else
+      v12 = MEMORY[0x621608](&OBJC_CLASS___NSDate, "distantFuture");
+    v9 = v12;
+  }
+  if ( MEMORY[0x621AEC](&OBJC_CLASS___NSNull, "null") != v8 && objc_msgSend(v8, "length") )
+  {
+    if ( (unsigned __int8)MEMORY[0x6224C0](self->_loginDelegate, "respondsToSelector:", "fbDialogLogin:expirationDate:") )
+      MEMORY[0x6224C4](self->_loginDelegate, "fbDialogLogin:expirationDate:", v8, v9);
+    -[FBDialog dismissWithSuccess:animated:](self, "dismissWithSuccess:animated:", 1, 1);
+  }
+  else
+  {
+    -[FBLoginDialog dialogDidCancel:](self, "dialogDidCancel:", a3);
+    -[FBDialog dismissWithSuccess:animated:](self, "dismissWithSuccess:animated:", 0, 1);
+  }
+}
+
+------------------------------
+

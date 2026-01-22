@@ -1,0 +1,77 @@
+
+7132. __ZN4Sexy16BaseTaskResource7GetTypeEv  (Address: 0x2cf454)
+伪c代码:
+int __fastcall Sexy::BaseTaskResource::GetType(Sexy::BaseTaskResource *this)
+{
+  return *((_DWORD *)this + 2);
+}
+
+
+7133. __ZN4Sexy16BaseTaskResource8IsLockedEv  (Address: 0x2cf45c)
+伪c代码:
+bool __fastcall Sexy::BaseTaskResource::IsLocked(Sexy::BaseTaskResource *this)
+{
+  return *((_DWORD *)this + 1) > 0;
+}
+
+
+7134. __ZN4Sexy16BaseTaskResource4LockEv  (Address: 0x2cf470)
+伪c代码:
+int __fastcall Sexy::BaseTaskResource::Lock(Sexy::BaseTaskResource *this)
+{
+  ++*((_DWORD *)this + 1);
+  return 1;
+}
+
+
+7135. __ZN4Sexy16BaseTaskResource6UnlockEv  (Address: 0x2cf484)
+伪c代码:
+int __fastcall Sexy::BaseTaskResource::Unlock(Sexy::BaseTaskResource *this)
+{
+  --*((_DWORD *)this + 1);
+  return 1;
+}
+
+
+7136. __ZN4Sexy16BaseTaskResource6GetPtrEv  (Address: 0x2cf498)
+伪c代码:
+int __fastcall Sexy::BaseTaskResource::GetPtr(Sexy::BaseTaskResource *this)
+{
+  return 0;
+}
+
+
+7137. __ZN4Sexy16BaseTaskResource7GetSizeEv  (Address: 0x2cf4a0)
+伪c代码:
+int __fastcall Sexy::BaseTaskResource::GetSize(Sexy::BaseTaskResource *this)
+{
+  return 0;
+}
+
+
+7169. __ZN4Sexy16BaseTaskResource7GetNameEv  (Address: 0x2cf81c)
+伪c代码:
+int __fastcall Sexy::BaseTaskResource::GetName(Sexy::BaseTaskResource *this)
+{
+  return std::string::c_str((Sexy::BaseTaskResource *)((char *)this + 12));
+}
+
+
+7172. __ZN4Sexy16BaseTaskResourceD0Ev  (Address: 0x2cf99c)
+伪c代码:
+void __fastcall Sexy::BaseTaskResource::~BaseTaskResource(Sexy::BaseTaskResource *this)
+{
+  *(_DWORD *)this = off_532D38;
+  std::string::~string((Sexy::BaseTaskResource *)((char *)this + 12));
+  operator delete(this);
+}
+
+
+7173. __ZN4Sexy16BaseTaskResourceD1Ev  (Address: 0x2cf9cc)
+伪c代码:
+void __fastcall Sexy::BaseTaskResource::~BaseTaskResource(Sexy::BaseTaskResource *this)
+{
+  *(_DWORD *)this = off_532D38;
+  std::string::~string((Sexy::BaseTaskResource *)((char *)this + 12));
+}
+

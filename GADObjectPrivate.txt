@@ -1,0 +1,1305 @@
+5573. -[GADObjectPrivate pendingTrackingURLs]  (Address: 0x253454)
+伪c代码:
+NSArray *__cdecl -[GADObjectPrivate pendingTrackingURLs](GADObjectPrivate *self, SEL a2)
+{
+  return MEMORY[0x621DBC](&OBJC_CLASS___NSArray, "arrayWithArray:", self->pendingTrackingURLs_);
+}
+
+------------------------------
+
+5574. -[GADObjectPrivate pendingClickURLs]  (Address: 0x253488)
+伪c代码:
+NSArray *__cdecl -[GADObjectPrivate pendingClickURLs](GADObjectPrivate *self, SEL a2)
+{
+  return MEMORY[0x621DBC](&OBJC_CLASS___NSArray, "arrayWithArray:", self->pendingClickURLs_);
+}
+
+------------------------------
+
+5575. -[GADObjectPrivate delegateManager]  (Address: 0x2534bc)
+伪c代码:
+GADDelegateManager *__cdecl -[GADObjectPrivate delegateManager](GADObjectPrivate *self, SEL a2)
+{
+  GADObjectPrivate *v3; // r0
+
+  v3 = MEMORY[0x621DC0](self, "retain");
+  MEMORY[0x621DC4](v3, "autorelease");
+  return self->delegateManager_;
+}
+
+------------------------------
+
+5576. -[GADObjectPrivate mediatedAdView]  (Address: 0x2534f4)
+伪c代码:
+UIView *__cdecl -[GADObjectPrivate mediatedAdView](GADObjectPrivate *self, SEL a2)
+{
+  return -[GADMToGADGlue mediatedAdView](self->adMediationGlue_, "mediatedAdView");
+}
+
+------------------------------
+
+5577. -[GADObjectPrivate mediatedInterstitial]  (Address: 0x253518)
+伪c代码:
+NSObject *__cdecl -[GADObjectPrivate mediatedInterstitial](GADObjectPrivate *self, SEL a2)
+{
+  return -[GADMToGADGlue mediatedInterstitial](self->adMediationGlue_, "mediatedInterstitial");
+}
+
+------------------------------
+
+5578. -[GADObjectPrivate setAdType:]  (Address: 0x25353c)
+伪c代码:
+void __cdecl -[GADObjectPrivate setAdType:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  GADMToGADGlue *adMediationGlue; // r6
+  GADRequestPrivate *request; // r2
+  double v7; // [sp+4h] [bp-18h] BYREF
+  int v8; // [sp+Ch] [bp-10h]
+
+  if ( !(unsigned __int8)objc_msgSend(a3, "isEqual:", self->adType_) )
+  {
+    MEMORY[0x621DC8](self->adType_, "autorelease");
+    self->adType_ = (GADAdType *)objc_msgSend(a3, "retain");
+    MEMORY[0x621CA8](self->webView_, "setHidden:", 1);
+    if ( !-[GADObjectPrivate isMediating](self, "isMediating") )
+      goto LABEL_13;
+    adMediationGlue = self->adMediationGlue_;
+    if ( a3 )
+    {
+      objc_msgSend_stret(&v7, (SEL)a3, "adSize");
+    }
+    else
+    {
+      v8 = 0;
+      v7 = 0.0;
+    }
+    if ( !-[GADMToGADGlue changeAdSizeTo:](adMediationGlue, "changeAdSizeTo:", v7, v8) )
+    {
+LABEL_13:
+      if ( -[GADObjectPrivate isMakingRequest](self, "isMakingRequest") )
+        -[GADObjectPrivate cancelPendingActions](self, "cancelPendingActions");
+      request = self->request_;
+      if ( request )
+        -[GADObjectPrivate loadPrivateRequest:autoRefresh:](self, "loadPrivateRequest:autoRefresh:", request, 0);
+    }
+  }
+}
+
+------------------------------
+
+5579. +[GADObjectPrivate appDidFinishLaunching:]  (Address: 0x253678)
+伪c代码:
+void __cdecl +[GADObjectPrivate appDidFinishLaunching:](id a1, SEL a2, id a3)
+{
+  NSNotificationCenter *v4; // r0
+
+  didAppFinishLaunching_b = 1;
+  v4 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userKeywords](
+    v4,
+    "removeObserver:name:object:",
+    a1,
+    UIApplicationDidFinishLaunchingNotification,
+    0);
+}
+
+------------------------------
+
+5580. +[GADObjectPrivate initialize]  (Address: 0x2536d4)
+伪c代码:
+void __cdecl +[GADObjectPrivate initialize](id a1, SEL a2)
+{
+  NSNotificationCenter *v3; // r0
+
+  v3 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+    v3,
+    "addObserver:selector:name:object:",
+    a1,
+    "appDidFinishLaunching:",
+    UIApplicationDidFinishLaunchingNotification,
+    0);
+}
+
+------------------------------
+
+5581. -[GADObjectPrivate privateRequestWithRequest:]  (Address: 0x253730)
+伪c代码:
+id __cdecl -[GADObjectPrivate privateRequestWithRequest:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  id v4; // r0
+  unsigned __int8 v5; // r1
+  id result; // r0
+  GADRequest *v7; // r0
+  GADRequest *v8; // r0
+
+  if ( a3 )
+  {
+    v4 = MEMORY[0x621B04](&OBJC_CLASS___GADRequestPrivate, "class");
+    v5 = (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v4);
+    result = 0;
+    if ( v5 )
+      return a3;
+  }
+  else
+  {
+    v7 = +[GADRequest alloc](&OBJC_CLASS___GADRequest, "alloc");
+    v8 = MEMORY[0x621DCC](v7, "init");
+    return MEMORY[0x621DD0](v8, "autorelease");
+  }
+  return result;
+}
+
+------------------------------
+
+5582. -[GADObjectPrivate reloadCurrentRequest]  (Address: 0x2537b4)
+伪c代码:
+void __cdecl -[GADObjectPrivate reloadCurrentRequest](GADObjectPrivate *self, SEL a2)
+{
+  GADAdType *v3; // r0
+
+  v3 = -[GADObjectPrivate adType](self, "adType");
+  if ( !-[GADAdType isInterstitial](v3, "isInterstitial")
+    && !(unsigned __int8)MEMORY[0x621DD8](self->adView_, "isHidden") )
+  {
+    if ( MEMORY[0x621DD4](self->adView_, "superview") )
+      -[GADObjectPrivate loadPrivateRequest:autoRefresh:](self, "loadPrivateRequest:autoRefresh:", self->request_, 1);
+  }
+}
+
+------------------------------
+
+5583. -[GADObjectPrivate resetReloadTimer]  (Address: 0x253844)
+伪c代码:
+void __cdecl -[GADObjectPrivate resetReloadTimer](GADObjectPrivate *self, SEL a2)
+{
+  MEMORY[0x62134C](self->reloadTimer_, "invalidate");
+  MEMORY[0x621350](self->reloadTimer_, "release");
+  self->reloadTimer_ = 0;
+}
+
+------------------------------
+
+5584. -[GADObjectPrivate scheduleReloadTimer:]  (Address: 0x253884)
+伪c代码:
+void __cdecl -[GADObjectPrivate scheduleReloadTimer:](GADObjectPrivate *self, SEL a2, double a3)
+{
+  NSTimer *v5; // r0
+
+  -[GADObjectPrivate resetReloadTimer](self, "resetReloadTimer");
+  if ( a3 <= 0.0 )
+  {
+    LODWORD(self->reloadSeconds_) = 0;
+    HIDWORD(self->reloadSeconds_) = 0;
+  }
+  else
+  {
+    v5 = MEMORY[0x62136C](
+           &OBJC_CLASS___NSTimer,
+           "scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:",
+           a3,
+           self,
+           "reloadCurrentRequest",
+           0,
+           0);
+    self->reloadTimer_ = MEMORY[0x621370](v5, "retain");
+    self->reloadSeconds_ = a3;
+  }
+}
+
+------------------------------
+
+5585. -[GADObjectPrivate deactivateReloadTimer]  (Address: 0x253938)
+伪c代码:
+void __cdecl -[GADObjectPrivate deactivateReloadTimer](GADObjectPrivate *self, SEL a2)
+{
+  -[GADObjectPrivate resetReloadTimer](self, "resetReloadTimer");
+}
+
+------------------------------
+
+5586. -[GADObjectPrivate activateReloadTimer]  (Address: 0x253950)
+伪c代码:
+void __cdecl -[GADObjectPrivate activateReloadTimer](GADObjectPrivate *self, SEL a2)
+{
+  -[GADObjectPrivate scheduleReloadTimer:](
+    self,
+    "scheduleReloadTimer:",
+    LODWORD(self->reloadSeconds_),
+    HIDWORD(self->reloadSeconds_));
+}
+
+------------------------------
+
+5587. -[GADObjectPrivate appDidBecomeInactive:]  (Address: 0x25397c)
+伪c代码:
+void __cdecl -[GADObjectPrivate appDidBecomeInactive:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  -[GADObjectPrivate deactivateReloadTimer](self, "deactivateReloadTimer", a3);
+}
+
+------------------------------
+
+5588. -[GADObjectPrivate appDidBecomeActive:]  (Address: 0x253994)
+伪c代码:
+void __cdecl -[GADObjectPrivate appDidBecomeActive:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  -[GADObjectPrivate activateReloadTimer](self, "activateReloadTimer", a3);
+}
+
+------------------------------
+
+5589. -[GADObjectPrivate adWillPresentFullScreen:]  (Address: 0x2539ac)
+伪c代码:
+void __cdecl -[GADObjectPrivate adWillPresentFullScreen:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  -[GADObjectPrivate deactivateReloadTimer](self, "deactivateReloadTimer", a3);
+}
+
+------------------------------
+
+5590. -[GADObjectPrivate adDidRelinquishFullScreen:]  (Address: 0x2539c4)
+伪c代码:
+void __cdecl -[GADObjectPrivate adDidRelinquishFullScreen:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  -[GADObjectPrivate activateReloadTimer](self, "activateReloadTimer", a3);
+}
+
+------------------------------
+
+5591. -[GADObjectPrivate supportsMinimumRequirementsForRequest:]  (Address: 0x2539dc)
+伪c代码:
+char __cdecl -[GADObjectPrivate supportsMinimumRequirementsForRequest:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  unsigned __int8 v5; // r1
+  char result; // r0
+  GADRequestError *v7; // r5
+  GADDelegateManager *v8; // r0
+
+  v5 = +[GADRequestPrivate deviceAtLeastMinimumOSMajorVersion:minorVersion:](
+         &OBJC_CLASS___GADRequestPrivate,
+         "deviceAtLeastMinimumOSMajorVersion:minorVersion:",
+         3,
+         0);
+  result = 1;
+  if ( !v5 )
+  {
+    -[GADObjectPrivate changeState:](self, "changeState:", 7);
+    v7 = +[GADRequestError errorWithCode:request:](&OBJC_CLASS___GADRequestError, "errorWithCode:request:", 4, a3);
+    v8 = -[GADObjectPrivate delegateManager](self, "delegateManager");
+    -[GADDelegateManager didFailToReceiveAdWithError:](v8, "didFailToReceiveAdWithError:", v7);
+    return 0;
+  }
+  return result;
+}
+
+------------------------------
+
+5592. -[GADObjectPrivate isMakingRequest]  (Address: 0x253a70)
+伪c代码:
+char __cdecl -[GADObjectPrivate isMakingRequest](GADObjectPrivate *self, SEL a2)
+{
+  unsigned int state; // r1
+  char result; // r0
+
+  state = self->state_;
+  result = 1;
+  if ( state <= 7 )
+    return ((1 << state) & 0xC3) == 0;
+  return result;
+}
+
+------------------------------
+
+5593. -[GADObjectPrivate isAppActive]  (Address: 0x253a94)
+伪c代码:
+char __cdecl -[GADObjectPrivate isAppActive](GADObjectPrivate *self, SEL a2)
+{
+  unsigned __int8 v2; // r1
+  char result; // r0
+  UIApplication *v4; // r0
+  id v5; // r1
+
+  v2 = +[GADIdentifierUtilities isOSAtLeastMajor:minor:bug:](
+         &OBJC_CLASS___GADIdentifierUtilities,
+         "isOSAtLeastMajor:minor:bug:",
+         4,
+         0,
+         0);
+  result = 1;
+  if ( v2 )
+  {
+    v4 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    v5 = MEMORY[0x621DDC](v4, "applicationState");
+    result = 1;
+    if ( v5 == (id)2 )
+      return didAppFinishLaunching_b ^ 1;
+  }
+  return result;
+}
+
+------------------------------
+
+5594. -[GADObjectPrivate loadPrivateRequest:autoRefresh:]  (Address: 0x253b10)
+伪c代码:
+void __cdecl -[GADObjectPrivate loadPrivateRequest:autoRefresh:](GADObjectPrivate *self, SEL a2, id a3, char a4)
+{
+  GADRequestPrivate *request; // r0
+  GADRequestPrivate *v8; // r0
+  GADRequestPrivate *v9; // r0
+  id v10; // r5
+  __CFString *v11; // r6
+  GADRequestPrivate *v12; // r6
+  id v13; // r0
+  GADJavaScriptController *v14; // r5
+  id v15; // r0
+
+  if ( self->state_ != 8
+    && !-[GADObjectPrivate isMakingRequest](self, "isMakingRequest")
+    && -[GADObjectPrivate isAppActive](self, "isAppActive")
+    && -[GADObjectPrivate supportsMinimumRequirementsForRequest:](self, "supportsMinimumRequirementsForRequest:", a3) )
+  {
+    self->hasAutoRefreshed_ = a4;
+    request = self->request_;
+    if ( request != a3 )
+    {
+      MEMORY[0x621DE0](request, "release");
+      if ( a3 )
+      {
+        v8 = (GADRequestPrivate *)objc_msgSend(a3, "copy");
+      }
+      else
+      {
+        v9 = +[GADRequest alloc](&OBJC_CLASS___GADRequestPrivate, "alloc");
+        v8 = -[GADRequestPrivate init](v9, "init");
+      }
+      self->request_ = v8;
+    }
+    v10 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+    v11 = kGADParameterTimeSinceFirstRequest[0];
+    if ( !objc_msgSend(v10, "timingNamed:", kGADParameterTimeSinceFirstRequest[0]) )
+      objc_msgSend(v10, "startTimingNamed:", v11);
+    v12 = self->request_;
+    v13 = objc_msgSend(v10, "incrementAdRequestCount");
+    -[GADRequestPrivate setCounter:](v12, "setCounter:", v13);
+    -[GADObjectPrivate changeState:](self, "changeState:", 2);
+    v14 = +[GADJavaScriptController sharedInstance](&OBJC_CLASS___GADJavaScriptController, "sharedInstance");
+    v15 = -[GADObjectPrivate jsBuildAdURL](self, "jsBuildAdURL");
+    -[GADJavaScriptController executeJavaScriptFileFromURL:withDelegate:](
+      v14,
+      "executeJavaScriptFileFromURL:withDelegate:",
+      v15,
+      self);
+  }
+}
+
+------------------------------
+
+5595. -[GADObjectPrivate changeState:]  (Address: 0x253cdc)
+伪c代码:
+void __cdecl -[GADObjectPrivate changeState:](GADObjectPrivate *self, SEL a2, int a3)
+{
+  int v4; // r1
+
+  if ( self->state_ != a3 )
+  {
+    self->state_ = a3;
+    if ( self->state_ == 6 )
+    {
+      -[GADWebView setTouched:](self->webView_, "setTouched:", 0);
+      LODWORD(self->timeLastLoaded_) = +[GADTiming counter](&OBJC_CLASS___GADTiming, "counter");
+      HIDWORD(self->timeLastLoaded_) = v4;
+    }
+  }
+}
+
+------------------------------
+
+5596. -[GADObjectPrivate resetRequestState]  (Address: 0x253d50)
+伪c代码:
+void __cdecl -[GADObjectPrivate resetRequestState](GADObjectPrivate *self, SEL a2)
+{
+  MEMORY[0x6214E0](self->pendingClickURLs_, "removeAllObjects");
+  MEMORY[0x6214E0](self->pendingTrackingURLs_, "removeAllObjects");
+  MEMORY[0x621264](self->adDebugDialog_, "release");
+  self->adDebugDialog_ = 0;
+  self->isMRAID_ = 0;
+}
+
+------------------------------
+
+5597. -[GADObjectPrivate loadHTMLFromURL:]  (Address: 0x253dc0)
+伪c代码:
+void __cdecl -[GADObjectPrivate loadHTMLFromURL:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  -[GADAdFetcher fetchFrom:forRequest:](self->adFetcher_, "fetchFrom:forRequest:", a3, self->request_);
+}
+
+------------------------------
+
+5598. -[GADObjectPrivate setRequestId:]  (Address: 0x253df8)
+伪c代码:
+void __cdecl -[GADObjectPrivate setRequestId:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  self->requestId_ = (NSString *)a3;
+}
+
+------------------------------
+
+5599. -[GADObjectPrivate failedJavaScriptFile]  (Address: 0x253e08)
+伪c代码:
+void __cdecl -[GADObjectPrivate failedJavaScriptFile](GADObjectPrivate *self, SEL a2)
+{
+  GADRequestError *v3; // r5
+  GADDelegateManager *v4; // r0
+
+  -[GADObjectPrivate changeState:](self, "changeState:", 1);
+  v3 = +[GADRequestError errorWithCode:request:](&OBJC_CLASS___GADRequestError, "errorWithCode:request:", 2, 0);
+  v4 = -[GADObjectPrivate delegateManager](self, "delegateManager");
+  -[GADDelegateManager didFailToReceiveAdWithError:](v4, "didFailToReceiveAdWithError:", v3);
+}
+
+------------------------------
+
+5600. -[GADObjectPrivate invalidJavaScriptRequest]  (Address: 0x253e6c)
+伪c代码:
+void __cdecl -[GADObjectPrivate invalidJavaScriptRequest](GADObjectPrivate *self, SEL a2)
+{
+  GADRequestError *v3; // r5
+  GADDelegateManager *v4; // r0
+
+  -[GADObjectPrivate changeState:](self, "changeState:", 7);
+  v3 = +[GADRequestError errorWithCode:request:](
+         &OBJC_CLASS___GADRequestError,
+         "errorWithCode:request:",
+         0,
+         self->request_);
+  v4 = -[GADObjectPrivate delegateManager](self, "delegateManager");
+  -[GADDelegateManager didFailToReceiveAdWithError:](v4, "didFailToReceiveAdWithError:", v3);
+}
+
+------------------------------
+
+5601. -[GADObjectPrivate requestParameters]  (Address: 0x253edc)
+伪c代码:
+id __cdecl -[GADObjectPrivate requestParameters](GADObjectPrivate *self, SEL a2)
+{
+  GADObjectPrivate *v2; // r4
+  id v3; // r5
+  GADAdType *v4; // r0
+  const char *adView; // r1
+  NSNumber *v6; // r10
+  NSNumber *v7; // r11
+  NSNumber *v8; // r4
+  NSNumber *v9; // r0
+  NSDictionary *v10; // r0
+  const char *v11; // r1
+  void *v12; // r8
+  __int64 v13; // r0
+  __int64 v14; // r2
+  const char *webView; // r1
+  NSNumber *v16; // r10
+  NSNumber *v17; // r5
+  NSNumber *v18; // r11
+  NSNumber *v19; // r0
+  NSDictionary *v20; // r0
+  const char *v21; // r1
+  const char *v22; // r1
+  NSString *requestId; // r2
+  NSNumber *v25; // [sp+0h] [bp-90h]
+  id v26; // [sp+28h] [bp-68h]
+  GADObjectPrivate *v27; // [sp+2Ch] [bp-64h]
+  double v28; // [sp+30h] [bp-60h] BYREF
+  int v29; // [sp+38h] [bp-58h]
+  double v30; // [sp+3Ch] [bp-54h] BYREF
+  int v31; // [sp+44h] [bp-4Ch]
+  __int64 v32; // [sp+48h] [bp-48h] BYREF
+  __int64 v33; // [sp+50h] [bp-40h]
+  _QWORD v34[2]; // [sp+58h] [bp-38h] BYREF
+  __int64 v35; // [sp+68h] [bp-28h] BYREF
+  __int64 v36; // [sp+70h] [bp-20h]
+
+  v2 = self;
+  v3 = -[GADRequestPrivate parameters](self->request_, "parameters");
+  if ( MEMORY[0x6218E8](v2->adUnitID_, "length") )
+    objc_msgSend(v3, "setObject:forKey:", v2->adUnitID_, kGADParameterAdSlotID[0]);
+  v4 = -[GADObjectPrivate adType](v2, "adType");
+  if ( -[GADAdType isInterstitial](v4, "isInterstitial") )
+  {
+    objc_msgSend(v3, "setObject:forKey:", CFSTR("interstitial_mb"), kGADParameterAdFormat[0]);
+    goto LABEL_17;
+  }
+  adView = (const char *)v2->adView_;
+  if ( adView )
+  {
+    v27 = v2;
+    v26 = v3;
+  }
+  else
+  {
+    v26 = v3;
+    v27 = v2;
+    adView = (const char *)v2->webView_;
+    if ( !adView )
+    {
+      v35 = 0;
+      v36 = 0;
+      goto LABEL_10;
+    }
+  }
+  objc_msgSend_stret(&v35, adView, "frame");
+LABEL_10:
+  v6 = MEMORY[0x621DE4](&OBJC_CLASS___NSNumber, "numberWithFloat:", (_DWORD)v35);
+  v7 = MEMORY[0x621DE4](&OBJC_CLASS___NSNumber, "numberWithFloat:", HIDWORD(v35));
+  v8 = MEMORY[0x621DE4](&OBJC_CLASS___NSNumber, "numberWithFloat:", (_DWORD)v36);
+  v9 = MEMORY[0x621DE4](&OBJC_CLASS___NSNumber, "numberWithFloat:", HIDWORD(v36));
+  v10 = MEMORY[0x621390](
+          &OBJC_CLASS___NSDictionary,
+          "dictionaryWithObjectsAndKeys:",
+          v6,
+          CFSTR("x"),
+          v7,
+          CFSTR("y"),
+          v8,
+          CFSTR("w"),
+          v9,
+          CFSTR("h"),
+          0);
+  objc_msgSend(v26, "setObject:forKey:", v10, kGADParameterAdFrame[0]);
+  v11 = (const char *)v27->adView_;
+  if ( v11 )
+  {
+    v12 = v26;
+    objc_msgSend_stret(v34, v11, "bounds");
+    v13 = v34[0];
+    v14 = v34[1];
+  }
+  else
+  {
+    webView = (const char *)v27->webView_;
+    v12 = v26;
+    if ( webView )
+    {
+      objc_msgSend_stret(&v32, webView, "bounds");
+    }
+    else
+    {
+      v32 = 0;
+      v33 = 0;
+    }
+    v13 = v32;
+    v14 = v33;
+  }
+  v35 = v13;
+  v36 = v14;
+  v16 = MEMORY[0x621DE4](&OBJC_CLASS___NSNumber, "numberWithFloat:", (_DWORD)v13);
+  v17 = MEMORY[0x621DE4](&OBJC_CLASS___NSNumber, "numberWithFloat:", HIDWORD(v35));
+  v18 = MEMORY[0x621DE4](&OBJC_CLASS___NSNumber, "numberWithFloat:", (_DWORD)v36);
+  v19 = MEMORY[0x621DE4](&OBJC_CLASS___NSNumber, "numberWithFloat:", HIDWORD(v36));
+  v25 = v17;
+  v3 = v12;
+  v20 = MEMORY[0x621390](
+          &OBJC_CLASS___NSDictionary,
+          "dictionaryWithObjectsAndKeys:",
+          v16,
+          CFSTR("x"),
+          v25,
+          CFSTR("y"),
+          v18,
+          CFSTR("w"),
+          v19,
+          CFSTR("h"),
+          0);
+  objc_msgSend(v12, "setObject:forKey:", v20, kGADParameterAdBounds[0]);
+  v2 = v27;
+LABEL_17:
+  v21 = -[GADObjectPrivate adType](v2, "adType");
+  if ( v21 )
+  {
+    objc_msgSend_stret(&v30, v21, "adSize");
+  }
+  else
+  {
+    v31 = 0;
+    v30 = 0.0;
+  }
+  if ( (unsigned __int8)IsGADAdSizeFullWidth(LODWORD(v30), HIDWORD(v30), v31) )
+  {
+    objc_msgSend(v3, "setObject:forKey:", CFSTR("full"), kGADParameterSmartWidth[0]);
+    v22 = -[GADObjectPrivate adType](v2, "adType");
+    if ( v22 )
+    {
+      objc_msgSend_stret(&v28, v22, "adSize");
+    }
+    else
+    {
+      v29 = 0;
+      v28 = 0.0;
+    }
+    if ( (unsigned __int8)IsGADAdSizeAutoHeight(LODWORD(v28), HIDWORD(v28), v29) )
+      objc_msgSend(v3, "setObject:forKey:", CFSTR("auto"), kGADParameterSmartHeight[0]);
+  }
+  requestId = v2->requestId_;
+  if ( requestId )
+    objc_msgSend(v3, "setObject:forKey:", requestId, kGADParameterRequestId[0]);
+  return v3;
+}
+
+------------------------------
+
+5602. -[GADObjectPrivate loadAdURL:]  (Address: 0x2542e0)
+伪c代码:
+void __cdecl -[GADObjectPrivate loadAdURL:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  id v5; // r0
+  GADRequestError *v6; // r4
+  GADDelegateManager *v7; // r0
+  id v8; // r0
+  id v9; // r0
+  NSURL *v10; // r8
+  id v11; // r0
+  id v12; // r4
+  id v13; // r0
+  GADMSharedContext *v14; // r0
+  id v15; // r0
+  NSDictionary *v16; // r0
+  id v17; // r0
+
+  -[GADObjectPrivate changeState:](self, "changeState:", 3);
+  v5 = objc_msgSend(a3, "userInfo");
+  if ( objc_msgSend(v5, "objectForKey:", CFSTR("errors")) )
+  {
+    v6 = +[GADRequestError errorWithCode:request:](
+           &OBJC_CLASS___GADRequestError,
+           "errorWithCode:request:",
+           0,
+           self->request_);
+    -[GADObjectPrivate changeState:](self, "changeState:", 7);
+    v7 = -[GADObjectPrivate delegateManager](self, "delegateManager");
+    -[GADDelegateManager didFailToReceiveAdWithError:](v7, "didFailToReceiveAdWithError:", v6);
+  }
+  else
+  {
+    -[GADObjectPrivate changeState:](self, "changeState:", 4);
+    v8 = objc_msgSend(a3, "userInfo");
+    v9 = objc_msgSend(v8, "objectForKey:", CFSTR("url"));
+    v10 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v9);
+    v11 = objc_msgSend(a3, "userInfo");
+    v12 = objc_msgSend(v11, "objectForKey:", CFSTR("type"));
+    v13 = +[GADRequest sdkVersion](&OBJC_CLASS___GADRequest, "sdkVersion");
+    gad_gig(v13);
+    if ( (unsigned __int8)objc_msgSend(v12, "isEqualToString:", CFSTR("gwhirl")) )
+    {
+      v14 = +[GADMSharedContext sharedInstance](&OBJC_CLASS___GADMSharedContext, "sharedInstance");
+      v15 = -[GADMSharedContext getSeqNumAndIncrement](v14, "getSeqNumAndIncrement");
+      v16 = MEMORY[0x621390](
+              &OBJC_CLASS___NSDictionary,
+              "dictionaryWithObjectsAndKeys:",
+              v15,
+              kGADParameterGWhirlSeqNum[0],
+              0);
+      v10 = +[GADNetworkUtilities appendQueryParameters:toURL:](
+              &OBJC_CLASS___GADNetworkUtilities,
+              "appendQueryParameters:toURL:",
+              v16,
+              v10);
+    }
+    v17 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+    objc_msgSend(v17, "startTimingNamed:", kGADParameterPriorRequestLatency[0]);
+    -[GADObjectPrivate loadHTMLFromURL:](self, "loadHTMLFromURL:", v10);
+  }
+}
+
+------------------------------
+
+5603. -[GADObjectPrivate showAd:withBaseURL:]  (Address: 0x254508)
+伪c代码:
+void __cdecl -[GADObjectPrivate showAd:withBaseURL:](GADObjectPrivate *self, SEL a2, id a3, id a4)
+{
+  NSCharacterSet *v7; // r0
+  id v8; // r6
+  GADWebView *webView; // r5
+  NSString *v10; // r0
+  GADRequestError *v11; // r5
+  GADDelegateManager *v12; // r0
+
+  v7 = MEMORY[0x621DE8](&OBJC_CLASS___NSCharacterSet, "whitespaceAndNewlineCharacterSet");
+  v8 = objc_msgSend(a3, "stringByTrimmingCharactersInSet:", v7);
+  -[GADObjectPrivate activateReloadTimer](self, "activateReloadTimer");
+  if ( objc_msgSend(v8, "length") )
+  {
+    webView = self->webView_;
+    v10 = -[GADObjectPrivate adDebugDialog](self, "adDebugDialog");
+    -[GADWebView setAdDebugDialog:](webView, "setAdDebugDialog:", v10);
+    -[GADObjectPrivate resetRequestState](self, "resetRequestState");
+    -[GADObjectPrivate changeState:](self, "changeState:", 5);
+    -[GADWebView loadHTMLString:baseURL:](self->webView_, "loadHTMLString:baseURL:", v8, a4);
+  }
+  else
+  {
+    -[GADObjectPrivate changeState:](self, "changeState:", 7);
+    v11 = +[GADRequestError errorWithCode:request:](
+            &OBJC_CLASS___GADRequestError,
+            "errorWithCode:request:",
+            1,
+            self->request_);
+    v12 = -[GADObjectPrivate delegateManager](self, "delegateManager");
+    -[GADDelegateManager didFailToReceiveAdWithError:](v12, "didFailToReceiveAdWithError:", v11);
+  }
+}
+
+------------------------------
+
+5604. -[GADObjectPrivate initWithFrame:]  (Address: 0x254654)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+GADObjectPrivate *__cdecl -[GADObjectPrivate initWithFrame:](GADObjectPrivate *self, SEL a2, CGRect a3)
+{
+  CGFloat x; // r8
+  CGFloat y; // r10
+  GADObjectPrivate *v5; // r0
+  GADObjectPrivate *v6; // r4
+  GADDelegateManager *v7; // r0
+  GADWebView *v8; // r0
+  GADBannerWebViewDelegate *v9; // r0
+  NSNotificationCenter *v10; // r6
+  id v11; // r0
+  GADAdFetcher *v12; // r0
+  objc_super v14; // [sp+Ch] [bp-20h] BYREF
+
+  x = a3.origin.x;
+  v14.receiver = self;
+  y = a3.origin.y;
+  v14.super_class = (Class)&OBJC_CLASS___GADObjectPrivate;
+  v5 = MEMORY[0x621DEC](&v14, "init");
+  v6 = v5;
+  if ( v5 )
+  {
+    v5->state_ = 0;
+    v5->supportedOrientations_ = 1;
+    v7 = MEMORY[0x621BF0](&OBJC_CLASS___GADDelegateManager, "alloc");
+    v6->delegateManager_ = MEMORY[0x621BF4](v7, "init");
+    v8 = MEMORY[0x621C0C](&OBJC_CLASS___GADWebView, "alloc");
+    v6->webView_ = -[GADWebView initWithFrame:](v8, "initWithFrame:", x, y, a3.size.width, a3.size.height);
+    MEMORY[0x621DF8](v6->webView_, "setScalesPageToFit:", 0);
+    if ( (unsigned __int8)MEMORY[0x621E00](v6->webView_, "respondsToSelector:", "mediaPlaybackRequiresUserAction") )
+      MEMORY[0x621DFC](v6->webView_, "setMediaPlaybackRequiresUserAction:", 1);
+    MEMORY[0x621CA8](v6->webView_, "setHidden:", 1);
+    v9 = MEMORY[0x621DF0](&OBJC_CLASS___GADBannerWebViewDelegate, "alloc");
+    v6->webViewDelegate_ = -[GADBannerWebViewDelegate initWithObjectPrivate:](v9, "initWithObjectPrivate:", v6);
+    v10 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+    -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+      v10,
+      "addObserver:selector:name:object:",
+      v6,
+      "appDidBecomeInactive:",
+      UIApplicationWillResignActiveNotification,
+      0);
+    -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+      v10,
+      "addObserver:selector:name:object:",
+      v6,
+      "appDidBecomeActive:",
+      UIApplicationDidBecomeActiveNotification,
+      0);
+    if ( +[GADIdentifierUtilities isOSAtLeastMajor:minor:bug:](
+           &OBJC_CLASS___GADIdentifierUtilities,
+           "isOSAtLeastMajor:minor:bug:",
+           4,
+           0,
+           0) )
+    {
+      -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+        v10,
+        "addObserver:selector:name:object:",
+        v6,
+        "appDidBecomeInactive:",
+        UIApplicationDidEnterBackgroundNotification,
+        0);
+      -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+        v10,
+        "addObserver:selector:name:object:",
+        v6,
+        "appDidBecomeActive:",
+        UIApplicationWillEnterForegroundNotification,
+        0);
+    }
+    -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+      v10,
+      "addObserver:selector:name:object:",
+      v6,
+      "adWillPresentFullScreen:",
+      GADViewControllerWillPresentFullScreen,
+      0);
+    -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+      v10,
+      "addObserver:selector:name:object:",
+      v6,
+      "adDidRelinquishFullScreen:",
+      GADViewControllerDidRelinquishFullScreen,
+      0);
+    v11 = +[GADAdType interstitialAdType](&OBJC_CLASS___GADAdType, "interstitialAdType");
+    -[GADObjectPrivate setAdType:](v6, "setAdType:", v11);
+    v12 = MEMORY[0x621DF4](&OBJC_CLASS___GADAdFetcher, "alloc");
+    v6->adFetcher_ = -[GADAdFetcher initWithDelegate:](v12, "initWithDelegate:", v6);
+  }
+  return v6;
+}
+
+------------------------------
+
+5605. -[GADObjectPrivate initWithView:]  (Address: 0x254970)
+伪c代码:
+GADObjectPrivate *__cdecl -[GADObjectPrivate initWithView:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  GADObjectPrivate *v5; // r0
+  GADObjectPrivate *v6; // r5
+  __int64 v8; // [sp+8h] [bp-1Ch] BYREF
+  __int64 v9; // [sp+10h] [bp-14h]
+
+  if ( a3 )
+  {
+    objc_msgSend_stret(&v8, (SEL)a3, "bounds");
+  }
+  else
+  {
+    v8 = 0;
+    v9 = 0;
+  }
+  v5 = -[GADObjectPrivate initWithFrame:](self, "initWithFrame:", (_DWORD)v8, HIDWORD(v8), (_DWORD)v9, HIDWORD(v9));
+  v6 = v5;
+  if ( v5 )
+  {
+    v5->adView_ = (GADBannerView *)a3;
+    MEMORY[0x621E04](v5->adView_, "addSubview:", v5->webView_);
+  }
+  return v6;
+}
+
+------------------------------
+
+5606. -[GADObjectPrivate dealloc]  (Address: 0x2549f4)
+伪c代码:
+void __cdecl -[GADObjectPrivate dealloc](GADObjectPrivate *self, SEL a2)
+{
+  NSNotificationCenter *v3; // r0
+  objc_super v4; // [sp+0h] [bp-18h] BYREF
+
+  self->adView_ = 0;
+  MEMORY[0x621E08](self->adType_, "release");
+  self->adType_ = 0;
+  v3 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  MEMORY[0x621AA8](v3, "removeObserver:", self);
+  MEMORY[0x621E0C](self->adMediationGlue_, "release");
+  MEMORY[0x621264](self->adDebugDialog_, "release");
+  self->adDebugDialog_ = 0;
+  MEMORY[0x621CAC](self->webView_, "setDelegate:", 0);
+  MEMORY[0x621E10](self->webView_, "release");
+  self->webView_ = 0;
+  MEMORY[0x621E14](self->webViewDelegate_, "release");
+  MEMORY[0x621264](self->adUnitID_, "release");
+  MEMORY[0x621DE0](self->request_, "release");
+  MEMORY[0x621E18](self->adFetcher_, "release");
+  self->adFetcher_ = 0;
+  -[GADObjectPrivate resetRequestState](self, "resetRequestState");
+  MEMORY[0x621BF8](self->delegateManager_, "release");
+  MEMORY[0x6212D4](self->pendingTrackingURLs_, "release");
+  self->pendingTrackingURLs_ = 0;
+  MEMORY[0x6212D4](self->pendingClickURLs_, "release");
+  self->pendingClickURLs_ = 0;
+  v4.receiver = self;
+  v4.super_class = (Class)&OBJC_CLASS___GADObjectPrivate;
+  -[GADObjectPrivate dealloc](&v4, "dealloc");
+}
+
+------------------------------
+
+5607. -[GADObjectPrivate jsBuildAdURL]  (Address: 0x254ba0)
+伪c代码:
+id __cdecl -[GADObjectPrivate jsBuildAdURL](GADObjectPrivate *self, SEL a2)
+{
+  return CFSTR("http://media.admob.com/sdk-core-v40.js");
+}
+
+------------------------------
+
+5608. -[GADObjectPrivate loadRequest:]  (Address: 0x254bac)
+伪c代码:
+void __cdecl -[GADObjectPrivate loadRequest:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  id v4; // r0
+
+  v4 = -[GADObjectPrivate privateRequestWithRequest:](self, "privateRequestWithRequest:", a3);
+  -[GADObjectPrivate loadPrivateRequest:autoRefresh:](self, "loadPrivateRequest:autoRefresh:", v4, 0);
+}
+
+------------------------------
+
+5609. -[GADObjectPrivate cancelPendingActions]  (Address: 0x254bdc)
+伪c代码:
+void __cdecl -[GADObjectPrivate cancelPendingActions](GADObjectPrivate *self, SEL a2)
+{
+  MEMORY[0x621E1C](&OBJC_CLASS___NSObject, "cancelPreviousPerformRequestsWithTarget:", self);
+  -[GADObjectPrivate resetReloadTimer](self, "resetReloadTimer");
+  -[GADAdFetcher cancel](self->adFetcher_, "cancel");
+  -[GADObjectPrivate changeState:](self, "changeState:", 0);
+}
+
+------------------------------
+
+5610. -[GADObjectPrivate cancelPendingAndFutureActions]  (Address: 0x254c48)
+伪c代码:
+void __cdecl -[GADObjectPrivate cancelPendingAndFutureActions](GADObjectPrivate *self, SEL a2)
+{
+  -[GADObjectPrivate cancelPendingActions](self, "cancelPendingActions");
+  self->adView_ = 0;
+  -[GADObjectPrivate changeState:](self, "changeState:", 8);
+}
+
+------------------------------
+
+5611. -[GADObjectPrivate processMediationResponse:]  (Address: 0x254c88)
+伪c代码:
+void __cdecl -[GADObjectPrivate processMediationResponse:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  id v5; // r5
+  GADMConfig *v6; // r0
+  GADMConfig *v7; // r0
+  GADMConfig *v8; // r8
+  GADDelegateManager *v9; // r0
+  GADMToGADGlue *v10; // r0
+  GADMToGADGlue *v11; // r0
+  GADMToGADGlue *v12; // r0
+  GADMToGADGlue *v13; // r6
+  GADAdType *v14; // r0
+  GADAdType *v15; // r0
+  id v16; // r0
+  int v17; // r1
+  int v18[7]; // [sp+4h] [bp-1Ch] BYREF
+
+  -[GADObjectPrivate changeState:](self, "changeState:", 4);
+  v5 = +[GADMacros readJsonIntoDictionary:](&OBJC_CLASS___GADMacros, "readJsonIntoDictionary:", a3);
+  v18[0] = 0;
+  v6 = MEMORY[0x621E20](&OBJC_CLASS___GADMConfig, "alloc");
+  v7 = -[GADMConfig initWithAppKey:configDict:errorReturn:](
+         v6,
+         "initWithAppKey:configDict:errorReturn:",
+         self->adUnitID_,
+         v5,
+         v18);
+  v8 = MEMORY[0x621E28](v7, "autorelease");
+  if ( v18[0] )
+  {
+    -[GADObjectPrivate changeState:](self, "changeState:", 7);
+    v9 = -[GADObjectPrivate delegateManager](self, "delegateManager");
+    -[GADDelegateManager didFailToReceiveAdWithError:](v9, "didFailToReceiveAdWithError:", v18[0]);
+  }
+  else
+  {
+    if ( !-[GADObjectPrivate adMediationGlue](self, "adMediationGlue") )
+    {
+      v10 = MEMORY[0x621E24](&OBJC_CLASS___GADMToGADGlue, "alloc");
+      v11 = -[GADMToGADGlue initWithGADObject:](v10, "initWithGADObject:", self);
+      v12 = MEMORY[0x621E2C](v11, "autorelease");
+      -[GADObjectPrivate setAdMediationGlue:](self, "setAdMediationGlue:", v12);
+    }
+    v13 = -[GADObjectPrivate adMediationGlue](self, "adMediationGlue");
+    v14 = -[GADObjectPrivate adType](self, "adType");
+    -[GADMToGADGlue requestAdWithType:appKey:gadmConfig:](
+      v13,
+      "requestAdWithType:appKey:gadmConfig:",
+      v14,
+      self->adUnitID_,
+      v8);
+    v15 = -[GADObjectPrivate adType](self, "adType");
+    if ( !-[GADAdType isInterstitial](v15, "isInterstitial") )
+    {
+      v16 = -[GADMConfig refreshInterval](v8, "refreshInterval");
+      -[GADObjectPrivate scheduleReloadTimer:](self, "scheduleReloadTimer:", v16, v17);
+    }
+  }
+}
+
+------------------------------
+
+5612. -[GADObjectPrivate addClickTrackingURLs:]  (Address: 0x254e3c)
+伪c代码:
+void __cdecl -[GADObjectPrivate addClickTrackingURLs:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  NSMutableArray *pendingClickURLs; // r0
+
+  pendingClickURLs = self->pendingClickURLs_;
+  if ( pendingClickURLs )
+    MEMORY[0x6214F8](pendingClickURLs, "addObjectsFromArray:", a3);
+  else
+    self->pendingClickURLs_ = (NSMutableArray *)objc_msgSend(a3, "mutableCopy");
+}
+
+------------------------------
+
+5613. -[GADObjectPrivate addTrackingURLs:]  (Address: 0x254e7c)
+伪c代码:
+void __cdecl -[GADObjectPrivate addTrackingURLs:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  NSMutableArray *pendingTrackingURLs; // r0
+
+  pendingTrackingURLs = self->pendingTrackingURLs_;
+  if ( pendingTrackingURLs )
+    MEMORY[0x6214F8](pendingTrackingURLs, "addObjectsFromArray:", a3);
+  else
+    self->pendingTrackingURLs_ = (NSMutableArray *)objc_msgSend(a3, "mutableCopy");
+}
+
+------------------------------
+
+5614. -[GADObjectPrivate setRequestedOrientation:]  (Address: 0x254ebc)
+伪c代码:
+void __cdecl -[GADObjectPrivate setRequestedOrientation:](GADObjectPrivate *self, SEL a2, int a3)
+{
+  if ( a3 )
+    self->supportedOrientations_ = a3;
+}
+
+------------------------------
+
+5615. -[GADObjectPrivate setRefreshRate:]  (Address: 0x254ed4)
+伪c代码:
+void __cdecl -[GADObjectPrivate setRefreshRate:](GADObjectPrivate *self, SEL a2, double a3)
+{
+  self->reloadSeconds_ = a3;
+}
+
+------------------------------
+
+5616. -[GADObjectPrivate handleResponse:withBaseURL:]  (Address: 0x254ee8)
+伪c代码:
+void __cdecl -[GADObjectPrivate handleResponse:withBaseURL:](GADObjectPrivate *self, SEL a2, id a3, id a4)
+{
+  UIView *v7; // r0
+
+  if ( -[GADObjectPrivate isMediating](self, "isMediating") )
+  {
+    -[GADObjectPrivate processMediationResponse:](self, "processMediationResponse:", a3);
+  }
+  else
+  {
+    v7 = -[GADObjectPrivate mediatedAdView](self, "mediatedAdView");
+    MEMORY[0x621E30](v7, "setHidden:", 1);
+    -[GADObjectPrivate showAd:withBaseURL:](self, "showAd:withBaseURL:", a3, a4);
+  }
+}
+
+------------------------------
+
+5617. -[GADObjectPrivate didFailToReceiveAdWithError:]  (Address: 0x254f5c)
+伪c代码:
+void __cdecl -[GADObjectPrivate didFailToReceiveAdWithError:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  GADDelegateManager *v5; // r0
+
+  -[GADObjectPrivate changeState:](self, "changeState:", 7);
+  -[GADObjectPrivate activateReloadTimer](self, "activateReloadTimer");
+  v5 = -[GADObjectPrivate delegateManager](self, "delegateManager");
+  -[GADDelegateManager didFailToReceiveAdWithError:](v5, "didFailToReceiveAdWithError:", a3);
+}
+
+------------------------------
+
+5618. -[GADObjectPrivate adUnitID]  (Address: 0x254fb0)
+伪c代码:
+NSString *__cdecl -[GADObjectPrivate adUnitID](GADObjectPrivate *self, SEL a2)
+{
+  return (NSString *)objc_getProperty(self, a2, 40, 0);
+}
+
+------------------------------
+
+5619. -[GADObjectPrivate setAdUnitID:]  (Address: 0x254fc8)
+伪c代码:
+void __cdecl -[GADObjectPrivate setAdUnitID:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 40, a3, 0, 1);
+}
+
+------------------------------
+
+5620. -[GADObjectPrivate rootViewController]  (Address: 0x254fec)
+伪c代码:
+UIViewController *__cdecl -[GADObjectPrivate rootViewController](GADObjectPrivate *self, SEL a2)
+{
+  return self->rootViewController_;
+}
+
+------------------------------
+
+5621. -[GADObjectPrivate setRootViewController:]  (Address: 0x254ffc)
+伪c代码:
+void __cdecl -[GADObjectPrivate setRootViewController:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  self->rootViewController_ = (UIViewController *)a3;
+}
+
+------------------------------
+
+5622. -[GADObjectPrivate adType]  (Address: 0x25500c)
+伪c代码:
+GADAdType *__cdecl -[GADObjectPrivate adType](GADObjectPrivate *self, SEL a2)
+{
+  return self->adType_;
+}
+
+------------------------------
+
+5623. -[GADObjectPrivate webView]  (Address: 0x25501c)
+伪c代码:
+GADWebView *__cdecl -[GADObjectPrivate webView](GADObjectPrivate *self, SEL a2)
+{
+  return self->webView_;
+}
+
+------------------------------
+
+5624. -[GADObjectPrivate setWebView:]  (Address: 0x25502c)
+伪c代码:
+void __cdecl -[GADObjectPrivate setWebView:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 56, a3, 0, 0);
+}
+
+------------------------------
+
+5625. -[GADObjectPrivate adView]  (Address: 0x255050)
+伪c代码:
+GADBannerView *__cdecl -[GADObjectPrivate adView](GADObjectPrivate *self, SEL a2)
+{
+  return self->adView_;
+}
+
+------------------------------
+
+5626. -[GADObjectPrivate request]  (Address: 0x255060)
+伪c代码:
+GADRequestPrivate *__cdecl -[GADObjectPrivate request](GADObjectPrivate *self, SEL a2)
+{
+  return self->request_;
+}
+
+------------------------------
+
+5627. -[GADObjectPrivate state]  (Address: 0x255070)
+伪c代码:
+int __cdecl -[GADObjectPrivate state](GADObjectPrivate *self, SEL a2)
+{
+  return self->state_;
+}
+
+------------------------------
+
+5628. -[GADObjectPrivate timeLastLoaded]  (Address: 0x255080)
+伪c代码:
+double __cdecl -[GADObjectPrivate timeLastLoaded](GADObjectPrivate *self, SEL a2)
+{
+  return self->timeLastLoaded_;
+}
+
+------------------------------
+
+5629. -[GADObjectPrivate hasAutoRefreshed]  (Address: 0x255098)
+伪c代码:
+char __cdecl -[GADObjectPrivate hasAutoRefreshed](GADObjectPrivate *self, SEL a2)
+{
+  return self->hasAutoRefreshed_;
+}
+
+------------------------------
+
+5630. -[GADObjectPrivate supportedOrientations]  (Address: 0x2550a8)
+伪c代码:
+int __cdecl -[GADObjectPrivate supportedOrientations](GADObjectPrivate *self, SEL a2)
+{
+  return self->supportedOrientations_;
+}
+
+------------------------------
+
+5631. -[GADObjectPrivate setSupportedOrientations:]  (Address: 0x2550b8)
+伪c代码:
+void __cdecl -[GADObjectPrivate setSupportedOrientations:](GADObjectPrivate *self, SEL a2, int a3)
+{
+  self->supportedOrientations_ = a3;
+}
+
+------------------------------
+
+5632. -[GADObjectPrivate isMediating]  (Address: 0x2550c8)
+伪c代码:
+char __cdecl -[GADObjectPrivate isMediating](GADObjectPrivate *self, SEL a2)
+{
+  return self->isMediating_;
+}
+
+------------------------------
+
+5633. -[GADObjectPrivate setIsMediating:]  (Address: 0x2550d8)
+伪c代码:
+void __cdecl -[GADObjectPrivate setIsMediating:](GADObjectPrivate *self, SEL a2, char a3)
+{
+  self->isMediating_ = a3;
+}
+
+------------------------------
+
+5634. -[GADObjectPrivate isMRAID]  (Address: 0x2550e8)
+伪c代码:
+char __cdecl -[GADObjectPrivate isMRAID](GADObjectPrivate *self, SEL a2)
+{
+  return self->isMRAID_;
+}
+
+------------------------------
+
+5635. -[GADObjectPrivate setIsMRAID:]  (Address: 0x2550f8)
+伪c代码:
+void __cdecl -[GADObjectPrivate setIsMRAID:](GADObjectPrivate *self, SEL a2, char a3)
+{
+  self->isMRAID_ = a3;
+}
+
+------------------------------
+
+5636. -[GADObjectPrivate adMediationGlue]  (Address: 0x255108)
+伪c代码:
+GADMToGADGlue *__cdecl -[GADObjectPrivate adMediationGlue](GADObjectPrivate *self, SEL a2)
+{
+  return self->adMediationGlue_;
+}
+
+------------------------------
+
+5637. -[GADObjectPrivate setAdMediationGlue:]  (Address: 0x255118)
+伪c代码:
+void __cdecl -[GADObjectPrivate setAdMediationGlue:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 88, a3, 0, 0);
+}
+
+------------------------------
+
+5638. -[GADObjectPrivate adDebugDialog]  (Address: 0x25513c)
+伪c代码:
+NSString *__cdecl -[GADObjectPrivate adDebugDialog](GADObjectPrivate *self, SEL a2)
+{
+  return (NSString *)objc_getProperty(self, a2, 92, 0);
+}
+
+------------------------------
+
+5639. -[GADObjectPrivate setAdDebugDialog:]  (Address: 0x255154)
+伪c代码:
+void __cdecl -[GADObjectPrivate setAdDebugDialog:](GADObjectPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 92, a3, 0, 1);
+}
+
+------------------------------
+

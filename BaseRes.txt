@@ -1,0 +1,109 @@
+
+9394. __ZN4Sexy15ResourceManager7BaseRes14DeleteResourceEv  (Address: 0x38b844)
+伪c代码:
+void __fastcall Sexy::ResourceManager::BaseRes::DeleteResource(Sexy::ResourceManager::BaseRes *this)
+{
+  ;
+}
+
+
+9395. __ZN4Sexy15ResourceManager7BaseRes11ApplyConfigEv  (Address: 0x38b848)
+伪c代码:
+void __fastcall Sexy::ResourceManager::BaseRes::ApplyConfig(Sexy::ResourceManager::BaseRes *this)
+{
+  ;
+}
+
+
+9396. __ZN4Sexy15ResourceManager7BaseResC2Ev  (Address: 0x38b84c)
+伪c代码:
+void __fastcall Sexy::ResourceManager::BaseRes::BaseRes(Sexy::ResourceManager::BaseRes *this)
+{
+  *(_DWORD *)this = off_5359B8;
+  *((_DWORD *)this + 3) = 0;
+  std::string::string((Sexy::ResourceManager::BaseRes *)((char *)this + 48));
+  std::string::string((Sexy::ResourceManager::BaseRes *)((char *)this + 52));
+  std::string::string((Sexy::ResourceManager::BaseRes *)((char *)this + 56));
+  std::string::string((Sexy::ResourceManager::BaseRes *)((char *)this + 60));
+  *((_DWORD *)this + 20) = 0;
+  *((_DWORD *)this + 21) = 0;
+  *((_DWORD *)this + 22) = 0;
+  *((_DWORD *)this + 23) = 0;
+  *((_DWORD *)this + 19) = 0;
+  *((_DWORD *)this + 21) = (char *)this + 76;
+  *((_DWORD *)this + 22) = (char *)this + 76;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_BYTE *)this + 20) = 0;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 16) = 0;
+  *((_DWORD *)this + 17) = 0;
+  *((_DWORD *)this + 8) = 0;
+  *((_DWORD *)this + 9) = 0;
+  *((_DWORD *)this + 10) = 0;
+  *((_DWORD *)this + 11) = 0;
+}
+
+
+9397. __ZN4Sexy15ResourceManager7BaseResD1Ev  (Address: 0x38babc)
+伪c代码:
+void __fastcall Sexy::ResourceManager::BaseRes::~BaseRes(Sexy::ResourceManager::BaseRes *this)
+{
+  Sexy::ResourceManager::BaseRes::~BaseRes(this);
+}
+
+
+9398. __ZN4Sexy15ResourceManager7BaseResD0Ev  (Address: 0x38bacc)
+伪c代码:
+void __fastcall Sexy::ResourceManager::BaseRes::~BaseRes(Sexy::ResourceManager::BaseRes *this)
+{
+  _DWORD *v1; // r0
+  int v2; // r1
+
+  *(_DWORD *)this = off_5359B8;
+  std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_erase(
+    (int)this + 72,
+    *((_DWORD *)this + 20));
+  std::string::~string((Sexy::ResourceManager::BaseRes *)((char *)this + 60));
+  std::string::~string((Sexy::ResourceManager::BaseRes *)((char *)this + 56));
+  std::string::~string((Sexy::ResourceManager::BaseRes *)((char *)this + 52));
+  std::string::~string((Sexy::ResourceManager::BaseRes *)((char *)this + 48));
+  v1 = (_DWORD *)*((_DWORD *)this + 3);
+  if ( v1 )
+  {
+    v2 = v1[4] - 1;
+    v1[4] = v2;
+    if ( !v2 )
+      (*(void (__fastcall **)(_DWORD *))(*v1 + 8))(v1);
+    *((_DWORD *)this + 3) = 0;
+  }
+  operator delete(this);
+}
+
+
+9407. __ZN4Sexy15ResourceManager7BaseResD2Ev  (Address: 0x38bedc)
+伪c代码:
+void __fastcall Sexy::ResourceManager::BaseRes::~BaseRes(Sexy::ResourceManager::BaseRes *this)
+{
+  _DWORD *v1; // r0
+  int v2; // r1
+
+  *(_DWORD *)this = off_5359B8;
+  std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_erase(
+    (int)this + 72,
+    *((_DWORD *)this + 20));
+  std::string::~string((Sexy::ResourceManager::BaseRes *)((char *)this + 60));
+  std::string::~string((Sexy::ResourceManager::BaseRes *)((char *)this + 56));
+  std::string::~string((Sexy::ResourceManager::BaseRes *)((char *)this + 52));
+  std::string::~string((Sexy::ResourceManager::BaseRes *)((char *)this + 48));
+  v1 = (_DWORD *)*((_DWORD *)this + 3);
+  if ( v1 )
+  {
+    v2 = v1[4] - 1;
+    v1[4] = v2;
+    if ( !v2 )
+      (*(void (__fastcall **)(_DWORD *))(*v1 + 8))(v1);
+    *((_DWORD *)this + 3) = 0;
+  }
+}
+

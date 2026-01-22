@@ -1,0 +1,9 @@
+5883. -[GADSearchObjectPrivate jsBuildAdURL]  (Address: 0x25ca94)
+伪c代码:
+id __cdecl -[GADSearchObjectPrivate jsBuildAdURL](GADSearchObjectPrivate *self, SEL a2)
+{
+  return CFSTR("http://www.gstatic.com/safa/sdk-core-v40.js");
+}
+
+------------------------------
+

@@ -1,0 +1,73 @@
+
+9558. __ZN4Sexy21NullLeaderboardDriver4InitEv  (Address: 0x397d20)
+伪c代码:
+int __fastcall Sexy::NullLeaderboardDriver::Init(Sexy::NullLeaderboardDriver *this)
+{
+  return 1;
+}
+
+
+9559. __ZN4Sexy21NullLeaderboardDriver6UpdateEv  (Address: 0x397d28)
+伪c代码:
+void __fastcall Sexy::NullLeaderboardDriver::Update(Sexy::NullLeaderboardDriver *this)
+{
+  ;
+}
+
+
+9560. __ZN4Sexy21NullLeaderboardDriver14RegisterSchemaESsPNS_17LeaderboardSchemaE  (Address: 0x397d2c)
+伪c代码:
+void Sexy::NullLeaderboardDriver::RegisterSchema()
+{
+  ;
+}
+
+
+9561. __ZN4Sexy21NullLeaderboardDriver9GetSchemaESs  (Address: 0x397d30)
+伪c代码:
+int Sexy::NullLeaderboardDriver::GetSchema()
+{
+  return 0;
+}
+
+
+9562. __ZN4Sexy21NullLeaderboardDriver14MaxReadEntriesEv  (Address: 0x397d38)
+伪c代码:
+int __fastcall Sexy::NullLeaderboardDriver::MaxReadEntries(Sexy::NullLeaderboardDriver *this)
+{
+  return 100;
+}
+
+
+9563. __ZN4Sexy21NullLeaderboardDriver15StartWriteScoreEPNS_11UserProfileESsRKSsPNS_16LeaderboardEntryE  (Address: 0x397d40)
+伪c代码:
+int Sexy::NullLeaderboardDriver::StartWriteScore()
+{
+  return 0;
+}
+
+
+9564. __ZN4Sexy21NullLeaderboardDriver15StartReadScoresEPNS_11UserProfileESsRKSsNS_11Leaderboard4TypeEjj  (Address: 0x397d48)
+伪c代码:
+int Sexy::NullLeaderboardDriver::StartReadScores()
+{
+  return 0;
+}
+
+
+9565. __ZN4Sexy21NullLeaderboardDriverD1Ev  (Address: 0x397d50)
+伪c代码:
+void __fastcall Sexy::NullLeaderboardDriver::~NullLeaderboardDriver(Sexy::NullLeaderboardDriver *this)
+{
+  *(_DWORD *)this = off_546A88;
+}
+
+
+9566. __ZN4Sexy21NullLeaderboardDriverD0Ev  (Address: 0x397d68)
+伪c代码:
+void __fastcall Sexy::NullLeaderboardDriver::~NullLeaderboardDriver(Sexy::NullLeaderboardDriver *this)
+{
+  *(_DWORD *)this = off_546A88;
+  operator delete(this);
+}
+

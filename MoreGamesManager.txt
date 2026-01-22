@@ -1,0 +1,1636 @@
+
+4205. __ZN4Sexy16MoreGamesManager15GetPlatformNameEv  (Address: 0x1d543c)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::GetPlatformName(Sexy::MoreGamesManager *this, int a2)
+{
+  bool v2; // zf
+  _BYTE *v3; // r0
+  int v4; // [sp+0h] [bp-B0h]
+  _BYTE v6[8]; // [sp+8h] [bp-A8h] BYREF
+  _BYTE v7[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE v8[8]; // [sp+18h] [bp-98h] BYREF
+
+  v4 = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a2 + 24) + 1652) + 388);
+  if ( v4 >= 960 )
+  {
+    if ( v4 != 960 )
+      goto LABEL_6;
+LABEL_9:
+    std::allocator<char>::allocator(v7, a2);
+    std::string::string(this, "ios/iphone4", v7);
+    v3 = v7;
+    goto LABEL_10;
+  }
+  v2 = v4 == 320;
+  if ( v4 != 320 )
+    v2 = v4 == 480;
+  if ( v2 )
+  {
+    std::allocator<char>::allocator(v6, a2);
+    std::string::string(this, "ios/iphone3g", v6);
+    v3 = v6;
+    goto LABEL_10;
+  }
+  if ( v4 == 640 )
+    goto LABEL_9;
+LABEL_6:
+  std::allocator<char>::allocator(v8, a2);
+  std::string::string(this, "ios/ipad", v8);
+  v3 = v8;
+LABEL_10:
+  std::allocator<char>::~allocator(v3);
+}
+
+
+4207. __ZN4Sexy16MoreGamesManager14GetManifestURLEv  (Address: 0x1d5620)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::GetManifestURL(Sexy::MoreGamesManager *this, int a2)
+{
+  _BYTE v3[8]; // [sp+8h] [bp-D0h] BYREF
+  _BYTE v4[8]; // [sp+10h] [bp-C8h] BYREF
+  _BYTE v5[8]; // [sp+18h] [bp-C0h] BYREF
+  _BYTE v6[8]; // [sp+20h] [bp-B8h] BYREF
+  _BYTE v7[8]; // [sp+28h] [bp-B0h] BYREF
+  _BYTE v8[8]; // [sp+30h] [bp-A8h] BYREF
+  _BYTE v9[8]; // [sp+38h] [bp-A0h] BYREF
+  _BYTE v10[4]; // [sp+40h] [bp-98h] BYREF
+  std::string *v11; // [sp+44h] [bp-94h]
+
+  v11 = this;
+  std::string::string(this);
+  std::string::string((std::string *)v3, (const std::string *)(a2 + 36));
+  std::string::operator=(v11, v3);
+  std::string::~string((std::string *)v3);
+  if ( std::string::length((std::string *)(a2 + 28)) )
+  {
+    std::string::string((std::string *)v5, v11);
+    std::string::append((std::string *)v5, (const std::string *)(a2 + 28));
+    std::string::string((std::string *)v4, (const std::string *)v5);
+    std::string::append((std::string *)v4, "/");
+    std::string::operator=(v11, v4);
+    std::string::~string((std::string *)v4);
+    std::string::~string((std::string *)v5);
+  }
+  std::string::string((std::string *)v6, v11);
+  std::string::append((std::string *)v6, "games/");
+  std::string::operator=(v11, v6);
+  std::string::~string((std::string *)v6);
+  std::string::string((std::string *)v8, v11);
+  std::string::append((std::string *)v8, (const std::string *)(a2 + 32));
+  std::string::string((std::string *)v7, (const std::string *)v8);
+  std::string::append((std::string *)v7, "/");
+  std::string::operator=(v11, v7);
+  std::string::~string((std::string *)v7);
+  std::string::~string((std::string *)v8);
+  (*(void (__fastcall **)(_BYTE *))(*(_DWORD *)a2 + 48))(v10);
+  std::string::string((std::string *)v9, v11);
+  std::string::append((std::string *)v9, (const std::string *)v10);
+  std::string::operator=(v11, v9);
+  std::string::~string((std::string *)v9);
+  std::string::~string((std::string *)v10);
+}
+
+
+4210. __ZN4Sexy16MoreGamesManagerD0Ev  (Address: 0x1d60dc)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::~MoreGamesManager(Sexy::MoreGamesManager *this)
+{
+  Sexy::MoreGamesManager **v1; // r0
+  Sexy::MoreGamesManager *v2; // r5
+  void *v3; // r0
+
+  *(_DWORD *)this = off_541A78;
+  *((_DWORD *)this + 1) = off_541AB4;
+  std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::_M_erase(
+    (char *)this + 268,
+    *((_DWORD *)this + 69));
+  Sexy::NetworkServiceManager::~NetworkServiceManager((Sexy::MoreGamesManager *)((char *)this + 120));
+  v1 = (Sexy::MoreGamesManager **)*((_DWORD *)this + 17);
+  if ( (Sexy::MoreGamesManager **)((char *)this + 68) != v1 )
+  {
+    do
+    {
+      v2 = *v1;
+      operator delete(v1);
+      v1 = (Sexy::MoreGamesManager **)v2;
+    }
+    while ( (Sexy::MoreGamesManager *)((char *)this + 68) != v2 );
+  }
+  v3 = (void *)*((_DWORD *)this + 10);
+  if ( v3 )
+    operator delete(v3);
+  std::string::~string((Sexy::MoreGamesManager *)((char *)this + 36));
+  std::string::~string((Sexy::MoreGamesManager *)((char *)this + 32));
+  std::string::~string((Sexy::MoreGamesManager *)((char *)this + 28));
+  std::string::~string((Sexy::MoreGamesManager *)((char *)this + 12));
+  std::string::~string((Sexy::MoreGamesManager *)((char *)this + 8));
+  operator delete(this);
+}
+
+
+4211. __ZN4Sexy16MoreGamesManagerD1Ev  (Address: 0x1d63c8)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::~MoreGamesManager(Sexy::MoreGamesManager *this)
+{
+  Sexy::MoreGamesManager::~MoreGamesManager(this);
+}
+
+
+4212. __ZN4Sexy16MoreGamesManager23ServiceRequestCompletedEPKNS_14StructuredDataEPKv  (Address: 0x1d63d8)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::ServiceRequestCompleted(
+        Sexy::MoreGamesManager *this,
+        const Sexy::StructuredData *a2,
+        int a3)
+{
+  _Rb_tree_node_base **p_M_left; // r5
+  _Rb_tree_node_base *inserted; // r1
+  _Rb_tree_node_base *v5; // r0
+  char *v6; // r0
+  void *v7; // r5
+  char v8; // r6
+  const char *v9; // r0
+  int v10; // r4
+  const Sexy::StructuredData::Value *v11; // r0
+  _BYTE v14[32]; // [sp+10h] [bp-E0h] BYREF
+  _BYTE v15[12]; // [sp+30h] [bp-C0h] BYREF
+  int v16; // [sp+3Ch] [bp-B4h] BYREF
+  _BYTE v17[8]; // [sp+40h] [bp-B0h] BYREF
+  _BYTE v18[8]; // [sp+48h] [bp-A8h] BYREF
+  int v19; // [sp+50h] [bp-A0h]
+  int v20; // [sp+54h] [bp-9Ch]
+  void *M_parent; // [sp+5Ch] [bp-94h]
+
+  v16 = a3;
+  p_M_left = (_Rb_tree_node_base **)((char *)this + 276);
+  inserted = (_Rb_tree_node_base *)((char *)this + 272);
+  while ( 1 )
+  {
+    v5 = *p_M_left;
+    if ( !*p_M_left )
+      break;
+    if ( v5[1]._M_color >= a3 )
+    {
+      inserted = *p_M_left;
+      p_M_left = &v5->_M_left;
+    }
+    else
+    {
+      p_M_left = &v5->_M_right;
+    }
+  }
+  if ( inserted == (_Rb_tree_node_base *)((char *)this + 272) || a3 < inserted[1]._M_color )
+  {
+    v19 = a3;
+    v20 = 0;
+    inserted = (_Rb_tree_node_base *)std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::_M_insert_unique(
+                                       (int)this + 268,
+                                       inserted);
+    v6 = (char *)this + 268;
+  }
+  else
+  {
+    v6 = (char *)this + 268;
+  }
+  M_parent = inserted[1]._M_parent;
+  std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::erase(
+    v6,
+    &v16);
+  v7 = M_parent;
+  if ( M_parent )
+  {
+    v8 = *((_BYTE *)M_parent + 28);
+    Sexy::JsonWriter::JsonWriter(v15, 1);
+    if ( Sexy::StructuredData::IntegerForPath(a2, "$.statusCode", 200) == 404 )
+    {
+      *((_BYTE *)this + 300) = 1;
+      v9 = (const char *)std::string::c_str((std::string *)((char *)M_parent + 16));
+      Sexy::StrFormat((Sexy *)v17, "url failed: '%s'", v9);
+      std::string::operator+=((char *)this + 12, v17);
+      std::string::~string((std::string *)v17);
+    }
+    else
+    {
+      if ( *(_DWORD *)M_parent == 1004 )
+      {
+        v10 = MyIntegerForPath(a2, "$.manual_version_id", *((int *)this + 23));
+        if ( *((_DWORD *)this + 23) != v10 )
+        {
+          if ( !v8 )
+            MoreGames::ClearCacheFiles((MoreGames *)7);
+          *((_DWORD *)this + 23) = v10;
+        }
+        if ( *((_DWORD *)this + 26) == 2 )
+        {
+          Sexy::MoreGamesManager::ProcessManifest(this, a2);
+          Sexy::MoreGamesManager::CheckForCompletion(this);
+        }
+      }
+      if ( !v8 )
+      {
+        Sexy::Buffer::Buffer((Sexy::Buffer *)v14);
+        v11 = (const Sexy::StructuredData::Value *)Sexy::StructuredData::Root(a2);
+        Sexy::JsonWriter::Write((Sexy::JsonWriter *)v15, (Sexy::Buffer *)v14, v11);
+        std::string::string((std::string *)v18, (const std::string *)((char *)M_parent + 16));
+        MoreGames::WriteBufferToCacheFile(v18, v14);
+        std::string::~string((std::string *)v18);
+        Sexy::Buffer::~Buffer((Sexy::Buffer *)v14);
+      }
+      if ( v7 )
+      {
+        std::string::~string((std::string *)((char *)M_parent + 16));
+        std::string::~string((std::string *)((char *)M_parent + 12));
+        operator delete(M_parent);
+      }
+    }
+    Sexy::JsonWriter::~JsonWriter((Sexy::JsonWriter *)v15);
+  }
+}
+
+
+4213. __ZN4Sexy16MoreGamesManager23ServiceRequestCompletedERPN8ImageLib5ImageEPKv  (Address: 0x1d6898)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::ServiceRequestCompleted(
+        Sexy::MoreGamesManager *this,
+        ImageLib::Image **a2,
+        int a3)
+{
+  _Rb_tree_node_base **p_M_left; // r5
+  _Rb_tree_node_base *inserted; // r1
+  _Rb_tree_node_base *v5; // r0
+  char *v6; // r0
+  _Rb_tree_node_base *v7; // r4
+  bool v8; // zf
+  _Rb_tree_node_base **M_color; // t1
+  int v10; // r6
+  _Rb_tree_node_base *v11; // r10
+  const unsigned __int8 *Bits; // r1
+  __int64 v13; // r4
+  Sexy::DeviceImage *v14; // r8
+  Sexy::DeviceImage *v15; // r10
+  int v16; // r0
+  char *v17; // r11
+  int v18; // r10
+  char *v19; // r6
+  const void *v20; // r1
+  Sexy::DeviceImage **v21; // r5
+  Sexy::MoreGamesManager *v22; // r8
+  Sexy::DeviceImage *i; // r1
+  __int64 v24; // r0
+  unsigned int v25; // r2
+  int v26; // r3
+  void *v27; // [sp+0h] [bp-D8h]
+  Sexy::DeviceImage *v30; // [sp+Ch] [bp-CCh]
+  _BYTE v31[28]; // [sp+10h] [bp-C8h] BYREF
+  int v32; // [sp+2Ch] [bp-ACh] BYREF
+  _BYTE v33[8]; // [sp+30h] [bp-A8h] BYREF
+  int v34; // [sp+38h] [bp-A0h]
+  int v35; // [sp+3Ch] [bp-9Ch]
+  void *M_parent; // [sp+40h] [bp-98h]
+  Sexy::DeviceImage *v37; // [sp+44h] [bp-94h]
+
+  v32 = a3;
+  p_M_left = (_Rb_tree_node_base **)((char *)this + 276);
+  inserted = (_Rb_tree_node_base *)((char *)this + 272);
+  while ( 1 )
+  {
+    v5 = *p_M_left;
+    if ( !*p_M_left )
+      break;
+    if ( v5[1]._M_color >= a3 )
+    {
+      inserted = *p_M_left;
+      p_M_left = &v5->_M_left;
+    }
+    else
+    {
+      p_M_left = &v5->_M_right;
+    }
+  }
+  if ( inserted == (_Rb_tree_node_base *)((char *)this + 272) || a3 < inserted[1]._M_color )
+  {
+    v34 = a3;
+    v35 = 0;
+    inserted = (_Rb_tree_node_base *)std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::_M_insert_unique(
+                                       (int)this + 268,
+                                       inserted);
+    v6 = (char *)this + 268;
+  }
+  else
+  {
+    v6 = (char *)this + 268;
+  }
+  M_parent = inserted[1]._M_parent;
+  std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::erase(
+    v6,
+    &v32);
+  v27 = M_parent;
+  if ( M_parent )
+  {
+    v7 = (_Rb_tree_node_base *)*((_DWORD *)M_parent + 2);
+    v8 = v7 == 0;
+    if ( v7 )
+    {
+      M_color = (_Rb_tree_node_base **)v7[3]._M_color;
+      v7 += 3;
+      p_M_left = M_color;
+      v8 = M_color == (_Rb_tree_node_base **)v7;
+    }
+    if ( !v8 )
+    {
+      v10 = v32;
+      do
+      {
+        v11 = *p_M_left;
+        if ( p_M_left[2] == (_Rb_tree_node_base *)v10 )
+        {
+          std::_List_node_base::unhook((std::_List_node_base *)p_M_left);
+          operator delete(p_M_left);
+        }
+        p_M_left = (_Rb_tree_node_base **)v11;
+      }
+      while ( v11 != v7 );
+    }
+    if ( !*((_BYTE *)M_parent + 28) && !*((_BYTE *)this + 304) )
+    {
+      Sexy::Buffer::Buffer((Sexy::Buffer *)v31);
+      Sexy::Buffer::WriteInt32((Sexy::Buffer *)v31, *((_DWORD *)*a2 + 1));
+      Sexy::Buffer::WriteInt32((Sexy::Buffer *)v31, *((_DWORD *)*a2 + 2));
+      Bits = (const unsigned __int8 *)ImageLib::Image::GetBits(*a2);
+      Sexy::Buffer::WriteBytes((Sexy::Buffer *)v31, Bits, 4 * *((_DWORD *)*a2 + 1) * *((_DWORD *)*a2 + 2));
+      std::string::string((std::string *)v33, (const std::string *)((char *)M_parent + 16));
+      MoreGames::WriteBufferToCacheFile(v33, v31);
+      std::string::~string((std::string *)v33);
+      Sexy::Buffer::~Buffer((Sexy::Buffer *)v31);
+    }
+    v13 = *(_QWORD *)((char *)*a2 + 4);
+    v37 = (Sexy::DeviceImage *)operator new(0xC8u);
+    v30 = v37;
+    Sexy::DeviceImage::DeviceImage(v37);
+    v14 = v37;
+    v15 = v37;
+    (*(void (__fastcall **)(Sexy::DeviceImage *, int))(*(_DWORD *)v37 + 124))(v37, 1);
+    (*(void (__fastcall **)(Sexy::DeviceImage *, _DWORD, _DWORD))(*(_DWORD *)v14 + 76))(v30, v13, HIDWORD(v13));
+    (*(void (__fastcall **)(Sexy::DeviceImage *, int, int))(*(_DWORD *)v14 + 120))(v15, 1, 1);
+    v16 = (*(int (__fastcall **)(Sexy::DeviceImage *))(*(_DWORD *)v14 + 80))(v30);
+    if ( SHIDWORD(v13) >= 1 )
+    {
+      v17 = (char *)v16;
+      v18 = 4 * *((_DWORD *)v37 + 5);
+      v19 = (char *)*((_DWORD *)*a2 + 3);
+      LODWORD(v13) = 4 * *((_DWORD *)*a2 + 1);
+      do
+      {
+        v20 = v19;
+        v19 += v13;
+        memcpy(v17, v20, v13);
+        v17 += v18;
+        --HIDWORD(v13);
+      }
+      while ( HIDWORD(v13) );
+    }
+    (*(void (__fastcall **)(Sexy::DeviceImage *))(*(_DWORD *)v14 + 48))(v30);
+    (*(void (__fastcall **)(Sexy::DeviceImage *))(*(_DWORD *)v14 + 52))(v30);
+    v21 = (Sexy::DeviceImage **)*((_DWORD *)M_parent + 1);
+    *v21 = v37;
+    v22 = (Sexy::MoreGamesManager *)*((_DWORD *)this + 17);
+    if ( v22 != (Sexy::MoreGamesManager *)((char *)this + 68) )
+    {
+      for ( i = v37; ; i = *v21 )
+      {
+        (***((void (__fastcall ****)(_DWORD, Sexy::DeviceImage *))v22 + 2))(*((_DWORD *)v22 + 2), i);
+        v22 = *(Sexy::MoreGamesManager **)v22;
+        if ( v22 == (Sexy::MoreGamesManager *)((char *)this + 68) )
+          break;
+      }
+    }
+    if ( *(_DWORD *)M_parent == 1001 )
+    {
+      v24 = *((_QWORD *)this + 5);
+      if ( HIDWORD(v24) != (_DWORD)v24 )
+      {
+        v25 = 0;
+        do
+        {
+          v26 = *(_DWORD *)(v24 + 4 * v25);
+          if ( *(_DWORD *)(v26 + 36) == 2 )
+          {
+            *(_DWORD *)(v26 + 12) = *((_DWORD *)this + 19);
+            v24 = *((_QWORD *)this + 5);
+          }
+          ++v25;
+        }
+        while ( (HIDWORD(v24) - (int)v24) >> 2 > v25 );
+      }
+    }
+    if ( v27 )
+    {
+      std::string::~string((std::string *)((char *)M_parent + 16));
+      std::string::~string((std::string *)((char *)M_parent + 12));
+      operator delete(M_parent);
+    }
+    Sexy::MoreGamesManager::CheckForCompletion(this);
+  }
+}
+
+
+4214. __ZN4Sexy16MoreGamesManager23ServiceRequestCompletedEPKNS_6BufferEPKv  (Address: 0x1d6e3c)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::ServiceRequestCompleted(
+        Sexy::MoreGamesManager *this,
+        const Sexy::Buffer *a2,
+        int a3)
+{
+  std::_List_node_base *v3; // r6
+  _Rb_tree_node_base **p_M_left; // r5
+  _Rb_tree_node_base *inserted; // r1
+  _Rb_tree_node_base *v6; // r0
+  char *v7; // r0
+  void *v8; // r4
+  std::_List_node_base *v9; // r5
+  bool v10; // zf
+  std::_List_node_base *v11; // t1
+  int v12; // r8
+  std::_List_node_base *v13; // r11
+  const char *DataPtr; // r0
+  _DWORD v17[4]; // [sp+Ch] [bp-A4h] BYREF
+  void *M_parent; // [sp+1Ch] [bp-94h]
+
+  v17[0] = a3;
+  p_M_left = (_Rb_tree_node_base **)((char *)this + 276);
+  inserted = (_Rb_tree_node_base *)((char *)this + 272);
+  while ( 1 )
+  {
+    v6 = *p_M_left;
+    if ( !*p_M_left )
+      break;
+    if ( v6[1]._M_color >= a3 )
+    {
+      inserted = *p_M_left;
+      p_M_left = &v6->_M_left;
+    }
+    else
+    {
+      p_M_left = &v6->_M_right;
+    }
+  }
+  if ( inserted == (_Rb_tree_node_base *)((char *)this + 272) || a3 < inserted[1]._M_color )
+  {
+    v17[1] = a3;
+    v17[2] = 0;
+    inserted = (_Rb_tree_node_base *)std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::_M_insert_unique(
+                                       (int)this + 268,
+                                       inserted);
+    v7 = (char *)this + 268;
+  }
+  else
+  {
+    v7 = (char *)this + 268;
+  }
+  M_parent = inserted[1]._M_parent;
+  std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::erase(
+    v7,
+    v17);
+  v8 = M_parent;
+  if ( M_parent )
+  {
+    v9 = (std::_List_node_base *)*((_DWORD *)M_parent + 2);
+    v10 = v9 == 0;
+    if ( v9 )
+    {
+      v11 = (std::_List_node_base *)*((_DWORD *)v9 + 12);
+      v9 = (std::_List_node_base *)((char *)v9 + 48);
+      v3 = v11;
+      v10 = v11 == v9;
+    }
+    if ( !v10 )
+    {
+      v12 = v17[0];
+      do
+      {
+        v13 = *(std::_List_node_base **)v3;
+        if ( *((_DWORD *)v3 + 2) == v12 )
+        {
+          std::_List_node_base::unhook(v3);
+          operator delete(v3);
+        }
+        v3 = v13;
+      }
+      while ( v13 != v9 );
+    }
+    DataPtr = (const char *)Sexy::Buffer::GetDataPtr(a2);
+    fputs(DataPtr, __stderrp);
+    if ( v8 )
+    {
+      std::string::~string((std::string *)((char *)M_parent + 16));
+      std::string::~string((std::string *)((char *)M_parent + 12));
+      operator delete(M_parent);
+    }
+    Sexy::MoreGamesManager::CheckForCompletion(this);
+  }
+}
+
+
+4215. __ZN4Sexy16MoreGamesManager20ServiceRequestFailedEPKNS_14StructuredDataEPKv  (Address: 0x1d7094)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::ServiceRequestFailed(
+        Sexy::MoreGamesManager *this,
+        const Sexy::StructuredData *a2,
+        int a3)
+{
+  _Rb_tree_node_base **p_M_left; // r5
+  _Rb_tree_node_base *v4; // r1
+  _Rb_tree_node_base *v5; // r0
+  int inserted; // r0
+  std::string *v7; // r6
+  const char *v8; // r0
+  int v10; // [sp+Ch] [bp-ACh] BYREF
+  _BYTE v11[8]; // [sp+10h] [bp-A8h] BYREF
+  int v12; // [sp+18h] [bp-A0h]
+  int v13; // [sp+1Ch] [bp-9Ch]
+  void *v14; // [sp+24h] [bp-94h]
+
+  v10 = a3;
+  *((_BYTE *)this + 300) = 1;
+  p_M_left = (_Rb_tree_node_base **)((char *)this + 276);
+  v4 = (_Rb_tree_node_base *)((char *)this + 272);
+  while ( 1 )
+  {
+    v5 = *p_M_left;
+    if ( !*p_M_left )
+      break;
+    if ( v5[1]._M_color >= a3 )
+    {
+      v4 = *p_M_left;
+      p_M_left = &v5->_M_left;
+    }
+    else
+    {
+      p_M_left = &v5->_M_right;
+    }
+  }
+  if ( v4 == (_Rb_tree_node_base *)((char *)this + 272) || a3 < v4[1]._M_color )
+  {
+    v12 = a3;
+    v13 = 0;
+    inserted = std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::_M_insert_unique(
+                 (int)this + 268,
+                 v4);
+  }
+  else
+  {
+    inserted = (int)v4;
+  }
+  v14 = *(void **)(inserted + 20);
+  if ( v14 )
+  {
+    std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::erase(
+      (char *)this + 268,
+      &v10);
+    v7 = (std::string *)((char *)v14 + 16);
+    v8 = (const char *)std::string::c_str((std::string *)((char *)v14 + 16));
+    Sexy::StrFormat((Sexy *)v11, "url failed: '%s'", v8);
+    std::string::operator+=((char *)this + 12, v11);
+    std::string::~string((std::string *)v11);
+    std::string::~string(v7);
+    std::string::~string((std::string *)((char *)v14 + 12));
+    operator delete(v14);
+    Sexy::MoreGamesManager::CheckForCompletion(this);
+  }
+}
+
+
+4216. __ZThn4_N4Sexy16MoreGamesManager23ServiceRequestCompletedEPKNS_14StructuredDataEPKv  (Address: 0x1d7304)
+伪c代码:
+void __fastcall `non-virtual thunk to'Sexy::MoreGamesManager::ServiceRequestCompleted(
+        Sexy::MoreGamesManager *this,
+        const Sexy::StructuredData *a2,
+        int a3)
+{
+  Sexy::MoreGamesManager::ServiceRequestCompleted((Sexy::MoreGamesManager *)((char *)this - 4), a2, a3);
+}
+
+
+4217. __ZThn4_N4Sexy16MoreGamesManager23ServiceRequestCompletedERPN8ImageLib5ImageEPKv  (Address: 0x1d7318)
+伪c代码:
+void __fastcall `non-virtual thunk to'Sexy::MoreGamesManager::ServiceRequestCompleted(
+        Sexy::MoreGamesManager *this,
+        ImageLib::Image **a2,
+        int a3)
+{
+  Sexy::MoreGamesManager::ServiceRequestCompleted((Sexy::MoreGamesManager *)((char *)this - 4), a2, a3);
+}
+
+
+4218. __ZThn4_N4Sexy16MoreGamesManager23ServiceRequestCompletedEPKNS_6BufferEPKv  (Address: 0x1d732c)
+伪c代码:
+void __fastcall `non-virtual thunk to'Sexy::MoreGamesManager::ServiceRequestCompleted(
+        Sexy::MoreGamesManager *this,
+        const Sexy::Buffer *a2,
+        int a3)
+{
+  Sexy::MoreGamesManager::ServiceRequestCompleted((Sexy::MoreGamesManager *)((char *)this - 4), a2, a3);
+}
+
+
+4219. __ZThn4_N4Sexy16MoreGamesManager20ServiceRequestFailedEPKNS_14StructuredDataEPKv  (Address: 0x1d7340)
+伪c代码:
+void __fastcall `non-virtual thunk to'Sexy::MoreGamesManager::ServiceRequestFailed(
+        Sexy::MoreGamesManager *this,
+        const Sexy::StructuredData *a2,
+        int a3)
+{
+  Sexy::MoreGamesManager::ServiceRequestFailed((Sexy::MoreGamesManager *)((char *)this - 4), a2, a3);
+}
+
+
+4220. __ZN4Sexy16MoreGamesManagerD2Ev  (Address: 0x1d7354)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::~MoreGamesManager(Sexy::MoreGamesManager *this)
+{
+  Sexy::MoreGamesManager **v1; // r0
+  Sexy::MoreGamesManager *v2; // r5
+  void *v3; // r0
+
+  *(_DWORD *)this = off_541A78;
+  *((_DWORD *)this + 1) = off_541AB4;
+  std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::_M_erase(
+    (char *)this + 268,
+    *((_DWORD *)this + 69));
+  Sexy::NetworkServiceManager::~NetworkServiceManager((Sexy::MoreGamesManager *)((char *)this + 120));
+  v1 = (Sexy::MoreGamesManager **)*((_DWORD *)this + 17);
+  if ( (Sexy::MoreGamesManager **)((char *)this + 68) != v1 )
+  {
+    do
+    {
+      v2 = *v1;
+      operator delete(v1);
+      v1 = (Sexy::MoreGamesManager **)v2;
+    }
+    while ( (Sexy::MoreGamesManager *)((char *)this + 68) != v2 );
+  }
+  v3 = (void *)*((_DWORD *)this + 10);
+  if ( v3 )
+    operator delete(v3);
+  std::string::~string((Sexy::MoreGamesManager *)((char *)this + 36));
+  std::string::~string((Sexy::MoreGamesManager *)((char *)this + 32));
+  std::string::~string((Sexy::MoreGamesManager *)((char *)this + 28));
+  std::string::~string((Sexy::MoreGamesManager *)((char *)this + 12));
+  std::string::~string((Sexy::MoreGamesManager *)((char *)this + 8));
+}
+
+
+4221. __ZN4Sexy16MoreGamesManager10ProcessSKUEPKNS_14StructuredData5ValueE  (Address: 0x1d7638)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::ProcessSKU(Sexy::MoreGamesManager *this, const Sexy::StructuredData::Value *a2)
+{
+  int v2; // r0
+  char *v3; // r4
+  const char *v4; // r6
+  const char *v5; // r8
+  int v6; // r1
+  _List_node_base *v7; // r5
+  _BYTE *v8; // r5
+  int v9; // r1
+  _List_node_base *v10; // r5
+  _List_node_base *v11; // r0
+  _List_node_base *v12; // r5
+  int v13; // r6
+  _List_node_base *v14; // r6
+  int v15; // r0
+  int v16; // r1
+  int v17; // r0
+  int v18; // r0
+  int v19; // r0
+  int v20; // r0
+  int v21; // r1
+  const char *v22; // r0
+  void *v23; // r6
+  const std::string *v24; // r8
+  _DWORD *v25; // r5
+  _DWORD *v26; // r1
+  _DWORD *v27; // r2
+  _BYTE *v28; // r10
+  int v29; // r5
+  _List_node_base *v30; // r11
+  std::_List_node_base *v31; // r0
+  unsigned __int8 v32; // r6
+  int v33; // r0
+  int v34; // r6
+  unsigned __int8 v35; // r6
+  int v36; // r0
+  ImageLib::Image *v37; // r6
+  int Int32; // r0
+  ImageLib::Image *v39; // r6
+  ImageLib::Image *v40; // r6
+  Sexy::Buffer *v41; // r0
+  int v42; // r1
+  const char *v43; // r0
+  void *v44; // r6
+  const std::string *v45; // r8
+  _DWORD *v46; // r5
+  _DWORD *v47; // r1
+  _DWORD *v48; // r2
+  _BYTE *v49; // r10
+  int v50; // r5
+  _List_node_base *v51; // r11
+  std::_List_node_base *v52; // r0
+  unsigned __int8 v53; // r6
+  int v54; // r0
+  int v55; // r6
+  unsigned __int8 v56; // r6
+  int v57; // r0
+  ImageLib::Image *v58; // r6
+  int v59; // r0
+  ImageLib::Image *v60; // r6
+  ImageLib::Image *v61; // r6
+  _List_node_base **v62; // r1
+  int v63; // r0
+  int v64; // [sp+4h] [bp-22Ch]
+  char *v65; // [sp+8h] [bp-228h]
+  int v66; // [sp+Ch] [bp-224h]
+  char *v67; // [sp+Ch] [bp-224h]
+  std::string *v69; // [sp+14h] [bp-21Ch]
+  ImageLib::Image *v71; // [sp+1Ch] [bp-214h] BYREF
+  _BYTE v72[32]; // [sp+20h] [bp-210h] BYREF
+  _BYTE v73[8]; // [sp+40h] [bp-1F0h] BYREF
+  _BYTE v74[28]; // [sp+48h] [bp-1E8h] BYREF
+  int v75; // [sp+64h] [bp-1CCh] BYREF
+  int v76; // [sp+74h] [bp-1BCh] BYREF
+  ImageLib::Image *v77; // [sp+84h] [bp-1ACh] BYREF
+  _BYTE v78[32]; // [sp+88h] [bp-1A8h] BYREF
+  _BYTE v79[8]; // [sp+A8h] [bp-188h] BYREF
+  _BYTE v80[28]; // [sp+B0h] [bp-180h] BYREF
+  int v81; // [sp+CCh] [bp-164h] BYREF
+  int v82; // [sp+DCh] [bp-154h] BYREF
+  _List_node_base *v83; // [sp+ECh] [bp-144h]
+  _BYTE v84[8]; // [sp+F0h] [bp-140h] BYREF
+  _BYTE v85[8]; // [sp+F8h] [bp-138h] BYREF
+  _BYTE v86[8]; // [sp+100h] [bp-130h] BYREF
+  _BYTE v87[8]; // [sp+108h] [bp-128h] BYREF
+  _BYTE v88[8]; // [sp+110h] [bp-120h] BYREF
+  _BYTE v89[8]; // [sp+118h] [bp-118h] BYREF
+  _BYTE v90[8]; // [sp+120h] [bp-110h] BYREF
+  char v91[8]; // [sp+128h] [bp-108h] BYREF
+  _DWORD v92[2]; // [sp+130h] [bp-100h] BYREF
+  _BYTE v93[8]; // [sp+138h] [bp-F8h] BYREF
+  _BYTE v94[8]; // [sp+140h] [bp-F0h] BYREF
+  _BYTE v95[8]; // [sp+148h] [bp-E8h] BYREF
+  char v96[8]; // [sp+150h] [bp-E0h] BYREF
+  _DWORD v97[2]; // [sp+158h] [bp-D8h] BYREF
+  _BYTE v98[8]; // [sp+160h] [bp-D0h] BYREF
+  char v99[4]; // [sp+168h] [bp-C8h] BYREF
+  void *v100; // [sp+16Ch] [bp-C4h]
+  void **v101; // [sp+170h] [bp-C0h]
+  void **v102; // [sp+174h] [bp-BCh]
+  Sexy::Buffer *v103; // [sp+178h] [bp-B8h]
+  void **v104; // [sp+17Ch] [bp-B4h]
+  void **v105; // [sp+180h] [bp-B0h]
+  Sexy::Buffer *v106; // [sp+184h] [bp-ACh]
+  void *v107; // [sp+188h] [bp-A8h]
+  std::string *v108; // [sp+18Ch] [bp-A4h]
+  ImageLib::Image *v109; // [sp+190h] [bp-A0h]
+  void *v110; // [sp+194h] [bp-9Ch]
+  std::string *v111; // [sp+198h] [bp-98h]
+  ImageLib::Image *v112; // [sp+19Ch] [bp-94h]
+
+  v66 = *((unsigned __int16 *)a2 + 4);
+  v100 = (void *)operator new(0x38u);
+  Sexy::GameInfo::GameInfo((Sexy::GameInfo *)v100);
+  v83 = (_List_node_base *)v100;
+  *((_DWORD *)v100 + 7) = *((_DWORD *)this + 24);
+  v83[4]._M_next = (_List_node_base *)*((_DWORD *)this + 25);
+  v83[1]._M_prev = (_List_node_base *)*((_DWORD *)this + 19);
+  if ( !*((_DWORD *)this + 20) )
+  {
+    v2 = *((_DWORD *)this + 19);
+    if ( v2 )
+      *((_DWORD *)this + 20) = *(_DWORD *)(v2 + 20);
+  }
+  v83[5]._M_next = (_List_node_base *)3;
+  v3 = (char *)a2 + 20;
+  v83[5]._M_prev = (_List_node_base *)3;
+  v101 = (void **)&v82;
+  v102 = (void **)&v81;
+  v104 = (void **)&v76;
+  v105 = (void **)&v75;
+  v103 = (Sexy::Buffer *)v80;
+  v64 = v66 + 1;
+  v106 = (Sexy::Buffer *)v74;
+  v67 = (char *)this + 120;
+  v69 = (Sexy::MoreGamesManager *)((char *)this + 8);
+  v65 = (char *)this + 268;
+  while ( --v64 > 0 )
+  {
+    if ( *(_DWORD *)v3 != 1 )
+      goto LABEL_64;
+    v4 = (const char *)*((_DWORD *)v3 + 1);
+    v5 = (const char *)*((_DWORD *)v3 + 2);
+    if ( !strcasecmp(v4, "display_name") )
+    {
+      v7 = v83;
+      std::allocator<char>::allocator(v86, v6);
+      std::string::string(v85, v5, v86);
+      Sexy::StringToSexyString((Sexy *)v84, (const std::string *)v85);
+      std::wstring::operator=(v7, v84);
+      std::wstring::~wstring(v84);
+      std::string::~string((std::string *)v85);
+      v8 = v86;
+LABEL_8:
+      std::allocator<char>::~allocator(v8);
+      goto LABEL_64;
+    }
+    if ( !strcasecmp(v4, "text") )
+    {
+      v10 = v83;
+      std::allocator<char>::allocator(v89, v9);
+      std::string::string(v88, v5, v89);
+      Sexy::StringToSexyString((Sexy *)v87, (const std::string *)v88);
+      std::wstring::operator=(&v10->_M_prev, v87);
+      std::wstring::~wstring(v87);
+      std::string::~string((std::string *)v88);
+      v8 = v89;
+      goto LABEL_8;
+    }
+    if ( !strcasecmp(v4, "url") )
+    {
+      v11 = v83 + 2;
+LABEL_63:
+      std::string::operator=(v11, v5);
+      goto LABEL_64;
+    }
+    if ( !strcasecmp(v4, "image_x") )
+    {
+      v12 = v83;
+      v13 = 1;
+      if ( strcasecmp(v5, "center") )
+      {
+        v13 = 0;
+        if ( strcasecmp(v5, "left") )
+        {
+          v13 = 0;
+          if ( strcasecmp(v5, "top") )
+          {
+            v13 = 2;
+            if ( strcasecmp(v5, "right") )
+            {
+              v13 = 2;
+              if ( strcasecmp(v5, "bottom") )
+                v13 = 3;
+            }
+          }
+        }
+      }
+      v12[5]._M_next = (_List_node_base *)v13;
+    }
+    else if ( !strcasecmp(v4, "image_y") )
+    {
+      v14 = v83;
+      v15 = strcasecmp(v5, "center");
+      v16 = 1;
+      if ( v15 )
+      {
+        v17 = strcasecmp(v5, "left");
+        v16 = 0;
+        if ( v17 )
+        {
+          v18 = strcasecmp(v5, "top");
+          v16 = 0;
+          if ( v18 )
+          {
+            v19 = strcasecmp(v5, "right");
+            v16 = 2;
+            if ( v19 )
+            {
+              v20 = strcasecmp(v5, "bottom");
+              v16 = 2;
+              if ( v20 )
+                v16 = 3;
+            }
+          }
+        }
+      }
+      v14[5]._M_prev = (_List_node_base *)v16;
+    }
+    else if ( strcasecmp(v4, "width") && strcasecmp(v4, "height") )
+    {
+      if ( !strcasecmp(v4, "image") )
+      {
+        Sexy::StructuredData::StructuredData((Sexy::StructuredData *)v80);
+        std::allocator<char>::allocator(v90, v21);
+        std::string::string(v79, v5, v90);
+        std::allocator<char>::~allocator(v90);
+        Sexy::StructuredData::BeginObject((Sexy::StructuredData *)v80, (const char *)Sexy::StructuredData::noName);
+        v22 = (const char *)std::string::c_str((std::string *)v79);
+        Sexy::StructuredData::AddString((Sexy::StructuredData *)v80, "url", v22);
+        Sexy::StructuredData::EndObject((Sexy::StructuredData *)v80);
+        v107 = (void *)operator new(0x20u);
+        v23 = v107;
+        v108 = (std::string *)((char *)v107 + 12);
+        std::string::string((std::string *)((char *)v107 + 12));
+        v24 = (const std::string *)((char *)v107 + 16);
+        std::string::string((std::string *)((char *)v107 + 16));
+        v25 = v107;
+        *((_DWORD *)v107 + 2) = 0;
+        v26 = v107;
+        *(_DWORD *)v107 = 1000;
+        v27 = v107;
+        *((_DWORD *)v107 + 1) = 0;
+        v28 = v107;
+        *((_BYTE *)v107 + 28) = 0;
+        v27[1] = v83 + 1;
+        *v26 = 1003;
+        std::string::operator=(v108, "product image");
+        v25[2] = v83;
+        std::string::operator=(v24, v79);
+        v29 = *((_DWORD *)this + 74);
+        *((_DWORD *)this + 74) = v29 + 1;
+        v30 = v83;
+        v31 = (std::_List_node_base *)operator new(0xCu);
+        if ( v31 != (std::_List_node_base *)-8 )
+          *((_DWORD *)v31 + 2) = v29;
+        std::_List_node_base::hook(v31, v30 + 6);
+        v92[0] = v29;
+        v92[1] = v23;
+        std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::_M_insert_unique(
+          v91,
+          v65,
+          v92);
+        ++*((_DWORD *)this + 73);
+        std::string::string((std::string *)v93, v24);
+        v32 = *((_BYTE *)this + 304);
+        v33 = std::string::c_str(v69);
+        v34 = MoreGames::CacheFileExists(v93, v32, v33);
+        std::string::~string((std::string *)v93);
+        if ( v34 )
+        {
+          Sexy::Buffer::Buffer((Sexy::Buffer *)v78);
+          std::string::string((std::string *)v94, v24);
+          v35 = *((_BYTE *)this + 304);
+          v36 = std::string::c_str(v69);
+          MoreGames::ReadBufferFromCacheFile(v94, v78, v35, v36);
+          std::string::~string((std::string *)v94);
+          v109 = (ImageLib::Image *)operator new(0x10u);
+          v37 = v109;
+          ImageLib::Image::Image(v109);
+          v77 = v37;
+          Int32 = Sexy::Buffer::ReadInt32((Sexy::Buffer *)v78);
+          *((_DWORD *)v109 + 1) = Int32;
+          v39 = v77;
+          *((_DWORD *)v39 + 2) = Sexy::Buffer::ReadInt32((Sexy::Buffer *)v78);
+          v40 = v77;
+          *((_DWORD *)v40 + 3) = operator new[](4 * *((_DWORD *)v77 + 1) * *((_DWORD *)v77 + 2));
+          Sexy::Buffer::ReadBytes(
+            (Sexy::Buffer *)v78,
+            *((unsigned __int8 **)v77 + 3),
+            4 * *((_DWORD *)v77 + 1) * *((_DWORD *)v77 + 2));
+          v28[28] = 1;
+          (*(void (__fastcall **)(Sexy::MoreGamesManager *, ImageLib::Image **, int))(*(_DWORD *)this + 32))(
+            this,
+            &v77,
+            v29);
+          if ( v77 )
+            (*(void (__fastcall **)(ImageLib::Image *))(*(_DWORD *)v77 + 4))(v77);
+          Sexy::Buffer::~Buffer((Sexy::Buffer *)v78);
+        }
+        else
+        {
+          Sexy::NetworkServiceManager::MakeRequest((int)v67, (Sexy::StructuredData *)v80);
+        }
+        std::string::~string((std::string *)v79);
+        if ( *v101 )
+          operator delete(*v101);
+        if ( *v102 )
+          operator delete(*v102);
+        v41 = v103;
+LABEL_44:
+        Sexy::Buffer::~Buffer(v41);
+        goto LABEL_64;
+      }
+      if ( !strcasecmp(v4, "bg") )
+      {
+        Sexy::StructuredData::StructuredData((Sexy::StructuredData *)v74);
+        std::allocator<char>::allocator(v95, v42);
+        std::string::string(v73, v5, v95);
+        std::allocator<char>::~allocator(v95);
+        if ( std::string::length((std::string *)v73) )
+        {
+          Sexy::StructuredData::BeginObject((Sexy::StructuredData *)v74, (const char *)Sexy::StructuredData::noName);
+          v43 = (const char *)std::string::c_str((std::string *)v73);
+          Sexy::StructuredData::AddString((Sexy::StructuredData *)v74, "url", v43);
+          Sexy::StructuredData::EndObject((Sexy::StructuredData *)v74);
+          v110 = (void *)operator new(0x20u);
+          v44 = v110;
+          v111 = (std::string *)((char *)v110 + 12);
+          std::string::string((std::string *)((char *)v110 + 12));
+          v45 = (const std::string *)((char *)v110 + 16);
+          std::string::string((std::string *)((char *)v110 + 16));
+          v46 = v110;
+          *((_DWORD *)v110 + 2) = 0;
+          v47 = v110;
+          *(_DWORD *)v110 = 1000;
+          v48 = v110;
+          *((_DWORD *)v110 + 1) = 0;
+          v49 = v110;
+          *((_BYTE *)v110 + 28) = 0;
+          v48[1] = (char *)v83 + 12;
+          *v47 = 1002;
+          std::string::operator=(v111, "product image bg");
+          v46[2] = v83;
+          std::string::operator=(v45, v73);
+          v83[4]._M_prev = (_List_node_base *)1;
+          v50 = *((_DWORD *)this + 74);
+          *((_DWORD *)this + 74) = v50 + 1;
+          v51 = v83;
+          v52 = (std::_List_node_base *)operator new(0xCu);
+          if ( v52 != (std::_List_node_base *)-8 )
+            *((_DWORD *)v52 + 2) = v50;
+          std::_List_node_base::hook(v52, v51 + 6);
+          v97[0] = v50;
+          v97[1] = v44;
+          std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::_M_insert_unique(
+            v96,
+            v65,
+            v97);
+          ++*((_DWORD *)this + 73);
+          std::string::string((std::string *)v98, v45);
+          v53 = *((_BYTE *)this + 304);
+          v54 = std::string::c_str(v69);
+          v55 = MoreGames::CacheFileExists(v98, v53, v54);
+          std::string::~string((std::string *)v98);
+          if ( v55 )
+          {
+            Sexy::Buffer::Buffer((Sexy::Buffer *)v72);
+            std::string::string((std::string *)v99, v45);
+            v56 = *((_BYTE *)this + 304);
+            v57 = std::string::c_str(v69);
+            MoreGames::ReadBufferFromCacheFile(v99, v72, v56, v57);
+            std::string::~string((std::string *)v99);
+            v112 = (ImageLib::Image *)operator new(0x10u);
+            v58 = v112;
+            ImageLib::Image::Image(v112);
+            v71 = v58;
+            v59 = Sexy::Buffer::ReadInt32((Sexy::Buffer *)v72);
+            *((_DWORD *)v112 + 1) = v59;
+            v60 = v71;
+            *((_DWORD *)v60 + 2) = Sexy::Buffer::ReadInt32((Sexy::Buffer *)v72);
+            v61 = v71;
+            *((_DWORD *)v61 + 3) = operator new[](4 * *((_DWORD *)v71 + 1) * *((_DWORD *)v71 + 2));
+            Sexy::Buffer::ReadBytes(
+              (Sexy::Buffer *)v72,
+              *((unsigned __int8 **)v71 + 3),
+              4 * *((_DWORD *)v71 + 1) * *((_DWORD *)v71 + 2));
+            v49[28] = 1;
+            (*(void (__fastcall **)(Sexy::MoreGamesManager *, ImageLib::Image **, int))(*(_DWORD *)this + 32))(
+              this,
+              &v71,
+              v50);
+            if ( v71 )
+              (*(void (__fastcall **)(ImageLib::Image *))(*(_DWORD *)v71 + 4))(v71);
+            Sexy::Buffer::~Buffer((Sexy::Buffer *)v72);
+          }
+          else
+          {
+            Sexy::NetworkServiceManager::MakeRequest((int)v67, (Sexy::StructuredData *)v74);
+          }
+        }
+        std::string::~string((std::string *)v73);
+        if ( *v104 )
+          operator delete(*v104);
+        if ( *v105 )
+          operator delete(*v105);
+        v41 = v106;
+        goto LABEL_44;
+      }
+      if ( !strcasecmp(v4, "nid") )
+      {
+        v11 = (_List_node_base *)((char *)v83 + 20);
+      }
+      else
+      {
+        if ( strcasecmp(v4, "vid") )
+          goto LABEL_64;
+        v11 = v83 + 3;
+      }
+      goto LABEL_63;
+    }
+LABEL_64:
+    if ( (unsigned int)(*(_DWORD *)v3 - 5) < 2 )
+      v3 += 20 * *((unsigned __int16 *)v3 + 5);
+    v3 += 20;
+  }
+  v62 = (_List_node_base **)*((_DWORD *)this + 11);
+  if ( v62 == *((_List_node_base ***)this + 12) )
+  {
+    std::vector<Sexy::GameInfo *>::_M_insert_aux((int)this + 40, v62);
+  }
+  else
+  {
+    v63 = 0;
+    if ( v62 )
+    {
+      *v62 = v83;
+      v63 = *((_DWORD *)this + 11);
+    }
+    *((_DWORD *)this + 11) = v63 + 4;
+  }
+}
+
+
+4222. __ZN4Sexy16MoreGamesManager5ResetEv  (Address: 0x1d89bc)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::Reset(Sexy::MoreGamesManager *this)
+{
+  char *v2; // r4
+  char *v3; // r6
+  void *v4; // r6
+  char *i; // r5
+  int v6; // r0
+  _Rb_tree_node_base *v7; // r4
+  _Rb_tree_node_base *j; // r5
+  int v9; // [sp+4h] [bp-A4h]
+  unsigned int v10; // [sp+8h] [bp-A0h]
+  int v12; // [sp+10h] [bp-98h]
+  _Rb_tree_node_base *M_parent; // [sp+14h] [bp-94h]
+
+  *((_BYTE *)this + 300) = 0;
+  v10 = 0;
+  *((_BYTE *)this + 302) = 0;
+  std::string::operator=((char *)this + 12, "");
+  Sexy::NetworkServiceManager::CancelAllRequests((Sexy::MoreGamesManager *)((char *)this + 120));
+  v9 = *((_DWORD *)this + 11);
+  v12 = *((_DWORD *)this + 10);
+  v2 = (char *)this + 68;
+  if ( v9 != v12 )
+  {
+    do
+    {
+      v3 = (char *)*((_DWORD *)this + 17);
+      while ( v3 != v2 )
+      {
+        (*(void (__fastcall **)(int, _DWORD))(**((_DWORD **)v3 + 2) + 8))(
+          *((_DWORD *)v3 + 2),
+          *(_DWORD *)(v12 + 4 * v10));
+        v3 = *(char **)v3;
+        v12 = *((_DWORD *)this + 10);
+      }
+      v4 = *(void **)(v12 + 4 * v10);
+      if ( v4 )
+      {
+        Sexy::GameInfo::~GameInfo(*(Sexy::GameInfo **)(v12 + 4 * v10));
+        operator delete(v4);
+        v12 = *((_DWORD *)this + 10);
+      }
+      ++v10;
+    }
+    while ( (*((_DWORD *)this + 11) - v12) >> 2 > v10 );
+  }
+  *((_DWORD *)this + 11) = v12;
+  for ( i = (char *)*((_DWORD *)this + 17); i != v2; i = *(char **)i )
+    (*(void (__fastcall **)(int))(**((_DWORD **)i + 2) + 4))(*((_DWORD *)i + 2));
+  v6 = *((_DWORD *)this + 19);
+  if ( v6 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v6 + 4))(v6);
+  v7 = (_Rb_tree_node_base *)((char *)this + 272);
+  *((_DWORD *)this + 19) = 0;
+  for ( j = (_Rb_tree_node_base *)*((_DWORD *)this + 70); j != v7; j = (_Rb_tree_node_base *)std::_Rb_tree_increment(j) )
+  {
+    M_parent = j[1]._M_parent;
+    if ( M_parent )
+    {
+      std::string::~string((std::string *)&M_parent[1]);
+      std::string::~string((std::string *)&M_parent->_M_right);
+      operator delete(M_parent);
+    }
+  }
+  std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::_M_erase(
+    (char *)this + 268,
+    *((_DWORD *)this + 69));
+  *((_DWORD *)this + 69) = 0;
+  *((_DWORD *)this + 70) = v7;
+  *((_DWORD *)this + 71) = v7;
+  *((_DWORD *)this + 72) = 0;
+  *((_DWORD *)this + 73) = 0;
+  *((_BYTE *)this + 303) = 0;
+  fwrite("MOREGAMES: MoreGamesManager Reset()\n", 1u, 0x24u, __stderrp);
+}
+
+
+4223. __ZN4Sexy16MoreGamesManager18CheckForCompletionEv  (Address: 0x1d8cc4)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::CheckForCompletion(Sexy::MoreGamesManager *this)
+{
+  __int64 v1; // r0
+  int v2; // r2
+  int v3; // r1
+  bool v4; // cc
+  int v5; // r3
+  _DWORD *v6; // r3
+  _DWORD *v7; // r12
+  _DWORD *v8; // t1
+  int v9; // lr
+  __darwin_time_t tv_sec; // r4
+  __int64 v11; // r1
+  int v12; // r1
+  MoreGames *v13; // r0
+  Sexy::SexyAppBase *v14; // r4
+  int v15; // r1
+  _DWORD **i; // r6
+  _BYTE v18[32]; // [sp+8h] [bp-D8h] BYREF
+  _BYTE v19[8]; // [sp+28h] [bp-B8h] BYREF
+  _BYTE v20[8]; // [sp+30h] [bp-B0h] BYREF
+  _BYTE v21[8]; // [sp+38h] [bp-A8h] BYREF
+  timeval v22; // [sp+40h] [bp-A0h] BYREF
+  _BYTE v23[8]; // [sp+48h] [bp-98h] BYREF
+
+  if ( !*((_DWORD *)this + 72) && !*((_BYTE *)this + 304) )
+  {
+    if ( *((_BYTE *)this + 300) )
+    {
+      v1 = *((_QWORD *)this + 5);
+      if ( HIDWORD(v1) != (_DWORD)v1 )
+      {
+        v2 = 0;
+        v3 = (HIDWORD(v1) - (int)v1) >> 2;
+        while ( v3 > (unsigned int)v2 )
+        {
+          v4 = v2 <= 0;
+          if ( v2 >= 0 )
+            v4 = v3 <= v2;
+          if ( !v4 )
+          {
+            v5 = *(_DWORD *)(v1 + 4 * v2);
+            if ( v5 )
+            {
+              v8 = *(_DWORD **)(v5 + 48);
+              v6 = (_DWORD *)(v5 + 48);
+              v7 = v8;
+              v9 = 0;
+              if ( v8 == v6 )
+                goto LABEL_16;
+              do
+              {
+                v7 = (_DWORD *)*v7;
+                --v9;
+              }
+              while ( v7 != v6 );
+              if ( !v9 )
+                goto LABEL_16;
+            }
+          }
+          ++v2;
+        }
+      }
+      Sexy::MoreGamesManager::Reset(this);
+    }
+    else
+    {
+LABEL_16:
+      Sexy::Buffer::Buffer((Sexy::Buffer *)v18);
+      gettimeofday(&v22, 0);
+      tv_sec = v22.tv_sec;
+      Sexy::Buffer::WriteInt16((Sexy::Buffer *)v18, 256);
+      HIDWORD(v11) = tv_sec >> 31;
+      LODWORD(v11) = tv_sec;
+      Sexy::Buffer::WriteInt64((Sexy::Buffer *)v18, v11);
+      std::allocator<char>::allocator(v23, v12);
+      std::string::string(v19, "finish.ok", v23);
+      std::allocator<char>::~allocator(v23);
+      MoreGames::WriteBufferToCacheFile(v19, v18);
+      std::string::~string((std::string *)v19);
+      v13 = (MoreGames *)std::string::c_str((Sexy::MoreGamesManager *)((char *)this + 8));
+      MoreGames::UpdateOfflineFolder(v13, (const char *)9);
+      v14 = (Sexy::SexyAppBase *)*((_DWORD *)this + 6);
+      std::allocator<char>::allocator(v21, v15);
+      std::string::string(v20, "CachedMoreGamesVersion", v21);
+      Sexy::SexyAppBase::RegistryWriteInteger(v14, (const std::string *)v20, *((_DWORD *)this + 23));
+      std::string::~string((std::string *)v20);
+      std::allocator<char>::~allocator(v21);
+      for ( i = (_DWORD **)((char *)this + 68); ; (*(void (__fastcall **)(_DWORD *, _DWORD))(*i[2] + 12))(i[2], 0) )
+      {
+        i = (_DWORD **)*i;
+        if ( i == (_DWORD **)((char *)this + 68) )
+          break;
+      }
+      Sexy::Buffer::~Buffer((Sexy::Buffer *)v18);
+    }
+  }
+}
+
+
+4224. __ZN4Sexy16MoreGamesManagerC2EPNS_7SexyAppEPKcS4_  (Address: 0x1d9090)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::MoreGamesManager(
+        Sexy::MoreGamesManager *this,
+        Sexy::SexyApp *a2,
+        const char *a3,
+        const char *a4)
+{
+  Sexy::MoreGamesManager *v4; // r4
+  int v5; // r1
+  int v6; // r1
+  Sexy::MoreGamesManager *v7; // r1
+  Sexy::MoreGamesManager *v8; // r2
+  char *v9; // r0
+  Sexy::MoreGamesManager *v10; // r5
+  Sexy::MoreGamesManager *v11; // r6
+  Sexy::SexyAppBase *v12; // r8
+  int v13; // r1
+  Sexy::SexyAppBase *v14; // r4
+  int v15; // r1
+  _BYTE v19[8]; // [sp+10h] [bp-F8h] BYREF
+  _BYTE v20[8]; // [sp+18h] [bp-F0h] BYREF
+  _BYTE v21[8]; // [sp+20h] [bp-E8h] BYREF
+  _BYTE v22[8]; // [sp+28h] [bp-E0h] BYREF
+  _BYTE v23[8]; // [sp+30h] [bp-D8h] BYREF
+  _BYTE v24[8]; // [sp+38h] [bp-D0h] BYREF
+  _BYTE v25[8]; // [sp+40h] [bp-C8h] BYREF
+  _BYTE v26[4]; // [sp+48h] [bp-C0h] BYREF
+  Sexy::MoreGamesManager *v27; // [sp+4Ch] [bp-BCh]
+  Sexy::MoreGamesManager *v28; // [sp+50h] [bp-B8h]
+  std::string *v29; // [sp+54h] [bp-B4h]
+  std::string *v30; // [sp+58h] [bp-B0h]
+  std::string *v31; // [sp+5Ch] [bp-ACh]
+  std::string *v32; // [sp+60h] [bp-A8h]
+  std::string *v33; // [sp+64h] [bp-A4h]
+  void *__b; // [sp+68h] [bp-A0h]
+  char *v35; // [sp+6Ch] [bp-9Ch]
+  _DWORD *v36; // [sp+70h] [bp-98h]
+  Sexy::NetworkServiceManager *v37; // [sp+74h] [bp-94h]
+
+  v27 = this;
+  v28 = this;
+  *(_DWORD *)this = off_541A78;
+  *((_DWORD *)this + 1) = off_541AB4;
+  v29 = (Sexy::MoreGamesManager *)((char *)v27 + 8);
+  std::string::string((Sexy::MoreGamesManager *)((char *)v27 + 8));
+  v30 = (Sexy::MoreGamesManager *)((char *)v27 + 12);
+  std::string::string((Sexy::MoreGamesManager *)((char *)v27 + 12));
+  v4 = v27;
+  *((_DWORD *)v27 + 6) = a2;
+  v31 = (Sexy::MoreGamesManager *)((char *)v27 + 28);
+  std::allocator<char>::allocator(v20, a2);
+  std::string::string(v31, a4, v20);
+  std::allocator<char>::~allocator(v20);
+  v32 = (Sexy::MoreGamesManager *)((char *)v27 + 32);
+  std::allocator<char>::allocator(v21, v5);
+  std::string::string(v32, a3, v21);
+  std::allocator<char>::~allocator(v21);
+  v33 = (Sexy::MoreGamesManager *)((char *)v27 + 36);
+  std::allocator<char>::allocator(v22, v6);
+  std::string::string(v33, "http://moreinfo.popcap.com/", v22);
+  std::allocator<char>::~allocator(v22);
+  __b = (char *)v27 + 40;
+  v35 = (char *)v27 + 68;
+  v36 = (_DWORD *)((char *)v27 + 68);
+  memset((char *)v27 + 40, 0, 0x24u);
+  *v36 = v35;
+  *((_DWORD *)v27 + 18) = v35;
+  v37 = (Sexy::MoreGamesManager *)((char *)v27 + 120);
+  Sexy::NetworkServiceManager::NetworkServiceManager((Sexy::MoreGamesManager *)((char *)v27 + 120));
+  v7 = v27;
+  v8 = v27;
+  v9 = (char *)v27 + 272;
+  *((_DWORD *)v27 + 68) = 0;
+  *((_DWORD *)v7 + 69) = 0;
+  *((_DWORD *)v7 + 70) = 0;
+  *((_DWORD *)v7 + 71) = 0;
+  *((_DWORD *)v7 + 72) = 0;
+  *((_DWORD *)v8 + 70) = v9;
+  *((_DWORD *)v27 + 71) = v9;
+  if ( !std::string::compare(v31, "en") )
+    std::string::operator=(v31, "");
+  *((_DWORD *)v27 + 19) = 0;
+  *((_DWORD *)v27 + 5) = 0;
+  *((_BYTE *)v27 + 116) = 0;
+  *((_DWORD *)v27 + 28) = 0;
+  *((_DWORD *)v27 + 27) = 0;
+  *((_DWORD *)v27 + 24) = 0;
+  *((_DWORD *)v27 + 25) = 0;
+  Sexy::NetworkServiceManager::ConfigureChannel(v37, "1", 0x64u);
+  *((_DWORD *)v27 + 20) = 0;
+  *((_DWORD *)v27 + 21) = 0;
+  v10 = v27;
+  *((_DWORD *)v27 + 22) = -1;
+  v11 = v27;
+  *((_DWORD *)v27 + 23) = -1;
+  v12 = (Sexy::SexyAppBase *)*((_DWORD *)v4 + 6);
+  std::allocator<char>::allocator(v24, v13);
+  std::string::string(v23, "LastMoreGamesVersion", v24);
+  Sexy::SexyAppBase::RegistryReadInteger(v12, (const std::string *)v23, (int *)v10 + 22);
+  std::string::~string((std::string *)v23);
+  std::allocator<char>::~allocator(v24);
+  v14 = (Sexy::SexyAppBase *)*((_DWORD *)v4 + 6);
+  std::allocator<char>::allocator(v26, v15);
+  std::string::string(v25, "CachedMoreGamesVersion", v26);
+  Sexy::SexyAppBase::RegistryReadInteger(v14, (const std::string *)v25, (int *)v11 + 23);
+  std::string::~string((std::string *)v25);
+  std::allocator<char>::~allocator(v26);
+  *((_DWORD *)v27 + 74) = 0;
+  *((_BYTE *)v27 + 301) = 0;
+  *((_BYTE *)v27 + 304) = 0;
+  MoreGames::GetCachesDir((MoreGames *)v19, 0, "");
+  (*(void (__fastcall **)(int, _BYTE *))(*(_DWORD *)Sexy::gFileDriver + 96))(Sexy::gFileDriver, v19);
+  Sexy::MoreGamesManager::Reset(v27);
+  *((_DWORD *)v27 + 26) = 1;
+  std::string::operator=(v29, "en");
+  std::string::~string((std::string *)v19);
+}
+
+
+4225. __ZN4Sexy16MoreGamesManagerC1EPNS_7SexyAppEPKcS4_  (Address: 0x1d9794)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::MoreGamesManager(
+        Sexy::MoreGamesManager *this,
+        Sexy::SexyApp *a2,
+        const char *a3,
+        const char *a4)
+{
+  Sexy::MoreGamesManager::MoreGamesManager(this, a2, a3, a4);
+}
+
+
+4227. __ZN4Sexy16MoreGamesManager15ProcessManifestEPKNS_14StructuredDataE  (Address: 0x1d9938)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::ProcessManifest(Sexy::MoreGamesManager *this, const Sexy::StructuredData *a2)
+{
+  int v4; // r0
+  const char *v5; // r0
+  void *v6; // r4
+  const std::string *v7; // r5
+  _DWORD *v8; // r0
+  _DWORD *v9; // r3
+  _BYTE *v10; // r6
+  int v11; // r8
+  int v12; // r0
+  int v13; // r4
+  unsigned __int8 v14; // r4
+  int v15; // r0
+  ImageLib::Image *v16; // r4
+  int Int32; // r0
+  int v18; // r0
+  int v19; // r4
+  int v20; // r5
+  __int64 v21; // r0
+  unsigned int v22; // r2
+  int v23; // r12
+  ImageLib::Image *v26; // [sp+Ch] [bp-124h] BYREF
+  _BYTE v27[32]; // [sp+10h] [bp-120h] BYREF
+  _BYTE v28[28]; // [sp+30h] [bp-100h] BYREF
+  void *v29; // [sp+4Ch] [bp-E4h]
+  void *v30; // [sp+5Ch] [bp-D4h]
+  _BYTE v31[8]; // [sp+70h] [bp-C0h] BYREF
+  _BYTE v32[8]; // [sp+78h] [bp-B8h] BYREF
+  _DWORD v33[2]; // [sp+80h] [bp-B0h] BYREF
+  _BYTE v34[8]; // [sp+88h] [bp-A8h] BYREF
+  _BYTE v35[4]; // [sp+90h] [bp-A0h] BYREF
+  void *v36; // [sp+94h] [bp-9Ch]
+  std::string *v37; // [sp+98h] [bp-98h]
+  ImageLib::Image *v38; // [sp+9Ch] [bp-94h]
+
+  *((_BYTE *)this + 302) = 1;
+  *((_DWORD *)this + 21) = MyIntegerForPath(a2, "$.default_item_gap", *((int *)this + 21));
+  *((_DWORD *)this + 20) = MyIntegerForPath(a2, "$.default_item_width", *((int *)this + 20));
+  std::string::string((std::string *)v31);
+  v4 = Sexy::StructuredData::StringForPath(a2, "$.default_item_bg", "");
+  std::string::operator=(v31, v4);
+  if ( std::string::length((std::string *)v31) )
+  {
+    Sexy::StructuredData::StructuredData((Sexy::StructuredData *)v28);
+    Sexy::StructuredData::BeginObject((Sexy::StructuredData *)v28, (const char *)Sexy::StructuredData::noName);
+    v5 = (const char *)std::string::c_str((std::string *)v31);
+    Sexy::StructuredData::AddString((Sexy::StructuredData *)v28, "url", v5);
+    Sexy::StructuredData::AddString((Sexy::StructuredData *)v28, "channel", "2");
+    Sexy::StructuredData::EndObject((Sexy::StructuredData *)v28);
+    v36 = (void *)operator new(0x20u);
+    v6 = v36;
+    v37 = (std::string *)((char *)v36 + 12);
+    std::string::string((std::string *)((char *)v36 + 12));
+    v7 = (const std::string *)((char *)v36 + 16);
+    std::string::string((std::string *)((char *)v36 + 16));
+    *((_DWORD *)v36 + 2) = 0;
+    v8 = v36;
+    v9 = v36;
+    v10 = v36;
+    *((_BYTE *)v36 + 28) = 0;
+    v9[1] = (char *)this + 76;
+    *v8 = 1001;
+    std::string::operator=(v37, "default bg");
+    std::string::operator=(v7, v31);
+    v11 = *((_DWORD *)this + 74);
+    *((_DWORD *)this + 74) = v11 + 1;
+    v33[0] = v11;
+    v33[1] = v6;
+    std::_Rb_tree<int,std::pair<int const,Sexy::ContextInfo *>,std::_Select1st<std::pair<int const,Sexy::ContextInfo *>>,std::less<int>,std::allocator<std::pair<int const,Sexy::ContextInfo *>>>::_M_insert_unique(
+      v32,
+      (char *)this + 268,
+      v33);
+    ++*((_DWORD *)this + 73);
+    std::string::string((std::string *)v34, v7);
+    LOBYTE(v6) = *((_BYTE *)this + 304);
+    v12 = std::string::c_str((Sexy::MoreGamesManager *)((char *)this + 8));
+    v13 = MoreGames::CacheFileExists(v34, (unsigned __int8)v6, v12);
+    std::string::~string((std::string *)v34);
+    if ( v13 )
+    {
+      Sexy::Buffer::Buffer((Sexy::Buffer *)v27);
+      std::string::string((std::string *)v35, v7);
+      v14 = *((_BYTE *)this + 304);
+      v15 = std::string::c_str((Sexy::MoreGamesManager *)((char *)this + 8));
+      MoreGames::ReadBufferFromCacheFile(v35, v27, v14, v15);
+      std::string::~string((std::string *)v35);
+      v38 = (ImageLib::Image *)operator new(0x10u);
+      v16 = v38;
+      ImageLib::Image::Image(v38);
+      v26 = v16;
+      Int32 = Sexy::Buffer::ReadInt32((Sexy::Buffer *)v27);
+      *((_DWORD *)v38 + 1) = Int32;
+      *((_DWORD *)v26 + 2) = Sexy::Buffer::ReadInt32((Sexy::Buffer *)v27);
+      *((_DWORD *)v26 + 3) = operator new[](4 * *((_DWORD *)v26 + 1) * *((_DWORD *)v26 + 2));
+      Sexy::Buffer::ReadBytes(
+        (Sexy::Buffer *)v27,
+        *((unsigned __int8 **)v26 + 3),
+        4 * *((_DWORD *)v26 + 1) * *((_DWORD *)v26 + 2));
+      v10[28] = 1;
+      (*(void (__fastcall **)(Sexy::MoreGamesManager *, ImageLib::Image **, int))(*(_DWORD *)this + 32))(
+        this,
+        &v26,
+        v11);
+      if ( v26 )
+        (*(void (__fastcall **)(ImageLib::Image *))(*(_DWORD *)v26 + 4))(v26);
+      Sexy::Buffer::~Buffer((Sexy::Buffer *)v27);
+    }
+    else
+    {
+      Sexy::NetworkServiceManager::MakeRequest((int)this + 120, (Sexy::StructuredData *)v28);
+    }
+    *((_BYTE *)this + 303) = 1;
+    if ( v30 )
+      operator delete(v30);
+    if ( v29 )
+      operator delete(v29);
+    Sexy::Buffer::~Buffer((Sexy::Buffer *)v28);
+  }
+  v18 = Sexy::StructuredData::ArrayForPath(a2, "$.skus");
+  if ( v18 )
+  {
+    v19 = v18 + 20;
+    v20 = *(unsigned __int16 *)(v18 + 8) + 1;
+    while ( --v20 > 0 )
+    {
+      if ( *(_DWORD *)v19 == 1 )
+      {
+        std::string::operator=(v31, *(_DWORD *)(v19 + 8));
+      }
+      else if ( *(_DWORD *)v19 == 5 )
+      {
+        Sexy::MoreGamesManager::ProcessSKU(this, (const Sexy::StructuredData::Value *)v19);
+      }
+      if ( (unsigned int)(*(_DWORD *)v19 - 5) < 2 )
+        v19 += 20 * *(unsigned __int16 *)(v19 + 10);
+      v19 += 20;
+    }
+  }
+  if ( *((_BYTE *)this + 303) )
+  {
+    v21 = *((_QWORD *)this + 5);
+    if ( HIDWORD(v21) != (_DWORD)v21 )
+    {
+      v22 = 0;
+      do
+      {
+        v23 = *(_DWORD *)(v21 + 4 * v22++);
+        if ( !*(_DWORD *)(v23 + 36) )
+        {
+          *(_DWORD *)(v23 + 36) = 2;
+          v21 = *((_QWORD *)this + 5);
+        }
+      }
+      while ( (HIDWORD(v21) - (int)v21) >> 2 > v22 );
+    }
+  }
+  std::string::~string((std::string *)v31);
+}
+
+
+4232. __ZThn4_N4Sexy16MoreGamesManager23ServiceRequestValidatedEPKNS_14StructuredDataEPKv  (Address: 0x1da134)
+伪c代码:
+void __fastcall `non-virtual thunk to'Sexy::MoreGamesManager::ServiceRequestValidated(
+        Sexy::MoreGamesManager *this,
+        const StructuredData *a2,
+        const void *a3)
+{
+  ;
+}
+
+
+4233. __ZN4Sexy16MoreGamesManager23ServiceRequestValidatedEPKNS_14StructuredDataEPKv  (Address: 0x1da138)
+伪c代码:
+void __fastcall Sexy::MoreGamesManager::ServiceRequestValidated(
+        Sexy::MoreGamesManager *this,
+        const StructuredData *a2,
+        const void *a3)
+{
+  ;
+}
+

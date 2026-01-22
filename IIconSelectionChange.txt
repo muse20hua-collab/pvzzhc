@@ -1,0 +1,25 @@
+
+1025. __ZN20IIconSelectionChange18VOnSelectionChangeEP10IconWidget  (Address: 0x4e4c4)
+伪c代码:
+void __fastcall IIconSelectionChange::VOnSelectionChange(IIconSelectionChange *this, IconWidget *a2)
+{
+  ;
+}
+
+
+1026. __ZN20IIconSelectionChangeD1Ev  (Address: 0x4e4c8)
+伪c代码:
+void __fastcall IIconSelectionChange::~IIconSelectionChange(IIconSelectionChange *this)
+{
+  *(_DWORD *)this = off_5267E8;
+}
+
+
+1027. __ZN20IIconSelectionChangeD0Ev  (Address: 0x4e4e0)
+伪c代码:
+void __fastcall IIconSelectionChange::~IIconSelectionChange(IIconSelectionChange *this)
+{
+  *(_DWORD *)this = off_5267E8;
+  operator delete(this);
+}
+

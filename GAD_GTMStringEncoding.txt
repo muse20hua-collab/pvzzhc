@@ -1,0 +1,554 @@
+5915. +[GAD_GTMStringEncoding binaryStringEncoding]  (Address: 0x25d2e4)
+伪c代码:
+id __cdecl +[GAD_GTMStringEncoding binaryStringEncoding](id a1, SEL a2)
+{
+  return objc_msgSend(a1, "stringEncodingWithString:", CFSTR("01"));
+}
+
+------------------------------
+
+5916. +[GAD_GTMStringEncoding hexStringEncoding]  (Address: 0x25d304)
+伪c代码:
+id __cdecl +[GAD_GTMStringEncoding hexStringEncoding](id a1, SEL a2)
+{
+  id v2; // r4
+
+  v2 = objc_msgSend(a1, "stringEncodingWithString:", CFSTR("0123456789ABCDEF"));
+  objc_msgSend(v2, "addDecodeSynonyms:", CFSTR("AaBbCcDdEeFf"));
+  return v2;
+}
+
+------------------------------
+
+5917. +[GAD_GTMStringEncoding rfc4648Base32StringEncoding]  (Address: 0x25d344)
+伪c代码:
+id __cdecl +[GAD_GTMStringEncoding rfc4648Base32StringEncoding](id a1, SEL a2)
+{
+  id v2; // r4
+
+  v2 = objc_msgSend(a1, "stringEncodingWithString:", CFSTR("ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"));
+  objc_msgSend(v2, "setPaddingChar:", 61);
+  objc_msgSend(v2, "setDoPad:", 1);
+  return v2;
+}
+
+------------------------------
+
+5918. +[GAD_GTMStringEncoding rfc4648Base32HexStringEncoding]  (Address: 0x25d390)
+伪c代码:
+id __cdecl +[GAD_GTMStringEncoding rfc4648Base32HexStringEncoding](id a1, SEL a2)
+{
+  id v2; // r4
+
+  v2 = objc_msgSend(a1, "stringEncodingWithString:", CFSTR("0123456789ABCDEFGHIJKLMNOPQRSTUV"));
+  objc_msgSend(v2, "setPaddingChar:", 61);
+  objc_msgSend(v2, "setDoPad:", 1);
+  return v2;
+}
+
+------------------------------
+
+5919. +[GAD_GTMStringEncoding crockfordBase32StringEncoding]  (Address: 0x25d3dc)
+伪c代码:
+id __cdecl +[GAD_GTMStringEncoding crockfordBase32StringEncoding](id a1, SEL a2)
+{
+  id v2; // r4
+
+  v2 = objc_msgSend(a1, "stringEncodingWithString:", CFSTR("0123456789ABCDEFGHJKMNPQRSTVWXYZ"));
+  objc_msgSend(v2, "addDecodeSynonyms:", CFSTR("0oO1iIlLAaBbCcDdEeFfGgHhJjKkMmNnPpQqRrSsTtVvWwXxYyZz"));
+  return v2;
+}
+
+------------------------------
+
+5920. +[GAD_GTMStringEncoding rfc4648Base64StringEncoding]  (Address: 0x25d41c)
+伪c代码:
+id __cdecl +[GAD_GTMStringEncoding rfc4648Base64StringEncoding](id a1, SEL a2)
+{
+  id v2; // r4
+
+  v2 = objc_msgSend(
+         a1,
+         "stringEncodingWithString:",
+         CFSTR("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"));
+  objc_msgSend(v2, "setPaddingChar:", 61);
+  objc_msgSend(v2, "setDoPad:", 1);
+  return v2;
+}
+
+------------------------------
+
+5921. +[GAD_GTMStringEncoding rfc4648Base64WebsafeStringEncoding]  (Address: 0x25d468)
+伪c代码:
+id __cdecl +[GAD_GTMStringEncoding rfc4648Base64WebsafeStringEncoding](id a1, SEL a2)
+{
+  id v2; // r4
+
+  v2 = objc_msgSend(
+         a1,
+         "stringEncodingWithString:",
+         CFSTR("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"));
+  objc_msgSend(v2, "setPaddingChar:", 61);
+  objc_msgSend(v2, "setDoPad:", 1);
+  return v2;
+}
+
+------------------------------
+
+5922. +[GAD_GTMStringEncoding stringEncodingWithString:]  (Address: 0x25d4b4)
+伪c代码:
+id __cdecl +[GAD_GTMStringEncoding stringEncodingWithString:](id a1, SEL a2, id a3)
+{
+  id v4; // r0
+  id v5; // r0
+
+  v4 = objc_msgSend(a1, "alloc");
+  v5 = objc_msgSend(v4, "initWithString:", a3);
+  return objc_msgSend(v5, "autorelease");
+}
+
+------------------------------
+
+5923. -[GAD_GTMStringEncoding initWithString:]  (Address: 0x25d4f0)
+伪c代码:
+GAD_GTMStringEncoding *__cdecl -[GAD_GTMStringEncoding initWithString:](GAD_GTMStringEncoding *self, SEL a2, id a3)
+{
+  GAD_GTMStringEncoding *v4; // r10
+  GAD_GTMStringEncoding *result; // r0
+  id v6; // r0
+  NSData *charMapData; // r0
+  unsigned int v8; // r5
+  unsigned int i; // r0
+  int v10; // r1
+  int shift; // r2
+  int *p_shift; // r3
+  unsigned int j; // r6
+  int v14; // r1
+  int v15; // r0
+  int v16; // r2
+  int v17; // r5
+  int v18; // r3
+  objc_super v19; // [sp+0h] [bp-1Ch] BYREF
+
+  v19.receiver = self;
+  v19.super_class = (Class)&OBJC_CLASS___GAD_GTMStringEncoding;
+  v4 = MEMORY[0x622098](&v19, "init");
+  result = 0;
+  if ( v4 )
+  {
+    v6 = objc_msgSend(a3, "dataUsingEncoding:", 1);
+    v4->charMapData_ = (NSData *)objc_msgSend(v6, "retain");
+    charMapData = v4->charMapData_;
+    if ( charMapData
+      && (v4->charMap_ = (char *)MEMORY[0x6220A4](charMapData, "bytes"),
+          v8 = MEMORY[0x6220A0](v4->charMapData_, "length"),
+          v8 - 2 <= 0x7E)
+      && ((v8 - 1) & v8) == 0 )
+    {
+      memset(v4->reverseCharMap_, 255, sizeof(v4->reverseCharMap_));
+      for ( i = 0; i < v8; ++i )
+      {
+        v10 = v4->charMap_[i];
+        if ( v4->reverseCharMap_[v10] != -1 )
+          goto LABEL_3;
+        v4->reverseCharMap_[v10] = i;
+      }
+      shift = v4->shift_;
+      if ( v8 > 1 )
+      {
+        p_shift = &v4->shift_;
+        for ( j = 1; j < v8; j *= 2 )
+        {
+          *p_shift = shift + 1;
+          p_shift = &v4->shift_;
+          shift = v4->shift_;
+        }
+      }
+      v4->mask_ = (1 << shift) - 1;
+      v14 = v4->shift_;
+      v15 = 8;
+      v16 = v14;
+LABEL_15:
+      v17 = 0;
+      while ( 1 )
+      {
+        v18 = v16 + v17;
+        if ( v16 + v17 == v15 )
+          break;
+        v17 += v14;
+        if ( v15 < v16 - v14 + v17 )
+        {
+          v16 = v18;
+          v15 += 8;
+          goto LABEL_15;
+        }
+      }
+      v4->padLen_ = v15 / v14;
+      return v4;
+    }
+    else
+    {
+LABEL_3:
+      MEMORY[0x62209C](v4, "release");
+      return 0;
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+5924. -[GAD_GTMStringEncoding dealloc]  (Address: 0x25d6a0)
+伪c代码:
+void __cdecl -[GAD_GTMStringEncoding dealloc](GAD_GTMStringEncoding *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  MEMORY[0x6220A8](self->charMapData_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GAD_GTMStringEncoding;
+  -[GAD_GTMStringEncoding dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5925. -[GAD_GTMStringEncoding description]  (Address: 0x25d6ec)
+伪c代码:
+id __cdecl -[GAD_GTMStringEncoding description](GAD_GTMStringEncoding *self, SEL a2)
+{
+  return MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("<Base%d StringEncoder: %@>"),
+           1 << self->shift_,
+           self->charMapData_);
+}
+
+------------------------------
+
+5926. -[GAD_GTMStringEncoding addDecodeSynonyms:]  (Address: 0x25d748)
+伪c代码:
+void __cdecl -[GAD_GTMStringEncoding addDecodeSynonyms:](GAD_GTMStringEncoding *self, SEL a2, id a3)
+{
+  int v4; // r4
+  _BYTE *v5; // r0
+  int v6; // r3
+  int *reverseCharMap; // r2
+
+  v4 = -1;
+  v5 = objc_msgSend(a3, "cStringUsingEncoding:", 1);
+  while ( *v5++ )
+  {
+    v6 = (char)*(v5 - 1);
+    reverseCharMap = self->reverseCharMap_;
+    if ( self->reverseCharMap_[v6] == -1 )
+      reverseCharMap[v6] = v4;
+    else
+      v4 = reverseCharMap[v6];
+  }
+}
+
+------------------------------
+
+5927. -[GAD_GTMStringEncoding ignoreCharacters:]  (Address: 0x25d798)
+伪c代码:
+void __cdecl -[GAD_GTMStringEncoding ignoreCharacters:](GAD_GTMStringEncoding *self, SEL a2, id a3)
+{
+  GAD_GTMStringEncoding *v3; // r4
+  _BYTE *v4; // r0
+  char v5; // r1
+  unsigned __int8 *v6; // r8
+  int v7; // r10
+  NSAssertionHandler *v8; // r5
+  NSString *v9; // r4
+  NSString *v10; // r0
+  int v11; // t1
+
+  v3 = self;
+  v4 = objc_msgSend(a3, "cStringUsingEncoding:", 1);
+  v5 = *v4;
+  if ( *v4 )
+  {
+    v6 = v4 + 1;
+    do
+    {
+      v7 = v5;
+      if ( v3->reverseCharMap_[v5] != -1 )
+      {
+        v8 = MEMORY[0x6215C0](&OBJC_CLASS___NSAssertionHandler, "currentHandler");
+        v9 = MEMORY[0x6212C4](
+               &OBJC_CLASS___NSString,
+               "stringWithUTF8String:",
+               "-[GAD_GTMStringEncoding ignoreCharacters:]");
+        v10 = MEMORY[0x6212C4](
+                &OBJC_CLASS___NSString,
+                "stringWithUTF8String:",
+                "/Volumes/BuildData/pulse-data/agents/wpyj30.hot/recipes/157406957/base/branches/googleads_nextgen_iphone"
+                "_release_branch/googlemac/iPhone/GoogleAds/NextGen/../ThirdParty/GTMStringEncoding/GAD_GTMStringEncoding.m");
+        MEMORY[0x6215C8](
+          v8,
+          "handleFailureInFunction:file:lineNumber:description:",
+          v9,
+          v10,
+          158,
+          CFSTR("Character already mapped"));
+      }
+      v3 = self;
+      self->reverseCharMap_[v7] = -3;
+      v11 = *v6++;
+      v5 = v11;
+    }
+    while ( v11 );
+  }
+}
+
+------------------------------
+
+5928. -[GAD_GTMStringEncoding doPad]  (Address: 0x25d894)
+伪c代码:
+char __cdecl -[GAD_GTMStringEncoding doPad](GAD_GTMStringEncoding *self, SEL a2)
+{
+  return self->doPad_;
+}
+
+------------------------------
+
+5929. -[GAD_GTMStringEncoding setDoPad:]  (Address: 0x25d8a4)
+伪c代码:
+void __cdecl -[GAD_GTMStringEncoding setDoPad:](GAD_GTMStringEncoding *self, SEL a2, char a3)
+{
+  self->doPad_ = a3;
+}
+
+------------------------------
+
+5930. -[GAD_GTMStringEncoding setPaddingChar:]  (Address: 0x25d8b4)
+伪c代码:
+void __cdecl -[GAD_GTMStringEncoding setPaddingChar:](GAD_GTMStringEncoding *self, SEL a2, char a3)
+{
+  self->paddingChar_ = a3;
+  self->reverseCharMap_[a3] = -2;
+}
+
+------------------------------
+
+5931. -[GAD_GTMStringEncoding encode:]  (Address: 0x25d8dc)
+伪c代码:
+id __cdecl -[GAD_GTMStringEncoding encode:](GAD_GTMStringEncoding *self, SEL a2, id a3)
+{
+  unsigned int v5; // r8
+  id result; // r0
+  unsigned int v7; // r10
+  unsigned int v8; // r6
+  _BYTE *v9; // r0
+  bool v10; // r4
+  unsigned int v11; // lr
+  int v12; // r3
+  int v13; // r2
+  int shift; // r5
+  int v15; // r1
+  char v16; // r1
+  NSAssertionHandler *v17; // r10
+  NSString *v18; // r5
+  NSString *v19; // r0
+  NSString *v20; // r0
+  NSString *v21; // r0
+  NSMutableData *v22; // [sp+8h] [bp-20h]
+  unsigned __int8 *v23; // [sp+Ch] [bp-1Ch]
+
+  v5 = (unsigned int)objc_msgSend(a3, "length");
+  result = &stru_5483C0;
+  if ( v5 )
+  {
+    v23 = (unsigned __int8 *)objc_msgSend(a3, "bytes");
+    v7 = (self->shift_ + 8 * v5 - 1) / self->shift_;
+    if ( self->doPad_ )
+      v7 = v7 + self->padLen_ - 1 - (v7 + self->padLen_ - 1) % self->padLen_;
+    v8 = 0;
+    v22 = MEMORY[0x6220AC](&OBJC_CLASS___NSMutableData, "dataWithLength:", v7);
+    v9 = MEMORY[0x6220B0](v22, "mutableBytes");
+    v10 = v5 > 1;
+    v11 = 1;
+    v12 = 8;
+    v13 = *v23;
+    do
+    {
+      shift = self->shift_;
+      if ( v12 < shift )
+      {
+        if ( v10 )
+        {
+          v12 += 8;
+          v15 = v23[v11++];
+          v13 = v15 | (v13 << 8);
+        }
+        else
+        {
+          v16 = shift - v12;
+          v12 = self->shift_;
+          v13 <<= v16;
+        }
+      }
+      v12 -= shift;
+      v9[v8] = self->charMap_[self->mask_ & (v13 >> v12)];
+      v10 = v11 < v5;
+      ++v8;
+    }
+    while ( v12 > 0 || v11 < v5 );
+    if ( self->doPad_ && v8 < v7 )
+    {
+      do
+        v9[v8++] = self->paddingChar_;
+      while ( v7 != v8 );
+      v8 = v7;
+    }
+    else if ( v7 != v8 )
+    {
+      v17 = MEMORY[0x6215C0](&OBJC_CLASS___NSAssertionHandler, "currentHandler");
+      v18 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", "-[GAD_GTMStringEncoding encode:]");
+      v19 = MEMORY[0x6212C4](
+              &OBJC_CLASS___NSString,
+              "stringWithUTF8String:",
+              "/Volumes/BuildData/pulse-data/agents/wpyj30.hot/recipes/157406957/base/branches/googleads_nextgen_iphone_r"
+              "elease_branch/googlemac/iPhone/GoogleAds/NextGen/../ThirdParty/GTMStringEncoding/GAD_GTMStringEncoding.m");
+      MEMORY[0x6215C8](
+        v17,
+        "handleFailureInFunction:file:lineNumber:description:",
+        v18,
+        v19,
+        217,
+        CFSTR("Underflowed output buffer"));
+    }
+    MEMORY[0x621A54](v22, "setLength:", v8);
+    v20 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+    v21 = MEMORY[0x621798](v20, "initWithData:encoding:", v22, 1);
+    return MEMORY[0x621AFC](v21, "autorelease");
+  }
+  return result;
+}
+
+------------------------------
+
+5932. -[GAD_GTMStringEncoding encodeString:]  (Address: 0x25db4c)
+伪c代码:
+id __cdecl -[GAD_GTMStringEncoding encodeString:](GAD_GTMStringEncoding *self, SEL a2, id a3)
+{
+  id v4; // r0
+
+  v4 = objc_msgSend(a3, "dataUsingEncoding:", 4);
+  return -[GAD_GTMStringEncoding encode:](self, "encode:", v4);
+}
+
+------------------------------
+
+5933. -[GAD_GTMStringEncoding decode:]  (Address: 0x25db7c)
+伪c代码:
+id __cdecl -[GAD_GTMStringEncoding decode:](GAD_GTMStringEncoding *self, SEL a2, id a3)
+{
+  const char *v4; // r0
+  void *v5; // r1
+  const char *v6; // r10
+  unsigned int v7; // r8
+  char v8; // r4
+  size_t v9; // r5
+  _BYTE *v10; // r0
+  int v11; // r2
+  int v12; // r3
+  int shift; // r1
+  int v14; // r6
+  NSAssertionHandler *v15; // r10
+  NSString *v16; // r6
+  NSString *v17; // r0
+  unsigned int v19; // [sp+8h] [bp-24h]
+  NSMutableData *v20; // [sp+Ch] [bp-20h]
+  size_t v21; // [sp+10h] [bp-1Ch]
+
+  v4 = (const char *)objc_msgSend(a3, "cStringUsingEncoding:", 1);
+  v5 = 0;
+  v6 = v4;
+  if ( v4 )
+  {
+    v7 = 0;
+    v21 = strlen(v4);
+    v8 = 0;
+    v9 = 0;
+    v19 = (self->shift_ * v21) >> 3;
+    v20 = MEMORY[0x6220AC](&OBJC_CLASS___NSMutableData, "dataWithLength:");
+    v10 = MEMORY[0x6220B0](v20, "mutableBytes");
+    v11 = 0;
+    v12 = 0;
+    while ( v9 < v21 )
+    {
+      v14 = self->reverseCharMap_[v6[v9]];
+      if ( v14 != -3 )
+      {
+        v5 = 0;
+        if ( v14 == -1 )
+          return v5;
+        if ( v14 == -2 )
+        {
+          v8 = 1;
+        }
+        else
+        {
+          v5 = 0;
+          if ( v8 )
+            return v5;
+          shift = self->shift_;
+          v12 += shift;
+          v8 = 0;
+          v11 = (v11 << shift) | v14 & self->mask_;
+          if ( v12 >= 8 )
+          {
+            v12 -= 8;
+            v8 = 0;
+            v10[v7++] = v11 >> v12;
+          }
+        }
+      }
+      ++v9;
+    }
+    if ( !v12 || (v5 = 0, (((1 << v12) - 1) & v11) == 0) )
+    {
+      if ( v7 > v19 )
+      {
+        v15 = MEMORY[0x6215C0](&OBJC_CLASS___NSAssertionHandler, "currentHandler", v11);
+        v16 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", "-[GAD_GTMStringEncoding decode:]");
+        v17 = MEMORY[0x6212C4](
+                &OBJC_CLASS___NSString,
+                "stringWithUTF8String:",
+                "/Volumes/BuildData/pulse-data/agents/wpyj30.hot/recipes/157406957/base/branches/googleads_nextgen_iphone"
+                "_release_branch/googlemac/iPhone/GoogleAds/NextGen/../ThirdParty/GTMStringEncoding/GAD_GTMStringEncoding.m");
+        MEMORY[0x6215C8](
+          v15,
+          "handleFailureInFunction:file:lineNumber:description:",
+          v16,
+          v17,
+          277,
+          CFSTR("Overflowed buffer"));
+      }
+      MEMORY[0x621A54](v20, "setLength:", v7);
+      return v20;
+    }
+  }
+  return v5;
+}
+
+------------------------------
+
+5934. -[GAD_GTMStringEncoding stringByDecoding:]  (Address: 0x25dd3c)
+伪c代码:
+id __cdecl -[GAD_GTMStringEncoding stringByDecoding:](GAD_GTMStringEncoding *self, SEL a2, id a3)
+{
+  id v3; // r4
+  NSString *v4; // r0
+  NSString *v5; // r0
+
+  v3 = -[GAD_GTMStringEncoding decode:](self, "decode:", a3);
+  v4 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v5 = MEMORY[0x621798](v4, "initWithData:encoding:", v3, 4);
+  return MEMORY[0x621AFC](v5, "autorelease");
+}
+
+------------------------------
+

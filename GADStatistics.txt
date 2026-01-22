@@ -1,0 +1,818 @@
+5471. +[GADStatistics releaseSharedStatistics]  (Address: 0x250318)
+伪c代码:
+void __cdecl +[GADStatistics releaseSharedStatistics](id a1, SEL a2)
+{
+  objc_msgSend((id)dword_5E8C04, "release");
+  dword_5E8C04 = 0;
+}
+
+------------------------------
+
+5472. -[GADStatistics adRequestCount]  (Address: 0x250340)
+伪c代码:
+int __cdecl -[GADStatistics adRequestCount](GADStatistics *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADStatisticsCore numberForKey:](self->statistics_, "numberForKey:", kGADParameterTotalAdRequests[0]);
+  return (int)objc_msgSend(v2, "intValue");
+}
+
+------------------------------
+
+5473. -[GADStatistics setAdRequestCount:]  (Address: 0x250384)
+伪c代码:
+void __cdecl -[GADStatistics setAdRequestCount:](GADStatistics *self, SEL a2, int a3)
+{
+  GADStatisticsCore *statistics; // r4
+  NSNumber *v4; // r0
+
+  statistics = self->statistics_;
+  v4 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", a3);
+  -[GADStatisticsCore setNumber:forKey:](statistics, "setNumber:forKey:", v4, kGADParameterTotalAdRequests[0]);
+}
+
+------------------------------
+
+5474. -[GADStatistics isTimingClick]  (Address: 0x2503d8)
+伪c代码:
+char __cdecl -[GADStatistics isTimingClick](GADStatistics *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADStatistics timingNamed:](self, "timingNamed:", kGADParameterPriorClickLatency[0]);
+  return (unsigned __int8)objc_msgSend(v2, "isActive");
+}
+
+------------------------------
+
+5475. +[GADStatistics sharedStatistics]  (Address: 0x25040c)
+伪c代码:
+id __cdecl +[GADStatistics sharedStatistics](id a1, SEL a2)
+{
+  id result; // r0
+  GADStatistics *v3; // r0
+
+  result = (id)dword_5E8C04;
+  if ( !dword_5E8C04 )
+  {
+    v3 = MEMORY[0x621D78](&OBJC_CLASS___GADStatistics, "alloc");
+    result = -[GADStatistics init](v3, "init");
+    dword_5E8C04 = (int)result;
+  }
+  return result;
+}
+
+------------------------------
+
+5476. +[GADStatistics allTimingNames]  (Address: 0x250454)
+伪c代码:
+id __cdecl +[GADStatistics allTimingNames](id a1, SEL a2)
+{
+  return MEMORY[0x621B10](
+           &OBJC_CLASS___NSArray,
+           "arrayWithObjects:",
+           kGADParameterPriorRequestLatency[0],
+           kGADParameterPriorClickLatency[0],
+           kGADParameterPriorClickString[0],
+           kGADParameterPriorPreClickLatency[0],
+           kGADParameterPriorClickRedirectLatency[0],
+           kGADParameterPriorLandingPageLoad[0],
+           kGADParameterPriorLandingPageDuration[0],
+           kGADParameterTimeSinceFirstRequest[0],
+           0);
+}
+
+------------------------------
+
+5477. +[GADStatistics sessionTimingNames]  (Address: 0x25051c)
+伪c代码:
+id __cdecl +[GADStatistics sessionTimingNames](id a1, SEL a2)
+{
+  return MEMORY[0x621B10](&OBJC_CLASS___NSArray, "arrayWithObjects:", kGADParameterTimeSinceFirstRequest[0], 0);
+}
+
+------------------------------
+
+5478. +[GADStatistics sessionStatsNames]  (Address: 0x250550)
+伪c代码:
+id __cdecl +[GADStatistics sessionStatsNames](id a1, SEL a2)
+{
+  return MEMORY[0x621B10](
+           &OBJC_CLASS___NSArray,
+           "arrayWithObjects:",
+           kGADParameterTotalAdRequests[0],
+           kGADParameterDebugPtimeStart[0],
+           kGADParameterDebugPtimeEnd[0],
+           kGADParameterDebugPtimeRemoved[0],
+           0);
+}
+
+------------------------------
+
+5479. -[GADStatistics parameters]  (Address: 0x2505c8)
+伪c代码:
+id __cdecl -[GADStatistics parameters](GADStatistics *self, SEL a2)
+{
+  GADStatistics *v2; // r5
+  id v3; // r4
+  NSString *v4; // r2
+  id v5; // r6
+  __CFString *v6; // r4
+  id v7; // r4
+  unsigned int v8; // r0
+  id v9; // r0
+  double v10; // r0
+  void *v11; // r8
+  int v12; // r6
+  void *v13; // r4
+  id v14; // r10
+  id v15; // r0
+  id v16; // r0
+  int v17; // r1
+  NSString *v18; // r2
+  id v19; // r6
+  id v20; // r11
+  id v21; // r10
+  int v22; // r8
+  unsigned int i; // r4
+  int v24; // r5
+  id v25; // r0
+  NSNumber *v26; // r0
+  __CFString *v27; // r4
+  id v28; // r6
+  __CFString *v29; // r4
+  id v30; // r6
+  __CFString *v31; // r4
+  id v32; // r6
+  __CFString *v33; // r4
+  id v34; // r6
+  id v35; // r4
+  __CFString *v36; // r4
+  id v37; // r6
+  __CFString *v38; // r4
+  id v39; // r6
+  __CFString *v40; // r4
+  id v41; // r6
+  __CFString *v42; // r4
+  id v43; // r6
+  __CFString *v44; // r4
+  id v45; // r6
+  __CFString *v46; // r4
+  id v47; // r6
+  __CFString *v49; // [sp+8h] [bp-148h]
+  __CFString *v50; // [sp+Ch] [bp-144h]
+  unsigned int v51; // [sp+10h] [bp-140h]
+  __CFString *v52; // [sp+18h] [bp-138h]
+  int v53; // [sp+1Ch] [bp-134h]
+  id v55; // [sp+40h] [bp-110h]
+  id obj; // [sp+44h] [bp-10Ch]
+  id v57; // [sp+48h] [bp-108h]
+  int v58; // [sp+4Ch] [bp-104h]
+  __CFString *v59; // [sp+50h] [bp-100h]
+  id v60; // [sp+60h] [bp-F0h]
+  _BYTE v61[64]; // [sp+68h] [bp-E8h] BYREF
+  __int64 v62; // [sp+A8h] [bp-A8h] BYREF
+  __int64 v63; // [sp+B0h] [bp-A0h]
+  __int64 v64; // [sp+B8h] [bp-98h]
+  __int64 v65; // [sp+C0h] [bp-90h]
+  _BYTE v66[64]; // [sp+C8h] [bp-88h] BYREF
+  __int64 v67; // [sp+108h] [bp-48h] BYREF
+  __int64 v68; // [sp+110h] [bp-40h]
+  __int64 v69; // [sp+118h] [bp-38h]
+  __int64 v70; // [sp+120h] [bp-30h]
+
+  v2 = self;
+  obj = +[GADStatistics allTimingNames](&OBJC_CLASS___GADStatistics, "allTimingNames");
+  v3 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  v4 = MEMORY[0x621344](
+         &OBJC_CLASS___NSString,
+         "stringWithFormat:",
+         CFSTR("%qu"),
+         LODWORD(v2->sessionId_),
+         HIDWORD(v2->sessionId_));
+  if ( v4 )
+    objc_msgSend(v3, "setObject:forKey:", v4, kGADParameterSessionID[0]);
+  v5 = v3;
+  v6 = kGADParameterPriorClickLatency[0];
+  if ( !-[GADStatistics timingNamed:](v2, "timingNamed:", kGADParameterPriorClickLatency[0]) )
+    -[GADStatistics removeTimingNamed:](v2, "removeTimingNamed:", kGADParameterPriorPreClickLatency[0]);
+  v49 = v6;
+  v7 = -[GADStatistics timingNamed:](v2, "timingNamed:", v6);
+  v50 = kGADParameterPriorClickBackgroundedApp[0];
+  if ( -[GADStatisticsCore numberForKey:](v2->statistics_, "numberForKey:") )
+  {
+    v9 = objc_msgSend(v7, "valueForKey:", CFSTR("date"));
+    LODWORD(v10) = objc_msgSend(v9, "timeIntervalSinceNow");
+    v8 = (unsigned int)(fabs(v10) * 1000.0);
+  }
+  else
+  {
+    v8 = 0;
+  }
+  v51 = v8;
+  objc_msgSend(v7, "removeValueForKey:", CFSTR("date"));
+  v11 = v5;
+  v69 = 0;
+  v70 = 0;
+  v67 = 0;
+  v68 = 0;
+  v55 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v67, v66, 16);
+  v60 = v5;
+  if ( v55 )
+  {
+    v53 = *(_DWORD *)v68;
+    v52 = kGADParameterDebugPtimeAdded[0];
+    v59 = kGADParameterTimeSinceFirstRequest[0];
+    do
+    {
+      v12 = 0;
+      do
+      {
+        if ( *(_DWORD *)v68 != v53 )
+          objc_enumerationMutation(obj);
+        v58 = v12;
+        v13 = *(void **)(HIDWORD(v67) + 4 * v12);
+        v14 = -[GADStatistics timingNamed:](v2, "timingNamed:", v13);
+        if ( objc_msgSend(v14, "elapsedMillisecondsString") )
+        {
+          v15 = objc_msgSend(v14, "elapsedMillisecondsString");
+          objc_msgSend(v11, "setObject:forKey:", v15, v13);
+        }
+        v57 = v13;
+        if ( (unsigned __int8)objc_msgSend(v13, "isEqualToString:", v59) )
+        {
+          v16 = +[GADTiming counter](&OBJC_CLASS___GADTiming, "counter");
+          v18 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v16, v17);
+          if ( v18 )
+            objc_msgSend(v11, "setObject:forKey:", v18, v52);
+        }
+        v19 = objc_msgSend(v14, "keysAndValues");
+        v64 = 0;
+        v65 = 0;
+        v62 = 0;
+        v63 = 0;
+        v20 = objc_msgSend(v19, "allKeys");
+        v21 = objc_msgSend(v20, "countByEnumeratingWithState:objects:count:", &v62, v61, 16);
+        if ( v21 )
+        {
+          v22 = *(_DWORD *)v63;
+          do
+          {
+            for ( i = 0; i < (unsigned int)v21; ++i )
+            {
+              if ( *(_DWORD *)v63 != v22 )
+                objc_enumerationMutation(v20);
+              v24 = *(_DWORD *)(HIDWORD(v62) + 4 * i);
+              v25 = objc_msgSend(v19, "objectForKey:", v24);
+              objc_msgSend(v60, "setObject:forKey:", v25, v24);
+            }
+            v21 = objc_msgSend(v20, "countByEnumeratingWithState:objects:count:", &v62, v61, 16);
+          }
+          while ( v21 );
+        }
+        v2 = self;
+        if ( !(unsigned __int8)objc_msgSend(v57, "isEqualToString:", v59) )
+          -[GADStatistics removeTimingNamed:](self, "removeTimingNamed:", v57);
+        v12 = v58 + 1;
+        v11 = v60;
+      }
+      while ( v58 + 1 < (unsigned int)v55 );
+      v55 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v67, v66, 16);
+    }
+    while ( v55 );
+  }
+  if ( v51 )
+  {
+    v26 = MEMORY[0x6213C4](&OBJC_CLASS___NSNumber, "numberWithUnsignedInteger:");
+    objc_msgSend(v11, "setObject:forKey:", v26, v49);
+  }
+  v27 = kGADParameterTotalAdRequests[0];
+  v28 = -[GADStatisticsCore numberForKey:](v2->statistics_, "numberForKey:", kGADParameterTotalAdRequests[0]);
+  if ( objc_msgSend(v28, "intValue") )
+    objc_msgSend(v11, "setObject:forKey:", v28, v27);
+  v29 = kGADParameterPriorClickBreakOut[0];
+  v30 = -[GADStatisticsCore numberForKey:](v2->statistics_, "numberForKey:", kGADParameterPriorClickBreakOut[0]);
+  if ( objc_msgSend(v30, "intValue") )
+    objc_msgSend(v11, "setObject:forKey:", v30, v29);
+  v31 = kGADParameterAppOpenInterstitialTimedOut[0];
+  v32 = -[GADStatisticsCore numberForKey:](
+          v2->statistics_,
+          "numberForKey:",
+          kGADParameterAppOpenInterstitialTimedOut[0]);
+  if ( objc_msgSend(v32, "intValue") )
+    objc_msgSend(v11, "setObject:forKey:", v32, v31);
+  v33 = kGADParameterAppOpenInterstitialNoFill[0];
+  v34 = -[GADStatisticsCore numberForKey:](v2->statistics_, "numberForKey:", kGADParameterAppOpenInterstitialNoFill[0]);
+  if ( objc_msgSend(v34, "intValue") )
+    objc_msgSend(v11, "setObject:forKey:", v34, v33);
+  v35 = -[GADStatisticsCore numberForKey:](v2->statistics_, "numberForKey:", v50);
+  if ( objc_msgSend(v35, "intValue") )
+    objc_msgSend(v11, "setObject:forKey:", v35, v50);
+  v36 = kGADParameterPriorLandingPageNavCount[0];
+  v37 = -[GADStatisticsCore numberForKey:](v2->statistics_, "numberForKey:", kGADParameterPriorLandingPageNavCount[0]);
+  if ( objc_msgSend(v37, "intValue") )
+    objc_msgSend(v11, "setObject:forKey:", v37, v36);
+  v38 = kGADParameterPriorLandingPageSSLNavCount[0];
+  v39 = -[GADStatisticsCore numberForKey:](
+          v2->statistics_,
+          "numberForKey:",
+          kGADParameterPriorLandingPageSSLNavCount[0]);
+  if ( objc_msgSend(v39, "intValue") )
+    objc_msgSend(v11, "setObject:forKey:", v39, v38);
+  v40 = kGADParameterPriorClickCount[0];
+  v41 = -[GADStatisticsCore numberForKey:](v2->statistics_, "numberForKey:", kGADParameterPriorClickCount[0]);
+  if ( objc_msgSend(v41, "intValue") )
+    objc_msgSend(v11, "setObject:forKey:", v41, v40);
+  v42 = kGADParameterDebugPtimeStart[0];
+  v43 = -[GADStatisticsCore numberForKey:](v2->statistics_, "numberForKey:", kGADParameterDebugPtimeStart[0]);
+  if ( objc_msgSend(v43, "intValue") )
+    objc_msgSend(v11, "setObject:forKey:", v43, v42);
+  v44 = kGADParameterDebugPtimeEnd[0];
+  v45 = -[GADStatisticsCore numberForKey:](v2->statistics_, "numberForKey:", kGADParameterDebugPtimeEnd[0]);
+  if ( objc_msgSend(v45, "intValue") )
+    objc_msgSend(v11, "setObject:forKey:", v45, v44);
+  v46 = kGADParameterDebugPtimeRemoved[0];
+  v47 = -[GADStatisticsCore numberForKey:](v2->statistics_, "numberForKey:", kGADParameterDebugPtimeRemoved[0]);
+  if ( objc_msgSend(v47, "intValue") )
+    objc_msgSend(v11, "setObject:forKey:", v47, v46);
+  -[GADStatistics resetBreakOutToSafari](v2, "resetBreakOutToSafari");
+  -[GADStatistics resetAppOpenInterstitialTimeOut](v2, "resetAppOpenInterstitialTimeOut");
+  -[GADStatistics resetAppOpenInterstitialNoFill](v2, "resetAppOpenInterstitialNoFill");
+  -[GADStatistics resetClickBackgroundedApp](v2, "resetClickBackgroundedApp");
+  -[GADStatistics resetPageNavigationCount](v2, "resetPageNavigationCount");
+  -[GADStatistics resetSSLPageNavigationCount](v2, "resetSSLPageNavigationCount");
+  return MEMORY[0x621A78](&OBJC_CLASS___NSDictionary, "dictionaryWithDictionary:", v11);
+}
+
+------------------------------
+
+5480. -[GADStatistics init]  (Address: 0x250d7c)
+伪c代码:
+GADStatistics *__cdecl -[GADStatistics init](GADStatistics *self, SEL a2)
+{
+  GADStatistics *v2; // r4
+  GADStatisticsCore *v3; // r0
+  GADTimingManager *v4; // r0
+  int v5; // r1
+  GADStatisticsCore *statistics; // r5
+  NSNumber *v7; // r0
+  objc_super v9; // [sp+0h] [bp-1Ch] BYREF
+
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___GADStatistics;
+  v2 = -[GADStatistics init](&v9, "init");
+  if ( v2 )
+  {
+    v3 = MEMORY[0x621D7C](&OBJC_CLASS___GADStatisticsCore, "alloc");
+    v2->statistics_ = -[GADStatisticsCore initWithIdentifier:](v3, "initWithIdentifier:", CFSTR("shared"));
+    v4 = MEMORY[0x621D80](&OBJC_CLASS___GADTimingManager, "alloc");
+    v2->timingMgr_ = -[GADTimingManager initWithIdentifier:](v4, "initWithIdentifier:", CFSTR("shared"));
+    +[GADStatistics seedRandomIfNecessary](&OBJC_CLASS___GADStatistics, "seedRandomIfNecessary");
+    LODWORD(v2->sessionId_) = +[GADStatistics randomUInt64](&OBJC_CLASS___GADStatistics, "randomUInt64");
+    HIDWORD(v2->sessionId_) = v5;
+    statistics = v2->statistics_;
+    v7 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", -1);
+    -[GADStatisticsCore setNumber:forKey:](statistics, "setNumber:forKey:", v7, kGADParameterTotalAdRequests[0]);
+  }
+  return v2;
+}
+
+------------------------------
+
+5481. -[GADStatistics dealloc]  (Address: 0x250eb4)
+伪c代码:
+void __cdecl -[GADStatistics dealloc](GADStatistics *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621D84](self->statistics_, "release");
+  MEMORY[0x621D88](self->timingMgr_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADStatistics;
+  -[GADStatistics dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5482. -[GADStatistics synchronize]  (Address: 0x250f18)
+伪c代码:
+void __cdecl -[GADStatistics synchronize](GADStatistics *self, SEL a2)
+{
+  -[GADStatisticsCore synchronize](self->statistics_, "synchronize");
+  -[GADTimingManager synchronize](self->timingMgr_, "synchronize");
+}
+
+------------------------------
+
+5483. -[GADStatistics incrementAdRequestCount]  (Address: 0x250f54)
+伪c代码:
+int __cdecl -[GADStatistics incrementAdRequestCount](GADStatistics *self, SEL a2)
+{
+  return -[GADStatisticsCore addValue:numberForKey:](
+           self->statistics_,
+           "addValue:numberForKey:",
+           1,
+           kGADParameterTotalAdRequests[0]);
+}
+
+------------------------------
+
+5484. -[GADStatistics timingNamed:]  (Address: 0x250f88)
+伪c代码:
+id __cdecl -[GADStatistics timingNamed:](GADStatistics *self, SEL a2, id a3)
+{
+  return -[GADTimingManager timingForCategory:](self->timingMgr_, "timingForCategory:", a3);
+}
+
+------------------------------
+
+5485. -[GADStatistics startTimingNamed:]  (Address: 0x250fac)
+伪c代码:
+void __cdecl -[GADStatistics startTimingNamed:](GADStatistics *self, SEL a2, id a3)
+{
+  GADStatisticsCore *statistics; // r6
+  double v6; // r0
+  NSNumber *v7; // r0
+  id v8; // r0
+
+  if ( (unsigned __int8)objc_msgSend(a3, "isEqualToString:", kGADParameterTimeSinceFirstRequest[0]) )
+  {
+    statistics = self->statistics_;
+    LODWORD(v6) = +[GADTiming counter](&OBJC_CLASS___GADTiming, "counter");
+    v7 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", (int)v6);
+    -[GADStatisticsCore setNumber:forKey:](statistics, "setNumber:forKey:", v7, kGADParameterDebugPtimeStart[0]);
+  }
+  -[GADTimingManager removeTimingForCategory:](self->timingMgr_, "removeTimingForCategory:", a3);
+  v8 = -[GADTimingManager addTimingWithCategory:](self->timingMgr_, "addTimingWithCategory:", a3);
+  objc_msgSend(v8, "start");
+}
+
+------------------------------
+
+5486. -[GADStatistics endTimingNamed:]  (Address: 0x2510a0)
+伪c代码:
+void __cdecl -[GADStatistics endTimingNamed:](GADStatistics *self, SEL a2, id a3)
+{
+  GADStatisticsCore *statistics; // r6
+  double v6; // r0
+  NSNumber *v7; // r0
+  id v8; // r0
+
+  if ( (unsigned __int8)objc_msgSend(a3, "isEqualToString:", kGADParameterTimeSinceFirstRequest[0]) )
+  {
+    statistics = self->statistics_;
+    LODWORD(v6) = +[GADTiming counter](&OBJC_CLASS___GADTiming, "counter");
+    v7 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", (int)v6);
+    -[GADStatisticsCore setNumber:forKey:](statistics, "setNumber:forKey:", v7, kGADParameterDebugPtimeEnd[0]);
+  }
+  v8 = -[GADTimingManager timingForCategory:](self->timingMgr_, "timingForCategory:", a3);
+  objc_msgSend(v8, "end");
+}
+
+------------------------------
+
+5487. -[GADStatistics removeTimingNamed:]  (Address: 0x251180)
+伪c代码:
+void __cdecl -[GADStatistics removeTimingNamed:](GADStatistics *self, SEL a2, id a3)
+{
+  GADStatisticsCore *statistics; // r6
+  double v6; // r0
+  NSNumber *v7; // r0
+
+  if ( (unsigned __int8)objc_msgSend(a3, "isEqualToString:", kGADParameterTimeSinceFirstRequest[0]) )
+  {
+    statistics = self->statistics_;
+    LODWORD(v6) = +[GADTiming counter](&OBJC_CLASS___GADTiming, "counter");
+    v7 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", (int)v6);
+    -[GADStatisticsCore setNumber:forKey:](statistics, "setNumber:forKey:", v7, kGADParameterDebugPtimeRemoved[0]);
+  }
+  -[GADTimingManager removeTimingForCategory:](self->timingMgr_, "removeTimingForCategory:", a3);
+}
+
+------------------------------
+
+5488. -[GADStatistics setFlagWithParameterName:]  (Address: 0x251250)
+伪c代码:
+void __cdecl -[GADStatistics setFlagWithParameterName:](GADStatistics *self, SEL a2, id a3)
+{
+  GADStatisticsCore *statistics; // r5
+  NSNumber *v5; // r0
+
+  statistics = self->statistics_;
+  v5 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 1);
+  -[GADStatisticsCore setNumber:forKey:](statistics, "setNumber:forKey:", v5, a3);
+}
+
+------------------------------
+
+5489. -[GADStatistics resetFlagWithParameterName:]  (Address: 0x25129c)
+伪c代码:
+void __cdecl -[GADStatistics resetFlagWithParameterName:](GADStatistics *self, SEL a2, id a3)
+{
+  -[GADStatisticsCore removeObjectForKey:](self->statistics_, "removeObjectForKey:", a3);
+}
+
+------------------------------
+
+5490. -[GADStatistics setBreakOutToSafari]  (Address: 0x2512c0)
+伪c代码:
+void __cdecl -[GADStatistics setBreakOutToSafari](GADStatistics *self, SEL a2)
+{
+  -[GADStatistics setFlagWithParameterName:](self, "setFlagWithParameterName:", kGADParameterPriorClickBreakOut[0]);
+}
+
+------------------------------
+
+5491. -[GADStatistics resetBreakOutToSafari]  (Address: 0x2512e4)
+伪c代码:
+void __cdecl -[GADStatistics resetBreakOutToSafari](GADStatistics *self, SEL a2)
+{
+  -[GADStatistics resetFlagWithParameterName:](self, "resetFlagWithParameterName:", kGADParameterPriorClickBreakOut[0]);
+}
+
+------------------------------
+
+5492. -[GADStatistics setAppOpenInterstitialTimeOut]  (Address: 0x251308)
+伪c代码:
+void __cdecl -[GADStatistics setAppOpenInterstitialTimeOut](GADStatistics *self, SEL a2)
+{
+  -[GADStatistics setFlagWithParameterName:](
+    self,
+    "setFlagWithParameterName:",
+    kGADParameterAppOpenInterstitialTimedOut[0]);
+}
+
+------------------------------
+
+5493. -[GADStatistics resetAppOpenInterstitialTimeOut]  (Address: 0x25132c)
+伪c代码:
+void __cdecl -[GADStatistics resetAppOpenInterstitialTimeOut](GADStatistics *self, SEL a2)
+{
+  -[GADStatistics resetFlagWithParameterName:](
+    self,
+    "resetFlagWithParameterName:",
+    kGADParameterAppOpenInterstitialTimedOut[0]);
+}
+
+------------------------------
+
+5494. -[GADStatistics setAppOpenInterstitialNoFill]  (Address: 0x251350)
+伪c代码:
+void __cdecl -[GADStatistics setAppOpenInterstitialNoFill](GADStatistics *self, SEL a2)
+{
+  -[GADStatistics setFlagWithParameterName:](
+    self,
+    "setFlagWithParameterName:",
+    kGADParameterAppOpenInterstitialNoFill[0]);
+}
+
+------------------------------
+
+5495. -[GADStatistics resetAppOpenInterstitialNoFill]  (Address: 0x251374)
+伪c代码:
+void __cdecl -[GADStatistics resetAppOpenInterstitialNoFill](GADStatistics *self, SEL a2)
+{
+  -[GADStatistics resetFlagWithParameterName:](
+    self,
+    "resetFlagWithParameterName:",
+    kGADParameterAppOpenInterstitialNoFill[0]);
+}
+
+------------------------------
+
+5496. -[GADStatistics setClickBackgroundedApp]  (Address: 0x251398)
+伪c代码:
+void __cdecl -[GADStatistics setClickBackgroundedApp](GADStatistics *self, SEL a2)
+{
+  -[GADStatistics setFlagWithParameterName:](
+    self,
+    "setFlagWithParameterName:",
+    kGADParameterPriorClickBackgroundedApp[0]);
+}
+
+------------------------------
+
+5497. -[GADStatistics resetClickBackgroundedApp]  (Address: 0x2513bc)
+伪c代码:
+void __cdecl -[GADStatistics resetClickBackgroundedApp](GADStatistics *self, SEL a2)
+{
+  -[GADStatistics resetFlagWithParameterName:](
+    self,
+    "resetFlagWithParameterName:",
+    kGADParameterPriorClickBackgroundedApp[0]);
+}
+
+------------------------------
+
+5498. -[GADStatistics incrementPageNavigationCount]  (Address: 0x2513e0)
+伪c代码:
+void __cdecl -[GADStatistics incrementPageNavigationCount](GADStatistics *self, SEL a2)
+{
+  -[GADStatisticsCore addValue:numberForKey:](
+    self->statistics_,
+    "addValue:numberForKey:",
+    1,
+    kGADParameterPriorLandingPageNavCount[0]);
+}
+
+------------------------------
+
+5499. -[GADStatistics resetPageNavigationCount]  (Address: 0x251414)
+伪c代码:
+void __cdecl -[GADStatistics resetPageNavigationCount](GADStatistics *self, SEL a2)
+{
+  GADStatisticsCore *statistics; // r4
+  NSNumber *v3; // r0
+
+  statistics = self->statistics_;
+  v3 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 0);
+  -[GADStatisticsCore setNumber:forKey:](statistics, "setNumber:forKey:", v3, kGADParameterPriorLandingPageNavCount[0]);
+}
+
+------------------------------
+
+5500. -[GADStatistics incrementSSLPageNavigationCount]  (Address: 0x25146c)
+伪c代码:
+void __cdecl -[GADStatistics incrementSSLPageNavigationCount](GADStatistics *self, SEL a2)
+{
+  -[GADStatisticsCore addValue:numberForKey:](
+    self->statistics_,
+    "addValue:numberForKey:",
+    1,
+    kGADParameterPriorLandingPageSSLNavCount[0]);
+}
+
+------------------------------
+
+5501. -[GADStatistics resetSSLPageNavigationCount]  (Address: 0x2514a0)
+伪c代码:
+void __cdecl -[GADStatistics resetSSLPageNavigationCount](GADStatistics *self, SEL a2)
+{
+  GADStatisticsCore *statistics; // r4
+  NSNumber *v3; // r0
+
+  statistics = self->statistics_;
+  v3 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 0);
+  -[GADStatisticsCore setNumber:forKey:](
+    statistics,
+    "setNumber:forKey:",
+    v3,
+    kGADParameterPriorLandingPageSSLNavCount[0]);
+}
+
+------------------------------
+
+5502. -[GADStatistics incrementClickCount]  (Address: 0x2514f8)
+伪c代码:
+void __cdecl -[GADStatistics incrementClickCount](GADStatistics *self, SEL a2)
+{
+  -[GADStatisticsCore addValue:numberForKey:](
+    self->statistics_,
+    "addValue:numberForKey:",
+    1,
+    kGADParameterPriorClickCount[0]);
+}
+
+------------------------------
+
+5503. -[GADStatistics resetClickCount]  (Address: 0x25152c)
+伪c代码:
+void __cdecl -[GADStatistics resetClickCount](GADStatistics *self, SEL a2)
+{
+  GADStatisticsCore *statistics; // r4
+  NSNumber *v3; // r0
+
+  statistics = self->statistics_;
+  v3 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 0);
+  -[GADStatisticsCore setNumber:forKey:](statistics, "setNumber:forKey:", v3, kGADParameterPriorClickCount[0]);
+}
+
+------------------------------
+
+5504. -[GADStatistics urlForClick:]  (Address: 0x251584)
+伪c代码:
+id __cdecl -[GADStatistics urlForClick:](GADStatistics *self, SEL a2, id a3)
+{
+  id v4; // r4
+  id v5; // r0
+  __CFString *v6; // r6
+  id v7; // r0
+  id v8; // r0
+  id v9; // r6
+  NSDate *v10; // r0
+  id v11; // r10
+  id v12; // r5
+  __CFString *v14; // [sp+8h] [bp-1Ch]
+
+  v4 = a3;
+  if ( !+[GADNotification isNotificationURL:](&OBJC_CLASS___GADNotification, "isNotificationURL:", a3) )
+  {
+    v5 = objc_msgSend(v4, "absoluteString");
+    if ( !(unsigned __int8)objc_msgSend(v5, "isEqualToString:", CFSTR("about:blank")) )
+    {
+      -[GADStatistics incrementClickCount](self, "incrementClickCount");
+      v6 = kGADParameterPriorClickLatency[0];
+      -[GADStatistics startTimingNamed:](self, "startTimingNamed:", kGADParameterPriorClickLatency[0]);
+      v14 = kGADParameterPriorClickRedirectLatency[0];
+      -[GADStatistics startTimingNamed:](self, "startTimingNamed:");
+      -[GADStatistics endTimingNamed:](self, "endTimingNamed:", kGADParameterPriorPreClickLatency[0]);
+      v7 = objc_msgSend(v4, "host");
+      if ( (unsigned __int8)objc_msgSend(v7, "hasSuffix:", CFSTR(".doubleclick.net")) )
+      {
+        v8 = objc_msgSend(v4, "query");
+        if ( objc_msgSend(v8, "length") )
+        {
+          v9 = -[GADStatistics timingNamed:](self, "timingNamed:", v6);
+          v10 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+          objc_msgSend(v9, "setValue:forKey:", v10, CFSTR("date"));
+          v11 = +[GADNetworkUtilities parameterValueForKey:fromURL:](
+                  &OBJC_CLASS___GADNetworkUtilities,
+                  "parameterValueForKey:fromURL:",
+                  CFSTR("ai"),
+                  v4);
+          if ( objc_msgSend(v11, "length") )
+          {
+            objc_msgSend(v9, "setValue:forKey:", v11, kGADParameterPriorClickString[0]);
+            v12 = MEMORY[0x621B0C](&OBJC_CLASS___NSMutableString, "string");
+            if ( gad_gmcs(v11, v12) == 1 )
+              v4 = +[GADNetworkUtilities appendQueryKey:value:toURL:](
+                     &OBJC_CLASS___GADNetworkUtilities,
+                     "appendQueryKey:value:toURL:",
+                     v12,
+                     0,
+                     v4);
+          }
+        }
+      }
+      -[GADStatistics endTimingNamed:](self, "endTimingNamed:", v14);
+    }
+  }
+  return v4;
+}
+
+------------------------------
+
+5505. -[GADStatistics addClickTrackingURL:]  (Address: 0x2517bc)
+伪c代码:
+void __cdecl -[GADStatistics addClickTrackingURL:](GADStatistics *self, SEL a2, id a3)
+{
+  id v4; // r0
+  id v5; // r5
+  id v6; // r0
+
+  v4 = objc_msgSend(a3, "path");
+  v5 = +[GADNetworkUtilities getImpressionTicketFromUrlPath:](
+         &OBJC_CLASS___GADNetworkUtilities,
+         "getImpressionTicketFromUrlPath:",
+         v4);
+  if ( v5 )
+  {
+    v6 = -[GADStatistics timingNamed:](self, "timingNamed:", kGADParameterPriorClickLatency[0]);
+    objc_msgSend(v6, "setValue:forKey:", v5, kGADParameterPriorImpressionTicketString[0]);
+  }
+}
+
+------------------------------
+
+5506. +[GADStatistics randomUInt64]  (Address: 0x251840)
+伪c代码:
+unsigned __int64 __cdecl +[GADStatistics randomUInt64](id a1, SEL a2)
+{
+  int v2; // r4
+  _QWORD v5[2]; // [sp+0h] [bp-10h]
+
+  v2 = 0;
+  do
+    *((_DWORD *)v5 + v2) = random();
+  while ( v2++ != 1 );
+  return v5[0];
+}
+
+------------------------------
+
+5507. +[GADStatistics seedRandomIfNecessary]  (Address: 0x251860)
+伪c代码:
+void __cdecl +[GADStatistics seedRandomIfNecessary](id a1, SEL a2)
+{
+  CFAbsoluteTime Current; // r0
+
+  if ( !_MergedGlobals_92 )
+  {
+    _MergedGlobals_92 = 1;
+    Current = CFAbsoluteTimeGetCurrent();
+    srandom((unsigned int)Current);
+  }
+}
+
+------------------------------
+
+5508. -[GADStatistics sessionId]  (Address: 0x251890)
+伪c代码:
+unsigned __int64 __cdecl -[GADStatistics sessionId](GADStatistics *self, SEL a2)
+{
+  return self->sessionId_;
+}
+
+------------------------------
+

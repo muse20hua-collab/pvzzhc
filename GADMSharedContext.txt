@@ -1,0 +1,65 @@
+5788. +[GADMSharedContext sharedInstance]  (Address: 0x25a588)
+伪c代码:
+id __cdecl +[GADMSharedContext sharedInstance](id a1, SEL a2)
+{
+  id result; // r0
+  GADMSharedContext *v3; // r0
+
+  result = (id)+[GADMSharedContext sharedInstance].sharedInstance;
+  if ( !+[GADMSharedContext sharedInstance].sharedInstance )
+  {
+    v3 = MEMORY[0x621FB0](&OBJC_CLASS___GADMSharedContext, "alloc");
+    result = -[GADMSharedContext init](v3, "init");
+    +[GADMSharedContext sharedInstance].sharedInstance = (int)result;
+  }
+  return result;
+}
+
+------------------------------
+
+5789. -[GADMSharedContext init]  (Address: 0x25a5d0)
+伪c代码:
+GADMSharedContext *__cdecl -[GADMSharedContext init](GADMSharedContext *self, SEL a2)
+{
+  GADMSharedContext *result; // r0
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADMSharedContext;
+  result = -[GADMSharedContext init](&v3, "init");
+  if ( result )
+    result->seqNum_ = 1;
+  return result;
+}
+
+------------------------------
+
+5790. -[GADMSharedContext sessionId]  (Address: 0x25a610)
+伪c代码:
+unsigned __int64 __cdecl -[GADMSharedContext sessionId](GADMSharedContext *self, SEL a2)
+{
+  id v2; // r0
+  unsigned __int64 result; // r0
+
+  v2 = +[GADStatistics sharedStatistics](&OBJC_CLASS___GADStatistics, "sharedStatistics");
+  LODWORD(result) = objc_msgSend(v2, "sessionId");
+  return result;
+}
+
+------------------------------
+
+5791. -[GADMSharedContext getSeqNumAndIncrement]  (Address: 0x25a644)
+伪c代码:
+id __cdecl -[GADMSharedContext getSeqNumAndIncrement](GADMSharedContext *self, SEL a2)
+{
+  NSString *v2; // r4
+
+  objc_sync_enter(self);
+  v2 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%u"), self->seqNum_);
+  ++self->seqNum_;
+  objc_sync_exit(self);
+  return v2;
+}
+
+------------------------------
+

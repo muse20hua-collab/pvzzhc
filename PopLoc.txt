@@ -1,0 +1,79 @@
+
+10351. __ZN4Sexy6PopLocD1Ev  (Address: 0x40cc34)
+伪c代码:
+void __fastcall Sexy::PopLoc::~PopLoc(Sexy::PopLoc *this)
+{
+  std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_erase(
+    (int)this + 24,
+    *((_DWORD *)this + 8));
+  std::_Rb_tree<int,std::pair<int const,std::wstring>,std::_Select1st<std::pair<int const,std::wstring>>,std::less<int>,std::allocator<std::pair<int const,std::wstring>>>::_M_erase(
+    this,
+    *((_DWORD *)this + 2));
+}
+
+
+10352. __ZN4Sexy6PopLocC1Ev  (Address: 0x40cdbc)
+伪c代码:
+_DWORD *__fastcall Sexy::PopLoc::PopLoc(_DWORD *this)
+{
+  this[2] = 0;
+  this[3] = 0;
+  this[4] = 0;
+  this[5] = 0;
+  this[1] = 0;
+  this[3] = this + 1;
+  this[4] = this + 1;
+  this[8] = 0;
+  this[9] = 0;
+  this[10] = 0;
+  this[11] = 0;
+  this[7] = 0;
+  this[9] = this + 7;
+  this[10] = this + 7;
+  return this;
+}
+
+
+10353. __ZN4Sexy6PopLoc9SetStringEiRKSbIwSt11char_traitsIwESaIwEEb  (Address: 0x40ce04)
+伪c代码:
+int __fastcall Sexy::PopLoc::SetString(int a1, int a2, int a3, int a4)
+{
+  int v4; // r0
+  unsigned __int8 v5; // r4
+  _BYTE v10[8]; // [sp+10h] [bp-B8h] BYREF
+  int v11; // [sp+18h] [bp-B0h] BYREF
+  _DWORD v12[2]; // [sp+1Ch] [bp-ACh] BYREF
+  int v13; // [sp+24h] [bp-A4h] BYREF
+  _BYTE v14[4]; // [sp+28h] [bp-A0h] BYREF
+  int v15; // [sp+2Ch] [bp-9Ch] BYREF
+  int *v16; // [sp+30h] [bp-98h]
+  _DWORD *v17; // [sp+34h] [bp-94h]
+
+  v15 = a2;
+  if ( a4 )
+  {
+    v4 = std::map<int,std::wstring>::operator[](a1, &v15);
+    v5 = 1;
+    std::wstring::operator=(v4, a3);
+  }
+  else
+  {
+    std::wstring::basic_string(v14, a3);
+    v12[1] = a2;
+    v16 = &v13;
+    std::wstring::basic_string(&v13, v14);
+    v11 = a2;
+    v17 = v12;
+    std::wstring::basic_string(v12, v16);
+    std::_Rb_tree<int,std::pair<int const,std::wstring>,std::_Select1st<std::pair<int const,std::wstring>>,std::less<int>,std::allocator<std::pair<int const,std::wstring>>>::_M_insert_unique(
+      v10,
+      a1,
+      &v11);
+    v5 = v10[4];
+    std::wstring::~wstring(v17);
+    std::wstring::~wstring(v16);
+    std::wstring::~wstring(v14);
+  }
+  return v5;
+}
+

@@ -1,0 +1,13 @@
+
+7368. __ZN4Sexy12IAudioDriver17CreateAudioDriverEPNS_11SexyAppBaseE  (Address: 0x2e43f8)
+伪c代码:
+_DWORD *__fastcall Sexy::IAudioDriver::CreateAudioDriver(Sexy::IAudioDriver *this, Sexy::SexyAppBase *a2)
+{
+  _DWORD *result; // r0
+
+  result = (_DWORD *)operator new(8u);
+  *result = off_545338;
+  result[1] = this;
+  return result;
+}
+

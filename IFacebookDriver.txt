@@ -1,0 +1,11 @@
+
+8117. __GLOBAL__I__ZN4Sexy15IFacebookDriver20CreateFacebookDriverEv  (Address: 0x336eb0)
+伪c代码:
+int `global constructor keyed to'Sexy::IFacebookDriver::CreateFacebookDriver()
+{
+  Sexy::EaseFunction::EaseFunction((int)&_MergedGlobals_104, 1.0, 1.0, 0.5, 0.5);
+  Sexy::EaseFunction::EaseFunction((int)&unk_61DD64, 0.0, 1.0, 1.0, 1.0);
+  Sexy::EaseFunction::EaseFunction((int)&unk_61DD88, 1.0, 0.0, 0.0, 0.0);
+  return Sexy::EaseFunction::EaseFunction((int)&unk_61DDAC, 1.0, 1.0, 0.5, 0.5);
+}
+

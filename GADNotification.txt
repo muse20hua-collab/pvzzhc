@@ -1,0 +1,217 @@
+5456. +[GADNotification isAdMobNotificationURL:]  (Address: 0x24f9d0)
+伪c代码:
+char __cdecl +[GADNotification isAdMobNotificationURL:](id a1, SEL a2, id a3)
+{
+  id v3; // r0
+
+  v3 = objc_msgSend(a3, "scheme");
+  return (unsigned __int8)objc_msgSend(v3, "isEqualToString:", CFSTR("admob"));
+}
+
+------------------------------
+
+5457. +[GADNotification isGMSGNotificationURL:]  (Address: 0x24fa04)
+伪c代码:
+char __cdecl +[GADNotification isGMSGNotificationURL:](id a1, SEL a2, id a3)
+{
+  id v3; // r0
+
+  v3 = objc_msgSend(a3, "scheme");
+  return (unsigned __int8)objc_msgSend(v3, "isEqualToString:", CFSTR("gmsg"));
+}
+
+------------------------------
+
+5458. +[GADNotification isNotificationURL:]  (Address: 0x24fa38)
+伪c代码:
+char __cdecl +[GADNotification isNotificationURL:](id a1, SEL a2, id a3)
+{
+  unsigned __int8 v4; // r1
+  char result; // r0
+
+  v4 = +[GADNotification isGMSGNotificationURL:](&OBJC_CLASS___GADNotification, "isGMSGNotificationURL:", a3);
+  result = 1;
+  if ( !v4 )
+    return +[GADNotification isAdMobNotificationURL:](&OBJC_CLASS___GADNotification, "isAdMobNotificationURL:", a3) != 0;
+  return result;
+}
+
+------------------------------
+
+5459. -[GADNotification initWithNotificationURL:]  (Address: 0x24fa88)
+伪c代码:
+GADNotification *__cdecl -[GADNotification initWithNotificationURL:](GADNotification *self, SEL a2, id a3)
+{
+  id v3; // r0
+  id v4; // r0
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  NSString *v9; // r0
+  id v10; // r0
+  NSDictionary *v11; // r0
+  int *v12; // r1
+  NSString *v13; // r0
+  NSString *v14; // r0
+  char *v16; // [sp+10h] [bp-9Ch]
+  NSDictionary *v17; // [sp+10h] [bp-9Ch]
+  GADNotification *v18; // [sp+14h] [bp-98h]
+  id v20; // [sp+18h] [bp-94h]
+  GADNotification *v21; // [sp+1Ch] [bp-90h]
+
+  v21 = MEMORY[0x621D5C](self, "init");
+  v18 = v21;
+  if ( v21 )
+  {
+    v3 = MEMORY[0x621D60](v21, "class");
+    if ( (unsigned __int8)objc_msgSend(v3, "isGMSGNotificationURL:", a3) )
+    {
+      v4 = objc_msgSend(a3, "path");
+      v5 = objc_msgSend(v4, "substringFromIndex:", 1);
+      v21->name_ = (NSString *)objc_msgSend(v5, "retain");
+      v6 = objc_msgSend(a3, "query");
+      v21->parameters_ = (NSDictionary *)+[GADNetworkUtilities dictionaryFromQueryString:withLowercaseKeys:](
+                                           &OBJC_CLASS___GADNetworkUtilities,
+                                           "dictionaryFromQueryString:withLowercaseKeys:",
+                                           v6,
+                                           0);
+      MEMORY[0x621B20](v21->parameters_, "retain");
+      return v18;
+    }
+    v7 = MEMORY[0x621D60](v21, "class");
+    if ( (unsigned __int8)objc_msgSend(v7, "isAdMobNotificationURL:", a3) )
+    {
+      v16 = (char *)objc_msgSend(a3, "host");
+      v8 = objc_msgSend(a3, "query");
+      v20 = +[GADNetworkUtilities dictionaryFromQueryString:withLowercaseKeys:](
+              &OBJC_CLASS___GADNetworkUtilities,
+              "dictionaryFromQueryString:withLowercaseKeys:",
+              v8,
+              0);
+      if ( (unsigned __int8)objc_msgSend(v16, "isEqualToString:", CFSTR("launch")) )
+      {
+        v9 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+        v21->name_ = MEMORY[0x6213AC](v9, "initWithString:", CFSTR("open"));
+        v17 = MEMORY[0x62146C](&OBJC_CLASS___NSDictionary, "alloc");
+        v10 = objc_msgSend(v20, "objectForKey:", CFSTR("url"));
+        v11 = MEMORY[0x621478](v17, "initWithObjectsAndKeys:", CFSTR("browser"), CFSTR("a"), v10, CFSTR("u"), 0);
+        v12 = &OBJC_IVAR___GADNotification_parameters_;
+LABEL_7:
+        *(Class *)((char *)&v21->super.isa + *v12) = (Class)v11;
+        return v18;
+      }
+      if ( (unsigned __int8)objc_msgSend(v16, "isEqualToString:", CFSTR("closecanvas")) )
+      {
+        v13 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+        v11 = MEMORY[0x6213AC](v13, "initWithString:", CFSTR("close"));
+        v12 = &OBJC_IVAR___GADNotification_name_;
+        goto LABEL_7;
+      }
+      if ( (unsigned __int8)objc_msgSend(v16, "isEqualToString:", CFSTR("log")) )
+      {
+        v14 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+        v21->name_ = MEMORY[0x6213AC](v14, "initWithString:", CFSTR("log"));
+        v11 = (NSDictionary *)objc_msgSend(v20, "retain");
+        v12 = &OBJC_IVAR___GADNotification_parameters_;
+        goto LABEL_7;
+      }
+    }
+    v18 = 0;
+    MEMORY[0x621D64](v21, "release");
+  }
+  return v18;
+}
+
+------------------------------
+
+5460. +[GADNotification notificationFromURL:]  (Address: 0x24ff5c)
+伪c代码:
+id __cdecl +[GADNotification notificationFromURL:](id a1, SEL a2, id a3)
+{
+  GADNotification *v4; // r0
+  GADNotification *v5; // r0
+
+  v4 = MEMORY[0x621D68](&OBJC_CLASS___GADNotification, "alloc");
+  v5 = -[GADNotification initWithNotificationURL:](v4, "initWithNotificationURL:", a3);
+  return MEMORY[0x621D6C](v5, "autorelease");
+}
+
+------------------------------
+
+5461. -[GADNotification dealloc]  (Address: 0x24ffa4)
+伪c代码:
+void __cdecl -[GADNotification dealloc](GADNotification *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621264](self->name_, "release");
+  MEMORY[0x621460](self->parameters_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADNotification;
+  -[GADNotification dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5462. -[GADNotification description]  (Address: 0x250008)
+伪c代码:
+id __cdecl -[GADNotification description](GADNotification *self, SEL a2)
+{
+  objc_class *v3; // r0
+  NSString *v4; // r6
+  NSString *v5; // r4
+  NSDictionary *v6; // r0
+
+  v3 = (objc_class *)MEMORY[0x621D60](self, "class");
+  v4 = NSStringFromClass(v3);
+  v5 = -[GADNotification name](self, "name");
+  v6 = -[GADNotification parameters](self, "parameters");
+  return MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("%@<%p>: name:%@ parameters:%@"),
+           v4,
+           self,
+           v5,
+           v6);
+}
+
+------------------------------
+
+5463. -[GADNotification name]  (Address: 0x25008c)
+伪c代码:
+NSString *__cdecl -[GADNotification name](GADNotification *self, SEL a2)
+{
+  return self->name_;
+}
+
+------------------------------
+
+5464. -[GADNotification setName:]  (Address: 0x25009c)
+伪c代码:
+void __cdecl -[GADNotification setName:](GADNotification *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 0);
+}
+
+------------------------------
+
+5465. -[GADNotification parameters]  (Address: 0x2500c0)
+伪c代码:
+NSDictionary *__cdecl -[GADNotification parameters](GADNotification *self, SEL a2)
+{
+  return self->parameters_;
+}
+
+------------------------------
+
+5466. -[GADNotification setParameters:]  (Address: 0x2500d0)
+伪c代码:
+void __cdecl -[GADNotification setParameters:](GADNotification *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 0);
+}
+
+------------------------------
+

@@ -1,0 +1,16 @@
+
+8374. __ZN4Sexy14IGamepadDriver19CreateGamepadDriverEv  (Address: 0x343c88)
+伪c代码:
+_DWORD *__fastcall Sexy::IGamepadDriver::CreateGamepadDriver(Sexy::IGamepadDriver *this)
+{
+  _DWORD *result; // r0
+
+  result = (_DWORD *)operator new(0x14u);
+  *result = off_545F28;
+  result[1] = 0;
+  result[2] = 0;
+  result[3] = 0;
+  result[4] = 0;
+  return result;
+}
+

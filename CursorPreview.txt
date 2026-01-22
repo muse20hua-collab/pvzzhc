@@ -1,0 +1,39 @@
+
+1907. __ZN13CursorPreview6UpdateEv  (Address: 0xcc784)
+伪c代码:
+void __fastcall CursorPreview::Update(CursorPreview *this)
+{
+  ;
+}
+
+
+1934. __ZN13CursorPreview4DrawEPN4Sexy8GraphicsE  (Address: 0xccb34)
+伪c代码:
+int __fastcall CursorPreview::Draw(Board **this, Sexy::Graphics *a2)
+{
+  return Board::GetSeedTypeInCursor(this[1]);
+}
+
+
+1935. __ZN13CursorPreviewC1Ev  (Address: 0xccb48)
+伪c代码:
+void __fastcall CursorPreview::CursorPreview(CursorPreview *this)
+{
+  GameObject::GameObject(this);
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 4) = 80;
+  *((_DWORD *)this + 5) = 80;
+  *((_DWORD *)this + 12) = 0;
+  *((_DWORD *)this + 13) = 0;
+  *((_BYTE *)this + 24) = 0;
+}
+
+
+1936. __GLOBAL__I__ZN13CursorPreviewC2Ev  (Address: 0xccb80)
+伪c代码:
+int __fastcall `global constructor keyed to'CursorPreview::CursorPreview(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

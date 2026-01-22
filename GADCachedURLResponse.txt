@@ -1,0 +1,99 @@
+6030. -[GADCachedURLResponse initWithCoder:]  (Address: 0x260dcc)
+伪c代码:
+GADCachedURLResponse *__cdecl -[GADCachedURLResponse initWithCoder:](GADCachedURLResponse *self, SEL a2, id a3)
+{
+  id v5; // r6
+  id v6; // r0
+  GADCachedURLResponse *v7; // r6
+  id v8; // r0
+  id v9; // r0
+
+  v5 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("response"));
+  v6 = objc_msgSend(a3, "decodeDataObject");
+  v7 = MEMORY[0x622198](self, "initWithResponse:data:", v5, v6);
+  if ( v7 )
+  {
+    v8 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("destinationURL"));
+    -[GADCachedURLResponse setDestinationURL:](v7, "setDestinationURL:", v8);
+    v9 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("expireDate"));
+    -[GADCachedURLResponse setExpireDate:](v7, "setExpireDate:", v9);
+  }
+  return v7;
+}
+
+------------------------------
+
+6031. -[GADCachedURLResponse encodeWithCoder:]  (Address: 0x260e78)
+伪c代码:
+void __cdecl -[GADCachedURLResponse encodeWithCoder:](GADCachedURLResponse *self, SEL a2, id a3)
+{
+  id v5; // r0
+  id v6; // r0
+  NSURL *v7; // r0
+  NSDate *v8; // r0
+
+  v5 = MEMORY[0x62219C](self, "data");
+  objc_msgSend(a3, "encodeDataObject:", v5);
+  v6 = MEMORY[0x6221A0](self, "response");
+  objc_msgSend(a3, "encodeObject:forKey:", v6, CFSTR("response"));
+  v7 = -[GADCachedURLResponse destinationURL](self, "destinationURL");
+  objc_msgSend(a3, "encodeObject:forKey:", v7, CFSTR("destinationURL"));
+  v8 = -[GADCachedURLResponse expireDate](self, "expireDate");
+  objc_msgSend(a3, "encodeObject:forKey:", v8, CFSTR("expireDate"));
+}
+
+------------------------------
+
+6032. -[GADCachedURLResponse dealloc]  (Address: 0x260f28)
+伪c代码:
+void __cdecl -[GADCachedURLResponse dealloc](GADCachedURLResponse *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-18h] BYREF
+
+  MEMORY[0x621654](self->expireDate_, "release");
+  self->expireDate_ = 0;
+  MEMORY[0x621A50](self->destinationURL_, "release");
+  self->destinationURL_ = 0;
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADCachedURLResponse;
+  -[GADCachedURLResponse dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+6033. -[GADCachedURLResponse expireDate]  (Address: 0x260fa4)
+伪c代码:
+NSDate *__cdecl -[GADCachedURLResponse expireDate](GADCachedURLResponse *self, SEL a2)
+{
+  return self->expireDate_;
+}
+
+------------------------------
+
+6034. -[GADCachedURLResponse setExpireDate:]  (Address: 0x260fb4)
+伪c代码:
+void __cdecl -[GADCachedURLResponse setExpireDate:](GADCachedURLResponse *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 0);
+}
+
+------------------------------
+
+6035. -[GADCachedURLResponse destinationURL]  (Address: 0x260fd8)
+伪c代码:
+NSURL *__cdecl -[GADCachedURLResponse destinationURL](GADCachedURLResponse *self, SEL a2)
+{
+  return self->destinationURL_;
+}
+
+------------------------------
+
+6036. -[GADCachedURLResponse setDestinationURL:]  (Address: 0x260fe8)
+伪c代码:
+void __cdecl -[GADCachedURLResponse setDestinationURL:](GADCachedURLResponse *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 12, a3, 0, 0);
+}
+
+------------------------------
+

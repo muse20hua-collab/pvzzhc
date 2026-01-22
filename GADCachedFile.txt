@@ -1,0 +1,695 @@
+4984. -[GADCachedFile delegate]  (Address: 0x240d40)
+伪c代码:
+GADCachedFileDelegate *__cdecl -[GADCachedFile delegate](GADCachedFile *self, SEL a2)
+{
+  GADCachedFile *v3; // r0
+
+  v3 = MEMORY[0x621A00](self, "retain");
+  MEMORY[0x621A04](v3, "autorelease");
+  return self->delegate_;
+}
+
+------------------------------
+
+4985. +[GADCachedFile formatterForHTTPDate]  (Address: 0x240d78)
+伪c代码:
+id __cdecl +[GADCachedFile formatterForHTTPDate](id a1, SEL a2)
+{
+  id result; // r0
+  NSDateFormatter *v3; // r0
+  NSLocale *v4; // r0
+  NSLocale *v5; // r4
+  void *v6; // r5
+  NSTimeZone *v7; // r0
+
+  result = (id)+[GADCachedFile formatterForHTTPDate].formatter;
+  if ( !+[GADCachedFile formatterForHTTPDate].formatter )
+  {
+    v3 = MEMORY[0x621400](&OBJC_CLASS___NSDateFormatter, "alloc");
+    +[GADCachedFile formatterForHTTPDate].formatter = MEMORY[0x62140C](v3, "init");
+    v4 = MEMORY[0x621404](&OBJC_CLASS___NSLocale, "alloc");
+    v5 = MEMORY[0x621410](v4, "initWithLocaleIdentifier:", CFSTR("en_US_POSIX"));
+    objc_msgSend(
+      (id)+[GADCachedFile formatterForHTTPDate].formatter,
+      "setDateFormat:",
+      CFSTR("EEE, dd MMM yyyy HH:mm:ss"));
+    objc_msgSend((id)+[GADCachedFile formatterForHTTPDate].formatter, "setLocale:", v5);
+    v6 = (void *)+[GADCachedFile formatterForHTTPDate].formatter;
+    v7 = MEMORY[0x621A08](&OBJC_CLASS___NSTimeZone, "timeZoneForSecondsFromGMT:", 0);
+    objc_msgSend(v6, "setTimeZone:", v7);
+    MEMORY[0x621A0C](v5, "release");
+    return (id)+[GADCachedFile formatterForHTTPDate].formatter;
+  }
+  return result;
+}
+
+------------------------------
+
+4986. -[GADCachedFile filePath]  (Address: 0x240e68)
+伪c代码:
+NSString *__cdecl -[GADCachedFile filePath](GADCachedFile *self, SEL a2)
+{
+  NSArray *v3; // r10
+  NSString *v4; // r6
+  NSString *v5; // r0
+  id v6; // r0
+  NSString *v7; // r6
+  id v8; // r0
+  id v9; // r0
+
+  if ( !MEMORY[0x6218E8](self->filePath_, "length") )
+  {
+    v3 = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, 1u, 1);
+    if ( MEMORY[0x621A1C](v3, "count") )
+    {
+      v4 = MEMORY[0x621A10](self->sourceURL_, "host");
+      v5 = MEMORY[0x621A14](self->sourceURL_, "absoluteString");
+      v6 = MEMORY[0x621A18](v5, "hash");
+      v7 = MEMORY[0x621308](v4, "stringByAppendingFormat:", CFSTR("/%x"), v6);
+      v8 = MEMORY[0x621294](v3, "objectAtIndex:", 0);
+      v9 = objc_msgSend(v8, "stringByAppendingPathComponent:", v7);
+      self->filePath_ = (NSString *)objc_msgSend(v9, "retain");
+    }
+  }
+  return self->filePath_;
+}
+
+------------------------------
+
+4987. -[GADCachedFile fileExists]  (Address: 0x240f64)
+伪c代码:
+char __cdecl -[GADCachedFile fileExists](GADCachedFile *self, SEL a2)
+{
+  NSFileManager *v3; // r5
+  NSString *v4; // r0
+
+  v3 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  v4 = -[GADCachedFile filePath](self, "filePath");
+  return MEMORY[0x621310](v3, "fileExistsAtPath:", v4);
+}
+
+------------------------------
+
+4988. -[GADCachedFile fileModificationDate]  (Address: 0x240fb0)
+伪c代码:
+NSString *__cdecl -[GADCachedFile fileModificationDate](GADCachedFile *self, SEL a2)
+{
+  NSString *v2; // r0
+  const char *v3; // r0
+  int v4; // r1
+  NSString *result; // r0
+  NSDate *v6; // r4
+  id v7; // r0
+  stat v8; // [sp+0h] [bp-70h] BYREF
+
+  v2 = -[GADCachedFile filePath](self, "filePath");
+  v3 = MEMORY[0x621A24](v2, "fileSystemRepresentation");
+  v4 = stat(v3, &v8);
+  result = 0;
+  if ( v4 != -1 )
+  {
+    v6 = MEMORY[0x621A20](&OBJC_CLASS___NSDate, "dateWithTimeIntervalSince1970:", (double)v8.st_mtimespec.tv_sec);
+    v7 = +[GADCachedFile formatterForHTTPDate](&OBJC_CLASS___GADCachedFile, "formatterForHTTPDate");
+    return (NSString *)objc_msgSend(v7, "stringFromDate:", v6);
+  }
+  return result;
+}
+
+------------------------------
+
+4989. -[GADCachedFile initWithDelegate:URL:]  (Address: 0x241044)
+伪c代码:
+GADCachedFile *__cdecl -[GADCachedFile initWithDelegate:URL:](GADCachedFile *self, SEL a2, id a3, id a4)
+{
+  GADCachedFile *v6; // r6
+  objc_super v8; // [sp+0h] [bp-14h] BYREF
+
+  v8.receiver = self;
+  v8.super_class = (Class)&OBJC_CLASS___GADCachedFile;
+  v6 = MEMORY[0x621A28](&v8, "init");
+  if ( v6 )
+  {
+    v6->sourceURL_ = (NSURL *)objc_msgSend(a4, "copy");
+    v6->httpDestinationURL_ = (NSURL *)objc_msgSend(a4, "retain");
+    v6->delegate_ = (GADCachedFileDelegate *)a3;
+  }
+  return v6;
+}
+
+------------------------------
+
+4990. -[GADCachedFile validateWithDelegate:URL:]  (Address: 0x2410c8)
+伪c代码:
+void __cdecl -[GADCachedFile validateWithDelegate:URL:](GADCachedFile *self, SEL a2, id a3, id a4)
+{
+  -[GADCachedFile invalidate](self, "invalidate");
+  -[GADCachedFile clear](self, "clear");
+  self->sourceURL_ = (NSURL *)objc_msgSend(a4, "copy");
+  self->httpDestinationURL_ = (NSURL *)objc_msgSend(a4, "retain");
+  self->delegate_ = (GADCachedFileDelegate *)a3;
+  -[GADCachedFile validate](self, "validate");
+}
+
+------------------------------
+
+4991. -[GADCachedFile description]  (Address: 0x241158)
+伪c代码:
+id __cdecl -[GADCachedFile description](GADCachedFile *self, SEL a2)
+{
+  objc_class *v3; // r0
+  NSString *v4; // r10
+  int httpStatusCode; // r6
+  NSString *v6; // r4
+  NSString *v7; // r0
+
+  v3 = (objc_class *)MEMORY[0x621A2C](self, "class");
+  v4 = NSStringFromClass(v3);
+  httpStatusCode = self->httpStatusCode_;
+  v6 = MEMORY[0x621A14](self->sourceURL_, "absoluteString");
+  v7 = -[GADCachedFile filePath](self, "filePath");
+  return MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("<%@: %p> HTTP code: %i\n\turl: %@\n\tfile: %@"),
+           v4,
+           self,
+           httpStatusCode,
+           v6,
+           v7);
+}
+
+------------------------------
+
+4992. -[GADCachedFile dealloc]  (Address: 0x2411f8)
+伪c代码:
+void __cdecl -[GADCachedFile dealloc](GADCachedFile *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  self->delegate_ = 0;
+  MEMORY[0x621460](self->userInfo_, "release");
+  -[GADCachedFile clear](self, "clear");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADCachedFile;
+  -[GADCachedFile dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+4993. -[GADCachedFile beginFetchWithCacheBuster:]  (Address: 0x241268)
+伪c代码:
+void __cdecl -[GADCachedFile beginFetchWithCacheBuster:](GADCachedFile *self, SEL a2, char a3)
+{
+  NSMutableURLRequest *v4; // r5
+  CFAbsoluteTime Current; // r0
+  NSString *v6; // r0
+  id v7; // r0
+  id v8; // r6
+  NSString *v9; // r2
+  id v10; // r0
+  NSMutableData *v11; // r0
+  GADCachedFileDelegate *v12; // r0
+  NSURLConnection *connection; // r5
+  NSRunLoop *v14; // r0
+
+  if ( a3 )
+  {
+    Current = CFAbsoluteTimeGetCurrent();
+    v6 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%.0f"), Current);
+    v7 = +[GADNetworkUtilities appendQueryKey:value:toURL:](
+           &OBJC_CLASS___GADNetworkUtilities,
+           "appendQueryKey:value:toURL:",
+           CFSTR("unique"),
+           v6,
+           self->sourceURL_);
+    v4 = MEMORY[0x621A30](&OBJC_CLASS___NSMutableURLRequest, "requestWithURL:", v7);
+    MEMORY[0x621960](v4, "setCachePolicy:", 1);
+  }
+  else
+  {
+    v4 = MEMORY[0x621A30](&OBJC_CLASS___NSMutableURLRequest, "requestWithURL:", self->sourceURL_);
+  }
+  MEMORY[0x621964](v4, "setHTTPShouldHandleCookies:", 1);
+  v8 = +[GADNetworkUtilities userAgentString](&OBJC_CLASS___GADNetworkUtilities, "userAgentString");
+  if ( objc_msgSend(v8, "length") )
+    MEMORY[0x621758](v4, "setValue:forHTTPHeaderField:", v8, CFSTR("User-Agent"));
+  v9 = -[GADCachedFile fileModificationDate](self, "fileModificationDate");
+  if ( v9 )
+    MEMORY[0x621758](v4, "setValue:forHTTPHeaderField:", v9, CFSTR("If-Modified-Since"));
+  v10 = +[GADMNSURLConnectionFactory sharedFactory](&OBJC_CLASS___GADMNSURLConnectionFactory, "sharedFactory");
+  self->connection_ = (NSURLConnection *)objc_msgSend(
+                                           v10,
+                                           "newConnectionWithRequest:delegate:startImmediately:",
+                                           v4,
+                                           self,
+                                           0);
+  if ( self->connection_ )
+  {
+    v11 = MEMORY[0x621788](&OBJC_CLASS___NSMutableData, "alloc");
+    self->receivedData_ = MEMORY[0x621790](v11, "init");
+  }
+  else
+  {
+    v12 = -[GADCachedFile delegate](self, "delegate");
+    MEMORY[0x621A34](v12, "cachedFile:downloadDidFail:", self, 0);
+  }
+  connection = self->connection_;
+  v14 = MEMORY[0x62194C](&OBJC_CLASS___NSRunLoop, "currentRunLoop");
+  MEMORY[0x6219BC](connection, "scheduleInRunLoop:forMode:", v14, NSDefaultRunLoopMode);
+  MEMORY[0x6215B4](self->connection_, "start");
+}
+
+------------------------------
+
+4994. -[GADCachedFile contentAsData]  (Address: 0x2414dc)
+伪c代码:
+NSData *__cdecl -[GADCachedFile contentAsData](GADCachedFile *self, SEL a2)
+{
+  NSString *v2; // r0
+
+  v2 = -[GADCachedFile filePath](self, "filePath");
+  return MEMORY[0x621A38](&OBJC_CLASS___NSData, "dataWithContentsOfFile:", v2);
+}
+
+------------------------------
+
+4995. -[GADCachedFile contentAsString]  (Address: 0x241514)
+伪c代码:
+NSString *__cdecl -[GADCachedFile contentAsString](GADCachedFile *self, SEL a2)
+{
+  NSString *v2; // r0
+
+  v2 = -[GADCachedFile filePath](self, "filePath");
+  return MEMORY[0x621A3C](&OBJC_CLASS___NSString, "stringWithContentsOfFile:encoding:error:", v2, 4, 0);
+}
+
+------------------------------
+
+4996. -[GADCachedFile contentAsImage]  (Address: 0x241554)
+伪c代码:
+UIImage *__cdecl -[GADCachedFile contentAsImage](GADCachedFile *self, SEL a2)
+{
+  NSData *v3; // r0
+  UIImage *v4; // r4
+  NSURL *v5; // r0
+  const char *v6; // r1
+  CGImage *v7; // r0
+  _DWORD v9[5]; // [sp+4h] [bp-14h] BYREF
+
+  v3 = -[GADCachedFile contentAsData](self, "contentAsData");
+  v4 = MEMORY[0x621A40](&OBJC_CLASS___UIImage, "imageWithData:", v3);
+  v5 = -[GADCachedFile sourceURL](self, "sourceURL");
+  v6 = MEMORY[0x621A48](v5, "lastPathComponent");
+  if ( !v6 )
+  {
+    v9[1] = 0;
+    v9[0] = 0;
+LABEL_4:
+    v7 = MEMORY[0x621A4C](v4, "CGImage");
+    return MEMORY[0x621A44](&OBJC_CLASS___UIImage, "imageWithCGImage:scale:orientation:", v7, 0x40000000, 0);
+  }
+  objc_msgSend_stret(v9, v6, "rangeOfString:", CFSTR("@2x"));
+  if ( v9[0] != 0x7FFFFFFF )
+    goto LABEL_4;
+  return v4;
+}
+
+------------------------------
+
+4997. -[GADCachedFile validate]  (Address: 0x24161c)
+伪c代码:
+void __cdecl -[GADCachedFile validate](GADCachedFile *self, SEL a2)
+{
+  if ( !self->connection_ )
+    -[GADCachedFile beginFetchWithCacheBuster:](self, "beginFetchWithCacheBuster:", 0);
+}
+
+------------------------------
+
+4998. -[GADCachedFile validateWithCacheBuster]  (Address: 0x241648)
+伪c代码:
+void __cdecl -[GADCachedFile validateWithCacheBuster](GADCachedFile *self, SEL a2)
+{
+  if ( !self->connection_ )
+    -[GADCachedFile beginFetchWithCacheBuster:](self, "beginFetchWithCacheBuster:", 1);
+}
+
+------------------------------
+
+4999. -[GADCachedFile cancel]  (Address: 0x241674)
+伪c代码:
+void __cdecl -[GADCachedFile cancel](GADCachedFile *self, SEL a2)
+{
+  -[GADCachedFile cleanUpConnection](self, "cleanUpConnection");
+}
+
+------------------------------
+
+5000. -[GADCachedFile invalidate]  (Address: 0x24168c)
+伪c代码:
+void __cdecl -[GADCachedFile invalidate](GADCachedFile *self, SEL a2)
+{
+  NSFileManager *v3; // r5
+  NSString *v4; // r0
+
+  -[GADCachedFile cleanUpConnection](self, "cleanUpConnection");
+  v3 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  v4 = -[GADCachedFile filePath](self, "filePath");
+  MEMORY[0x621364](v3, "removeItemAtPath:error:", v4, 0);
+}
+
+------------------------------
+
+5001. -[GADCachedFile clear]  (Address: 0x2416ec)
+伪c代码:
+void __cdecl -[GADCachedFile clear](GADCachedFile *self, SEL a2)
+{
+  -[GADCachedFile cleanUpConnection](self, "cleanUpConnection");
+  MEMORY[0x621A50](self->sourceURL_, "release");
+  self->sourceURL_ = 0;
+  MEMORY[0x621264](self->filePath_, "release");
+  self->filePath_ = 0;
+  MEMORY[0x621A50](self->httpDestinationURL_, "release");
+  self->httpDestinationURL_ = 0;
+  MEMORY[0x621460](self->httpHeaders_, "release");
+  self->httpHeaders_ = 0;
+}
+
+------------------------------
+
+5002. -[GADCachedFile connection:didReceiveResponse:]  (Address: 0x241788)
+伪c代码:
+void __cdecl -[GADCachedFile connection:didReceiveResponse:](GADCachedFile *self, SEL a2, id a3, id a4)
+{
+  -[GADCachedFile processResponse:](self, "processResponse:", a4);
+  MEMORY[0x621A54](self->receivedData_, "setLength:", 0);
+}
+
+------------------------------
+
+5003. -[GADCachedFile connection:didReceiveData:]  (Address: 0x2417c4)
+伪c代码:
+void __cdecl -[GADCachedFile connection:didReceiveData:](GADCachedFile *self, SEL a2, id a3, id a4)
+{
+  MEMORY[0x621784](self->receivedData_, "appendData:", a4);
+}
+
+------------------------------
+
+5004. -[GADCachedFile connectionDidFinishLoading:]  (Address: 0x2417ec)
+伪c代码:
+void __cdecl -[GADCachedFile connectionDidFinishLoading:](GADCachedFile *self, SEL a2, id a3)
+{
+  -[GADCachedFile saveDataToFile](self, "saveDataToFile", a3);
+  -[GADCachedFile cleanUpConnection](self, "cleanUpConnection");
+}
+
+------------------------------
+
+5005. -[GADCachedFile connection:willSendRequest:redirectResponse:]  (Address: 0x241818)
+伪c代码:
+id __cdecl -[GADCachedFile connection:willSendRequest:redirectResponse:](
+        GADCachedFile *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5)
+{
+  id v7; // r0
+  GADCachedFileDelegate *v8; // r6
+  id v9; // r0
+  id v10; // r6
+  GADCachedFileDelegate *v11; // r0
+
+  MEMORY[0x621A58](self->httpDestinationURL_, "autorelease", a3);
+  v7 = objc_msgSend(a4, "URL");
+  self->httpDestinationURL_ = (NSURL *)objc_msgSend(v7, "retain");
+  if ( a5 )
+  {
+    -[GADCachedFile saveHeadersFromResponse:](self, "saveHeadersFromResponse:");
+    v8 = -[GADCachedFile delegate](self, "delegate");
+    v9 = objc_msgSend(a4, "URL");
+    v10 = MEMORY[0x621A5C](v8, "cachedFile:shouldRedirectToURL:", self, v9);
+    if ( v10 )
+    {
+      -[GADCachedFile cleanUpConnection](self, "cleanUpConnection");
+      v11 = -[GADCachedFile delegate](self, "delegate");
+      MEMORY[0x621A34](v11, "cachedFile:downloadDidFail:", self, v10);
+    }
+  }
+  return a4;
+}
+
+------------------------------
+
+5006. -[GADCachedFile connection:didFailWithError:]  (Address: 0x2418f0)
+伪c代码:
+void __cdecl -[GADCachedFile connection:didFailWithError:](GADCachedFile *self, SEL a2, id a3, id a4)
+{
+  GADCachedFileDelegate *v6; // r0
+
+  -[GADCachedFile cleanUpConnection](self, "cleanUpConnection", a3);
+  v6 = -[GADCachedFile delegate](self, "delegate");
+  MEMORY[0x621A34](v6, "cachedFile:downloadDidFail:", self, a4);
+}
+
+------------------------------
+
+5007. -[GADCachedFile processResponse:]  (Address: 0x241934)
+伪c代码:
+void __cdecl -[GADCachedFile processResponse:](GADCachedFile *self, SEL a2, id a3)
+{
+  id v5; // r0
+  int httpStatusCode; // r5
+  id v7; // r0
+  id v8; // r5
+  GADCachedFileDelegate *v9; // r0
+  _DWORD v10[5]; // [sp+0h] [bp-14h] BYREF
+
+  v5 = MEMORY[0x621A60](&OBJC_CLASS___NSHTTPURLResponse, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v5) )
+  {
+    self->httpStatusCode_ = (int)objc_msgSend(a3, "statusCode");
+    -[GADCachedFile saveHeadersFromResponse:](self, "saveHeadersFromResponse:", a3);
+    httpStatusCode = self->httpStatusCode_;
+    if ( httpStatusCode == 200 )
+    {
+      MEMORY[0x621264](self->receivedModificationDate_, "release");
+      v7 = MEMORY[0x621280](self->httpHeaders_, "objectForKey:", CFSTR("Last-Modified"));
+      v8 = v7;
+      if ( v7 )
+      {
+        objc_msgSend_stret(v10, (SEL)v7, "rangeOfString:", CFSTR("GMT"));
+        if ( v10[0] == 0x7FFFFFFF )
+        {
+LABEL_7:
+          self->receivedModificationDate_ = (NSString *)objc_msgSend(v8, "retain");
+          return;
+        }
+      }
+      else
+      {
+        v10[1] = 0;
+        v10[0] = 0;
+      }
+      v8 = objc_msgSend(v8, "substringToIndex:");
+      goto LABEL_7;
+    }
+    v9 = -[GADCachedFile delegate](self, "delegate");
+    if ( httpStatusCode == 304 )
+      MEMORY[0x621A64](v9, "cachedFileDownloadDidEnd:", self);
+    else
+      MEMORY[0x621A34](v9, "cachedFile:downloadDidFail:", self, 0);
+    -[GADCachedFile cleanUpConnection](self, "cleanUpConnection");
+  }
+}
+
+------------------------------
+
+5008. -[GADCachedFile saveDataToFile]  (Address: 0x241abc)
+伪c代码:
+void __cdecl -[GADCachedFile saveDataToFile](GADCachedFile *self, SEL a2)
+{
+  NSFileManager *v3; // r6
+  NSString *v4; // r0
+  NSString *v5; // r5
+  NSMutableData *receivedData; // r5
+  NSString *v7; // r0
+  GADCachedFileDelegate *v8; // r0
+  id v9; // r0
+  id v10; // r0
+  double v11; // r0
+  NSString *v12; // r0
+  const char *v13; // r0
+  timeval v14; // [sp+8h] [bp-24h] BYREF
+  int v15; // [sp+10h] [bp-1Ch]
+  int v16; // [sp+14h] [bp-18h]
+  _DWORD v17[5]; // [sp+18h] [bp-14h] BYREF
+
+  v3 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  v4 = -[GADCachedFile filePath](self, "filePath");
+  v5 = MEMORY[0x621870](v4, "stringByDeletingLastPathComponent");
+  if ( !MEMORY[0x621310](v3, "fileExistsAtPath:", v5) )
+    MEMORY[0x6213E8](v3, "createDirectoryAtPath:withIntermediateDirectories:attributes:error:", v5, 1, 0, 0);
+  v17[0] = 0;
+  receivedData = self->receivedData_;
+  v7 = -[GADCachedFile filePath](self, "filePath");
+  LOBYTE(receivedData) = (unsigned __int8)MEMORY[0x621A68](receivedData, "writeToFile:options:error:", v7, 1, v17);
+  v8 = -[GADCachedFile delegate](self, "delegate");
+  if ( (_BYTE)receivedData )
+  {
+    MEMORY[0x621A64](v8, "cachedFileDownloadDidEnd:", self);
+    if ( MEMORY[0x6218E8](self->receivedModificationDate_, "length") )
+    {
+      v9 = +[GADCachedFile formatterForHTTPDate](&OBJC_CLASS___GADCachedFile, "formatterForHTTPDate");
+      v10 = objc_msgSend(v9, "dateFromString:", self->receivedModificationDate_);
+      if ( v10 )
+      {
+        LODWORD(v11) = objc_msgSend(v10, "timeIntervalSince1970");
+        v14.tv_usec = 0;
+        v16 = 0;
+        v15 = (int)v11;
+        v14.tv_sec = (int)v11;
+        v12 = -[GADCachedFile filePath](self, "filePath");
+        v13 = MEMORY[0x621A24](v12, "fileSystemRepresentation");
+        utimes(v13, &v14);
+      }
+      MEMORY[0x621264](self->receivedModificationDate_, "release");
+      self->receivedModificationDate_ = 0;
+    }
+  }
+  else
+  {
+    MEMORY[0x621A34](v8, "cachedFile:downloadDidFail:", self, v17[0]);
+  }
+}
+
+------------------------------
+
+5009. -[GADCachedFile cleanUpConnection]  (Address: 0x241c78)
+伪c代码:
+void __cdecl -[GADCachedFile cleanUpConnection](GADCachedFile *self, SEL a2)
+{
+  MEMORY[0x6215B0](self->connection_, "cancel");
+  MEMORY[0x62159C](self->connection_, "release");
+  self->connection_ = 0;
+  MEMORY[0x621764](self->receivedData_, "release");
+  self->receivedData_ = 0;
+  MEMORY[0x621264](self->receivedModificationDate_, "release");
+  self->receivedModificationDate_ = 0;
+}
+
+------------------------------
+
+5010. -[GADCachedFile saveHeadersFromResponse:]  (Address: 0x241cfc)
+伪c代码:
+void __cdecl -[GADCachedFile saveHeadersFromResponse:](GADCachedFile *self, SEL a2, id a3)
+{
+  id v5; // r0
+
+  MEMORY[0x621A6C](self->httpHeaders_, "autorelease");
+  v5 = +[GADCachedFile headersForResponse:](&OBJC_CLASS___GADCachedFile, "headersForResponse:", a3);
+  self->httpHeaders_ = (NSDictionary *)objc_msgSend(v5, "retain");
+}
+
+------------------------------
+
+5011. +[GADCachedFile headersForResponse:]  (Address: 0x241d58)
+伪c代码:
+id __cdecl +[GADCachedFile headersForResponse:](id a1, SEL a2, id a3)
+{
+  id v4; // r0
+  unsigned __int8 v5; // r1
+  id result; // r0
+
+  v4 = MEMORY[0x621A60](&OBJC_CLASS___NSHTTPURLResponse, "class");
+  v5 = (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v4);
+  result = 0;
+  if ( v5 )
+    return objc_msgSend(a3, "allHeaderFields");
+  return result;
+}
+
+------------------------------
+
+5012. -[GADCachedFile setDelegate:]  (Address: 0x241db0)
+伪c代码:
+void __cdecl -[GADCachedFile setDelegate:](GADCachedFile *self, SEL a2, id a3)
+{
+  self->delegate_ = (GADCachedFileDelegate *)a3;
+}
+
+------------------------------
+
+5013. -[GADCachedFile userInfo]  (Address: 0x241dc0)
+伪c代码:
+NSDictionary *__cdecl -[GADCachedFile userInfo](GADCachedFile *self, SEL a2)
+{
+  return self->userInfo_;
+}
+
+------------------------------
+
+5014. -[GADCachedFile setUserInfo:]  (Address: 0x241dd0)
+伪c代码:
+void __cdecl -[GADCachedFile setUserInfo:](GADCachedFile *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 40, a3, 0, 0);
+}
+
+------------------------------
+
+5015. -[GADCachedFile sourceURL]  (Address: 0x241df4)
+伪c代码:
+NSURL *__cdecl -[GADCachedFile sourceURL](GADCachedFile *self, SEL a2)
+{
+  return self->sourceURL_;
+}
+
+------------------------------
+
+5016. -[GADCachedFile setSourceURL:]  (Address: 0x241e04)
+伪c代码:
+void __cdecl -[GADCachedFile setSourceURL:](GADCachedFile *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 0);
+}
+
+------------------------------
+
+5017. -[GADCachedFile httpDestinationURL]  (Address: 0x241e28)
+伪c代码:
+NSURL *__cdecl -[GADCachedFile httpDestinationURL](GADCachedFile *self, SEL a2)
+{
+  return self->httpDestinationURL_;
+}
+
+------------------------------
+
+5018. -[GADCachedFile setHttpDestinationURL:]  (Address: 0x241e38)
+伪c代码:
+void __cdecl -[GADCachedFile setHttpDestinationURL:](GADCachedFile *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 28, a3, 0, 0);
+}
+
+------------------------------
+
+5019. -[GADCachedFile httpStatusCode]  (Address: 0x241e5c)
+伪c代码:
+int __cdecl -[GADCachedFile httpStatusCode](GADCachedFile *self, SEL a2)
+{
+  return self->httpStatusCode_;
+}
+
+------------------------------
+
+5020. -[GADCachedFile httpHeaders]  (Address: 0x241e6c)
+伪c代码:
+NSDictionary *__cdecl -[GADCachedFile httpHeaders](GADCachedFile *self, SEL a2)
+{
+  return self->httpHeaders_;
+}
+
+------------------------------
+

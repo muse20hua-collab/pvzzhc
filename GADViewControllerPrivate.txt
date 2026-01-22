@@ -1,0 +1,171 @@
+5270. -[GADViewControllerPrivate delegateManager]  (Address: 0x24a000)
+伪c代码:
+GADDelegateManager *__cdecl -[GADViewControllerPrivate delegateManager](GADViewControllerPrivate *self, SEL a2)
+{
+  GADDelegateManager *result; // r0
+  GADDelegateManager *v4; // r0
+
+  result = self->delegateManager_;
+  if ( !result )
+  {
+    v4 = MEMORY[0x621BF0](&OBJC_CLASS___GADDelegateManager, "alloc");
+    self->delegateManager_ = MEMORY[0x621BF4](v4, "init");
+    return self->delegateManager_;
+  }
+  return result;
+}
+
+------------------------------
+
+5271. -[GADViewControllerPrivate dealloc]  (Address: 0x24a050)
+伪c代码:
+void __cdecl -[GADViewControllerPrivate dealloc](GADViewControllerPrivate *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  MEMORY[0x621BF8](self->delegateManager_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADViewControllerPrivate;
+  -[GADViewControllerPrivate dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5272. -[GADViewControllerPrivate supportedOrientations]  (Address: 0x24a09c)
+伪c代码:
+int __cdecl -[GADViewControllerPrivate supportedOrientations](GADViewControllerPrivate *self, SEL a2)
+{
+  return self->supportedOrientations_;
+}
+
+------------------------------
+
+5273. -[GADViewControllerPrivate setSupportedOrientations:]  (Address: 0x24a0ac)
+伪c代码:
+void __cdecl -[GADViewControllerPrivate setSupportedOrientations:](GADViewControllerPrivate *self, SEL a2, int a3)
+{
+  self->supportedOrientations_ = a3;
+}
+
+------------------------------
+
+5274. -[GADViewControllerPrivate openingWebView]  (Address: 0x24a0bc)
+伪c代码:
+UIWebView *__cdecl -[GADViewControllerPrivate openingWebView](GADViewControllerPrivate *self, SEL a2)
+{
+  return self->openingWebView_;
+}
+
+------------------------------
+
+5275. -[GADViewControllerPrivate setOpeningWebView:]  (Address: 0x24a0cc)
+伪c代码:
+void __cdecl -[GADViewControllerPrivate setOpeningWebView:](GADViewControllerPrivate *self, SEL a2, id a3)
+{
+  self->openingWebView_ = (UIWebView *)a3;
+}
+
+------------------------------
+
+5276. -[GADViewControllerPrivate setDelegateManager:]  (Address: 0x24a0dc)
+伪c代码:
+void __cdecl -[GADViewControllerPrivate setDelegateManager:](GADViewControllerPrivate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 12, a3, 0, 0);
+}
+
+------------------------------
+
+5277. -[GADViewControllerPrivate statusBarWasHidden]  (Address: 0x24a100)
+伪c代码:
+char __cdecl -[GADViewControllerPrivate statusBarWasHidden](GADViewControllerPrivate *self, SEL a2)
+{
+  return self->statusBarWasHidden_;
+}
+
+------------------------------
+
+5278. -[GADViewControllerPrivate setStatusBarWasHidden:]  (Address: 0x24a110)
+伪c代码:
+void __cdecl -[GADViewControllerPrivate setStatusBarWasHidden:](GADViewControllerPrivate *self, SEL a2, char a3)
+{
+  self->statusBarWasHidden_ = a3;
+}
+
+------------------------------
+
+5279. -[GADViewControllerPrivate publisherIdleTimerDisabled]  (Address: 0x24a120)
+伪c代码:
+char __cdecl -[GADViewControllerPrivate publisherIdleTimerDisabled](GADViewControllerPrivate *self, SEL a2)
+{
+  return self->publisherIdleTimerDisabled_;
+}
+
+------------------------------
+
+5280. -[GADViewControllerPrivate setPublisherIdleTimerDisabled:]  (Address: 0x24a130)
+伪c代码:
+void __cdecl -[GADViewControllerPrivate setPublisherIdleTimerDisabled:](
+        GADViewControllerPrivate *self,
+        SEL a2,
+        char a3)
+{
+  self->publisherIdleTimerDisabled_ = a3;
+}
+
+------------------------------
+
+5281. -[GADViewControllerPrivate appClosing]  (Address: 0x24a140)
+伪c代码:
+char __cdecl -[GADViewControllerPrivate appClosing](GADViewControllerPrivate *self, SEL a2)
+{
+  return self->appClosing_;
+}
+
+------------------------------
+
+5282. -[GADViewControllerPrivate setAppClosing:]  (Address: 0x24a150)
+伪c代码:
+void __cdecl -[GADViewControllerPrivate setAppClosing:](GADViewControllerPrivate *self, SEL a2, char a3)
+{
+  self->appClosing_ = a3;
+}
+
+------------------------------
+
+5283. -[GADViewControllerPrivate interactingWithParent]  (Address: 0x24a160)
+伪c代码:
+char __cdecl -[GADViewControllerPrivate interactingWithParent](GADViewControllerPrivate *self, SEL a2)
+{
+  return self->interactingWithParent_;
+}
+
+------------------------------
+
+5284. -[GADViewControllerPrivate setInteractingWithParent:]  (Address: 0x24a170)
+伪c代码:
+void __cdecl -[GADViewControllerPrivate setInteractingWithParent:](GADViewControllerPrivate *self, SEL a2, char a3)
+{
+  self->interactingWithParent_ = a3;
+}
+
+------------------------------
+
+5285. -[GADViewControllerPrivate viewDidAppear]  (Address: 0x24a180)
+伪c代码:
+char __cdecl -[GADViewControllerPrivate viewDidAppear](GADViewControllerPrivate *self, SEL a2)
+{
+  return self->viewDidAppear_;
+}
+
+------------------------------
+
+5286. -[GADViewControllerPrivate setViewDidAppear:]  (Address: 0x24a190)
+伪c代码:
+void __cdecl -[GADViewControllerPrivate setViewDidAppear:](GADViewControllerPrivate *self, SEL a2, char a3)
+{
+  self->viewDidAppear_ = a3;
+}
+
+------------------------------
+

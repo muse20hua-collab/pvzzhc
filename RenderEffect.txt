@@ -1,0 +1,25 @@
+
+10029. __ZN4Sexy12RenderEffect9SetMatrixERKSsPKf  (Address: 0x3f26f0)
+伪c代码:
+int __fastcall Sexy::RenderEffect::SetMatrix(int a1, int a2, int a3)
+{
+  return (*(int (__fastcall **)(int, int, int, int))(*(_DWORD *)a1 + 16))(a1, a2, a3, 16);
+}
+
+
+10033. __ZN4Sexy12RenderEffectD1Ev  (Address: 0x3f271c)
+伪c代码:
+void __fastcall Sexy::RenderEffect::~RenderEffect(Sexy::RenderEffect *this)
+{
+  *(_DWORD *)this = off_535B88;
+}
+
+
+10034. __ZN4Sexy12RenderEffectD0Ev  (Address: 0x3f2734)
+伪c代码:
+void __fastcall Sexy::RenderEffect::~RenderEffect(Sexy::RenderEffect *this)
+{
+  *(_DWORD *)this = off_535B88;
+  operator delete(this);
+}
+

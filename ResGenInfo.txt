@@ -1,0 +1,93 @@
+
+4310. ___tcf_1_73  (Address: 0x1ffca0)
+伪c代码:
+void __tcf_1_73()
+{
+  Sexy::ResGenInfo::~ResGenInfo((Sexy::ResGenInfo *)&unk_5E8574);
+}
+
+
+4388. __ZN4Sexy10ResGenInfoD2Ev  (Address: 0x2271c4)
+伪c代码:
+void __fastcall Sexy::ResGenInfo::~ResGenInfo(Sexy::ResGenInfo *this)
+{
+  void *v1; // r0
+
+  std::string::~string((Sexy::ResGenInfo *)((char *)this + 36));
+  v1 = (void *)*((_DWORD *)this + 6);
+  if ( v1 )
+    operator delete(v1);
+  std::string::~string((Sexy::ResGenInfo *)((char *)this + 20));
+  std::string::~string((Sexy::ResGenInfo *)((char *)this + 16));
+  std::string::~string((Sexy::ResGenInfo *)((char *)this + 12));
+  std::string::~string(this);
+}
+
+
+9332. __ZN4Sexy10ResGenInfoC2Ev  (Address: 0x37ac4c)
+伪c代码:
+void __fastcall Sexy::ResGenInfo::ResGenInfo(Sexy::ResGenInfo *this)
+{
+  std::string::string(this);
+  std::string::string((Sexy::ResGenInfo *)((char *)this + 12));
+  std::string::string((Sexy::ResGenInfo *)((char *)this + 16));
+  std::string::string((Sexy::ResGenInfo *)((char *)this + 20));
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 0;
+  *((_DWORD *)this + 8) = 0;
+  std::string::string((Sexy::ResGenInfo *)((char *)this + 36));
+  *(_QWORD *)((char *)this + 4) = 3;
+  std::string::operator=((char *)this + 20, "windows");
+}
+
+
+9333. __ZN4Sexy10ResGenInfoC1Ev  (Address: 0x37aeb4)
+伪c代码:
+void __fastcall Sexy::ResGenInfo::ResGenInfo(Sexy::ResGenInfo *this)
+{
+  Sexy::ResGenInfo::ResGenInfo(this);
+}
+
+
+9434. __ZN4Sexy10ResGenInfoC2ERKS0_  (Address: 0x38eb5c)
+伪c代码:
+void __fastcall Sexy::ResGenInfo::ResGenInfo(Sexy::ResGenInfo *this, const Sexy::ResGenInfo *a2)
+{
+  char *v4; // r4
+  signed int v5; // r0
+  int v6; // r4
+  __int64 v7; // r0
+  const void *v8; // r1
+  size_t v9; // r2
+  unsigned int v10; // r6
+
+  std::string::string(this, a2);
+  *((_DWORD *)this + 1) = *((_DWORD *)a2 + 1);
+  *((_DWORD *)this + 2) = *((_DWORD *)a2 + 2);
+  std::string::string((Sexy::ResGenInfo *)((char *)this + 12), (const Sexy::ResGenInfo *)((char *)a2 + 12));
+  std::string::string((Sexy::ResGenInfo *)((char *)this + 16), (const Sexy::ResGenInfo *)((char *)a2 + 16));
+  std::string::string((Sexy::ResGenInfo *)((char *)this + 20), (const Sexy::ResGenInfo *)((char *)a2 + 20));
+  v4 = 0;
+  v5 = *((_DWORD *)a2 + 7) - *((_DWORD *)a2 + 6);
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 0;
+  *((_DWORD *)this + 8) = 0;
+  if ( v5 >> 2 )
+  {
+    v6 = v5 >> 2;
+    if ( (unsigned int)(v5 >> 2) >= 0x40000000 )
+      std::__throw_bad_alloc();
+    LODWORD(v7) = operator new(v5);
+    *((_DWORD *)this + 6) = v7;
+    HIDWORD(v7) = v7 + 4 * v6;
+    *(_QWORD *)((char *)this + 28) = v7;
+    v4 = (char *)v7;
+  }
+  v8 = (const void *)*((_DWORD *)a2 + 6);
+  v9 = *((_DWORD *)a2 + 7) - (_DWORD)v8;
+  v10 = v9 & 0xFFFFFFFC;
+  memmove(v4, v8, v9);
+  *((_DWORD *)this + 7) = &v4[v10];
+  std::string::string((Sexy::ResGenInfo *)((char *)this + 36), (const Sexy::ResGenInfo *)((char *)a2 + 36));
+}
+

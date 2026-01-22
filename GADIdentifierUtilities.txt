@@ -1,0 +1,728 @@
+5156. +[GADIdentifierUtilities sharedInstance]  (Address: 0x246308)
+伪c代码:
+id __cdecl +[GADIdentifierUtilities sharedInstance](id a1, SEL a2)
+{
+  id result; // r0
+  GADIdentifierUtilities *v3; // r0
+
+  result = (id)+[GADIdentifierUtilities sharedInstance].sharedInstance;
+  if ( !+[GADIdentifierUtilities sharedInstance].sharedInstance )
+  {
+    v3 = MEMORY[0x621B08](&OBJC_CLASS___GADIdentifierUtilities, "alloc");
+    result = -[GADIdentifierUtilities init](v3, "init");
+    +[GADIdentifierUtilities sharedInstance].sharedInstance = (int)result;
+  }
+  return result;
+}
+
+------------------------------
+
+5157. -[GADIdentifierUtilities init]  (Address: 0x246350)
+伪c代码:
+GADIdentifierUtilities *__cdecl -[GADIdentifierUtilities init](GADIdentifierUtilities *self, SEL a2)
+{
+  GADIdentifierUtilities *v2; // r4
+  UIDevice *v3; // r0
+  unsigned __int8 v4; // r0
+  bool v5; // r1
+  UIDevice *v6; // r0
+  NSUserDefaults *v7; // r0
+  objc_super v9; // [sp+0h] [bp-1Ch] BYREF
+
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___GADIdentifierUtilities;
+  v2 = -[GADIdentifierUtilities init](&v9, "init");
+  if ( v2 )
+  {
+    v3 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+    v4 = (unsigned __int8)MEMORY[0x621630](v3, "respondsToSelector:", "userInterfaceIdiom");
+    v5 = 1;
+    if ( v4 )
+    {
+      v6 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+      v5 = MEMORY[0x621634](v6, "userInterfaceIdiom") == UIUserInterfaceIdiomPhone;
+    }
+    v2->isPhoneIdiom_ = v5;
+    v2->isJailbroken_ = +[GADIdentifierUtilities isJailbroken](&OBJC_CLASS___GADIdentifierUtilities, "isJailbroken");
+    v7 = MEMORY[0x621A9C](&OBJC_CLASS___NSUserDefaults, "alloc");
+    v2->userDefaults_ = MEMORY[0x621AA0](v7, "init");
+  }
+  return v2;
+}
+
+------------------------------
+
+5158. -[GADIdentifierUtilities dealloc]  (Address: 0x246458)
+伪c代码:
+void __cdecl -[GADIdentifierUtilities dealloc](GADIdentifierUtilities *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621460](self->iTunesMetadata_, "release");
+  MEMORY[0x621264](self->baseSdkVersion_, "release");
+  MEMORY[0x621264](self->osVersion_, "release");
+  MEMORY[0x621264](self->deviceSubmodel_, "release");
+  MEMORY[0x621264](self->locale_, "release");
+  MEMORY[0x621AA4](self->userDefaults_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADIdentifierUtilities;
+  -[GADIdentifierUtilities dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5159. -[GADIdentifierUtilities parameters]  (Address: 0x24650c)
+伪c代码:
+id __cdecl -[GADIdentifierUtilities parameters](GADIdentifierUtilities *self, SEL a2)
+{
+  NSMutableDictionary *v3; // r11
+  NSString *v4; // r0
+  id v5; // r0
+  id v6; // r0
+  id v7; // r6
+  NSBundle *v8; // r0
+  NSBundle *v9; // r0
+  NSString *v10; // r0
+  id v11; // r0
+  NSString *v12; // r6
+  unsigned __int8 v13; // r8
+  NSString *v14; // r0
+  NSString *v15; // r0
+  NSString *v16; // r0
+  NSString *v17; // r0
+  __CFString *v18; // r2
+  id v19; // r0
+  id v20; // r0
+  id v21; // r0
+  float v22; // s0
+  id v23; // r0
+  NSArray *v24; // r0
+  id v25; // r6
+  id v26; // r0
+  unsigned __int8 v27; // r0
+  int v28; // r8
+  id v29; // r0
+  int v30; // r4
+  NSNumber *v31; // r0
+  int v33; // [sp+8h] [bp-28h] BYREF
+  float v34; // [sp+Ch] [bp-24h]
+  _DWORD v35[8]; // [sp+10h] [bp-20h] BYREF
+
+  v3 = MEMORY[0x621AF0](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithCapacity:", 15);
+  v4 = -[GADIdentifierUtilities deviceModel](self, "deviceModel");
+  if ( MEMORY[0x62175C](v4, "isEqualToString:", CFSTR("iPad"))
+    && -[GADIdentifierUtilities isPhoneIdiom](self, "isPhoneIdiom") )
+  {
+    MEMORY[0x6213CC](v3, "setObject:forKey:", CFSTR("1"), kGADParameterIPadCompatibilityMode[0]);
+  }
+  if ( -[GADIdentifierUtilities iTunesMetadata](self, "iTunesMetadata") )
+  {
+    v5 = -[GADIdentifierUtilities iTunesMetadata](self, "iTunesMetadata");
+    MEMORY[0x6213CC](v3, "setObject:forKey:", v5, kGADParameterITunesMetadata[0]);
+  }
+  if ( -[GADIdentifierUtilities baseSdkVersion](self, "baseSdkVersion") )
+  {
+    v6 = -[GADIdentifierUtilities baseSdkVersion](self, "baseSdkVersion");
+    MEMORY[0x6213CC](v3, "setObject:forKey:", v6, kGADParameterBaseSdkVersion[0]);
+  }
+  v7 = MEMORY[0x621B0C](&OBJC_CLASS___NSMutableString, "string");
+  v8 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  if ( MEMORY[0x621278](v8, "objectForInfoDictionaryKey:", kCFBundleVersionKey) )
+    objc_msgSend(v7, "appendFormat:", CFSTR("%@."));
+  v9 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v10 = MEMORY[0x621B14](v9, "bundleIdentifier");
+  objc_msgSend(v7, "appendFormat:", CFSTR("iphone.%@"), v10);
+  if ( v7 )
+    MEMORY[0x6213CC](v3, "setObject:forKey:", v7, kGADParameterApplicationName[0]);
+  v11 = -[GADIdentifierUtilities audioRoute](self, "audioRoute");
+  v12 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%i"), v11);
+  v13 = -[GADIdentifierUtilities isOrientationLandscape](self, "isOrientationLandscape");
+  if ( -[GADIdentifierUtilities isJailbroken](self, "isJailbroken") )
+    MEMORY[0x6213CC](v3, "setObject:forKey:", CFSTR("1"), kGADParameterJailbroken[0]);
+  if ( -[GADIdentifierUtilities deviceIdentifier](self, "deviceIdentifier") )
+  {
+    v14 = -[GADIdentifierUtilities deviceIdentifier](self, "deviceIdentifier");
+    MEMORY[0x6213CC](v3, "setObject:forKey:", v14, kGADParameterDeviceID[0]);
+  }
+  if ( -[GADIdentifierUtilities deviceModel](self, "deviceModel") )
+  {
+    v15 = -[GADIdentifierUtilities deviceModel](self, "deviceModel");
+    MEMORY[0x6213CC](v3, "setObject:forKey:", v15, kGADParameterDeviceModel[0]);
+  }
+  if ( -[GADIdentifierUtilities deviceSubmodel](self, "deviceSubmodel") )
+  {
+    v16 = -[GADIdentifierUtilities deviceSubmodel](self, "deviceSubmodel");
+    MEMORY[0x6213CC](v3, "setObject:forKey:", v16, kGADParameterDeviceSubmodel[0]);
+  }
+  if ( -[GADIdentifierUtilities locale](self, "locale") )
+  {
+    v17 = -[GADIdentifierUtilities locale](self, "locale");
+    MEMORY[0x6213CC](v3, "setObject:forKey:", v17, kGADParameterLocale[0]);
+  }
+  if ( v12 )
+    MEMORY[0x6213CC](v3, "setObject:forKey:", v12, kGADParameterAudioOutput[0]);
+  v18 = CFSTR("p");
+  if ( v13 )
+    v18 = CFSTR("l");
+  MEMORY[0x6213CC](v3, "setObject:forKey:", v18, kGADParameterScreenOrientation[0]);
+  v19 = -[GADIdentifierUtilities screenDensity](self, "screenDensity");
+  v20 = +[GADNumberUtilities stringWithFloat:](&OBJC_CLASS___GADNumberUtilities, "stringWithFloat:", v19);
+  MEMORY[0x6213CC](v3, "setObject:forKey:", v20, kGADParameterScreenDensity[0]);
+  if ( self )
+  {
+    objc_msgSend_stret(v35, (SEL)self, "screenSize");
+    v21 = +[GADNumberUtilities stringWithFloat:](&OBJC_CLASS___GADNumberUtilities, "stringWithFloat:", v35[0]);
+  }
+  else
+  {
+    v35[1] = 0;
+    v35[0] = 0;
+    v21 = +[GADNumberUtilities stringWithFloat:](&OBJC_CLASS___GADNumberUtilities, "stringWithFloat:", 0);
+  }
+  MEMORY[0x6213CC](v3, "setObject:forKey:", v21, kGADParameterScreenWidth[0]);
+  if ( self )
+  {
+    objc_msgSend_stret(&v33, (SEL)self, "screenSize");
+    v22 = v34;
+  }
+  else
+  {
+    v22 = 0.0;
+    v34 = 0.0;
+    v33 = 0;
+  }
+  v23 = +[GADNumberUtilities stringWithFloat:](&OBJC_CLASS___GADNumberUtilities, "stringWithFloat:", v22);
+  MEMORY[0x6213CC](v3, "setObject:forKey:", v23, kGADParameterScreenHeight[0]);
+  v24 = MEMORY[0x621B10](&OBJC_CLASS___NSArray, "arrayWithObjects:", CFSTR("itms-books://"), CFSTR("kindle://home"), 0);
+  v25 = -[GADIdentifierUtilities canOpenURLs:](self, "canOpenURLs:", v24);
+  v26 = objc_msgSend(v25, "objectForKey:", CFSTR("itms-books://"));
+  v27 = (unsigned __int8)objc_msgSend(v26, "boolValue");
+  v28 = v27;
+  if ( v27 )
+    v28 = 1;
+  v29 = objc_msgSend(v25, "objectForKey:", CFSTR("kindle://home"));
+  v30 = v28 & 1 | 2;
+  if ( !(unsigned __int8)objc_msgSend(v29, "boolValue") )
+    v30 = v28;
+  if ( v30 )
+  {
+    v31 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", v30);
+    MEMORY[0x6213CC](v3, "setObject:forKey:", v31, kGADParameterCapabilitiesBookstore[0]);
+  }
+  return v3;
+}
+
+------------------------------
+
+5160. -[GADIdentifierUtilities isPhoneIdiom]  (Address: 0x246ad8)
+伪c代码:
+char __cdecl -[GADIdentifierUtilities isPhoneIdiom](GADIdentifierUtilities *self, SEL a2)
+{
+  return self->isPhoneIdiom_;
+}
+
+------------------------------
+
+5161. -[GADIdentifierUtilities iTunesMetadata]  (Address: 0x246ae8)
+伪c代码:
+id __cdecl -[GADIdentifierUtilities iTunesMetadata](GADIdentifierUtilities *self, SEL a2)
+{
+  NSDictionary *iTunesMetadata; // r4
+  id v3; // r0
+  NSArray *v4; // r0
+  NSString *v5; // r0
+  NSString *v6; // r0
+  NSArray *v8; // [sp+8h] [bp-94h]
+
+  iTunesMetadata = self->iTunesMetadata_;
+  if ( !iTunesMetadata )
+  {
+    self->iTunesMetadata_ = MEMORY[0x621B18](&OBJC_CLASS___NSDictionary, "dictionary");
+    v8 = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, 1u, 1);
+    if ( MEMORY[0x621A1C](v8, "count") )
+    {
+      v3 = MEMORY[0x621294](v8, "objectAtIndex:", 0);
+      v4 = MEMORY[0x621B10](
+             &OBJC_CLASS___NSArray,
+             "arrayWithObjects:",
+             v3,
+             CFSTR(".."),
+             CFSTR("iTunesMetadata.plist"),
+             0);
+      v5 = MEMORY[0x621B1C](&OBJC_CLASS___NSString, "pathWithComponents:", v4);
+      v6 = MEMORY[0x621B24](v5, "stringByStandardizingPath");
+      self->iTunesMetadata_ = (NSDictionary *)+[GADIdentifierUtilities readITunesMetadataFileAt:](
+                                                &OBJC_CLASS___GADIdentifierUtilities,
+                                                "readITunesMetadataFileAt:",
+                                                v6);
+    }
+    MEMORY[0x621B20](self->iTunesMetadata_, "retain");
+    return self->iTunesMetadata_;
+  }
+  return iTunesMetadata;
+}
+
+------------------------------
+
+5162. +[GADIdentifierUtilities readITunesMetadataFileAt:]  (Address: 0x246ce8)
+伪c代码:
+id __cdecl +[GADIdentifierUtilities readITunesMetadataFileAt:](id a1, SEL a2, id a3)
+{
+  NSDictionary *v4; // r4
+  NSData *v5; // r2
+  id v6; // r5
+  id v7; // r0
+  _DWORD v9[4]; // [sp+8h] [bp-10h] BYREF
+
+  v4 = MEMORY[0x621B18](&OBJC_CLASS___NSDictionary, "dictionary");
+  v5 = MEMORY[0x621A38](&OBJC_CLASS___NSData, "dataWithContentsOfFile:", a3);
+  if ( v5 )
+  {
+    v9[0] = 0;
+    v6 = MEMORY[0x621B28](
+           &OBJC_CLASS___NSPropertyListSerialization,
+           "propertyListFromData:mutabilityOption:format:errorDescription:",
+           v5,
+           0,
+           0,
+           v9);
+    v7 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+    if ( (unsigned __int8)objc_msgSend(v6, "isKindOfClass:", v7) )
+      return v6;
+  }
+  return v4;
+}
+
+------------------------------
+
+5163. -[GADIdentifierUtilities baseSdkVersion]  (Address: 0x246d90)
+伪c代码:
+id __cdecl -[GADIdentifierUtilities baseSdkVersion](GADIdentifierUtilities *self, SEL a2)
+{
+  NSString *baseSdkVersion; // r4
+  __CFBundle *MainBundle; // r0
+  id v4; // r4
+  id v5; // r0
+  unsigned __int8 v6; // r0
+  id v7; // r2
+  id v8; // r0
+  const __CFDictionary *theDict; // [sp+8h] [bp-9Ch]
+  CFDictionaryRef theDicta; // [sp+8h] [bp-9Ch]
+  id Value; // [sp+Ch] [bp-98h]
+  id v13; // [sp+Ch] [bp-98h]
+
+  baseSdkVersion = self->baseSdkVersion_;
+  if ( !baseSdkVersion )
+  {
+    MainBundle = CFBundleGetMainBundle();
+    v4 = 0;
+    if ( MainBundle )
+    {
+      theDict = CFBundleGetInfoDictionary(MainBundle);
+      Value = (id)CFDictionaryGetValue(theDict, CFSTR("DTSDKName"));
+      v5 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+      v6 = (unsigned __int8)objc_msgSend(Value, "isKindOfClass:", v5);
+      v7 = 0;
+      if ( v6 )
+        v7 = Value;
+      v13 = v7;
+      theDicta = (CFDictionaryRef)CFDictionaryGetValue(theDict, CFSTR("DTPlatformName"));
+      v8 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+      v4 = v13;
+      if ( (unsigned __int8)MEMORY[0x621B2C](theDicta, "isKindOfClass:", v8) )
+        v4 = objc_msgSend(v13, "stringByReplacingOccurrencesOfString:withString:", theDicta, &stru_5483C0);
+    }
+    self->baseSdkVersion_ = (NSString *)objc_msgSend(v4, "retain");
+    return self->baseSdkVersion_;
+  }
+  return baseSdkVersion;
+}
+
+------------------------------
+
+5164. +[GADIdentifierUtilities getOSMajor:minor:bugFix:]  (Address: 0x246f84)
+伪c代码:
+void __cdecl +[GADIdentifierUtilities getOSMajor:minor:bugFix:](id a1, SEL a2, int *a3, int *a4, int *a5)
+{
+  GADIdentifierUtilities *v7; // r0
+  NSString *v8; // r0
+  NSArray *v9; // r0
+  NSArray *v10; // r5
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  id v14; // r0
+  id v15; // r0
+  id v16; // r0
+
+  v7 = +[GADIdentifierUtilities sharedInstance](&OBJC_CLASS___GADIdentifierUtilities, "sharedInstance");
+  v8 = -[GADIdentifierUtilities osVersion](v7, "osVersion");
+  v9 = MEMORY[0x6212B0](v8, "componentsSeparatedByString:", CFSTR("."));
+  v10 = v9;
+  if ( a3 )
+  {
+    if ( MEMORY[0x621A1C](v9, "count") )
+    {
+      v11 = MEMORY[0x621294](v10, "objectAtIndex:", 0);
+      v12 = objc_msgSend(v11, "intValue");
+    }
+    else
+    {
+      v12 = 0;
+    }
+    *a3 = (int)v12;
+  }
+  if ( a4 )
+  {
+    if ( MEMORY[0x621A1C](v10, "count") < 2 )
+    {
+      v14 = 0;
+    }
+    else
+    {
+      v13 = MEMORY[0x621294](v10, "objectAtIndex:", 1);
+      v14 = objc_msgSend(v13, "intValue");
+    }
+    *a4 = (int)v14;
+  }
+  if ( a5 )
+  {
+    if ( MEMORY[0x621A1C](v10, "count") < 3 )
+    {
+      v16 = 0;
+    }
+    else
+    {
+      v15 = MEMORY[0x621294](v10, "objectAtIndex:", 2);
+      v16 = objc_msgSend(v15, "intValue");
+    }
+    *a5 = (int)v16;
+  }
+}
+
+------------------------------
+
+5165. +[GADIdentifierUtilities isOSAtLeastMajor:minor:bug:]  (Address: 0x2470a4)
+伪c代码:
+char __cdecl +[GADIdentifierUtilities isOSAtLeastMajor:minor:bug:](id a1, SEL a2, int a3, int a4, int a5)
+{
+  char result; // r0
+  int v8; // [sp+4h] [bp-14h] BYREF
+  int v9; // [sp+8h] [bp-10h] BYREF
+  int v10[3]; // [sp+Ch] [bp-Ch] BYREF
+
+  +[GADIdentifierUtilities getOSMajor:minor:bugFix:](
+    &OBJC_CLASS___GADIdentifierUtilities,
+    "getOSMajor:minor:bugFix:",
+    v10,
+    &v9,
+    &v8);
+  result = 1;
+  if ( v10[0] <= a3 )
+  {
+    if ( v10[0] != a3 )
+      return 0;
+    result = 1;
+    if ( v9 > a4 )
+      return result;
+    return v9 == a4 && v8 >= a5;
+  }
+  return result;
+}
+
+------------------------------
+
+5166. -[GADIdentifierUtilities canOpenURLs:]  (Address: 0x247100)
+伪c代码:
+id __cdecl -[GADIdentifierUtilities canOpenURLs:](GADIdentifierUtilities *self, SEL a2, id a3)
+{
+  id v4; // r0
+  id v5; // r5
+  int v6; // r4
+  unsigned int v7; // r8
+  int v8; // r6
+  NSURL *v9; // r0
+  id v10; // r0
+  NSNumber *v11; // r0
+  UIApplication *v13; // [sp+10h] [bp-84h]
+  NSMutableDictionary *v14; // [sp+14h] [bp-80h]
+  _BYTE v16[64]; // [sp+1Ch] [bp-78h] BYREF
+  __int64 v17; // [sp+5Ch] [bp-38h] BYREF
+  __int64 v18; // [sp+64h] [bp-30h]
+  __int64 v19; // [sp+6Ch] [bp-28h]
+  __int64 v20; // [sp+74h] [bp-20h]
+
+  v4 = objc_msgSend(a3, "count");
+  v14 = MEMORY[0x621AF0](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithCapacity:", v4);
+  v13 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  v19 = 0;
+  v20 = 0;
+  v17 = 0;
+  v18 = 0;
+  v5 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v17, v16, 16);
+  if ( v5 )
+  {
+    v6 = *(_DWORD *)v18;
+    do
+    {
+      v7 = 0;
+      do
+      {
+        if ( *(_DWORD *)v18 != v6 )
+          objc_enumerationMutation(a3);
+        v8 = *(_DWORD *)(HIDWORD(v17) + 4 * v7++);
+        v9 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v8);
+        v10 = (id)MEMORY[0x621B30](v13, "canOpenURL:", v9);
+        v11 = MEMORY[0x621554](&OBJC_CLASS___NSNumber, "numberWithBool:", v10);
+        MEMORY[0x6213CC](v14, "setObject:forKey:", v11, v8);
+      }
+      while ( v7 < (unsigned int)v5 );
+      v5 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v17, v16, 16);
+    }
+    while ( v5 );
+  }
+  return v14;
+}
+
+------------------------------
+
+5167. +[GADIdentifierUtilities isJailbroken]  (Address: 0x24724c)
+伪c代码:
+char __cdecl +[GADIdentifierUtilities isJailbroken](id a1, SEL a2)
+{
+  NSFileManager *v2; // r0
+
+  v2 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  return MEMORY[0x621310](v2, "fileExistsAtPath:", CFSTR("/Applications/Cydia.app"));
+}
+
+------------------------------
+
+5169. -[GADIdentifierUtilities isJailbroken]  (Address: 0x247330)
+伪c代码:
+char __cdecl -[GADIdentifierUtilities isJailbroken](GADIdentifierUtilities *self, SEL a2)
+{
+  return self->isJailbroken_;
+}
+
+------------------------------
+
+5170. -[GADIdentifierUtilities osVersion]  (Address: 0x247340)
+伪c代码:
+NSString *__cdecl -[GADIdentifierUtilities osVersion](GADIdentifierUtilities *self, SEL a2)
+{
+  UIDevice *v2; // r0
+
+  v2 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  return -[GADMAdNetworkConnector credentials](v2, "systemVersion");
+}
+
+------------------------------
+
+5171. -[GADIdentifierUtilities deviceIdentifier]  (Address: 0x247374)
+伪c代码:
+NSString *__cdecl -[GADIdentifierUtilities deviceIdentifier](GADIdentifierUtilities *self, SEL a2)
+{
+  NSString *v3; // r5
+  const __CFUUID *v4; // r6
+  __CFString *v5; // r0
+
+  v3 = MEMORY[0x621B34](self->userDefaults_, "stringForKey:", CFSTR("madAppUserIdentifier"));
+  if ( !v3 )
+  {
+    v4 = CFUUIDCreate(kCFAllocatorDefault);
+    v5 = (__CFString *)CFUUIDCreateString(kCFAllocatorDefault, v4);
+    v3 = MEMORY[0x6217B8](v5, "autorelease");
+    CFRelease(v4);
+    MEMORY[0x621474](self->userDefaults_, "setObject:forKey:", v3, CFSTR("madAppUserIdentifier"));
+  }
+  return v3;
+}
+
+------------------------------
+
+5172. -[GADIdentifierUtilities deviceIdentifierType]  (Address: 0x24740c)
+伪c代码:
+id __cdecl -[GADIdentifierUtilities deviceIdentifierType](GADIdentifierUtilities *self, SEL a2)
+{
+  return MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", 1);
+}
+
+------------------------------
+
+5173. -[GADIdentifierUtilities deviceModel]  (Address: 0x247430)
+伪c代码:
+NSString *__cdecl -[GADIdentifierUtilities deviceModel](GADIdentifierUtilities *self, SEL a2)
+{
+  UIDevice *v2; // r0
+
+  v2 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  return MEMORY[0x621B38](v2, "model");
+}
+
+------------------------------
+
+5174. -[GADIdentifierUtilities deviceSubmodel]  (Address: 0x247464)
+伪c代码:
+NSString *__cdecl -[GADIdentifierUtilities deviceSubmodel](GADIdentifierUtilities *self, SEL a2)
+{
+  NSString *result; // r0
+  NSString *v4; // r0
+  utsname v5; // [sp+0h] [bp-50Ch] BYREF
+
+  result = self->deviceSubmodel_;
+  if ( !result )
+  {
+    uname(&v5);
+    v4 = MEMORY[0x621298](&OBJC_CLASS___NSString, "stringWithCString:encoding:", v5.machine, 1);
+    self->deviceSubmodel_ = MEMORY[0x621858](v4, "retain");
+    return self->deviceSubmodel_;
+  }
+  return result;
+}
+
+------------------------------
+
+5175. -[GADIdentifierUtilities locale]  (Address: 0x2474c8)
+伪c代码:
+NSString *__cdecl -[GADIdentifierUtilities locale](GADIdentifierUtilities *self, SEL a2)
+{
+  NSUserDefaults *v2; // r0
+  id v3; // r0
+  NSString *v4; // r0
+
+  if ( !self->locale_ )
+  {
+    v2 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+    v3 = MEMORY[0x621290](v2, "objectForKey:", CFSTR("AppleLanguages"));
+    self->locale_ = (NSString *)objc_msgSend(v3, "objectAtIndex:", 0);
+    v4 = MEMORY[0x621B3C](self->locale_, "lowercaseString");
+    self->locale_ = MEMORY[0x621858](v4, "retain");
+  }
+  return self->locale_;
+}
+
+------------------------------
+
+5176. -[GADIdentifierUtilities audioRoute]  (Address: 0x247630)
+伪c代码:
+int __cdecl -[GADIdentifierUtilities audioRoute](GADIdentifierUtilities *self, SEL a2)
+{
+  OSStatus v2; // r0
+  int v3; // r4
+  UInt32 v5; // [sp+0h] [bp-Ch] BYREF
+  CFStringRef outData[2]; // [sp+4h] [bp-8h] BYREF
+
+  outData[0] = 0;
+  v5 = 4;
+  v2 = AudioSessionInitialize(0, 0, 0, 0);
+  if ( !v2 || (v3 = 1, v2 == 1768843636) )
+  {
+    v3 = 1;
+    if ( AudioSessionGetProperty(0x726F7574u, &v5, outData) <= 0 )
+    {
+      v3 = 1;
+      if ( outData[0] )
+      {
+        v3 = 3;
+        if ( CFStringGetLength(outData[0]) >= 1 )
+        {
+          v3 = 2;
+          if ( CFStringCompare(outData[0], CFSTR("Headphone"), 0) )
+          {
+            v3 = 2;
+            if ( CFStringCompare(outData[0], CFSTR("Headset"), 0) )
+            {
+              v3 = 5;
+              if ( CFStringCompare(outData[0], CFSTR("Speaker"), 0) == kCFCompareEqualTo )
+                v3 = 1;
+            }
+          }
+        }
+        CFRelease(outData[0]);
+      }
+    }
+  }
+  return v3;
+}
+
+------------------------------
+
+5177. -[GADIdentifierUtilities isOrientationLandscape]  (Address: 0x2476d4)
+伪c代码:
+char __cdecl -[GADIdentifierUtilities isOrientationLandscape](GADIdentifierUtilities *self, SEL a2)
+{
+  UIApplication *v2; // r4
+  id v3; // r1
+  char result; // r0
+
+  v2 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  v3 = MEMORY[0x621660](v2, "statusBarOrientation");
+  result = 1;
+  if ( v3 != (id)3 )
+    return MEMORY[0x621660](v2, "statusBarOrientation") == UIInterfaceOrientationLandscapeLeft;
+  return result;
+}
+
+------------------------------
+
+5178. -[GADIdentifierUtilities screenDensity]  (Address: 0x247728)
+伪c代码:
+float __cdecl -[GADIdentifierUtilities screenDensity](GADIdentifierUtilities *self, SEL a2)
+{
+  UIScreen *v2; // r4
+
+  v2 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+  if ( (unsigned __int8)MEMORY[0x6212DC](v2, "respondsToSelector:", "scale") )
+    return COERCE_FLOAT(MEMORY[0x6212E0](v2, "scale"));
+  else
+    return 1.0;
+}
+
+------------------------------
+
+5179. -[GADIdentifierUtilities screenSize]  (Address: 0x247788)
+伪c代码:
+CGSize *__cdecl -[GADIdentifierUtilities screenSize](CGSize *__return_ptr retstr, GADIdentifierUtilities *self, SEL a3)
+{
+  UIScreen *v4; // r1
+  CGSize v5; // r0
+  __int64 v7; // [sp+0h] [bp-14h] BYREF
+  CGSize v8; // [sp+8h] [bp-Ch]
+
+  v4 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen", a3);
+  if ( v4 )
+  {
+    objc_msgSend_stret(&v7, (SEL)v4, "bounds");
+    v5 = v8;
+  }
+  else
+  {
+    v7 = 0;
+    v8 = 0;
+    v5 = 0;
+  }
+  *retstr = v5;
+  return (CGSize *)LODWORD(v5.width);
+}
+
+------------------------------
+
+5180. -[GADIdentifierUtilities userDefaults]  (Address: 0x2477e0)
+伪c代码:
+NSUserDefaults *__cdecl -[GADIdentifierUtilities userDefaults](GADIdentifierUtilities *self, SEL a2)
+{
+  return self->userDefaults_;
+}
+
+------------------------------
+
+5181. -[GADIdentifierUtilities setUserDefaults:]  (Address: 0x2477f0)
+伪c代码:
+void __cdecl -[GADIdentifierUtilities setUserDefaults:](GADIdentifierUtilities *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 32, a3, 0, 0);
+}
+
+------------------------------
+

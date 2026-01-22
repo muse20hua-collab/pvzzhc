@@ -1,0 +1,1231 @@
+
+9732. __ZN4Sexy8SWHelper11SWDrawShapeEPNS0_9XYZStructEiPNS_11MemoryImageERKNS_5ColorEiRKNS_5TRectIiEEPviibb  (Address: 0x3a82ac)
+伪c代码:
+int __fastcall Sexy::SWHelper::SWDrawShape(
+        int a1,
+        int a2,
+        unsigned int a3,
+        _DWORD *a4,
+        int a5,
+        __int32 *a6,
+        int a7,
+        int a8,
+        int a9,
+        int a10,
+        int a11)
+{
+  float32x2_t v11; // d0
+  float32x2_t v12; // d1
+  float32x2_t v13; // d2
+  float32x2_t v14; // d3
+  float32x2_t v15; // d4
+  float32x2_t v16; // d5
+  float32x2_t v17; // d6
+  int32x2_t v18; // d7
+  int32x2_t v19; // d12
+  __int32 v21; // r5
+  __int32 v22; // r6
+  unsigned int v23; // r8
+  int v24; // r10
+  int v25; // r2
+  float32x2_t v26; // d8
+  float32x2_t v27; // d9
+  float32x2_t v28; // d10
+  float32x2_t v29; // d11
+  unsigned int v30; // r0
+  int v31; // r1
+  int v32; // r3
+  int v33; // r0
+  int v34; // r0
+  int v35; // r1
+  int v36; // r0
+  int v37; // r1
+  int v38; // r0
+  int v39; // r2
+  int v40; // r1
+  int v41; // r0
+  int v42; // r0
+  void (__fastcall *v43)(char *, int, int, int *, _DWORD *); // r12
+  unsigned int v44; // r6
+  int *v45; // r10
+  int *v46; // r11
+  int result; // r0
+  int v48; // r2
+  int v49; // r3
+  _DWORD *v50; // r2
+  int *v51; // r1
+  int v52; // r3
+  int v53; // r3
+  int *v54; // r6
+  float32x2_t v55; // d2
+  float32x2_t v56; // d1
+  float32x2_t v57; // d1
+  float32x2_t v58; // d0
+  float32x2_t v59; // d1
+  float32x2_t v60; // d0
+  float32x2_t v61; // d1
+  float32x2_t v62; // d0
+  float32x2_t v63; // d1
+  int32x2_t v64; // d0
+  unsigned int v65; // r3
+  unsigned int v66; // r12
+  __int32 v67; // lr
+  __int32 v68; // r10
+  int v69; // r9
+  __int32 v70; // r3
+  float32x2_t v71; // d0
+  float32x2_t v72; // d3
+  unsigned __int32 v73; // r3
+  int v74; // r3
+  int *v75; // r6
+  float32x2_t v76; // d2
+  float32x2_t v77; // d1
+  float32x2_t v78; // d1
+  float32x2_t v79; // d0
+  float32x2_t v80; // d1
+  float32x2_t v81; // d0
+  float32x2_t v82; // d1
+  float32x2_t v83; // d0
+  float32x2_t v84; // d1
+  int32x2_t v85; // d0
+  unsigned int v86; // r12
+  unsigned int v87; // r3
+  __int32 v88; // r11
+  __int32 v89; // lr
+  __int32 v90; // r9
+  __int32 v91; // r3
+  float32x2_t v92; // d0
+  float32x2_t v93; // d1
+  unsigned __int32 v94; // r3
+  unsigned __int32 v95; // r12
+  int v96; // t1
+  int v97; // r6
+  int v98; // lr
+  int v99; // r6
+  int v100; // r12
+  int *v101; // r0
+  _DWORD *v102; // r1
+  int v103; // r12
+  int *v104; // r6
+  float32x2_t v105; // d2
+  float32x2_t v106; // d1
+  float32x2_t v107; // d1
+  float32x2_t v108; // d0
+  float32x2_t v109; // d1
+  float32x2_t v110; // d0
+  float32x2_t v111; // d1
+  float32x2_t v112; // d0
+  float32x2_t v113; // d1
+  int32x2_t v114; // d0
+  unsigned int v115; // r12
+  unsigned int v116; // r3
+  __int32 v117; // r10
+  __int32 v118; // lr
+  __int32 v119; // r3
+  float32x2_t v120; // d0
+  float32x2_t v121; // d3
+  unsigned __int32 v122; // r3
+  int v123; // r12
+  int *v124; // r6
+  float32x2_t v125; // d2
+  float32x2_t v126; // d1
+  float32x2_t v127; // d1
+  float32x2_t v128; // d0
+  float32x2_t v129; // d1
+  float32x2_t v130; // d0
+  float32x2_t v131; // d1
+  float32x2_t v132; // d0
+  float32x2_t v133; // d1
+  int32x2_t v134; // d0
+  unsigned int v135; // r3
+  unsigned int v136; // r12
+  __int32 v137; // r11
+  __int32 v138; // lr
+  __int32 v139; // r9
+  __int32 v140; // r12
+  float32x2_t v141; // d0
+  float32x2_t v142; // d1
+  unsigned __int32 v143; // r3
+  unsigned __int32 v144; // r12
+  int v145; // r12
+  int v146; // r3
+  int v147; // t1
+  int v148; // r6
+  int v149; // lr
+  int v150; // r6
+  int *v151; // r0
+  _DWORD *v152; // r1
+  int v153; // r12
+  int *v154; // r6
+  int32x2_t v155; // d3
+  float32x2_t v156; // d1
+  float32x2_t v157; // d2
+  float32x2_t v158; // d0
+  float32x2_t v159; // d2
+  float32x2_t v160; // d0
+  float32x2_t v161; // d2
+  float32x2_t v162; // d0
+  float32x2_t v163; // d2
+  int32x2_t v164; // d0
+  unsigned int v165; // r12
+  unsigned int v166; // r3
+  __int32 v167; // r10
+  __int32 v168; // lr
+  __int32 v169; // r3
+  float32x2_t v170; // d0
+  float32x2_t v171; // d3
+  unsigned __int32 v172; // r3
+  int v173; // r12
+  int *v174; // r6
+  int32x2_t v175; // d3
+  float32x2_t v176; // d1
+  float32x2_t v177; // d2
+  float32x2_t v178; // d0
+  float32x2_t v179; // d2
+  float32x2_t v180; // d0
+  float32x2_t v181; // d2
+  float32x2_t v182; // d0
+  float32x2_t v183; // d2
+  int32x2_t v184; // d0
+  unsigned int v185; // r3
+  unsigned int v186; // r12
+  __int32 v187; // lr
+  __int32 v188; // r9
+  __int32 v189; // r12
+  float32x2_t v190; // d0
+  float32x2_t v191; // d2
+  unsigned __int32 v192; // r3
+  int v193; // r12
+  int v194; // r3
+  int v195; // t1
+  int v196; // r6
+  int v197; // lr
+  int v198; // r6
+  int *v199; // r0
+  char *v200; // r1
+  int v201; // r12
+  int *v202; // r6
+  int32x2_t v203; // d3
+  float32x2_t v204; // d1
+  float32x2_t v205; // d2
+  float32x2_t v206; // d0
+  float32x2_t v207; // d2
+  float32x2_t v208; // d0
+  float32x2_t v209; // d2
+  float32x2_t v210; // d0
+  float32x2_t v211; // d2
+  int32x2_t v212; // d0
+  unsigned int v213; // r12
+  unsigned int v214; // r3
+  __int32 v215; // r10
+  __int32 v216; // lr
+  __int32 v217; // r3
+  float32x2_t v218; // d0
+  float32x2_t v219; // d3
+  unsigned __int32 v220; // r3
+  int v221; // r12
+  int *v222; // r6
+  int32x2_t v223; // d3
+  float32x2_t v224; // d1
+  float32x2_t v225; // d2
+  float32x2_t v226; // d0
+  float32x2_t v227; // d2
+  float32x2_t v228; // d0
+  float32x2_t v229; // d2
+  float32x2_t v230; // d0
+  float32x2_t v231; // d2
+  int32x2_t v232; // d0
+  unsigned int v233; // r3
+  unsigned int v234; // r12
+  __int32 v235; // lr
+  __int32 v236; // r9
+  __int32 v237; // r12
+  float32x2_t v238; // d0
+  float32x2_t v239; // d2
+  unsigned __int32 v240; // r3
+  int v241; // r12
+  int v242; // r3
+  int v243; // t1
+  int v244; // r6
+  int v245; // lr
+  int v246; // r6
+  int v247; // r0
+  int v248; // r1
+  unsigned int v249; // r6
+  int *v250; // r1
+  __int32 *v251; // r2
+  float32x2_t v252; // d1
+  int *v253; // r0
+  unsigned int v254; // r3
+  __int32 v255; // r2
+  __int32 v256; // r1
+  int *v257; // r12
+  int v258; // t1
+  float32x2_t v259; // d1
+  int v260; // r2
+  int v261; // r3
+  unsigned int v262; // r1
+  int *v264; // r2
+  int *v265; // r0
+  unsigned int v266; // r1
+  int v267; // t1
+  int v274; // r0
+  void (__fastcall *v275)(char *, int, int, int *, _DWORD *); // r12
+  int v277; // r1
+  int v278; // r2
+  int v279; // r3
+  int v280; // r12
+  int v281; // lr
+  int v282; // r0
+  int v283; // r1
+  int v284; // r2
+  int v285; // r3
+  int v286; // r12
+  int v287; // lr
+  int v288; // r0
+  unsigned int v289; // r6
+  int *v290; // r10
+  int v291; // r11
+  int v292; // r1
+  int v293; // r2
+  int v294; // r3
+  int v295; // r12
+  int v296; // r11
+  int v297; // r11
+  int v298; // r1
+  int v299; // r2
+  int v300; // r3
+  int v301; // r12
+  int v302; // r11
+  void (__fastcall *v303)(char *, int, int, int *, _DWORD *); // r11
+  int v305; // [sp+1Ch] [bp-BACh]
+  unsigned int v306; // [sp+20h] [bp-BA8h]
+  int v307; // [sp+28h] [bp-BA0h]
+  int v310; // [sp+34h] [bp-B94h]
+  int v311; // [sp+38h] [bp-B90h]
+  int v312; // [sp+3Ch] [bp-B8Ch]
+  int v313; // [sp+40h] [bp-B88h]
+  int v314; // [sp+44h] [bp-B84h]
+  int v315; // [sp+44h] [bp-B84h]
+  int v316; // [sp+48h] [bp-B80h] BYREF
+  int v317; // [sp+4Ch] [bp-B7Ch]
+  int v318; // [sp+50h] [bp-B78h]
+  int v319; // [sp+54h] [bp-B74h]
+  unsigned int v320; // [sp+58h] [bp-B70h]
+  int v321; // [sp+5Ch] [bp-B6Ch]
+  int v322; // [sp+60h] [bp-B68h]
+  char v323[4]; // [sp+68h] [bp-B60h] BYREF
+  int v324; // [sp+6Ch] [bp-B5Ch] BYREF
+  int v325; // [sp+74h] [bp-B54h] BYREF
+  int v326; // [sp+84h] [bp-B44h] BYREF
+  int v327; // [sp+88h] [bp-B40h]
+  int v328; // [sp+8Ch] [bp-B3Ch]
+  int v329; // [sp+90h] [bp-B38h]
+  int v330; // [sp+94h] [bp-B34h]
+  int v331; // [sp+98h] [bp-B30h]
+  int v332; // [sp+9Ch] [bp-B2Ch]
+  int v333; // [sp+A0h] [bp-B28h]
+  int v334; // [sp+A4h] [bp-B24h]
+  int v335; // [sp+A8h] [bp-B20h] BYREF
+  int v336; // [sp+ACh] [bp-B1Ch]
+  int v337; // [sp+B0h] [bp-B18h]
+  int v338; // [sp+B4h] [bp-B14h]
+  int v339; // [sp+B8h] [bp-B10h]
+  int v340; // [sp+BCh] [bp-B0Ch]
+  int v341; // [sp+C0h] [bp-B08h]
+  int v342; // [sp+C4h] [bp-B04h]
+  _BYTE v343[1848]; // [sp+C8h] [bp-B00h] BYREF
+  char v344; // [sp+800h] [bp-3C8h] BYREF
+  _DWORD v345[128]; // [sp+868h] [bp-360h] BYREF
+  _DWORD v346[4]; // [sp+A68h] [bp-160h] BYREF
+  _DWORD v347[4]; // [sp+A78h] [bp-150h] BYREF
+  _DWORD v348[80]; // [sp+A88h] [bp-140h] BYREF
+
+  v21 = *a6;
+  v22 = a6[1];
+  v23 = a6[2];
+  v24 = a6[3];
+  v346[0] = a4[3];
+  v346[1] = *a4;
+  v346[2] = a4[1];
+  v346[3] = a4[2];
+  v314 = Sexy::operator!=(a4, &Sexy::Color::White);
+  v11.i32[0] = v21;
+  v25 = 0;
+  v12.i32[0] = v22;
+  v26 = vcvt_f32_s32((int32x2_t)v12);
+  v27 = vcvt_f32_s32((int32x2_t)v11);
+  v11.i32[0] = v21 + v23 - 1;
+  v12.i32[0] = v22 + v24 - 1;
+  v28 = vcvt_f32_s32((int32x2_t)v12);
+  v29 = vcvt_f32_s32((int32x2_t)v11);
+  if ( !a3 )
+  {
+    v30 = a3;
+    v31 = 0;
+LABEL_6:
+    v32 = 0;
+    v306 = v30;
+    v305 = v31;
+    goto LABEL_7;
+  }
+  (*(void (__fastcall **)(unsigned int))(*(_DWORD *)a3 + 52))(a3);
+  if ( *(_BYTE *)(a3 + 82) )
+  {
+    v25 = 1;
+    v32 = 8;
+    v306 = a3;
+    v305 = 1;
+  }
+  else
+  {
+    v25 = 1;
+    v32 = 8;
+    v306 = a3;
+    v31 = 1;
+    v30 = a3;
+    v305 = 1;
+    if ( !(*(_BYTE *)(a3 + 81) | (unsigned __int8)a10) )
+      goto LABEL_6;
+  }
+LABEL_7:
+  v33 = 0;
+  if ( a5 == 1 )
+    v33 = 128;
+  v34 = (a10 != 0) | v33;
+  v35 = 4;
+  if ( !a11 )
+    v35 = 0;
+  v36 = v34 | v35;
+  v37 = 2;
+  if ( !v314 )
+    v37 = 0;
+  v307 = 2;
+  v38 = v36 | v37 | (v25 << 31 >> 31) & 0x10 | v32;
+  v39 = v38 | 0x20;
+  v40 = v38 | 0x40;
+  v311 = v38;
+  v312 = v38 | 0x60;
+  v41 = 0;
+  v315 = v39;
+  v313 = v40;
+  while ( 1 )
+  {
+    v310 = v41;
+    result = a1;
+    if ( ++v307 > a2 )
+      return result;
+    v48 = a1 + 40;
+    a1 += 20;
+    v49 = result + 20;
+    v345[64] = result;
+    if ( (unsigned __int8)v310 == 1 )
+      v49 = result + 40;
+    v345[65] = v49;
+    if ( (unsigned __int8)v310 == 1 )
+      v48 = result + 20;
+    v345[66] = v48;
+    v345[67] = 0;
+    v347[0] = result;
+    v347[1] = v49;
+    v347[2] = v48;
+    _MergedGlobals_113[0] = 0;
+    v50 = v348;
+    v347[3] = 0;
+    v51 = v347;
+    v52 = result;
+    while ( 1 )
+    {
+      v100 = v52;
+      if ( !v52 )
+        break;
+      v96 = v51[1];
+      ++v51;
+      v52 = v96;
+      v97 = 0;
+      v23 = 0;
+      v98 = v96;
+      if ( !v96 )
+        v98 = result;
+      if ( *(float *)v100 < v27.f32[0] )
+        v97 = 1;
+      if ( *(float *)v98 < v27.f32[0] )
+        v23 = 2;
+      v99 = v23 | v97;
+      switch ( v99 )
+      {
+        case 2:
+          *v50 = v100;
+          v74 = 5 * _MergedGlobals_113[0]++;
+          v75 = &_MergedGlobals_113[v74];
+          v11.i32[0] = *(_DWORD *)v98;
+          v76 = vsub_f32(v27, v11);
+          v12.i32[0] = *(_DWORD *)v100;
+          v77 = vsub_f32(v12, v11);
+          v76.f32[0] = v76.f32[0] / v77.f32[0];
+          v78 = vmul_f32(v77, v76);
+          v79 = vadd_f32(v11, v78);
+          v75[257] = v79.i32[0];
+          v79.i32[0] = *(_DWORD *)(v98 + 4);
+          v78.i32[0] = *(_DWORD *)(v100 + 4);
+          v80 = vmul_f32(vsub_f32(v78, v79), v76);
+          v81 = vadd_f32(v79, v80);
+          v75[258] = v81.i32[0];
+          v81.i32[0] = *(_DWORD *)(v98 + 8);
+          v80.i32[0] = *(_DWORD *)(v100 + 8);
+          v82 = vmul_f32(vsub_f32(v80, v81), v76);
+          v83 = vadd_f32(v81, v82);
+          v75[259] = v83.i32[0];
+          v83.i32[0] = *(_DWORD *)(v98 + 12);
+          v82.i32[0] = *(_DWORD *)(v100 + 12);
+          v84 = vmul_f32(vsub_f32(v82, v83), v76);
+          v85 = (int32x2_t)vadd_f32(v83, v84);
+          v75[260] = v85.i32[0];
+          v86 = *(_DWORD *)(v100 + 16);
+          v87 = *(_DWORD *)(v98 + 16);
+          v88 = (unsigned __int8)v87;
+          v89 = BYTE2(v87);
+          v85.i32[0] = HIBYTE(v86) - HIBYTE(v87);
+          v15.i32[0] = (unsigned __int8)v86 - (unsigned __int8)v87;
+          v90 = HIBYTE(v87);
+          v91 = BYTE1(v87);
+          v14.i32[0] = v90;
+          v84.i32[0] = v88;
+          v16.i32[0] = BYTE2(v86) - v89;
+          v17.i32[0] = BYTE1(v86) - v91;
+          v17 = vcvt_f32_s32((int32x2_t)v17);
+          v92 = vadd_f32(vcvt_f32_s32((int32x2_t)v14), vmul_f32(vcvt_f32_s32(v85), v76));
+          v18.i32[0] = v89;
+          v93 = vadd_f32(vcvt_f32_s32((int32x2_t)v84), vmul_f32(vcvt_f32_s32((int32x2_t)v15), v76));
+          v19.i32[0] = v91;
+          v16 = vmul_f32(vcvt_f32_s32((int32x2_t)v16), v76);
+          v15 = vcvt_f32_s32(v19);
+          v14 = vadd_f32(vcvt_f32_s32(v18), v16);
+          v13 = vadd_f32(v15, vmul_f32(v17, v76));
+          v94 = vcvt_s32_f32(v92).u32[0];
+          v11 = (float32x2_t)vcvt_s32_f32(v14);
+          v95 = vcvt_s32_f32(v93).u32[0];
+          v12 = (float32x2_t)vcvt_s32_f32(v13);
+          v23 = v12.i32[0];
+          v75[261] = v95 | (v94 << 24) | (v11.i32[0] << 16) | (v12.i32[0] << 8);
+          v50[1] = v75 + 257;
+          v50 += 2;
+          goto LABEL_37;
+        case 1:
+          v53 = 5 * _MergedGlobals_113[0]++;
+          v54 = &_MergedGlobals_113[v53];
+          v11.i32[0] = *(_DWORD *)v100;
+          v55 = vsub_f32(v27, v11);
+          v12.i32[0] = *(_DWORD *)v98;
+          v56 = vsub_f32(v12, v11);
+          v55.f32[0] = v55.f32[0] / v56.f32[0];
+          v57 = vmul_f32(v56, v55);
+          v58 = vadd_f32(v11, v57);
+          v54[257] = v58.i32[0];
+          v58.i32[0] = *(_DWORD *)(v100 + 4);
+          v57.i32[0] = *(_DWORD *)(v98 + 4);
+          v59 = vmul_f32(vsub_f32(v57, v58), v55);
+          v60 = vadd_f32(v58, v59);
+          v54[258] = v60.i32[0];
+          v60.i32[0] = *(_DWORD *)(v100 + 8);
+          v59.i32[0] = *(_DWORD *)(v98 + 8);
+          v61 = vmul_f32(vsub_f32(v59, v60), v55);
+          v62 = vadd_f32(v60, v61);
+          v54[259] = v62.i32[0];
+          v62.i32[0] = *(_DWORD *)(v100 + 12);
+          v61.i32[0] = *(_DWORD *)(v98 + 12);
+          v63 = vmul_f32(vsub_f32(v61, v62), v55);
+          v64 = (int32x2_t)vadd_f32(v62, v63);
+          v54[260] = v64.i32[0];
+          v65 = *(_DWORD *)(v100 + 16);
+          v66 = *(_DWORD *)(v98 + 16);
+          v67 = BYTE2(v65);
+          v64.i32[0] = HIBYTE(v65);
+          v68 = (unsigned __int8)v65;
+          v63.i32[0] = HIBYTE(v66) - HIBYTE(v65);
+          v69 = (unsigned __int8)v66 - (unsigned __int8)v65;
+          v70 = BYTE1(v65);
+          v15.i32[0] = v69;
+          v16.i32[0] = BYTE2(v66) - v67;
+          v14.i32[0] = v68;
+          v17.i32[0] = BYTE1(v66) - v70;
+          v17 = vcvt_f32_s32((int32x2_t)v17);
+          v71 = vadd_f32(vcvt_f32_s32(v64), vmul_f32(vcvt_f32_s32((int32x2_t)v63), v55));
+          v18.i32[0] = v67;
+          v16 = vmul_f32(vcvt_f32_s32((int32x2_t)v16), v55);
+          v19.i32[0] = v70;
+          v72 = vadd_f32(vcvt_f32_s32((int32x2_t)v14), vmul_f32(vcvt_f32_s32((int32x2_t)v15), v55));
+          v15 = vcvt_f32_s32(v19);
+          v14 = (float32x2_t)vcvt_s32_f32(v72);
+          v13 = vadd_f32(v15, vmul_f32(v17, v55));
+          v73 = vcvt_s32_f32(v71).u32[0];
+          v11 = (float32x2_t)vcvt_s32_f32(vadd_f32(vcvt_f32_s32(v18), v16));
+          v12 = (float32x2_t)vcvt_s32_f32(v13);
+          v23 = v12.i32[0];
+          v54[261] = v14.i32[0] | (v73 << 24) | (v11.i32[0] << 16) | (v12.i32[0] << 8);
+          *v50++ = v54 + 257;
+          goto LABEL_37;
+        case 0:
+          *v50++ = v100;
+LABEL_37:
+          result = v347[0];
+          v52 = *v51;
+          break;
+      }
+    }
+    v101 = v348;
+    *v50 = 0;
+    v102 = v345;
+    if ( (unsigned int)(v50 - v348) >= 3 )
+    {
+LABEL_43:
+      v145 = *v101;
+      while ( 1 )
+      {
+        v146 = v145;
+        if ( !v145 )
+          break;
+        v147 = v101[1];
+        ++v101;
+        v145 = v147;
+        v148 = 0;
+        v23 = 0;
+        v149 = v147;
+        if ( !v147 )
+          v149 = v348[0];
+        if ( *(float *)v146 > v29.f32[0] )
+          v148 = 1;
+        if ( *(float *)v149 > v29.f32[0] )
+          v23 = 2;
+        v150 = v23 | v148;
+        switch ( v150 )
+        {
+          case 2:
+            *v102 = v146;
+            v123 = 5 * _MergedGlobals_113[0]++;
+            v124 = &_MergedGlobals_113[v123];
+            v11.i32[0] = *(_DWORD *)v149;
+            v125 = vsub_f32(v29, v11);
+            v12.i32[0] = *(_DWORD *)v146;
+            v126 = vsub_f32(v12, v11);
+            v125.f32[0] = v125.f32[0] / v126.f32[0];
+            v127 = vmul_f32(v126, v125);
+            v128 = vadd_f32(v11, v127);
+            v124[257] = v128.i32[0];
+            v128.i32[0] = *(_DWORD *)(v149 + 4);
+            v127.i32[0] = *(_DWORD *)(v146 + 4);
+            v129 = vmul_f32(vsub_f32(v127, v128), v125);
+            v130 = vadd_f32(v128, v129);
+            v124[258] = v130.i32[0];
+            v130.i32[0] = *(_DWORD *)(v149 + 8);
+            v129.i32[0] = *(_DWORD *)(v146 + 8);
+            v131 = vmul_f32(vsub_f32(v129, v130), v125);
+            v132 = vadd_f32(v130, v131);
+            v124[259] = v132.i32[0];
+            v132.i32[0] = *(_DWORD *)(v149 + 12);
+            v131.i32[0] = *(_DWORD *)(v146 + 12);
+            v133 = vmul_f32(vsub_f32(v131, v132), v125);
+            v134 = (int32x2_t)vadd_f32(v132, v133);
+            v124[260] = v134.i32[0];
+            v135 = *(_DWORD *)(v146 + 16);
+            v136 = *(_DWORD *)(v149 + 16);
+            v137 = (unsigned __int8)v136;
+            v138 = BYTE2(v136);
+            v134.i32[0] = HIBYTE(v135) - HIBYTE(v136);
+            v15.i32[0] = (unsigned __int8)v135 - (unsigned __int8)v136;
+            v139 = HIBYTE(v136);
+            v140 = BYTE1(v136);
+            v14.i32[0] = v139;
+            v133.i32[0] = v137;
+            v16.i32[0] = BYTE2(v135) - v138;
+            v17.i32[0] = BYTE1(v135) - v140;
+            v17 = vcvt_f32_s32((int32x2_t)v17);
+            v141 = vadd_f32(vcvt_f32_s32((int32x2_t)v14), vmul_f32(vcvt_f32_s32(v134), v125));
+            v18.i32[0] = v138;
+            v142 = vadd_f32(vcvt_f32_s32((int32x2_t)v133), vmul_f32(vcvt_f32_s32((int32x2_t)v15), v125));
+            v19.i32[0] = v140;
+            v16 = vmul_f32(vcvt_f32_s32((int32x2_t)v16), v125);
+            v15 = vcvt_f32_s32(v19);
+            v14 = vadd_f32(vcvt_f32_s32(v18), v16);
+            v13 = vadd_f32(v15, vmul_f32(v17, v125));
+            v143 = vcvt_s32_f32(v141).u32[0];
+            v11 = (float32x2_t)vcvt_s32_f32(v14);
+            v144 = vcvt_s32_f32(v142).u32[0];
+            v12 = (float32x2_t)vcvt_s32_f32(v13);
+            v23 = v12.i32[0];
+            v124[261] = v144 | (v143 << 24) | (v11.i32[0] << 16) | (v12.i32[0] << 8);
+            v102[1] = v124 + 257;
+            v102 += 2;
+            goto LABEL_43;
+          case 1:
+            v103 = 5 * _MergedGlobals_113[0]++;
+            v104 = &_MergedGlobals_113[v103];
+            v11.i32[0] = *(_DWORD *)v146;
+            v105 = vsub_f32(v29, v11);
+            v12.i32[0] = *(_DWORD *)v149;
+            v106 = vsub_f32(v12, v11);
+            v105.f32[0] = v105.f32[0] / v106.f32[0];
+            v107 = vmul_f32(v106, v105);
+            v108 = vadd_f32(v11, v107);
+            v104[257] = v108.i32[0];
+            v108.i32[0] = *(_DWORD *)(v146 + 4);
+            v107.i32[0] = *(_DWORD *)(v149 + 4);
+            v109 = vmul_f32(vsub_f32(v107, v108), v105);
+            v110 = vadd_f32(v108, v109);
+            v104[258] = v110.i32[0];
+            v110.i32[0] = *(_DWORD *)(v146 + 8);
+            v109.i32[0] = *(_DWORD *)(v149 + 8);
+            v111 = vmul_f32(vsub_f32(v109, v110), v105);
+            v112 = vadd_f32(v110, v111);
+            v104[259] = v112.i32[0];
+            v112.i32[0] = *(_DWORD *)(v146 + 12);
+            v111.i32[0] = *(_DWORD *)(v149 + 12);
+            v113 = vmul_f32(vsub_f32(v111, v112), v105);
+            v114 = (int32x2_t)vadd_f32(v112, v113);
+            v104[260] = v114.i32[0];
+            v115 = *(_DWORD *)(v149 + 16);
+            v116 = *(_DWORD *)(v146 + 16);
+            v114.i32[0] = HIBYTE(v116);
+            v117 = (unsigned __int8)v116;
+            v113.i32[0] = HIBYTE(v115) - HIBYTE(v116);
+            v118 = BYTE2(v116);
+            v15.i32[0] = (unsigned __int8)v115 - (unsigned __int8)v116;
+            v119 = BYTE1(v116);
+            v16.i32[0] = BYTE2(v115) - v118;
+            v14.i32[0] = v117;
+            v17.i32[0] = BYTE1(v115) - v119;
+            v17 = vcvt_f32_s32((int32x2_t)v17);
+            v120 = vadd_f32(vcvt_f32_s32(v114), vmul_f32(vcvt_f32_s32((int32x2_t)v113), v105));
+            v18.i32[0] = v118;
+            v16 = vmul_f32(vcvt_f32_s32((int32x2_t)v16), v105);
+            v19.i32[0] = v119;
+            v121 = vadd_f32(vcvt_f32_s32((int32x2_t)v14), vmul_f32(vcvt_f32_s32((int32x2_t)v15), v105));
+            v15 = vcvt_f32_s32(v19);
+            v14 = (float32x2_t)vcvt_s32_f32(v121);
+            v13 = vadd_f32(v15, vmul_f32(v17, v105));
+            v122 = vcvt_s32_f32(v120).u32[0];
+            v11 = (float32x2_t)vcvt_s32_f32(vadd_f32(vcvt_f32_s32(v18), v16));
+            v12 = (float32x2_t)vcvt_s32_f32(v13);
+            v23 = v12.i32[0];
+            v104[261] = v14.i32[0] | (v122 << 24) | (v11.i32[0] << 16) | (v12.i32[0] << 8);
+            *v102++ = v104 + 257;
+            goto LABEL_43;
+          case 0:
+            *v102++ = v146;
+            goto LABEL_43;
+        }
+      }
+      v151 = v345;
+      *v102 = 0;
+      if ( (unsigned int)(v102 - v345) >= 3 )
+      {
+        v152 = v348;
+LABEL_59:
+        v193 = *v151;
+        while ( 1 )
+        {
+          v194 = v193;
+          if ( !v193 )
+            break;
+          v195 = v151[1];
+          ++v151;
+          v193 = v195;
+          v196 = 0;
+          v23 = 0;
+          v197 = v195;
+          if ( !v195 )
+            v197 = v345[0];
+          if ( *(float *)(v194 + 4) < v26.f32[0] )
+            v196 = 1;
+          if ( *(float *)(v197 + 4) < v26.f32[0] )
+            v23 = 2;
+          v198 = v23 | v196;
+          switch ( v198 )
+          {
+            case 2:
+              *v152 = v194;
+              v173 = 5 * _MergedGlobals_113[0]++;
+              v174 = &_MergedGlobals_113[v173];
+              v12.i32[0] = *(_DWORD *)(v197 + 4);
+              v14.i32[0] = *(_DWORD *)(v194 + 4);
+              v175 = (int32x2_t)vsub_f32(v14, v12);
+              v11.i32[0] = *(_DWORD *)v197;
+              v176 = vsub_f32(v26, v12);
+              v13.i32[0] = *(_DWORD *)v194;
+              v176.f32[0] = v176.f32[0] / *(float *)v175.i32;
+              v177 = vmul_f32(vsub_f32(v13, v11), v176);
+              v178 = vadd_f32(v11, v177);
+              v174[257] = v178.i32[0];
+              v178.i32[0] = *(_DWORD *)(v197 + 4);
+              v177.i32[0] = *(_DWORD *)(v194 + 4);
+              v179 = vmul_f32(vsub_f32(v177, v178), v176);
+              v180 = vadd_f32(v178, v179);
+              v174[258] = v180.i32[0];
+              v180.i32[0] = *(_DWORD *)(v197 + 8);
+              v179.i32[0] = *(_DWORD *)(v194 + 8);
+              v181 = vmul_f32(vsub_f32(v179, v180), v176);
+              v182 = vadd_f32(v180, v181);
+              v174[259] = v182.i32[0];
+              v182.i32[0] = *(_DWORD *)(v197 + 12);
+              v181.i32[0] = *(_DWORD *)(v194 + 12);
+              v183 = vmul_f32(vsub_f32(v181, v182), v176);
+              v184 = (int32x2_t)vadd_f32(v182, v183);
+              v174[260] = v184.i32[0];
+              v185 = *(_DWORD *)(v194 + 16);
+              v186 = *(_DWORD *)(v197 + 16);
+              v187 = BYTE2(v186);
+              v184.i32[0] = HIBYTE(v185) - HIBYTE(v186);
+              v183.i32[0] = (unsigned __int8)v186;
+              v188 = HIBYTE(v186);
+              v15.i32[0] = (unsigned __int8)v185 - (unsigned __int8)v186;
+              v189 = BYTE1(v186);
+              v175.i32[0] = v188;
+              v16.i32[0] = BYTE2(v185) - v187;
+              v17.i32[0] = BYTE1(v185) - v189;
+              v17 = vcvt_f32_s32((int32x2_t)v17);
+              v190 = vadd_f32(vcvt_f32_s32(v175), vmul_f32(vcvt_f32_s32(v184), v176));
+              v18.i32[0] = v187;
+              v16 = vmul_f32(vcvt_f32_s32((int32x2_t)v16), v176);
+              v19.i32[0] = v189;
+              v191 = vadd_f32(vcvt_f32_s32((int32x2_t)v183), vmul_f32(vcvt_f32_s32((int32x2_t)v15), v176));
+              v15 = vcvt_f32_s32(v19);
+              v14 = vadd_f32(vcvt_f32_s32(v18), v16);
+              v13 = (float32x2_t)vcvt_s32_f32(v191);
+              v192 = vcvt_s32_f32(v190).u32[0];
+              v11 = (float32x2_t)vcvt_s32_f32(v14);
+              v12 = (float32x2_t)vcvt_s32_f32(vadd_f32(v15, vmul_f32(v17, v176)));
+              v23 = v12.i32[0];
+              v174[261] = v13.i32[0] | (v192 << 24) | (v11.i32[0] << 16) | (v12.i32[0] << 8);
+              v152[1] = v174 + 257;
+              v152 += 2;
+              goto LABEL_59;
+            case 1:
+              v153 = 5 * _MergedGlobals_113[0]++;
+              v154 = &_MergedGlobals_113[v153];
+              v12.i32[0] = *(_DWORD *)(v194 + 4);
+              v14.i32[0] = *(_DWORD *)(v197 + 4);
+              v155 = (int32x2_t)vsub_f32(v14, v12);
+              v11.i32[0] = *(_DWORD *)v194;
+              v156 = vsub_f32(v26, v12);
+              v13.i32[0] = *(_DWORD *)v197;
+              v156.f32[0] = v156.f32[0] / *(float *)v155.i32;
+              v157 = vmul_f32(vsub_f32(v13, v11), v156);
+              v158 = vadd_f32(v11, v157);
+              v154[257] = v158.i32[0];
+              v158.i32[0] = *(_DWORD *)(v194 + 4);
+              v157.i32[0] = *(_DWORD *)(v197 + 4);
+              v159 = vmul_f32(vsub_f32(v157, v158), v156);
+              v160 = vadd_f32(v158, v159);
+              v154[258] = v160.i32[0];
+              v160.i32[0] = *(_DWORD *)(v194 + 8);
+              v159.i32[0] = *(_DWORD *)(v197 + 8);
+              v161 = vmul_f32(vsub_f32(v159, v160), v156);
+              v162 = vadd_f32(v160, v161);
+              v154[259] = v162.i32[0];
+              v162.i32[0] = *(_DWORD *)(v194 + 12);
+              v161.i32[0] = *(_DWORD *)(v197 + 12);
+              v163 = vmul_f32(vsub_f32(v161, v162), v156);
+              v164 = (int32x2_t)vadd_f32(v162, v163);
+              v154[260] = v164.i32[0];
+              v165 = *(_DWORD *)(v197 + 16);
+              v166 = *(_DWORD *)(v194 + 16);
+              v164.i32[0] = HIBYTE(v166);
+              v167 = (unsigned __int8)v166;
+              v163.i32[0] = HIBYTE(v165) - HIBYTE(v166);
+              v168 = BYTE2(v166);
+              v15.i32[0] = (unsigned __int8)v165 - (unsigned __int8)v166;
+              v169 = BYTE1(v166);
+              v16.i32[0] = BYTE2(v165) - v168;
+              v155.i32[0] = v167;
+              v17.i32[0] = BYTE1(v165) - v169;
+              v17 = vcvt_f32_s32((int32x2_t)v17);
+              v170 = vadd_f32(vcvt_f32_s32(v164), vmul_f32(vcvt_f32_s32((int32x2_t)v163), v156));
+              v18.i32[0] = v168;
+              v16 = vmul_f32(vcvt_f32_s32((int32x2_t)v16), v156);
+              v19.i32[0] = v169;
+              v171 = vadd_f32(vcvt_f32_s32(v155), vmul_f32(vcvt_f32_s32((int32x2_t)v15), v156));
+              v15 = vcvt_f32_s32(v19);
+              v13 = vadd_f32(vcvt_f32_s32(v18), v16);
+              v14 = (float32x2_t)vcvt_s32_f32(v171);
+              v172 = vcvt_s32_f32(v170).u32[0];
+              v11 = (float32x2_t)vcvt_s32_f32(v13);
+              v12 = (float32x2_t)vcvt_s32_f32(vadd_f32(v15, vmul_f32(v17, v156)));
+              v23 = v12.i32[0];
+              v154[261] = v14.i32[0] | (v172 << 24) | (v11.i32[0] << 16) | (v12.i32[0] << 8);
+              *v152++ = v154 + 257;
+              goto LABEL_59;
+            case 0:
+              *v152++ = v194;
+              goto LABEL_59;
+          }
+        }
+        v199 = v348;
+        *v152 = 0;
+        if ( (unsigned int)(v152 - v348) >= 3 )
+        {
+          v200 = (char *)v345;
+LABEL_75:
+          v241 = *v199;
+          while ( 1 )
+          {
+            v242 = v241;
+            if ( !v241 )
+              break;
+            v243 = v199[1];
+            ++v199;
+            v241 = v243;
+            v244 = 0;
+            v23 = 0;
+            v245 = v243;
+            if ( !v243 )
+              v245 = v348[0];
+            if ( *(float *)(v242 + 4) > v28.f32[0] )
+              v244 = 1;
+            if ( *(float *)(v245 + 4) > v28.f32[0] )
+              v23 = 2;
+            v246 = v23 | v244;
+            switch ( v246 )
+            {
+              case 2:
+                *(_DWORD *)v200 = v242;
+                v221 = 5 * _MergedGlobals_113[0]++;
+                v222 = &_MergedGlobals_113[v221];
+                v12.i32[0] = *(_DWORD *)(v245 + 4);
+                v14.i32[0] = *(_DWORD *)(v242 + 4);
+                v223 = (int32x2_t)vsub_f32(v14, v12);
+                v11.i32[0] = *(_DWORD *)v245;
+                v224 = vsub_f32(v28, v12);
+                v13.i32[0] = *(_DWORD *)v242;
+                v224.f32[0] = v224.f32[0] / *(float *)v223.i32;
+                v225 = vmul_f32(vsub_f32(v13, v11), v224);
+                v226 = vadd_f32(v11, v225);
+                v222[257] = v226.i32[0];
+                v226.i32[0] = *(_DWORD *)(v245 + 4);
+                v225.i32[0] = *(_DWORD *)(v242 + 4);
+                v227 = vmul_f32(vsub_f32(v225, v226), v224);
+                v228 = vadd_f32(v226, v227);
+                v222[258] = v228.i32[0];
+                v228.i32[0] = *(_DWORD *)(v245 + 8);
+                v227.i32[0] = *(_DWORD *)(v242 + 8);
+                v229 = vmul_f32(vsub_f32(v227, v228), v224);
+                v230 = vadd_f32(v228, v229);
+                v222[259] = v230.i32[0];
+                v230.i32[0] = *(_DWORD *)(v245 + 12);
+                v229.i32[0] = *(_DWORD *)(v242 + 12);
+                v231 = vmul_f32(vsub_f32(v229, v230), v224);
+                v232 = (int32x2_t)vadd_f32(v230, v231);
+                v222[260] = v232.i32[0];
+                v233 = *(_DWORD *)(v242 + 16);
+                v234 = *(_DWORD *)(v245 + 16);
+                v235 = BYTE2(v234);
+                v232.i32[0] = HIBYTE(v233) - HIBYTE(v234);
+                v231.i32[0] = (unsigned __int8)v234;
+                v236 = HIBYTE(v234);
+                v15.i32[0] = (unsigned __int8)v233 - (unsigned __int8)v234;
+                v237 = BYTE1(v234);
+                v223.i32[0] = v236;
+                v16.i32[0] = BYTE2(v233) - v235;
+                v17.i32[0] = BYTE1(v233) - v237;
+                v17 = vcvt_f32_s32((int32x2_t)v17);
+                v238 = vadd_f32(vcvt_f32_s32(v223), vmul_f32(vcvt_f32_s32(v232), v224));
+                v18.i32[0] = v235;
+                v16 = vmul_f32(vcvt_f32_s32((int32x2_t)v16), v224);
+                v19.i32[0] = v237;
+                v239 = vadd_f32(vcvt_f32_s32((int32x2_t)v231), vmul_f32(vcvt_f32_s32((int32x2_t)v15), v224));
+                v15 = vcvt_f32_s32(v19);
+                v14 = vadd_f32(vcvt_f32_s32(v18), v16);
+                v13 = (float32x2_t)vcvt_s32_f32(v239);
+                v240 = vcvt_s32_f32(v238).u32[0];
+                v11 = (float32x2_t)vcvt_s32_f32(v14);
+                v12 = (float32x2_t)vcvt_s32_f32(vadd_f32(v15, vmul_f32(v17, v224)));
+                v23 = v12.i32[0];
+                v222[261] = v13.i32[0] | (v240 << 24) | (v11.i32[0] << 16) | (v12.i32[0] << 8);
+                *((_DWORD *)v200 + 1) = v222 + 257;
+                v200 += 8;
+                goto LABEL_75;
+              case 1:
+                v201 = 5 * _MergedGlobals_113[0]++;
+                v202 = &_MergedGlobals_113[v201];
+                v12.i32[0] = *(_DWORD *)(v242 + 4);
+                v14.i32[0] = *(_DWORD *)(v245 + 4);
+                v203 = (int32x2_t)vsub_f32(v14, v12);
+                v11.i32[0] = *(_DWORD *)v242;
+                v204 = vsub_f32(v28, v12);
+                v13.i32[0] = *(_DWORD *)v245;
+                v204.f32[0] = v204.f32[0] / *(float *)v203.i32;
+                v205 = vmul_f32(vsub_f32(v13, v11), v204);
+                v206 = vadd_f32(v11, v205);
+                v202[257] = v206.i32[0];
+                v206.i32[0] = *(_DWORD *)(v242 + 4);
+                v205.i32[0] = *(_DWORD *)(v245 + 4);
+                v207 = vmul_f32(vsub_f32(v205, v206), v204);
+                v208 = vadd_f32(v206, v207);
+                v202[258] = v208.i32[0];
+                v208.i32[0] = *(_DWORD *)(v242 + 8);
+                v207.i32[0] = *(_DWORD *)(v245 + 8);
+                v209 = vmul_f32(vsub_f32(v207, v208), v204);
+                v210 = vadd_f32(v208, v209);
+                v202[259] = v210.i32[0];
+                v210.i32[0] = *(_DWORD *)(v242 + 12);
+                v209.i32[0] = *(_DWORD *)(v245 + 12);
+                v211 = vmul_f32(vsub_f32(v209, v210), v204);
+                v212 = (int32x2_t)vadd_f32(v210, v211);
+                v202[260] = v212.i32[0];
+                v213 = *(_DWORD *)(v245 + 16);
+                v214 = *(_DWORD *)(v242 + 16);
+                v212.i32[0] = HIBYTE(v214);
+                v215 = (unsigned __int8)v214;
+                v211.i32[0] = HIBYTE(v213) - HIBYTE(v214);
+                v216 = BYTE2(v214);
+                v15.i32[0] = (unsigned __int8)v213 - (unsigned __int8)v214;
+                v217 = BYTE1(v214);
+                v16.i32[0] = BYTE2(v213) - v216;
+                v203.i32[0] = v215;
+                v17.i32[0] = BYTE1(v213) - v217;
+                v17 = vcvt_f32_s32((int32x2_t)v17);
+                v218 = vadd_f32(vcvt_f32_s32(v212), vmul_f32(vcvt_f32_s32((int32x2_t)v211), v204));
+                v18.i32[0] = v216;
+                v16 = vmul_f32(vcvt_f32_s32((int32x2_t)v16), v204);
+                v19.i32[0] = v217;
+                v219 = vadd_f32(vcvt_f32_s32(v203), vmul_f32(vcvt_f32_s32((int32x2_t)v15), v204));
+                v15 = vcvt_f32_s32(v19);
+                v13 = vadd_f32(vcvt_f32_s32(v18), v16);
+                v14 = (float32x2_t)vcvt_s32_f32(v219);
+                v220 = vcvt_s32_f32(v218).u32[0];
+                v11 = (float32x2_t)vcvt_s32_f32(v13);
+                v12 = (float32x2_t)vcvt_s32_f32(vadd_f32(v15, vmul_f32(v17, v204)));
+                v23 = v12.i32[0];
+                v202[261] = v14.i32[0] | (v220 << 24) | (v11.i32[0] << 16) | (v12.i32[0] << 8);
+                *(_DWORD *)v200 = v202 + 257;
+                v200 += 4;
+                goto LABEL_75;
+              case 0:
+                *(_DWORD *)v200 = v242;
+                v200 += 4;
+                goto LABEL_75;
+            }
+          }
+          v247 = 0;
+          *(_DWORD *)v200 = 0;
+          v248 = v200 - (char *)v345;
+          if ( v248 >> 2 )
+          {
+            v249 = v248 >> 2;
+            v250 = &v324;
+            do
+            {
+              v11.i32[0] = 1199570944;
+              v251 = (__int32 *)v345[v247++];
+              v12.i32[0] = *v251;
+              v252 = (float32x2_t)vcvt_s32_f32(vmul_f32(v12, v11));
+              *(v250 - 1) = v252.i32[0];
+              v252.i32[0] = v251[1];
+              v12 = (float32x2_t)vcvt_s32_f32(vmul_f32(v252, v11));
+              *v250 = v12.i32[0];
+              v250 += 8;
+            }
+            while ( v249 != v247 );
+            if ( v305 == 1 )
+            {
+              v253 = v345;
+              v254 = v249;
+              v255 = *(_DWORD *)(a3 + 24);
+              v256 = *(_DWORD *)(a3 + 20);
+              v257 = &v326;
+              do
+              {
+                v12.i32[0] = v256;
+                v258 = *v253++;
+                v13.i32[0] = v255;
+                --v254;
+                v14.i32[0] = *(_DWORD *)(v258 + 8);
+                v13 = vcvt_f32_s32((int32x2_t)v13);
+                v259 = (float32x2_t)vcvt_s32_f32(vmul_f32(vmul_f32(v14, vcvt_f32_s32((int32x2_t)v12)), v11));
+                *(v257 - 1) = v259.i32[0];
+                v259.i32[0] = *(_DWORD *)(v258 + 12);
+                v12 = (float32x2_t)vcvt_s32_f32(vmul_f32(vmul_f32(v259, v13), v11));
+                *v257 = v12.i32[0];
+                v257 += 8;
+              }
+              while ( v254 );
+              v23 = a3;
+              v316 = (*(int (__fastcall **)(unsigned int))(*(_DWORD *)v306 + 80))(a3);
+              v320 = *(_DWORD *)(a3 + 20);
+              v260 = *(_DWORD *)(a3 + 24);
+              v322 = v260;
+              v321 = v260 * v320;
+              v261 = 0;
+              v317 = 0;
+              if ( v320 >> 1 )
+              {
+                v262 = v320 >> 1;
+                do
+                {
+                  _ZF = v262 >> 1 == 0;
+                  ++v261;
+                  v262 >>= 1;
+                }
+                while ( !_ZF );
+                v317 = v261;
+              }
+              v317 = 16 - v261;
+              v318 = (v320 << 16) - 0x10000;
+              v319 = (v260 << 16) - 0x10000;
+            }
+            if ( a11 )
+            {
+              v264 = &v325;
+              v265 = v345;
+              v266 = v249;
+              do
+              {
+                v267 = *v265++;
+                v23 = (unsigned int)(v264 - 1);
+                --v266;
+                *(v264 - 1) = (*(_DWORD *)(v267 + 16) >> 8) & 0xFF0000;
+                *v264 = *(_DWORD *)(v267 + 16) & 0xFF0000;
+                _R12 = *(_DWORD *)(v267 + 16) << 8;
+                __asm { UXTB16          R12, R12 }
+                v264[1] = _R12;
+                _R3 = *(_DWORD *)(v267 + 16) << 16;
+                __asm { UXTB16          R3, R3 }
+                v264[2] = _R3;
+                v264 += 8;
+              }
+              while ( !_ZF );
+            }
+            if ( a9 == 1365 )
+            {
+              v274 = v312;
+            }
+            else if ( a9 == 1381 )
+            {
+              v274 = v313;
+            }
+            else
+            {
+              v274 = v311;
+              if ( a9 == 2184 )
+                v274 = v315;
+            }
+            v275 = (void (__fastcall *)(char *, int, int, int *, _DWORD *))_MergedGlobals_113[v274 + 1];
+            if ( v275 )
+            {
+              v23 = (unsigned int)&v344;
+              v275(v323, a7, a8, &v316, v346);
+            }
+            _CF = v249 >= 4;
+            if ( v249 >= 4 )
+            {
+              v23 = v249 - 1;
+              _CF = v249 - 1 >= 3;
+            }
+            if ( _CF )
+            {
+              if ( a9 == 1365 )
+              {
+                v23 = (unsigned int)v343;
+                v289 = v249 - 3;
+                v290 = &v335;
+                do
+                {
+                  v291 = *v290;
+                  v292 = v290[2];
+                  v293 = v290[3];
+                  v294 = v290[4];
+                  v295 = v290[5];
+                  v328 = v290[1];
+                  v329 = v292;
+                  v330 = v293;
+                  v331 = v294;
+                  v332 = v295;
+                  v327 = v291;
+                  v296 = v290[6];
+                  v334 = v290[7];
+                  v333 = v296;
+                  v297 = *(_DWORD *)v23;
+                  v298 = *(_DWORD *)(v23 + 8);
+                  v299 = *(_DWORD *)(v23 + 12);
+                  v300 = *(_DWORD *)(v23 + 16);
+                  v301 = *(_DWORD *)(v23 + 20);
+                  v336 = *(_DWORD *)(v23 + 4);
+                  v337 = v298;
+                  v338 = v299;
+                  v339 = v300;
+                  v340 = v301;
+                  v335 = v297;
+                  v302 = *(_DWORD *)(v23 + 24);
+                  v342 = *(_DWORD *)(v23 + 28);
+                  v341 = v302;
+                  v303 = (void (__fastcall *)(char *, int, int, int *, _DWORD *))_MergedGlobals_113[v312 + 1];
+                  if ( v303 )
+                    v303(v323, a7, a8, &v316, v346);
+                  --v289;
+                  v23 += 32;
+                  v290 += 8;
+                }
+                while ( v289 );
+              }
+              else
+              {
+                v46 = (int *)v343;
+                v44 = 2;
+                v45 = &v335;
+                do
+                {
+                  v277 = v45[1];
+                  v278 = v45[2];
+                  v279 = v45[3];
+                  v280 = v45[4];
+                  v281 = v45[5];
+                  v327 = *v45;
+                  v328 = v277;
+                  v329 = v278;
+                  v330 = v279;
+                  v331 = v280;
+                  v332 = v281;
+                  v282 = v45[6];
+                  v334 = v45[7];
+                  v333 = v282;
+                  v283 = v46[1];
+                  v284 = v46[2];
+                  v285 = v46[3];
+                  v286 = v46[4];
+                  v287 = v46[5];
+                  v335 = *v46;
+                  v336 = v283;
+                  v337 = v284;
+                  v338 = v285;
+                  v339 = v286;
+                  v340 = v287;
+                  v288 = v46[6];
+                  v342 = v46[7];
+                  v341 = v288;
+                  if ( a9 == 1381 )
+                  {
+                    v42 = v313;
+                  }
+                  else
+                  {
+                    v42 = v311;
+                    if ( a9 == 2184 )
+                      v42 = v315;
+                  }
+                  v43 = (void (__fastcall *)(char *, int, int, int *, _DWORD *))_MergedGlobals_113[v42 + 1];
+                  if ( v43 )
+                    v43(v323, a7, a8, &v316, v346);
+                  ++v44;
+                  v45 += 8;
+                  v46 += 8;
+                }
+                while ( v23 > v44 );
+              }
+            }
+          }
+        }
+      }
+    }
+    v41 = v310 ^ 1;
+  }
+}
+

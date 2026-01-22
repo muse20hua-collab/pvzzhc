@@ -1,0 +1,113 @@
+
+9320. __ZN4Sexy15ResourceManager7FontRes14DeleteResourceEv  (Address: 0x37a0bc)
+伪c代码:
+int __fastcall Sexy::ResourceManager::FontRes::DeleteResource(Sexy::ResourceManager::FontRes *this)
+{
+  _DWORD *v1; // r1
+  int v3; // r0
+  int v4; // r0
+  int v5; // r0
+  int result; // r0
+  _DWORD *v7; // r1
+
+  v1 = (_DWORD *)*((_DWORD *)this + 3);
+  if ( v1 )
+  {
+    v3 = v1[4] - 1;
+    v1[4] = v3;
+    if ( !v3 )
+      (*(void (__fastcall **)(_DWORD *))(*v1 + 8))(v1);
+    *((_DWORD *)this + 3) = 0;
+  }
+  v4 = *((_DWORD *)this + 25);
+  if ( v4 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v4 + 4))(v4);
+  v5 = *((_DWORD *)this + 26);
+  if ( v5 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v5 + 4))(v5);
+  result = 0;
+  *((_DWORD *)this + 25) = 0;
+  *((_DWORD *)this + 26) = 0;
+  v7 = (_DWORD *)*((_DWORD *)this + 2);
+  if ( v7 )
+    *v7 = 0;
+  return result;
+}
+
+
+9331. __ZN4Sexy15ResourceManager7FontRes11ApplyConfigEv  (Address: 0x37aa2c)
+伪c代码:
+void __fastcall Sexy::ResourceManager::FontRes::ApplyConfig(Sexy::ResourceManager::FontRes *this)
+{
+  const char *v1; // r0
+  char *i; // r0
+  void (__fastcall *v3)(int *, _BYTE *); // r11
+  char *v4; // r10
+  bool v5; // zf
+  int v6; // r0
+  int *v8; // [sp+Ch] [bp-4A4h]
+  char __dst[1008]; // [sp+10h] [bp-4A0h] BYREF
+  _BYTE v10[8]; // [sp+410h] [bp-A0h] BYREF
+  _BYTE v11[8]; // [sp+418h] [bp-98h] BYREF
+
+  v8 = (int *)*((_DWORD *)this + 25);
+  if ( v8 && !*((_BYTE *)this + 116) && !std::string::empty((Sexy::ResourceManager::FontRes *)((char *)this + 112)) )
+  {
+    v1 = (const char *)std::string::c_str((Sexy::ResourceManager::FontRes *)((char *)this + 112));
+    strcpy(__dst, v1);
+    for ( i = strtok(__dst, ", \r\n\t"); ; i = strtok(0, ", \r\n\t") )
+    {
+      v4 = i;
+      v5 = i == 0;
+      v6 = *v8;
+      if ( v5 )
+        break;
+      v3 = *(void (__fastcall **)(int *, _BYTE *))(v6 + 80);
+      std::allocator<char>::allocator(v11, v8);
+      std::string::string(v10, v4, v11);
+      v3(v8, v10);
+      std::string::~string((std::string *)v10);
+      std::allocator<char>::~allocator(v11);
+    }
+    (*(void (__fastcall **)(int *))(v6 + 96))(v8);
+  }
+}
+
+
+9412. __ZN4Sexy15ResourceManager7FontResC2Ev  (Address: 0x38c684)
+伪c代码:
+void __fastcall Sexy::ResourceManager::FontRes::FontRes(Sexy::ResourceManager::FontRes *this)
+{
+  Sexy::ResourceManager::BaseRes::BaseRes(this);
+  *(_DWORD *)this = off_5469B8;
+  std::string::string((Sexy::ResourceManager::FontRes *)((char *)this + 108));
+  std::string::string((Sexy::ResourceManager::FontRes *)((char *)this + 112));
+  *((_DWORD *)this + 7) = 2;
+  *((_BYTE *)this + 116) = 0;
+  *((_DWORD *)this + 25) = 0;
+  *((_DWORD *)this + 26) = 0;
+}
+
+
+9413. __ZN4Sexy15ResourceManager7FontResD1Ev  (Address: 0x38c804)
+伪c代码:
+void __fastcall Sexy::ResourceManager::FontRes::~FontRes(Sexy::ResourceManager::FontRes *this)
+{
+  *(_DWORD *)this = off_5469B8;
+  std::string::~string((Sexy::ResourceManager::FontRes *)((char *)this + 112));
+  std::string::~string((Sexy::ResourceManager::FontRes *)((char *)this + 108));
+  Sexy::ResourceManager::BaseRes::~BaseRes(this);
+}
+
+
+9414. __ZN4Sexy15ResourceManager7FontResD0Ev  (Address: 0x38c978)
+伪c代码:
+void __fastcall Sexy::ResourceManager::FontRes::~FontRes(Sexy::ResourceManager::FontRes *this)
+{
+  *(_DWORD *)this = off_5469B8;
+  std::string::~string((Sexy::ResourceManager::FontRes *)((char *)this + 112));
+  std::string::~string((Sexy::ResourceManager::FontRes *)((char *)this + 108));
+  Sexy::ResourceManager::BaseRes::~BaseRes(this);
+  operator delete(this);
+}
+

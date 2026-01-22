@@ -1,0 +1,165 @@
+5021. +[GADNetworkChecker sharedChecker]  (Address: 0x241e7c)
+伪c代码:
+id __cdecl +[GADNetworkChecker sharedChecker](id a1, SEL a2)
+{
+  id result; // r0
+  GADNetworkChecker *v3; // r0
+
+  result = (id)+[GADNetworkChecker sharedChecker].sharedChecker;
+  if ( !+[GADNetworkChecker sharedChecker].sharedChecker )
+  {
+    v3 = MEMORY[0x621A70](&OBJC_CLASS___GADNetworkChecker, "alloc");
+    +[GADNetworkChecker sharedChecker].sharedChecker = MEMORY[0x621A74](v3, "init");
+    objc_msgSend((id)+[GADNetworkChecker sharedChecker].sharedChecker, "setEnabled:", 1);
+    return (id)+[GADNetworkChecker sharedChecker].sharedChecker;
+  }
+  return result;
+}
+
+------------------------------
+
+5022. -[GADNetworkChecker networkTypeString]  (Address: 0x241ed8)
+伪c代码:
+NSString *__cdecl -[GADNetworkChecker networkTypeString](GADNetworkChecker *self, SEL a2)
+{
+  unsigned int networkType; // r1
+  NSString *result; // r0
+
+  networkType = self->networkType_;
+  result = 0;
+  if ( networkType >= 2 )
+  {
+    result = (NSString *)CFSTR("ed");
+    if ( networkType == 2 )
+      return (NSString *)CFSTR("wi");
+  }
+  return result;
+}
+
+------------------------------
+
+5023. -[GADNetworkChecker isEnabled]  (Address: 0x241f0c)
+伪c代码:
+char __cdecl -[GADNetworkChecker isEnabled](GADNetworkChecker *self, SEL a2)
+{
+  return self->networkRef_ != 0;
+}
+
+------------------------------
+
+5024. -[GADNetworkChecker setEnabled:]  (Address: 0x241f24)
+伪c代码:
+void __cdecl -[GADNetworkChecker setEnabled:](GADNetworkChecker *self, SEL a2, char a3)
+{
+  char **v5; // r0
+
+  if ( -[GADNetworkChecker isEnabled](self, "isEnabled") != a3 )
+  {
+    if ( a3 )
+      v5 = &selRef_startNetworkChecking;
+    else
+      v5 = &selRef_stopNetworkChecking;
+    objc_msgSend(self, *v5);
+  }
+}
+
+------------------------------
+
+5025. -[GADNetworkChecker dealloc]  (Address: 0x241f70)
+伪c代码:
+void __cdecl -[GADNetworkChecker dealloc](GADNetworkChecker *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  -[GADNetworkChecker stopNetworkChecking](self, "stopNetworkChecking");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADNetworkChecker;
+  -[GADNetworkChecker dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5026. -[GADNetworkChecker setNetworkTypeFromFlags:]  (Address: 0x241fb0)
+伪c代码:
+void __cdecl -[GADNetworkChecker setNetworkTypeFromFlags:](GADNetworkChecker *self, SEL a2, unsigned int a3)
+{
+  ++self->changeCount_;
+  if ( (a3 & 2) != 0 )
+  {
+    self->networkType_ = 2;
+    if ( (a3 & 0x40000) != 0 )
+      self->networkType_ = 3;
+  }
+  else
+  {
+    self->networkType_ = 1;
+  }
+}
+
+------------------------------
+
+5027. -[GADNetworkChecker startNetworkChecking]  (Address: 0x241ff4)
+伪c代码:
+void __cdecl -[GADNetworkChecker startNetworkChecking](GADNetworkChecker *self, SEL a2)
+{
+  __SCNetworkReachability *networkRef; // r5
+  __CFRunLoop *Main; // r0
+  SCNetworkReachabilityContext v5; // [sp+0h] [bp-24h] BYREF
+
+  self->networkType_ = 0;
+  if ( !self->networkRef_ )
+  {
+    self->networkRef_ = SCNetworkReachabilityCreateWithName(kCFAllocatorDefault, "www.google.com");
+    networkRef = self->networkRef_;
+    if ( networkRef )
+    {
+      Main = CFRunLoopGetMain();
+      SCNetworkReachabilityScheduleWithRunLoop(networkRef, Main, kCFRunLoopCommonModes);
+      v5.version = 0;
+      v5.info = self;
+      memset(&v5.retain, 0, 12);
+      SCNetworkReachabilitySetCallback(self->networkRef_, (SCNetworkReachabilityCallBack)ReachabilityCallback_0, &v5);
+    }
+  }
+}
+
+------------------------------
+
+5029. -[GADNetworkChecker stopNetworkChecking]  (Address: 0x2420ac)
+伪c代码:
+void __cdecl -[GADNetworkChecker stopNetworkChecking](GADNetworkChecker *self, SEL a2)
+{
+  __SCNetworkReachability *networkRef; // r5
+  __CFRunLoop *Main; // r0
+
+  networkRef = self->networkRef_;
+  if ( networkRef )
+  {
+    Main = CFRunLoopGetMain();
+    SCNetworkReachabilityUnscheduleFromRunLoop(networkRef, Main, kCFRunLoopCommonModes);
+    CFRelease(self->networkRef_);
+    self->networkRef_ = 0;
+    self->networkType_ = 0;
+  }
+}
+
+------------------------------
+
+5030. -[GADNetworkChecker networkType]  (Address: 0x242108)
+伪c代码:
+int __cdecl -[GADNetworkChecker networkType](GADNetworkChecker *self, SEL a2)
+{
+  return self->networkType_;
+}
+
+------------------------------
+
+5031. -[GADNetworkChecker changeCount]  (Address: 0x242118)
+伪c代码:
+unsigned int __cdecl -[GADNetworkChecker changeCount](GADNetworkChecker *self, SEL a2)
+{
+  return self->changeCount_;
+}
+
+------------------------------
+

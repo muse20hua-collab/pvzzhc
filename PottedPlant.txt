@@ -1,0 +1,27 @@
+
+3027. __ZN11PottedPlant21InitializePottedPlantE8SeedType  (Address: 0x1451e0)
+伪c代码:
+int __fastcall PottedPlant::InitializePottedPlant(_DWORD *a1, int a2)
+{
+  int result; // r0
+
+  memset(a1, 0, 0x44u);
+  *a1 = a2;
+  a1[5] = 0;
+  a1[6] = 0;
+  a1[4] = RandRangeInt(0, 1);
+  a1[7] = 0;
+  a1[8] = 0;
+  a1[1] = 0;
+  result = RandRangeInt(3, 5);
+  a1[9] = result;
+  a1[10] = 0;
+  a1[11] = 0;
+  a1[12] = 0;
+  a1[13] = 0;
+  a1[14] = 0;
+  a1[15] = -1;
+  a1[16] = 0;
+  return result;
+}
+

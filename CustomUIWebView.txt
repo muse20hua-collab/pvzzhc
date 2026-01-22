@@ -1,0 +1,310 @@
+579. -[CustomUIWebView setPreventZooming:]  (Address: 0x357f0)
+伪c代码:
+void __cdecl -[CustomUIWebView setPreventZooming:](CustomUIWebView *self, SEL a2, char a3)
+{
+  self->mPreventDoubleTapZoom = a3;
+}
+
+------------------------------
+
+580. -[CustomUIWebView mPreventDoubleTapZoom]  (Address: 0x35804)
+伪c代码:
+char __cdecl -[CustomUIWebView mPreventDoubleTapZoom](CustomUIWebView *self, SEL a2)
+{
+  return self->mPreventDoubleTapZoom;
+}
+
+------------------------------
+
+581. -[CustomUIWebView mPreventScrolling]  (Address: 0x3581c)
+伪c代码:
+char __cdecl -[CustomUIWebView mPreventScrolling](CustomUIWebView *self, SEL a2)
+{
+  return self->mPreventScrolling;
+}
+
+------------------------------
+
+582. -[CustomUIWebView mPreventBouncing]  (Address: 0x35834)
+伪c代码:
+char __cdecl -[CustomUIWebView mPreventBouncing](CustomUIWebView *self, SEL a2)
+{
+  return self->mPreventBouncing;
+}
+
+------------------------------
+
+583. -[CustomUIWebView canPerformAction:withSender:]  (Address: 0x3584c)
+伪c代码:
+char __cdecl -[CustomUIWebView canPerformAction:withSender:](CustomUIWebView *self, SEL a2, SEL a3, id a4)
+{
+  char v4; // r12
+  objc_super v6; // [sp+0h] [bp-10h] BYREF
+
+  v4 = 0;
+  if ( "copy:" != a3 && "paste:" != a3 && "cut:" != a3 && "delete:" != a3 && "selectAll:" != a3 && "select:" != a3 )
+  {
+    v6.receiver = self;
+    v6.super_class = (Class)&OBJC_CLASS___CustomUIWebView;
+    return -[CustomUIWebView canPerformAction:withSender:](&v6, "canPerformAction:withSender:");
+  }
+  return v4;
+}
+
+------------------------------
+
+584. -[CustomUIWebView changeBounceProperty:]  (Address: 0x35910)
+伪c代码:
+void __cdecl -[CustomUIWebView changeBounceProperty:](CustomUIWebView *self, SEL a2, char a3)
+{
+  id v4; // r0
+  id v5; // r6
+  int v6; // r5
+  unsigned int i; // r8
+  id v8; // r0
+  void *v9; // r11
+  id v10; // r0
+  id v11; // [sp+8h] [bp-80h]
+  int v12; // [sp+Ch] [bp-7Ch]
+  int v13; // [sp+10h] [bp-78h] BYREF
+  int v14; // [sp+14h] [bp-74h]
+  int *v15; // [sp+18h] [bp-70h]
+  int v16; // [sp+1Ch] [bp-6Ch]
+  int v17; // [sp+20h] [bp-68h]
+  int v18; // [sp+24h] [bp-64h]
+  int v19; // [sp+28h] [bp-60h]
+  int v20; // [sp+2Ch] [bp-5Ch]
+  _BYTE v21[88]; // [sp+30h] [bp-58h] BYREF
+
+  v12 = a3;
+  v20 = 0;
+  v19 = 0;
+  v18 = 0;
+  v17 = 0;
+  v16 = 0;
+  v15 = 0;
+  v14 = 0;
+  v13 = 0;
+  v11 = -[GADMAdNetworkConnector testMode](self, "subviews");
+  v4 = objc_msgSend(v11, "countByEnumeratingWithState:objects:count:", &v13, v21, 16);
+  if ( v4 )
+  {
+    v5 = v4;
+    v6 = *v15;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v5; ++i )
+      {
+        if ( *v15 != v6 )
+        {
+          v8 = -[GADMAdNetworkConnector testMode](self, "subviews");
+          objc_enumerationMutation(v8);
+        }
+        v9 = *(void **)(v14 + 4 * i);
+        v10 = -[GADMAdNetworkConnector userGender](&OBJC_CLASS___UIScrollView, "class");
+        if ( (unsigned __int8)objc_msgSend(v9, "isKindOfClass:", v10) )
+          objc_msgSend(v9, "setBounces:", v12);
+      }
+      v5 = objc_msgSend(v11, "countByEnumeratingWithState:objects:count:", &v13, v21, 16);
+    }
+    while ( v5 );
+  }
+}
+
+------------------------------
+
+585. -[CustomUIWebView changeScollProperty:]  (Address: 0x35a74)
+伪c代码:
+void __cdecl -[CustomUIWebView changeScollProperty:](CustomUIWebView *self, SEL a2, char a3)
+{
+  id v4; // r0
+  id v5; // r6
+  int v6; // r5
+  unsigned int i; // r8
+  id v8; // r0
+  void *v9; // r11
+  id v10; // r0
+  id v11; // [sp+8h] [bp-80h]
+  int v12; // [sp+Ch] [bp-7Ch]
+  int v13; // [sp+10h] [bp-78h] BYREF
+  int v14; // [sp+14h] [bp-74h]
+  int *v15; // [sp+18h] [bp-70h]
+  int v16; // [sp+1Ch] [bp-6Ch]
+  int v17; // [sp+20h] [bp-68h]
+  int v18; // [sp+24h] [bp-64h]
+  int v19; // [sp+28h] [bp-60h]
+  int v20; // [sp+2Ch] [bp-5Ch]
+  _BYTE v21[88]; // [sp+30h] [bp-58h] BYREF
+
+  v12 = a3;
+  v20 = 0;
+  v19 = 0;
+  v18 = 0;
+  v17 = 0;
+  v16 = 0;
+  v15 = 0;
+  v14 = 0;
+  v13 = 0;
+  v11 = -[GADMAdNetworkConnector testMode](self, "subviews");
+  v4 = objc_msgSend(v11, "countByEnumeratingWithState:objects:count:", &v13, v21, 16);
+  if ( v4 )
+  {
+    v5 = v4;
+    v6 = *v15;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v5; ++i )
+      {
+        if ( *v15 != v6 )
+        {
+          v8 = -[GADMAdNetworkConnector testMode](self, "subviews");
+          objc_enumerationMutation(v8);
+        }
+        v9 = *(void **)(v14 + 4 * i);
+        v10 = -[GADMAdNetworkConnector userGender](&OBJC_CLASS___UIScrollView, "class");
+        if ( (unsigned __int8)objc_msgSend(v9, "isKindOfClass:", v10) )
+          objc_msgSend(v9, "setScrollEnabled:", v12);
+      }
+      v5 = objc_msgSend(v11, "countByEnumeratingWithState:objects:count:", &v13, v21, 16);
+    }
+    while ( v5 );
+  }
+}
+
+------------------------------
+
+586. -[CustomUIWebView hitTest:withEvent:]  (Address: 0x35bd8)
+伪c代码:
+id __cdecl -[CustomUIWebView hitTest:withEvent:](CustomUIWebView *self, SEL a2, CGPoint a3, id a4)
+{
+  id v4; // r4
+  id v5; // r0
+  char v6; // r6
+  id v7; // r10
+  int v8; // r5
+  unsigned int i; // r11
+  void *v10; // r0
+  CGFloat y; // [sp+4h] [bp-94h]
+  CGFloat x; // [sp+Ch] [bp-8Ch]
+  objc_super v15; // [sp+10h] [bp-88h] BYREF
+  objc_super v16; // [sp+18h] [bp-80h] BYREF
+  int v17; // [sp+20h] [bp-78h] BYREF
+  int v18; // [sp+24h] [bp-74h]
+  int *v19; // [sp+28h] [bp-70h]
+  int v20; // [sp+2Ch] [bp-6Ch]
+  int v21; // [sp+30h] [bp-68h]
+  int v22; // [sp+34h] [bp-64h]
+  int v23; // [sp+38h] [bp-60h]
+  int v24; // [sp+3Ch] [bp-5Ch]
+  _BYTE v25[88]; // [sp+40h] [bp-58h] BYREF
+
+  y = a3.y;
+  x = a3.x;
+  if ( self->mPreventDoubleTapZoom )
+  {
+    v24 = 0;
+    v23 = 0;
+    v4 = objc_msgSend(a4, "allTouches");
+    v22 = 0;
+    v21 = 0;
+    v20 = 0;
+    v19 = 0;
+    v18 = 0;
+    v17 = 0;
+    v5 = objc_msgSend(v4, "countByEnumeratingWithState:objects:count:", &v17, v25, 16);
+    if ( !v5 )
+      goto LABEL_12;
+    v6 = 1;
+    v7 = v5;
+    v8 = *v19;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v7; ++i )
+      {
+        if ( *v19 != v8 )
+          objc_enumerationMutation(v4);
+        v10 = *(void **)(v18 + 4 * i);
+        if ( (unsigned int)objc_msgSend(v10, "tapCount") > 1 )
+          v6 = 0;
+      }
+      v7 = objc_msgSend(v4, "countByEnumeratingWithState:objects:count:", &v17, v25, 16);
+    }
+    while ( v7 );
+    if ( v6 != 1 )
+    {
+      return -[GADMAdNetworkConnector userBirthday](self, "superview");
+    }
+    else
+    {
+LABEL_12:
+      v15.receiver = self;
+      v15.super_class = (Class)&OBJC_CLASS___CustomUIWebView;
+      return -[CustomUIWebView hitTest:withEvent:](&v15, "hitTest:withEvent:", x, y, a4);
+    }
+  }
+  else
+  {
+    v16.receiver = self;
+    v16.super_class = (Class)&OBJC_CLASS___CustomUIWebView;
+    return -[CustomUIWebView hitTest:withEvent:](&v16, "hitTest:withEvent:", a3.x, a3.y, a4);
+  }
+}
+
+------------------------------
+
+587. -[CustomUIWebView setPreventBouncing:]  (Address: 0x35da4)
+伪c代码:
+void __cdecl -[CustomUIWebView setPreventBouncing:](CustomUIWebView *self, SEL a2, char a3)
+{
+  self->mPreventBouncing = a3;
+  -[CustomUIWebView changeScollProperty:](self, "changeScollProperty:", self->mPreventBouncing == 0);
+}
+
+------------------------------
+
+588. -[CustomUIWebView setPreventScrolling:]  (Address: 0x35dec)
+伪c代码:
+void __cdecl -[CustomUIWebView setPreventScrolling:](CustomUIWebView *self, SEL a2, char a3)
+{
+  self->mPreventScrolling = a3;
+  -[CustomUIWebView changeScollProperty:](self, "changeScollProperty:", self->mPreventScrolling == 0);
+}
+
+------------------------------
+
+589. -[CustomUIWebView initWithFrameAndProperties:preventScrolling:preventBouncing:preventZoom:]  (Address: 0x35e34)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+CustomUIWebView *__cdecl -[CustomUIWebView initWithFrameAndProperties:preventScrolling:preventBouncing:preventZoom:](
+        CustomUIWebView *self,
+        SEL a2,
+        CGRect a3,
+        char a4,
+        char a5,
+        char a6)
+{
+  CustomUIWebView *v6; // r0
+  CustomUIWebView *v7; // r4
+  objc_super v9; // [sp+8h] [bp-18h] BYREF
+
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___CustomUIWebView;
+  v6 = -[GADMAdNetworkConnector userHasLocation](
+         &v9,
+         "initWithFrame:",
+         a3.origin.x,
+         a3.origin.y,
+         a3.size.width,
+         a3.size.height);
+  v7 = v6;
+  if ( v6 )
+  {
+    -[CustomUIWebView setPreventScrolling:](v6, "setPreventScrolling:", a4);
+    -[CustomUIWebView setPreventBouncing:](v7, "setPreventBouncing:", a5);
+    -[CustomUIWebView setPreventZooming:](v7, "setPreventZooming:", a6);
+  }
+  return v7;
+}
+
+------------------------------
+

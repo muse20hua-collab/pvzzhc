@@ -1,0 +1,821 @@
+812. -[Store clear]  (Address: 0x43000)
+伪c代码:
+void __cdecl -[Store clear](Store *self, SEL a2)
+{
+  self->product = 0;
+  self->storeFailed = 0;
+}
+
+------------------------------
+
+813. -[Store storeFailed]  (Address: 0x43028)
+伪c代码:
+char __cdecl -[Store storeFailed](Store *self, SEL a2)
+{
+  return self->storeFailed;
+}
+
+------------------------------
+
+814. -[Store lastTransactionTimestamp]  (Address: 0x43040)
+伪c代码:
+double __cdecl -[Store lastTransactionTimestamp](Store *self, SEL a2)
+{
+  return self->lastTransactionTimestamp;
+}
+
+------------------------------
+
+815. -[Store product]  (Address: 0x4305c)
+伪c代码:
+SKProduct *__cdecl -[Store product](Store *self, SEL a2)
+{
+  return self->product;
+}
+
+------------------------------
+
+816. -[Store productName]  (Address: 0x43070)
+伪c代码:
+NSString *__cdecl -[Store productName](Store *self, SEL a2)
+{
+  return MEMORY[0x621428](self->product, "localizedTitle");
+}
+
+------------------------------
+
+817. -[Store productDescription]  (Address: 0x4309c)
+伪c代码:
+NSString *__cdecl -[Store productDescription](Store *self, SEL a2)
+{
+  return MEMORY[0x62142C](self->product, "localizedDescription");
+}
+
+------------------------------
+
+818. -[Store productPrice]  (Address: 0x430c8)
+伪c代码:
+NSString *__cdecl -[Store productPrice](Store *self, SEL a2)
+{
+  NSDecimalNumber *v3; // r8
+  NSLocale *v4; // r0
+
+  v3 = MEMORY[0x621430](self->product, "price");
+  v4 = MEMORY[0x621434](self->product, "priceLocale");
+  return (NSString *)+[Store getLocalizedPrice:withLocale:](
+                       &OBJC_CLASS___Store,
+                       "getLocalizedPrice:withLocale:",
+                       v3,
+                       v4);
+}
+
+------------------------------
+
+819. +[Store getLocalizedPrice:withLocale:]  (Address: 0x43150)
+伪c代码:
+id __cdecl +[Store getLocalizedPrice:withLocale:](id a1, SEL a2, id a3, id a4)
+{
+  id v4; // r5
+  bool v5; // zf
+  NSString *v6; // r4
+  NSNumberFormatter *v8; // r0
+  NSNumberFormatter *v9; // r6
+
+  v5 = a3 == 0;
+  v6 = 0;
+  if ( a3 )
+  {
+    v4 = a4;
+    v5 = a4 == 0;
+  }
+  if ( !v5 )
+  {
+    v8 = MEMORY[0x621438](&OBJC_CLASS___NSNumberFormatter, "alloc");
+    v9 = MEMORY[0x62143C](v8, "init");
+    MEMORY[0x621440](v9, "setFormatterBehavior:", 1040);
+    MEMORY[0x621444](v9, "setNumberStyle:", 2);
+    MEMORY[0x621448](v9, "setLocale:", v4);
+    v6 = MEMORY[0x62144C](v9, "stringFromNumber:", a3);
+    MEMORY[0x621450](v9, "release");
+  }
+  return v6;
+}
+
+------------------------------
+
+820. +[Store storeSupported]  (Address: 0x4321c)
+伪c代码:
+char __cdecl +[Store storeSupported](id a1, SEL a2)
+{
+  NSBundle *v2; // r0
+  NSString *v3; // r4
+  NSFileManager *v4; // r0
+
+  v2 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v3 = MEMORY[0x6212EC](v2, "pathForResource:ofType:", CFSTR("store"), CFSTR("plist"));
+  v4 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  return MEMORY[0x621310](v4, "fileExistsAtPath:", v3);
+}
+
+------------------------------
+
+821. -[Store setProduct:]  (Address: 0x432a0)
+伪c代码:
+void __cdecl -[Store setProduct:](Store *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 172, a3, 0, 0);
+}
+
+------------------------------
+
+822. -[Store Store_GetProductDetails:]  (Address: 0x432d4)
+伪c代码:
+id __cdecl -[Store Store_GetProductDetails:](Store *self, SEL a2, int a3)
+{
+  id v5; // r6
+  NSDictionary *items; // r0
+  int v7; // r0
+  bool v8; // cc
+  NSEnumerator *v9; // r8
+  id v10; // r0
+  id v11; // r0
+
+  v5 = 0;
+  items = self->items;
+  if ( items )
+  {
+    v5 = 0;
+    v7 = MEMORY[0x621458](items, "count");
+    v8 = v7 < 1;
+    if ( v7 >= 1 )
+      v8 = v7 - 1 < a3;
+    if ( !v8 )
+    {
+      v9 = MEMORY[0x621454](self->items, "keyEnumerator");
+      do
+      {
+        v5 = 0;
+        v11 = MEMORY[0x62145C](v9, "nextObject");
+        if ( !v11 )
+          break;
+        v5 = MEMORY[0x621280](self->items, "objectForKey:", v11);
+        v10 = objc_msgSend(v5, "valueForKey:", CFSTR("data-position"));
+      }
+      while ( objc_msgSend(v10, "intValue") != (id)a3 );
+    }
+  }
+  return v5;
+}
+
+------------------------------
+
+823. -[Store dealloc]  (Address: 0x433dc)
+伪c代码:
+void __cdecl -[Store dealloc](Store *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621460](self->items, "release");
+  MEMORY[0x621264](self->productName, "release");
+  MEMORY[0x621264](self->productDescription, "release");
+  MEMORY[0x621264](self->productPrice, "release");
+  MEMORY[0x621464](self->product, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___Store;
+  -[Store dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+824. -[Store productsRequest:didReceiveResponse:]  (Address: 0x434c0)
+伪c代码:
+void __cdecl -[Store productsRequest:didReceiveResponse:](Store *self, SEL a2, id a3, id a4)
+{
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  id v14; // r0
+
+  if ( !a4 )
+    NSLog(&cfstr_ResponseIsNil.isa, a2);
+  v7 = objc_msgSend(a4, "products");
+  if ( !objc_msgSend(v7, "count") )
+    NSLog(&cfstr_NoProductsPass.isa);
+  v8 = objc_msgSend(a4, "invalidProductIdentifiers");
+  if ( !objc_msgSend(v8, "count") )
+    NSLog(&cfstr_NoInvalidIds.isa);
+  v9 = objc_msgSend(a4, "products");
+  if ( objc_msgSend(v9, "count") )
+  {
+    v10 = objc_msgSend(a4, "products");
+    v11 = objc_msgSend(v10, "objectAtIndex:", 0);
+    -[Store setProduct:](self, "setProduct:", v11);
+  }
+  else
+  {
+    v12 = objc_msgSend(a4, "invalidProductIdentifiers");
+    if ( objc_msgSend(v12, "count") )
+    {
+      v13 = objc_msgSend(a4, "invalidProductIdentifiers");
+      v14 = objc_msgSend(v13, "objectAtIndex:", 0);
+      NSLog(&cfstr_InvalidId.isa, v14);
+    }
+    self->storeFailed = 1;
+  }
+  objc_msgSend(a3, "autorelease");
+}
+
+------------------------------
+
+825. -[Store transactionHistory:]  (Address: 0x43668)
+伪c代码:
+id __cdecl -[Store transactionHistory:](Store *self, SEL a2, id a3)
+{
+  NSUserDefaults *v4; // r0
+  id v5; // r0
+  void *v6; // r1
+
+  v4 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+  v5 = MEMORY[0x621290](v4, "objectForKey:", CFSTR("store.transactions"));
+  v6 = 0;
+  if ( v5 )
+    return objc_msgSend(v5, "objectForKey:", a3);
+  return v6;
+}
+
+------------------------------
+
+826. -[Store recordTransaction:forItem:]  (Address: 0x436d8)
+伪c代码:
+void __cdecl -[Store recordTransaction:forItem:](Store *self, SEL a2, id a3, id a4)
+{
+  id v6; // r0
+  NSUserDefaults *v7; // r6
+  id v8; // r0
+  NSMutableDictionary *v9; // r0
+  NSMutableDictionary *v10; // r0
+  NSMutableDictionary *v11; // r8
+  NSMutableDictionary *v12; // r6
+  NSDictionary *v13; // r8
+  id v14; // r11
+  id v15; // r0
+  NSDictionary *v16; // r4
+
+  if ( a4 )
+  {
+    v6 = -[Store settingForItem:name:](self, "settingForItem:name:", a4, CFSTR("record-transactions"));
+    if ( (unsigned __int8)objc_msgSend(CFSTR("1"), "isEqualToString:", v6) )
+    {
+      v7 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+      v8 = MEMORY[0x621290](v7, "objectForKey:", CFSTR("store.transactions"));
+      v9 = MEMORY[0x621468](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithDictionary:", v8);
+      if ( !v9 )
+      {
+        v10 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+        v11 = MEMORY[0x621470](v10, "initWithCapacity:", 4);
+        MEMORY[0x621474](v7, "setObject:forKey:", v11, CFSTR("store.transactions"));
+        v9 = v11;
+      }
+      v12 = v9;
+      v13 = MEMORY[0x62146C](&OBJC_CLASS___NSDictionary, "alloc");
+      v14 = objc_msgSend(a3, "transactionReceipt");
+      v15 = objc_msgSend(a3, "transactionDate");
+      v16 = MEMORY[0x621478](v13, "initWithObjectsAndKeys:", v14, CFSTR("receipt"), v15, CFSTR("date"), 0);
+      MEMORY[0x6213CC](v12, "setObject:forKey:", v16, a4);
+      MEMORY[0x621460](v16, "release");
+    }
+  }
+}
+
+------------------------------
+
+827. -[Store provideContent:]  (Address: 0x438d0)
+伪c代码:
+void __cdecl -[Store provideContent:](Store *self, SEL a2, id a3)
+{
+  id v5; // r0
+  id v6; // r0
+  int v7; // r1
+
+  v5 = -[Store settingForItem:name:](self, "settingForItem:name:", a3, CFSTR("data"));
+  if ( v5 )
+  {
+    v6 = objc_msgSend(v5, "description");
+    -[Store updatePurchaseDataForItem:data:](self, "updatePurchaseDataForItem:data:", a3, v6);
+  }
+  else
+  {
+    -[Store updatePurchaseDataForItem:data:](self, "updatePurchaseDataForItem:data:", a3, CFSTR("1"));
+  }
+  LODWORD(self->lastTransactionTimestamp) = MEMORY[0x62147C](&OBJC_CLASS___NSDate, "timeIntervalSinceReferenceDate");
+  HIDWORD(self->lastTransactionTimestamp) = v7;
+}
+
+------------------------------
+
+828. -[Store failedTransaction:]  (Address: 0x43978)
+伪c代码:
+void __cdecl -[Store failedTransaction:](Store *self, SEL a2, id a3)
+{
+  id v4; // r5
+  NSBundle *v5; // r0
+  NSString *v6; // r11
+  id v7; // r5
+  NSBundle *v8; // r0
+  NSString *v9; // r0
+  UIAlertView *v10; // r5
+  SKPaymentQueue *v11; // r0
+  int v12; // r1
+  UIAlertView *v13; // [sp+Ch] [bp-20h]
+
+  v4 = objc_msgSend(a3, "error");
+  if ( objc_msgSend(v4, "code") != (id)2 )
+  {
+    v13 = MEMORY[0x621480](&OBJC_CLASS___UIAlertView, "alloc");
+    v5 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+    v6 = MEMORY[0x621488](v5, "localizedStringForKey:value:table:", CFSTR("Error"), &stru_5483C0, 0);
+    v7 = objc_msgSend(v4, "localizedDescription");
+    v8 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+    v9 = MEMORY[0x621488](v8, "localizedStringForKey:value:table:", CFSTR("Ok"), &stru_5483C0, 0);
+    v10 = MEMORY[0x62148C](v13, "initWithTitle:message:delegate:cancelButtonTitle:otherButtonTitles:", v6, v7, 0, v9, 0);
+    MEMORY[0x621494](v10, "show");
+    MEMORY[0x621498](v10, "release");
+  }
+  v11 = MEMORY[0x621484](&OBJC_CLASS___SKPaymentQueue, "defaultQueue");
+  MEMORY[0x621490](v11, "finishTransaction:", a3);
+  LODWORD(self->lastTransactionTimestamp) = MEMORY[0x62147C](&OBJC_CLASS___NSDate, "timeIntervalSinceReferenceDate");
+  HIDWORD(self->lastTransactionTimestamp) = v12;
+  self->storeFailed = 1;
+}
+
+------------------------------
+
+829. -[Store restoreTransaction:]  (Address: 0x43b60)
+伪c代码:
+void __cdecl -[Store restoreTransaction:](Store *self, SEL a2, id a3)
+{
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r6
+  id v10; // r0
+  SKPaymentQueue *v11; // r0
+
+  v5 = objc_msgSend(a3, "originalTransaction");
+  v6 = objc_msgSend(v5, "payment");
+  v7 = objc_msgSend(v6, "productIdentifier");
+  v8 = -[Store productToItem:](self, "productToItem:", v7);
+  if ( v8 )
+  {
+    v9 = v8;
+    v10 = objc_msgSend(a3, "originalTransaction");
+    -[Store recordTransaction:forItem:](self, "recordTransaction:forItem:", v10, v9);
+    -[Store provideContent:](self, "provideContent:", v9);
+    v11 = MEMORY[0x621484](&OBJC_CLASS___SKPaymentQueue, "defaultQueue");
+    MEMORY[0x621490](v11, "finishTransaction:", a3);
+  }
+}
+
+------------------------------
+
+830. -[Store completeTransaction:]  (Address: 0x43c54)
+伪c代码:
+void __cdecl -[Store completeTransaction:](Store *self, SEL a2, id a3)
+{
+  id v5; // r0
+  id v6; // r0
+  id v7; // r6
+  SKPaymentQueue *v8; // r0
+
+  v5 = objc_msgSend(a3, "payment");
+  v6 = objc_msgSend(v5, "productIdentifier");
+  v7 = -[Store productToItem:](self, "productToItem:", v6);
+  -[Store recordTransaction:forItem:](self, "recordTransaction:forItem:", a3, v7);
+  -[Store provideContent:](self, "provideContent:", v7);
+  v8 = MEMORY[0x621484](&OBJC_CLASS___SKPaymentQueue, "defaultQueue");
+  MEMORY[0x621490](v8, "finishTransaction:", a3);
+}
+
+------------------------------
+
+831. -[Store paymentQueue:restoreCompletedTransactionsFailedWithError:]  (Address: 0x43d10)
+伪c代码:
+void __cdecl -[Store paymentQueue:restoreCompletedTransactionsFailedWithError:](Store *self, SEL a2, id a3, id a4)
+{
+  int v6; // r1
+  id v7; // r0
+
+  LODWORD(self->lastTransactionTimestamp) = MEMORY[0x62147C](&OBJC_CLASS___NSDate, "timeIntervalSinceReferenceDate", a3);
+  HIDWORD(self->lastTransactionTimestamp) = v6;
+  self->storeFailed = 1;
+  v7 = objc_msgSend(a4, "localizedDescription");
+  objc_msgSend(v7, "UTF8String");
+  SexyAppBridge_StoreProductRestoreFailed(0);
+}
+
+------------------------------
+
+832. -[Store paymentQueueRestoreCompletedTransactionsFinished:]  (Address: 0x43d98)
+伪c代码:
+void __cdecl -[Store paymentQueueRestoreCompletedTransactionsFinished:](Store *self, SEL a2, id a3)
+{
+  int v4; // r1
+
+  LODWORD(self->lastTransactionTimestamp) = MEMORY[0x62147C](&OBJC_CLASS___NSDate, "timeIntervalSinceReferenceDate", a3);
+  HIDWORD(self->lastTransactionTimestamp) = v4;
+  SexyAppBridge_StoreProductRestoreComplete();
+}
+
+------------------------------
+
+833. -[Store paymentQueue:updatedTransactions:]  (Address: 0x43de0)
+伪c代码:
+void __cdecl -[Store paymentQueue:updatedTransactions:](Store *self, SEL a2, id a3, id a4)
+{
+  id v4; // r5
+  id v6; // r0
+  id v7; // r8
+  int v8; // r6
+  unsigned int v9; // r10
+  void *v10; // r11
+  id v11; // r0
+  int v13; // [sp+8h] [bp-78h] BYREF
+  int v14; // [sp+Ch] [bp-74h]
+  int *v15; // [sp+10h] [bp-70h]
+  int v16; // [sp+14h] [bp-6Ch]
+  int v17; // [sp+18h] [bp-68h]
+  int v18; // [sp+1Ch] [bp-64h]
+  int v19; // [sp+20h] [bp-60h]
+  int v20; // [sp+24h] [bp-5Ch]
+  _BYTE v21[88]; // [sp+28h] [bp-58h] BYREF
+
+  v4 = 0;
+  v20 = 0;
+  v19 = 0;
+  v18 = 0;
+  v17 = 0;
+  v16 = 0;
+  v15 = 0;
+  v14 = 0;
+  v13 = 0;
+  v6 = objc_msgSend(a4, "countByEnumeratingWithState:objects:count:", &v13, v21, 16);
+  if ( v6 )
+  {
+    v7 = v6;
+    v8 = *v15;
+    do
+    {
+      v9 = 0;
+      do
+      {
+        if ( *v15 != v8 )
+          objc_enumerationMutation(a4);
+        v10 = *(void **)(v14 + 4 * v9++);
+        v11 = objc_msgSend(v10, "transactionState");
+        v4 = v11;
+        if ( v11 == (id)3 )
+        {
+          -[Store restoreTransaction:](self, "restoreTransaction:", v10);
+        }
+        else if ( v11 == (id)2 )
+        {
+          -[Store failedTransaction:](self, "failedTransaction:", v10);
+        }
+        else if ( v11 == (id)1 )
+        {
+          -[Store completeTransaction:](self, "completeTransaction:", v10);
+        }
+      }
+      while ( v9 < (unsigned int)v7 );
+      v7 = objc_msgSend(a4, "countByEnumeratingWithState:objects:count:", &v13, v21, 16);
+    }
+    while ( v7 );
+  }
+  SexyAppBridge_StoreProductTransactionUpdate(v4);
+}
+
+------------------------------
+
+834. -[Store purchase]  (Address: 0x43f40)
+伪c代码:
+void __cdecl -[Store purchase](Store *self, SEL a2)
+{
+  SKPayment *v3; // r4
+  SKPaymentQueue *v4; // r0
+
+  self->storeFailed = 0;
+  if ( MEMORY[0x6214A0](&OBJC_CLASS___SKPaymentQueue, "canMakePayments") )
+  {
+    if ( self->product )
+    {
+      v3 = MEMORY[0x62149C](&OBJC_CLASS___SKPayment, "paymentWithProduct:");
+      v4 = MEMORY[0x621484](&OBJC_CLASS___SKPaymentQueue, "defaultQueue");
+      MEMORY[0x6214A4](v4, "addPayment:", v3);
+    }
+  }
+  else
+  {
+    NSLog(&cfstr_StorePurchaseP.isa);
+    self->storeFailed = 1;
+  }
+}
+
+------------------------------
+
+835. -[Store requestProductDetails:]  (Address: 0x44018)
+伪c代码:
+void __cdecl -[Store requestProductDetails:](Store *self, SEL a2, id a3)
+{
+  id v5; // r4
+  NSSet *v6; // r0
+  NSSet *v7; // r4
+  SKProductsRequest *v8; // r0
+  SKProductsRequest *v9; // r6
+
+  -[Store clear](self, "clear");
+  if ( -[Store count](self, "count") >= 1 )
+  {
+    v5 = -[Store settingForItem:name:](self, "settingForItem:name:", a3, CFSTR("product-id"));
+    v6 = MEMORY[0x6214A8](&OBJC_CLASS___NSSet, "alloc");
+    v7 = MEMORY[0x6214B0](v6, "initWithObjects:", v5, 0);
+    v8 = MEMORY[0x6214AC](&OBJC_CLASS___SKProductsRequest, "alloc");
+    v9 = MEMORY[0x6214B4](v8, "initWithProductIdentifiers:", v7);
+    MEMORY[0x6214B8](v9, "setDelegate:", self);
+    MEMORY[0x6214BC](v9, "start");
+    MEMORY[0x6214C0](v7, "release");
+  }
+}
+
+------------------------------
+
+836. -[Store updatePurchaseDataForItem:data:]  (Address: 0x44128)
+伪c代码:
+void __cdecl -[Store updatePurchaseDataForItem:data:](Store *self, SEL a2, id a3, id a4)
+{
+  id v6; // r6
+  NSUserDefaults *v7; // r0
+  id v8; // r3
+
+  v6 = -[Store settingForItem:name:](self, "settingForItem:name:", a3, CFSTR("data-key"));
+  v7 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+  v8 = v6;
+  if ( !v6 )
+    v8 = a3;
+  MEMORY[0x621474](v7, "setObject:forKey:", a4, v8);
+}
+
+------------------------------
+
+837. -[Store purchaseDataForItem:]  (Address: 0x44198)
+伪c代码:
+id __cdecl -[Store purchaseDataForItem:](Store *self, SEL a2, id a3)
+{
+  id v4; // r5
+  NSUserDefaults *v5; // r0
+  id v6; // r2
+
+  v4 = -[Store settingForItem:name:](self, "settingForItem:name:", a3, CFSTR("data-key"));
+  v5 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+  v6 = v4;
+  if ( !v4 )
+    v6 = a3;
+  return MEMORY[0x621290](v5, "objectForKey:", v6);
+}
+
+------------------------------
+
+838. -[Store restorePurchases]  (Address: 0x44200)
+伪c代码:
+void __cdecl -[Store restorePurchases](Store *self, SEL a2)
+{
+  SKPaymentQueue *v2; // r0
+
+  self->storeFailed = 0;
+  v2 = MEMORY[0x621484](&OBJC_CLASS___SKPaymentQueue, "defaultQueue");
+  MEMORY[0x6214C4](v2, "restoreCompletedTransactions");
+}
+
+------------------------------
+
+839. -[Store settingForItem:name:]  (Address: 0x4424c)
+伪c代码:
+id __cdecl -[Store settingForItem:name:](Store *self, SEL a2, id a3, id a4)
+{
+  id v5; // r0
+
+  v5 = MEMORY[0x621280](self->items, "objectForKey:", a3);
+  return objc_msgSend(v5, "objectForKey:", a4);
+}
+
+------------------------------
+
+840. -[Store ids]  (Address: 0x44290)
+伪c代码:
+id __cdecl -[Store ids](Store *self, SEL a2)
+{
+  return MEMORY[0x6214C8](self->items, "allKeys");
+}
+
+------------------------------
+
+841. -[Store count]  (Address: 0x442bc)
+伪c代码:
+int __cdecl -[Store count](Store *self, SEL a2)
+{
+  NSDictionary *items; // r0
+  int v3; // r1
+
+  items = self->items;
+  v3 = 0;
+  if ( items )
+    return MEMORY[0x621458](items, "count");
+  return v3;
+}
+
+------------------------------
+
+842. -[Store startReachabilityCheck]  (Address: 0x442fc)
+伪c代码:
+void __cdecl -[Store startReachabilityCheck](Store *self, SEL a2)
+{
+  int v3; // r1
+
+  self->reachabilityPending = 1;
+  LODWORD(self->reachabilityCheckStarted) = MEMORY[0x62147C](&OBJC_CLASS___NSDate, "timeIntervalSinceReferenceDate");
+  HIDWORD(self->reachabilityCheckStarted) = v3;
+  MEMORY[0x6214CC](self, "performSelectorInBackground:withObject:", "updateNetworkStatus", 0);
+}
+
+------------------------------
+
+843. -[Store updateNetworkStatus]  (Address: 0x44378)
+伪c代码:
+void __cdecl -[Store updateNetworkStatus](Store *self, SEL a2)
+{
+  NSAutoreleasePool *v3; // r0
+  const char *v4; // r0
+  const __SCNetworkReachability *v5; // r0
+  const __SCNetworkReachability *v6; // r4
+  SCNetworkReachabilityFlags flags; // [sp+4h] [bp-9Ch] BYREF
+  id v8; // [sp+8h] [bp-98h]
+  Store *v9; // [sp+Ch] [bp-94h]
+
+  v3 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+  v8 = MEMORY[0x6213D8](v3, "init");
+  v9 = self;
+  self->reachabilityStatus = 0;
+  v4 = (const char *)objc_msgSend(CFSTR("www.apple.com"), "UTF8String");
+  v5 = SCNetworkReachabilityCreateWithName(0, v4);
+  v6 = v5;
+  if ( v5 )
+  {
+    if ( SCNetworkReachabilityGetFlags(v5, &flags) )
+    {
+      if ( (flags & 2) != 0 )
+      {
+        if ( (flags & 4) == 0 || (flags & 0x28) != 0 && (flags & 0x10) == 0 )
+          v9->reachabilityStatus = 1;
+        if ( !v9->reachabilityStatus && (flags & 0x40000) != 0 )
+          v9->reachabilityStatus = 2;
+      }
+      else
+      {
+        v9->reachabilityStatus = 0;
+      }
+    }
+    CFRelease(v6);
+  }
+  v9->reachabilityPending = 0;
+  objc_msgSend(v8, "release");
+}
+
+------------------------------
+
+844. -[Store productToItem:]  (Address: 0x4461c)
+伪c代码:
+id __cdecl -[Store productToItem:](Store *self, SEL a2, id a3)
+{
+  void *v3; // r6
+  id v6; // r0
+  id v7; // r10
+  int v8; // r8
+  int v9; // r11
+  id v10; // r0
+  NSDictionary *items; // [sp+4h] [bp-7Ch]
+  int v13; // [sp+8h] [bp-78h] BYREF
+  int v14; // [sp+Ch] [bp-74h]
+  int *v15; // [sp+10h] [bp-70h]
+  int v16; // [sp+14h] [bp-6Ch]
+  int v17; // [sp+18h] [bp-68h]
+  int v18; // [sp+1Ch] [bp-64h]
+  int v19; // [sp+20h] [bp-60h]
+  int v20; // [sp+24h] [bp-5Ch]
+  _BYTE v21[88]; // [sp+28h] [bp-58h] BYREF
+
+  v3 = 0;
+  v20 = 0;
+  v19 = 0;
+  v18 = 0;
+  v17 = 0;
+  v16 = 0;
+  v15 = 0;
+  v14 = 0;
+  v13 = 0;
+  items = self->items;
+  v6 = MEMORY[0x6214D0](items, "countByEnumeratingWithState:objects:count:", &v13, v21, 16);
+  if ( v6 )
+  {
+    v7 = v6;
+    v8 = *v15;
+LABEL_3:
+    v9 = 0;
+    while ( 1 )
+    {
+      if ( *v15 != v8 )
+        objc_enumerationMutation(self->items);
+      v3 = *(void **)(v14 + 4 * v9);
+      v10 = -[Store settingForItem:name:](self, "settingForItem:name:", v3, CFSTR("product-id"));
+      if ( (unsigned __int8)objc_msgSend(v10, "isEqualToString:", a3) )
+        break;
+      if ( ++v9 >= (unsigned int)v7 )
+      {
+        v3 = 0;
+        v7 = MEMORY[0x6214D0](items, "countByEnumeratingWithState:objects:count:", &v13, v21, 16);
+        if ( v7 )
+          goto LABEL_3;
+        return v3;
+      }
+    }
+  }
+  return v3;
+}
+
+------------------------------
+
+845. -[Store init]  (Address: 0x44764)
+伪c代码:
+Store *__cdecl -[Store init](Store *self, SEL a2)
+{
+  Store *v2; // r4
+  NSBundle *v3; // r0
+  NSString *v4; // r5
+  NSFileManager *v5; // r0
+  NSDictionary *v6; // r0
+  SKPaymentQueue *v7; // r0
+  objc_super v9; // [sp+0h] [bp-18h] BYREF
+
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___Store;
+  v2 = -[Store init](&v9, "init");
+  if ( v2 )
+  {
+    v3 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+    v4 = MEMORY[0x6212EC](v3, "pathForResource:ofType:", CFSTR("store"), CFSTR("plist"));
+    LODWORD(v2->lastTransactionTimestamp) = 0;
+    HIDWORD(v2->lastTransactionTimestamp) = 0;
+    v5 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+    if ( MEMORY[0x621310](v5, "fileExistsAtPath:", v4) )
+    {
+      v6 = MEMORY[0x62146C](&OBJC_CLASS___NSDictionary, "alloc");
+      v2->items = MEMORY[0x6214D4](v6, "initWithContentsOfFile:", v4);
+      v7 = MEMORY[0x621484](&OBJC_CLASS___SKPaymentQueue, "defaultQueue");
+      MEMORY[0x6214D8](v7, "addTransactionObserver:", v2);
+    }
+    v2->storeFailed = 0;
+    v2->reachabilityPending = 1;
+    v2->reachabilityStatus = 0;
+  }
+  return v2;
+}
+
+------------------------------
+
+846. -[Store reachabilityStatus]  (Address: 0x448f8)
+伪c代码:
+int __cdecl -[Store reachabilityStatus](Store *self, SEL a2)
+{
+  double v3; // r0
+  int result; // r0
+  double v5; // d16
+
+  LODWORD(v3) = MEMORY[0x62147C](&OBJC_CLASS___NSDate, "timeIntervalSinceReferenceDate");
+  if ( !self->reachabilityPending )
+    return self->reachabilityStatus;
+  v5 = v3;
+  result = -1;
+  if ( v5 - self->reachabilityCheckStarted > 35.0 )
+  {
+    result = 0;
+    self->reachabilityPending = 0;
+    self->reachabilityStatus = 0;
+  }
+  return result;
+}
+
+------------------------------
+

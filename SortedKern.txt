@@ -1,0 +1,25 @@
+
+7853. __ZN10SortedKern7CompareEPKvS1_  (Address: 0x32263c)
+伪c代码:
+bool __fastcall SortedKern::Compare(SortedKern *this, _DWORD *a2, const void *a3)
+{
+  int v3; // r12
+  int v4; // r1
+  int v5; // r0
+
+  v3 = -1;
+  if ( *(_DWORD *)this >= *a2 )
+  {
+    v3 = 1;
+    if ( *(_DWORD *)this <= *a2 )
+    {
+      v4 = a2[1];
+      v3 = -1;
+      v5 = *((_DWORD *)this + 1);
+      if ( v5 >= v4 )
+        return v5 > v4;
+    }
+  }
+  return v3;
+}
+

@@ -1,0 +1,615 @@
+5987. -[GADJavaScriptController init]  (Address: 0x25f318)
+伪c代码:
+GADJavaScriptController *__cdecl -[GADJavaScriptController init](GADJavaScriptController *self, SEL a2)
+{
+  GADJavaScriptController *v2; // r4
+  GADWebViewDelegate *v3; // r0
+  NSMutableArray *v4; // r0
+  NSMutableDictionary *v5; // r0
+  NSMutableArray *v6; // r0
+  objc_super v8; // [sp+0h] [bp-18h] BYREF
+
+  v8.receiver = self;
+  v8.super_class = (Class)&OBJC_CLASS___GADJavaScriptController;
+  v2 = -[GADJavaScriptController init](&v8, "init");
+  if ( v2 )
+  {
+    v3 = MEMORY[0x62213C](&OBJC_CLASS___GADWebViewDelegate, "alloc");
+    v2->buildAdWebViewDelegate_ = -[GADWebViewDelegate init](v3, "init");
+    v4 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+    v2->pendingDelegates_ = MEMORY[0x6212CC](v4, "initWithCapacity:", 5);
+    v5 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v2->delegates_ = MEMORY[0x621470](v5, "initWithCapacity:", 5);
+    v6 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+    v2->pendingJavaScriptCommands_ = MEMORY[0x6212CC](v6, "initWithCapacity:", 5);
+    v2->requestId_ = 1;
+    v2->shouldCheckOid_ = 0;
+    -[GADJavaScriptController registerForJavaScriptNotifications](v2, "registerForJavaScriptNotifications");
+  }
+  return v2;
+}
+
+------------------------------
+
+5988. -[GADJavaScriptController dealloc]  (Address: 0x25f438)
+伪c代码:
+void __cdecl -[GADJavaScriptController dealloc](GADJavaScriptController *self, SEL a2)
+{
+  id v3; // r0
+  objc_super v4; // [sp+0h] [bp-18h] BYREF
+
+  -[GADJavaScriptController unregisterFromJavaScriptNotifications](self, "unregisterFromJavaScriptNotifications");
+  -[GADJavaScriptController clearCachedFile](self, "clearCachedFile");
+  MEMORY[0x6216BC](self->buildAdWebView_, "setDelegate:", 0);
+  MEMORY[0x6216C8](self->buildAdWebView_, "release");
+  self->buildAdWebView_ = 0;
+  MEMORY[0x622140](self->buildAdWebViewDelegate_, "release");
+  self->buildAdWebViewDelegate_ = 0;
+  -[GADJavaScriptController removeAllDelegates](self, "removeAllDelegates");
+  MEMORY[0x6212D4](self->pendingDelegates_, "release");
+  self->pendingDelegates_ = 0;
+  MEMORY[0x621358](self->delegates_, "release");
+  self->delegates_ = 0;
+  MEMORY[0x6212D4](self->pendingJavaScriptCommands_, "release");
+  self->pendingJavaScriptCommands_ = 0;
+  v3 = MEMORY[0x621CC8](&OBJC_CLASS___GADNotificationCenter, "defaultCenter");
+  objc_msgSend(v3, "removeObserver:", self);
+  v4.receiver = self;
+  v4.super_class = (Class)&OBJC_CLASS___GADJavaScriptController;
+  -[GADJavaScriptController dealloc](&v4, "dealloc");
+}
+
+------------------------------
+
+5989. +[GADJavaScriptController sharedInstance]  (Address: 0x25f57c)
+伪c代码:
+id __cdecl +[GADJavaScriptController sharedInstance](id a1, SEL a2)
+{
+  id result; // r0
+  GADJavaScriptController *v3; // r0
+
+  result = (id)sharedInstance_0;
+  if ( !sharedInstance_0 )
+  {
+    v3 = MEMORY[0x622144](&OBJC_CLASS___GADJavaScriptController, "alloc");
+    result = -[GADJavaScriptController init](v3, "init");
+    sharedInstance_0 = (int)result;
+  }
+  return result;
+}
+
+------------------------------
+
+5990. -[GADJavaScriptController executeJavaScriptFileFromURL:withDelegate:]  (Address: 0x25f5c4)
+伪c代码:
+void __cdecl -[GADJavaScriptController executeJavaScriptFileFromURL:withDelegate:](
+        GADJavaScriptController *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  id v6; // r0
+  NSURL *v7; // r5
+  GADCachedFile *v8; // r0
+  GADStatisticsCore *v9; // r0
+  GADStatisticsCore *v10; // r5
+  id v11; // r6
+  NSDate *v12; // r0
+  char *v13; // r6
+  NSString *v14; // r0
+  unsigned __int8 v15; // r0
+  bool v16; // zf
+  NSDate *v17; // r0
+
+  -[GADJavaScriptController addPendingDelegate:](self, "addPendingDelegate:", a4);
+  v6 = -[GADJavaScriptController cachedJavaScriptFileURL](self, "cachedJavaScriptFileURL");
+  if ( !(unsigned __int8)objc_msgSend(v6, "isEqualToString:", a3) )
+  {
+    -[GADJavaScriptController clearCachedFile](self, "clearCachedFile");
+    v7 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", a3);
+    v8 = MEMORY[0x621B94](&OBJC_CLASS___GADCachedFile, "alloc");
+    self->buildAdJS_ = -[GADCachedFile initWithDelegate:URL:](v8, "initWithDelegate:URL:", self, v7);
+  }
+  v9 = MEMORY[0x621D7C](&OBJC_CLASS___GADStatisticsCore, "alloc");
+  v10 = -[GADStatisticsCore initWithIdentifier:](v9, "initWithIdentifier:", CFSTR("GADObjectPrivate"));
+  v11 = -[GADStatisticsCore dateForKey:](v10, "dateForKey:", CFSTR("expireDate"));
+  v12 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+  v13 = (char *)objc_msgSend(v11, "compare:", v12);
+  v14 = -[GADCachedFile contentAsString](self->buildAdJS_, "contentAsString");
+  v15 = (unsigned __int8)MEMORY[0x6218E8](v14, "length");
+  v16 = v13 + 1 == 0;
+  if ( v13 != (char *)-1 )
+    v16 = v15 == 0;
+  if ( v16 )
+  {
+    v17 = MEMORY[0x621320](&OBJC_CLASS___NSDate, "dateWithTimeIntervalSinceNow:", 0, 1085022208);
+    -[GADStatisticsCore setDate:forKey:](v10, "setDate:forKey:", v17, CFSTR("expireDate"));
+    -[GADStatisticsCore synchronize](v10, "synchronize");
+    -[GADCachedFile validate](self->buildAdJS_, "validate");
+  }
+  else
+  {
+    -[GADJavaScriptController cachedFileDownloadDidEnd:](self, "cachedFileDownloadDidEnd:", self->buildAdJS_);
+  }
+  MEMORY[0x621D84](v10, "release");
+}
+
+------------------------------
+
+5991. -[GADJavaScriptController cachedJavaScriptFileURL]  (Address: 0x25f7e0)
+伪c代码:
+id __cdecl -[GADJavaScriptController cachedJavaScriptFileURL](GADJavaScriptController *self, SEL a2)
+{
+  id result; // r0
+  GADCachedFile *buildAdJS; // r2
+  NSURL *v5; // r0
+
+  result = &stru_5483C0;
+  buildAdJS = self->buildAdJS_;
+  if ( buildAdJS )
+  {
+    v5 = -[GADCachedFile sourceURL](buildAdJS, "sourceURL");
+    return MEMORY[0x621A14](v5, "absoluteString");
+  }
+  return result;
+}
+
+------------------------------
+
+5992. -[GADJavaScriptController clearCachedFile]  (Address: 0x25f828)
+伪c代码:
+void __cdecl -[GADJavaScriptController clearCachedFile](GADJavaScriptController *self, SEL a2)
+{
+  -[GADCachedFile setDelegate:](self->buildAdJS_, "setDelegate:", 0);
+  -[GADCachedFile cancel](self->buildAdJS_, "cancel");
+  MEMORY[0x621B98](self->buildAdJS_, "release");
+  self->buildAdJS_ = 0;
+}
+
+------------------------------
+
+5993. +[GADJavaScriptController clear]  (Address: 0x25f880)
+伪c代码:
+void __cdecl +[GADJavaScriptController clear](id a1, SEL a2)
+{
+  objc_msgSend((id)sharedInstance_0, "release");
+  sharedInstance_0 = 0;
+}
+
+------------------------------
+
+5994. -[GADJavaScriptController addPendingDelegate:]  (Address: 0x25f8a8)
+伪c代码:
+void __cdecl -[GADJavaScriptController addPendingDelegate:](GADJavaScriptController *self, SEL a2, id a3)
+{
+  MEMORY[0x622148](self->pendingDelegates_, "insertObject:atIndex:", a3, 0);
+}
+
+------------------------------
+
+5995. -[GADJavaScriptController addDelegate:]  (Address: 0x25f8d0)
+伪c代码:
+void __cdecl -[GADJavaScriptController addDelegate:](GADJavaScriptController *self, SEL a2, id a3)
+{
+  NSString *v4; // [sp+0h] [bp-98h]
+
+  if ( a3 )
+  {
+    objc_sync_enter(self);
+    v4 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%u"), self->requestId_);
+    objc_msgSend(a3, "setRequestId:", v4);
+    MEMORY[0x6213CC](self->delegates_, "setObject:forKey:", a3, v4);
+    ++self->requestId_;
+    objc_sync_exit(self);
+  }
+}
+
+------------------------------
+
+5996. -[GADJavaScriptController removeDelegateWithRequestId:]  (Address: 0x25fa08)
+伪c代码:
+void __cdecl -[GADJavaScriptController removeDelegateWithRequestId:](GADJavaScriptController *self, SEL a2, id a3)
+{
+  NSMutableDictionary *obj; // [sp+0h] [bp-90h]
+
+  obj = self->delegates_;
+  objc_sync_enter(obj);
+  MEMORY[0x621804](self->delegates_, "removeObjectForKey:", a3);
+  objc_sync_exit(obj);
+}
+
+------------------------------
+
+5997. -[GADJavaScriptController removeAllDelegates]  (Address: 0x25facc)
+伪c代码:
+void __cdecl -[GADJavaScriptController removeAllDelegates](GADJavaScriptController *self, SEL a2)
+{
+  -[GADJavaScriptController unregisterFromJavaScriptNotifications](self, "unregisterFromJavaScriptNotifications");
+  if ( MEMORY[0x6214F0](self->pendingDelegates_, "count") )
+    MEMORY[0x6214E0](self->pendingDelegates_, "removeAllObjects");
+  if ( MEMORY[0x621800](self->delegates_, "count") )
+    MEMORY[0x6219A4](self->delegates_, "removeAllObjects");
+}
+
+------------------------------
+
+5998. -[GADJavaScriptController registerForJavaScriptNotifications]  (Address: 0x25fb4c)
+伪c代码:
+void __cdecl -[GADJavaScriptController registerForJavaScriptNotifications](GADJavaScriptController *self, SEL a2)
+{
+  id v3; // r5
+
+  v3 = MEMORY[0x621CC8](&OBJC_CLASS___GADNotificationCenter, "defaultCenter");
+  objc_msgSend(v3, "addObserver:selector:name:object:", self, "loadAdURL:", CFSTR("loadAdURL"), self->buildAdWebView_);
+  objc_msgSend(
+    v3,
+    "addObserver:selector:name:object:",
+    self,
+    "invalidRequest:",
+    CFSTR("invalidRequest"),
+    self->buildAdWebView_);
+  objc_msgSend(
+    v3,
+    "addObserver:selector:name:object:",
+    self,
+    "loadSdkConstants:",
+    CFSTR("loadSdkConstants"),
+    self->buildAdWebView_);
+}
+
+------------------------------
+
+5999. -[GADJavaScriptController unregisterFromJavaScriptNotifications]  (Address: 0x25fc14)
+伪c代码:
+void __cdecl -[GADJavaScriptController unregisterFromJavaScriptNotifications](GADJavaScriptController *self, SEL a2)
+{
+  id v3; // r5
+
+  v3 = MEMORY[0x621CC8](&OBJC_CLASS___GADNotificationCenter, "defaultCenter");
+  objc_msgSend(v3, "removeObserver:name:object:", self, CFSTR("loadAdURL"), self->buildAdWebView_);
+  objc_msgSend(v3, "removeObserver:name:object:", self, CFSTR("invalidRequest"), self->buildAdWebView_);
+  objc_msgSend(v3, "removeObserver:name:object:", self, CFSTR("loadSdkConstants"), self->buildAdWebView_);
+}
+
+------------------------------
+
+6000. -[GADJavaScriptController registerForWebViewNotifications]  (Address: 0x25fcb0)
+伪c代码:
+void __cdecl -[GADJavaScriptController registerForWebViewNotifications](GADJavaScriptController *self, SEL a2)
+{
+  id v3; // r5
+
+  v3 = MEMORY[0x621CC8](&OBJC_CLASS___GADNotificationCenter, "defaultCenter");
+  objc_msgSend(
+    v3,
+    "addObserver:selector:name:object:",
+    self,
+    "webViewDidFinishLoad",
+    GADWebViewDelegateWebViewDidFinishLoad[0],
+    self->buildAdWebView_);
+  objc_msgSend(
+    v3,
+    "addObserver:selector:name:object:",
+    self,
+    "webViewDidFailLoad",
+    GADWebViewDelegateWebViewDidFailLoad,
+    self->buildAdWebView_);
+}
+
+------------------------------
+
+6001. -[GADJavaScriptController unregisterFromWebViewNotifications]  (Address: 0x25fd54)
+伪c代码:
+void __cdecl -[GADJavaScriptController unregisterFromWebViewNotifications](GADJavaScriptController *self, SEL a2)
+{
+  id v3; // r5
+
+  v3 = MEMORY[0x621CC8](&OBJC_CLASS___GADNotificationCenter, "defaultCenter");
+  objc_msgSend(
+    v3,
+    "removeObserver:name:object:",
+    self,
+    GADWebViewDelegateWebViewDidFinishLoad[0],
+    self->buildAdWebView_);
+  objc_msgSend(v3, "removeObserver:name:object:", self, GADWebViewDelegateWebViewDidFailLoad, self->buildAdWebView_);
+}
+
+------------------------------
+
+6002. -[GADJavaScriptController webViewDidFinishLoad]  (Address: 0x25fddc)
+伪c代码:
+void __cdecl -[GADJavaScriptController webViewDidFinishLoad](GADJavaScriptController *self, SEL a2)
+{
+  char **v3; // r2
+  id v4; // r0
+
+  -[GADJavaScriptController unregisterFromWebViewNotifications](self, "unregisterFromWebViewNotifications");
+  if ( MEMORY[0x6214F0](self->pendingJavaScriptCommands_, "count") )
+  {
+    v3 = &selRef_removeLastObject;
+    do
+    {
+      v4 = MEMORY[0x62214C](self->pendingJavaScriptCommands_, "lastObject", v3);
+      MEMORY[0x62165C](self->buildAdWebView_, "stringByEvaluatingJavaScriptFromString:", v4);
+      MEMORY[0x622150](self->pendingJavaScriptCommands_, "removeLastObject");
+    }
+    while ( MEMORY[0x6214F0](self->pendingJavaScriptCommands_, "count") );
+  }
+}
+
+------------------------------
+
+6003. -[GADJavaScriptController webViewDidFailLoad]  (Address: 0x25fe84)
+伪c代码:
+void __cdecl -[GADJavaScriptController webViewDidFailLoad](GADJavaScriptController *self, SEL a2)
+{
+  id v3; // r0
+
+  v3 = MEMORY[0x622154](self->delegates_, "allValues");
+  objc_msgSend(v3, "makeObjectsPerformSelector:", "failedJavaScriptFile");
+  MEMORY[0x622158](self->pendingDelegates_, "makeObjectsPerformSelector:", "failedJavaScriptFile");
+  -[GADJavaScriptController unregisterFromWebViewNotifications](self, "unregisterFromWebViewNotifications");
+}
+
+------------------------------
+
+6004. -[GADJavaScriptController setupBuildAdWebView]  (Address: 0x25fef4)
+伪c代码:
+void __cdecl -[GADJavaScriptController setupBuildAdWebView](GADJavaScriptController *self, SEL a2)
+{
+  UIWebView *v3; // r0
+  id v4; // r5
+  NSString *v5; // r0
+  NSURL *v6; // r0
+
+  v3 = MEMORY[0x62168C](&OBJC_CLASS___UIWebView, "alloc");
+  self->buildAdWebView_ = MEMORY[0x621954](
+                            v3,
+                            "initWithFrame:",
+                            CGRectZero.origin.x,
+                            CGRectZero.origin.y,
+                            CGRectZero.size.width,
+                            CGRectZero.size.height);
+  MEMORY[0x62215C](self->buildAdWebView_, "setHidden:", 1);
+  MEMORY[0x6216BC](self->buildAdWebView_, "setDelegate:", self->buildAdWebViewDelegate_);
+  -[GADJavaScriptController registerForWebViewNotifications](self, "registerForWebViewNotifications");
+  v4 = MEMORY[0x621B0C](&OBJC_CLASS___NSMutableString, "string");
+  objc_msgSend(v4, "appendString:", CFSTR("<html><head><script>"));
+  v5 = -[GADCachedFile contentAsString](self->buildAdJS_, "contentAsString");
+  objc_msgSend(v4, "appendString:", v5);
+  objc_msgSend(v4, "appendString:", CFSTR("</script>"));
+  objc_msgSend(v4, "appendFormat:", CFSTR("</head><body></body></html>"));
+  v6 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", CFSTR("http://googleads.g.doubleclick.net"));
+  MEMORY[0x622160](self->buildAdWebView_, "loadHTMLString:baseURL:", v4, v6);
+}
+
+------------------------------
+
+6005. -[GADJavaScriptController runCommandOnWebView:]  (Address: 0x260078)
+伪c代码:
+void __cdecl -[GADJavaScriptController runCommandOnWebView:](GADJavaScriptController *self, SEL a2, id a3)
+{
+  if ( -[GADWebViewDelegate hasLoadedAtLeastOnce](self->buildAdWebViewDelegate_, "hasLoadedAtLeastOnce") )
+    MEMORY[0x62165C](self->buildAdWebView_, "stringByEvaluatingJavaScriptFromString:", a3);
+  else
+    MEMORY[0x622148](self->pendingJavaScriptCommands_, "insertObject:atIndex:", a3, 0);
+}
+
+------------------------------
+
+6006. -[GADJavaScriptController buildAdURLFromRequestParameters:]  (Address: 0x2600ec)
+伪c代码:
+void __cdecl -[GADJavaScriptController buildAdURLFromRequestParameters:](GADJavaScriptController *self, SEL a2, id a3)
+{
+  NSString *v5; // r0
+  id v6; // r0
+  NSString *v7; // r2
+
+  v5 = -[GADCachedFile contentAsString](self->buildAdJS_, "contentAsString");
+  if ( (unsigned __int8)MEMORY[0x6218E8](v5, "length") )
+  {
+    if ( !self->buildAdWebView_ )
+      -[GADJavaScriptController setupBuildAdWebView](self, "setupBuildAdWebView");
+    if ( a3 )
+    {
+      v6 = +[GADMacros jsonifyDictionary:](&OBJC_CLASS___GADMacros, "jsonifyDictionary:", a3);
+      v7 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@(%@);"), CFSTR("AFMA_buildAdURL"), v6);
+      -[GADJavaScriptController runCommandOnWebView:](self, "runCommandOnWebView:", v7);
+    }
+  }
+  else
+  {
+    -[GADJavaScriptController failedToDownloadJavaScriptWithError:](self, "failedToDownloadJavaScriptWithError:", 0);
+  }
+}
+
+------------------------------
+
+6007. -[GADJavaScriptController buildAdURLForPendingDelegates]  (Address: 0x2601c8)
+伪c代码:
+void __cdecl -[GADJavaScriptController buildAdURLForPendingDelegates](GADJavaScriptController *self, SEL a2)
+{
+  id v2; // r0
+  id v3; // [sp+18h] [bp-98h]
+  NSMutableArray *obj; // [sp+20h] [bp-90h]
+
+  obj = self->pendingDelegates_;
+  objc_sync_enter(obj);
+  while ( MEMORY[0x6214F0](self->pendingDelegates_, "count") )
+  {
+    v3 = MEMORY[0x62214C](self->pendingDelegates_, "lastObject");
+    -[GADJavaScriptController addDelegate:](self, "addDelegate:", v3);
+    v2 = objc_msgSend(v3, "requestParameters");
+    -[GADJavaScriptController buildAdURLFromRequestParameters:](self, "buildAdURLFromRequestParameters:", v2);
+    MEMORY[0x622150](self->pendingDelegates_, "removeLastObject");
+  }
+  objc_sync_exit(obj);
+}
+
+------------------------------
+
+6008. -[GADJavaScriptController invalidRequest:]  (Address: 0x260358)
+伪c代码:
+void __cdecl -[GADJavaScriptController invalidRequest:](GADJavaScriptController *self, SEL a2, id a3)
+{
+  id v5; // r0
+  NSString *v6; // r0
+  id v7; // r0
+  id v8; // r4
+  id v9; // r5
+
+  v5 = objc_msgSend(a3, "userInfo");
+  v6 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Invalid Request: %@"), v5);
+  +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v6);
+  v7 = objc_msgSend(a3, "userInfo");
+  v8 = objc_msgSend(v7, "objectForKey:", kGADParameterRequestId[0]);
+  v9 = MEMORY[0x621384](self->delegates_, "objectForKey:", v8);
+  if ( v9 )
+    -[GADJavaScriptController removeDelegateWithRequestId:](self, "removeDelegateWithRequestId:", v8);
+  objc_msgSend(v9, "invalidJavaScriptRequest");
+}
+
+------------------------------
+
+6009. -[GADJavaScriptController loadSdkConstants:]  (Address: 0x260438)
+伪c代码:
+void __cdecl -[GADJavaScriptController loadSdkConstants:](GADJavaScriptController *self, SEL a2, id a3)
+{
+  id v3; // r4
+  id v4; // r0
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  char **v8; // r1
+
+  v3 = objc_msgSend(a3, "userInfo");
+  v4 = objc_msgSend(v3, "objectForKey:", CFSTR("mraid_banner_path"));
+  +[GADMRAIDInterceptor setBannerImplementationPath:](
+    &OBJC_CLASS___GADMRAIDInterceptor,
+    "setBannerImplementationPath:",
+    v4);
+  v5 = objc_msgSend(v3, "objectForKey:", CFSTR("mraid_interstitial_path"));
+  +[GADMRAIDInterceptor setInterstitialImplementationPath:](
+    &OBJC_CLASS___GADMRAIDInterceptor,
+    "setInterstitialImplementationPath:",
+    v5);
+  v6 = objc_msgSend(v3, "objectForKey:", CFSTR("mraid_expanded_banner_path"));
+  +[GADMRAIDInterceptor setExpandedBannerImplementationPath:](
+    &OBJC_CLASS___GADMRAIDInterceptor,
+    "setExpandedBannerImplementationPath:",
+    v6);
+  v7 = objc_msgSend(v3, "objectForKey:", CFSTR("mraid_disable_redirect"));
+  if ( (unsigned __int8)objc_msgSend(v7, "isEqualToString:", CFSTR("1")) )
+    v8 = &selRef_disallow;
+  else
+    v8 = &selRef_allow;
+  objc_msgSend(&OBJC_CLASS___GADMRAIDInterceptor, *v8);
+}
+
+------------------------------
+
+6010. -[GADJavaScriptController loadAdURL:]  (Address: 0x26052c)
+伪c代码:
+void __cdecl -[GADJavaScriptController loadAdURL:](GADJavaScriptController *self, SEL a2, id a3)
+{
+  id v5; // r6
+  id v6; // r10
+  id v7; // r0
+  char v8; // r1
+  id v9; // r0
+
+  v5 = objc_msgSend(a3, "userInfo");
+  v6 = objc_msgSend(v5, "objectForKey:", kGADParameterRequestId[0]);
+  v7 = objc_msgSend(v5, "objectForKey:", CFSTR("check_oid"));
+  v8 = !v7 || (unsigned __int8)objc_msgSend(v7, "isEqualToString:", CFSTR("1"));
+  self->shouldCheckOid_ = v8;
+  v9 = MEMORY[0x621384](self->delegates_, "objectForKey:", v6);
+  if ( v9 )
+  {
+    objc_msgSend(v9, "loadAdURL:", a3);
+    -[GADJavaScriptController removeDelegateWithRequestId:](self, "removeDelegateWithRequestId:", v6);
+  }
+}
+
+------------------------------
+
+6011. -[GADJavaScriptController failedToDownloadJavaScriptWithError:]  (Address: 0x260608)
+伪c代码:
+void __cdecl -[GADJavaScriptController failedToDownloadJavaScriptWithError:](
+        GADJavaScriptController *self,
+        SEL a2,
+        id a3)
+{
+  NSString *v4; // r0
+
+  v4 = -[GADCachedFile contentAsString](self->buildAdJS_, "contentAsString", a3);
+  if ( (unsigned __int8)MEMORY[0x6218E8](v4, "length") )
+  {
+    -[GADJavaScriptController buildAdURLForPendingDelegates](self, "buildAdURLForPendingDelegates");
+  }
+  else
+  {
+    MEMORY[0x621800](self->delegates_, "count");
+    MEMORY[0x622158](self->pendingDelegates_, "makeObjectsPerformSelector:", "failedJavaScriptFile");
+  }
+}
+
+------------------------------
+
+6012. -[GADJavaScriptController cachedFile:shouldRedirectToURL:]  (Address: 0x2606a0)
+伪c代码:
+id __cdecl -[GADJavaScriptController cachedFile:shouldRedirectToURL:](
+        GADJavaScriptController *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  return 0;
+}
+
+------------------------------
+
+6013. -[GADJavaScriptController cachedFileDownloadDidEnd:]  (Address: 0x2606a4)
+伪c代码:
+void __cdecl -[GADJavaScriptController cachedFileDownloadDidEnd:](GADJavaScriptController *self, SEL a2, id a3)
+{
+  NSString *v4; // r0
+
+  -[GADJavaScriptController buildAdURLForPendingDelegates](self, "buildAdURLForPendingDelegates", a3);
+  v4 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@();"), CFSTR("AFMA_getSdkConstants"));
+  -[GADJavaScriptController runCommandOnWebView:](self, "runCommandOnWebView:", v4);
+}
+
+------------------------------
+
+6014. -[GADJavaScriptController cachedFile:downloadDidFail:]  (Address: 0x260704)
+伪c代码:
+void __cdecl -[GADJavaScriptController cachedFile:downloadDidFail:](
+        GADJavaScriptController *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  -[GADJavaScriptController failedToDownloadJavaScriptWithError:](self, "failedToDownloadJavaScriptWithError:", a4);
+}
+
+------------------------------
+
+6015. -[GADJavaScriptController shouldCheckOid]  (Address: 0x26071c)
+伪c代码:
+char __cdecl -[GADJavaScriptController shouldCheckOid](GADJavaScriptController *self, SEL a2)
+{
+  return self->shouldCheckOid_;
+}
+
+------------------------------
+
+6016. -[GADJavaScriptController setShouldCheckOid:]  (Address: 0x26072c)
+伪c代码:
+void __cdecl -[GADJavaScriptController setShouldCheckOid:](GADJavaScriptController *self, SEL a2, char a3)
+{
+  self->shouldCheckOid_ = a3;
+}
+
+------------------------------
+

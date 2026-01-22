@@ -1,0 +1,59 @@
+5792. +[GADMNSURLConnectionFactory sharedFactory]  (Address: 0x25a730)
+伪c代码:
+id __cdecl +[GADMNSURLConnectionFactory sharedFactory](id a1, SEL a2)
+{
+  id result; // r0
+  GADMNSURLConnectionFactory *v3; // r0
+
+  result = (id)sharedInstance;
+  if ( !sharedInstance )
+  {
+    v3 = MEMORY[0x621FB4](&OBJC_CLASS___GADMNSURLConnectionFactory, "alloc");
+    result = MEMORY[0x621FB8](v3, "init");
+    sharedInstance = (int)result;
+  }
+  return result;
+}
+
+------------------------------
+
+5793. +[GADMNSURLConnectionFactory setSharedFactory:]  (Address: 0x25a778)
+伪c代码:
+void __cdecl +[GADMNSURLConnectionFactory setSharedFactory:](id a1, SEL a2, id a3)
+{
+  objc_msgSend((id)sharedInstance, "autorelease");
+  sharedInstance = (int)objc_msgSend(a3, "retain");
+}
+
+------------------------------
+
+5794. -[GADMNSURLConnectionFactory connectionWithRequest:delegate:]  (Address: 0x25a7b0)
+伪c代码:
+id __cdecl -[GADMNSURLConnectionFactory connectionWithRequest:delegate:](
+        GADMNSURLConnectionFactory *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  return MEMORY[0x6215BC](&OBJC_CLASS___NSURLConnection, "connectionWithRequest:delegate:", a3, a4);
+}
+
+------------------------------
+
+5795. -[GADMNSURLConnectionFactory newConnectionWithRequest:delegate:startImmediately:]  (Address: 0x25a7d4)
+伪c代码:
+id __cdecl -[GADMNSURLConnectionFactory newConnectionWithRequest:delegate:startImmediately:](
+        GADMNSURLConnectionFactory *self,
+        SEL a2,
+        id a3,
+        id a4,
+        char a5)
+{
+  NSURLConnection *v7; // r0
+
+  v7 = MEMORY[0x62174C](&OBJC_CLASS___NSURLConnection, "alloc");
+  return MEMORY[0x621760](v7, "initWithRequest:delegate:startImmediately:", a3, a4, a5);
+}
+
+------------------------------
+

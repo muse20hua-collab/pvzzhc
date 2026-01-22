@@ -1,0 +1,117 @@
+
+10324. __ZN4Sexy15HyperlinkWidget4DrawEPNS_8GraphicsE  (Address: 0x409d44)
+伪c代码:
+void __fastcall Sexy::HyperlinkWidget::Draw(Sexy::HyperlinkWidget *this, Sexy::Graphics *a2)
+{
+  int v2; // r0
+  int v3; // r5
+  int v4; // r0
+  int v5; // r8
+  int v6; // r5
+  int v7; // kr04_4
+  const Sexy::Color *v8; // r1
+  int v9; // r6
+  int v10; // r11
+  int v11; // r0
+  _BYTE v14[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v15[4]; // [sp+28h] [bp-98h] BYREF
+  Sexy::SysFont *v16; // [sp+2Ch] [bp-94h]
+
+  v2 = *((_DWORD *)this + 41);
+  if ( !v2 )
+  {
+    std::allocator<char>::allocator(v15, a2);
+    std::string::string(v14, "Arial Unicode MS", v15);
+    v16 = (Sexy::SysFont *)operator new(0x28u);
+    Sexy::SysFont::SysFont(
+      v16,
+      *(Sexy::SexyAppBase **)(*((_DWORD *)this + 3) + 84),
+      (const std::string *)v14,
+      10,
+      0,
+      0,
+      0,
+      0);
+    *((_DWORD *)this + 41) = v16;
+    std::string::~string((std::string *)v14);
+    std::allocator<char>::~allocator(v15);
+    v2 = *((_DWORD *)this + 41);
+  }
+  v3 = *((_DWORD *)this + 12);
+  v4 = (*(int (__fastcall **)(int))(*(_DWORD *)v2 + 36))(v2);
+  v5 = *((_DWORD *)this + 13);
+  v6 = (v3 - v4) / 2;
+  v7 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 41) + 12))(*((_DWORD *)this + 41)) + v5;
+  if ( *((_BYTE *)this + 81) )
+    v8 = (Sexy::HyperlinkWidget *)((char *)this + 312);
+  else
+    v8 = (Sexy::HyperlinkWidget *)((char *)this + 296);
+  Sexy::Graphics::SetColor(a2, v8);
+  Sexy::Graphics::SetFont((int)a2, *((Sexy::Font **)this + 41));
+  Sexy::Graphics::DrawString((int)a2);
+  if ( *((int *)this + 82) >= 1 )
+  {
+    v9 = 0;
+    do
+    {
+      v10 = *((_DWORD *)this + 83);
+      v11 = (*(int (__fastcall **)(_DWORD, char *))(**((_DWORD **)this + 41) + 36))(
+              *((_DWORD *)this + 41),
+              (char *)this + 156);
+      Sexy::Graphics::FillRect((int)a2, v6, v7 / 2 - 1 + v9++ + v10, v11, 1);
+    }
+    while ( *((_DWORD *)this + 82) > v9 );
+  }
+}
+
+
+10325. __ZN4Sexy15HyperlinkWidget10MouseEnterEv  (Address: 0x40a044)
+伪c代码:
+int __fastcall Sexy::HyperlinkWidget::MouseEnter(Sexy::HyperlinkWidget *this)
+{
+  Sexy::ButtonWidget::MouseEnter(this);
+  return (*(int (__fastcall **)(Sexy::HyperlinkWidget *))(*(_DWORD *)this + 72))(this);
+}
+
+
+10326. __ZN4Sexy15HyperlinkWidget10MouseLeaveEv  (Address: 0x40a068)
+伪c代码:
+int __fastcall Sexy::HyperlinkWidget::MouseLeave(Sexy::HyperlinkWidget *this)
+{
+  Sexy::ButtonWidget::MouseLeave(this);
+  return (*(int (__fastcall **)(Sexy::HyperlinkWidget *))(*(_DWORD *)this + 72))(this);
+}
+
+
+10327. __ZN4Sexy15HyperlinkWidgetC1EiPNS_14ButtonListenerE  (Address: 0x40a08c)
+伪c代码:
+void __fastcall Sexy::HyperlinkWidget::HyperlinkWidget(Sexy::HyperlinkWidget *this, int a2, Sexy::ButtonListener *a3)
+{
+  Sexy::ButtonWidget::ButtonWidget(this, a2, a3);
+  *(_DWORD *)this = off_546CF8;
+  Sexy::Color::Color((Sexy::HyperlinkWidget *)((char *)this + 296), 255, 255, 255);
+  Sexy::Color::Color((Sexy::HyperlinkWidget *)((char *)this + 312), 255, 255, 255);
+  *((_BYTE *)this + 112) = 1;
+  *((_DWORD *)this + 82) = 1;
+  *((_DWORD *)this + 83) = 3;
+}
+
+
+10328. __ZN4Sexy15HyperlinkWidgetD0Ev  (Address: 0x40a1e8)
+伪c代码:
+void __fastcall Sexy::HyperlinkWidget::~HyperlinkWidget(Sexy::HyperlinkWidget *this)
+{
+  *(_DWORD *)this = off_546CF8;
+  Sexy::ButtonWidget::~ButtonWidget(this);
+  operator delete(this);
+}
+
+
+10329. __ZN4Sexy15HyperlinkWidgetD1Ev  (Address: 0x40a218)
+伪c代码:
+void __fastcall Sexy::HyperlinkWidget::~HyperlinkWidget(Sexy::HyperlinkWidget *this)
+{
+  *(_DWORD *)this = off_546CF8;
+  Sexy::ButtonWidget::~ButtonWidget(this);
+}
+

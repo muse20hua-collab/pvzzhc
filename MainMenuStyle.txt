@@ -1,0 +1,424 @@
+
+2163. __ZN4Sexy13MainMenuStyleC2Ev  (Address: 0xe7580)
+伪c代码:
+void __fastcall Sexy::MainMenuStyle::MainMenuStyle(Sexy::MainMenuStyle *this)
+{
+  int v1; // r1
+  int v2; // r1
+  _BYTE v4[8]; // [sp+10h] [bp-158h] BYREF
+  _BYTE v5[8]; // [sp+18h] [bp-150h] BYREF
+  _BYTE v6[8]; // [sp+20h] [bp-148h] BYREF
+  _BYTE v7[8]; // [sp+28h] [bp-140h] BYREF
+  _BYTE v8[8]; // [sp+30h] [bp-138h] BYREF
+  _BYTE v9[8]; // [sp+38h] [bp-130h] BYREF
+  _BYTE v10[8]; // [sp+40h] [bp-128h] BYREF
+  _BYTE v11[8]; // [sp+48h] [bp-120h] BYREF
+  _BYTE v12[8]; // [sp+50h] [bp-118h] BYREF
+  _BYTE v13[8]; // [sp+58h] [bp-110h] BYREF
+  _BYTE v14[8]; // [sp+60h] [bp-108h] BYREF
+  _BYTE v15[8]; // [sp+68h] [bp-100h] BYREF
+  _BYTE v16[8]; // [sp+70h] [bp-F8h] BYREF
+  _BYTE v17[8]; // [sp+78h] [bp-F0h] BYREF
+  _BYTE v18[8]; // [sp+80h] [bp-E8h] BYREF
+  _BYTE v19[8]; // [sp+88h] [bp-E0h] BYREF
+  _BYTE v20[8]; // [sp+90h] [bp-D8h] BYREF
+  _BYTE v21[8]; // [sp+98h] [bp-D0h] BYREF
+  _BYTE v22[8]; // [sp+A0h] [bp-C8h] BYREF
+  _BYTE v23[8]; // [sp+A8h] [bp-C0h] BYREF
+  _BYTE v24[8]; // [sp+B0h] [bp-B8h] BYREF
+  _BYTE v25[8]; // [sp+B8h] [bp-B0h] BYREF
+  _BYTE v26[8]; // [sp+C0h] [bp-A8h] BYREF
+  _BYTE v27[8]; // [sp+C8h] [bp-A0h] BYREF
+  _BYTE v28[8]; // [sp+D0h] [bp-98h] BYREF
+
+  if ( !`guard variable for'Sexy::MainMenuStyle::MainMenuStyle(void)::aButtonStyle
+    && __cxa_guard_acquire((__guard *)&`guard variable for'Sexy::MainMenuStyle::MainMenuStyle(void)::aButtonStyle) )
+  {
+    Sexy::MainMenuStyle::MainMenuStyle(void)::aButtonStyle = 0;
+    std::allocator<wchar_t>::allocator(v4);
+    std::wstring::basic_string(algn_528C84, &unk_4DC1C0, v4);
+    dword_528C88 = 0;
+    dword_528C8C = Sexy::IMAGE_REANIM_BUTTON_ADVENTURE;
+    dword_528C90 = Sexy::IMAGE_REANIM_BUTTON_ADVENTURE_LIT;
+    dword_528C94 = Sexy::IMAGE_REANIM_BUTTON_ADVENTURE_LIT;
+    dword_528C98 = Sexy::MainMenuStyle_AdventureButton_Position;
+    dword_528C9C = dword_592574;
+    dword_528CA0 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_ADVENTURE + 20);
+    dword_528CA4 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_ADVENTURE + 24);
+    std::allocator<wchar_t>::~allocator(v4);
+    dword_528CA8 = 1;
+    std::allocator<wchar_t>::allocator(v5);
+    std::wstring::basic_string(&unk_528CAC, &unk_4DC1C0, v5);
+    dword_528CB0 = 0;
+    dword_528CB4 = Sexy::IMAGE_SELECTORSCREEN_OPTIONS1;
+    dword_528CB8 = Sexy::IMAGE_SELECTORSCREEN_OPTIONS2;
+    dword_528CBC = Sexy::IMAGE_SELECTORSCREEN_OPTIONS2;
+    dword_528CC0 = Sexy::MainMenuStyle_OptionsButton_Position;
+    dword_528CC4 = dword_59257C;
+    dword_528CC8 = *(_DWORD *)(Sexy::IMAGE_SELECTORSCREEN_OPTIONS1 + 20);
+    dword_528CCC = *(_DWORD *)(Sexy::IMAGE_SELECTORSCREEN_OPTIONS1 + 24);
+    std::allocator<wchar_t>::~allocator(v5);
+    dword_528CD0 = 2;
+    std::allocator<wchar_t>::allocator(v6);
+    std::wstring::basic_string(&unk_528CD4, &unk_4DC1C0, v6);
+    dword_528CD8 = 0;
+    dword_528CDC = Sexy::IMAGE_CH_REANIM_BUTTON_CHINESE;
+    dword_528CE0 = Sexy::IMAGE_CH_REANIM_BUTTON_CHINESE_LIT;
+    dword_528CE4 = Sexy::IMAGE_CH_REANIM_BUTTON_CHINESE_LIT;
+    dword_528CE8 = Sexy::MainMenuStyle_CH_ChineseGameButton_Position;
+    dword_528CEC = dword_592594;
+    dword_528CF0 = *(_DWORD *)(Sexy::IMAGE_CH_REANIM_BUTTON_CHINESE + 20);
+    dword_528CF4 = *(_DWORD *)(Sexy::IMAGE_CH_REANIM_BUTTON_CHINESE + 24);
+    std::allocator<wchar_t>::~allocator(v6);
+    dword_528CF8 = 3;
+    std::allocator<wchar_t>::allocator(v7);
+    std::wstring::basic_string(&unk_528CFC, &unk_4DC1C0, v7);
+    dword_528D00 = 0;
+    dword_528D04 = Sexy::IMAGE_CH_REANIM_BUTTON_MOREWAYSTOPLAY;
+    dword_528D08 = Sexy::IMAGE_CH_REANIM_BUTTON_MOREWAYSTOPLAY_LIT;
+    dword_528D0C = Sexy::IMAGE_CH_REANIM_BUTTON_MOREWAYSTOPLAY_LIT;
+    dword_528D10 = Sexy::MainMenuStyle_CH_MoreWaysButton_Position;
+    dword_528D14 = dword_59258C;
+    dword_528D18 = *(_DWORD *)(Sexy::IMAGE_CH_REANIM_BUTTON_MOREWAYSTOPLAY + 20);
+    dword_528D1C = *(_DWORD *)(Sexy::IMAGE_CH_REANIM_BUTTON_MOREWAYSTOPLAY + 24);
+    std::allocator<wchar_t>::~allocator(v7);
+    dword_528D20 = 4;
+    std::allocator<wchar_t>::allocator(v8);
+    std::wstring::basic_string(&unk_528D24, &unk_4DC1C0, v8);
+    dword_528D28 = 0;
+    dword_528D2C = Sexy::IMAGE_REANIM_ACHIEVEMENTS_GNOME;
+    dword_528D30 = Sexy::IMAGE_REANIM_ACHIEVEMENTS_GNOME;
+    dword_528D34 = Sexy::IMAGE_REANIM_ACHIEVEMENTS_GNOME;
+    dword_528D38 = Sexy::MainMenuStyle_AchievementsButton_Position;
+    dword_528D3C = dword_59259C;
+    dword_528D40 = *(_DWORD *)(Sexy::IMAGE_REANIM_ACHIEVEMENTS_GNOME + 20);
+    dword_528D44 = *(_DWORD *)(Sexy::IMAGE_REANIM_ACHIEVEMENTS_GNOME + 24);
+    std::allocator<wchar_t>::~allocator(v8);
+    dword_528D48 = 5;
+    std::allocator<wchar_t>::allocator(v9);
+    std::wstring::basic_string(&unk_528D4C, &unk_4DC1C0, v9);
+    dword_528D50 = 0;
+    dword_528D54 = Sexy::IMAGE_REANIM_BUTTON_MINIGAMES;
+    dword_528D58 = Sexy::IMAGE_REANIM_BUTTON_MINIGAMES_LIT;
+    dword_528D5C = Sexy::IMAGE_REANIM_BUTTON_MINIGAMES_LIT;
+    dword_528D60 = Sexy::MainMenuStyle_MiniGameButton_Position;
+    dword_528D64 = dword_5925A4;
+    dword_528D68 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_MINIGAMES + 20);
+    dword_528D6C = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_MINIGAMES + 24);
+    std::allocator<wchar_t>::~allocator(v9);
+    dword_528D70 = 6;
+    std::allocator<wchar_t>::allocator(v10);
+    std::wstring::basic_string(&unk_528D74, &unk_4DC1C0, v10);
+    dword_528D78 = 0;
+    dword_528D7C = Sexy::IMAGE_REANIM_BUTTON_PUZZLE;
+    dword_528D80 = Sexy::IMAGE_REANIM_BUTTON_PUZZLE_LIT;
+    dword_528D84 = Sexy::IMAGE_REANIM_BUTTON_PUZZLE_LIT;
+    dword_528D88 = Sexy::MainMenuStyle_PuzzleButton_Position;
+    dword_528D8C = dword_5925AC;
+    dword_528D90 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_PUZZLE_LIT + 20);
+    dword_528D94 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_PUZZLE_LIT + 24);
+    std::allocator<wchar_t>::~allocator(v10);
+    dword_528D98 = 7;
+    std::allocator<wchar_t>::allocator(v11);
+    std::wstring::basic_string(&unk_528D9C, &unk_4DC1C0, v11);
+    dword_528DA0 = 0;
+    dword_528DA4 = Sexy::IMAGE_REANIM_BUTTON_SURVIVAL;
+    dword_528DA8 = Sexy::IMAGE_REANIM_BUTTON_SURVIVAL_LIT;
+    dword_528DAC = Sexy::IMAGE_REANIM_BUTTON_SURVIVAL_LIT;
+    dword_528DB0 = Sexy::MainMenuStyle_SurvivalButton_Position;
+    dword_528DB4 = dword_5925B4;
+    dword_528DB8 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_SURVIVAL + 20);
+    dword_528DBC = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_SURVIVAL + 24);
+    std::allocator<wchar_t>::~allocator(v11);
+    dword_528DC0 = 8;
+    std::allocator<wchar_t>::allocator(v12);
+    std::wstring::basic_string(&unk_528DC4, &unk_4DC1C0, v12);
+    dword_528DC8 = 0;
+    dword_528DCC = Sexy::IMAGE_REANIM_BUTTON_QUICKPLAY;
+    dword_528DD0 = Sexy::IMAGE_REANIM_BUTTON_QUICKPLAY_LIT;
+    dword_528DD4 = Sexy::IMAGE_REANIM_BUTTON_QUICKPLAY_LIT;
+    dword_528DD8 = Sexy::MainMenuStyle_QuickPlayButton_Position;
+    dword_528DDC = dword_5925BC;
+    dword_528DE0 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_QUICKPLAY + 20);
+    dword_528DE4 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_QUICKPLAY + 24);
+    std::allocator<wchar_t>::~allocator(v12);
+    dword_528DE8 = 9;
+    std::allocator<wchar_t>::allocator(v13);
+    std::wstring::basic_string(&unk_528DEC, &unk_4DC1C0, v13);
+    dword_528DF0 = 0;
+    dword_528DF4 = Sexy::IMAGE_REANIM_BUTTON_BACK;
+    dword_528DF8 = Sexy::IMAGE_REANIM_BUTTON_BACK_LIT;
+    dword_528DFC = Sexy::IMAGE_REANIM_BUTTON_BACK_LIT;
+    dword_528E00 = Sexy::MainMenuStyle_BackButton_Position;
+    dword_528E04 = dword_5925C4;
+    dword_528E08 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_BACK + 20);
+    dword_528E0C = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_BACK + 24);
+    std::allocator<wchar_t>::~allocator(v13);
+    dword_528E10 = 10;
+    std::allocator<wchar_t>::allocator(v14);
+    std::wstring::basic_string(&unk_528E14, &unk_4DC1C0, v14);
+    dword_528E18 = 0;
+    dword_528E1C = 0;
+    dword_528E20 = 0;
+    dword_528E24 = 0;
+    dword_528E28 = Sexy::MainMenuStyle_ChangeUserButton_Position;
+    dword_528E2C = dword_5925CC;
+    dword_528E30 = dword_5925D0;
+    dword_528E34 = dword_5925D4;
+    std::allocator<wchar_t>::~allocator(v14);
+    dword_528E38 = 11;
+    std::allocator<wchar_t>::allocator(v15);
+    std::wstring::basic_string(&unk_528E3C, &unk_4DC1C0, v15);
+    dword_528E40 = 0;
+    dword_528E44 = Sexy::IMAGE_REANIM_BUTTON_BACK;
+    dword_528E48 = Sexy::IMAGE_REANIM_BUTTON_BACK_LIT;
+    dword_528E4C = Sexy::IMAGE_REANIM_BUTTON_BACK_LIT;
+    dword_528E50 = Sexy::MainMenuStyle_MoreWaysBackButton_Position;
+    dword_528E54 = dword_5925DC;
+    dword_528E58 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_BACK + 20);
+    dword_528E5C = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_BACK + 24);
+    std::allocator<wchar_t>::~allocator(v15);
+    dword_528E60 = 12;
+    std::allocator<wchar_t>::allocator(v16);
+    std::wstring::basic_string(&unk_528E64, &unk_4DC1C0, v16);
+    dword_528E68 = 0;
+    dword_528E6C = Sexy::IMAGE_REANIM_BUTTON_BACK;
+    dword_528E70 = Sexy::IMAGE_REANIM_BUTTON_BACK_LIT;
+    dword_528E74 = Sexy::IMAGE_REANIM_BUTTON_BACK_LIT;
+    dword_528E78 = Sexy::MainMenuStyle_BackButton_Position;
+    dword_528E7C = dword_5925C4;
+    dword_528E80 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_BACK + 20);
+    dword_528E84 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_BACK + 24);
+    std::allocator<wchar_t>::~allocator(v16);
+    dword_528E88 = 13;
+    std::allocator<wchar_t>::allocator(v17);
+    std::wstring::basic_string(&unk_528E8C, &unk_4DC1C0, v17);
+    dword_528E90 = 0;
+    dword_528E94 = Sexy::IMAGE_REANIM_BUTTON_DAY;
+    dword_528E98 = Sexy::IMAGE_REANIM_BUTTON_DAY_LIT;
+    dword_528E9C = Sexy::IMAGE_REANIM_BUTTON_DAY_LIT;
+    dword_528EA0 = Sexy::MainMenuStyle_QuickPlayDayButton_Position;
+    dword_528EA4 = dword_5925E4;
+    dword_528EA8 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_DAY + 20);
+    dword_528EAC = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_DAY + 24);
+    std::allocator<wchar_t>::~allocator(v17);
+    dword_528EB0 = 14;
+    std::allocator<wchar_t>::allocator(v18);
+    std::wstring::basic_string(&unk_528EB4, &unk_4DC1C0, v18);
+    dword_528EB8 = 0;
+    dword_528EBC = Sexy::IMAGE_REANIM_BUTTON_NIGHT;
+    dword_528EC0 = Sexy::IMAGE_REANIM_BUTTON_NIGHT_LIT;
+    dword_528EC4 = Sexy::IMAGE_REANIM_BUTTON_NIGHT_LIT;
+    dword_528EC8 = Sexy::MainMenuStyle_QuickPlayNightButton_Position;
+    dword_528ECC = dword_5925EC;
+    dword_528ED0 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_NIGHT + 20);
+    dword_528ED4 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_NIGHT + 24);
+    std::allocator<wchar_t>::~allocator(v18);
+    dword_528ED8 = 15;
+    std::allocator<wchar_t>::allocator(v19);
+    std::wstring::basic_string(&unk_528EDC, &unk_4DC1C0, v19);
+    dword_528EE0 = 0;
+    dword_528EE4 = Sexy::IMAGE_REANIM_BUTTON_POOL;
+    dword_528EE8 = Sexy::IMAGE_REANIM_BUTTON_POOL_LIT;
+    dword_528EEC = Sexy::IMAGE_REANIM_BUTTON_POOL_LIT;
+    dword_528EF0 = Sexy::MainMenuStyle_QuickPlayPoolButton_Position;
+    dword_528EF4 = dword_5925F4;
+    dword_528EF8 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_POOL + 20);
+    dword_528EFC = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_POOL + 24);
+    std::allocator<wchar_t>::~allocator(v19);
+    dword_528F00 = 16;
+    std::allocator<wchar_t>::allocator(v20);
+    std::wstring::basic_string(&unk_528F04, &unk_4DC1C0, v20);
+    dword_528F08 = 0;
+    dword_528F0C = Sexy::IMAGE_REANIM_BUTTON_FOG;
+    dword_528F10 = Sexy::IMAGE_REANIM_BUTTON_FOG_LIT;
+    dword_528F14 = Sexy::IMAGE_REANIM_BUTTON_FOG_LIT;
+    dword_528F18 = Sexy::MainMenuStyle_QuickPlayFogButton_Position;
+    dword_528F1C = dword_5925FC;
+    dword_528F20 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_FOG + 20);
+    dword_528F24 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_FOG + 24);
+    std::allocator<wchar_t>::~allocator(v20);
+    dword_528F28 = 17;
+    std::allocator<wchar_t>::allocator(v21);
+    std::wstring::basic_string(&unk_528F2C, &unk_4DC1C0, v21);
+    dword_528F30 = 0;
+    dword_528F34 = Sexy::IMAGE_REANIM_BUTTON_ROOF;
+    dword_528F38 = Sexy::IMAGE_REANIM_BUTTON_ROOF_LIT;
+    dword_528F3C = Sexy::IMAGE_REANIM_BUTTON_ROOF_LIT;
+    dword_528F40 = Sexy::MainMenuStyle_QuickPlayRoofButton_Position;
+    dword_528F44 = dword_592604;
+    dword_528F48 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_ROOF + 20);
+    dword_528F4C = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_ROOF + 24);
+    std::allocator<wchar_t>::~allocator(v21);
+    dword_528F50 = 18;
+    std::allocator<wchar_t>::allocator(v22);
+    std::wstring::basic_string(&unk_528F54, &unk_4DC1C0, v22);
+    dword_528F58 = 0;
+    dword_528F5C = 0;
+    dword_528F60 = 0;
+    dword_528F64 = 0;
+    dword_528F68 = Sexy::MainMenuStyle_SelectorButton_Position;
+    dword_528F6C = dword_592614;
+    dword_528F70 = 0;
+    dword_528F74 = 0;
+    std::allocator<wchar_t>::~allocator(v22);
+    dword_528F78 = 19;
+    std::allocator<wchar_t>::allocator(v23);
+    std::wstring::basic_string(&unk_528F7C, &unk_4DC1C0, v23);
+    dword_528F80 = 0;
+    dword_528F84 = Sexy::IMAGE_BUTTON_IZOMBIE;
+    dword_528F88 = Sexy::IMAGE_BUTTON_IZOMBIE_LIT;
+    dword_528F8C = Sexy::IMAGE_BUTTON_IZOMBIE_LIT;
+    dword_528F90 = Sexy::MainMenuStyle_IZombieButton_Position;
+    dword_528F94 = dword_59263C;
+    dword_528F98 = *(_DWORD *)(Sexy::IMAGE_BUTTON_IZOMBIE_LIT + 20);
+    dword_528F9C = *(_DWORD *)(Sexy::IMAGE_BUTTON_IZOMBIE_LIT + 24);
+    std::allocator<wchar_t>::~allocator(v23);
+    dword_528FA0 = 20;
+    std::allocator<wchar_t>::allocator(v24);
+    std::wstring::basic_string(&unk_528FA4, &unk_4DC1C0, v24);
+    dword_528FA8 = 0;
+    dword_528FAC = Sexy::IMAGE_BUTTON_VASEBREAKER;
+    dword_528FB0 = Sexy::IMAGE_BUTTON_VASEBREAKER_LIT;
+    dword_528FB4 = Sexy::IMAGE_BUTTON_VASEBREAKER_LIT;
+    dword_528FB8 = Sexy::MainMenuStyle_VasebreakerButton_Position;
+    dword_528FBC = dword_592644;
+    dword_528FC0 = *(_DWORD *)(Sexy::IMAGE_BUTTON_VASEBREAKER + 20);
+    dword_528FC4 = *(_DWORD *)(Sexy::IMAGE_BUTTON_VASEBREAKER + 24);
+    std::allocator<wchar_t>::~allocator(v24);
+    dword_528FC8 = 21;
+    std::allocator<wchar_t>::allocator(v25);
+    std::wstring::basic_string(&unk_528FCC, &unk_4DC1C0, v25);
+    dword_528FD0 = 0;
+    dword_528FD4 = 0;
+    dword_528FD8 = 0;
+    dword_528FDC = 0;
+    dword_528FE0 = Sexy::InvertAndScale((Sexy *)0x659, v1);
+    dword_528FE4 = Sexy::InvertAndScale((Sexy *)0xE6, v2);
+    dword_528FE8 = 0;
+    dword_528FEC = 0;
+    std::allocator<wchar_t>::~allocator(v25);
+    dword_528FF0 = 22;
+    std::allocator<wchar_t>::allocator(v26);
+    std::wstring::basic_string(&unk_528FF4, &unk_4DC1C0, v26);
+    dword_528FF8 = 0;
+    dword_528FFC = Sexy::IMAGE_REANIM_BUTTON_ZEN;
+    dword_529000 = Sexy::IMAGE_REANIM_BUTTON_ZEN_LIT;
+    dword_529004 = Sexy::IMAGE_REANIM_BUTTON_ZEN_LIT;
+    dword_529008 = Sexy::MainMenuStyle_ZenGardenButton_Position;
+    dword_52900C = dword_59261C;
+    dword_529010 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_ZEN + 20);
+    dword_529014 = *(_DWORD *)(Sexy::IMAGE_REANIM_BUTTON_ZEN + 24);
+    std::allocator<wchar_t>::~allocator(v26);
+    dword_529018 = 23;
+    std::allocator<wchar_t>::allocator(v27);
+    std::wstring::basic_string(&unk_52901C, &unk_4DC1C0, v27);
+    dword_529020 = 0;
+    dword_529024 = 0;
+    dword_529028 = 0;
+    dword_52902C = 0;
+    dword_529030 = Sexy::MainMenuStyle_InAppStoreButton_Position;
+    dword_529034 = dword_592624;
+    dword_529038 = dword_592628;
+    dword_52903C = dword_59262C;
+    std::allocator<wchar_t>::~allocator(v27);
+    dword_529040 = 24;
+    std::allocator<wchar_t>::allocator(v28);
+    std::wstring::basic_string(&unk_529044, &unk_4DC1C0, v28);
+    dword_529048 = 0;
+    dword_52904C = 0;
+    dword_529050 = 0;
+    dword_529054 = 0;
+    dword_529058 = Sexy::MainMenuStyle_LeaderboardButton_Position;
+    dword_52905C = dword_59264C;
+    dword_529060 = dword_592650;
+    dword_529064 = dword_592654;
+    std::allocator<wchar_t>::~allocator(v28);
+    __cxa_guard_release((__guard *)&`guard variable for'Sexy::MainMenuStyle::MainMenuStyle(void)::aButtonStyle);
+    __cxa_atexit((void (__fastcall *)(void *))__tcf_0_36, 0, (void *)&_mh_execute_header);
+  }
+  *(_DWORD *)this = &Sexy::MainMenuStyle::MainMenuStyle(void)::aButtonStyle;
+  Sexy::MainMenuStyle::SetupMenuAttributes(this);
+}
+
+
+2684. __ZN4Sexy13MainMenuStyle19SetupMenuAttributesEv  (Address: 0x1216f4)
+伪c代码:
+_DWORD *__fastcall Sexy::MainMenuStyle::SetupMenuAttributes(_DWORD *this)
+{
+  int v1; // r1
+  int v2; // r2
+
+  this[4] = 0;
+  this[5] = 0;
+  this[26] = 75;
+  v1 = Sexy::Global_Screen_Width;
+  this[1] = Sexy::Global_Screen_Width;
+  v2 = Sexy::Global_Screen_Height;
+  this[2] = Sexy::Global_Screen_Height;
+  this[8] = Sexy::MAIN_MENU_ORIGIN_X;
+  this[9] = 0;
+  this[10] = Sexy::MAIN_MENU_ORIGIN_X + v1;
+  this[11] = Sexy::MAIN_MENU_ORIGIN_X + 2 * v1;
+  this[12] = Sexy::MAIN_MENU_ORIGIN_X + 2 * v1;
+  this[13] = Sexy::MAIN_MENU_ORIGIN_X;
+  this[14] = 0;
+  this[15] = 0;
+  this[16] = 0;
+  this[17] = 0;
+  this[18] = 0;
+  this[19] = v2;
+  this[20] = 16201270;
+  this[21] = 16226870;
+  this[22] = 16249142;
+  this[23] = 16249142;
+  this[24] = &unk_57F736;
+  this[25] = &loc_36F7EE;
+  this[6] = 4 * v1;
+  this[7] = 2 * v2;
+  return this;
+}
+
+
+2691. __GLOBAL__I__ZN4Sexy13MainMenuStyle19SetupMenuAttributesEv  (Address: 0x1218a4)
+伪c代码:
+void __fastcall `global constructor keyed to'Sexy::MainMenuStyle::SetupMenuAttributes(int a1, int a2)
+{
+  int v2; // r1
+  int v3; // r1
+  int v4; // r1
+  int v5; // r1
+  int v6; // r1
+  _BYTE v7[8]; // [sp+0h] [bp-C0h] BYREF
+  _BYTE v8[8]; // [sp+8h] [bp-B8h] BYREF
+  _BYTE v9[8]; // [sp+10h] [bp-B0h] BYREF
+  _BYTE v10[8]; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v11[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v12[8]; // [sp+28h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v7, a2);
+  std::string::string(&_MergedGlobals_58, "Main Menu", v7);
+  std::allocator<char>::~allocator(v7);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_1_45, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v8, v2);
+  std::string::string(&unk_5E2BD4, "MWTP Menu", v8);
+  std::allocator<char>::~allocator(v8);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_2_44, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v9, v3);
+  std::string::string(&unk_5E2BD8, "In-Game Store", v9);
+  std::allocator<char>::~allocator(v9);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_3_44, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v10, v4);
+  std::string::string(&unk_5E2BDC, "Get-More-Coins Menu", v10);
+  std::allocator<char>::~allocator(v10);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_4_45, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v11, v5);
+  std::string::string(&unk_5E2BE0, "Appear on App Resume", v11);
+  std::allocator<char>::~allocator(v11);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_5_45, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v12, v6);
+  std::string::string(&unk_5E2BE4, "Selected in Menu", v12);
+  std::allocator<char>::~allocator(v12);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_6_45, 0, (void *)&_mh_execute_header);
+}
+

@@ -1,0 +1,3387 @@
+
+149. __ZNSt8_Rb_treeISbIwSt11char_traitsIwESaIwEESt4pairIKS3_S3_ESt10_Select1stIS6_ESt4lessIS3_ESaIS6_EE15_M_destroy_nodeEPSt13_Rb_tree_nodeIS6_E  (Address: 0xc5dc)
+伪c代码:
+void __fastcall std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_destroy_node(
+        int a1,
+        char *a2)
+{
+  std::wstring::~wstring(a2 + 20);
+  std::wstring::~wstring(a2 + 16);
+  operator delete(a2);
+}
+
+
+330. __Z22TodReplaceNumberStringRKSbIwSt11char_traitsIwESaIwEEPKwi  (Address: 0x1b6cc)
+伪c代码:
+void __fastcall TodReplaceNumberString(int a1, int a2, const __int32 *a3, int a4)
+{
+  int v4; // r4
+  size_t v5; // r5
+  _BYTE v8[4]; // [sp+10h] [bp-98h] BYREF
+  int v9; // [sp+14h] [bp-94h]
+
+  v9 = a1;
+  TodStringTranslate(a1);
+  v4 = std::wstring::find(v9, a3, 0);
+  if ( v4 != -1 )
+  {
+    v5 = wcslen(a3);
+    Sexy::StrFormat(v8, &unk_4D5688, a4);
+    std::wstring::replace(v9, v4, v5, v8);
+    std::wstring::~wstring(v8);
+  }
+}
+
+
+331. __Z16TodReplaceStringRKSbIwSt11char_traitsIwESaIwEEPKwS4_  (Address: 0x1b87c)
+伪c代码:
+void __fastcall TodReplaceString(int a1, int a2, const __int32 *a3)
+{
+  int v3; // r4
+  size_t v4; // r5
+  _BYTE v6[4]; // [sp+10h] [bp-98h] BYREF
+  int v7; // [sp+14h] [bp-94h]
+
+  v7 = a1;
+  TodStringTranslate(a1);
+  v3 = std::wstring::find(v7, a3, 0);
+  if ( v3 != -1 )
+  {
+    v4 = wcslen(a3);
+    TodStringTranslate(v6);
+    std::wstring::replace(v7, v3, v4, v6);
+    std::wstring::~wstring(v6);
+  }
+}
+
+
+332. __Z13TodDrawStringPN4Sexy8GraphicsERKSbIwSt11char_traitsIwESaIwEEiiPNS_4FontENS_5ColorE23DrawStringJustification  (Address: 0x1ba20)
+伪c代码:
+void __fastcall TodDrawString(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
+{
+  int v10; // r2
+  _BYTE v14[8]; // [sp+18h] [bp-A8h] BYREF
+  _DWORD v15[4]; // [sp+20h] [bp-A0h] BYREF
+
+  v15[0] = a6;
+  v15[1] = a7;
+  v15[2] = a8;
+  v15[3] = a9;
+  TodStringTranslate(v14);
+  switch ( a10 )
+  {
+    case 1:
+    case 4:
+      v10 = a3 - (*(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)a5 + 36))(a5, v14);
+      goto LABEL_4;
+    case 2:
+    case 5:
+      v10 = a3 - (*(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)a5 + 36))(a5, v14) / 2;
+LABEL_4:
+      a3 = v10;
+      break;
+    default:
+      break;
+  }
+  (*(void (__fastcall **)(int, int, int, int, _BYTE *, _DWORD *, int))(*(_DWORD *)a5 + 48))(
+    a5,
+    a1,
+    a3,
+    a4,
+    v14,
+    v15,
+    a1 + 32);
+  std::wstring::~wstring(v14);
+}
+
+
+495. __Z21TodStringListReadNameRPKwRSbIwSt11char_traitsIwESaIwEE  (Address: 0x2e83c)
+伪c代码:
+int __fastcall TodStringListReadName(const __int32 **a1, int a2)
+{
+  size_t v2; // r5
+  int v3; // r4
+  __int32 *v4; // r5
+  __int32 *v5; // r0
+  int v6; // r6
+  __int32 *v8; // [sp+4h] [bp-A4h]
+  _BYTE v11[8]; // [sp+10h] [bp-98h] BYREF
+
+  v8 = wcschr(*a1, 91);
+  if ( v8 )
+  {
+    v3 = 0;
+    v4 = v8 + 1;
+    v5 = wcschr(v8 + 1, 93);
+    if ( v5 )
+    {
+      v6 = v5 - v4;
+      std::wstring::assign(a2, v4, v6);
+      Sexy::Trim(v11, a2);
+      std::wstring::operator=(a2, v11);
+      std::wstring::~wstring(v11);
+      v3 = 0;
+      if ( std::wstring::length(a2) )
+      {
+        *a1 += v6 + 2;
+        return 1;
+      }
+    }
+  }
+  else
+  {
+    v2 = wcsspn(*a1, unk_4D5708);
+    v3 = 0;
+    if ( v2 == wcslen(*a1) )
+    {
+      std::wstring::operator=(a2, &unk_4D5694);
+      return 1;
+    }
+  }
+  return v3;
+}
+
+
+500. __ZL14TodWriteStringPN4Sexy8GraphicsERKSbIwSt11char_traitsIwESaIwEEiiP19TodStringListFormati23DrawStringJustificationbii  (Address: 0x2ec48)
+伪c代码:
+int __fastcall TodWriteString(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
+{
+  int v10; // r5
+  int v11; // r4
+  int v12; // r6
+  __int32 *v13; // r10
+  int v14; // r11
+  int v15; // r6
+  int v16; // r1
+  int v17; // r0
+  int v18; // r4
+  int v20; // [sp+1Ch] [bp-BCh]
+  int v21; // [sp+20h] [bp-B8h]
+  int v22; // [sp+24h] [bp-B4h]
+  int v25; // [sp+30h] [bp-A8h]
+  int v26; // [sp+34h] [bp-A4h]
+  int v27; // [sp+38h] [bp-A0h]
+  _BYTE v29[8]; // [sp+40h] [bp-98h] BYREF
+
+  v25 = a3;
+  v27 = **(_DWORD **)(a5 + 4);
+  v10 = a9;
+  if ( a8 )
+  {
+    switch ( a7 )
+    {
+      case 1:
+      case 4:
+        v25 = a6 + a3 - TodWriteString(a1, a2, a3, a4, a5, a6, 0, 0, a9, a10);
+        break;
+      case 2:
+      case 5:
+        v25 = a3 + (a6 - TodWriteString(a1, a2, a3, a4, a5, a6, 0, 0, a9, a10)) / 2;
+        break;
+      default:
+        break;
+    }
+  }
+  if ( a10 < 0 || (v20 = a10 + a9, a10 + a9 > std::wstring::length(a2)) )
+    v20 = std::wstring::length(a2);
+  std::wstring::basic_string(v29);
+  v22 = a1 + 32;
+  v21 = a5 + 8;
+  v26 = 0;
+  v11 = 0;
+  while ( v10 < v20 )
+  {
+    if ( *(_DWORD *)std::wstring::operator[](a2, v10) == 123 )
+    {
+      v12 = std::wstring::c_str(a2) + 4 * v10;
+      v13 = wcschr((const __int32 *)(v12 + 4), 125);
+      if ( v13 )
+      {
+        if ( a8 )
+          (*(void (__fastcall **)(int, int, int, int, _BYTE *, int, int))(*(_DWORD *)v27 + 48))(
+            v27,
+            a1,
+            v26 + v25,
+            a4,
+            v29,
+            v21,
+            v22);
+        v14 = (*(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)v27 + 36))(v27, v29);
+        std::wstring::operator=(v29, &unk_4D5694);
+        v10 += ((int)v13 - v12) >> 2;
+        v26 += v14;
+        if ( a8 )
+        {
+          TodWriteStringSetFormat((const __int32 *)(v12 + 4), (_DWORD *)a5);
+          v27 = **(_DWORD **)(a5 + 4);
+        }
+      }
+    }
+    else
+    {
+      if ( (*(_BYTE *)(a5 + 28) & 1) == 0 )
+      {
+        v15 = v11;
+LABEL_17:
+        v16 = *(_DWORD *)std::wstring::operator[](a2, v10);
+        std::wstring::operator+=(v29, v16);
+        v11 = v15;
+        goto LABEL_23;
+      }
+      v17 = *(_DWORD *)std::wstring::operator[](a2, v10);
+      if ( v17 != 32 )
+      {
+        v15 = 0;
+        if ( (*(_DWORD *)(a5 + 28) & 1) == 0 || v17 != 10 )
+          goto LABEL_17;
+      }
+      if ( !(_BYTE)v11 )
+      {
+        v11 = 1;
+        std::wstring::operator+=(v29, 32);
+      }
+    }
+LABEL_23:
+    ++v10;
+  }
+  if ( a8 )
+    (*(void (__fastcall **)(int, int, int, int, _BYTE *, int, int))(*(_DWORD *)v27 + 48))(
+      v27,
+      a1,
+      v26 + v25,
+      a4,
+      v29,
+      v21,
+      v22);
+  v18 = (*(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)v27 + 36))(v27, v29);
+  std::wstring::~wstring(v29);
+  return v18 + v26;
+}
+
+
+501. __ZL26TodDrawStringWrappedHelperPN4Sexy8GraphicsERKSbIwSt11char_traitsIwESaIwEERKNS_5TRectIiEEPNS_4FontENS_5ColorE23DrawStringJustificationbb  (Address: 0x2f0fc)
+伪c代码:
+int __fastcall TodDrawStringWrappedHelper(
+        int a1,
+        int a2,
+        int *a3,
+        int a4,
+        int a5,
+        int a6,
+        int a7,
+        int a8,
+        int a9,
+        int a10,
+        int a11)
+{
+  int v11; // r5
+  int v12; // r4
+  int v13; // r5
+  unsigned int v14; // r0
+  _DWORD *v15; // r1
+  int v16; // r0
+  unsigned int i; // r6
+  int v18; // r4
+  int v19; // r0
+  int v20; // r6
+  __int32 *v21; // r11
+  signed int v22; // r5
+  int v23; // r10
+  int v24; // r0
+  int v25; // r1
+  int v26; // r6
+  int v27; // r1
+  int v28; // r0
+  int v29; // r4
+  int v30; // r5
+  int v31; // r6
+  int v32; // r0
+  int v33; // r0
+  int v34; // r0
+  int v35; // r4
+  int v36; // r5
+  int v38; // [sp+1Ch] [bp-104h]
+  int v39; // [sp+20h] [bp-100h]
+  int v40; // [sp+20h] [bp-100h]
+  int v41; // [sp+24h] [bp-FCh]
+  int v42; // [sp+28h] [bp-F8h]
+  int v43; // [sp+2Ch] [bp-F4h]
+  int v44; // [sp+2Ch] [bp-F4h]
+  int v45; // [sp+2Ch] [bp-F4h]
+  int v47; // [sp+34h] [bp-ECh]
+  int v48; // [sp+38h] [bp-E8h]
+  unsigned int v49; // [sp+3Ch] [bp-E4h]
+  unsigned int v50; // [sp+40h] [bp-E0h]
+  int v51; // [sp+44h] [bp-DCh]
+  int v52; // [sp+44h] [bp-DCh]
+  int v53; // [sp+48h] [bp-D8h]
+  int v54; // [sp+48h] [bp-D8h]
+  int v55; // [sp+4Ch] [bp-D4h]
+  int v56; // [sp+4Ch] [bp-D4h]
+  int v58; // [sp+54h] [bp-CCh]
+  int v60; // [sp+5Ch] [bp-C4h]
+  int v61; // [sp+5Ch] [bp-C4h]
+  _BYTE v62[8]; // [sp+60h] [bp-C0h] BYREF
+  void *v63; // [sp+68h] [bp-B8h] BYREF
+  int *v64; // [sp+6Ch] [bp-B4h]
+  int v65; // [sp+70h] [bp-B0h] BYREF
+  int v66; // [sp+74h] [bp-ACh]
+  int v67; // [sp+78h] [bp-A8h]
+  int v68; // [sp+7Ch] [bp-A4h]
+  int v69; // [sp+80h] [bp-A0h]
+  int v70; // [sp+84h] [bp-9Ch]
+  int v71; // [sp+8Ch] [bp-94h] BYREF
+
+  v71 = a4;
+  v47 = std::wstring::length(a2);
+  Sexy::Color::Color((Sexy::Color *)&v65);
+  v63 = &unk_4D5694;
+  v68 = a8;
+  v67 = a7;
+  v64 = &v71;
+  v65 = a5;
+  v66 = a6;
+  v11 = v71;
+  v69 = 0;
+  v70 = 0;
+  v53 = v71;
+  v60 = (*(int (__fastcall **)(int))(*(_DWORD *)v71 + 12))(v71);
+  v55 = (*(int (__fastcall **)(int))(*(_DWORD *)v11 + 16))(v11);
+  v51 = (*(int (__fastcall **)(int))(*(_DWORD *)v11 + 32))(v11);
+  v43 = v69;
+  std::wstring::basic_string(v62);
+  v58 = -1;
+  v50 = -1;
+  v49 = -1;
+  if ( a11 )
+  {
+    v12 = std::wstring::c_str(a2);
+    v13 = std::wstring::length(a2);
+    v14 = std::wstring::c_str(a2);
+    v15 = (_DWORD *)(v12 + 4 * v13);
+    while ( 1 )
+    {
+      --v15;
+      v50 = -1;
+      v49 = -1;
+      if ( (unsigned int)v15 < v14 )
+        break;
+      if ( *v15 == 32 )
+      {
+        v50 = (int)((int)v15 - v14) >> 2;
+        while ( (unsigned int)v15 >= v14 && *v15 == 32 )
+          --v15;
+        v49 = ((int)((int)v15 - v14) >> 2) + 1;
+        break;
+      }
+    }
+  }
+  v16 = v60;
+  i = 0;
+  v61 = 0;
+  v48 = v16 - v55;
+  v56 = 0;
+  v44 = v43 + v51;
+  v52 = 0;
+  v18 = 0;
+  while ( 1 )
+  {
+    v22 = i;
+    if ( std::wstring::length(a2) <= i )
+      break;
+    v19 = *(_DWORD *)std::wstring::operator[](a2, i);
+    v61 = v19;
+    if ( v19 == 32 )
+    {
+LABEL_18:
+      if ( !a11 || v49 > i || (v61 = 32, v50 < i) )
+      {
+        v61 = 32;
+        goto LABEL_24;
+      }
+LABEL_14:
+      i = v22;
+      v22 = v58;
+LABEL_24:
+      v18 += (*(int (__fastcall **)(int, int, int))(*(_DWORD *)v53 + 44))(v53, v61, v56);
+      v25 = a3[2];
+      if ( v25 >= v18 )
+      {
+        ++i;
+        v56 = v61;
+        v58 = v22;
+      }
+      else
+      {
+        if ( v22 != -1 )
+        {
+          if ( v22 <= v47 )
+          {
+            v26 = v22 - v52;
+            goto LABEL_29;
+          }
+          v26 = v47 - v52;
+          if ( v47 - v52 >= 1 )
+LABEL_29:
+            TodWriteString(a1, a2, *a3, v48 + a3[1], (int)&v63, v25, a9, a10, v52, v26);
+          if ( v18 < 0 )
+            break;
+          if ( v61 == 10 )
+          {
+            i = v22 + 1;
+          }
+          else
+          {
+            for ( i = v22 + 1; std::wstring::length(a2) > i; ++i )
+            {
+              v27 = *(_DWORD *)std::wstring::operator[](a2, i);
+              if ( v27 != 32 && ((v70 & 1) == 0 || v27 != 10) )
+                break;
+            }
+          }
+          goto LABEL_44;
+        }
+        i += (int)i < v52 + 1;
+        if ( (int)i > v47 )
+        {
+          v28 = v47 - v52;
+          if ( v47 - v52 < 1 )
+            break;
+        }
+        else
+        {
+          v28 = i - v52;
+        }
+        if ( TodWriteString(a1, a2, *a3, v48 + a3[1], (int)&v63, v25, a9, a10, v52, v28) < 0 )
+          break;
+LABEL_44:
+        v58 = -1;
+        v18 = 0;
+        v48 += v44;
+        v52 = i;
+        v56 = 0;
+      }
+    }
+    else
+    {
+      if ( v19 != 123 )
+      {
+        if ( (v70 & 1) == 0 || v19 != 10 )
+        {
+          if ( v19 == 10 )
+          {
+            ++i;
+            v61 = 10;
+            v18 = a3[2] + 1;
+            goto LABEL_24;
+          }
+          goto LABEL_14;
+        }
+        goto LABEL_18;
+      }
+      v20 = std::wstring::c_str(a2);
+      v21 = wcschr((const __int32 *)(v20 + 4 * (v22 + 1)), 125);
+      if ( !v21 )
+        goto LABEL_14;
+      v42 = (*(int (__fastcall **)(int))(*(_DWORD *)v53 + 12))(v53);
+      v41 = (*(int (__fastcall **)(int))(*(_DWORD *)v53 + 16))(v53);
+      v54 = v65;
+      v45 = v66;
+      v39 = v67;
+      v38 = v68;
+      TodWriteStringSetFormat((const __int32 *)(v20 + 4 * (v22 + 1)), &v63);
+      v65 = v54;
+      v66 = v45;
+      v67 = v39;
+      v68 = v38;
+      v53 = *v64;
+      v40 = (*(int (__fastcall **)(int))(*(_DWORD *)*v64 + 12))(*v64);
+      v23 = (*(int (__fastcall **)(int))(*(_DWORD *)v53 + 16))(v53);
+      v24 = (*(int (__fastcall **)(int))(*(_DWORD *)v53 + 32))(v53);
+      i = v22 + 1 + (((int)v21 - v20 + -4 * v22) >> 2);
+      v44 = v69 + v24;
+      v48 += v41 + v40 - v42 - v23;
+    }
+  }
+  if ( std::wstring::length(a2) <= v52 )
+  {
+    v35 = v48 + v44;
+    if ( v61 != 10 )
+      v35 = v48;
+  }
+  else
+  {
+    v29 = *a3;
+    v30 = a3[1];
+    v31 = a3[2];
+    v32 = std::wstring::length(a2);
+    if ( v32 > v47 )
+    {
+      v33 = v47 - v52;
+      if ( v47 - v52 >= 1 )
+        goto LABEL_50;
+      v35 = v48;
+    }
+    else
+    {
+      v33 = v32 - v52;
+LABEL_50:
+      v34 = TodWriteString(a1, a2, v29, v30 + v48, (int)&v63, v31, a9, a10, v52, v33);
+      v35 = v48 + v44;
+      if ( v34 < 0 )
+        v35 = v48;
+    }
+  }
+  v36 = (*(int (__fastcall **)(int))(*(_DWORD *)v53 + 20))(v53);
+  std::wstring::~wstring(v62);
+  return v35 - v44 + v36;
+}
+
+
+502. __Z19TodStringListExistsRKSbIwSt11char_traitsIwESaIwEE  (Address: 0x2f8ac)
+伪c代码:
+bool __fastcall TodStringListExists(int a1)
+{
+  int *v1; // r5
+  int *v2; // r0
+  int *v3; // r10
+  int *v4; // r8
+  int v6; // [sp+4h] [bp-ACh]
+  int v8; // [sp+Ch] [bp-A4h]
+  _BYTE v9[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE v10[8]; // [sp+18h] [bp-98h] BYREF
+
+  v6 = std::wstring::length(a1);
+  v8 = 0;
+  if ( v6 >= 3 )
+  {
+    v8 = 0;
+    if ( *(_DWORD *)std::wstring::operator[](a1, 0) == 91 )
+    {
+      std::wstring::substr(v10, a1, 1, v6 - 2);
+      Sexy::WStringToString(v9, v10, 0);
+      std::wstring::~wstring(v10);
+      v1 = &dword_5DA018;
+      v2 = &dword_5DA01C;
+      while ( 1 )
+      {
+        v3 = (int *)*v2;
+        if ( !*v2 )
+          break;
+        if ( (int)std::string::compare((std::string *)(v3 + 4), (const std::string *)v9) >= 0 )
+        {
+          v1 = v3;
+          v2 = v3 + 2;
+        }
+        else
+        {
+          v2 = v3 + 3;
+        }
+      }
+      v4 = &dword_5DA018;
+      if ( v1 != &dword_5DA018 )
+      {
+        if ( (int)std::string::compare((std::string *)v9, (const std::string *)(v1 + 4)) < 0 )
+          v4 = &dword_5DA018;
+        else
+          v4 = v1;
+      }
+      std::string::~string((std::string *)v9);
+      return v4 != &dword_5DA018;
+    }
+  }
+  return v8;
+}
+
+
+504. __Z18TodStringTranslatePKw  (Address: 0x2fd74)
+伪c代码:
+void __fastcall TodStringTranslate(int a1, const __int32 *a2)
+{
+  _BYTE *v2; // r0
+  signed __int32 v3; // r0
+  signed __int32 v4; // r4
+  _BYTE v7[8]; // [sp+8h] [bp-B0h] BYREF
+  _BYTE v8[8]; // [sp+10h] [bp-A8h] BYREF
+  _BYTE v9[8]; // [sp+18h] [bp-A0h] BYREF
+  _BYTE v10[8]; // [sp+20h] [bp-98h] BYREF
+
+  if ( a2 )
+  {
+    v3 = wcslen(a2);
+    if ( v3 >= 3 && *a2 == 91 )
+    {
+      v4 = v3;
+      std::allocator<wchar_t>::allocator(v9);
+      std::wstring::basic_string(v7, a2 + 1, v4 - 2, v9);
+      std::allocator<wchar_t>::~allocator(v9);
+      TodStringListFind(a1, (int)v7);
+      std::wstring::~wstring(v7);
+      return;
+    }
+    std::allocator<wchar_t>::allocator(v10);
+    std::wstring::basic_string(a1, a2, v10);
+    v2 = v10;
+  }
+  else
+  {
+    std::allocator<wchar_t>::allocator(v8);
+    std::wstring::basic_string(a1, &unk_4D5694, v8);
+    v2 = v8;
+  }
+  std::allocator<wchar_t>::~allocator(v2);
+}
+
+
+505. __Z18TodStringTranslateRKSbIwSt11char_traitsIwESaIwEE  (Address: 0x2ff88)
+伪c代码:
+void __fastcall TodStringTranslate(int a1, int a2)
+{
+  int v2; // [sp+4h] [bp-A4h]
+  _BYTE v5[8]; // [sp+10h] [bp-98h] BYREF
+
+  v2 = std::wstring::length(a2);
+  if ( v2 >= 3 && *(_DWORD *)std::wstring::operator[](a2, 0) == 91 )
+  {
+    std::wstring::substr(v5, a2, 1, v2 - 2);
+    TodStringListFind(a1, (int)v5);
+    std::wstring::~wstring(v5);
+  }
+  else
+  {
+    std::wstring::basic_string(a1, a2);
+  }
+}
+
+
+506. __Z20TodDrawStringWrappedPN4Sexy8GraphicsERKSbIwSt11char_traitsIwESaIwEERKNS_5TRectIiEEPNS_4FontERKNS_5ColorE23DrawStringJustificationbb  (Address: 0x300fc)
+伪c代码:
+int __fastcall TodDrawStringWrapped(int a1, int a2, int *a3, int a4, int *a5, int a6, int a7, int a8)
+{
+  int v9; // r0
+  int v10; // r4
+  int v15; // [sp+28h] [bp-A8h] BYREF
+  int v16; // [sp+2Ch] [bp-A4h]
+  int v17; // [sp+30h] [bp-A0h]
+  int v18; // [sp+34h] [bp-9Ch]
+  _BYTE v19[8]; // [sp+38h] [bp-98h] BYREF
+
+  TodStringTranslate((int)v19, a2);
+  v15 = *a3;
+  v16 = a3[1];
+  v17 = a3[2];
+  v18 = a3[3];
+  if ( (unsigned int)(a6 - 3) < 3 )
+  {
+    v9 = TodDrawStringWrappedHelper(a1, (int)v19, &v15, a4, *a5, a5[1], a5[2], a5[3], a6, 0, a7);
+    v16 += (a3[3] - v9) / 2;
+  }
+  v10 = TodDrawStringWrappedHelper(a1, (int)v19, &v15, a4, *a5, a5[1], a5[2], a5[3], a6, a8, a7);
+  std::wstring::~wstring(v19);
+  return v10;
+}
+
+
+507. __Z22TodStringListReadValueRPKwRSbIwSt11char_traitsIwESaIwEE  (Address: 0x302cc)
+伪c代码:
+int __fastcall TodStringListReadValue(const __int32 **a1, int a2)
+{
+  size_t v2; // r0
+  const __int32 *v3; // r1
+  int v4; // r4
+  int v5; // r6
+  __int32 *v7; // [sp+4h] [bp-A4h]
+  _BYTE v10[8]; // [sp+10h] [bp-98h] BYREF
+
+  v7 = wcschr(*a1, 91);
+  if ( v7 )
+  {
+    v3 = *a1;
+    v4 = v7 - *a1;
+  }
+  else
+  {
+    v2 = wcslen(*a1);
+    v3 = *a1;
+    v4 = v2;
+  }
+  std::wstring::assign(a2, v3, v4);
+  Sexy::Trim(v10, a2);
+  std::wstring::operator=(a2, v10);
+  std::wstring::~wstring(v10);
+  v5 = 0;
+  while ( std::wstring::length(a2) > v5 )
+  {
+    if ( *(_DWORD *)std::wstring::operator[](a2, v5) == 13 )
+      std::wstring::replace(a2, v5, 1, &unk_4D5694);
+    else
+      ++v5;
+  }
+  *a1 += v4;
+  return 1;
+}
+
+
+508. __Z22TodStringListReadItemsPKw  (Address: 0x304b8)
+伪c代码:
+int __fastcall TodStringListReadItems(const __int32 *a1)
+{
+  int v1; // r11
+  int v2; // r11
+  int v4; // [sp+0h] [bp-D0h] BYREF
+  char v5; // [sp+4h] [bp-CCh]
+  _BYTE v6[8]; // [sp+8h] [bp-C8h] BYREF
+  _BYTE v7[8]; // [sp+10h] [bp-C0h] BYREF
+  _BYTE v8[4]; // [sp+18h] [bp-B8h] BYREF
+  const __int32 *v9; // [sp+1Ch] [bp-B4h] BYREF
+  _BYTE v10[4]; // [sp+20h] [bp-B0h] BYREF
+  int v11; // [sp+24h] [bp-ACh] BYREF
+  _BYTE v12[8]; // [sp+28h] [bp-A8h] BYREF
+  _BYTE v13[8]; // [sp+30h] [bp-A0h] BYREF
+  std::string *v14; // [sp+38h] [bp-98h]
+  int *v15; // [sp+3Ch] [bp-94h]
+
+  v9 = a1;
+  v15 = &v11;
+  v14 = (std::string *)v10;
+  while ( 1 )
+  {
+    std::wstring::basic_string(v8);
+    v1 = 0;
+    if ( !TodStringListReadName(&v9, (int)v8) )
+      break;
+    v1 = 1;
+    if ( !std::wstring::length(v8) )
+      break;
+    std::wstring::basic_string(v7);
+    TodStringListReadValue(&v9, (int)v7);
+    Sexy::StringToUpper(v6, v8);
+    Sexy::WStringToString(v12, v6, 0);
+    std::string::string(v14, (const std::string *)v12);
+    std::wstring::basic_string(v15, v7);
+    std::_Rb_tree<std::string,std::pair<std::string const,std::wstring>,std::_Select1st<std::pair<std::string const,std::wstring>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::wstring>>>::_M_insert_unique(
+      (int)&v4,
+      (int)&unk_5DA014,
+      (std::string *)v10);
+    std::wstring::~wstring(v15);
+    std::string::~string(v14);
+    std::string::~string((std::string *)v12);
+    if ( !v5 )
+      std::wstring::operator=(v4 + 20, v7);
+    v2 = Sexy::gSexyAppBase;
+    Sexy::WStringToString(v13, v6, 0);
+    Sexy::SexyAppBase::SetString(v2, v13, v7);
+    std::string::~string((std::string *)v13);
+    std::wstring::~wstring(v6);
+    std::wstring::~wstring(v7);
+    std::wstring::~wstring(v8);
+  }
+  std::wstring::~wstring(v8);
+  return v1;
+}
+
+
+511. __ZNSt8_Rb_treeISsSt4pairIKSsSbIwSt11char_traitsIwESaIwEEESt10_Select1stIS6_ESt4lessISsESaIS6_EE15_M_destroy_nodeEPSt13_Rb_tree_nodeIS6_E  (Address: 0x30e2c)
+伪c代码:
+void __fastcall std::_Rb_tree<std::string,std::pair<std::string const,std::wstring>,std::_Select1st<std::pair<std::string const,std::wstring>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::wstring>>>::_M_destroy_node(
+        int a1,
+        int a2)
+{
+  std::wstring::~wstring(a2 + 20);
+  std::string::~string((std::string *)(a2 + 16));
+  operator delete((void *)a2);
+}
+
+
+1031. __ZSt24__uninitialized_copy_auxIPSbIwSt11char_traitsIwESaIwEES4_ET0_T_S6_S5_St12__false_type  (Address: 0x4eafc)
+伪c代码:
+int __fastcall std::__uninitialized_copy_aux<std::wstring *,std::wstring *>(int a1, int a2, int a3)
+{
+  int v3; // r0
+  int v8; // [sp+10h] [bp-A0h]
+  int v9; // [sp+18h] [bp-98h]
+
+  v8 = 0;
+  v3 = 0;
+  while ( 1 )
+  {
+    v9 = v3;
+    if ( a2 - a1 == v8 )
+      break;
+    if ( a3 + v8 )
+      std::wstring::basic_string(a3 + v8, a1 + v8);
+    v3 = v9 + 1;
+    v8 += 4;
+  }
+  return a3 + v8;
+}
+
+
+1162. __ZStplIwSt11char_traitsIwESaIwEESbIT_T0_T1_EPKS3_RKS6_  (Address: 0x5eed0)
+伪c代码:
+void __fastcall std::operator+<wchar_t>(int a1, __int32 *a2, int a3)
+{
+  int v3; // r0
+  size_t v5; // [sp+4h] [bp-9Ch]
+
+  v5 = wcslen(a2);
+  std::wstring::basic_string(a1);
+  v3 = std::wstring::size(a3);
+  std::wstring::reserve(a1, v3 + v5);
+  std::wstring::append(a1, a2, v5);
+  std::wstring::append(a1, a3);
+}
+
+
+1859. __ZL11DrawSectionPN4Sexy8GraphicsERKSbIwSt11char_traitsIwESaIwEES7_i  (Address: 0xc6080)
+伪c代码:
+int __fastcall DrawSection(int a1, int a2, int a3, int a4)
+{
+  int v4; // r4
+  int v5; // r5
+  int v6; // r5
+  int v7; // r4
+  _BYTE v13[8]; // [sp+30h] [bp-D0h] BYREF
+  _BYTE v14[8]; // [sp+38h] [bp-C8h] BYREF
+  _BYTE v15[8]; // [sp+40h] [bp-C0h] BYREF
+  _BYTE v16[8]; // [sp+48h] [bp-B8h] BYREF
+  int v17[4]; // [sp+50h] [bp-B0h] BYREF
+  int v18[4]; // [sp+60h] [bp-A0h] BYREF
+
+  if ( *(_DWORD *)std::wstring::c_str(a2) == 94 )
+  {
+    v4 = Sexy::CreditScreen_LineHeader_Height;
+    v5 = std::wstring::c_str(a2);
+    std::allocator<wchar_t>::allocator(v14);
+    std::wstring::basic_string(v13, v5 + 4, v14);
+    TodDrawString(
+      a1,
+      (int)v13,
+      Sexy::Global_Screen_Width / 2,
+      v4 + a4,
+      Sexy::FONT_CONTINUUMBOLD14,
+      Sexy::Color::White,
+      unk_53D4C4,
+      unk_53D4C8,
+      dword_53D4CC,
+      2);
+    std::wstring::~wstring(v13);
+    v6 = 0;
+    std::allocator<wchar_t>::~allocator(v14);
+    v7 = Sexy::CreditScreen_LineHeader_Spacing;
+  }
+  else
+  {
+    std::operator+<wchar_t>((int)v15, unk_4DB940, a2);
+    v17[0] = Sexy::CreditScreen_LeftText_X;
+    v17[1] = a4;
+    v17[2] = Sexy::CreditScreen_LeftRight_Text_Width;
+    v17[3] = Sexy::Global_Screen_Height;
+    v7 = TodDrawStringWrapped(a1, (int)v15, v17, Sexy::FONT_CONTINUUMBOLD14, &Sexy::Color::White, 1, 0, 1);
+    std::wstring::~wstring(v15);
+    std::operator+<wchar_t>((int)v16, unk_4DB96C, a3);
+    v18[0] = Sexy::CreditScreen_RightText_X;
+    v18[1] = a4;
+    v18[2] = Sexy::CreditScreen_LeftRight_Text_Width;
+    v18[3] = Sexy::Global_Screen_Height;
+    v6 = TodDrawStringWrapped(a1, (int)v16, v18, Sexy::FONT_CONTINUUMBOLD14, &Sexy::Color::White, 0, 0, 1);
+    std::wstring::~wstring(v16);
+  }
+  if ( v7 < v6 )
+    v7 = v6;
+  return v7 + a4;
+}
+
+
+2092. ___tcf_0_36  (Address: 0xdf950)
+伪c代码:
+int __tcf_0_36()
+{
+  int v0; // r5
+  char *v1; // r4
+  char *v2; // r0
+  int result; // r0
+
+  v0 = 25;
+  v1 = (char *)&unk_529044;
+  do
+  {
+    v2 = v1;
+    v1 -= 40;
+    result = std::wstring::~wstring(v2);
+    --v0;
+  }
+  while ( v0 );
+  return result;
+}
+
+
+2118. ___tcf_27_1  (Address: 0xdfd14)
+伪c代码:
+int __tcf_27_1()
+{
+  std::wstring::~wstring(&unk_5E2068);
+  std::wstring::~wstring(&unk_5E2060);
+  std::wstring::~wstring(&unk_5E2058);
+  std::wstring::~wstring(&unk_5E2050);
+  return std::wstring::~wstring(&unk_5E2048);
+}
+
+
+2807. ___tcf_26_7  (Address: 0x12d018)
+伪c代码:
+int __tcf_26_7()
+{
+  std::wstring::~wstring(&unk_5E3258);
+  std::wstring::~wstring(&unk_5E3250);
+  std::wstring::~wstring(&unk_5E3248);
+  std::wstring::~wstring(&unk_5E3240);
+  return std::wstring::~wstring(&unk_5E3238);
+}
+
+
+3579. __Z29DoAllZenGardenPlantsGotDialogv  (Address: 0x188960)
+伪c代码:
+LawnDialog *DoAllZenGardenPlantsGotDialog(void)
+{
+  LawnDialog *v0; // r4
+  int v1; // r5
+  int v2; // r1
+  int (__fastcall *v4)(int, int); // [sp+10h] [bp-C8h]
+  int v5; // [sp+14h] [bp-C4h]
+  _BYTE v6[8]; // [sp+18h] [bp-C0h] BYREF
+  _BYTE v7[8]; // [sp+20h] [bp-B8h] BYREF
+  _BYTE v8[8]; // [sp+28h] [bp-B0h] BYREF
+  _BYTE v9[8]; // [sp+30h] [bp-A8h] BYREF
+  _BYTE v10[8]; // [sp+38h] [bp-A0h] BYREF
+  _BYTE v11[8]; // [sp+40h] [bp-98h] BYREF
+
+  v5 = Sexy::gSexyAppBase;
+  v4 = *(int (__fastcall **)(int, int))(*(_DWORD *)Sexy::gSexyAppBase + 292);
+  std::allocator<wchar_t>::allocator(v7);
+  std::wstring::basic_string(v6, &unk_4E2DF8, v7);
+  std::allocator<wchar_t>::allocator(v9);
+  std::wstring::basic_string(v8, &unk_4E2E34, v9);
+  std::allocator<wchar_t>::allocator(v11);
+  std::wstring::basic_string(v10, &unk_4E2C44, v11);
+  v0 = (LawnDialog *)v4(v5, 68);
+  std::wstring::~wstring(v10);
+  std::allocator<wchar_t>::~allocator(v11);
+  std::wstring::~wstring(v8);
+  std::allocator<wchar_t>::~allocator(v9);
+  std::wstring::~wstring(v6);
+  std::allocator<wchar_t>::~allocator(v7);
+  v1 = *((_DWORD *)v0 + 62);
+  *((_DWORD *)v0 + 62) = Sexy::InvertAndScale((Sexy *)0x19, v2) + v1;
+  LawnDialog::CalcSize(v0, 0, 0, 0);
+  return v0;
+}
+
+
+3580. __Z18DoCantAffordDialogv  (Address: 0x188c20)
+伪c代码:
+_DWORD *DoCantAffordDialog(void)
+{
+  _DWORD *v0; // r4
+  int v1; // r5
+  int v2; // r6
+  int v3; // r0
+  int v4; // r2
+  int v5; // r0
+  int v6; // r5
+  int v7; // r0
+  int v8; // r3
+  int (__fastcall *v10)(int, int); // [sp+10h] [bp-D8h]
+  int v11; // [sp+14h] [bp-D4h]
+  _BYTE v12[8]; // [sp+18h] [bp-D0h] BYREF
+  _BYTE v13[8]; // [sp+20h] [bp-C8h] BYREF
+  _BYTE v14[8]; // [sp+28h] [bp-C0h] BYREF
+  _BYTE v15[8]; // [sp+30h] [bp-B8h] BYREF
+  _BYTE v16[8]; // [sp+38h] [bp-B0h] BYREF
+  _BYTE v17[8]; // [sp+40h] [bp-A8h] BYREF
+  _BYTE v18[8]; // [sp+48h] [bp-A0h] BYREF
+  _BYTE v19[8]; // [sp+50h] [bp-98h] BYREF
+
+  v11 = Sexy::gSexyAppBase;
+  v10 = *(int (__fastcall **)(int, int))(*(_DWORD *)Sexy::gSexyAppBase + 292);
+  std::allocator<wchar_t>::allocator(v13);
+  std::wstring::basic_string(v12, &unk_4E2EA0, v13);
+  std::allocator<wchar_t>::allocator(v15);
+  std::wstring::basic_string(v14, &unk_4E2EEC, v15);
+  std::allocator<wchar_t>::allocator(v17);
+  std::wstring::basic_string(v16, &unk_4E2C44, v17);
+  v0 = (_DWORD *)v10(v11, 25);
+  std::wstring::~wstring(v16);
+  std::allocator<wchar_t>::~allocator(v17);
+  std::wstring::~wstring(v14);
+  std::allocator<wchar_t>::~allocator(v15);
+  std::wstring::~wstring(v12);
+  std::allocator<wchar_t>::~allocator(v13);
+  v0[62] += Sexy::StoreScreen_CantAffordDialog_SpaceAfter_Header;
+  v1 = v0[75];
+  v2 = *(_DWORD *)(v1 + 48);
+  TodStringTranslate((int)v18, unk_4E2CB0);
+  std::wstring::operator=(v1 + 156, v18);
+  std::wstring::~wstring(v18);
+  v3 = (*(int (__fastcall **)(int, int))(*(_DWORD *)Sexy::FONT_DWARVENTODCRAFT18 + 36))(
+         Sexy::FONT_DWARVENTODCRAFT18,
+         v0[75] + 156);
+  v4 = v0[75];
+  v5 = v3 + 2 * *(_DWORD *)(Sexy::IMAGE_BUTTON_LEFT + 20);
+  if ( v5 < *(_DWORD *)(v4 + 48) )
+    v5 = *(_DWORD *)(v4 + 48);
+  *(_DWORD *)(v4 + 48) = v5;
+  v6 = v0[76];
+  TodStringTranslate((int)v19, unk_4E2F40);
+  std::wstring::operator=(v6 + 156, v19);
+  std::wstring::~wstring(v19);
+  v7 = *(_DWORD *)(v0[75] + 48);
+  if ( v7 > v2 )
+  {
+    v8 = v0[12] + 2 * (v7 - v2);
+    if ( *(_DWORD *)(v11 + 108) < v8 )
+      v8 = *(_DWORD *)(v11 + 108);
+    (*(void (__fastcall **)(_DWORD *, _DWORD, _DWORD, int, _DWORD))(*v0 + 184))(v0, v0[10], v0[11], v8, v0[13]);
+    (*(void (__fastcall **)(_DWORD *, int, int))(*v0 + 184))(
+      v0,
+      (*(_DWORD *)(v11 + 108) - v0[12]) / 2,
+      (*(_DWORD *)(v11 + 112) - v0[13]) / 2);
+  }
+  return v0;
+}
+
+
+4109. ___tcf_26_10  (Address: 0x1c4938)
+伪c代码:
+int __tcf_26_10()
+{
+  std::wstring::~wstring(&unk_5E54D8);
+  std::wstring::~wstring(&unk_5E54BC);
+  std::wstring::~wstring(&unk_5E54A0);
+  std::wstring::~wstring(&unk_5E5484);
+  std::wstring::~wstring(&unk_5E5468);
+  std::wstring::~wstring(&unk_5E544C);
+  return std::wstring::~wstring(&unk_5E5430);
+}
+
+
+4136. __ZSt10_ConstructI16LeaderboardScoreS0_EvPT_RKT0_  (Address: 0x1caa2c)
+伪c代码:
+void __fastcall std::_Construct<LeaderboardScore,LeaderboardScore>(int a1, int a2)
+{
+  int v2; // r0
+  int v3; // r0
+
+  if ( a1 )
+  {
+    *(_BYTE *)a1 = *(_BYTE *)a2;
+    std::wstring::basic_string(a1 + 4, a2 + 4);
+    std::wstring::basic_string(a1 + 8, a2 + 8);
+    v2 = *(_DWORD *)(a2 + 12);
+    *(_DWORD *)(a1 + 16) = *(_DWORD *)(a2 + 16);
+    *(_DWORD *)(a1 + 12) = v2;
+    v3 = *(_DWORD *)(a2 + 20);
+    *(_DWORD *)(a1 + 24) = *(_DWORD *)(a2 + 24);
+    *(_DWORD *)(a1 + 20) = v3;
+    *(_DWORD *)(a1 + 28) = *(_DWORD *)(a2 + 28);
+    *(_DWORD *)(a1 + 32) = *(_DWORD *)(a2 + 32);
+    *(_BYTE *)(a1 + 36) = *(_BYTE *)(a2 + 36);
+  }
+}
+
+
+4137. __ZNSt6vectorI16LeaderboardScoreSaIS0_EE15_M_erase_at_endEPS0_  (Address: 0x1cabc8)
+伪c代码:
+void __fastcall std::vector<LeaderboardScore>::_M_erase_at_end(int a1, int a2)
+{
+  int v2; // r4
+  int v3; // r5
+  int v4; // r6
+  int v7; // [sp+14h] [bp-9Ch]
+
+  v7 = 0;
+  v2 = *(_DWORD *)(a1 + 4) - a2;
+  v3 = a2 + 8;
+  v4 = a2 + 4;
+  while ( v2 != v7 )
+  {
+    std::wstring::~wstring(v3 + v7);
+    std::wstring::~wstring(v4 + v7);
+    v7 += 40;
+  }
+  *(_DWORD *)(a1 + 4) = a2;
+}
+
+
+4138. __ZSt13__adjust_heapIN9__gnu_cxx17__normal_iteratorIP16LeaderboardScoreSt6vectorIS2_SaIS2_EEEEiS2_PFbRKS2_S9_EEvT_T0_SD_T1_T2_  (Address: 0x1cad7c)
+伪c代码:
+void __fastcall std::__adjust_heap<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,int,LeaderboardScore,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+        int a1,
+        int a2,
+        int a3,
+        char *a4,
+        int (__fastcall *a5)(int, int))
+{
+  int v5; // r4
+  int v6; // r5
+  int v7; // r6
+  int v8; // r10
+  int v9; // r10
+  int v10; // r5
+  int v11; // r4
+  int v12; // r10
+  int v13; // r10
+  int v14; // r5
+  int v15; // r8
+  int v16; // r4
+  int v17; // r0
+  int v18; // r0
+  char v19; // r0
+  int v20; // r0
+  int v21; // r0
+  int v22; // r4
+  _BYTE v27[4]; // [sp+18h] [bp-C0h] BYREF
+  int v28; // [sp+1Ch] [bp-BCh] BYREF
+  _DWORD v29[7]; // [sp+20h] [bp-B8h] BYREF
+  char v30; // [sp+3Ch] [bp-9Ch]
+  int *v31; // [sp+40h] [bp-98h]
+  _DWORD *v32; // [sp+44h] [bp-94h]
+
+  v5 = 2 * a2 + 2;
+  v6 = 2 * a2;
+  if ( v5 < a3 )
+  {
+    v8 = a2;
+    do
+    {
+      v9 = 5 * v8;
+      v7 = v6 | 1;
+      if ( !a5(a1 + 40 * v5, a1 + 40 * (v6 | 1)) )
+        v7 = v5;
+      v10 = a1 + 40 * v7;
+      *(_BYTE *)(a1 + 8 * v9) = *(_BYTE *)v10;
+      v11 = a1 + 8 * v9;
+      std::wstring::operator=(v11 + 4, v10 + 4);
+      std::wstring::operator=(v11 + 8, v10 + 8);
+      v12 = *(_DWORD *)(v10 + 12);
+      *(_DWORD *)(v11 + 16) = *(_DWORD *)(v10 + 16);
+      *(_DWORD *)(v11 + 12) = v12;
+      v13 = *(_DWORD *)(v10 + 20);
+      *(_DWORD *)(v11 + 24) = *(_DWORD *)(v10 + 24);
+      *(_DWORD *)(v11 + 20) = v13;
+      *(_DWORD *)(v11 + 28) = *(_DWORD *)(v10 + 28);
+      *(_DWORD *)(v11 + 32) = *(_DWORD *)(v10 + 32);
+      v8 = v7;
+      *(_BYTE *)(v11 + 36) = *(_BYTE *)(v10 + 36);
+      v5 = 2 * v7 + 2;
+      v6 = 2 * v7;
+    }
+    while ( v5 < a3 );
+  }
+  else
+  {
+    v7 = a2;
+  }
+  if ( v5 == a3 )
+  {
+    v14 = v6 | 1;
+    v15 = a1 + 40 * v7;
+    v16 = a1 + 40 * v14;
+    *(_BYTE *)v15 = *(_BYTE *)v16;
+    std::wstring::operator=(v15 + 4, v16 + 4);
+    std::wstring::operator=(v15 + 8, v16 + 8);
+    v17 = *(_DWORD *)(v16 + 12);
+    *(_DWORD *)(v15 + 16) = *(_DWORD *)(v16 + 16);
+    *(_DWORD *)(v15 + 12) = v17;
+    v18 = *(_DWORD *)(v16 + 20);
+    *(_DWORD *)(v15 + 24) = *(_DWORD *)(v16 + 24);
+    *(_DWORD *)(v15 + 20) = v18;
+    *(_DWORD *)(v15 + 28) = *(_DWORD *)(v16 + 28);
+    *(_DWORD *)(v15 + 32) = *(_DWORD *)(v16 + 32);
+    *(_BYTE *)(v15 + 36) = *(_BYTE *)(v16 + 36);
+  }
+  else
+  {
+    v14 = v7;
+  }
+  v19 = *a4;
+  v31 = &v28;
+  v27[0] = v19;
+  std::wstring::basic_string(&v28, a4 + 4);
+  v32 = v29;
+  std::wstring::basic_string(v29, a4 + 8);
+  v20 = *((_DWORD *)a4 + 3);
+  v29[2] = *((_DWORD *)a4 + 4);
+  v29[1] = v20;
+  v21 = *((_DWORD *)a4 + 5);
+  v22 = *((_DWORD *)a4 + 7);
+  v29[4] = *((_DWORD *)a4 + 6);
+  v29[3] = v21;
+  v29[5] = v22;
+  LOBYTE(v22) = a4[36];
+  v29[6] = *((_DWORD *)a4 + 8);
+  v30 = v22;
+  std::__push_heap<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,int,LeaderboardScore,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+    a1,
+    v14,
+    a2,
+    (int)v27,
+    a5);
+  std::wstring::~wstring(v32);
+  std::wstring::~wstring(v31);
+}
+
+
+4139. __ZSt9make_heapIN9__gnu_cxx17__normal_iteratorIP16LeaderboardScoreSt6vectorIS2_SaIS2_EEEEPFbRKS2_S9_EEvT_SC_T0_  (Address: 0x1cb168)
+伪c代码:
+void __fastcall std::make_heap<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+        int a1,
+        int a2,
+        int (__fastcall *a3)(int, int))
+{
+  int v3; // r8
+  int v4; // r4
+  int v5; // r5
+  int v7; // [sp+14h] [bp-CCh]
+  char v10[4]; // [sp+20h] [bp-C0h] BYREF
+  int v11; // [sp+24h] [bp-BCh] BYREF
+  _BYTE v12[12]; // [sp+28h] [bp-B8h] BYREF
+  __int64 v13; // [sp+34h] [bp-ACh]
+  int v14; // [sp+3Ch] [bp-A4h]
+  int v15; // [sp+40h] [bp-A0h]
+  char v16; // [sp+44h] [bp-9Ch]
+  int *v17; // [sp+48h] [bp-98h]
+  _BYTE *v18; // [sp+4Ch] [bp-94h]
+
+  if ( a2 - a1 >= 80 )
+  {
+    v3 = 0;
+    v17 = &v11;
+    v18 = v12;
+    v7 = (a2 - a1) / 40;
+    v4 = (v7 - 2) / 2;
+    v5 = a1 + 40 * v4;
+    do
+    {
+      v10[0] = *(_BYTE *)(v5 + v3);
+      std::wstring::basic_string(v17, v5 + 4 + v3);
+      std::wstring::basic_string(v18, v5 + 8 + v3);
+      *(_QWORD *)&v12[4] = *(_QWORD *)(v5 + 12 + v3);
+      v13 = *(_QWORD *)(v5 + 20 + v3);
+      v14 = *(_DWORD *)(v5 + v3 + 28);
+      v15 = *(_DWORD *)(v5 + v3 + 32);
+      v16 = *(_BYTE *)(v5 + v3 + 36);
+      std::__adjust_heap<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,int,LeaderboardScore,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+        a1,
+        v4,
+        v7,
+        v10,
+        a3);
+      std::wstring::~wstring(v18);
+      v3 -= 40;
+      std::wstring::~wstring(v17);
+    }
+    while ( v4-- != 0 );
+  }
+}
+
+
+4140. __ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIP16LeaderboardScoreSt6vectorIS2_SaIS2_EEEES2_PFbRKS2_S9_EEvT_SC_SC_T0_T1_  (Address: 0x1cb454)
+伪c代码:
+void __fastcall std::__pop_heap<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,LeaderboardScore,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+        int a1,
+        int a2,
+        int a3,
+        int a4,
+        int (__fastcall *a5)(int, int))
+{
+  int v7; // r0
+  int v8; // r0
+  int v9; // lr
+  int v10; // lr
+  char v11; // r3
+  char v15[4]; // [sp+18h] [bp-C0h] BYREF
+  int v16; // [sp+1Ch] [bp-BCh] BYREF
+  _DWORD v17[7]; // [sp+20h] [bp-B8h] BYREF
+  char v18; // [sp+3Ch] [bp-9Ch]
+  int *v19; // [sp+40h] [bp-98h]
+  _DWORD *v20; // [sp+44h] [bp-94h]
+
+  *(_BYTE *)a3 = *(_BYTE *)a1;
+  std::wstring::operator=(a3 + 4, a1 + 4);
+  std::wstring::operator=(a3 + 8, a1 + 8);
+  v7 = *(_DWORD *)(a1 + 12);
+  *(_DWORD *)(a3 + 16) = *(_DWORD *)(a1 + 16);
+  *(_DWORD *)(a3 + 12) = v7;
+  v8 = *(_DWORD *)(a1 + 20);
+  *(_DWORD *)(a3 + 24) = *(_DWORD *)(a1 + 24);
+  *(_DWORD *)(a3 + 20) = v8;
+  *(_DWORD *)(a3 + 28) = *(_DWORD *)(a1 + 28);
+  *(_DWORD *)(a3 + 32) = *(_DWORD *)(a1 + 32);
+  *(_BYTE *)(a3 + 36) = *(_BYTE *)(a1 + 36);
+  v15[0] = *(_BYTE *)a4;
+  v19 = &v16;
+  std::wstring::basic_string(&v16, a4 + 4);
+  v20 = v17;
+  std::wstring::basic_string(v17, a4 + 8);
+  v17[2] = *(_DWORD *)(a4 + 16);
+  v9 = *(_DWORD *)(a4 + 24);
+  v17[1] = *(_DWORD *)(a4 + 12);
+  v17[4] = v9;
+  v10 = *(_DWORD *)(a4 + 28);
+  v17[3] = *(_DWORD *)(a4 + 20);
+  v17[5] = v10;
+  v11 = *(_BYTE *)(a4 + 36);
+  v17[6] = *(_DWORD *)(a4 + 32);
+  v18 = v11;
+  std::__adjust_heap<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,int,LeaderboardScore,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+    a1,
+    0,
+    (a2 - a1) / 40,
+    v15,
+    a5);
+  std::wstring::~wstring(v20);
+  std::wstring::~wstring(v19);
+}
+
+
+4141. __ZSt13__heap_selectIN9__gnu_cxx17__normal_iteratorIP16LeaderboardScoreSt6vectorIS2_SaIS2_EEEEPFbRKS2_S9_EEvT_SC_SC_T0_  (Address: 0x1cb72c)
+伪c代码:
+void __fastcall std::__heap_select<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+        int a1,
+        int a2,
+        unsigned int a3,
+        int (__fastcall *a4)(int, int))
+{
+  int v4; // r10
+  int i; // [sp+24h] [bp-C4h]
+  _BYTE v10[4]; // [sp+28h] [bp-C0h] BYREF
+  int v11; // [sp+2Ch] [bp-BCh] BYREF
+  _BYTE v12[12]; // [sp+30h] [bp-B8h] BYREF
+  __int64 v13; // [sp+3Ch] [bp-ACh]
+  int v14; // [sp+44h] [bp-A4h]
+  int v15; // [sp+48h] [bp-A0h]
+  char v16; // [sp+4Ch] [bp-9Ch]
+  int *v17; // [sp+50h] [bp-98h]
+  _BYTE *v18; // [sp+54h] [bp-94h]
+
+  std::make_heap<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+    a1,
+    a2,
+    a4);
+  v17 = &v11;
+  v18 = v12;
+  for ( i = 0; ; i += 40 )
+  {
+    v4 = a2 + i;
+    if ( a2 + i >= a3 )
+      break;
+    if ( a4(a2 + i, a1) )
+    {
+      v10[0] = *(_BYTE *)(a2 + i);
+      std::wstring::basic_string(v17, a2 + 4 + i);
+      std::wstring::basic_string(v18, a2 + 8 + i);
+      *(_QWORD *)&v12[4] = *(_QWORD *)(a2 + 12 + i);
+      v13 = *(_QWORD *)(a2 + 20 + i);
+      v14 = *(_DWORD *)(v4 + 28);
+      v15 = *(_DWORD *)(v4 + 32);
+      v16 = *(_BYTE *)(v4 + 36);
+      std::__pop_heap<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,LeaderboardScore,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+        a1,
+        a2,
+        v4,
+        (int)v10,
+        a4);
+      std::wstring::~wstring(v18);
+      std::wstring::~wstring(v17);
+    }
+  }
+}
+
+
+4142. __ZSt8pop_heapIN9__gnu_cxx17__normal_iteratorIP16LeaderboardScoreSt6vectorIS2_SaIS2_EEEEPFbRKS2_S9_EEvT_SC_T0_  (Address: 0x1cba1c)
+伪c代码:
+void __fastcall std::pop_heap<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+        int a1,
+        int a2,
+        int (__fastcall *a3)(int, int))
+{
+  int v3; // r2
+  int v4; // r2
+  int v5; // [sp+8h] [bp-D0h]
+  _BYTE v9[4]; // [sp+18h] [bp-C0h] BYREF
+  int v10; // [sp+1Ch] [bp-BCh] BYREF
+  _DWORD v11[7]; // [sp+20h] [bp-B8h] BYREF
+  char v12; // [sp+3Ch] [bp-9Ch]
+  int *v13; // [sp+40h] [bp-98h]
+  _DWORD *v14; // [sp+44h] [bp-94h]
+
+  v5 = a2 - 40;
+  v9[0] = *(_BYTE *)(a2 - 40);
+  v13 = &v10;
+  std::wstring::basic_string(&v10, a2 - 36);
+  v14 = v11;
+  std::wstring::basic_string(v11, a2 - 32);
+  v3 = *(_DWORD *)(a2 - 28);
+  v11[2] = *(_DWORD *)(a2 - 24);
+  v11[1] = v3;
+  v4 = *(_DWORD *)(a2 - 20);
+  v11[4] = *(_DWORD *)(a2 - 16);
+  v11[3] = v4;
+  v11[5] = *(_DWORD *)(a2 - 12);
+  v11[6] = *(_DWORD *)(a2 - 8);
+  v12 = *(_BYTE *)(a2 - 4);
+  std::__pop_heap<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,LeaderboardScore,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+    a1,
+    v5,
+    v5,
+    (int)v9,
+    a3);
+  std::wstring::~wstring(v14);
+  std::wstring::~wstring(v13);
+}
+
+
+4143. __ZSt4swapI16LeaderboardScoreEvRT_S2_  (Address: 0x1cbca0)
+伪c代码:
+void __fastcall std::swap<LeaderboardScore>(char *a1, char *a2)
+{
+  int v2; // r2
+  int v3; // r3
+  char *v4; // [sp+8h] [bp-D0h]
+  char *v5; // [sp+Ch] [bp-CCh]
+  char v8; // [sp+18h] [bp-C0h]
+  int v9; // [sp+1Ch] [bp-BCh] BYREF
+  int v10; // [sp+20h] [bp-B8h] BYREF
+  int v11; // [sp+24h] [bp-B4h]
+  int v12; // [sp+28h] [bp-B0h]
+  __int64 v13; // [sp+2Ch] [bp-ACh]
+  int v14; // [sp+34h] [bp-A4h]
+  int v15; // [sp+38h] [bp-A0h]
+  char v16; // [sp+3Ch] [bp-9Ch]
+  int *v17; // [sp+40h] [bp-98h]
+  int *v18; // [sp+44h] [bp-94h]
+
+  v5 = a1 + 8;
+  v8 = *a1;
+  v17 = &v9;
+  v4 = a1 + 4;
+  std::wstring::basic_string(&v9, a1 + 4);
+  v18 = &v10;
+  std::wstring::basic_string(&v10, v5);
+  v2 = *((_DWORD *)a1 + 3);
+  v12 = *((_DWORD *)a1 + 4);
+  v11 = v2;
+  v13 = *(_QWORD *)(a1 + 20);
+  v14 = *((_DWORD *)a1 + 7);
+  v15 = *((_DWORD *)a1 + 8);
+  v16 = a1[36];
+  *a1 = *a2;
+  std::wstring::operator=(v4, a2 + 4);
+  std::wstring::operator=(v5, a2 + 8);
+  *(_QWORD *)(a1 + 12) = *(_QWORD *)(a2 + 12);
+  *(_QWORD *)(a1 + 20) = *(_QWORD *)(a2 + 20);
+  *((_DWORD *)a1 + 7) = *((_DWORD *)a2 + 7);
+  *((_DWORD *)a1 + 8) = *((_DWORD *)a2 + 8);
+  a1[36] = a2[36];
+  *a2 = v8;
+  std::wstring::operator=(a2 + 4, v17);
+  std::wstring::operator=(a2 + 8, v18);
+  v3 = v12;
+  *((_DWORD *)a2 + 3) = v11;
+  *((_DWORD *)a2 + 4) = v3;
+  *(_QWORD *)(a2 + 20) = v13;
+  *((_DWORD *)a2 + 7) = v14;
+  *((_DWORD *)a2 + 8) = v15;
+  a2[36] = v16;
+  std::wstring::~wstring(v18);
+  std::wstring::~wstring(v17);
+}
+
+
+4144. __ZSt16__introsort_loopIN9__gnu_cxx17__normal_iteratorIP16LeaderboardScoreSt6vectorIS2_SaIS2_EEEEiPFbRKS2_S9_EEvT_SC_T0_T1_  (Address: 0x1cbfe4)
+伪c代码:
+void __fastcall std::__introsort_loop<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,int,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+        int a1,
+        unsigned int a2,
+        int a3,
+        int (__fastcall *a4)(int, int))
+{
+  int v4; // r8
+  int v5; // r10
+  int v6; // r11
+  char *v7; // r8
+  char *i; // r10
+  int j; // r0
+  int v10; // r8
+  _BYTE v15[4]; // [sp+18h] [bp-C0h] BYREF
+  int v16; // [sp+1Ch] [bp-BCh] BYREF
+  _BYTE v17[12]; // [sp+20h] [bp-B8h] BYREF
+  __int64 v18; // [sp+2Ch] [bp-ACh]
+  int v19; // [sp+34h] [bp-A4h]
+  int v20; // [sp+38h] [bp-A0h]
+  char v21; // [sp+3Ch] [bp-9Ch]
+  int *v22; // [sp+40h] [bp-98h]
+  _BYTE *v23; // [sp+44h] [bp-94h]
+
+  v22 = &v16;
+  v23 = v17;
+  while ( 1 )
+  {
+    v10 = a2 - a1;
+    if ( (int)(a2 - a1) <= 640 )
+      break;
+    if ( !a3 )
+    {
+      std::__heap_select<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+        a1,
+        a2,
+        a2,
+        a4);
+      if ( v10 >= 41 )
+      {
+        do
+        {
+          std::pop_heap<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+            a1,
+            a2,
+            a4);
+          a2 -= 40;
+        }
+        while ( (int)(a2 - a1) > 40 );
+      }
+      return;
+    }
+    --a3;
+    v4 = a1 + 40 * (v10 / 80);
+    v5 = a2 - 40;
+    if ( ((int (*)(void))a4)() )
+    {
+      v6 = v4;
+      if ( a4(v4, a2 - 40) )
+        goto LABEL_13;
+      v4 = a1;
+    }
+    else
+    {
+      v6 = a1;
+      if ( a4(a1, a2 - 40) )
+        goto LABEL_13;
+    }
+    if ( !a4(v4, v5) )
+      v5 = v4;
+    v6 = v5;
+LABEL_13:
+    v15[0] = *(_BYTE *)v6;
+    std::wstring::basic_string(v22, v6 + 4);
+    std::wstring::basic_string(v23, v6 + 8);
+    *(_QWORD *)&v17[4] = *(_QWORD *)(v6 + 12);
+    v18 = *(_QWORD *)(v6 + 20);
+    v19 = *(_DWORD *)(v6 + 28);
+    v20 = *(_DWORD *)(v6 + 32);
+    v21 = *(_BYTE *)(v6 + 36);
+    v7 = (char *)a2;
+    for ( i = (char *)a1; ; i += 40 )
+    {
+      for ( j = a4((int)i, (int)v15); j; j = a4((int)i, (int)v15) )
+        i += 40;
+      do
+        v7 -= 40;
+      while ( a4((int)v15, (int)v7) );
+      if ( i >= v7 )
+        break;
+      std::swap<LeaderboardScore>(i, v7);
+    }
+    std::wstring::~wstring(v23);
+    std::wstring::~wstring(v22);
+    std::__introsort_loop<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,int,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+      i,
+      a2,
+      a3,
+      a4);
+    a2 = (unsigned int)i;
+  }
+}
+
+
+4145. __ZSt26__unguarded_insertion_sortIN9__gnu_cxx17__normal_iteratorIP16LeaderboardScoreSt6vectorIS2_SaIS2_EEEEPFbRKS2_S9_EEvT_SC_T0_  (Address: 0x1cc434)
+伪c代码:
+void __fastcall std::__unguarded_insertion_sort<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+        int a1,
+        int a2,
+        int (__fastcall *a3)(int, int))
+{
+  int v3; // r4
+  int v4; // r8
+  int v5; // r2
+  int v6; // r2
+  int v7; // [sp+8h] [bp-D0h]
+  int v10; // [sp+14h] [bp-C4h]
+  _BYTE v11[4]; // [sp+18h] [bp-C0h] BYREF
+  int v12; // [sp+1Ch] [bp-BCh] BYREF
+  _DWORD v13[7]; // [sp+20h] [bp-B8h] BYREF
+  char v14; // [sp+3Ch] [bp-9Ch]
+  int *v15; // [sp+40h] [bp-98h]
+  _DWORD *v16; // [sp+44h] [bp-94h]
+
+  v15 = &v12;
+  v16 = v13;
+  v10 = 0;
+  v3 = a1 + 12;
+  v4 = a1 + 20;
+  v7 = a1 - a2;
+  while ( v7 + v10 )
+  {
+    v11[0] = *(_BYTE *)(a1 + v10);
+    std::wstring::basic_string(v15, a1 + 4 + v10);
+    std::wstring::basic_string(v16, a1 + 8 + v10);
+    v5 = *(_DWORD *)(v3 + v10 + 4);
+    v13[1] = *(_DWORD *)(v3 + v10);
+    v13[2] = v5;
+    v6 = *(_DWORD *)(v4 + v10 + 4);
+    v13[3] = *(_DWORD *)(v4 + v10);
+    v13[4] = v6;
+    v13[5] = *(_DWORD *)(a1 + v10 + 28);
+    v13[6] = *(_DWORD *)(a1 + v10 + 32);
+    v14 = *(_BYTE *)(a1 + v10 + 36);
+    std::__unguarded_linear_insert<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,LeaderboardScore,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+      a1 + v10,
+      (int)v11,
+      a3);
+    std::wstring::~wstring(v16);
+    std::wstring::~wstring(v15);
+    v10 += 40;
+  }
+}
+
+
+4146. __ZSt16__insertion_sortIN9__gnu_cxx17__normal_iteratorIP16LeaderboardScoreSt6vectorIS2_SaIS2_EEEEPFbRKS2_S9_EEvT_SC_T0_  (Address: 0x1cc6ec)
+伪c代码:
+void __fastcall std::__insertion_sort<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+        int a1,
+        int a2,
+        int (__fastcall *a3)(int, int))
+{
+  int v3; // r5
+  int v4; // r0
+  int v5; // r0
+  unsigned int v6; // r8
+  int v7; // r0
+  int v8; // r1
+  int v9; // r4
+  int v10; // r0
+  int v11; // r3
+  int v12; // r1
+  int v13; // r12
+  int v14; // r2
+  int v15; // lr
+  int v16; // r9
+  int v17; // r9
+  int v18; // r11
+  int v19; // [sp+Ch] [bp-144h]
+  int v20; // [sp+10h] [bp-140h]
+  int v21; // [sp+14h] [bp-13Ch]
+  _QWORD *v22; // [sp+18h] [bp-138h]
+  int v23; // [sp+1Ch] [bp-134h]
+  _QWORD *v24; // [sp+20h] [bp-130h]
+  int v25; // [sp+24h] [bp-12Ch]
+  int v26; // [sp+28h] [bp-128h]
+  int v27; // [sp+2Ch] [bp-124h]
+  unsigned int i; // [sp+40h] [bp-110h]
+  int v31; // [sp+48h] [bp-108h]
+  int v32; // [sp+4Ch] [bp-104h]
+  _QWORD *v33; // [sp+54h] [bp-FCh]
+  _QWORD *v34; // [sp+5Ch] [bp-F4h]
+  char v35[4]; // [sp+60h] [bp-F0h] BYREF
+  int v36; // [sp+64h] [bp-ECh] BYREF
+  int v37; // [sp+68h] [bp-E8h] BYREF
+  __int64 v38; // [sp+6Ch] [bp-E4h]
+  __int64 v39; // [sp+74h] [bp-DCh]
+  int v40; // [sp+7Ch] [bp-D4h]
+  int v41; // [sp+80h] [bp-D0h]
+  char v42; // [sp+84h] [bp-CCh]
+  char v43[4]; // [sp+88h] [bp-C8h] BYREF
+  int v44; // [sp+8Ch] [bp-C4h] BYREF
+  _BYTE v45[12]; // [sp+90h] [bp-C0h] BYREF
+  __int64 v46; // [sp+9Ch] [bp-B4h]
+  int v47; // [sp+A4h] [bp-ACh]
+  int v48; // [sp+A8h] [bp-A8h]
+  char v49; // [sp+ACh] [bp-A4h]
+  int *v50; // [sp+B0h] [bp-A0h]
+  int *v51; // [sp+B4h] [bp-9Ch]
+  int *v52; // [sp+B8h] [bp-98h]
+  _BYTE *v53; // [sp+BCh] [bp-94h]
+
+  if ( a1 != a2 )
+  {
+    v50 = &v36;
+    v51 = &v37;
+    v52 = &v44;
+    v53 = v45;
+    v19 = a1 + 40 - a2;
+    v25 = a1 + 60;
+    v23 = a1 + 52;
+    v27 = a1 + 48;
+    v26 = a1 + 44;
+    v24 = (_QWORD *)(a1 + 20);
+    v22 = (_QWORD *)(a1 + 12);
+    v20 = a1 + 4;
+    v21 = a1 + 8;
+    for ( i = 0; v19 + i; i += 40 )
+    {
+      v3 = a1 + i;
+      v35[0] = *(_BYTE *)(a1 + i + 40);
+      std::wstring::basic_string(v50, v26 + i);
+      std::wstring::basic_string(v51, v27 + i);
+      v4 = *(_DWORD *)(v23 + i + 4);
+      LODWORD(v38) = *(_DWORD *)(v23 + i);
+      HIDWORD(v38) = v4;
+      v5 = *(_DWORD *)(v25 + i + 4);
+      LODWORD(v39) = *(_DWORD *)(v25 + i);
+      HIDWORD(v39) = v5;
+      v40 = *(_DWORD *)(a1 + i + 68);
+      v41 = *(_DWORD *)(a1 + i + 72);
+      v42 = *(_BYTE *)(a1 + i + 76);
+      if ( a3((int)v35, a1) )
+      {
+        if ( (int)(i + 40) >= 1 )
+        {
+          v6 = 0;
+          v7 = (int)(i + 40) / 40;
+          v8 = (int)(i + 40) / -40;
+          if ( v7 > 0 )
+            v8 = -1;
+          v9 = v7 + v8 + 1;
+          v34 = &v24[i / 8];
+          v33 = &v22[i / 8];
+          v32 = v25 + i;
+          v31 = v23 + i;
+          do
+          {
+            *(_BYTE *)(v3 + v6 + 40) = *(_BYTE *)(v3 + v6);
+            std::wstring::operator=(v26 + i + v6, v20 + i + v6);
+            std::wstring::operator=(v27 + i + v6, v21 + i + v6);
+            v10 = v3 + v6;
+            v11 = v3 + v6;
+            v12 = v3 + v6;
+            v13 = v3 + v6;
+            v14 = v3 + v6;
+            v15 = v3 + v6;
+            --v9;
+            v16 = HIDWORD(v33[v6 / 8]);
+            *(_DWORD *)(v31 + v6) = v33[v6 / 8];
+            *(_DWORD *)(v31 + v6 + 4) = v16;
+            v17 = HIDWORD(v34[v6 / 8]);
+            *(_DWORD *)(v32 + v6) = v34[v6 / 8];
+            v18 = v32 + v6;
+            v6 -= 40;
+            *(_DWORD *)(v18 + 4) = v17;
+            *(_DWORD *)(v11 + 68) = *(_DWORD *)(v10 + 28);
+            *(_DWORD *)(v13 + 72) = *(_DWORD *)(v12 + 32);
+            *(_BYTE *)(v15 + 76) = *(_BYTE *)(v14 + 36);
+          }
+          while ( v9 );
+        }
+        *(_BYTE *)a1 = v35[0];
+        std::wstring::operator=(v20, v50);
+        std::wstring::operator=(v21, v51);
+        *v22 = v38;
+        *v24 = v39;
+        *(_DWORD *)(a1 + 28) = v40;
+        *(_DWORD *)(a1 + 32) = v41;
+        *(_BYTE *)(a1 + 36) = v42;
+      }
+      else
+      {
+        v43[0] = v35[0];
+        std::wstring::basic_string(v52, v50);
+        std::wstring::basic_string(v53, v51);
+        *(_QWORD *)&v45[4] = v38;
+        v46 = v39;
+        v47 = v40;
+        v48 = v41;
+        v49 = v42;
+        std::__unguarded_linear_insert<__gnu_cxx::__normal_iterator<LeaderboardScore *,std::vector<LeaderboardScore>>,LeaderboardScore,bool (*)(LeaderboardScore const&,LeaderboardScore const&)>(
+          a1 + 40 + i,
+          (int)v43,
+          a3);
+        std::wstring::~wstring(v53);
+        std::wstring::~wstring(v52);
+      }
+      std::wstring::~wstring(v51);
+      std::wstring::~wstring(v50);
+    }
+  }
+}
+
+
+4151. __ZNSt6vectorI16LeaderboardScoreSaIS0_EED1Ev  (Address: 0x1ce068)
+伪c代码:
+void __fastcall std::vector<LeaderboardScore>::~vector(int a1)
+{
+  int v1; // r5
+  int v2; // r6
+  int v3; // [sp+4h] [bp-9Ch]
+
+  v3 = *(_DWORD *)(a1 + 4);
+  v1 = *(_DWORD *)a1 + 8;
+  v2 = *(_DWORD *)a1 + 4;
+  while ( v1 - v3 != 8 )
+  {
+    std::wstring::~wstring(v1);
+    std::wstring::~wstring(v2);
+    v1 += 40;
+    v2 += 40;
+  }
+  if ( *(_DWORD *)a1 )
+    operator delete(*(void **)a1);
+}
+
+
+4184. ___tcf_26_11  (Address: 0x1d158c)
+伪c代码:
+int __tcf_26_11()
+{
+  std::wstring::~wstring(&unk_5E55B8);
+  std::wstring::~wstring(&unk_5E55B0);
+  std::wstring::~wstring(&unk_5E55A8);
+  std::wstring::~wstring(&unk_5E55A0);
+  return std::wstring::~wstring(&unk_5E5598);
+}
+
+
+7868. __ZNSt8_Rb_treeISbIwSt11char_traitsIwESaIwEESt4pairIKS3_PN4Sexy11DataElementEESt10_Select1stIS9_ESt4lessIS3_ESaIS9_EE14_M_create_nodeERKS9_  (Address: 0x323f90)
+伪c代码:
+_DWORD *__fastcall std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::DataElement *>,std::_Select1st<std::pair<std::wstring const,Sexy::DataElement *>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,Sexy::DataElement *>>>::_M_create_node(
+        int a1,
+        int a2)
+{
+  _DWORD *v4; // [sp+Ch] [bp-94h]
+
+  v4 = (_DWORD *)operator new(0x18u);
+  if ( v4 != (_DWORD *)-16 )
+  {
+    std::wstring::basic_string(v4 + 4, a2);
+    v4[5] = *(_DWORD *)(a2 + 4);
+  }
+  return v4;
+}
+
+
+7869. __ZNSt8_Rb_treeISbIwSt11char_traitsIwESaIwEESt4pairIKS3_PN4Sexy11DataElementEESt10_Select1stIS9_ESt4lessIS3_ESaIS9_EE16_M_insert_uniqueERKS9_  (Address: 0x324110)
+伪c代码:
+int __fastcall std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::DataElement *>,std::_Select1st<std::pair<std::wstring const,Sexy::DataElement *>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,Sexy::DataElement *>>>::_M_insert_unique(
+        int a1,
+        _DWORD *a2,
+        int a3)
+{
+  _Rb_tree_node_base *v3; // r4
+  _Rb_tree_node_base *v4; // r3
+  _Rb_tree_node_base *v8; // r10
+  int v9; // r0
+  _Rb_tree_node_base **p_M_left; // r3
+  unsigned int v11; // r1
+  _Rb_tree_node_base *v12; // r11
+  bool v13; // r11
+  _Rb_tree_node_base *node; // r5
+  int result; // r0
+
+  v3 = (_Rb_tree_node_base *)(a2 + 1);
+  v4 = (_Rb_tree_node_base *)a2[2];
+  v8 = (_Rb_tree_node_base *)(a2 + 1);
+  if ( !v4 )
+    goto LABEL_8;
+  do
+  {
+    v8 = v4;
+    v9 = std::wstring::compare(a3, &v4[1]);
+    p_M_left = &v8->_M_left;
+    if ( v9 >= 0 )
+      p_M_left = &v8->_M_right;
+    v11 = 0;
+    if ( v9 < 0 )
+      v11 = (unsigned int)v9 >> 31;
+    v4 = *p_M_left;
+  }
+  while ( v4 );
+  v12 = v8;
+  if ( v11 )
+  {
+LABEL_8:
+    if ( v8 == (_Rb_tree_node_base *)a2[3] )
+    {
+      v13 = 1;
+      if ( v3 != v8 )
+        v13 = std::wstring::compare(a3, &v8[1]) < 0;
+LABEL_11:
+      node = (_Rb_tree_node_base *)std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::DataElement *>,std::_Select1st<std::pair<std::wstring const,Sexy::DataElement *>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,Sexy::DataElement *>>>::_M_create_node(
+                                     (int)a2,
+                                     a3);
+      result = std::_Rb_tree_insert_and_rebalance(v13, node, v8, v3);
+      ++a2[5];
+      *(_DWORD *)a1 = node;
+      *(_BYTE *)(a1 + 4) = 1;
+      return result;
+    }
+    v12 = (_Rb_tree_node_base *)std::_Rb_tree_decrement(v8);
+  }
+  if ( std::wstring::compare(&v12[1], a3) < 0 )
+  {
+    v13 = 1;
+    if ( v3 != v8 )
+      v13 = std::wstring::compare(a3, &v8[1]) < 0;
+    goto LABEL_11;
+  }
+  result = 0;
+  *(_DWORD *)a1 = v12;
+  *(_BYTE *)(a1 + 4) = 0;
+  return result;
+}
+
+
+8150. ___tcf_0_82  (Address: 0x337870)
+伪c代码:
+int __tcf_0_82()
+{
+  return std::wstring::~wstring(&Sexy::DIALOG_YES_STRING);
+}
+
+
+8151. ___tcf_1_82  (Address: 0x33788c)
+伪c代码:
+int __tcf_1_82()
+{
+  return std::wstring::~wstring(&Sexy::DIALOG_NO_STRING);
+}
+
+
+8152. ___tcf_2_79  (Address: 0x3378a8)
+伪c代码:
+int __tcf_2_79()
+{
+  return std::wstring::~wstring(&Sexy::DIALOG_OK_STRING);
+}
+
+
+8153. ___tcf_3_77  (Address: 0x3378c4)
+伪c代码:
+int __tcf_3_77()
+{
+  return std::wstring::~wstring(&Sexy::DIALOG_CANCEL_STRING);
+}
+
+
+8348. __ZNSt8_Rb_treeISbIwSt11char_traitsIwESaIwEESt4pairIKS3_PN4Sexy11DataElementEESt10_Select1stIS9_ESt4lessIS3_ESaIS9_EE8_M_eraseEPSt13_Rb_tree_nodeIS9_E  (Address: 0x342ffc)
+伪c代码:
+void __fastcall std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::DataElement *>,std::_Select1st<std::pair<std::wstring const,Sexy::DataElement *>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,Sexy::DataElement *>>>::_M_erase(
+        int a1,
+        _DWORD *a2)
+{
+  _DWORD *v2; // r8
+
+  while ( a2 )
+  {
+    std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::DataElement *>,std::_Select1st<std::pair<std::wstring const,Sexy::DataElement *>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,Sexy::DataElement *>>>::_M_erase(
+      a1,
+      a2[3]);
+    v2 = (_DWORD *)a2[2];
+    std::wstring::~wstring(a2 + 4);
+    operator delete(a2);
+    a2 = v2;
+  }
+}
+
+
+8453. ___tcf_0_83  (Address: 0x347d80)
+伪c代码:
+int __tcf_0_83()
+{
+  std::wstring::~wstring(&unk_61DF20);
+  std::wstring::~wstring(&unk_61DF1C);
+  std::wstring::~wstring(&unk_61DF18);
+  return std::wstring::~wstring(&unk_61DF14);
+}
+
+
+9425. __ZNSt8_Rb_treeISbIwSt11char_traitsIwESaIwEESt4pairIKS3_S3_ESt10_Select1stIS6_ESt4lessIS3_ESaIS6_EE14_M_create_nodeERKS6_  (Address: 0x38d8e0)
+伪c代码:
+char *__fastcall std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_create_node(
+        int a1,
+        int a2)
+{
+  char *v4; // [sp+10h] [bp-98h]
+
+  v4 = (char *)operator new(0x18u);
+  if ( v4 != (char *)-16 )
+  {
+    std::wstring::basic_string(v4 + 16, a2);
+    std::wstring::basic_string(v4 + 20, a2 + 4);
+  }
+  return v4;
+}
+
+
+9444. __ZNSt8_Rb_treeISbIwSt11char_traitsIwESaIwEESt4pairIKS3_S3_ESt10_Select1stIS6_ESt4lessIS3_ESaIS6_EE16_M_insert_uniqueERKS6_  (Address: 0x38fe10)
+伪c代码:
+int __fastcall std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_insert_unique(
+        int a1,
+        _DWORD *a2,
+        int a3)
+{
+  _Rb_tree_node_base *v3; // r4
+  _Rb_tree_node_base *v4; // r3
+  _Rb_tree_node_base *v8; // r10
+  int v9; // r0
+  _Rb_tree_node_base **p_M_left; // r3
+  unsigned int v11; // r1
+  _Rb_tree_node_base *v12; // r11
+  bool v13; // r11
+  char *node; // r5
+  int result; // r0
+
+  v3 = (_Rb_tree_node_base *)(a2 + 1);
+  v4 = (_Rb_tree_node_base *)a2[2];
+  v8 = (_Rb_tree_node_base *)(a2 + 1);
+  if ( !v4 )
+    goto LABEL_8;
+  do
+  {
+    v8 = v4;
+    v9 = std::wstring::compare(a3, &v4[1]);
+    p_M_left = &v8->_M_left;
+    if ( v9 >= 0 )
+      p_M_left = &v8->_M_right;
+    v11 = 0;
+    if ( v9 < 0 )
+      v11 = (unsigned int)v9 >> 31;
+    v4 = *p_M_left;
+  }
+  while ( v4 );
+  v12 = v8;
+  if ( v11 )
+  {
+LABEL_8:
+    if ( v8 == (_Rb_tree_node_base *)a2[3] )
+    {
+      v13 = 1;
+      if ( v3 != v8 )
+        v13 = std::wstring::compare(a3, &v8[1]) < 0;
+LABEL_11:
+      node = std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_create_node(
+               (int)a2,
+               a3);
+      result = std::_Rb_tree_insert_and_rebalance(v13, (_Rb_tree_node_base *)node, v8, v3);
+      ++a2[5];
+      *(_DWORD *)a1 = node;
+      *(_BYTE *)(a1 + 4) = 1;
+      return result;
+    }
+    v12 = (_Rb_tree_node_base *)std::_Rb_tree_decrement(v8);
+  }
+  if ( std::wstring::compare(&v12[1], a3) < 0 )
+  {
+    v13 = 1;
+    if ( v3 != v8 )
+      v13 = std::wstring::compare(a3, &v8[1]) < 0;
+    goto LABEL_11;
+  }
+  result = 0;
+  *(_DWORD *)a1 = v12;
+  *(_BYTE *)(a1 + 4) = 0;
+  return result;
+}
+
+
+9445. __ZNSt8_Rb_treeISbIwSt11char_traitsIwESaIwEESt4pairIKS3_S3_ESt10_Select1stIS6_ESt4lessIS3_ESaIS6_EE16_M_insert_uniqueESt17_Rb_tree_iteratorIS6_ERKS6_  (Address: 0x38ffb0)
+伪c代码:
+char *__fastcall std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_insert_unique(
+        _DWORD *a1,
+        _Rb_tree_node_base *a2,
+        int a3)
+{
+  char *node; // r4
+  _Rb_tree_node_base *v6; // r6
+  bool v7; // r8
+  char *v8; // r0
+  _Rb_tree_node_base *v9; // r2
+  bool v10; // r0
+  _Rb_tree_node_base *v12; // r8
+  _Rb_tree_node_base *v13; // r10
+  bool v14; // r6
+  _Rb_tree_node_base *v15; // r1
+  int v16; // r0
+  bool v17; // r10
+  char *v18; // r0
+  int v19; // r10
+  char *v20; // r0
+  _Rb_tree_node_base *v22; // [sp+4h] [bp-34h]
+  int v23; // [sp+8h] [bp-30h] BYREF
+  int v24; // [sp+10h] [bp-28h] BYREF
+  int v25[8]; // [sp+18h] [bp-20h] BYREF
+
+  v22 = (_Rb_tree_node_base *)(a1 + 1);
+  if ( a1 + 1 != (_DWORD *)a2 )
+  {
+    v12 = a2 + 1;
+    if ( std::wstring::compare(a3, &a2[1]) >= 0 )
+    {
+      if ( std::wstring::compare(v12, a3) >= 0 )
+        return (char *)a2;
+      v13 = (_Rb_tree_node_base *)a1[4];
+      if ( v13 != a2 )
+      {
+        v13 = (_Rb_tree_node_base *)std::_Rb_tree_increment(a2);
+        if ( std::wstring::compare(a3, &v13[1]) >= 0 )
+        {
+          std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_insert_unique(
+            (int)v25,
+            a1,
+            a3);
+          return (char *)v25[0];
+        }
+        if ( !a2->_M_right )
+        {
+          v19 = std::wstring::compare(a3, v12);
+          node = std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_create_node(
+                   (int)a1,
+                   a3);
+          std::_Rb_tree_insert_and_rebalance(v19 < 0, (_Rb_tree_node_base *)node, a2, v22);
+          ++a1[5];
+          return node;
+        }
+        v14 = 1;
+        if ( !v13 && v22 )
+          v14 = std::wstring::compare(a3, &v13[1]) < 0;
+        goto LABEL_34;
+      }
+      v14 = 1;
+    }
+    else
+    {
+      v13 = (_Rb_tree_node_base *)a1[3];
+      if ( v13 != a2 )
+      {
+        v13 = (_Rb_tree_node_base *)std::_Rb_tree_decrement(a2);
+        if ( std::wstring::compare(&v13[1], a3) >= 0 )
+        {
+          std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_insert_unique(
+            (int)&v24,
+            a1,
+            a3);
+          return (char *)v24;
+        }
+        if ( v13->_M_right )
+        {
+          v17 = 1;
+          if ( !a2 )
+            v17 = std::wstring::compare(a3, v12) < 0;
+          v18 = std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_create_node(
+                  (int)a1,
+                  a3);
+          v9 = a2;
+          node = v18;
+          v10 = v17;
+          goto LABEL_8;
+        }
+        v14 = 1;
+        if ( v22 == v13 )
+          goto LABEL_34;
+        v16 = a3;
+        v15 = v13 + 1;
+        goto LABEL_14;
+      }
+      v14 = 1;
+      if ( v13 )
+      {
+LABEL_34:
+        v20 = std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_create_node(
+                (int)a1,
+                a3);
+        v9 = v13;
+        node = v20;
+        v10 = v14;
+LABEL_8:
+        std::_Rb_tree_insert_and_rebalance(v10, (_Rb_tree_node_base *)node, v9, v22);
+        ++a1[5];
+        return node;
+      }
+    }
+    if ( v22 != v13 )
+    {
+      v15 = v13 + 1;
+      v16 = a3;
+LABEL_14:
+      v14 = std::wstring::compare(v16, v15) < 0;
+      goto LABEL_34;
+    }
+    goto LABEL_34;
+  }
+  if ( a1[5] && std::wstring::compare(a1[4] + 16, a3) < 0 )
+  {
+    v6 = (_Rb_tree_node_base *)a1[4];
+    v7 = 1;
+    if ( v22 != v6 )
+      v7 = std::wstring::compare(a3, &v6[1]) < 0;
+    v8 = std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_create_node(
+           (int)a1,
+           a3);
+    v9 = v6;
+    node = v8;
+    v10 = v7;
+    goto LABEL_8;
+  }
+  std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_insert_unique(
+    (int)&v23,
+    a1,
+    a3);
+  return (char *)v23;
+}
+
+
+9446. __ZNSt3mapISbIwSt11char_traitsIwESaIwEES3_St4lessIS3_ESaISt4pairIKS3_S3_EEEixERS7_  (Address: 0x3902bc)
+伪c代码:
+char *__fastcall std::map<std::wstring,std::wstring>::operator[](_DWORD *a1, int a2)
+{
+  int *v2; // r5
+  char *inserted; // r8
+  int v4; // r10
+  _BYTE v8[4]; // [sp+8h] [bp-A8h] BYREF
+  int v9; // [sp+Ch] [bp-A4h] BYREF
+  _BYTE v10[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE *v11; // [sp+18h] [bp-98h]
+  int *v12; // [sp+1Ch] [bp-94h]
+
+  v2 = a1 + 2;
+  inserted = (char *)(a1 + 1);
+  while ( 1 )
+  {
+    v4 = *v2;
+    if ( !*v2 )
+      break;
+    if ( std::wstring::compare(v4 + 16, a2) >= 0 )
+    {
+      inserted = (char *)v4;
+      v2 = (int *)(v4 + 8);
+    }
+    else
+    {
+      v2 = (int *)(v4 + 12);
+    }
+  }
+  if ( inserted == (char *)(a1 + 1) || std::wstring::compare(a2, inserted + 16) < 0 )
+  {
+    std::wstring::basic_string(v10);
+    v11 = v8;
+    std::wstring::basic_string(v8, a2);
+    v12 = &v9;
+    std::wstring::basic_string(&v9, v10);
+    inserted = std::_Rb_tree<std::wstring,std::pair<std::wstring const,std::wstring>,std::_Select1st<std::pair<std::wstring const,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>>::_M_insert_unique(
+                 a1,
+                 (_Rb_tree_node_base *)inserted,
+                 (int)v8);
+    std::wstring::~wstring(v12);
+    std::wstring::~wstring(v11);
+    std::wstring::~wstring(v10);
+  }
+  return inserted + 20;
+}
+
+
+9609. __ZNSt8_Rb_treeISbIwSt11char_traitsIwESaIwEESt4pairIKS3_PN4Sexy11UserProfileEESt10_Select1stIS9_ENS6_17WStringLessNoCaseESaIS9_EE8_M_eraseEPSt13_Rb_tree_nodeIS9_E  (Address: 0x39d8fc)
+伪c代码:
+void __fastcall std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_erase(
+        int a1,
+        _DWORD *a2)
+{
+  _DWORD *v2; // r8
+
+  while ( a2 )
+  {
+    std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_erase(
+      a1,
+      a2[3]);
+    v2 = (_DWORD *)a2[2];
+    std::wstring::~wstring(a2 + 4);
+    operator delete(a2);
+    a2 = v2;
+  }
+}
+
+
+9612. __ZNSt8_Rb_treeISbIwSt11char_traitsIwESaIwEESt4pairIKS3_PN4Sexy11UserProfileEESt10_Select1stIS9_ENS6_17WStringLessNoCaseESaIS9_EE4findERS5_  (Address: 0x39dbd8)
+伪c代码:
+int __fastcall std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::find(
+        int a1,
+        int a2)
+{
+  int *v2; // r0
+  int v4; // r5
+  __darwin_ct_rune_t *v5; // r8
+  __darwin_ct_rune_t *i; // r10
+  __darwin_ct_rune_t v7; // r11
+  __darwin_ct_rune_t v8; // r0
+  int v9; // r6
+  __darwin_ct_rune_t *v10; // r4
+  __darwin_ct_rune_t *j; // r6
+  __darwin_ct_rune_t v12; // r8
+  __darwin_ct_rune_t v13; // r0
+  int v15; // [sp+0h] [bp-1Ch]
+
+  v15 = a1 + 4;
+  v2 = (int *)(a1 + 8);
+  v4 = v15;
+  while ( 1 )
+  {
+    v9 = *v2;
+    if ( !*v2 )
+      break;
+    v5 = (__darwin_ct_rune_t *)std::wstring::c_str(v9 + 16);
+    for ( i = (__darwin_ct_rune_t *)std::wstring::c_str(a2); ; ++i )
+    {
+      v7 = __tolower(*v5);
+      v8 = __tolower(*i);
+      if ( v7 != v8 )
+        break;
+      if ( !v7 )
+        goto LABEL_7;
+      ++v5;
+    }
+    if ( v7 - v8 >= 0 )
+    {
+LABEL_7:
+      v2 = (int *)(v9 + 8);
+      v4 = v9;
+      continue;
+    }
+    v2 = (int *)(v9 + 12);
+  }
+  if ( v4 != v15 )
+  {
+    v10 = (__darwin_ct_rune_t *)std::wstring::c_str(a2);
+    for ( j = (__darwin_ct_rune_t *)std::wstring::c_str(v4 + 16); ; ++j )
+    {
+      v12 = __tolower(*v10);
+      v13 = __tolower(*j);
+      if ( v12 != v13 )
+        break;
+      if ( !v12 )
+        return v4;
+      ++v10;
+    }
+    if ( v12 - v13 >= 0 )
+      return v4;
+  }
+  return v15;
+}
+
+
+9613. __ZNSt8_Rb_treeISbIwSt11char_traitsIwESaIwEESt4pairIKS3_PN4Sexy11UserProfileEESt10_Select1stIS9_ENS6_17WStringLessNoCaseESaIS9_EE14_M_create_nodeERKS9_  (Address: 0x39dce8)
+伪c代码:
+_DWORD *__fastcall std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_create_node(
+        int a1,
+        int a2)
+{
+  _DWORD *v4; // [sp+Ch] [bp-94h]
+
+  v4 = (_DWORD *)operator new(0x18u);
+  if ( v4 != (_DWORD *)-16 )
+  {
+    std::wstring::basic_string(v4 + 4, a2);
+    v4[5] = *(_DWORD *)(a2 + 4);
+  }
+  return v4;
+}
+
+
+9614. __ZNSt8_Rb_treeISbIwSt11char_traitsIwESaIwEESt4pairIKS3_PN4Sexy11UserProfileEESt10_Select1stIS9_ENS6_17WStringLessNoCaseESaIS9_EE9_M_insertEPSt18_Rb_tree_node_baseSG_RKS9_  (Address: 0x39de68)
+伪c代码:
+_Rb_tree_node_base *__fastcall std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_insert(
+        int a1,
+        int a2,
+        _Rb_tree_node_base *a3,
+        int a4)
+{
+  _Rb_tree_node_base *v5; // r0
+  bool v6; // r5
+  __darwin_ct_rune_t *v9; // r5
+  __darwin_ct_rune_t *i; // r10
+  __darwin_ct_rune_t v11; // r11
+  __darwin_ct_rune_t v12; // r0
+  _Rb_tree_node_base *node; // r6
+  _Rb_tree_node_base *v15; // [sp+0h] [bp-1Ch]
+
+  v5 = (_Rb_tree_node_base *)(a1 + 4);
+  v6 = 1;
+  v15 = v5;
+  if ( !a2 && v5 != a3 )
+  {
+    v9 = (__darwin_ct_rune_t *)std::wstring::c_str(a4);
+    for ( i = (__darwin_ct_rune_t *)std::wstring::c_str(&a3[1]); ; ++i )
+    {
+      v11 = __tolower(*v9);
+      v12 = __tolower(*i);
+      if ( v11 != v12 )
+      {
+        v6 = v11 - v12 < 0;
+        goto LABEL_9;
+      }
+      if ( !v11 )
+        break;
+      ++v9;
+    }
+    v6 = 0;
+  }
+LABEL_9:
+  node = (_Rb_tree_node_base *)std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_create_node(
+                                 a1,
+                                 a4);
+  std::_Rb_tree_insert_and_rebalance(v6, node, a3, v15);
+  ++*(_DWORD *)(a1 + 20);
+  return node;
+}
+
+
+9615. __ZNSt8_Rb_treeISbIwSt11char_traitsIwESaIwEESt4pairIKS3_PN4Sexy11UserProfileEESt10_Select1stIS9_ENS6_17WStringLessNoCaseESaIS9_EE16_M_insert_uniqueERKS9_  (Address: 0x39df44)
+伪c代码:
+_Rb_tree_node_base *__fastcall std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_insert_unique(
+        int a1,
+        int a2,
+        int a3)
+{
+  _Rb_tree_node_base *v3; // r3
+  _Rb_tree_node_base *v5; // r5
+  __darwin_ct_rune_t *v6; // r8
+  __darwin_ct_rune_t *i; // r10
+  __darwin_ct_rune_t v8; // r11
+  __darwin_ct_rune_t v9; // r0
+  unsigned int v10; // r0
+  _Rb_tree_node_base **p_M_left; // r3
+  _Rb_tree_node_base *v12; // r6
+  _Rb_tree_node_base *result; // r0
+  __darwin_ct_rune_t *v14; // r8
+  __darwin_ct_rune_t *j; // r10
+  __darwin_ct_rune_t v16; // r11
+  __darwin_ct_rune_t v17; // r0
+
+  v3 = *(_Rb_tree_node_base **)(a2 + 8);
+  if ( v3 )
+  {
+    do
+    {
+      v5 = v3;
+      v6 = (__darwin_ct_rune_t *)std::wstring::c_str(a3);
+      for ( i = (__darwin_ct_rune_t *)std::wstring::c_str(&v5[1]); ; ++i )
+      {
+        v8 = __tolower(*v6);
+        v9 = __tolower(*i);
+        if ( v8 != v9 )
+          break;
+        if ( !v8 )
+          goto LABEL_9;
+        ++v6;
+      }
+      if ( v8 - v9 < 0 )
+      {
+        v10 = (unsigned int)(v8 - v9) >> 31;
+        p_M_left = &v5->_M_left;
+        goto LABEL_10;
+      }
+LABEL_9:
+      p_M_left = &v5->_M_right;
+      v10 = 0;
+LABEL_10:
+      v3 = *p_M_left;
+    }
+    while ( v3 );
+    v12 = v5;
+    if ( !v10 )
+      goto LABEL_15;
+  }
+  else
+  {
+    v5 = (_Rb_tree_node_base *)(a2 + 4);
+  }
+  if ( v5 == *(_Rb_tree_node_base **)(a2 + 12) )
+  {
+LABEL_13:
+    result = std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_insert(
+               a2,
+               0,
+               v5,
+               a3);
+    *(_DWORD *)a1 = result;
+    *(_BYTE *)(a1 + 4) = 1;
+    return result;
+  }
+  v12 = (_Rb_tree_node_base *)std::_Rb_tree_decrement(v5);
+LABEL_15:
+  v14 = (__darwin_ct_rune_t *)std::wstring::c_str(&v12[1]);
+  for ( j = (__darwin_ct_rune_t *)std::wstring::c_str(a3); ; ++j )
+  {
+    v16 = __tolower(*v14);
+    v17 = __tolower(*j);
+    if ( v16 != v17 )
+      break;
+    if ( !v16 )
+      goto LABEL_20;
+    ++v14;
+  }
+  if ( v16 - v17 < 0 )
+    goto LABEL_13;
+LABEL_20:
+  result = (_Rb_tree_node_base *)a1;
+  *(_DWORD *)a1 = v12;
+  *(_BYTE *)(a1 + 4) = 0;
+  return result;
+}
+
+
+9616. __ZNSt8_Rb_treeISbIwSt11char_traitsIwESaIwEESt4pairIKS3_PN4Sexy11UserProfileEESt10_Select1stIS9_ENS6_17WStringLessNoCaseESaIS9_EE16_M_insert_uniqueESt17_Rb_tree_iteratorIS9_ERKS9_  (Address: 0x39e0d4)
+伪c代码:
+_Rb_tree_node_base *__fastcall std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_insert_unique(
+        _DWORD *a1,
+        _Rb_tree_node_base *a2,
+        int a3)
+{
+  __darwin_ct_rune_t *v4; // r5
+  __darwin_ct_rune_t *i; // r6
+  __darwin_ct_rune_t v6; // r8
+  __darwin_ct_rune_t v7; // r0
+  _Rb_tree_node_base *v9; // r2
+  __darwin_ct_rune_t *v11; // r6
+  __darwin_ct_rune_t *j; // r8
+  __darwin_ct_rune_t v13; // r10
+  __darwin_ct_rune_t v14; // r0
+  int v15; // r1
+  int v16; // r0
+  _Rb_tree_node_base *v17; // r6
+  __darwin_ct_rune_t *v18; // r8
+  __darwin_ct_rune_t *k; // r10
+  __darwin_ct_rune_t v20; // r11
+  __darwin_ct_rune_t v21; // r0
+  __darwin_ct_rune_t *v22; // r6
+  __darwin_ct_rune_t *m; // r8
+  __darwin_ct_rune_t v24; // r10
+  __darwin_ct_rune_t v25; // r0
+  __darwin_ct_rune_t *v26; // r8
+  __darwin_ct_rune_t *n; // r10
+  __darwin_ct_rune_t v28; // r11
+  __darwin_ct_rune_t v29; // r0
+  int v31; // [sp+8h] [bp-30h] BYREF
+  int v32; // [sp+10h] [bp-28h] BYREF
+  _DWORD v33[8]; // [sp+18h] [bp-20h] BYREF
+
+  if ( a1 + 1 == (_DWORD *)a2 )
+  {
+    if ( !a1[5] )
+      goto LABEL_8;
+    v4 = (__darwin_ct_rune_t *)std::wstring::c_str(a1[4] + 16);
+    for ( i = (__darwin_ct_rune_t *)std::wstring::c_str(a3); ; ++i )
+    {
+      v6 = __tolower(*v4);
+      v7 = __tolower(*i);
+      if ( v6 != v7 )
+        break;
+      if ( !v6 )
+        goto LABEL_8;
+      ++v4;
+    }
+    if ( v6 - v7 >= 0 )
+    {
+LABEL_8:
+      std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_insert_unique(
+        (int)&v31,
+        (int)a1,
+        a3);
+      return (_Rb_tree_node_base *)v31;
+    }
+    v9 = (_Rb_tree_node_base *)a1[4];
+  }
+  else
+  {
+    v11 = (__darwin_ct_rune_t *)std::wstring::c_str(a3);
+    for ( j = (__darwin_ct_rune_t *)std::wstring::c_str(&a2[1]); ; ++j )
+    {
+      v13 = __tolower(*v11);
+      v14 = __tolower(*j);
+      if ( v13 != v14 )
+        break;
+      if ( !v13 )
+        goto LABEL_28;
+      ++v11;
+    }
+    if ( v13 - v14 < 0 )
+    {
+      v15 = a1[3];
+      if ( (_Rb_tree_node_base *)v15 == a2 )
+      {
+        v16 = (int)a1;
+        v9 = (_Rb_tree_node_base *)a1[3];
+      }
+      else
+      {
+        v17 = (_Rb_tree_node_base *)std::_Rb_tree_decrement(a2);
+        v18 = (__darwin_ct_rune_t *)std::wstring::c_str(&v17[1]);
+        for ( k = (__darwin_ct_rune_t *)std::wstring::c_str(a3); ; ++k )
+        {
+          v20 = __tolower(*v18);
+          v21 = __tolower(*k);
+          if ( v20 != v21 )
+            break;
+          if ( !v20 )
+            goto LABEL_27;
+          ++v18;
+        }
+        if ( v20 - v21 >= 0 )
+        {
+LABEL_27:
+          std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_insert_unique(
+            (int)&v32,
+            (int)a1,
+            a3);
+          return (_Rb_tree_node_base *)v32;
+        }
+        if ( !v17->_M_right )
+        {
+          v15 = 0;
+          v16 = (int)a1;
+          goto LABEL_24;
+        }
+        v16 = (int)a1;
+        v15 = (int)a2;
+        v9 = a2;
+      }
+      return std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_insert(
+               v16,
+               v15,
+               v9,
+               a3);
+    }
+LABEL_28:
+    v22 = (__darwin_ct_rune_t *)std::wstring::c_str(&a2[1]);
+    for ( m = (__darwin_ct_rune_t *)std::wstring::c_str(a3); ; ++m )
+    {
+      v24 = __tolower(*v22);
+      v25 = __tolower(*m);
+      if ( v24 != v25 )
+        break;
+      if ( !v24 )
+        return a2;
+      ++v22;
+    }
+    if ( v24 - v25 >= 0 )
+      return a2;
+    v9 = (_Rb_tree_node_base *)a1[4];
+    if ( v9 != a2 )
+    {
+      v17 = (_Rb_tree_node_base *)std::_Rb_tree_increment(a2);
+      v26 = (__darwin_ct_rune_t *)std::wstring::c_str(a3);
+      for ( n = (__darwin_ct_rune_t *)std::wstring::c_str(&v17[1]); ; ++n )
+      {
+        v28 = __tolower(*v26);
+        v29 = __tolower(*n);
+        if ( v28 != v29 )
+          break;
+        if ( !v28 )
+          goto LABEL_45;
+        ++v26;
+      }
+      if ( v28 - v29 >= 0 )
+      {
+LABEL_45:
+        std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_insert_unique(
+          (int)v33,
+          (int)a1,
+          a3);
+        return (_Rb_tree_node_base *)v33[0];
+      }
+      if ( a2->_M_right )
+      {
+        v16 = (int)a1;
+        v15 = (int)v17;
+LABEL_24:
+        v9 = v17;
+      }
+      else
+      {
+        v15 = 0;
+        v16 = (int)a1;
+        v9 = a2;
+      }
+      return std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_insert(
+               v16,
+               v15,
+               v9,
+               a3);
+    }
+  }
+  v15 = 0;
+  v16 = (int)a1;
+  return std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_insert(
+           v16,
+           v15,
+           v9,
+           a3);
+}
+
+
+9617. __ZNSt3mapISbIwSt11char_traitsIwESaIwEEPN4Sexy11UserProfileENS4_17WStringLessNoCaseESaISt4pairIKS3_S6_EEEixERS9_  (Address: 0x39e3c4)
+伪c代码:
+_Rb_tree_node_base **__fastcall std::map<std::wstring,Sexy::UserProfile *,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::operator[](
+        _DWORD *a1,
+        int a2)
+{
+  _Rb_tree_node_base *inserted; // r4
+  _Rb_tree_node_base **p_M_left; // r5
+  __darwin_ct_rune_t *v4; // r5
+  __darwin_ct_rune_t *i; // r10
+  __darwin_ct_rune_t v6; // r11
+  __darwin_ct_rune_t v7; // r0
+  _Rb_tree_node_base *v8; // r8
+  __darwin_ct_rune_t *v9; // r6
+  __darwin_ct_rune_t *j; // r8
+  __darwin_ct_rune_t v11; // r10
+  __darwin_ct_rune_t v12; // r0
+  char v16[4]; // [sp+10h] [bp-A0h] BYREF
+  int v17; // [sp+14h] [bp-9Ch]
+  char *v18; // [sp+1Ch] [bp-94h]
+
+  inserted = (_Rb_tree_node_base *)(a1 + 1);
+  p_M_left = (_Rb_tree_node_base **)(a1 + 2);
+  while ( 1 )
+  {
+    v8 = *p_M_left;
+    if ( !*p_M_left )
+      break;
+    v4 = (__darwin_ct_rune_t *)std::wstring::c_str(&v8[1]);
+    for ( i = (__darwin_ct_rune_t *)std::wstring::c_str(a2); ; ++i )
+    {
+      v6 = __tolower(*v4);
+      v7 = __tolower(*i);
+      if ( v6 != v7 )
+        break;
+      if ( !v6 )
+        goto LABEL_7;
+      ++v4;
+    }
+    if ( v6 - v7 >= 0 )
+    {
+LABEL_7:
+      p_M_left = &v8->_M_left;
+      inserted = v8;
+      continue;
+    }
+    p_M_left = &v8->_M_right;
+  }
+  if ( inserted == (_Rb_tree_node_base *)(a1 + 1) )
+    goto LABEL_16;
+  v9 = (__darwin_ct_rune_t *)std::wstring::c_str(a2);
+  for ( j = (__darwin_ct_rune_t *)std::wstring::c_str(&inserted[1]); ; ++j )
+  {
+    v11 = __tolower(*v9);
+    v12 = __tolower(*j);
+    if ( v11 != v12 )
+      break;
+    if ( !v11 )
+      return &inserted[1]._M_parent;
+    ++v9;
+  }
+  if ( v11 - v12 < 0 )
+  {
+LABEL_16:
+    v18 = v16;
+    std::wstring::basic_string(v16, a2);
+    v17 = 0;
+    inserted = std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_insert_unique(
+                 a1,
+                 inserted,
+                 (int)v16);
+    std::wstring::~wstring(v18);
+  }
+  return &inserted[1]._M_parent;
+}
+
+
+10214. ___tcf_1_85  (Address: 0x404008)
+伪c代码:
+int __tcf_1_85()
+{
+  return std::wstring::~wstring(&Sexy::FilesystemSaveGameContext::mEmptySexyString);
+}
+
+
+10354. __ZNSt8_Rb_treeIiSt4pairIKiSbIwSt11char_traitsIwESaIwEEESt10_Select1stIS6_ESt4lessIiESaIS6_EE8_M_eraseEPSt13_Rb_tree_nodeIS6_E  (Address: 0x40d040)
+伪c代码:
+void __fastcall std::_Rb_tree<int,std::pair<int const,std::wstring>,std::_Select1st<std::pair<int const,std::wstring>>,std::less<int>,std::allocator<std::pair<int const,std::wstring>>>::_M_erase(
+        int a1,
+        _DWORD *a2)
+{
+  _DWORD *v2; // r8
+
+  while ( a2 )
+  {
+    std::_Rb_tree<int,std::pair<int const,std::wstring>,std::_Select1st<std::pair<int const,std::wstring>>,std::less<int>,std::allocator<std::pair<int const,std::wstring>>>::_M_erase(
+      a1,
+      a2[3]);
+    v2 = (_DWORD *)a2[2];
+    std::wstring::~wstring(a2 + 5);
+    operator delete(a2);
+    a2 = v2;
+  }
+}
+
+
+10355. __ZNSt8_Rb_treeIiSt4pairIKiSbIwSt11char_traitsIwESaIwEEESt10_Select1stIS6_ESt4lessIiESaIS6_EE14_M_create_nodeERKS6_  (Address: 0x40d13c)
+伪c代码:
+_DWORD *__fastcall std::_Rb_tree<int,std::pair<int const,std::wstring>,std::_Select1st<std::pair<int const,std::wstring>>,std::less<int>,std::allocator<std::pair<int const,std::wstring>>>::_M_create_node(
+        int a1,
+        _DWORD *a2)
+{
+  _DWORD *v4; // [sp+Ch] [bp-94h]
+
+  v4 = (_DWORD *)operator new(0x18u);
+  if ( v4 != (_DWORD *)-16 )
+  {
+    v4[4] = *a2;
+    std::wstring::basic_string(v4 + 5, a2 + 1);
+  }
+  return v4;
+}
+
+
+10358. __ZNSt3mapIiSbIwSt11char_traitsIwESaIwEESt4lessIiESaISt4pairIKiS3_EEEixERS7_  (Address: 0x40d728)
+伪c代码:
+_Rb_tree_node_base **__fastcall std::map<int,std::wstring>::operator[](int a1, int *a2)
+{
+  _Rb_tree_node_base **p_M_left; // r5
+  _Rb_tree_node_base *inserted; // r6
+  _Rb_tree_node_base *v4; // r0
+  int v8; // [sp+8h] [bp-A0h] BYREF
+  int v9; // [sp+Ch] [bp-9Ch] BYREF
+  char v10[4]; // [sp+10h] [bp-98h] BYREF
+  int *v11; // [sp+14h] [bp-94h]
+
+  p_M_left = (_Rb_tree_node_base **)(a1 + 8);
+  inserted = (_Rb_tree_node_base *)(a1 + 4);
+  while ( 1 )
+  {
+    v4 = *p_M_left;
+    if ( !*p_M_left )
+      break;
+    if ( v4[1]._M_color >= *a2 )
+    {
+      inserted = *p_M_left;
+      p_M_left = &v4->_M_left;
+    }
+    else
+    {
+      p_M_left = &v4->_M_right;
+    }
+  }
+  if ( inserted == (_Rb_tree_node_base *)(a1 + 4) || *a2 < inserted[1]._M_color )
+  {
+    std::wstring::basic_string(v10);
+    v8 = *a2;
+    v11 = &v9;
+    std::wstring::basic_string(&v9, v10);
+    inserted = std::_Rb_tree<int,std::pair<int const,std::wstring>,std::_Select1st<std::pair<int const,std::wstring>>,std::less<int>,std::allocator<std::pair<int const,std::wstring>>>::_M_insert_unique(
+                 a1,
+                 inserted,
+                 &v8);
+    std::wstring::~wstring(v11);
+    std::wstring::~wstring(v10);
+  }
+  return &inserted[1]._M_parent;
+}
+
+
+10524. __ZSt24__uninitialized_copy_auxIN9__gnu_cxx17__normal_iteratorIPKSbIwSt11char_traitsIwESaIwEESt6vectorIS5_SaIS5_EEEEPS5_ET0_T_SE_SD_St12__false_type  (Address: 0x421b90)
+伪c代码:
+int __fastcall std::__uninitialized_copy_aux<__gnu_cxx::__normal_iterator<std::wstring const*,std::vector<std::wstring>>,std::wstring*>(
+        int a1,
+        int a2,
+        int a3)
+{
+  int v3; // r0
+  int v8; // [sp+10h] [bp-A0h]
+  int v9; // [sp+18h] [bp-98h]
+
+  v8 = 0;
+  v3 = 0;
+  while ( 1 )
+  {
+    v9 = v3;
+    if ( !(a1 - a2 + v8) )
+      break;
+    if ( a3 + v8 )
+      std::wstring::basic_string(a3 + v8, a1 + v8);
+    v3 = v9 + 1;
+    v8 += 4;
+  }
+  return a3 + v8;
+}
+
+
+10526. __ZNSt6vectorISbIwSt11char_traitsIwESaIwEESaIS3_EEaSERKS5_  (Address: 0x421ed0)
+伪c代码:
+void __fastcall __spoils<R1,R2,R3,R12> std::vector<std::wstring>::operator=(int a1, int *a2)
+{
+  int v2; // r4
+  int v3; // r3
+  char *v4; // r5
+  int v5; // r1
+  int v6; // r0
+  int v7; // r6
+  int v8; // r5
+  int v9; // r4
+  void *v10; // r0
+  _BYTE *v11; // r6
+  int v12; // r2
+  int v13; // r11
+  int v14; // r0
+  int v15; // r8
+  int v16; // r6
+  int v17; // r1
+  int v18; // r2
+  int v19; // r0
+  int v20; // r6
+  int v22; // [sp+8h] [bp-98h]
+  int *v23; // [sp+Ch] [bp-94h]
+
+  if ( a2 != v23 )
+  {
+    v2 = *a2;
+    v3 = a2[1];
+    v4 = (char *)*v23;
+    v5 = v3 - *a2;
+    v22 = v5 >> 2;
+    if ( (v23[2] - *v23) >> 2 >= (unsigned int)(v5 >> 2) )
+    {
+      v11 = (_BYTE *)v23[1];
+      v12 = (v11 - v4) >> 2;
+      if ( v12 < (unsigned int)v22 )
+      {
+        if ( v11 - v4 >= 1 )
+        {
+          v19 = -v12;
+          if ( v12 > 0 )
+            v19 = -1;
+          v20 = v12 + v19 + 1;
+          do
+          {
+            std::wstring::operator=(v4, v2);
+            --v20;
+            v2 += 4;
+            v4 += 4;
+          }
+          while ( v20 );
+          v2 = *a2;
+          v17 = a2[1];
+          v4 = (char *)*v23;
+          v18 = v23[1];
+        }
+        else
+        {
+          v17 = v3;
+          v18 = v23[1];
+        }
+        std::__uninitialized_copy_aux<std::wstring *,std::wstring *>(v2 + ((v18 - (_DWORD)v4) & 0xFFFFFFFC), v17, v18);
+      }
+      else
+      {
+        if ( v5 >= 1 )
+        {
+          v13 = *v23;
+          v14 = -v22;
+          if ( v22 > 0 )
+            v14 = -1;
+          v15 = v22 + v14;
+          v16 = v22 + v14 + 1;
+          do
+          {
+            std::wstring::operator=(v13, v2);
+            --v16;
+            v2 += 4;
+            v13 += 4;
+          }
+          while ( v16 );
+          v4 += 4 * v15 + 4;
+          v11 = (_BYTE *)v23[1];
+        }
+        for ( ; v11 != v4; v4 += 4 )
+          std::wstring::~wstring(v4);
+      }
+    }
+    else
+    {
+      v6 = std::vector<std::wstring>::_M_allocate_and_copy<__gnu_cxx::__normal_iterator<std::wstring const*,std::vector<std::wstring>>>(
+             (int)v23,
+             v5 >> 2,
+             v2,
+             v3);
+      v7 = *v23;
+      v8 = v23[1];
+      v9 = v6;
+      if ( *v23 == v8 )
+      {
+        v10 = (void *)*v23;
+      }
+      else
+      {
+        do
+        {
+          std::wstring::~wstring(v7);
+          v7 += 4;
+        }
+        while ( v8 != v7 );
+        v10 = (void *)*v23;
+      }
+      if ( v10 )
+        operator delete(v10);
+      *v23 = v9;
+      v23[2] = v9 + 4 * v22;
+    }
+    v23[1] = *v23 + 4 * v22;
+  }
+}
+
+
+10838. ___tcf_2_81  (Address: 0x43b080)
+伪c代码:
+int __tcf_2_81()
+{
+  return std::wstring::~wstring(&Sexy::Locale::gGrouping);
+}
+
+
+10839. ___tcf_3_79  (Address: 0x43b09c)
+伪c代码:
+int __tcf_3_79()
+{
+  return std::wstring::~wstring(&Sexy::Locale::gThousandSep);
+}
+
+
+11452. __ZNKSbIwSt11char_traitsIwESaIwEE13find_first_ofEwm  (Address: 0x484d64)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::find_first_of(int a1, int a2, int a3)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE13find_first_ofEwm(a1, a2, a3);
+}
+
+
+11453. __ZNKSbIwSt11char_traitsIwESaIwEE3endEv  (Address: 0x484d74)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::end(int a1)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE3endEv(a1);
+}
+
+
+11454. __ZNKSbIwSt11char_traitsIwESaIwEE4findEPKwm  (Address: 0x484d84)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::find(int a1, int a2, int a3)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE4findEPKwm(a1, a2, a3);
+}
+
+
+11455. __ZNKSbIwSt11char_traitsIwESaIwEE4findEwm  (Address: 0x484d94)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::find(int a1, int a2, int a3)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE4findEwm(a1, a2, a3);
+}
+
+
+11456. __ZNKSbIwSt11char_traitsIwESaIwEE4rendEv  (Address: 0x484da4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::rend(int a1, int a2)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE4rendEv(a1, a2);
+}
+
+
+11457. __ZNKSbIwSt11char_traitsIwESaIwEE4sizeEv  (Address: 0x484db4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::size(int a1)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE4sizeEv(a1);
+}
+
+
+11458. __ZNKSbIwSt11char_traitsIwESaIwEE5beginEv  (Address: 0x484dc4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::begin(int a1)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE5beginEv(a1);
+}
+
+
+11459. __ZNKSbIwSt11char_traitsIwESaIwEE5c_strEv  (Address: 0x484dd4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::c_str(int a1)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE5c_strEv(a1);
+}
+
+
+11460. __ZNKSbIwSt11char_traitsIwESaIwEE5emptyEv  (Address: 0x484de4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::empty(int a1)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE5emptyEv(a1);
+}
+
+
+11461. __ZNKSbIwSt11char_traitsIwESaIwEE5rfindEwm  (Address: 0x484df4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::rfind(int a1, int a2, int a3)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE5rfindEwm(a1, a2, a3);
+}
+
+
+11462. __ZNKSbIwSt11char_traitsIwESaIwEE6lengthEv  (Address: 0x484e04)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::length(int a1)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE6lengthEv(a1);
+}
+
+
+11463. __ZNKSbIwSt11char_traitsIwESaIwEE6rbeginEv  (Address: 0x484e14)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::rbegin(int a1, int a2)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE6rbeginEv(a1, a2);
+}
+
+
+11464. __ZNKSbIwSt11char_traitsIwESaIwEE6substrEmm  (Address: 0x484e24)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::substr(int a1, int a2, int a3, int a4)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE6substrEmm(a1, a2, a3, a4);
+}
+
+
+11465. __ZNKSbIwSt11char_traitsIwESaIwEE7compareEPKw  (Address: 0x484e34)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::compare(int a1, int a2)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE7compareEPKw(a1, a2);
+}
+
+
+11466. __ZNKSbIwSt11char_traitsIwESaIwEE7compareERKS2_  (Address: 0x484e44)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::compare(int a1, int a2)
+{
+  return __imp___ZNKSbIwSt11char_traitsIwESaIwEE7compareERKS2_(a1, a2);
+}
+
+
+11491. __ZNSbIwSt11char_traitsIwESaIwEE3endEv  (Address: 0x484fd4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::end(int a1)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE3endEv(a1);
+}
+
+
+11492. __ZNSbIwSt11char_traitsIwESaIwEE5beginEv  (Address: 0x484fe4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::begin(int a1)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE5beginEv(a1);
+}
+
+
+11493. __ZNSbIwSt11char_traitsIwESaIwEE5clearEv  (Address: 0x484ff4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::clear(int a1)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE5clearEv(a1);
+}
+
+
+11494. __ZNSbIwSt11char_traitsIwESaIwEE5eraseEN9__gnu_cxx17__normal_iteratorIPwS2_EES6_  (Address: 0x485004)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::erase(int a1, int a2, int a3)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE5eraseEN9__gnu_cxx17__normal_iteratorIPwS2_EES6_(a1, a2, a3);
+}
+
+
+11495. __ZNSbIwSt11char_traitsIwESaIwEE5eraseEmm  (Address: 0x485014)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::erase(int a1, int a2, int a3)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE5eraseEmm(a1, a2, a3);
+}
+
+
+11496. __ZNSbIwSt11char_traitsIwESaIwEE6appendEPKw  (Address: 0x485024)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::append(int a1, int a2)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE6appendEPKw(a1, a2);
+}
+
+
+11497. __ZNSbIwSt11char_traitsIwESaIwEE6appendEPKwm  (Address: 0x485034)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::append(int a1, int a2, int a3)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE6appendEPKwm(a1, a2, a3);
+}
+
+
+11498. __ZNSbIwSt11char_traitsIwESaIwEE6appendERKS2_  (Address: 0x485044)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::append(int a1, int a2)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE6appendERKS2_(a1, a2);
+}
+
+
+11499. __ZNSbIwSt11char_traitsIwESaIwEE6appendEmw  (Address: 0x485054)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::append(int a1, int a2, int a3)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE6appendEmw(a1, a2, a3);
+}
+
+
+11500. __ZNSbIwSt11char_traitsIwESaIwEE6assignEPKwm  (Address: 0x485064)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::assign(int a1, int a2, int a3)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE6assignEPKwm(a1, a2, a3);
+}
+
+
+11501. __ZNSbIwSt11char_traitsIwESaIwEE6insertEN9__gnu_cxx17__normal_iteratorIPwS2_EEmw  (Address: 0x485074)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::insert(int a1, int a2, int a3, int a4)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE6insertEN9__gnu_cxx17__normal_iteratorIPwS2_EEmw(a1, a2, a3, a4);
+}
+
+
+11502. __ZNSbIwSt11char_traitsIwESaIwEE6resizeEm  (Address: 0x485084)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::resize(int a1, int a2)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE6resizeEm(a1, a2);
+}
+
+
+11503. __ZNSbIwSt11char_traitsIwESaIwEE7replaceEmmPKw  (Address: 0x485094)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::replace(int a1, int a2, int a3, int a4)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE7replaceEmmPKw(a1, a2, a3, a4);
+}
+
+
+11504. __ZNSbIwSt11char_traitsIwESaIwEE7replaceEmmRKS2_  (Address: 0x4850a4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::replace(int a1, int a2, int a3, int a4)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE7replaceEmmRKS2_(a1, a2, a3, a4);
+}
+
+
+11505. __ZNSbIwSt11char_traitsIwESaIwEE7reserveEm  (Address: 0x4850b4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::reserve(int a1, int a2)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEE7reserveEm(a1, a2);
+}
+
+
+11506. __ZNSbIwSt11char_traitsIwESaIwEEC1EPKwRKS1_  (Address: 0x4850c4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::basic_string(int a1, int a2, int a3)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEEC1EPKwRKS1_(a1, a2, a3);
+}
+
+
+11507. __ZNSbIwSt11char_traitsIwESaIwEEC1EPKwmRKS1_  (Address: 0x4850d4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::basic_string(int a1, int a2, int a3, int a4)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEEC1EPKwmRKS1_(a1, a2, a3, a4);
+}
+
+
+11508. __ZNSbIwSt11char_traitsIwESaIwEEC1ERKS2_  (Address: 0x4850e4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::basic_string(int a1, int a2)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEEC1ERKS2_(a1, a2);
+}
+
+
+11509. __ZNSbIwSt11char_traitsIwESaIwEEC1EmwRKS1_  (Address: 0x4850f4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::basic_string(int a1)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEEC1EmwRKS1_(a1);
+}
+
+
+11510. __ZNSbIwSt11char_traitsIwESaIwEEC1Ev  (Address: 0x485104)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::basic_string(int a1)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEEC1Ev(a1);
+}
+
+
+11511. __ZNSbIwSt11char_traitsIwESaIwEED1Ev  (Address: 0x485114)
+伪c代码:
+// attributes: thunk
+int __fastcall std::wstring::~wstring(int a1)
+{
+  return __imp___ZNSbIwSt11char_traitsIwESaIwEED1Ev(a1);
+}
+

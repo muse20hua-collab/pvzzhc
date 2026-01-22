@@ -1,0 +1,3212 @@
+
+1532. __ZN6TodLib9DataArrayI4CoinE16DataArrayDisposeEv  (Address: 0x97cac)
+伪c代码:
+_DWORD *__fastcall TodLib::DataArray<Coin>::DataArrayDispose(int a1)
+{
+  _DWORD *result; // r0
+  int v3; // r1
+  _DWORD *v4; // r6
+  int v5; // r8
+  int v6; // r0
+
+  result = *(_DWORD **)a1;
+  if ( result )
+  {
+    v3 = *(_DWORD *)(a1 + 4);
+    if ( v3 > 0 )
+    {
+      v4 = result;
+      do
+      {
+        if ( v4[1] >= 0x10000u )
+        {
+          v5 = *(_DWORD *)(*v4 + 220);
+          Coin::~Coin(*(Coin **)v5);
+          free(*(void **)v5);
+          *(_DWORD *)v5 = 0;
+          v6 = *(_DWORD *)(a1 + 12);
+          *(_DWORD *)(a1 + 12) = (unsigned __int16)*(_DWORD *)(v5 + 4);
+          *(_DWORD *)(v5 + 4) = v6;
+          --*(_DWORD *)(a1 + 16);
+          result = *(_DWORD **)a1;
+          v3 = *(_DWORD *)(a1 + 4);
+        }
+        v4 += 2;
+      }
+      while ( &result[2 * v3] > v4 );
+      *(_DWORD *)(a1 + 4) = 0;
+      *(_DWORD *)(a1 + 12) = 0;
+      if ( !result )
+        goto LABEL_10;
+    }
+    else
+    {
+      *(_DWORD *)(a1 + 4) = 0;
+      *(_DWORD *)(a1 + 12) = 0;
+    }
+    operator delete[](result);
+LABEL_10:
+    result = 0;
+    *(_DWORD *)(a1 + 24) = 0;
+    *(_DWORD *)a1 = 0;
+    *(_DWORD *)(a1 + 4) = 0;
+    *(_DWORD *)(a1 + 8) = 0;
+    *(_DWORD *)(a1 + 12) = 0;
+    *(_DWORD *)(a1 + 16) = 0;
+  }
+  return result;
+}
+
+
+1722. __ZN4Coin14CoinInitializeEii8CoinType10CoinMotion  (Address: 0xb8d80)
+伪c代码:
+unsigned int __fastcall Coin::CoinInitialize(_DWORD *a1, __int32 a2, __int32 a3, int a4, int a5)
+{
+  int32x2_t v5; // d0
+  int32x2_t v6; // d1
+  float32x2_t v7; // d2
+  float32x2_t v8; // d8
+  float32x2_t v9; // d9
+  float32x2_t v11; // d0
+  float32x2_t v12; // d1
+  _DWORD *v13; // r8
+  int v14; // r0
+  float32x2_t v15; // d0
+  float32x2_t v16; // d10
+  int v17; // r0
+  _DWORD *v18; // r10
+  float v19; // r1
+  float v20; // r0
+  float32x2_t v21; // d0
+  float v22; // r11
+  float v23; // r1
+  float v24; // r0
+  int v25; // r2
+  int v26; // r3
+  float32x2_t v27; // d0
+  int v28; // r0
+  float32x2_t v29; // d0
+  float v30; // r1
+  float v31; // r0
+  float v32; // r11
+  float v33; // r1
+  float v34; // r0
+  float v35; // r1
+  int *v36; // r0
+  int v37; // r1
+  int v38; // r0
+  int v39; // r10
+  float32x2_t v40; // d0
+  float32x2_t v41; // d0
+  int v42; // r0
+  _DWORD *v43; // r10
+  float32x2_t v44; // d0
+  float v45; // r1
+  float v46; // r0
+  float32x2_t v47; // d0
+  float v48; // r11
+  float v49; // r1
+  float v50; // r0
+  float v51; // r1
+  unsigned __int32 v52; // r0
+  int AwardSeedForLevel; // r8
+  int v54; // r1
+  int v55; // r0
+  int *v56; // r8
+  Sexy::Image *v57; // r0
+  int RenderOrder; // r0
+  int *v59; // r0
+  int v60; // r1
+  int v61; // r0
+  int *v62; // r5
+  int v63; // r1
+  float v64; // r1
+  __int64 v65; // r0
+  int v66; // r0
+  float v67; // r1
+  __int32 v68; // r0
+  int v69; // r1
+  float32x2_t v70; // d0
+  int v71; // r0
+  float32x2_t v72; // d0
+  float v73; // r1
+  float32x2_t v74; // d0
+  int v75; // r1
+  int v76; // r0
+  int v77; // r2
+  int v78; // r3
+  unsigned int v79; // r1
+  bool v80; // zf
+  bool v81; // zf
+  bool v82; // zf
+  bool v83; // zf
+  bool v84; // zf
+  int IsFirstTimeAdventureMode; // r0
+  bool v86; // zf
+  unsigned int result; // r0
+  _DWORD v88[6]; // [sp+8h] [bp-C8h] BYREF
+  _DWORD v89[8]; // [sp+20h] [bp-B0h] BYREF
+  _DWORD v90[8]; // [sp+40h] [bp-90h] BYREF
+  _DWORD v91[8]; // [sp+60h] [bp-70h] BYREF
+  int v92[20]; // [sp+80h] [bp-50h] BYREF
+
+  v6.i32[0] = a3;
+  v5.i32[0] = a2;
+  v11 = vcvt_f32_s32(v5);
+  v12 = vcvt_f32_s32(v6);
+  *((_BYTE *)a1 + 68) = 0;
+  a1[25] = a4;
+  v13 = a1 + 30;
+  a1[12] = v11.i32[0];
+  a1[13] = v12.i32[0];
+  a1[4] = Sexy::Coin_InitializeDefault_Size;
+  a1[5] = dword_5927E4;
+  a1[24] = 0;
+  *((_BYTE *)a1 + 92) = 0;
+  a1[18] = 0;
+  a1[26] = a5;
+  a1[22] = 0;
+  a1[27] = 0;
+  a1[28] = 0;
+  a1[8] = Board::MakeRenderOrder((int)&loc_927C0, 0, 1);
+  a1[16] = 1065353216;
+  a1[29] = -1;
+  *((_BYTE *)a1 + 188) = 0;
+  *((_BYTE *)a1 + 189) = 0;
+  *((_BYTE *)a1 + 190) = 0;
+  a1[48] = 0;
+  PottedPlant::InitializePottedPlant(v13, -1);
+  *((_BYTE *)a1 + 216) = 0;
+  v14 = a1[25];
+  if ( (unsigned int)(v14 - 4) > 4 )
+  {
+    switch ( v14 )
+    {
+      case 1:
+        v7.i32[0] = -8.0;
+        v39 = 35;
+        break;
+      case 2:
+        v7.i32[0] = -8.0;
+        v39 = 116;
+        break;
+      case 3:
+        v11.i32[0] = -15.0;
+        v12.i32[0] = a1[12];
+        v12 = vadd_f32(v12, v11);
+        a1[12] = v12.i32[0];
+        v12.i32[0] = a1[13];
+        v27 = vadd_f32(v12, v11);
+        a1[13] = v27.i32[0];
+        v28 = LawnApp::AddReanimation(*a1, 0, 0, 0, 110, 1);
+        v27.i32[0] = -3.0;
+        v12.i32[0] = a1[12];
+        v18 = (_DWORD *)v28;
+        v29 = vadd_f32(v12, v27);
+        v31 = COERCE_FLOAT(Sexy::Scale((Sexy *)v29.i32[0], v30));
+        v29.i32[0] = 4.0;
+        v12.i32[0] = a1[13];
+        v32 = v31;
+        v11 = vadd_f32(v12, v29);
+        v34 = COERCE_FLOAT(Sexy::Scale((Sexy *)v11.i32[0], v33));
+        Reanimation::SetPosition((int)v18, v32, v34);
+        v18[4] = 0;
+        v18[1] = Sexy::Rand((Sexy *)0x3F7D70A4, v35);
+        v18[2] = RandRangeFloat(50.0, 80.0);
+        v25 = -1069547520;
+        v26 = 1082130432;
+        goto LABEL_7;
+      default:
+        goto LABEL_9;
+    }
+    v12.i32[0] = a1[12];
+    v11.f32[0] = Sexy::Coin_InitializeCoinPosition_Offset_X;
+    v40 = vsub_f32(v12, vcvt_f32_s32((int32x2_t)v11));
+    a1[12] = v40.i32[0];
+    v40.i32[0] = a1[13];
+    v41 = vadd_f32(v40, v7);
+    a1[13] = v41.i32[0];
+    v8.i32[0] = 9.0;
+    v42 = LawnApp::AddReanimation(*a1, 0, 0, 0, v39, 1);
+    v41.i32[0] = a1[12];
+    v43 = (_DWORD *)v42;
+    v44 = vadd_f32(v41, v8);
+    v46 = COERCE_FLOAT(Sexy::Scale((Sexy *)v44.i32[0], v45));
+    v44.i32[0] = a1[13];
+    v47 = vadd_f32(v44, v8);
+    v48 = v46;
+    v50 = COERCE_FLOAT(Sexy::Scale((Sexy *)v47.i32[0], v49));
+    Reanimation::SetPosition((int)v43, v48, v50);
+    v43[4] = 0;
+    v43[1] = Sexy::Rand((Sexy *)0x3F7D70A4, v51);
+    v8.i32[0] = v43[2];
+    v52 = RandRangeFloat(0.6, 1.0);
+    v25 = 1091567616;
+    v37 = (int)v43;
+    v47.i32[0] = v52;
+    v36 = a1 + 27;
+    v26 = 1091567616;
+    v11 = vmul_f32(v8, v47);
+    v43[2] = v11.i32[0];
+    goto LABEL_8;
+  }
+  v9.i32[0] = 0.5;
+  v11.i32[0] = a1[4];
+  v15 = vcvt_f32_s32((int32x2_t)v11);
+  v8.i32[0] = a1[5];
+  v16 = vmul_f32(v15, v9);
+  v17 = LawnApp::AddReanimation(*a1, 0, 0, 0, 22, 1);
+  v15.i32[0] = a1[12];
+  v18 = (_DWORD *)v17;
+  v20 = COERCE_FLOAT(Sexy::Scale((Sexy *)vadd_f32(v15, v16).i32[0], v19));
+  v21 = vcvt_f32_s32((int32x2_t)v8);
+  v22 = v20;
+  v8 = vmul_f32(v21, v9);
+  v21.i32[0] = a1[13];
+  v11 = vadd_f32(v21, v8);
+  v24 = COERCE_FLOAT(Sexy::Scale((Sexy *)v11.i32[0], v23));
+  Reanimation::SetPosition((int)v18, v22, v24);
+  v18[4] = 0;
+  v25 = v16.i32[0];
+  v26 = v8.i32[0];
+  v18[2] = 1086324736;
+LABEL_7:
+  v36 = a1 + 27;
+  v37 = (int)v18;
+LABEL_8:
+  AttachReanim(v36, v37, v25, v26);
+LABEL_9:
+  if ( LawnApp::IsStormyNightLevel((LawnApp *)*a1) )
+    a1[8] = Board::MakeRenderOrder((int)&loc_C3500, 0, 0);
+  v38 = a1[25];
+  switch ( v38 )
+  {
+    case 9:
+      a1[4] = Sexy::Image::GetCelWidth((Sexy::Image *)Sexy::IMAGE_SEEDPACKETS);
+      AwardSeedForLevel = -1;
+      a1[5] = Sexy::Image::GetCelHeight((Sexy::Image *)Sexy::IMAGE_SEEDPACKETS);
+      a1[8] = Board::MakeRenderOrder((int)&loc_C3500, 0, 0);
+      if ( LawnApp::IsFirstTimeAdventureMode((LawnApp *)*a1) )
+      {
+        v55 = a1[1];
+        AwardSeedForLevel = -1;
+        if ( v55 )
+        {
+          v54 = *(_DWORD *)(v55 + 22168);
+          AwardSeedForLevel = -1;
+          if ( v54 <= 50 )
+            AwardSeedForLevel = LawnApp::GetAwardSeedForLevel((LawnApp *)*a1, v54);
+        }
+      }
+      a1[29] = AwardSeedForLevel;
+      goto LABEL_51;
+    case 10:
+      v56 = &Sexy::IMAGE_TROPHY;
+      goto LABEL_21;
+    case 11:
+      v56 = &Sexy::IMAGE_SHOVEL;
+      goto LABEL_21;
+    case 12:
+      v56 = &Sexy::IMAGE_ALMANAC;
+      goto LABEL_21;
+    case 13:
+      v56 = &Sexy::IMAGE_CARKEYS;
+      goto LABEL_21;
+    case 14:
+      v56 = &Sexy::IMAGE_TROPHY_WATERINGCAN;
+      goto LABEL_21;
+    case 15:
+    case 20:
+      a1[4] = Sexy::Image::GetCelWidth((Sexy::Image *)Sexy::IMAGE_PRESENT);
+      a1[5] = Sexy::Image::GetCelHeight((Sexy::Image *)Sexy::IMAGE_PRESENT);
+      if ( LawnApp::IsSurvivalEndless(*a1, *(_DWORD *)(*a1 + 1888))
+        || LawnApp::IsEndlessIZombie(*a1, *(_DWORD *)(*a1 + 1888))
+        || LawnApp::IsEndlessScaryPotter(*a1) )
+      {
+LABEL_42:
+        v61 = ZenGarden::PickRandomSeedType(*(ZenGarden **)(*a1 + 1920), 0);
+      }
+      else
+      {
+        switch ( *(_DWORD *)(a1[1] + 22164) )
+        {
+          case 0:
+            v92[5] = 4;
+            v92[0] = 0;
+            v92[1] = 1;
+            v92[2] = 2;
+            v92[3] = 3;
+            v92[4] = 7;
+            v92[7] = 6;
+            v59 = v92;
+            v92[6] = 5;
+            goto LABEL_35;
+          case 1:
+            v91[5] = 13;
+            v91[0] = 8;
+            v91[1] = 9;
+            v91[2] = 10;
+            v91[3] = 11;
+            v91[4] = 12;
+            v91[7] = 15;
+            v59 = v91;
+            v91[6] = 14;
+            goto LABEL_35;
+          case 2:
+            v90[5] = 21;
+            v90[0] = 16;
+            v90[1] = 17;
+            v90[2] = 18;
+            v90[3] = 19;
+            v90[4] = 20;
+            v90[7] = 23;
+            v59 = v90;
+            v90[6] = 22;
+            goto LABEL_35;
+          case 3:
+            v89[5] = 29;
+            v89[0] = 24;
+            v89[1] = 25;
+            v89[2] = 26;
+            v89[3] = 27;
+            v89[4] = 28;
+            v89[7] = 31;
+            v59 = v89;
+            v89[6] = 30;
+LABEL_35:
+            v60 = 8;
+            break;
+          case 4:
+            v88[5] = 39;
+            v59 = v88;
+            v88[0] = 32;
+            v88[1] = 34;
+            v88[2] = 35;
+            v88[3] = 36;
+            v88[4] = 37;
+            v60 = 6;
+            break;
+          default:
+            goto LABEL_42;
+        }
+        v61 = TodPickFromArray(v59, (Sexy *)v60);
+      }
+      PottedPlant::InitializePottedPlant(v13, v61);
+      goto LABEL_51;
+    case 16:
+      v56 = &Sexy::IMAGE_TACO;
+      goto LABEL_21;
+    case 17:
+      v56 = &Sexy::IMAGE_ZOMBIE_NOTE_SMALL;
+      goto LABEL_21;
+    case 18:
+      a1[4] = Sexy::Image::GetCelWidth((Sexy::Image *)Sexy::IMAGE_SEEDPACKETS);
+      a1[5] = Sexy::Image::GetCelHeight((Sexy::Image *)Sexy::IMAGE_SEEDPACKETS);
+      RenderOrder = 500002;
+      goto LABEL_50;
+    case 19:
+    case 21:
+      v62 = &Sexy::IMAGE_MONEYBAG_HI_RES;
+      goto LABEL_48;
+    case 28:
+      v56 = &Sexy::IMAGE_BACON;
+LABEL_21:
+      a1[4] = Sexy::Image::GetCelWidth((Sexy::Image *)*v56);
+      v57 = (Sexy::Image *)*v56;
+      goto LABEL_49;
+    default:
+      v54 = v38 - 22;
+      if ( (unsigned int)(v38 - 22) > 1 )
+      {
+        if ( (unsigned int)(v38 - 24) > 2 )
+          goto LABEL_51;
+        v62 = &Sexy::IMAGE_PRESENT;
+      }
+      else
+      {
+        v62 = &Sexy::IMAGE_CHOCOLATE;
+      }
+LABEL_48:
+      a1[4] = Sexy::Image::GetCelWidth((Sexy::Image *)*v62);
+      v57 = (Sexy::Image *)*v62;
+LABEL_49:
+      a1[5] = Sexy::Image::GetCelHeight(v57);
+      RenderOrder = Board::MakeRenderOrder((int)&loc_C3500, 0, 0);
+LABEL_50:
+      a1[8] = RenderOrder;
+LABEL_51:
+      a1[4] = Sexy::Inverse((Sexy *)a1[4], v54);
+      a1[5] = Sexy::Inverse((Sexy *)a1[5], v63);
+      switch ( a1[26] )
+      {
+        case 0:
+          HIDWORD(v65) = Sexy::Coin_InitializeMotionFromSkyVelocity_Y;
+          LODWORD(v65) = 0;
+          *((_QWORD *)a1 + 7) = v65;
+          v66 = Sexy::Rand((Sexy *)0xFA, SHIDWORD(v65));
+          goto LABEL_54;
+        case 1:
+          *((_QWORD *)a1 + 7) = 0x3EA8F5C300000000LL;
+          v66 = Sexy::Rand((Sexy *)0xFA, 1051260355);
+LABEL_54:
+          a1[21] = Sexy::Coin_InitializeMotionFromSkyGround_Offset_Y + v66 + Sexy::BOARD_TOP_OFFSET;
+          goto LABEL_72;
+        case 2:
+          v11.i32[0] = -1076258406;
+          v12.i32[0] = Sexy::Rand((Sexy *)0x3FD9999A, v64);
+          v70 = vsub_f32(v11, v12);
+          a1[15] = v70.i32[0];
+          v68 = Sexy::Rand((Sexy *)0x3F4CCCCD, v67);
+          v70.i32[0] = -1093874483;
+          goto LABEL_60;
+        case 3:
+          v11.i32[0] = -3.0;
+          v12.i32[0] = Sexy::Rand((Sexy *)0x40000000, v64);
+          v72 = vsub_f32(v11, v12);
+          a1[15] = v72.i32[0];
+          v72.i32[0] = -0.5;
+          v12.i32[0] = Sexy::Rand((Sexy *)0x3F800000, v73);
+          v74 = vadd_f32(v12, v72);
+          a1[14] = v74.i32[0];
+          v8.i32[0] = a1[13];
+          v74.i32[0] = 1110704128;
+          v12.i32[0] = Sexy::Rand((Sexy *)0x14, v75);
+          v12 = vcvt_f32_s32((int32x2_t)v12);
+          v11 = (float32x2_t)vcvt_s32_f32(vadd_f32(vadd_f32(v8, v74), v12));
+          v76 = v11.i32[0];
+          a1[21] = v11.i32[0];
+          v77 = Sexy::BOARD_TOP_OFFSET;
+          v78 = Sexy::BOARD_TOP_OFFSET + 440;
+          if ( v11.i32[0] > Sexy::BOARD_TOP_OFFSET + 440 )
+          {
+            a1[21] = v78;
+            v76 = v78;
+            v77 = Sexy::BOARD_TOP_OFFSET;
+          }
+          if ( v76 < v77 + 80 )
+          {
+            a1[21] = v77 + 80;
+            v76 = v77 + 80;
+          }
+          v79 = a1[25];
+          if ( v79 > 0x1C || ((1 << v79) & 0x10077E00) == 0 )
+            goto LABEL_73;
+          a1[21] = v76 - 30;
+          goto LABEL_72;
+        case 4:
+          a1[15] = 0;
+          a1[14] = 0;
+          a1[21] = 600;
+          Coin::Collect((Coin *)a1);
+          goto LABEL_72;
+        case 5:
+          a1[15] = 0;
+          a1[14] = 0;
+          a1[21] = 600;
+          a1[8] = Board::MakeRenderOrder(800000, 0, 1);
+          goto LABEL_72;
+        case 6:
+          a1[15] = -1063256064;
+          a1[14] = -1069547520;
+          a1[12] = 1144750080;
+          v11.i32[0] = Sexy::BOARD_TOP_OFFSET;
+          v12.i32[0] = 1131741184;
+          v7.i32[0] = 1109393408;
+          v11 = vadd_f32(vcvt_f32_s32((int32x2_t)v11), v12);
+          a1[13] = v11.i32[0];
+          v12 = (float32x2_t)vcvt_s32_f32(vadd_f32(v11, v7));
+          a1[21] = v12.i32[0];
+          goto LABEL_72;
+        case 7:
+          v11.i32[0] = -1049310003;
+          v12.i32[0] = Sexy::Rand((Sexy *)0x4059999A, v64);
+          v70 = vsub_f32(v11, v12);
+          a1[15] = v70.i32[0];
+          v71 = a1[25];
+          if ( v71 == 8 )
+          {
+            v68 = Sexy::Rand((Sexy *)0x40E66666, *(float *)&v69);
+            v70.i32[0] = -1067030938;
+          }
+          else
+          {
+            if ( v71 != 7 )
+              goto LABEL_61;
+            v68 = Sexy::Rand((Sexy *)0x40666666, *(float *)&v69);
+            v70.i32[0] = -1075419546;
+          }
+LABEL_60:
+          v12.i32[0] = v68;
+          v70 = vadd_f32(v12, v70);
+          a1[14] = v70.i32[0];
+LABEL_61:
+          v8.i32[0] = a1[13];
+          v70.i32[0] = 15.0;
+          v12.i32[0] = Sexy::Rand((Sexy *)0x14, v69);
+          v12 = vcvt_f32_s32((int32x2_t)v12);
+          v11 = (float32x2_t)vcvt_s32_f32(vadd_f32(vadd_f32(v8, v70), v12));
+          a1[21] = v11.i32[0];
+          a1[16] = 1053609165;
+LABEL_72:
+          v79 = a1[25];
+LABEL_73:
+          if ( v79 == 5 )
+          {
+            v12.i32[0] = 0.5;
+          }
+          else
+          {
+            v12.i32[0] = 2.0;
+            if ( v79 != 6 && v79 != 8 )
+              v12.i32[0] = 1.0;
+          }
+          v11.i32[0] = a1[16];
+          a1[16] = vmul_f32(v11, v12).u32[0];
+          if ( v79 - 9 < 3 || v79 == 13 )
+            goto LABEL_102;
+          v80 = v79 == 12;
+          if ( v79 != 12 )
+            v80 = v79 == 14;
+          if ( v80 )
+            goto LABEL_102;
+          v81 = v79 == 16;
+          if ( v79 != 16 )
+            v81 = v79 == 28;
+          if ( v81 )
+            goto LABEL_102;
+          v82 = v79 == 17;
+          if ( v79 != 17 )
+            v82 = v79 == 19;
+          if ( v82 )
+            goto LABEL_102;
+          v83 = v79 == 21;
+          if ( v79 != 21 )
+            v83 = v79 == 20;
+          if ( v83 )
+            goto LABEL_102;
+          v84 = v79 == 23;
+          if ( v79 != 23 )
+            v84 = v79 == 27;
+          if ( v84 )
+            goto LABEL_102;
+          if ( v79 - 1 <= 1 )
+          {
+            IsFirstTimeAdventureMode = LawnApp::IsFirstTimeAdventureMode((LawnApp *)*a1);
+            v86 = IsFirstTimeAdventureMode == 0;
+            if ( IsFirstTimeAdventureMode )
+            {
+              IsFirstTimeAdventureMode = a1[1];
+              v86 = IsFirstTimeAdventureMode == 0;
+            }
+            if ( !v86
+              && *(_DWORD *)(IsFirstTimeAdventureMode + 22168) == 11
+              && !*(_BYTE *)(IsFirstTimeAdventureMode + 22684) )
+            {
+              goto LABEL_102;
+            }
+          }
+          if ( (unsigned int)(a1[25] - 24) <= 2 )
+LABEL_102:
+            *((_BYTE *)a1 + 188) = 1;
+          result = a1[26];
+          if ( result != 5 )
+          {
+            result = a1[25];
+            if ( result <= 0x1A && ((1 << result) & 0x7D00008) != 0 )
+              return LawnApp::PlayFoley(*a1, 93);
+          }
+          return result;
+        default:
+          goto LABEL_72;
+      }
+  }
+}
+
+
+1723. __ZN4Coin7IsMoneyEv  (Address: 0xb999c)
+伪c代码:
+bool __fastcall Coin::IsMoney(Coin *this)
+{
+  return (unsigned int)(*((_DWORD *)this + 25) - 1) < 3;
+}
+
+
+1724. __ZN4Coin5IsSunEv  (Address: 0xb99b4)
+伪c代码:
+bool __fastcall Coin::IsSun(Coin *this)
+{
+  return (unsigned int)(*((_DWORD *)this + 25) - 4) < 5;
+}
+
+
+1725. __ZN4Coin11GetSunValueEv  (Address: 0xb99cc)
+伪c代码:
+int __fastcall Coin::GetSunValue(Coin *this)
+{
+  int v1; // r1
+  int result; // r0
+  bool v3; // zf
+
+  v1 = *((_DWORD *)this + 25);
+  result = 25;
+  v3 = v1 == 4;
+  if ( v1 != 4 )
+  {
+    result = 15;
+    v3 = v1 == 5;
+  }
+  if ( !v3 )
+  {
+    result = 50;
+    if ( (unsigned int)(v1 - 6) >= 2 )
+    {
+      result = 0;
+      if ( v1 == 8 )
+        return 100;
+    }
+  }
+  return result;
+}
+
+
+1726. __ZN4Coin12GetCoinValueE8CoinType  (Address: 0xb9a04)
+伪c代码:
+int __fastcall Coin::GetCoinValue(int a1)
+{
+  int v1; // r1
+
+  v1 = 1;
+  switch ( a1 )
+  {
+    case 1:
+      return v1;
+    case 3:
+      return 100;
+    case 2:
+      return 5;
+    default:
+      return 0;
+  }
+}
+
+
+1727. __ZN4Coin17DroppedUsableSeedEv  (Address: 0xb9a38)
+伪c代码:
+int __fastcall Coin::DroppedUsableSeed(int this)
+{
+  int v1; // r1
+  int v2; // r2
+
+  *(_BYTE *)(this + 92) = 0;
+  v1 = *(_DWORD *)(this + 192);
+  if ( !v1 )
+  {
+    v2 = *(_DWORD *)(this + 96);
+    if ( v2 > 1200 )
+      v2 = 1200;
+    *(_DWORD *)(this + 96) = v2;
+  }
+  *(_DWORD *)(this + 192) = v1 + 1;
+  return this;
+}
+
+
+1754. __ZN4Coin12MouseHitTestEiiP9HitResult  (Address: 0xb9e14)
+伪c代码:
+int __fastcall Coin::MouseHitTest(int a1, Sexy *this, Sexy *a3, _DWORD *a4)
+{
+  int32x2_t v4; // d0
+  float32x2_t v5; // d1
+  float32x2_t v6; // d2
+  float32x2_t v7; // d3
+  float32x2_t v8; // d8
+  __int32 v12; // r8
+  int v13; // r1
+  __int32 v14; // r0
+  unsigned int v15; // r1
+  __int32 v16; // r5
+  int IsWhackAZombieLevel; // r0
+  int v18; // r1
+  unsigned int v19; // r0
+  __int64 v20; // r2
+  float *v21; // r0
+  float32x2_t v22; // d0
+  int32x2_t v23; // d4
+  _BOOL4 v24; // r8
+  int32x2_t v25; // d4
+  _BOOL4 v26; // r5
+  int IsPlantsFromCoinsLevel; // r0
+  int v28; // r1
+  bool v29; // zf
+  bool v30; // zf
+  int result; // r0
+
+  v8.i32[0] = 0;
+  v12 = Sexy::Inverse(this, (int)this);
+  v14 = Sexy::Inverse(a3, v13);
+  v15 = *(_DWORD *)(a1 + 100);
+  if ( v15 <= 0x1A && ((1 << v15) & 0x7108000) != 0 )
+  {
+    v8.i32[0] = -Sexy::Coin_Present_Offset_Y;
+    v8 = vcvt_f32_s32((int32x2_t)v8);
+  }
+  v16 = v14;
+  IsWhackAZombieLevel = LawnApp::IsWhackAZombieLevel(*(LawnApp **)a1);
+  v18 = *(_DWORD *)(a1 + 100);
+  v29 = IsWhackAZombieLevel == 0;
+  v19 = 0;
+  if ( v29 )
+    v19 = 1u;
+  v5.f32[0] = flt_BA0BC[v19];
+  LODWORD(v20) = 0;
+  if ( (unsigned int)(v18 - 1) < 3 || v18 == 19 || v18 == 21 || v18 == 27 )
+    v5.i32[0] = 1109393408;
+  if ( v18 == 7 )
+    LODWORD(v20) = 1;
+  HIDWORD(v20) = (unsigned int)(v18 - 4) < 2;
+  if ( v20 )
+    v5.i32[0] = 1112014848;
+  v4.i32[0] = v12;
+  v21 = &flt_BA0CC[v19];
+  v22 = vcvt_f32_s32(v4);
+  if ( v18 == 8 )
+    v5.i32[0] = 1120403456;
+  v6.i32[0] = *(_DWORD *)(a1 + 48);
+  v23 = (int32x2_t)vsub_f32(v6, v5);
+  if ( v22.f32[0] < *(float *)v23.i32 )
+  {
+    v24 = 0;
+  }
+  else
+  {
+    v23.i32[0] = *(_DWORD *)(a1 + 16);
+    v6 = vadd_f32(vadd_f32(v6, vcvt_f32_s32(v23)), v5);
+    v24 = v22.f32[0] < v6.f32[0];
+  }
+  v22.i32[0] = *(_DWORD *)(a1 + 52);
+  v6.i32[0] = v16;
+  v6.f32[0] = vcvt_f32_s32((int32x2_t)v6).f32[0];
+  v25 = (int32x2_t)vsub_f32(vadd_f32(v22, v8), v5);
+  if ( v6.f32[0] < *(float *)v25.i32 )
+  {
+    v26 = 0;
+  }
+  else
+  {
+    v25.i32[0] = *(_DWORD *)(a1 + 20);
+    v7.f32[0] = *v21;
+    v26 = v6.f32[0] < vadd_f32(vadd_f32(vadd_f32(vadd_f32(v22, vcvt_f32_s32(v25)), v8), v5), v7).f32[0];
+  }
+  if ( *(_BYTE *)(a1 + 68) )
+    goto LABEL_42;
+  if ( *(_BYTE *)(a1 + 92) )
+  {
+    IsPlantsFromCoinsLevel = LawnApp::IsPlantsFromCoinsLevel(*(LawnApp **)a1);
+    v18 = *(_DWORD *)(a1 + 100);
+    if ( IsPlantsFromCoinsLevel )
+    {
+      if ( v18 == 18 && v24 && v26 )
+      {
+LABEL_41:
+        *a4 = a1;
+        a4[1] = 3;
+        return 1;
+      }
+    }
+  }
+  if ( v18 == 18 )
+  {
+    v28 = *(_DWORD *)(a1 + 4);
+    if ( v28
+      && *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(v28 + 652) + 12) + 60)
+      && !LawnApp::IsWhackAZombieLevel(*(LawnApp **)a1)
+      && !LawnApp::IsPlantsFromCoinsLevel(*(LawnApp **)a1) )
+    {
+      goto LABEL_42;
+    }
+    v18 = *(_DWORD *)(a1 + 100);
+  }
+  if ( (unsigned int)(v18 - 4) >= 2 )
+  {
+    v29 = v18 == 7;
+    if ( v18 != 7 )
+      v29 = v18 == 8;
+    if ( !v29 )
+      goto LABEL_40;
+  }
+  if ( !*(_BYTE *)(a1 + 92) )
+  {
+LABEL_40:
+    v30 = !v24;
+    if ( v24 )
+      v30 = !v26;
+    if ( !v30 )
+      goto LABEL_41;
+  }
+LABEL_42:
+  result = 0;
+  *a4 = 0;
+  a4[1] = 0;
+  return result;
+}
+
+
+1755. __ZN4Coin3DieEv  (Address: 0xba0d4)
+伪c代码:
+int *__fastcall Coin::Die(Coin *this)
+{
+  *((_BYTE *)this + 68) = 1;
+  return AttachmentDie((int *)this + 27);
+}
+
+
+1756. __ZN4CoinD1Ev  (Address: 0xba0f0)
+伪c代码:
+void __fastcall Coin::~Coin(Coin *this)
+{
+  AttachmentDie((int *)this + 27);
+}
+
+
+1757. __ZN4Coin16PlayCollectSoundEv  (Address: 0xba104)
+伪c代码:
+_DWORD *__fastcall Coin::PlayCollectSound(_DWORD *this)
+{
+  unsigned int v1; // r1
+  int *v2; // r1
+  int v3; // r0
+  int v4; // r1
+
+  v1 = this[25];
+  if ( v1 == 18 )
+  {
+    v2 = &Sexy::SOUND_SEEDLIFT;
+    return (_DWORD *)(*(int (__fastcall **)(_DWORD, int))(*(_DWORD *)*this + 216))(*this, *v2);
+  }
+  if ( v1 - 1 <= 1 )
+  {
+    v3 = *this;
+    v4 = 30;
+    return (_DWORD *)LawnApp::PlayFoley(v3, v4);
+  }
+  if ( v1 == 3 )
+  {
+    v2 = &Sexy::SOUND_DIAMOND;
+    return (_DWORD *)(*(int (__fastcall **)(_DWORD, int))(*(_DWORD *)*this + 216))(*this, *v2);
+  }
+  if ( v1 - 4 <= 4 )
+  {
+    v3 = *this;
+    v4 = 0;
+    return (_DWORD *)LawnApp::PlayFoley(v3, v4);
+  }
+  if ( v1 <= 0x1A && ((1 << v1) & 0x7D00000) != 0 )
+  {
+    v3 = *this;
+    v4 = 70;
+    return (_DWORD *)LawnApp::PlayFoley(v3, v4);
+  }
+  return this;
+}
+
+
+1758. __ZN4Coin11FanOutCoinsE8CoinTypei  (Address: 0xba1ac)
+伪c代码:
+void *__fastcall Coin::FanOutCoins(int *a1, int a2, int a3)
+{
+  int32x2_t v3; // d0
+  float32x2_t v4; // d1
+  float32x2_t v5; // d2
+  float32x2_t v6; // d10
+  float32x2_t v7; // d11
+  float32x2_t v8; // d12
+  int v9; // r3
+  bool v13; // zf
+  int *v14; // r0
+  int v15; // r0
+  bool v16; // zf
+  __int32 v17; // r0
+  int v18; // r1
+  int v19; // r4
+  float32x2_t v20; // d8
+  float v21; // s18
+  int v22; // r8
+  float32x2_t v23; // d0
+  float32x2_t v24; // d13
+  int v25; // r10
+  float v26; // r11
+  void *result; // r0
+
+  v9 = a1[25];
+  v13 = v9 == 19;
+  if ( v9 != 19 )
+    v13 = v9 == 21;
+  if ( v13 )
+    v14 = &Sexy::IMAGE_MONEYBAG_HI_RES;
+  else
+    v14 = &Sexy::IMAGE_TROPHY;
+  v15 = Sexy::Inverse((Sexy *)(*(_DWORD *)(*v14 + 20) / 2), a2);
+  v16 = a2 == 1;
+  if ( a2 != 1 )
+    v16 = a2 == 2;
+  if ( v16 )
+    v17 = v15 - 8;
+  else
+    v17 = v15 - 15;
+  if ( a3 >= 1 )
+  {
+    v18 = a3 + 1;
+    v8.i32[0] = 5.0;
+    v3.i32[0] = v17;
+    v19 = -a3;
+    v4.i32[0] = v18;
+    v6.i32[0] = 1078530011;
+    v20 = vcvt_f32_s32(v3);
+    v7.i32[0] = 1070141403;
+    LODWORD(v21) = vcvt_f32_s32((int32x2_t)v4).u32[0];
+    v22 = 1;
+    do
+    {
+      v3.i32[0] = v22;
+      v4.i32[0] = a1[12];
+      v5.i32[0] = a1[13];
+      v5 = (float32x2_t)vcvt_s32_f32(v5);
+      v23 = vmul_f32(vcvt_f32_s32(v3), v6);
+      ++v22;
+      v23.f32[0] = v23.f32[0] / v21;
+      v24 = vadd_f32(v23, v7);
+      v25 = Board::AddCoin(a1[1], vcvt_s32_f32(vadd_f32(v4, v20)).i32[0], v5.i32[0], a2, 5);
+      v26 = v24.f32[0];
+      v24.i32[0] = cosf(v24.f32[0]);
+      v4 = vmul_f32(v24, v8);
+      v23.i32[0] = sinf(v26);
+      v3 = (int32x2_t)vmul_f32(v23, v8);
+      *(_DWORD *)(v25 + 56) = v3.i32[0];
+      *(_DWORD *)(v25 + 60) = v4.i32[0];
+    }
+    while ( v19 + v22 != 1 );
+  }
+  result = &_MergedGlobals_43;
+  dword_5E130C = (int)a1;
+  dword_5E1310 = 80;
+  return result;
+}
+
+
+1759. __ZN4Coin7CollectEv  (Address: 0xba30c)
+伪c代码:
+void __fastcall Coin::Collect(Coin *this)
+{
+  float32x2_t v1; // d0
+  float32x2_t v2; // d1
+  float32x2_t v3; // d2
+  float32x2_t v4; // d3
+  float32x2_t v5; // d8
+  _BOOL4 v6; // r4
+  int v7; // r1
+  bool v8; // zf
+  bool v9; // zf
+  bool v10; // zf
+  bool v11; // zf
+  bool v12; // zf
+  int IsZenGardenFull; // r0
+  int v14; // r5
+  int v15; // r5
+  Coin *v16; // r0
+  int v17; // r1
+  Coin *v18; // r5
+  int v19; // r1
+  _DWORD *v20; // r1
+  int v21; // t1
+  int v22; // r1
+  int v23; // r0
+  int v24; // r5
+  int v25; // r0
+  bool v26; // zf
+  bool v27; // zf
+  bool v28; // zf
+  bool v29; // zf
+  bool v30; // zf
+  Coin *v31; // r0
+  int v32; // r1
+  int *v33; // r5
+  int v34; // r1
+  int v35; // r2
+  int v36; // r1
+  int *v37; // r5
+  int v38; // r1
+  int v39; // r2
+  unsigned int v40; // r1
+  int v41; // r1
+  int v42; // r0
+  void (*v43)(void); // r2
+  float32x2_t v44; // d0
+  float32x2_t v45; // d1
+  float32x2_t v46; // d8
+  float32x2_t v47; // d9
+  int v48; // r0
+  int v49; // r0
+  LawnApp **v50; // r0
+  LawnApp **v51; // r0
+  LawnApp *v52; // r1
+  int v53; // r4
+  int v54; // r8
+  int v55; // r10
+  int CurrentPlantCost; // r0
+  Board *v57; // r1
+  int v58; // r11
+  int v59; // r1
+  int v60; // r2
+  int v61; // r0
+  bool v62; // zf
+  int v63; // r4
+  _BYTE v65[8]; // [sp+10h] [bp-D0h] BYREF
+  _BYTE v66[8]; // [sp+18h] [bp-C8h] BYREF
+  _BYTE v67[8]; // [sp+20h] [bp-C0h] BYREF
+  _BYTE v68[8]; // [sp+28h] [bp-B8h] BYREF
+  _BYTE v69[8]; // [sp+30h] [bp-B0h] BYREF
+  _BYTE v70[8]; // [sp+38h] [bp-A8h] BYREF
+  _BYTE v71[8]; // [sp+40h] [bp-A0h] BYREF
+  _BYTE v72[8]; // [sp+48h] [bp-98h] BYREF
+
+  if ( *((_BYTE *)this + 68) )
+    return;
+  *((_DWORD *)this + 19) = *((_DWORD *)this + 12);
+  *((_DWORD *)this + 20) = *((_DWORD *)this + 13);
+  *((_BYTE *)this + 92) = 1;
+  if ( LawnApp::IsEndlessIZombie(*(_DWORD *)this, *(_DWORD *)(*(_DWORD *)this + 1888))
+    || LawnApp::IsEndlessScaryPotter(*(_DWORD *)this) )
+  {
+    v7 = *((_DWORD *)this + 25);
+    if ( (unsigned int)(v7 - 9) < 3 )
+      goto LABEL_22;
+    v8 = v7 == 13;
+    if ( v7 != 13 )
+      v8 = v7 == 12;
+    if ( v8 )
+      goto LABEL_22;
+    v9 = v7 == 14;
+    if ( v7 != 14 )
+      v9 = v7 == 16;
+    if ( v9 )
+      goto LABEL_22;
+    v10 = v7 == 28;
+    if ( v7 != 28 )
+      v10 = v7 == 17;
+    if ( v10 )
+      goto LABEL_22;
+    v11 = v7 == 19;
+    if ( v7 != 19 )
+      v11 = v7 == 21;
+    if ( v11 )
+      goto LABEL_22;
+    v12 = v7 == 20;
+    if ( v7 != 20 )
+      v12 = v7 == 23;
+    if ( v12 )
+LABEL_22:
+      v6 = 1;
+    else
+      v6 = v7 == 27;
+  }
+  else
+  {
+    v6 = 0;
+    v7 = *((_DWORD *)this + 25);
+  }
+  switch ( v7 )
+  {
+    case 15:
+    case 20:
+      IsZenGardenFull = ZenGarden::IsZenGardenFull(*(ZenGarden **)(*(_DWORD *)this + 1920), 0);
+      v14 = *((_DWORD *)this + 1);
+      if ( IsZenGardenFull )
+      {
+        std::allocator<wchar_t>::allocator(v66);
+        std::wstring::basic_string(v65, "[", v66);
+        Board::DisplayAdvice(v14, (int)v65, 7, -1, 0);
+        std::wstring::~wstring(v65);
+        std::allocator<wchar_t>::~allocator(v66);
+      }
+      else
+      {
+        ++*(_DWORD *)(v14 + 22776);
+        v15 = *((_DWORD *)this + 1);
+        std::allocator<wchar_t>::allocator(v68);
+        std::wstring::basic_string(v67, "[", v68);
+        Board::DisplayAdvice(v15, (int)v67, 7, -1, 0);
+        std::wstring::~wstring(v67);
+        std::allocator<wchar_t>::~allocator(v68);
+        v1.f32[0] = Sexy::Coin_ParticlePresentPickup_Position;
+        v2.f32[0] = flt_5927EC;
+        v3.i32[0] = *((_DWORD *)this + 12);
+        v4.i32[0] = *((_DWORD *)this + 13);
+        LawnApp::AddTodParticle(
+          *(_DWORD *)this,
+          vadd_f32(v3, vcvt_f32_s32((int32x2_t)v1)).u32[0],
+          vadd_f32(v4, vcvt_f32_s32((int32x2_t)v2)).u32[0],
+          *((_DWORD *)this + 8) + 1,
+          70);
+        ZenGarden::AddPottedPlant(*(_DWORD *)(*(_DWORD *)this + 1920), (char *)this + 120);
+      }
+      v16 = this;
+      v17 = 0;
+      *((_DWORD *)this + 24) = 0;
+      goto LABEL_28;
+    case 24:
+      v1.i32[0] = 30.0;
+      v2.i32[0] = *((_DWORD *)this + 12);
+      v3.i32[0] = *((_DWORD *)this + 13);
+      LawnApp::AddTodParticle(
+        *(_DWORD *)this,
+        vadd_f32(v2, v1).u32[0],
+        vadd_f32(v3, v1).u32[0],
+        *((_DWORD *)this + 8) + 1,
+        70);
+      *((_DWORD *)this + 24) = 0;
+      *((_DWORD *)this + 18) = 0;
+      AttachmentDetachCrossFadeParticleType((int *)this + 27, 92, 0);
+      *(_DWORD *)(*(_DWORD *)(*(_DWORD *)this + 1936) + 1208) = 1;
+      return;
+    case 25:
+      v1.i32[0] = 30.0;
+      v2.i32[0] = *((_DWORD *)this + 12);
+      v3.i32[0] = *((_DWORD *)this + 13);
+      LawnApp::AddTodParticle(
+        *(_DWORD *)this,
+        vadd_f32(v2, v1).u32[0],
+        vadd_f32(v3, v1).u32[0],
+        *((_DWORD *)this + 8) + 1,
+        70);
+      *((_DWORD *)this + 24) = 0;
+      *((_DWORD *)this + 18) = 0;
+      AttachmentDetachCrossFadeParticleType((int *)this + 27, 92, 0);
+      *(_DWORD *)(*(_DWORD *)(*(_DWORD *)this + 1936) + 1212) = 1;
+      return;
+    case 26:
+      v1.i32[0] = 30.0;
+      v2.i32[0] = *((_DWORD *)this + 12);
+      v3.i32[0] = *((_DWORD *)this + 13);
+      LawnApp::AddTodParticle(
+        *(_DWORD *)this,
+        vadd_f32(v2, v1).u32[0],
+        vadd_f32(v3, v1).u32[0],
+        *((_DWORD *)this + 8) + 1,
+        70);
+      *((_DWORD *)this + 24) = 0;
+      *((_DWORD *)this + 18) = 0;
+      AttachmentDetachCrossFadeParticleType((int *)this + 27, 92, 0);
+      v19 = *(_DWORD *)(*(_DWORD *)this + 1936);
+      if ( *(_DWORD *)(v19 + 15172) != 3 )
+      {
+        *(_DWORD *)(v19 + 15172) = 1;
+        v19 = *(_DWORD *)(*(_DWORD *)this + 1936);
+      }
+      v21 = *(_DWORD *)(v19 + 15176);
+      v20 = (_DWORD *)(v19 + 15176);
+      if ( v21 != 3 )
+        *v20 = 1;
+      return;
+    default:
+      if ( (unsigned int)(v7 - 22) > 1 )
+      {
+        if ( (unsigned int)(v7 - 9) >= 3 )
+        {
+          v26 = v7 == 13;
+          if ( v7 != 13 )
+            v26 = v7 == 12;
+          if ( !v26 )
+          {
+            v27 = v7 == 14;
+            if ( v7 != 14 )
+              v27 = v7 == 16;
+            if ( !v27 )
+            {
+              v28 = v7 == 28;
+              if ( v7 != 28 )
+                v28 = v7 == 17;
+              if ( !v28 )
+              {
+                v29 = v7 == 19;
+                if ( v7 != 19 )
+                  v29 = v7 == 21;
+                if ( !v29 )
+                {
+                  v30 = v7 == 20;
+                  if ( v7 != 20 )
+                    v30 = v7 == 23;
+                  if ( !v30 && v7 != 27 )
+                  {
+                    if ( v7 == 18 )
+                    {
+                      *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 652) + 12) + 52) = *((_DWORD *)this + 29);
+                      *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 652) + 12) + 60) = 2;
+                      *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 652) + 12) + 64) = *(_DWORD *)(*((_DWORD *)this + 55) + 4);
+                      v1.i32[0] = *((_DWORD *)this + 13);
+                      *((_DWORD *)this + 21) = vcvt_s32_f32(v1).u32[0];
+                    }
+                    else
+                    {
+                      if ( (unsigned int)(v7 - 1) <= 2 )
+                      {
+                        v49 = *((_DWORD *)this + 1);
+                        if ( v49 )
+                        {
+                          Board::ShowCoinBank(v49);
+                          v7 = *((_DWORD *)this + 25);
+                        }
+                      }
+                      *((_DWORD *)this + 18) = 0;
+                      if ( (unsigned int)(v7 - 4) <= 4 )
+                      {
+                        v50 = (LawnApp **)*((_DWORD *)this + 1);
+                        if ( v50 )
+                        {
+                          if ( !Board::HasConveyorBeltSeedBank(v50) )
+                          {
+                            v51 = (LawnApp **)*((_DWORD *)this + 1);
+                            v52 = v51[85];
+                            if ( *((int *)v52 + 12) >= 1 )
+                            {
+                              v53 = 0;
+                              v54 = 0;
+                              do
+                              {
+                                v55 = (int)v52 + v53;
+                                CurrentPlantCost = Board::GetCurrentPlantCost(
+                                                     v51,
+                                                     *(_DWORD *)((char *)v52 + v53 + 116),
+                                                     *(_DWORD *)((char *)v52 + v53 + 120));
+                                v57 = (Board *)*((_DWORD *)this + 1);
+                                v58 = *((_DWORD *)v57 + 5546) - CurrentPlantCost;
+                                v59 = v58 + Board::CountSunBeingCollected(v57);
+                                if ( v59 >= 0 )
+                                {
+                                  v60 = 25;
+                                  v61 = *((_DWORD *)this + 25);
+                                  v62 = v61 == 4;
+                                  if ( v61 != 4 )
+                                  {
+                                    v60 = 15;
+                                    v62 = v61 == 5;
+                                  }
+                                  if ( !v62 )
+                                  {
+                                    v60 = 50;
+                                    if ( (unsigned int)(v61 - 6) >= 2 )
+                                    {
+                                      v60 = 0;
+                                      if ( v61 == 8 )
+                                        v60 = 100;
+                                    }
+                                  }
+                                  if ( v60 > v59 )
+                                    SeedPacket::FlashIfReady((SeedPacket *)(v55 + 52));
+                                }
+                                ++v54;
+                                v53 += 116;
+                                v51 = (LawnApp **)*((_DWORD *)this + 1);
+                                v52 = v51[85];
+                              }
+                              while ( *((_DWORD *)v52 + 12) > v54 );
+                            }
+                            if ( Board::StageHasFog(v51) )
+                              *((_DWORD *)this + 8) = Board::MakeRenderOrder((int)&loc_C3500, 0, 2);
+                          }
+                        }
+                      }
+                      AttachmentDetachCrossFadeParticleType((int *)this + 27, 69, 0);
+                      if ( LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this) )
+                      {
+                        v63 = *((_DWORD *)this + 1);
+                        if ( v63 )
+                        {
+                          if ( *(_DWORD *)(v63 + 22168) == 11 && (unsigned int)(*((_DWORD *)this + 25) - 1) <= 1 )
+                          {
+                            std::allocator<wchar_t>::allocator(v72);
+                            std::wstring::basic_string(v71, "[", v72);
+                            Board::DisplayAdvice(v63, (int)v71, 7, 2, 0);
+                            std::wstring::~wstring(v71);
+                            std::allocator<wchar_t>::~allocator(v72);
+                          }
+                        }
+                      }
+                    }
+                    return;
+                  }
+                }
+              }
+            }
+          }
+        }
+        if ( LawnApp::IsQuickPlayMode(*(LawnApp **)this) )
+        {
+          v31 = this;
+          if ( *((_DWORD *)this + 25) == 19 )
+            goto LABEL_63;
+        }
+        if ( v6 )
+        {
+          v31 = this;
+          v32 = *((_DWORD *)this + 25);
+          if ( v32 != 19 )
+          {
+            if ( v32 != 21 )
+              goto LABEL_88;
+            v33 = (int *)this;
+            (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)this + 216))(*(_DWORD *)this, Sexy::SOUND_DIAMOND);
+            v34 = 3;
+            v35 = 1;
+LABEL_64:
+            Coin::FanOutCoins(v33, v34, v35);
+            v33[18] = 15;
+LABEL_88:
+            v5.i32[0] = 30.0;
+            v1.i32[0] = *((_DWORD *)this + 12);
+            v2.i32[0] = *((_DWORD *)this + 13);
+            v44 = vadd_f32(v1, v5);
+            v45 = vadd_f32(v2, v5);
+            LawnApp::AddTodParticle(*(_DWORD *)this, v44.i32[0], v45.i32[0], *((_DWORD *)this + 8) + 1, 100);
+            Board::FadeOutLevel(*((Board **)this + 1));
+            AttachmentDetachCrossFadeParticleType((int *)this + 27, 28, 0);
+            AttachmentDetachCrossFadeParticleType((int *)this + 27, 92, 0);
+            AttachmentDetachCrossFadeParticleType((int *)this + 27, 69, 0);
+            if ( *((_DWORD *)this + 25) == 17 )
+            {
+              v44.i32[0] = *((_DWORD *)this + 12);
+              v45.i32[0] = *((_DWORD *)this + 13);
+              LawnApp::AddTodParticle(
+                *(_DWORD *)this,
+                vadd_f32(v44, v5).u32[0],
+                vadd_f32(v45, v5).u32[0],
+                *((_DWORD *)this + 8) + 1,
+                70);
+              *((_DWORD *)this + 18) = 15;
+            }
+            else if ( !v6
+                   && Sexy::SexyAppBase::Is3DAccelerated(*(Sexy::SexyAppBase **)this)
+                   && !LawnApp::IsQuickPlayMode(*(LawnApp **)this) )
+            {
+              v3.i32[0] = *((_DWORD *)this + 13);
+              v45.i32[0] = *((_DWORD *)this + 4) / 2;
+              v44.i32[0] = *((_DWORD *)this + 5) / 2;
+              v46 = vcvt_f32_s32((int32x2_t)v44);
+              v44.i32[0] = *((_DWORD *)this + 12);
+              v47 = vcvt_f32_s32((int32x2_t)v45);
+              v48 = LawnApp::AddTodParticle(
+                      *(_DWORD *)this,
+                      vadd_f32(v44, v47).u32[0],
+                      vadd_f32(v3, v46).u32[0],
+                      *((_DWORD *)this + 8) - 1,
+                      47);
+              AttachParticle((int *)this + 27, v48, v47.i32[0], v46.i32[0]);
+            }
+            *((_DWORD *)this + 24) = 0;
+            return;
+          }
+LABEL_63:
+          v33 = (int *)v31;
+          LawnApp::PlayFoley(*(_DWORD *)v31, 30);
+          v34 = 2;
+          v35 = 5;
+          goto LABEL_64;
+        }
+        if ( LawnApp::IsScaryPotterLevel(*(LawnApp **)this) )
+        {
+          v36 = *((_DWORD *)this + 25);
+          if ( v36 == 19 )
+          {
+            v37 = (int *)this;
+          }
+          else
+          {
+            if ( v36 != 10 )
+              goto LABEL_88;
+            v37 = (int *)this;
+          }
+          LawnApp::PlayFoley(*v37, 30);
+          v38 = 2;
+          v39 = 5;
+LABEL_73:
+          Coin::FanOutCoins(v37, v38, v39);
+          goto LABEL_88;
+        }
+        if ( LawnApp::IsAdventureMode(*(LawnApp **)this) && *(_DWORD *)(*((_DWORD *)this + 1) + 22168) == 50 )
+        {
+          Coin::FanOutCoins((int *)this, 3, 3);
+          goto LABEL_88;
+        }
+        if ( LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this) && *(_DWORD *)(*((_DWORD *)this + 1) + 22168) == 4 )
+        {
+          (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)this + 216))(*(_DWORD *)this, Sexy::SOUND_SHOVEL);
+          goto LABEL_88;
+        }
+        if ( LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this)
+          && (v40 = *(_DWORD *)(*((_DWORD *)this + 1) + 22168) - 24, v40 <= 0x14)
+          && ((unsigned int)&loc_100400 & (1 << v40)) != 0 )
+        {
+          v43 = *(void (**)(void))(**(_DWORD **)this + 216);
+        }
+        else
+        {
+          v41 = *((_DWORD *)this + 25);
+          if ( v41 == 10 )
+          {
+            v37 = (int *)this;
+            (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)this + 216))(*(_DWORD *)this, Sexy::SOUND_DIAMOND);
+            v38 = 3;
+            v39 = 1;
+            goto LABEL_73;
+          }
+          v42 = *(_DWORD *)this;
+          if ( v41 == 19 )
+          {
+            LawnApp::PlayFoley(v42, 30);
+            Coin::FanOutCoins((int *)this, 2, 5);
+            goto LABEL_88;
+          }
+          (*(void (__fastcall **)(int, int))(*(_DWORD *)v42 + 216))(v42, Sexy::SOUND_SEEDLIFT);
+          v43 = *(void (**)(void))(**(_DWORD **)this + 216);
+        }
+        v43();
+        goto LABEL_88;
+      }
+      v1.i32[0] = 30.0;
+      ++*(_DWORD *)(*((_DWORD *)this + 1) + 22780);
+      v2.i32[0] = *((_DWORD *)this + 12);
+      v3.i32[0] = *((_DWORD *)this + 13);
+      LawnApp::AddTodParticle(
+        *(_DWORD *)this,
+        vadd_f32(v2, v1).u32[0],
+        vadd_f32(v3, v1).u32[0],
+        *((_DWORD *)this + 8) + 1,
+        70);
+      v22 = *(_DWORD *)(*(_DWORD *)this + 1936);
+      v23 = *(_DWORD *)(v22 + 972);
+      if ( v23 >= 1000 )
+      {
+        v25 = v23 + 1;
+      }
+      else
+      {
+        v24 = *((_DWORD *)this + 1);
+        std::allocator<wchar_t>::allocator(v70);
+        std::wstring::basic_string(v69, "[", v70);
+        Board::DisplayAdvice(v24, (int)v69, 9, -1, 0);
+        std::wstring::~wstring(v69);
+        std::allocator<wchar_t>::~allocator(v70);
+        v25 = 1001;
+        v22 = *(_DWORD *)(*(_DWORD *)this + 1936);
+      }
+      *(_DWORD *)(v22 + 972) = v25;
+      v16 = this;
+      *((_DWORD *)this + 24) = 0;
+      v17 = 15;
+LABEL_28:
+      *((_DWORD *)v16 + 18) = v17;
+      if ( v6 )
+      {
+        v18 = v16;
+        AttachmentDetachCrossFadeParticleType((int *)v16 + 27, 92, 0);
+        Board::FadeOutLevel(*((Board **)v18 + 1));
+      }
+      return;
+  }
+}
+
+
+1760. __ZN4Coin17UpdateAutoCollectEv  (Address: 0xbb208)
+伪c代码:
+void __fastcall Coin::UpdateAutoCollect(Coin *this)
+{
+  uint64_t v2; // kr00_8
+  int v3; // r0
+  uint64_t v4; // kr08_8
+  int v5; // r0
+  double v6; // r0
+  uint64_t v7; // r0
+  unsigned int v8; // r6
+  int v9; // r0
+  unsigned int v10; // r11
+
+  if ( *((_BYTE *)this + 216) )
+  {
+    if ( !*((_BYTE *)this + 212) )
+    {
+      v2 = mach_absolute_time();
+      v3 = dword_5331B4;
+      if ( !dword_5331B4 )
+      {
+        mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+        v3 = dword_5331B4;
+      }
+      *(_QWORD *)((char *)this + 196) = v2
+                                      / ((unsigned int)v3
+                                       * (unsigned __int64)(unsigned int)&loc_F4240
+                                       / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      *((_BYTE *)this + 212) = 1;
+    }
+    v4 = mach_absolute_time();
+    v5 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v5 = dword_5331B4;
+    }
+    v6 = (double)(v4
+                / ((unsigned int)v5
+                 * (unsigned __int64)(unsigned int)&loc_F4240
+                 / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo)
+                - *(_QWORD *)((char *)this + 196));
+    *(double *)((char *)this + 204) = v6;
+    if ( v6 / 1000.0 >= 0.5 )
+    {
+      v7 = mach_absolute_time();
+      v8 = v7;
+      v9 = dword_5331B4;
+      v10 = HIDWORD(v7);
+      if ( !dword_5331B4 )
+      {
+        mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+        v9 = dword_5331B4;
+      }
+      *(double *)((char *)this + 204) = (double)(__PAIR64__(v10, v8)
+                                               / ((unsigned int)v9
+                                                * (unsigned __int64)(unsigned int)&loc_F4240
+                                                / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo)
+                                               - *(_QWORD *)((char *)this + 196));
+      *((_BYTE *)this + 212) = 0;
+      if ( !*((_BYTE *)this + 92) && (unsigned int)(*((_DWORD *)this + 25) - 7) <= 1 )
+      {
+        Coin::PlayCollectSound(this);
+        Coin::Collect(this);
+      }
+      *((_BYTE *)this + 216) = 0;
+    }
+  }
+}
+
+
+1761. __ZN4Coin9MouseDownEiii  (Address: 0xbb3f0)
+伪c代码:
+void __fastcall Coin::MouseDown(Coin *this, int a2, int a3, int a4)
+{
+  int v4; // r4
+  int v5; // [sp+4h] [bp-ACh]
+  _BYTE v7[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE v8[8]; // [sp+18h] [bp-98h] BYREF
+
+  v5 = *((_DWORD *)this + 1);
+  if ( v5 )
+  {
+    if ( !*(_BYTE *)(v5 + 684)
+      && *(_DWORD *)(*(_DWORD *)this + 1892) == 3
+      && !*((_BYTE *)this + 68)
+      && a4 >= 0
+      && !*((_BYTE *)this + 92) )
+    {
+      Coin::PlayCollectSound(this);
+      Coin::Collect(this);
+      if ( LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this) )
+      {
+        v4 = *((_DWORD *)this + 1);
+        if ( *(_DWORD *)(v4 + 22168) == 1 )
+        {
+          std::allocator<wchar_t>::allocator(v8);
+          std::wstring::basic_string(v7, "[", v8);
+          Board::DisplayAdvice(v4, (int)v7, 2, 1, 0);
+          std::wstring::~wstring(v7);
+          std::allocator<wchar_t>::~allocator(v8);
+        }
+      }
+    }
+  }
+}
+
+
+1762. __ZN4Coin29TryAutoCollectAfterLevelAwardEv  (Address: 0xbb60c)
+伪c代码:
+void __fastcall Coin::TryAutoCollectAfterLevelAward(Coin *this)
+{
+  unsigned int v2; // r0
+
+  if ( !*((_BYTE *)this + 92) )
+  {
+    if ( (v2 = *((_DWORD *)this + 25), v2 - 1 <= 2) && *((_DWORD *)this + 26) != 5
+      || v2 - 4 < 5
+      || v2 <= 0x1A && ((1 << v2) & 0x7408000) != 0 )
+    {
+      Coin::PlayCollectSound(this);
+      Coin::Collect(this);
+    }
+  }
+}
+
+
+1763. __ZN4Coin6LoadedEv  (Address: 0xbb67c)
+伪c代码:
+int __fastcall Coin::Loaded(int this)
+{
+  int v1; // r4
+  int v2; // r2
+  int v3; // r1
+
+  if ( *(_DWORD *)(this + 100) == 9 )
+  {
+    v1 = this;
+    this = LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this);
+    v2 = -1;
+    if ( this )
+    {
+      this = *(_DWORD *)(v1 + 4);
+      v2 = -1;
+      if ( this )
+      {
+        v3 = *(_DWORD *)(this + 22168);
+        v2 = -1;
+        if ( v3 <= 50 )
+        {
+          this = LawnApp::GetAwardSeedForLevel(*(LawnApp **)v1, v3);
+          v2 = this;
+        }
+      }
+    }
+    *(_DWORD *)(v1 + 116) = v2;
+  }
+  return this;
+}
+
+
+1764. __ZN4Coin8GetColorEv  (Address: 0xbb6e0)
+伪c代码:
+int __fastcall Coin::GetColor(Coin *this, int a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  int v5; // r2
+  bool v7; // cc
+  int v8; // r2
+  unsigned __int32 v9; // r0
+  int result; // r0
+  int v11; // r0
+  float32x2_t v12; // d0
+  int v13; // r2
+  int v14; // r3
+
+  v5 = *(_DWORD *)(a2 + 100);
+  v7 = (unsigned int)(v5 - 4) > 5;
+  if ( (unsigned int)(v5 - 4) >= 5 )
+    v7 = (unsigned int)(v5 - 1) > 2;
+  if ( !v7 && *(_BYTE *)(a2 + 92) )
+  {
+    v2.i32[0] = 1024416809;
+    v11 = 89;
+    v3.i32[0] = *(_DWORD *)(a2 + 112);
+    v12 = vmul_f32(v3, v2);
+    if ( v12.f32[0] > 0.35 )
+    {
+      v4.i32[0] = 1132396544;
+      v11 = vcvt_s32_f32(vmul_f32(v12, v4)).u32[0];
+      if ( v12.f32[0] >= 1.0 )
+        v11 = 255;
+    }
+    return Sexy::Color::Color(this, 255, 255, 255, v11);
+  }
+  else
+  {
+    v8 = *(_DWORD *)(a2 + 72);
+    if ( v8 <= 0 )
+    {
+      v13 = unk_53D4C4;
+      v14 = unk_53D4C8;
+      result = dword_53D4CC;
+      *(_DWORD *)this = Sexy::Color::White;
+      *((_DWORD *)this + 1) = v13;
+      *((_DWORD *)this + 2) = v14;
+      *((_DWORD *)this + 3) = result;
+    }
+    else
+    {
+      v9 = TodAnimateCurve(15, 0, v8, 255, 0.0, 1);
+      return Sexy::Color::Color(this, 255, 255, 255, v9);
+    }
+  }
+  return result;
+}
+
+
+1765. __ZN4Coin4DrawEPN4Sexy8GraphicsE  (Address: 0xbb7ec)
+伪c代码:
+void __fastcall Coin::Draw(Coin *this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d8
+  float32x2_t v5; // d9
+  float32x2_t v6; // d10
+  float32x2_t v9; // d0
+  Sexy::Image *v10; // r8
+  __int32 v11; // r0
+  float32x2_t v12; // d0
+  float32x2_t v13; // d0
+  Sexy::Image *v14; // r8
+  __int32 v15; // r0
+  float32x2_t v16; // d0
+  float32x2_t v17; // d0
+  Sexy::Image *v18; // r8
+  __int32 v19; // r0
+  float32x2_t v20; // d0
+  float32x2_t v21; // d0
+  Sexy::Image *v22; // r8
+  __int32 v23; // r0
+  float32x2_t v24; // d0
+  int v25; // r0
+  bool v26; // zf
+  bool v27; // zf
+  bool v28; // zf
+  bool v29; // zf
+  bool v30; // zf
+  float *v31; // r4
+  float32x2_t v32; // d0
+  Image *v33; // r8
+  float v34; // r0
+  float v35; // r10
+  float v36; // r1
+  float v37; // r0
+  Sexy::Image *v38; // r4
+  Sexy::Image *v39; // r1
+  Sexy::DeviceImage *v40; // r8
+  #804 *v41; // r6
+  Sexy::Image *v42; // r5
+  float32x2_t v43; // d8
+  int v44; // r6
+  float32x2_t v45; // d8
+  int v46; // r8
+  Sexy *v47; // r0
+  int v48; // r0
+  float32x2_t v49; // d9
+  float32x2_t v50; // d8
+  int32x2_t v51; // d8
+  __int32 v52; // r1
+  int32x2_t v53; // d8
+  __int32 v54; // r4
+  int32x2_t v55; // d8
+  float v56; // r3
+  int v57; // r5
+  __int32 v58; // r0
+  int *v59; // r4
+  int *v60; // r0
+  int *v61; // r4
+  int v62; // r6
+  int v63; // r5
+  int v64; // r3
+  float v65; // r1
+  Sexy::Graphics *v66; // r0
+  float32x2_t v67; // d0
+  float v68; // r1
+  float v69; // r0
+  float32_t v70; // r10
+  float v71; // r1
+  float32_t v72; // r0
+  int v73; // [sp+24h] [bp-23Ch]
+  _BYTE v76[72]; // [sp+30h] [bp-230h] BYREF
+  _BYTE v77[144]; // [sp+78h] [bp-1E8h] BYREF
+  _BYTE v78[16]; // [sp+108h] [bp-158h] BYREF
+  _BYTE v79[144]; // [sp+118h] [bp-148h] BYREF
+  _BYTE v80[16]; // [sp+1A8h] [bp-B8h] BYREF
+  _BYTE v81[20]; // [sp+1B8h] [bp-A8h] BYREF
+  Sexy::DeviceImage *v82; // [sp+1CCh] [bp-94h]
+
+  Coin::GetColor((Coin *)v80, (int)this);
+  Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v80);
+  v73 = *((_DWORD *)this + 25);
+  if ( v73 == 3 )
+  {
+    Sexy::Graphics::SetColorizeImages(a2, 1);
+    v2.i32[0] = -1033895936;
+    v3.i32[0] = *((_DWORD *)this + 12);
+    v9 = vadd_f32(v3, v2);
+    v10 = (Sexy::Image *)Sexy::IMAGE_AWARDPICKUPGLOW;
+    v11 = Sexy::Scale((Sexy *)v9.i32[0], COERCE_FLOAT(&Sexy::IMAGE_AWARDPICKUPGLOW));
+    v3.i32[0] = *((_DWORD *)this + 13);
+    v9.i32[0] = -1031536640;
+    v4.i32[0] = v11;
+    v12 = vadd_f32(v3, v9);
+    v3 = (float32x2_t)vcvt_s32_f32(v4);
+    v12.i32[0] = Sexy::Scale((Sexy *)v12.i32[0], v12.f32[0]);
+    v2 = (float32x2_t)vcvt_s32_f32(v12);
+    Sexy::Graphics::DrawImage(a2, v10, v3.i32[0], v2.i32[0]);
+    Sexy::Graphics::SetColorizeImages(a2, 0);
+    v73 = *((_DWORD *)this + 25);
+  }
+  if ( v73 == 15 )
+  {
+    Sexy::Graphics::SetColorizeImages(a2, 1);
+    v2.i32[0] = -1035468800;
+    v3.i32[0] = *((_DWORD *)this + 12);
+    v13 = vadd_f32(v3, v2);
+    v14 = (Sexy::Image *)Sexy::IMAGE_AWARDPICKUPGLOW;
+    v15 = Sexy::Scale((Sexy *)v13.i32[0], COERCE_FLOAT(&Sexy::IMAGE_AWARDPICKUPGLOW));
+    v3.i32[0] = *((_DWORD *)this + 13);
+    v13.i32[0] = -1031798784;
+    v4.i32[0] = v15;
+    v16 = vadd_f32(v3, v13);
+    v3 = (float32x2_t)vcvt_s32_f32(v4);
+    v16.i32[0] = Sexy::Scale((Sexy *)v16.i32[0], v16.f32[0]);
+    v2 = (float32x2_t)vcvt_s32_f32(v16);
+    Sexy::Graphics::DrawImage(a2, v14, v3.i32[0], v2.i32[0]);
+    Sexy::Graphics::SetColorizeImages(a2, 0);
+    v73 = *((_DWORD *)this + 25);
+  }
+  if ( v73 == 20 )
+  {
+    if ( !*((_BYTE *)this + 92) )
+      goto LABEL_10;
+    Sexy::Graphics::SetColorizeImages(a2, 1);
+    v2.i32[0] = -1035468800;
+    v3.i32[0] = *((_DWORD *)this + 12);
+    v17 = vadd_f32(v3, v2);
+    v18 = (Sexy::Image *)Sexy::IMAGE_AWARDPICKUPGLOW;
+    v19 = Sexy::Scale((Sexy *)v17.i32[0], COERCE_FLOAT(&Sexy::IMAGE_AWARDPICKUPGLOW));
+    v3.i32[0] = *((_DWORD *)this + 13);
+    v17.i32[0] = -1031798784;
+    v4.i32[0] = v19;
+    v20 = vadd_f32(v3, v17);
+    v3 = (float32x2_t)vcvt_s32_f32(v4);
+    v20.i32[0] = Sexy::Scale((Sexy *)v20.i32[0], v20.f32[0]);
+    v2 = (float32x2_t)vcvt_s32_f32(v20);
+    Sexy::Graphics::DrawImage(a2, v18, v3.i32[0], v2.i32[0]);
+    Sexy::Graphics::SetColorizeImages(a2, 0);
+    v73 = *((_DWORD *)this + 25);
+  }
+  if ( (unsigned int)(v73 - 22) <= 1 )
+  {
+    Sexy::Graphics::SetColorizeImages(a2, 1);
+    v2.i32[0] = -1033895936;
+    v3.i32[0] = *((_DWORD *)this + 12);
+    v21 = vadd_f32(v3, v2);
+    v22 = (Sexy::Image *)Sexy::IMAGE_AWARDPICKUPGLOW;
+    v23 = Sexy::Scale((Sexy *)v21.i32[0], COERCE_FLOAT(&Sexy::IMAGE_AWARDPICKUPGLOW));
+    v3.i32[0] = *((_DWORD *)this + 13);
+    v21.i32[0] = -1035468800;
+    v4.i32[0] = v23;
+    v24 = vadd_f32(v3, v21);
+    v3 = (float32x2_t)vcvt_s32_f32(v4);
+    v24.i32[0] = Sexy::Scale((Sexy *)v24.i32[0], v24.f32[0]);
+    v2 = (float32x2_t)vcvt_s32_f32(v24);
+    Sexy::Graphics::DrawImage(a2, v22, v3.i32[0], v2.i32[0]);
+    Sexy::Graphics::SetColorizeImages(a2, 0);
+  }
+LABEL_10:
+  if ( *((_DWORD *)this + 27) )
+  {
+    Sexy::Graphics::Graphics((Sexy::Graphics *)v79, a2);
+    GameObject::MakeParentGraphicsFrame(this, (Sexy::Graphics *)v79);
+    AttachmentDraw(*((int **)this + 27), (Sexy::Graphics *)v79, 0, 1);
+    Sexy::Graphics::~Graphics((Sexy::Graphics *)v79);
+  }
+  v25 = *((_DWORD *)this + 25);
+  if ( ((unsigned int)(v25 - 1) > 1 || !*((_BYTE *)this + 190) || *((_BYTE *)this + 92)) && v25 != 3 )
+  {
+    if ( (unsigned int)(v25 - 9) < 3 )
+      goto LABEL_94;
+    v26 = v25 == 13;
+    if ( v25 != 13 )
+      v26 = v25 == 12;
+    if ( v26 )
+      goto LABEL_94;
+    v27 = v25 == 14;
+    if ( v25 != 14 )
+      v27 = v25 == 16;
+    if ( v27 )
+      goto LABEL_94;
+    v28 = v25 == 28;
+    if ( v25 != 28 )
+      v28 = v25 == 17;
+    if ( v28 )
+      goto LABEL_94;
+    v29 = v25 == 19;
+    if ( v25 != 19 )
+      v29 = v25 == 21;
+    if ( v29 )
+      goto LABEL_94;
+    v30 = v25 == 20;
+    if ( v25 != 20 )
+      v30 = v25 == 23;
+    if ( v30 || v25 == 27 )
+    {
+LABEL_94:
+      if ( !*((_BYTE *)this + 92) )
+      {
+        GetFlashingColor((Sexy::Color *)v78, *((_DWORD *)this + 22), 75);
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v78);
+        v25 = *((_DWORD *)this + 25);
+      }
+    }
+    if ( (unsigned int)(v25 - 1) < 2 )
+    {
+      Sexy::Graphics::SetColorizeImages(a2, 1);
+      v2.i32[0] = -14.0;
+      v3.i32[0] = *((_DWORD *)this + 12);
+      v32 = vadd_f32(v3, v2);
+      v33 = (Image *)Sexy::IMAGE_REANIM_COINGLOW;
+      v34 = COERCE_FLOAT(Sexy::Scale((Sexy *)v32.i32[0], COERCE_FLOAT(&Sexy::IMAGE_REANIM_COINGLOW)));
+      v32.i32[0] = -12.0;
+      v3.i32[0] = *((_DWORD *)this + 13);
+      v35 = v34;
+      v2 = vadd_f32(v3, v32);
+      v37 = COERCE_FLOAT(Sexy::Scale((Sexy *)v2.i32[0], v36));
+      TodDrawImageCenterScaledF(a2, v33, v35, v37, *((float *)this + 16), *((float *)this + 16));
+      Sexy::Graphics::SetColorizeImages(a2, 0);
+      v25 = *((_DWORD *)this + 25);
+    }
+    v31 = (float *)((char *)this + 64);
+    v4.i32[0] = *((_DWORD *)this + 16);
+    if ( v25 == 2 )
+    {
+      v5.i32[0] = 10.0;
+      v6.i32[0] = 8.0;
+      v38 = (Sexy::Image *)Sexy::IMAGE_REANIM_COIN_GOLD_DOLLAR;
+    }
+    else if ( v25 == 1 )
+    {
+      v5.i32[0] = 10.0;
+      v6.i32[0] = 8.0;
+      v38 = (Sexy::Image *)Sexy::IMAGE_REANIM_COIN_SILVER_DOLLAR;
+    }
+    else
+    {
+      if ( (unsigned int)(v25 - 4) < 5 )
+        return;
+      switch ( v25 )
+      {
+        case 9:
+          v39 = (Sexy::Image *)dword_5E1314;
+          if ( !dword_5E1314 )
+          {
+            v82 = (Sexy::DeviceImage *)operator new(0xC8u);
+            v40 = v82;
+            Sexy::DeviceImage::DeviceImage(v82);
+            dword_5E1314 = (int)v40;
+            *((_DWORD *)v82 + 1) |= 0x10u;
+            (*(void (__fastcall **)(int, int))(*(_DWORD *)dword_5E1314 + 124))(dword_5E1314, 1);
+            (*(void (__fastcall **)(int, int, int))(*(_DWORD *)dword_5E1314 + 120))(dword_5E1314, 1, 1);
+            (*(void (__fastcall **)(int, int, int))(*(_DWORD *)dword_5E1314 + 76))(
+              dword_5E1314,
+              Sexy::SMALL_SEEDPACKET_WIDTH,
+              Sexy::SMALL_SEEDPACKET_HEIGHT);
+            v39 = (Sexy::Image *)dword_5E1314;
+          }
+          Sexy::Graphics::Graphics((Sexy::Graphics *)v77, v39);
+          v41 = (#804 *)Sexy::Graphics::Get3D((Sexy::Graphics *)v77);
+          Sexy::Color::Color((Sexy::Color *)v81, 0, 0, 0, 0);
+          Sexy::Graphics3D::ClearColorBuffer(v41, (const Sexy::Color *)v81);
+          DrawSmallSeedPacket((int)v77, 0, 0, *((_DWORD *)this + 29), -1, 0.0, 255, 1, 0, 1, 1);
+          Sexy::Transform::Transform((Sexy::Transform *)v76);
+          Sexy::Transform::Scale((Sexy::Transform *)v76, *v31, *v31);
+          v42 = (Sexy::Image *)dword_5E1314;
+          v4.i32[0] = *((_DWORD *)this + 12);
+          v43 = (float32x2_t)vcvt_s32_f32(v4);
+          v44 = Sexy::InvertAndScale((Sexy *)v43.i32[0], 10);
+          v43.i32[0] = *((_DWORD *)this + 13);
+          v45 = (float32x2_t)vcvt_s32_f32(v43);
+          v46 = Sexy::SMALL_SEEDPACKET_WIDTH;
+          v47 = (Sexy *)v45.i32[0];
+          v45.f32[0] = *v31;
+          v48 = Sexy::InvertAndScale(v47, 11);
+          v5.i32[0] = v46;
+          v49 = vcvt_f32_s32((int32x2_t)v5);
+          v6.i32[0] = 0.5;
+          v50 = vmul_f32(v49, v45);
+          v49.f32[0] = *v31;
+          v51 = vcvt_s32_f32(vmul_f32(v50, v6));
+          v52 = v51.i32[0];
+          v51.i32[0] = Sexy::SMALL_SEEDPACKET_HEIGHT;
+          v53 = vcvt_s32_f32(vmul_f32(vmul_f32(vcvt_f32_s32(v51), v49), v6));
+          v54 = v53.i32[0];
+          v53.i32[0] = v52 + v44;
+          v55 = (int32x2_t)vcvt_f32_s32(v53);
+          v56 = *(float *)v55.i32;
+          v55.i32[0] = v54 + v48;
+          Sexy::Graphics::DrawImageTransform(a2, v42, (const Sexy::Transform *)v76, v56, vcvt_f32_s32(v55).f32[0]);
+          Sexy::Graphics::~Graphics((Sexy::Graphics *)v77);
+          return;
+        case 15:
+        case 20:
+          if ( *((_BYTE *)this + 92) )
+          {
+            v57 = *(_DWORD *)(*(_DWORD *)this + 1920);
+            v5.i32[0] = Sexy::Scale(*((Sexy **)this + 12), *(float *)this);
+            v4.f32[0] = Sexy::Coin_ZenGarden_DrawPottedPlant;
+            v58 = Sexy::Scale(*((Sexy **)this + 13), *((float *)this + 13));
+            v6.f32[0] = flt_591D4C;
+            v2.i32[0] = v58;
+            ZenGarden::DrawPottedPlantIcon(
+              v57,
+              a2,
+              vadd_f32(v5, vcvt_f32_s32((int32x2_t)v4)).u32[0],
+              vadd_f32(v2, vcvt_f32_s32((int32x2_t)v6)).u32[0],
+              (char *)this + 120,
+              1);
+            return;
+          }
+          v6.i32[0] = 0;
+          v38 = (Sexy::Image *)Sexy::IMAGE_PRESENT;
+          v5.i32[0] = -Sexy::Coin_Present_Offset_Y;
+          v5 = vcvt_f32_s32((int32x2_t)v5);
+          break;
+        case 19:
+        case 21:
+          if ( *((_BYTE *)this + 92) && LawnApp::IsQuickPlayMode(*(LawnApp **)this) )
+            return;
+          v5.i32[0] = 0.5;
+          v6.i32[0] = 0;
+          v60 = &Sexy::IMAGE_MONEYBAG_HI_RES;
+          v4.i32[0] = vmul_f32(v4, v5).u32[0];
+          goto LABEL_61;
+        case 24:
+        case 25:
+        case 26:
+          v5.i32[0] = -Sexy::Coin_Present_Offset_Y;
+          v5 = vcvt_f32_s32((int32x2_t)v5);
+          if ( *((_BYTE *)this + 92) )
+          {
+            v2.i32[0] = 10.0;
+            v6.i32[0] = -10.0;
+            v59 = &Sexy::IMAGE_PRESENTOPEN;
+            v5 = vadd_f32(v5, v2);
+          }
+          else
+          {
+            v6.i32[0] = 0;
+            v59 = &Sexy::IMAGE_PRESENT;
+          }
+          v38 = (Sexy::Image *)*v59;
+          if ( v25 == 27 )
+          {
+            v2.i32[0] = 10.0;
+            v6 = vadd_f32(v6, v2);
+          }
+          break;
+        case 27:
+          v5.i32[0] = -10 - Sexy::Coin_Present_Offset_Y;
+          v5 = vcvt_f32_s32((int32x2_t)v5);
+          if ( *((_BYTE *)this + 92) )
+          {
+            v6.i32[0] = -5.0;
+            v38 = (Sexy::Image *)Sexy::IMAGE_PRESENTOPEN;
+          }
+          else
+          {
+            v6.i32[0] = -15.0;
+            v38 = (Sexy::Image *)Sexy::IMAGE_PRESENT;
+          }
+          break;
+        default:
+          if ( (unsigned int)(v25 - 22) > 1 )
+          {
+            v6.i32[0] = 0;
+            v38 = 0;
+            v5.i32[0] = 0;
+            switch ( v25 )
+            {
+              case 10:
+                v2.i32[0] = 0;
+                v5.i32[0] = *((_DWORD *)this + 5) / 2;
+                v6.i32[0] = *((_DWORD *)this + 4) / 2;
+                v38 = (Sexy::Image *)Sexy::IMAGE_TROPHY_HI_RES;
+                v5 = vsub_f32(v2, vcvt_f32_s32((int32x2_t)v5));
+                v6 = vsub_f32(v2, vcvt_f32_s32((int32x2_t)v6));
+                goto LABEL_90;
+              case 11:
+                v5.i32[0] = 0.5;
+                v6.i32[0] = -20.0;
+                v61 = &Sexy::IMAGE_SHOVEL_HI_RES;
+                v4.i32[0] = vmul_f32(v4, v5).u32[0];
+                goto LABEL_69;
+              case 12:
+                v61 = &Sexy::IMAGE_ALMANAC;
+                goto LABEL_68;
+              case 13:
+                v61 = &Sexy::IMAGE_CARKEYS;
+                goto LABEL_68;
+              case 14:
+                v61 = &Sexy::IMAGE_TROPHY_WATERINGCAN;
+                goto LABEL_68;
+              case 15:
+              case 19:
+              case 20:
+              case 21:
+              case 22:
+              case 23:
+              case 24:
+              case 25:
+              case 26:
+              case 27:
+                goto LABEL_90;
+              case 16:
+                v61 = &Sexy::IMAGE_TACO;
+                goto LABEL_68;
+              case 17:
+                v61 = &Sexy::IMAGE_ZOMBIE_NOTE_SMALL;
+                goto LABEL_68;
+              case 18:
+                v62 = 1500;
+                if ( !*((_BYTE *)this + 189) )
+                  v62 = 750;
+                if ( (LawnApp::IsScaryPotterLevel(*(LawnApp **)this) || LawnApp::IsSlotMachineLevel(*(LawnApp **)this))
+                  && *((_DWORD *)this + 25) == 18 )
+                {
+                  v62 = 1500;
+                }
+                v63 = 255;
+                v64 = v62 - 300;
+                if ( *(_DWORD *)(*(_DWORD *)this + 1888) == 43 )
+                  v64 = 5700;
+                if ( *((_DWORD *)this + 24) > v64 && *((_DWORD *)this + 24) % 60 < 30 )
+                  v63 = 192;
+                if ( *((_BYTE *)this + 92) && *((_DWORD *)this + 25) == 18 )
+                  v63 -= 96;
+                Sexy::Graphics::SetColorizeImages(a2, 1);
+                v4.i32[0] = Sexy::Scale(*((Sexy **)this + 12), v65);
+                v5.i32[0] = Sexy::Scale(*((Sexy **)this + 13), *((float *)this + 13));
+                DrawSmallSeedPacket(
+                  (int)a2,
+                  vcvt_f32_s32(vcvt_s32_f32(v4)).i32[0],
+                  vcvt_f32_s32(vcvt_s32_f32(v5)).i32[0],
+                  *((_DWORD *)this + 29),
+                  -1,
+                  0.0,
+                  v63,
+                  0,
+                  0,
+                  1,
+                  0);
+                v66 = a2;
+                goto LABEL_91;
+              case 28:
+                v61 = &Sexy::IMAGE_BACON;
+LABEL_68:
+                v6.i32[0] = 0;
+LABEL_69:
+                v38 = (Sexy::Image *)*v61;
+                v5.i32[0] = v6.i32[0];
+                break;
+              default:
+                v5.i32[0] = 0;
+                goto LABEL_90;
+            }
+          }
+          else
+          {
+            v6.i32[0] = 0;
+            v60 = &Sexy::IMAGE_CHOCOLATE;
+LABEL_61:
+            v38 = (Sexy::Image *)*v60;
+            v5.i32[0] = 0;
+          }
+          break;
+      }
+    }
+LABEL_90:
+    Sexy::Graphics::SetColorizeImages(a2, 1);
+    v2.i32[0] = *((_DWORD *)this + 12);
+    v67 = vadd_f32(v2, v6);
+    v69 = COERCE_FLOAT(Sexy::Scale((Sexy *)v67.i32[0], v68));
+    v67.i32[0] = *((_DWORD *)this + 13);
+    v70 = v69;
+    v72 = COERCE_FLOAT(Sexy::Scale((Sexy *)vadd_f32(v67, v5).i32[0], v71));
+    TodDrawImageCelCenterScaledF(a2, v38, v70, v72, 0, v4.f32[0], v4.f32[0]);
+    v66 = a2;
+LABEL_91:
+    Sexy::Graphics::SetColorizeImages(v66, 0);
+  }
+}
+
+
+1766. __ZN4Coin10UpdateFadeEv  (Address: 0xbc69c)
+伪c代码:
+int *__fastcall Coin::UpdateFade(int **this)
+{
+  int *result; // r0
+  bool v3; // zf
+  bool v4; // zf
+  bool v5; // zf
+  bool v6; // zf
+  int *v7; // r5
+  unsigned int v8; // r1
+
+  if ( LawnApp::IsEndlessIZombie(*this, (*this)[472]) )
+    goto LABEL_19;
+  if ( LawnApp::IsEndlessScaryPotter(*this) )
+    goto LABEL_19;
+  result = this[25];
+  if ( result == (int *)17 )
+    goto LABEL_19;
+  if ( (unsigned int)result - 9 >= 3 && result != (int *)13 )
+  {
+    v3 = result == (int *)12;
+    if ( result != (int *)12 )
+      v3 = result == (int *)14;
+    if ( !v3 )
+    {
+      v4 = result == (int *)16;
+      if ( result != (int *)16 )
+        v4 = result == (int *)28;
+      if ( !v4 && result != (int *)19 )
+      {
+        v5 = result == (int *)21;
+        if ( result != (int *)21 )
+          v5 = result == (int *)20;
+        if ( !v5 )
+        {
+          v6 = result == (int *)23;
+          if ( result != (int *)23 )
+            v6 = result == (int *)27;
+          if ( !v6 )
+          {
+LABEL_19:
+            v7 = this[18];
+            this[18] = (int *)((char *)v7 - LawnApp::GetAdaptiveFrames((LawnApp *)*this, 1));
+            result = (int *)(*(int (__fastcall **)(int *))(**this + 524))(*this);
+            v8 = (unsigned int)this[18];
+            if ( result )
+            {
+              if ( v8 >= 3 )
+                return result;
+            }
+            else if ( v8 )
+            {
+              return result;
+            }
+            if ( (unsigned int)this[25] - 1 <= 1 )
+              this[1][5697] = 0;
+            *((_BYTE *)this + 68) = 1;
+            return AttachmentDie((int *)this + 27);
+          }
+        }
+      }
+    }
+  }
+  return result;
+}
+
+
+1767. __ZN4Coin10UpdateFallEv  (Address: 0xbc7a8)
+伪c代码:
+__int32 __fastcall Coin::UpdateFall(Coin *this)
+{
+  int v1; // r6
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d3
+  float32x2_t v6; // d8
+  int v8; // r0
+  int v9; // r0
+  float32x2_t v10; // d2
+  float32x2_t v11; // d0
+  float32x2_t v12; // d0
+  float32x2_t v13; // d0
+  unsigned __int32 v14; // s2
+  float32x2_t v15; // d2
+  float32x2_t v16; // d3
+  float32x2_t v17; // d0
+  int v18; // r0
+  float32x2_t v19; // d1
+  int v20; // r8
+  unsigned int v21; // r1
+  float32x2_t v22; // d9
+  int v23; // r3
+  int v24; // r0
+  int ReanimAttachment; // r0
+  int v26; // r0
+  float32x2_t v27; // d0
+  int v28; // r1
+  int v29; // r1
+  bool v30; // zf
+  bool v31; // zf
+  bool v32; // zf
+  bool v33; // zf
+  bool v34; // zf
+  int v35; // r5
+  int v36; // r5
+  int v37; // r0
+  bool v38; // zf
+  __int32 result; // r0
+  bool v40; // zf
+  float v41; // s0
+  float32x2_t v42; // d0
+
+  v6.i32[0] = LawnApp::GetAdaptiveFrames(*(LawnApp **)this, 1.0);
+  v8 = *((_DWORD *)this + 26);
+  if ( v8 == 5 )
+  {
+    v9 = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)this + 524))(*(_DWORD *)this);
+    v2.i32[0] = *((_DWORD *)this + 12);
+    v3.i32[0] = *((_DWORD *)this + 14);
+    if ( v9 )
+    {
+      v10 = vmul_f32(v3, v6);
+      v5.i32[0] = 1062954074;
+      v11 = vadd_f32(v2, v10);
+      *((_DWORD *)this + 12) = v11.i32[0];
+      v10.i32[0] = *((_DWORD *)this + 15);
+      v6 = vmul_f32(v10, v6);
+      v11.i32[0] = *((_DWORD *)this + 13);
+      v12 = vadd_f32(v11, v6);
+      *((_DWORD *)this + 13) = v12.i32[0];
+      *((_DWORD *)this + 14) = vmul_f32(v3, v5).u32[0];
+      *((_DWORD *)this + 15) = vmul_f32(v10, v5).u32[0];
+    }
+    else
+    {
+      v13 = vadd_f32(v2, v3);
+      v6.i32[0] = 1064514355;
+      v14 = vmul_f32(v3, v6).u32[0];
+      *((_DWORD *)this + 12) = v13.i32[0];
+      v4.i32[0] = *((_DWORD *)this + 15);
+      v13.i32[0] = *((_DWORD *)this + 13);
+      v6 = vmul_f32(v4, v6);
+      v12 = vadd_f32(v13, v4);
+      *((_DWORD *)this + 13) = v12.i32[0];
+      *((_DWORD *)this + 14) = v14;
+      *((_DWORD *)this + 15) = v6.i32[0];
+    }
+    if ( *((int *)this + 22) >= 80 )
+      Coin::Collect(this);
+    goto LABEL_86;
+  }
+  v4.i32[0] = *((_DWORD *)this + 21);
+  v2.i32[0] = *((_DWORD *)this + 13);
+  v15 = vcvt_f32_s32((int32x2_t)v4);
+  v3.i32[0] = *((_DWORD *)this + 15);
+  v16 = vadd_f32(v2, v3);
+  if ( v16.f32[0] < v15.f32[0] )
+  {
+    v17 = vadd_f32(v2, vmul_f32(v3, v6));
+    *((_DWORD *)this + 13) = v17.i32[0];
+    switch ( v8 )
+    {
+      case 2:
+        goto LABEL_10;
+      case 3:
+      case 6:
+        v17.i32[0] = 1050253722;
+        goto LABEL_16;
+      case 7:
+        if ( v3.f32[0] < 0.0 )
+        {
+          v18 = *((_DWORD *)this + 25);
+          if ( v18 == 8 )
+          {
+            v17.i32[0] = 1057635697;
+          }
+          else
+          {
+            if ( v18 != 7 )
+              goto LABEL_17;
+            v17.i32[0] = 1060655596;
+          }
+        }
+        else
+        {
+LABEL_10:
+          v17.i32[0] = 1043878380;
+        }
+LABEL_16:
+        v17 = vadd_f32(v3, vmul_f32(v6, v17));
+        *((_DWORD *)this + 15) = v17.i32[0];
+LABEL_17:
+        v3.i32[0] = *((_DWORD *)this + 14);
+        v19 = vmul_f32(v3, v6);
+        v17.i32[0] = *((_DWORD *)this + 12);
+        v6 = vadd_f32(v17, v19);
+        *((_DWORD *)this + 12) = v6.i32[0];
+        v20 = LODWORD(Sexy::BOARD_EXTRA_ROOM) + Sexy::Global_PcScreen_Width;
+        v17.i32[0] = v20 - Sexy::Inverse(*((Sexy **)this + 4), Sexy::Global_PcScreen_Width);
+        v12 = vcvt_f32_s32((int32x2_t)v17);
+        if ( v6.f32[0] <= v12.f32[0] || *((_DWORD *)this + 26) == 6 )
+        {
+          if ( *((float *)this + 12) < 0.0 )
+          {
+            *((_DWORD *)this + 12) = 0;
+            v19.i32[0] = Sexy::Rand((Sexy *)Sexy::Coin_VelocityRandomValue_X, 0.0);
+            v12.f32[0] = Sexy::Coin_VelocityFixedValue_X;
+            v12 = vadd_f32(v19, v12);
+            *((_DWORD *)this + 14) = v12.i32[0];
+          }
+        }
+        else
+        {
+          v12.i32[0] = LODWORD(Sexy::BOARD_EXTRA_ROOM) + Sexy::Global_PcScreen_Width - *((_DWORD *)this + 4);
+          v42 = vcvt_f32_s32((int32x2_t)v12);
+          *((_DWORD *)this + 12) = v42.i32[0];
+          v42.f32[0] = Sexy::Coin_VelocityFixedValue_X;
+          v6 = vneg_f32(v42);
+          v42.i32[0] = Sexy::Rand(
+                         (Sexy *)Sexy::Coin_VelocityRandomValue_X,
+                         COERCE_FLOAT(&Sexy::Coin_VelocityFixedValue_X));
+          v12 = vsub_f32(v6, v42);
+          *((_DWORD *)this + 14) = v12.i32[0];
+        }
+        break;
+      default:
+        goto LABEL_17;
+    }
+    goto LABEL_86;
+  }
+  if ( *((_BYTE *)this + 188) && !*((_BYTE *)this + 189) )
+  {
+    v21 = *((_DWORD *)this + 25);
+    v3.i32[0] = *((_DWORD *)this + 4) / 2;
+    v15.i32[0] = *((_DWORD *)this + 5) / 2 - Sexy::Coin_BouncyArrowParticle_Offset_Y;
+    v6 = vcvt_f32_s32((int32x2_t)v3);
+    v22 = vcvt_f32_s32((int32x2_t)v15);
+    if ( v21 <= 0x1B )
+    {
+      if ( ((1 << v21) & 0xF100000) != 0 )
+      {
+        v3.i32[0] = -20.0;
+        v22 = vadd_f32(v22, v3);
+        if ( v21 == 27 )
+        {
+          v3.i32[0] = 10.0;
+          v15.i32[0] = 20.0;
+          v22 = vadd_f32(v22, v3);
+          v6 = vadd_f32(v6, v15);
+          goto LABEL_37;
+        }
+LABEL_29:
+        v23 = 28;
+        if ( v21 == 9 )
+        {
+LABEL_39:
+          v3.i32[0] = *((_DWORD *)this + 12);
+          v2 = vadd_f32(v2, v22);
+          v3 = vadd_f32(v3, v6);
+          v24 = LawnApp::AddTodParticle(*(_DWORD *)this, v3.i32[0], v2.i32[0], 0, v23);
+          AttachParticle((int *)this + 27, v24, v6.i32[0], v22.i32[0]);
+          *((_BYTE *)this + 189) = 1;
+          goto LABEL_40;
+        }
+LABEL_37:
+        v23 = 92;
+        if ( v21 - 1 < 3 )
+          v23 = 69;
+        goto LABEL_39;
+      }
+      if ( ((1 << v21) & 0x280000) != 0 )
+      {
+        v15.i32[0] = -1028390912;
+        v3.i32[0] = *((_DWORD *)this + 5) / 2;
+        v16.i32[0] = -1027080192;
+        v3 = vadd_f32(vcvt_f32_s32((int32x2_t)v3), v16);
+        v6 = vadd_f32(vadd_f32(v6, v15), v6);
+        v22 = vadd_f32(v3, v22);
+        goto LABEL_29;
+      }
+      if ( v21 == 10 )
+      {
+        v3.i32[0] = 2.0;
+        v6 = vadd_f32(v6, v3);
+        goto LABEL_37;
+      }
+    }
+    if ( v21 - 1 < 3 )
+    {
+      v3.i32[0] = 10.0;
+      v6 = vadd_f32(vadd_f32(v6, v6), v3);
+      if ( v21 == 1 )
+      {
+        v3.i32[0] = -4.0;
+        v6 = vadd_f32(v6, v3);
+      }
+      v3.i32[0] = 1109917696;
+      v22 = vadd_f32(v22, v3);
+    }
+    goto LABEL_29;
+  }
+LABEL_40:
+  if ( !*((_BYTE *)this + 190) )
+  {
+    *((_BYTE *)this + 190) = 1;
+    ReanimAttachment = FindReanimAttachment((int *)this + 27);
+    if ( ReanimAttachment )
+      Reanimation::SetPosition(ReanimAttachment, *((float *)this + 12), *((float *)this + 13));
+    v26 = *((_DWORD *)this + 25);
+    if ( v26 == 2 )
+    {
+      LawnApp::PlayFoley(*(_DWORD *)this, 86);
+      v26 = *((_DWORD *)this + 25);
+    }
+    if ( (unsigned int)(v26 - 7) <= 1 )
+      *((_BYTE *)this + 216) = 1;
+  }
+  v2.i32[0] = *((_DWORD *)this + 21);
+  v27 = vcvt_f32_s32((int32x2_t)v2);
+  *((_DWORD *)this + 13) = v27.i32[0];
+  v27.i32[0] = *((_DWORD *)this + 12);
+  if ( v27.f32[0] > 0.0 )
+    v3.i32[0] = 0.5;
+  else
+    v3.i32[0] = -0.5;
+  v12 = vcvt_f32_s32(vcvt_s32_f32(vadd_f32(v27, v3)));
+  *((_DWORD *)this + 12) = v12.i32[0];
+  if ( *(_DWORD *)(*(_DWORD *)this + 1888) != 30
+    || (v28 = *((_DWORD *)this + 1)) == 0
+    || *(_DWORD *)(*(_DWORD *)(v28 + 672) + 88) == 10 )
+  {
+    v29 = *((_DWORD *)this + 25);
+    if ( (unsigned int)(v29 - 9) >= 3 && v29 != 13 )
+    {
+      v30 = v29 == 12;
+      if ( v29 != 12 )
+        v30 = v29 == 14;
+      if ( !v30 )
+      {
+        v31 = v29 == 16;
+        if ( v29 != 16 )
+          v31 = v29 == 28;
+        if ( !v31 )
+        {
+          v32 = v29 == 17;
+          if ( v29 != 17 )
+            v32 = v29 == 19;
+          if ( !v32 )
+          {
+            v33 = v29 == 21;
+            if ( v29 != 21 )
+              v33 = v29 == 20;
+            if ( !v33 )
+            {
+              v34 = v29 == 23;
+              if ( v29 != 23 )
+                v34 = v29 == 27;
+              if ( !v34 && (unsigned int)(v29 - 24) >= 3 )
+              {
+                v35 = *((_DWORD *)this + 24);
+                v36 = LawnApp::GetAdaptiveFrames(*(LawnApp **)this, 1) + v35;
+                *((_DWORD *)this + 24) = v36;
+                v37 = *((_DWORD *)this + 25);
+                if ( v37 == 3 || *((_BYTE *)this + 189) )
+                  goto LABEL_77;
+                v38 = v37 == 15;
+                if ( v37 != 15 )
+                {
+                  v1 = 750;
+                  v38 = v37 == 22;
+                }
+                if ( v38 )
+LABEL_77:
+                  v1 = 1500;
+                if ( (LawnApp::IsScaryPotterLevel(*(LawnApp **)this) || LawnApp::IsSlotMachineLevel(*(LawnApp **)this))
+                  && *((_DWORD *)this + 25) == 18 )
+                {
+                  v1 = 1500;
+                }
+                if ( *(_DWORD *)(*(_DWORD *)this + 1888) == 43 )
+                  v1 = 6000;
+                if ( v36 >= v1 )
+                  *((_DWORD *)this + 18) = 15;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LABEL_86:
+  result = *((_DWORD *)this + 26);
+  v40 = result == 2;
+  if ( result != 2 )
+    v40 = result == 7;
+  if ( v40 )
+  {
+    result = *((_DWORD *)this + 25);
+    if ( result == 5 )
+    {
+      v41 = 0.5;
+    }
+    else
+    {
+      v41 = 2.0;
+      if ( result != 6 && result != 8 )
+        v41 = 1.0;
+    }
+    v6.i32[0] = *((_DWORD *)this + 16);
+    if ( v6.f32[0] >= v41 )
+    {
+      *((float *)this + 16) = v41;
+    }
+    else
+    {
+      result = LawnApp::GetAdaptiveFrames(*(LawnApp **)this, 0.02);
+      v12.i32[0] = result;
+      *((_DWORD *)this + 16) = vadd_f32(v6, v12).u32[0];
+    }
+  }
+  return result;
+}
+
+
+1768. __ZN4Coin9ScoreCoinEv  (Address: 0xbcdf0)
+伪c代码:
+int __fastcall Coin::ScoreCoin(Coin *this)
+{
+  int v2; // r0
+  bool v3; // zf
+  int v4; // r1
+  int v5; // r5
+  int v6; // r0
+  int result; // r0
+  int *v8; // r0
+
+  *((_BYTE *)this + 68) = 1;
+  AttachmentDie((int *)this + 27);
+  v2 = *((_DWORD *)this + 25);
+  if ( (unsigned int)(v2 - 4) <= 4 )
+  {
+    v3 = v2 == 4;
+    v4 = 25;
+    if ( v2 != 4 )
+    {
+      v4 = 15;
+      v3 = v2 == 5;
+    }
+    if ( !v3 )
+    {
+      v4 = 50;
+      if ( (unsigned int)(v2 - 6) >= 2 )
+      {
+        v4 = 0;
+        if ( v2 == 8 )
+          v4 = 100;
+      }
+    }
+    Board::AddSunMoney(*((int **)this + 1), v4);
+    goto LABEL_22;
+  }
+  if ( (unsigned int)(v2 - 1) > 2 )
+  {
+LABEL_22:
+    result = *((_DWORD *)this + 25);
+    goto LABEL_23;
+  }
+  v5 = 1;
+  if ( v2 != 1 )
+  {
+    if ( v2 == 3 )
+    {
+      v5 = 100;
+    }
+    else if ( v2 == 2 )
+    {
+      v5 = 5;
+    }
+    else
+    {
+      v5 = 0;
+    }
+  }
+  PlayerInfo::AddCoins(*(PlayerInfo **)(*(_DWORD *)this + 1936), v5, 0);
+  v6 = *((_DWORD *)this + 1);
+  if ( v6 )
+    *(_DWORD *)(v6 + 22768) += v5;
+  result = *((_DWORD *)this + 25);
+  if ( (unsigned int)(result - 1) <= 1 )
+  {
+    ++*(_DWORD *)(*((_DWORD *)this + 1) + 22788);
+    v8 = (int *)*((_DWORD *)this + 1);
+    if ( v8[5697] == 30 && *(_DWORD *)(*(_DWORD *)this + 1888) != 43 )
+      Board::GrantAchievement(v8, 8, 1);
+    goto LABEL_22;
+  }
+LABEL_23:
+  if ( result == 3 )
+  {
+    result = *((_DWORD *)this + 1);
+    if ( result )
+      ++*(_DWORD *)(result + 22772);
+  }
+  return result;
+}
+
+
+1769. __ZN4Coin15UpdateCollectedEv  (Address: 0xbcf38)
+伪c代码:
+void __fastcall Coin::UpdateCollected(Coin *this)
+{
+  int32x2_t v1; // d0
+  float32x2_t v2; // d1
+  float32x2_t v3; // d2
+  int32x2_t v4; // d3
+  int v5; // r4
+  int v6; // r5
+  int *v7; // r4
+  bool v8; // zf
+  int v9; // r5
+  int v10; // r5
+  bool v11; // zf
+  bool v12; // zf
+  bool v13; // zf
+  bool v14; // zf
+  bool v15; // zf
+  int v16; // r8
+  int v17; // r11
+  int v18; // r6
+  int v19; // r10
+  int v20; // r4
+  int v21; // r0
+  bool v22; // zf
+  bool v23; // zf
+  bool v24; // zf
+  bool v25; // zf
+  bool v26; // zf
+  int32x2_t v27; // d0
+  unsigned __int32 v28; // r0
+  int v29; // r5
+  float32x2_t v30; // d8
+  float32x2_t v31; // d9
+  float32x2_t v32; // d11
+  float32x2_t v33; // d10
+  __int32 AdaptiveFrames; // r0
+  float32x2_t v35; // d1
+  float32x2_t v36; // d0
+  Coin *v37; // r0
+  float32x2_t v38; // d8
+  Coin *v39; // r0
+  float v40; // s4
+  float32x2_t v41; // d0
+  float32x2_t v42; // d1
+  float32x2_t v43; // d0
+  int v44; // r0
+  int v45; // r4
+  int v46; // r4
+  int v47; // r4
+  unsigned int v48; // r1
+  float32x2_t v49; // d0
+  int v50; // r0
+  bool v51; // zf
+  int v52; // [sp+8h] [bp-C8h]
+  _BYTE v54[8]; // [sp+10h] [bp-C0h] BYREF
+  _BYTE v55[8]; // [sp+18h] [bp-B8h] BYREF
+  _BYTE v56[8]; // [sp+20h] [bp-B0h] BYREF
+  _BYTE v57[8]; // [sp+28h] [bp-A8h] BYREF
+  _BYTE v58[8]; // [sp+30h] [bp-A0h] BYREF
+  _BYTE v59[8]; // [sp+38h] [bp-98h] BYREF
+
+  v52 = *((_DWORD *)this + 25);
+  if ( (unsigned int)(v52 - 4) <= 4 )
+  {
+    v5 = dword_5927C4;
+    v6 = Sexy::AdditionXForBoost + Sexy::Board_SunCoin_CollectTarget;
+    goto LABEL_37;
+  }
+  if ( (unsigned int)(v52 - 1) <= 2 )
+  {
+    v6 = Sexy::Coin_MoneyCollectTarget_Position;
+    v5 = dword_5927D4;
+    if ( !(*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)this + 296))(*(_DWORD *)this, 4) )
+    {
+      if ( *(_DWORD *)(*(_DWORD *)this + 1960) || *(_DWORD *)(*(_DWORD *)this + 1888) == 43 )
+        v6 = Sexy::Coin_MoneyCollectTargetZenGarden_X;
+LABEL_37:
+      v21 = *((_DWORD *)this + 25);
+      if ( (unsigned int)(v21 - 9) < 3 )
+        goto LABEL_54;
+      v22 = v21 == 13;
+      if ( v21 != 13 )
+        v22 = v21 == 12;
+      if ( v22 )
+        goto LABEL_54;
+      v23 = v21 == 14;
+      if ( v21 != 14 )
+        v23 = v21 == 16;
+      if ( v23 )
+        goto LABEL_54;
+      v24 = v21 == 28;
+      if ( v21 != 28 )
+        v24 = v21 == 17;
+      if ( v24 )
+        goto LABEL_54;
+      v25 = v21 == 19;
+      if ( v21 != 19 )
+        v25 = v21 == 21;
+      if ( v25 )
+        goto LABEL_54;
+      v26 = v21 == 20;
+      if ( v21 != 20 )
+        v26 = v21 == 23;
+      if ( v26 || v21 == 27 )
+      {
+LABEL_54:
+        *((_DWORD *)this + 16) = TodAnimateCurveFloat(0, 400, *((_DWORD *)this + 24), 1065437102, 0x40000000, 4);
+        v1.i32[0] = v6;
+        v27 = (int32x2_t)vcvt_f32_s32(v1);
+        v28 = TodAnimateCurveFloat(0, 350, *((_DWORD *)this + 24), *((_DWORD *)this + 19), v27.i32[0], 3);
+        v27.i32[0] = v5;
+        *((_DWORD *)this + 12) = v28;
+        *((_DWORD *)this + 13) = TodAnimateCurveFloat(
+                                   0,
+                                   350,
+                                   *((_DWORD *)this + 24),
+                                   *((_DWORD *)this + 20),
+                                   vcvt_f32_s32(v27).i32[0],
+                                   3);
+        return;
+      }
+      v1.i32[0] = v5;
+      v4.i32[0] = v6;
+      v30 = vcvt_f32_s32(v4);
+      v31 = vcvt_f32_s32(v1);
+      v2.i32[0] = *((_DWORD *)this + 12);
+      v3.i32[0] = *((_DWORD *)this + 13);
+      v35 = vsub_f32(v2, v30);
+      v36 = vsub_f32(v3, v31);
+      v32 = vabs_f32(v35);
+      v33 = vabs_f32(v36);
+      AdaptiveFrames = LawnApp::GetAdaptiveFrames(*(LawnApp **)this, 1.0);
+      v35.i32[0] = *((_DWORD *)this + 12);
+      v36.i32[0] = AdaptiveFrames;
+      if ( v35.f32[0] <= v30.f32[0] )
+      {
+        if ( v35.f32[0] >= v30.f32[0] )
+          goto LABEL_62;
+        v37 = this;
+        v3.f32[0] = vmul_f32(v32, v36).f32[0] / 21.0;
+        v35 = vadd_f32(v35, v3);
+      }
+      else
+      {
+        v37 = this;
+        v38 = vmul_f32(v32, v36);
+        v38.f32[0] = v38.f32[0] / -21.0;
+        v35 = vadd_f32(v35, v38);
+      }
+      *((_DWORD *)v37 + 12) = v35.i32[0];
+LABEL_62:
+      v39 = this;
+      v35.i32[0] = *((_DWORD *)this + 13);
+      if ( v35.f32[0] <= v31.f32[0] )
+      {
+        if ( v35.f32[0] >= v31.f32[0] )
+          goto LABEL_67;
+        v40 = 21.0;
+        v39 = this;
+      }
+      else
+      {
+        v40 = -21.0;
+      }
+      v41 = vmul_f32(v33, v36);
+      v41.f32[0] = v41.f32[0] / v40;
+      *((_DWORD *)v39 + 13) = vadd_f32(v35, v41).u32[0];
+LABEL_67:
+      v42 = vmul_f32(v33, v33);
+      v43 = vadd_f32(v42, vmul_f32(v32, v32));
+      v43.f32[0] = sqrtf(v43.f32[0]);
+      *((_DWORD *)this + 28) = v43.i32[0];
+      v44 = *((_DWORD *)this + 25);
+      if ( (unsigned int)(v44 - 24) > 2 )
+      {
+        v48 = 0;
+        if ( (unsigned int)(v44 - 1) < 3 )
+          v48 = 1u;
+        if ( v43.f32[0] < flt_BD764[v48] )
+        {
+          Coin::ScoreCoin(this);
+          v43.i32[0] = *((_DWORD *)this + 28);
+        }
+        v42.i32[0] = 0.5;
+        v3.i32[0] = 1028443341;
+        v49 = vmul_f32(v43, v3);
+        v3.i32[0] = 0.5;
+        if ( v49.f32[0] > 0.5 )
+        {
+          v3.i32[0] = 1.0;
+          v3 = vmin_f32(v49, v3);
+        }
+        *((_DWORD *)this + 16) = v3.i32[0];
+        v50 = *((_DWORD *)this + 25);
+        v51 = v50 == 5;
+        if ( v50 != 5 )
+        {
+          v42.i32[0] = 2.0;
+          v51 = v50 == 6;
+        }
+        if ( !v51 && v50 != 8 )
+          v42.i32[0] = 1.0;
+        *((_DWORD *)this + 16) = vmul_f32(v3, v42).u32[0];
+      }
+      else
+      {
+        v42.f32[0] = Sexy::Coin_CollectionDistance_Treshold;
+        if ( v43.f32[0] < vcvt_f32_s32((int32x2_t)v42).f32[0] )
+        {
+          v45 = *((_DWORD *)this + 1);
+          if ( *(_BYTE *)(v45 + 22320) )
+          {
+            if ( *(_DWORD *)(v45 + 22328) != 64 || !MessageWidget::IsBeingDisplayed(*(MessageWidget **)(v45 + 336)) )
+            {
+              *((_BYTE *)this + 68) = 1;
+              AttachmentDie((int *)this + 27);
+            }
+          }
+          else
+          {
+            if ( v44 == 26 )
+            {
+              std::allocator<wchar_t>::allocator(v55);
+              std::wstring::basic_string(v54, "[", v55);
+              Board::DisplayAdvice(v45, (int)v54, 10, 64, 0);
+              std::wstring::~wstring(v54);
+              std::allocator<wchar_t>::~allocator(v55);
+              v44 = *((_DWORD *)this + 25);
+            }
+            if ( v44 == 24 )
+            {
+              v46 = *((_DWORD *)this + 1);
+              std::allocator<wchar_t>::allocator(v57);
+              std::wstring::basic_string(v56, "[", v57);
+              Board::DisplayAdvice(v46, (int)v56, 10, 64, 0);
+              std::wstring::~wstring(v56);
+              std::allocator<wchar_t>::~allocator(v57);
+              v44 = *((_DWORD *)this + 25);
+            }
+            if ( v44 == 25 )
+            {
+              v47 = *((_DWORD *)this + 1);
+              std::allocator<wchar_t>::allocator(v59);
+              std::wstring::basic_string(v58, "[", v59);
+              Board::DisplayAdvice(v47, (int)v58, 10, 64, 0);
+              std::wstring::~wstring(v58);
+              std::allocator<wchar_t>::~allocator(v59);
+            }
+          }
+        }
+      }
+      return;
+    }
+    v7 = &Sexy::Coin_MoneyCollectTargetInStore_Position;
+LABEL_6:
+    v6 = *v7;
+    v5 = v7[1];
+    goto LABEL_37;
+  }
+  if ( (unsigned int)(v52 - 24) <= 2 )
+  {
+    v7 = &Sexy::PresentAdvice_Pos;
+    goto LABEL_6;
+  }
+  v8 = v52 == 15;
+  if ( v52 != 15 )
+    v8 = v52 == 20;
+  if ( v8 )
+  {
+    v9 = *((_DWORD *)this + 24);
+    v10 = LawnApp::GetAdaptiveFrames(*(LawnApp **)this, 1) + v9;
+    *((_DWORD *)this + 24) = v10;
+    if ( v10 >= 200 )
+      *((_DWORD *)this + 18) = 15;
+  }
+  else
+  {
+    if ( (unsigned int)(v52 - 9) < 3 )
+      goto LABEL_36;
+    v11 = v52 == 13;
+    if ( v52 != 13 )
+      v11 = v52 == 12;
+    if ( v11 )
+      goto LABEL_36;
+    v12 = v52 == 14;
+    if ( v52 != 14 )
+      v12 = v52 == 16;
+    if ( v12 )
+      goto LABEL_36;
+    v13 = v52 == 28;
+    if ( v52 != 28 )
+      v13 = v52 == 17;
+    if ( v13 )
+      goto LABEL_36;
+    v14 = v52 == 19;
+    if ( v52 != 19 )
+      v14 = v52 == 21;
+    if ( v14 )
+      goto LABEL_36;
+    v15 = v52 == 20;
+    if ( v52 != 20 )
+      v15 = v52 == 23;
+    if ( v15 || v52 == 27 )
+    {
+LABEL_36:
+      v16 = *((_DWORD *)this + 4);
+      v17 = *((_DWORD *)this + 5);
+      v18 = *((_DWORD *)this + 24);
+      v19 = Sexy::Coin_AwardSeedpacket_Pos;
+      v20 = dword_5927CC;
+      *((_DWORD *)this + 24) = LawnApp::GetAdaptiveFrames(*(LawnApp **)this, 1) + v18;
+      v5 = v20 - v17 / 2;
+      v6 = v19 - v16 / 2;
+      goto LABEL_37;
+    }
+    if ( v52 == 18 )
+    {
+      v29 = *((_DWORD *)this + 24);
+      *((_DWORD *)this + 24) = LawnApp::GetAdaptiveFrames(*(LawnApp **)this, 1) + v29;
+    }
+  }
+}
+
+
+1770. __ZN4Coin6UpdateEv  (Address: 0xbd770)
+伪c代码:
+unsigned int __fastcall Coin::Update(Coin *this)
+{
+  float32x2_t v1; // d0
+  float32x2_t v2; // d1
+  float32x2_t v3; // d2
+  float32x2_t v4; // d4
+  float32x2_t v5; // d5
+  int v7; // r5
+  LawnApp *v8; // r0
+  int v9; // r5
+  unsigned int result; // r0
+  int v11; // r0
+  bool v12; // zf
+  int v13; // r0
+  int v14; // r0
+  bool v15; // zf
+  int v16; // r0
+  bool v17; // zf
+  int v18; // r0
+  unsigned int v19; // r1
+  int v20; // r0
+  int v21; // r6
+  int v22; // r4
+  _BYTE v23[16]; // [sp+8h] [bp-30h] BYREF
+  _BYTE v24[32]; // [sp+18h] [bp-20h] BYREF
+
+  v7 = *((_DWORD *)this + 22);
+  *((_DWORD *)this + 22) = LawnApp::GetAdaptiveFrames(*(LawnApp **)this, 1) + v7;
+  v8 = *(LawnApp **)this;
+  if ( (Coin *)dword_5E130C == this )
+  {
+    v9 = dword_5E1310;
+    if ( dword_5E1310 >= 1 )
+    {
+      result = LawnApp::GetAdaptiveFrames(v8, 1);
+      dword_5E1310 = v9 - result;
+      return result;
+    }
+  }
+  v11 = *((_DWORD *)v8 + 473);
+  if ( v11 == 3 )
+    goto LABEL_9;
+  v12 = v11 == 5;
+  if ( v11 != 5 )
+  {
+    v11 = *((_DWORD *)this + 1);
+    v12 = v11 == 0;
+  }
+  if ( v12 || (result = CutScene::ShouldRunUpsellBoard(*(CutScene **)(v11 + 668))) != 0 )
+  {
+LABEL_9:
+    v13 = *((_DWORD *)this + 25);
+    if ( (unsigned int)(v13 - 7) <= 1 )
+    {
+      Coin::UpdateAutoCollect(this);
+      v13 = *((_DWORD *)this + 25);
+    }
+    if ( v13 == 18 && *((_BYTE *)this + 92) )
+    {
+      v14 = *((_DWORD *)this + 1);
+      v15 = v14 == 0;
+      if ( v14 )
+      {
+        v14 = *(_DWORD *)(v14 + 652);
+        v15 = v14 == 0;
+      }
+      if ( !v15 )
+      {
+        v16 = *(_DWORD *)(v14 + 12);
+        v17 = v16 == 0;
+        if ( v16 )
+          v17 = *(_DWORD *)(v16 + 60) == 0;
+        if ( !v17 && !LawnApp::IsWhackAZombieLevel(*(LawnApp **)this) )
+          goto LABEL_22;
+      }
+    }
+    v18 = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)this + 524))(*(_DWORD *)this);
+    v19 = *((_DWORD *)this + 18);
+    if ( v18 )
+    {
+      if ( v19 <= 2 )
+        goto LABEL_22;
+    }
+    else if ( !v19 )
+    {
+LABEL_22:
+      if ( *((_BYTE *)this + 92) )
+        Coin::UpdateCollected(this);
+      else
+        Coin::UpdateFall(this);
+LABEL_27:
+      result = *((_DWORD *)this + 27);
+      if ( result )
+      {
+        v20 = *((_DWORD *)this + 25);
+        if ( v20 == 3 )
+        {
+          v1.i32[0] = 13.0;
+          v2.i32[0] = *((_DWORD *)this + 16);
+          v3.i32[0] = 18.0;
+          v4 = vmul_f32(v2, v3);
+          v2 = vsub_f32(v1, vmul_f32(v2, v1));
+          v1 = vsub_f32(v3, v4);
+        }
+        else
+        {
+          v1.i32[0] = 0;
+          v2.i32[0] = 0;
+        }
+        if ( (unsigned int)(v20 - 1) < 2 )
+        {
+          v1.i32[0] = -18.0;
+          v2.i32[0] = -14.0;
+        }
+        v4.i32[0] = *((_DWORD *)this + 12);
+        v5.i32[0] = *((_DWORD *)this + 13);
+        AttachmentUpdateAndMove((int *)this + 27, vadd_f32(v4, v1).f32[0], vadd_f32(v5, v2).f32[0]);
+        v21 = *((_DWORD *)this + 27);
+        Coin::GetColor((Coin *)v23, (int)this);
+        AttachmentOverrideColor(v21, (const Sexy::Color *)v23);
+        AttachmentOverrideScale(*((_DWORD *)this + 27), *((float *)this + 16));
+        if ( !*((_BYTE *)this + 190) || (result = *((unsigned __int8 *)this + 92), *((_BYTE *)this + 92)) )
+        {
+          result = *((_DWORD *)this + 25) - 1;
+          if ( result <= 1 )
+          {
+            v22 = *((_DWORD *)this + 27);
+            Sexy::Color::Color((Sexy::Color *)v24, 0, 0, 0, 0);
+            return AttachmentOverrideColor(v22, (const Sexy::Color *)v24);
+          }
+        }
+      }
+      return result;
+    }
+    Coin::UpdateFade((int **)this);
+    goto LABEL_27;
+  }
+  return result;
+}
+
+
+1771. __GLOBAL__I__ZN4Coin14CoinInitializeEii8CoinType10CoinMotion  (Address: 0xbd9d4)
+伪c代码:
+int __fastcall `global constructor keyed to'Coin::CoinInitialize(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

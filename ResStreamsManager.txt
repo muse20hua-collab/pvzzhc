@@ -1,0 +1,2869 @@
+
+8446. __ZN4Sexy17ResStreamsManagerC2EPNS_11SexyAppBaseE  (Address: 0x347614)
+伪c代码:
+void __fastcall Sexy::ResStreamsManager::ResStreamsManager(Sexy::ResStreamsManager *this, Sexy::SexyAppBase *a2)
+{
+  pthread_mutexattr_t v5; // [sp+8h] [bp-B0h] BYREF
+  char *v6; // [sp+18h] [bp-A0h]
+  char *v7; // [sp+1Ch] [bp-9Ch]
+  char *v8; // [sp+20h] [bp-98h]
+  char *v9; // [sp+24h] [bp-94h]
+
+  *(_DWORD *)this = off_545F58;
+  Sexy::CompiledMap::CompiledMap((_DWORD *)this + 6);
+  Sexy::CompiledMap::CompiledMap((_DWORD *)this + 8);
+  Sexy::CompiledMap::CompiledMap((_DWORD *)this + 10);
+  Sexy::CompiledMap::CompiledMap((_DWORD *)this + 12);
+  *((_DWORD *)this + 19) = 0;
+  *((_DWORD *)this + 18) = 0;
+  v6 = (char *)this + 72;
+  v7 = (char *)this + 72;
+  *((_DWORD *)this + 18) = (char *)this + 72;
+  *((_DWORD *)this + 19) = v6;
+  v8 = (char *)this + 80;
+  *((_DWORD *)this + 20) = 0;
+  *((_DWORD *)this + 21) = 0;
+  *((_DWORD *)this + 22) = 0;
+  v9 = (char *)this + 92;
+  *((_DWORD *)this + 23) = 0;
+  *((_DWORD *)this + 24) = 0;
+  *((_DWORD *)this + 25) = 0;
+  pthread_mutexattr_init(&v5);
+  pthread_mutexattr_settype(&v5, 2);
+  pthread_mutex_init((pthread_mutex_t *)((char *)this + 104), &v5);
+  pthread_mutexattr_destroy(&v5);
+  *((_DWORD *)this + 1) = a2;
+  *((_BYTE *)this + 9) = 1;
+  *((_BYTE *)this + 8) = 0;
+  *((_DWORD *)this + 14) = 0;
+  *((_DWORD *)this + 15) = 0;
+  *((_DWORD *)this + 16) = 0;
+  *((_DWORD *)this + 5) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 3) = 0;
+}
+
+
+8447. __ZN4Sexy17ResStreamsManager13IsInitializedEv  (Address: 0x347838)
+伪c代码:
+bool __fastcall Sexy::ResStreamsManager::IsInitialized(Sexy::ResStreamsManager *this)
+{
+  return *((_DWORD *)this + 3) != 0;
+}
+
+
+8448. __ZN4Sexy17ResStreamsManager14GetGroupStatusEj  (Address: 0x34784c)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::GetGroupStatus(Sexy::ResStreamsManager *this, unsigned int a2)
+{
+  int result; // r0
+  unsigned int v4; // r1
+  unsigned int v5; // r3
+  _DWORD *v6; // r1
+  unsigned int i; // r12
+  int v8; // r4
+  int v9; // r5
+
+  result = 0;
+  if ( a2 != -1 )
+  {
+    if ( (a2 & 0x10000000) != 0 )
+    {
+      v4 = *(_DWORD *)(*((_DWORD *)this + 4) + 56)
+         + *(_DWORD *)(*((_DWORD *)this + 4) + 60) * (a2 & 0xFFFFFFF)
+         + *((_DWORD *)this + 4);
+      result = 3;
+      v5 = *(_DWORD *)(v4 + 1152);
+      if ( v5 )
+      {
+        v6 = (_DWORD *)(v4 + 136);
+        result = 3;
+        for ( i = 0; i < v5; ++i )
+        {
+          v8 = *(v6 - 1);
+          if ( (!v8 || v8 == *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 1652) + 388))
+            && (!*v6 || *v6 == *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 1652) + 392)) )
+          {
+            v9 = *((_DWORD *)this + 15);
+            if ( *(_DWORD *)(v9 + 108 * *(v6 - 2) + 4) < result )
+              result = *(_DWORD *)(v9 + 108 * *(v6 - 2) + 4);
+          }
+          v6 += 4;
+        }
+      }
+    }
+    else
+    {
+      return *(_DWORD *)(*((_DWORD *)this + 15) + 108 * a2 + 4);
+    }
+  }
+  return result;
+}
+
+
+8449. __ZN4Sexy17ResStreamsManager13IsGroupLoadedEj  (Address: 0x347928)
+伪c代码:
+bool __fastcall Sexy::ResStreamsManager::IsGroupLoaded(Sexy::ResStreamsManager *this, unsigned int a2)
+{
+  int v2; // r2
+
+  v2 = 0;
+  if ( a2 != -1 )
+    return Sexy::ResStreamsManager::GetGroupStatus(this, a2) == 3;
+  return v2;
+}
+
+
+8451. __ZN4Sexy17ResStreamsManager12CanLoadGroupEj  (Address: 0x347a40)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::CanLoadGroup(Sexy::ResStreamsManager *this, unsigned int a2)
+{
+  int result; // r0
+  unsigned int v4; // r12
+  unsigned int v5; // r0
+  _DWORD *v6; // r1
+  unsigned int v7; // r3
+  unsigned int i; // r6
+  int v9; // r0
+  int v10; // r4
+  int v11; // r5
+  int v12; // r4
+  int v13; // r2
+  int v14; // r3
+  unsigned int v15; // r3
+  int v16; // r1
+
+  result = 0;
+  if ( a2 != -1 )
+  {
+    if ( (a2 & 0x10000000) != 0 )
+    {
+      v4 = 0;
+      v5 = *(_DWORD *)(*((_DWORD *)this + 4) + 56)
+         + *(_DWORD *)(*((_DWORD *)this + 4) + 60) * (a2 & 0xFFFFFFF)
+         + *((_DWORD *)this + 4);
+      v6 = (_DWORD *)(v5 + 136);
+      v7 = *(_DWORD *)(v5 + 1152);
+      while ( 1 )
+      {
+        result = 1;
+        if ( v7 <= v4 )
+          break;
+        v9 = *(v6 - 1);
+        if ( (!v9 || v9 == *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 1652) + 388))
+          && (!*v6 || *v6 == *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 1652) + 392)) )
+        {
+          v10 = *((_DWORD *)this + 15) + 108 * *(v6 - 2);
+          result = 0;
+          v11 = *(_DWORD *)(v10 + 4);
+          if ( v11 == 1 )
+            return result;
+          if ( (unsigned int)(v11 - 2) >= 2 )
+          {
+            v12 = *(_DWORD *)(v10 + 20);
+            result = 0;
+            for ( i = 0; *(_DWORD *)(v12 + 8) > i; ++i )
+            {
+              if ( !*(_DWORD *)(*(_DWORD *)(v12 + 24) + 4 * i) )
+                goto LABEL_7;
+            }
+            return result;
+          }
+        }
+LABEL_7:
+        v6 += 4;
+        ++v4;
+      }
+    }
+    else
+    {
+      v13 = *((_DWORD *)this + 15);
+      v14 = *(_DWORD *)(v13 + 108 * a2 + 4);
+      result = 0;
+      if ( v14 != 1 )
+      {
+        result = 1;
+        if ( (unsigned int)(v14 - 2) >= 2 )
+        {
+          v15 = 0;
+          v16 = *(_DWORD *)(v13 + 108 * a2 + 20);
+          while ( *(_DWORD *)(v16 + 8) > v15 )
+          {
+            result = 1;
+            if ( !*(_DWORD *)(*(_DWORD *)(v16 + 24) + 4 * v15) )
+              return result;
+            ++v15;
+          }
+          return 0;
+        }
+      }
+    }
+  }
+  return result;
+}
+
+
+8452. __ZN4Sexy17ResStreamsManager11DeleteGroupEj  (Address: 0x347bb0)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::DeleteGroup(Sexy::ResStreamsManager *this, unsigned int a2)
+{
+  int result; // r0
+  int v5; // r6
+  unsigned int v6; // r4
+  unsigned int v7; // r8
+  unsigned int v8; // r1
+  unsigned int v9; // r10
+  _DWORD *v10; // r4
+  int v11; // r0
+  int v12; // r1
+  int v13; // r2
+  int v14; // r0
+  unsigned int v15; // r3
+  unsigned int v16; // r12
+  int v17; // lr
+  unsigned int v18; // r3
+  int v19; // lr
+  int v20; // r6
+  _DWORD *v21; // r0
+
+  result = 0;
+  if ( a2 != -1 )
+  {
+    if ( (a2 & 0x10000000) != 0 )
+    {
+      v5 = *((_DWORD *)this + 4);
+      v6 = *(_DWORD *)(v5 + 56) + *(_DWORD *)(v5 + 60) * (a2 & 0xFFFFFFF);
+      result = 1;
+      v7 = v6 + 1152;
+      v8 = *(_DWORD *)(v5 + v6 + 1152);
+      if ( v8 )
+      {
+        v9 = 0;
+        v10 = (_DWORD *)(v6 + v5 + 136);
+        do
+        {
+          ++v9;
+          v11 = *(v10 - 1);
+          if ( (!v11 || v11 == *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 1652) + 388))
+            && (!*v10 || *v10 == *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 1652) + 392)) )
+          {
+            Sexy::ResStreamsManager::DeleteGroup(this, *(v10 - 2));
+            v8 = *(_DWORD *)(v5 + v7);
+          }
+          v10 += 4;
+          result = 1;
+        }
+        while ( v8 > v9 );
+      }
+    }
+    else
+    {
+      v12 = *((_DWORD *)this + 15);
+      v13 = v12 + 108 * a2;
+      result = 1;
+      if ( *(_DWORD *)(v13 + 4) == 3 )
+      {
+        v14 = *(_DWORD *)(v13 + 20);
+        v15 = 0;
+        v16 = *(_DWORD *)(v14 + 8);
+        while ( v16 > v15 )
+        {
+          v17 = *(_DWORD *)(v14 + 24);
+          if ( *(_DWORD *)(v17 + 4 * v15) == v13 )
+          {
+            *(_DWORD *)(v17 + 4 * v15) = 0;
+            v12 = *((_DWORD *)this + 15);
+            v14 = *(_DWORD *)(v12 + 108 * a2 + 20);
+            v16 = *(_DWORD *)(v14 + 8);
+            break;
+          }
+          ++v15;
+        }
+        if ( !v16 )
+          goto LABEL_22;
+        v18 = 0;
+        v19 = 0;
+        do
+        {
+          v20 = *(_DWORD *)(*(_DWORD *)(v14 + 24) + 4 * v18++);
+          v19 += v20 != 0;
+        }
+        while ( v18 < v16 );
+        if ( !v19 )
+        {
+LABEL_22:
+          if ( (*(_BYTE *)(v14 + 20) & 2) == 0 )
+          {
+            Sexy::ResStreamsPool::Destroy((Sexy::ResStreamsPool *)v14);
+            v12 = *((_DWORD *)this + 15);
+          }
+        }
+        *(_DWORD *)(v12 + 108 * a2 + 4) = 0;
+        v21 = (_DWORD *)(*((_DWORD *)this + 15) + 108 * a2);
+        v21[1] = 0;
+        v21[10] = 0;
+        v21[9] = 0;
+        v21[12] = 0;
+        v21[11] = 0;
+        v21[16] = 0;
+        v21[15] = 0;
+        v21[17] = 0;
+        v21[18] = 0;
+        v21[14] = 0;
+        v21[13] = 0;
+        return 1;
+      }
+    }
+  }
+  return result;
+}
+
+
+8455. __ZN4Sexy17ResStreamsManager17KickOffDecodeTaskEPv  (Address: 0x347e68)
+伪c代码:
+_DWORD *__fastcall Sexy::ResStreamsManager::KickOffDecodeTask(Sexy::ResStreamsManager *this, _DWORD *a2)
+{
+  _DWORD *v2; // r4
+  int v3; // r0
+  const void *v4; // r4
+  int v5; // r6
+  int v6; // r8
+  int v7; // r0
+  size_t v8; // r2
+  bool v9; // cf
+  size_t v10; // r6
+  void *v11; // r0
+  size_t v12; // r0
+  int v13; // r0
+  void *v14; // r5
+  int v15; // r0
+  int v16; // r0
+  int v17; // r6
+  int v18; // r0
+  int *v19; // r1
+  unsigned int v20; // r2
+  unsigned int v21; // r2
+  int v22; // r5
+  int v23; // r6
+  unsigned int v24; // r1
+  unsigned int v25; // r0
+  unsigned int v26; // r0
+  unsigned int v27; // r4
+  int v28; // r6
+  int v29; // r8
+  __int64 v30; // r4
+  int v31; // r10
+  int v32; // r11
+  int v33; // r0
+  int v34; // r0
+  int *v35; // r1
+  int v36; // r4
+  unsigned int v37; // r1
+  unsigned int v38; // r5
+  unsigned int v39; // r1
+  unsigned int v40; // r2
+  int v41; // r6
+  int v42; // r8
+  unsigned int v43; // r4
+  unsigned int v44; // r0
+  int v45; // r0
+  _DWORD *result; // r0
+  int v47; // r0
+  int v48; // r4
+  int v49; // r0
+  void *v50; // r0
+  size_t v52; // [sp+14h] [bp-3Ch]
+  int (__fastcall *v53)(int, int, size_t, int, int, _DWORD, _DWORD); // [sp+18h] [bp-38h]
+  int v54; // [sp+1Ch] [bp-34h]
+  int v55; // [sp+20h] [bp-30h]
+  size_t v56; // [sp+24h] [bp-2Ch]
+  _DWORD *v57; // [sp+28h] [bp-28h]
+
+  v2 = (_DWORD *)a2[2];
+  v57 = v2;
+  v56 = 0;
+  v52 = (*(int (__fastcall **)(_DWORD *))(*a2 + 56))(a2);
+  if ( v2[11] )
+  {
+    v3 = (*(int (__fastcall **)(_DWORD *))(*a2 + 44))(a2);
+    v4 = (const void *)(*(int (__fastcall **)(int))(*(_DWORD *)v3 + 24))(v3);
+    v5 = v57[11];
+    v6 = v57[15];
+    v7 = (*(int (__fastcall **)(_DWORD))(*(_DWORD *)v57[17] + 24))(v57[17]);
+    v8 = v6 - v5;
+    v9 = v6 - v5 >= v52;
+    v10 = v52;
+    v11 = (void *)(v7 + v57[11]);
+    if ( !v9 )
+      v10 = v8;
+    v56 = v10;
+    memcpy(v11, v4, v10);
+    v12 = v57[11] + v10;
+    v57[11] = v12;
+    if ( (v10 & 3) != 0 )
+    {
+      v13 = (*(int (__fastcall **)(_DWORD *))(*a2 + 44))(a2);
+      v14 = (void *)(*(int (__fastcall **)(int))(*(_DWORD *)v13 + 24))(v13);
+      v15 = (*(int (__fastcall **)(_DWORD *))(*a2 + 44))(a2);
+      v16 = (*(int (__fastcall **)(int))(*(_DWORD *)v15 + 24))(v15);
+      v52 -= v10;
+      memmove(v14, (const void *)(v16 + v10), v52);
+      v56 = 0;
+      v12 = v57[11];
+    }
+    if ( v12 >= v57[15] )
+    {
+      v17 = 0;
+      v18 = (*(int (__fastcall **)(_DWORD, _DWORD, _DWORD, int, _DWORD, _DWORD, int))(**(_DWORD **)(*((_DWORD *)this + 1)
+                                                                                                  + 28)
+                                                                                    + 64))(
+              *(_DWORD *)(*((_DWORD *)this + 1) + 28),
+              v57[17],
+              0,
+              *(_DWORD *)(*v57 + 96) + *(_DWORD *)(*v57 + 100) * v57[12],
+              *(_DWORD *)(*(_DWORD *)(*v57 + 104) + 4 * v57[12]),
+              v57[13],
+              1);
+      *(_DWORD *)(v18 + 4) = 8194;
+      *(_DWORD *)(v18 + 8) = v57;
+      ++v57[16];
+      v19 = (int *)*((_DWORD *)this + 21);
+      if ( v19 == *((int **)this + 22) )
+      {
+        std::vector<void *>::_M_insert_aux((int)this + 80, v19);
+      }
+      else
+      {
+        if ( v19 )
+        {
+          *v19 = v18;
+          v17 = *((_DWORD *)this + 21);
+        }
+        *((_DWORD *)this + 21) = v17 + 4;
+      }
+      v57[17] = 0;
+      v57[11] = 0;
+      v20 = v57[13] + 1;
+      v57[13] = v20;
+      if ( v20 >= v57[14] )
+      {
+        v57[13] = 0;
+        v21 = v57[12] + 1;
+        v57[12] = v21;
+        if ( v21 < *(_DWORD *)(*v57 + 92) )
+        {
+          v22 = *(_DWORD *)(*v57 + 96) + *(_DWORD *)(*v57 + 100) * v21;
+          v23 = (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(*((_DWORD *)this + 1) + 28) + 56))(
+                  *(_DWORD *)(*((_DWORD *)this + 1) + 28),
+                  v22);
+          v24 = (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(*((_DWORD *)this + 1) + 28) + 60))(
+                  *(_DWORD *)(*((_DWORD *)this + 1) + 28),
+                  v22);
+          v25 = v23 + 4096 - (v23 & 0xFFF);
+          v57[15] = v24;
+          if ( (v23 & 0xFFF) == 0 )
+            v25 = v23;
+          v57[14] = v25 / v24;
+        }
+      }
+    }
+  }
+  if ( v56 < v52 )
+  {
+    v26 = (v52 - v56) / v57[15];
+    if ( v26 )
+    {
+      v27 = v57[14];
+      do
+      {
+        HIDWORD(v30) = v57;
+        v28 = v57[12];
+        v29 = *(_DWORD *)(*((_DWORD *)this + 1) + 28);
+        LODWORD(v30) = v27 - v57[13];
+        v31 = *(_DWORD *)(*v57 + 100);
+        if ( v26 < (unsigned int)v30 )
+          LODWORD(v30) = v26;
+        v54 = *(_DWORD *)(*v57 + 96);
+        v53 = *(int (__fastcall **)(int, int, size_t, int, int, _DWORD, _DWORD))(*(_DWORD *)v29 + 64);
+        v32 = *(_DWORD *)(*(_DWORD *)(*v57 + 104) + 4 * v28);
+        v55 = v30;
+        v33 = (*(int (__fastcall **)(_DWORD *))(*a2 + 44))(a2);
+        v34 = v53(v29, v33, v56, v54 + v31 * v28, v32, v57[13], v30);
+        LODWORD(v30) = 8194;
+        *(_QWORD *)(v34 + 4) = v30;
+        ++v57[16];
+        v35 = (int *)*((_DWORD *)this + 21);
+        if ( v35 == *((int **)this + 22) )
+        {
+          std::vector<void *>::_M_insert_aux((int)this + 80, v35);
+        }
+        else
+        {
+          v36 = 0;
+          if ( v35 )
+          {
+            *v35 = v34;
+            v36 = *((_DWORD *)this + 21);
+          }
+          *((_DWORD *)this + 21) = v36 + 4;
+        }
+        v37 = v57[13] + v55;
+        v57[13] = v37;
+        v27 = v57[14];
+        v38 = v57[15];
+        if ( v37 >= v27 )
+        {
+          v57[13] = 0;
+          v40 = v57[12] + 1;
+          v57[12] = v40;
+          v39 = v38;
+          if ( v40 < *(_DWORD *)(*v57 + 92) )
+          {
+            v41 = *(_DWORD *)(*v57 + 96) + *(_DWORD *)(*v57 + 100) * v40;
+            v42 = (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(*((_DWORD *)this + 1) + 28) + 56))(
+                    *(_DWORD *)(*((_DWORD *)this + 1) + 28),
+                    v41);
+            v43 = (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(*((_DWORD *)this + 1) + 28) + 60))(
+                    *(_DWORD *)(*((_DWORD *)this + 1) + 28),
+                    v41);
+            v44 = v42 + 4096 - (v42 & 0xFFF);
+            v57[15] = v43;
+            if ( (v42 & 0xFFF) == 0 )
+              v44 = v42;
+            v45 = v44 / v43;
+            v57[14] = v45;
+            v39 = v43;
+            v27 = v45;
+          }
+        }
+        else
+        {
+          v39 = v57[15];
+        }
+        v56 += v38 * v55;
+        v26 = (v52 - v56) / v39;
+      }
+      while ( v26 );
+    }
+  }
+  result = (_DWORD *)v52;
+  if ( v56 < v52 )
+  {
+    v47 = (*(int (__fastcall **)(_DWORD *))(*a2 + 44))(a2);
+    v48 = (*(int (__fastcall **)(int))(*(_DWORD *)v47 + 24))(v47);
+    v49 = v57[17];
+    if ( !v49 )
+    {
+      v49 = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(*((_DWORD *)this + 1) + 28) + 76))(*(_DWORD *)(*((_DWORD *)this + 1) + 28));
+      v57[17] = v49;
+    }
+    v50 = (void *)(*(int (__fastcall **)(int))(*(_DWORD *)v49 + 24))(v49);
+    memcpy(v50, (const void *)(v48 + v56), v52 - v56);
+    result = v57;
+    v57[11] += v52 - v56;
+  }
+  return result;
+}
+
+
+8456. __ZN4Sexy17ResStreamsManager11DeleteGroupERKSs  (Address: 0x3483c8)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::DeleteGroup(Sexy::ResStreamsManager *this, const std::string *a2)
+{
+  const char *v4; // r0
+  unsigned int *v5; // r0
+  unsigned int v6; // r1
+  const char *v7; // r0
+  unsigned int *v8; // r0
+
+  v4 = (const char *)std::string::c_str(a2);
+  v5 = Sexy::CompiledMap::Find((Sexy::ResStreamsManager *)((char *)this + 48), v4);
+  if ( v5 )
+  {
+    v6 = *v5 | 0x10000000;
+  }
+  else
+  {
+    v7 = (const char *)std::string::c_str(a2);
+    v8 = Sexy::CompiledMap::Find((Sexy::ResStreamsManager *)((char *)this + 40), v7);
+    v6 = -1;
+    if ( v8 )
+      v6 = *v8;
+  }
+  return Sexy::ResStreamsManager::DeleteGroup(this, v6);
+}
+
+
+8457. __ZN4Sexy17ResStreamsManager8GetImageEjRKSsPPNS_5ImageE  (Address: 0x34842c)
+伪c代码:
+bool __fastcall Sexy::ResStreamsManager::GetImage(
+        Sexy::ResStreamsManager *this,
+        unsigned int a2,
+        const std::string *a3,
+        Sexy::Image **a4)
+{
+  _BOOL4 v4; // r4
+  int v5; // r5
+  unsigned int i; // r1
+  char *j; // r0
+  unsigned int *v8; // r0
+  Sexy::CompiledMap *v9; // r11
+  const char *v10; // r0
+  int v11; // r4
+  char *v12; // r5
+  const char *v13; // r0
+  Sexy::CompiledMap *v14; // r0
+  unsigned int *v15; // r5
+  int v16; // r6
+  __int64 v17; // r10
+  Sexy::Image *v18; // r5
+  unsigned int v20; // [sp+8h] [bp-4B0h]
+  int (__fastcall *v21)(int, char *, _DWORD, unsigned int *, _DWORD); // [sp+Ch] [bp-4ACh]
+  unsigned int v25; // [sp+1Ch] [bp-49Ch]
+  char v26[8]; // [sp+20h] [bp-498h] BYREF
+  char v27[984]; // [sp+28h] [bp-490h] BYREF
+
+  v25 = a2;
+  if ( a2 != -1 )
+  {
+    v11 = *((_DWORD *)this + 15);
+    v12 = v27;
+    v13 = (const char *)std::string::c_str(a3);
+    strcpy(v27, v13);
+    while ( 1 )
+    {
+      if ( *v12 == 47 )
+      {
+        *v12 = 92;
+      }
+      else if ( !*v12 )
+      {
+        v14 = (Sexy::CompiledMap *)(v11 + 108 * v25 + 8);
+        v4 = 0;
+        v8 = Sexy::CompiledMap::Find(v14, v27);
+        if ( v8 )
+          goto LABEL_18;
+        return v4;
+      }
+      ++v12;
+    }
+  }
+  v4 = 0;
+  v5 = 8;
+  for ( i = 0; ; i = v25 + 1 )
+  {
+    v25 = i;
+    if ( *((_DWORD *)this + 14) <= i )
+      return v4;
+    v9 = (Sexy::CompiledMap *)(*((_DWORD *)this + 15) + v5);
+    if ( *((_DWORD *)v9 - 1) == 3 )
+      break;
+LABEL_8:
+    v5 += 108;
+  }
+  v10 = (const char *)std::string::c_str(a3);
+  strcpy(v27, v10);
+  for ( j = v27; ; ++j )
+  {
+    if ( *j == 47 )
+    {
+      *j = 92;
+      continue;
+    }
+    if ( !*j )
+      break;
+  }
+  v8 = Sexy::CompiledMap::Find(v9, v27);
+  if ( !v8 )
+    goto LABEL_8;
+LABEL_18:
+  v15 = v8;
+  v4 = 0;
+  if ( *v8 == 1 )
+  {
+    v20 = v8[3];
+    v16 = *(_DWORD *)(*((_DWORD *)this + 1) + 28);
+    v21 = *(int (__fastcall **)(int, char *, _DWORD, unsigned int *, _DWORD))(*(_DWORD *)v16 + 36);
+    v17 = *(_QWORD *)(*((_DWORD *)this + 15) + 108 * v25 + 96);
+    std::string::string((std::string *)v26, a3);
+    v18 = (Sexy::Image *)v21(
+                           v16,
+                           v26,
+                           *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 15) + 108 * v25 + 104) + 4 * v15[3]),
+                           v15,
+                           v17 + HIDWORD(v17) * v20);
+    std::string::~string((std::string *)v26);
+    v4 = v18 != 0;
+    *a4 = v18;
+  }
+  return v4;
+}
+
+
+8458. __ZN4Sexy17ResStreamsManager21GetResidentFileBufferEjRKSsPPhPj  (Address: 0x348720)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::GetResidentFileBuffer(
+        Sexy::ResStreamsManager *this,
+        unsigned int a2,
+        const std::string *a3,
+        unsigned __int8 **a4,
+        unsigned int *a5)
+{
+  int v6; // r5
+  unsigned int i; // r10
+  unsigned int *v8; // r5
+  Sexy::CompiledMap *v9; // r11
+  const char *v10; // r0
+  char *j; // r0
+  unsigned int *v12; // r0
+  int result; // r0
+  char *v14; // r6
+  int v15; // r5
+  const char *v16; // r0
+  unsigned int *v17; // r0
+  bool v18; // zf
+  char v21[1052]; // [sp+8h] [bp-41Ch] BYREF
+
+  if ( a2 == -1 )
+  {
+    v6 = 8;
+    for ( i = 0; ; ++i )
+    {
+      if ( *((_DWORD *)this + 14) <= i )
+        return 0;
+      v9 = (Sexy::CompiledMap *)(*((_DWORD *)this + 15) + v6);
+      if ( *((_DWORD *)v9 - 1) != 3 )
+        goto LABEL_11;
+      v10 = (const char *)std::string::c_str(a3);
+      strcpy(v21, v10);
+      for ( j = v21; ; ++j )
+      {
+        if ( *j == 47 )
+        {
+          *j = 92;
+          continue;
+        }
+        if ( !*j )
+          break;
+      }
+      v12 = Sexy::CompiledMap::Find(v9, v21);
+      if ( v12 )
+      {
+        v8 = v12;
+        goto LABEL_20;
+      }
+LABEL_11:
+      v6 += 108;
+    }
+  }
+  v14 = v21;
+  i = a2;
+  v15 = *((_DWORD *)this + 15);
+  v16 = (const char *)std::string::c_str(a3);
+  strcpy(v21, v16);
+  while ( 1 )
+  {
+    if ( *v14 == 47 )
+    {
+      *v14 = 92;
+      goto LABEL_16;
+    }
+    if ( !*v14 )
+      break;
+LABEL_16:
+    ++v14;
+  }
+  v17 = Sexy::CompiledMap::Find((Sexy::CompiledMap *)(v15 + 108 * i + 8), v21);
+  v18 = v17 == 0;
+  v8 = v17;
+  result = 0;
+  if ( !v18 )
+  {
+LABEL_20:
+    result = 0;
+    if ( !*v8 )
+    {
+      *a4 = (unsigned __int8 *)(*(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 15) + 108 * i + 20) + 32)
+                                          + 8 * *(_DWORD *)(*((_DWORD *)this + 15) + 108 * i + 84))
+                              + v8[1]
+                              + *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 15) + 108 * i + 32) + 148));
+      *a5 = v8[2];
+      return 1;
+    }
+  }
+  return result;
+}
+
+
+8459. __ZN4Sexy17ResStreamsManager28GetPakFileFromResidentBufferEjRKSs  (Address: 0x3488b0)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::GetPakFileFromResidentBuffer(
+        Sexy::ResStreamsManager *this,
+        unsigned int a2,
+        const std::string *a3)
+{
+  int ResidentFileBuffer; // r0
+  int v4; // r1
+  int v5; // r0
+  unsigned __int8 *v7; // [sp+4h] [bp-10h] BYREF
+  unsigned int v8; // [sp+8h] [bp-Ch] BYREF
+
+  ResidentFileBuffer = Sexy::ResStreamsManager::GetResidentFileBuffer(this, a2, a3, &v7, &v8);
+  v4 = 0;
+  if ( ResidentFileBuffer )
+  {
+    v5 = operator new(0x1Cu);
+    *(_DWORD *)v5 = 0;
+    *(_DWORD *)(v5 + 8) = 0;
+    *(_DWORD *)(v5 + 12) = v7;
+    *(_DWORD *)(v5 + 16) = v8;
+    *(_BYTE *)(v5 + 24) = 0;
+    *(_DWORD *)(v5 + 20) = 0;
+    return v5;
+  }
+  return v4;
+}
+
+
+8460. __ZN4Sexy17ResStreamsManager21GetLoadedGroupForFileERKSs  (Address: 0x348914)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::GetLoadedGroupForFile(Sexy::ResStreamsManager *this, const std::string *a2)
+{
+  unsigned int v2; // r4
+  int v3; // r5
+  Sexy::CompiledMap *v5; // r11
+  const char *v6; // r0
+  char *i; // r0
+  unsigned int *v8; // r0
+  bool v9; // zf
+  int result; // r0
+  char v12[1052]; // [sp+4h] [bp-41Ch] BYREF
+
+  v2 = 0;
+  v3 = 8;
+  while ( 2 )
+  {
+    if ( *((_DWORD *)this + 14) <= v2 )
+    {
+      v8 = 0;
+      break;
+    }
+    v5 = (Sexy::CompiledMap *)(*((_DWORD *)this + 15) + v3);
+    if ( *((_DWORD *)v5 - 1) != 3 )
+      goto LABEL_9;
+    v6 = (const char *)std::string::c_str(a2);
+    strcpy(v12, v6);
+    for ( i = v12; ; ++i )
+    {
+      if ( *i == 47 )
+      {
+        *i = 92;
+        continue;
+      }
+      if ( !*i )
+        break;
+    }
+    v8 = Sexy::CompiledMap::Find(v5, v12);
+    if ( !v8 )
+    {
+LABEL_9:
+      v3 += 108;
+      ++v2;
+      continue;
+    }
+    break;
+  }
+  v9 = v8 == 0;
+  result = v2;
+  if ( v9 )
+    return -1;
+  return result;
+}
+
+
+8461. __ZN4Sexy17ResStreamsManager30LoadCommonResourceFromManifestEPNS0_19ManifestLoadContextEPNS_21ResStream_BaseResDescEPNS_15ResourceManager7BaseResERSt3mapISsS7_St4lessISsESaISt4pairIKSsS7_EEE  (Address: 0x3489d8)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::LoadCommonResourceFromManifest(int a1, _DWORD *a2, int a3, int a4, int a5)
+{
+  int v5; // r12
+  int v6; // r4
+  int v7; // r0
+  _DWORD *v8; // r1
+  int v9; // r4
+  int v11; // [sp+4h] [bp-C4h]
+  _BYTE v14[8]; // [sp+10h] [bp-B8h] BYREF
+  _BYTE v15[4]; // [sp+18h] [bp-B0h] BYREF
+  int v16; // [sp+1Ch] [bp-ACh]
+  _BYTE v17[8]; // [sp+20h] [bp-A8h] BYREF
+  _BYTE v18[8]; // [sp+28h] [bp-A0h] BYREF
+  int v19; // [sp+30h] [bp-98h]
+  std::string *v20; // [sp+34h] [bp-94h]
+
+  v19 = a4;
+  *(_DWORD *)(a4 + 4) = *a2;
+  *(_DWORD *)(a4 + 8) = 0;
+  v5 = *(_DWORD *)(a1 + 16) + *(_DWORD *)(a1 + 160) + *(_DWORD *)(a3 + 16);
+  *(_DWORD *)(a4 + 32) = v5;
+  v11 = v5;
+  *(_DWORD *)(a4 + 44) = *(_DWORD *)(a1 + 16) + *(_DWORD *)(a1 + 160) + *(_DWORD *)(a3 + 20);
+  *(_DWORD *)(a4 + 36) = a2[2];
+  *(_DWORD *)(a4 + 40) = a2[1];
+  *(_BYTE *)(a4 + 96) = 0;
+  std::allocator<char>::allocator(v18, a2);
+  std::string::string(v17, v11, v18);
+  v20 = (std::string *)v15;
+  std::string::string((std::string *)v15, (const std::string *)v17);
+  v16 = a4;
+  std::_Rb_tree<std::string,std::pair<std::string const,Sexy::ResourceManager::BaseRes *>,std::_Select1st<std::pair<std::string const,Sexy::ResourceManager::BaseRes *>>,std::less<std::string>,std::allocator<std::pair<std::string const,Sexy::ResourceManager::BaseRes *>>>::_M_insert_unique(
+    (int)v14,
+    a5,
+    (std::string *)v15);
+  std::string::~string(v20);
+  std::string::~string((std::string *)v17);
+  v6 = 0;
+  std::allocator<char>::~allocator(v18);
+  if ( v14[4] )
+  {
+    v7 = a2[4];
+    v8 = *(_DWORD **)(v7 + 4);
+    if ( v8 == *(_DWORD **)(v7 + 8) )
+    {
+      std::vector<Sexy::ResourceManager::BaseRes *>::_M_insert_aux(v7, v8);
+    }
+    else
+    {
+      v9 = 0;
+      if ( v8 )
+      {
+        *v8 = a4;
+        v9 = *(_DWORD *)(v7 + 4);
+      }
+      *(_DWORD *)(v7 + 4) = v9 + 4;
+    }
+    return 1;
+  }
+  return v6;
+}
+
+
+8462. __ZN4Sexy17ResStreamsManager30LoadGenericResFileFromManifestEPNS0_19ManifestLoadContextEPNS_21ResStream_BaseResDescE  (Address: 0x348c4c)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::LoadGenericResFileFromManifest(int a1, _DWORD *a2, int a3)
+{
+  int v3; // r5
+  Sexy::ResourceManager::BaseRes *v8; // [sp+14h] [bp-94h]
+
+  v8 = (Sexy::ResourceManager::BaseRes *)operator new(0x68u);
+  Sexy::ResourceManager::BaseRes::BaseRes(v8);
+  v3 = 0;
+  *(_DWORD *)v8 = off_546898;
+  *((_DWORD *)v8 + 7) = 6;
+  *((_DWORD *)v8 + 25) = 0;
+  if ( Sexy::ResStreamsManager::LoadCommonResourceFromManifest(a1, a2, a3, (int)v8, *a2 + 172) )
+  {
+    (*(void (__fastcall **)(Sexy::ResourceManager::BaseRes *))(*(_DWORD *)v8 + 12))(v8);
+    *((_DWORD *)v8 + 6) = *(_DWORD *)(*a2 + 320);
+    return 1;
+  }
+  return v3;
+}
+
+
+8463. __ZN4Sexy17ResStreamsManager32LoadPIEffectResourceFromManifestEPNS0_19ManifestLoadContextEPNS_21ResStream_BaseResDescE  (Address: 0x348dc0)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::LoadPIEffectResourceFromManifest(int a1, _DWORD *a2, int a3)
+{
+  int v3; // r5
+  Sexy::ResourceManager::BaseRes *v8; // [sp+14h] [bp-94h]
+
+  v8 = (Sexy::ResourceManager::BaseRes *)operator new(0x68u);
+  Sexy::ResourceManager::BaseRes::BaseRes(v8);
+  v3 = 0;
+  *(_DWORD *)v8 = off_5468C8;
+  *((_DWORD *)v8 + 7) = 4;
+  *((_DWORD *)v8 + 25) = 0;
+  if ( Sexy::ResStreamsManager::LoadCommonResourceFromManifest(a1, a2, a3, (int)v8, *a2 + 124) )
+  {
+    (*(void (__fastcall **)(Sexy::ResourceManager::BaseRes *))(*(_DWORD *)v8 + 12))(v8);
+    *((_DWORD *)v8 + 6) = *(_DWORD *)(*a2 + 320);
+    return 1;
+  }
+  return v3;
+}
+
+
+8464. __ZN4Sexy17ResStreamsManager31LoadPopAnimResourceFromManifestEPNS0_19ManifestLoadContextEPNS_21ResStream_BaseResDescE  (Address: 0x348f34)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::LoadPopAnimResourceFromManifest(int a1, _DWORD *a2, int a3)
+{
+  int v3; // r5
+  Sexy::ResourceManager::BaseRes *v8; // [sp+14h] [bp-94h]
+
+  v8 = (Sexy::ResourceManager::BaseRes *)operator new(0x68u);
+  Sexy::ResourceManager::BaseRes::BaseRes(v8);
+  v3 = 0;
+  *(_DWORD *)v8 = off_5468F8;
+  *((_DWORD *)v8 + 7) = 3;
+  *((_DWORD *)v8 + 25) = 0;
+  if ( Sexy::ResStreamsManager::LoadCommonResourceFromManifest(a1, a2, a3, (int)v8, *a2 + 100) )
+  {
+    (*(void (__fastcall **)(Sexy::ResourceManager::BaseRes *))(*(_DWORD *)v8 + 12))(v8);
+    *((_DWORD *)v8 + 6) = *(_DWORD *)(*a2 + 320);
+    return 1;
+  }
+  return v3;
+}
+
+
+8465. __ZN4Sexy17ResStreamsManager36LoadRenderEffectResourceFromManifestEPNS0_19ManifestLoadContextEPNS_21ResStream_BaseResDescE  (Address: 0x3490a8)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::LoadRenderEffectResourceFromManifest(int a1, _DWORD *a2, int a3)
+{
+  int v3; // r5
+  _DWORD *v8; // [sp+18h] [bp-98h]
+
+  v8 = (_DWORD *)operator new(0x6Cu);
+  Sexy::ResourceManager::BaseRes::BaseRes((Sexy::ResourceManager::BaseRes *)v8);
+  *v8 = off_546988;
+  std::string::string((std::string *)(v8 + 26));
+  v3 = 0;
+  v8[7] = 5;
+  v8[25] = 0;
+  if ( Sexy::ResStreamsManager::LoadCommonResourceFromManifest(a1, a2, a3, (int)v8, *a2 + 148) )
+  {
+    (*(void (__fastcall **)(_DWORD *))(*v8 + 12))(v8);
+    v8[6] = *(_DWORD *)(*a2 + 320);
+    return 1;
+  }
+  return v3;
+}
+
+
+8466. __ZN4Sexy17ResStreamsManager28LoadFontResourceFromManifestEPNS0_19ManifestLoadContextEPNS_21ResStream_BaseResDescE  (Address: 0x349298)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::LoadFontResourceFromManifest(_DWORD *a1, _DWORD *a2, int a3)
+{
+  int v3; // r4
+  unsigned int v4; // r5
+  _DWORD *v5; // r4
+  int v6; // r1
+  int v7; // r0
+  const char *v8; // r11
+  int v9; // r10
+  char *v10; // r0
+  int v12; // [sp+4h] [bp-ACh]
+  int v13; // [sp+8h] [bp-A8h]
+  Sexy::ResourceManager::FontRes *v17; // [sp+1Ch] [bp-94h]
+
+  v12 = a1[39];
+  v13 = a1[4];
+  v17 = (Sexy::ResourceManager::FontRes *)operator new(0x80u);
+  Sexy::ResourceManager::FontRes::FontRes(v17);
+  v3 = 0;
+  if ( Sexy::ResStreamsManager::LoadCommonResourceFromManifest((int)a1, a2, a3, (int)v17, *a2 + 76) )
+  {
+    v4 = 0;
+    *((_BYTE *)v17 + 116) = 0;
+    if ( *(_DWORD *)(a3 + 24) )
+    {
+      v5 = (_DWORD *)(v12 + *(_DWORD *)(a3 + 8) + v13 + 8);
+      while ( 1 )
+      {
+        ++v4;
+        v6 = a1[4];
+        v7 = a1[40];
+        v8 = (const char *)(v6 + v7 + *(v5 - 2));
+        v9 = v6 + *v5 + v7;
+        if ( !strcasecmp(v8, "image") )
+          break;
+        if ( !strcasecmp(v8, "tags") )
+        {
+          v10 = (char *)v17 + 112;
+          goto LABEL_8;
+        }
+LABEL_9:
+        v5 += 3;
+        if ( *(_DWORD *)(a3 + 24) <= v4 )
+          goto LABEL_10;
+      }
+      v10 = (char *)v17 + 108;
+LABEL_8:
+      std::string::operator=(v10, v9);
+      goto LABEL_9;
+    }
+LABEL_10:
+    (*(void (__fastcall **)(Sexy::ResourceManager::FontRes *))(*(_DWORD *)v17 + 12))(v17);
+    *((_DWORD *)v17 + 6) = *(_DWORD *)(*a2 + 320);
+    return 1;
+  }
+  return v3;
+}
+
+
+8467. __ZN4Sexy17ResStreamsManager29LoadImageResourceFromManifestEPNS0_19ManifestLoadContextEPNS_21ResStream_BaseResDescE  (Address: 0x3494e0)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::LoadImageResourceFromManifest(_DWORD *a1, _DWORD *a2, _DWORD *a3)
+{
+  int v3; // r4
+  int v4; // r4
+  Sexy::ResourceManager::ImageRes *v5; // r0
+  Sexy::ResourceManager::ImageRes *v6; // r1
+  int v7; // r4
+  int v8; // r1
+  int v9; // r4
+  int v10; // r0
+  Sexy::ResourceManager::ImageRes *v11; // r5
+  int v12; // r4
+  Sexy::ResourceManager::ImageRes *v13; // r6
+  char **v14; // r4
+  int v15; // r8
+  int v16; // r1
+  int v17; // r0
+  const char *v18; // r11
+  const char *v19; // r10
+  char *v20; // r8
+  char *v21; // r0
+  int v22; // r0
+  int v23; // r11
+  char *v24; // r8
+  char *v25; // r0
+  int v26; // r0
+  int v27; // r11
+  Sexy::ResourceManager::ImageRes *v28; // r0
+  Sexy::AnimInfo *v29; // r0
+  Sexy::ResourceManager::ImageRes *v31; // [sp+8h] [bp-D8h]
+  int v33; // [sp+10h] [bp-D0h]
+  int v34; // [sp+10h] [bp-D0h]
+  Sexy::ResourceManager::ImageRes *v35; // [sp+14h] [bp-CCh]
+  int v36; // [sp+18h] [bp-C8h]
+  int v37; // [sp+1Ch] [bp-C4h]
+  Sexy::ResourceManager::ImageRes *v40; // [sp+28h] [bp-B8h]
+  int *v41; // [sp+2Ch] [bp-B4h]
+  unsigned int v42; // [sp+30h] [bp-B0h]
+  int v43; // [sp+34h] [bp-ACh]
+  Sexy::ResourceManager::ImageRes *v44; // [sp+38h] [bp-A8h]
+  int v45; // [sp+3Ch] [bp-A4h]
+  Sexy::ResourceManager::ImageRes *v46; // [sp+3Ch] [bp-A4h]
+  int v47; // [sp+40h] [bp-A0h]
+  char **v48; // [sp+40h] [bp-A0h]
+  int v49; // [sp+44h] [bp-9Ch] BYREF
+  int v50; // [sp+48h] [bp-98h] BYREF
+  Sexy::ResourceManager::ImageRes *v51; // [sp+4Ch] [bp-94h]
+
+  v47 = a1[4];
+  v45 = a1[39];
+  v3 = 1;
+  if ( a3[4] )
+  {
+    v51 = (Sexy::ResourceManager::ImageRes *)operator new(0xE0u);
+    v31 = v51;
+    Sexy::ResourceManager::ImageRes::ImageRes(v51);
+    v3 = 0;
+    if ( Sexy::ResStreamsManager::LoadCommonResourceFromManifest((int)a1, a2, (int)a3, (int)v51, *a2 + 28) )
+    {
+      v4 = a3[3];
+      v5 = v51;
+      v40 = v51;
+      v6 = v51;
+      *((_BYTE *)v51 + 139) = 0;
+      *((_BYTE *)v5 + 138) = 0;
+      *((_BYTE *)v5 + 137) = 0;
+      *((_BYTE *)v5 + 136) = 0;
+      *((_BYTE *)v5 + 135) = 0;
+      *((_BYTE *)v5 + 134) = 0;
+      *((_BYTE *)v5 + 133) = 0;
+      *((_BYTE *)v6 + 132) = 1;
+      *((_BYTE *)v51 + 140) = 0;
+      v7 = v4 + v45;
+      *((_BYTE *)v51 + 141) = 0;
+      *((_BYTE *)v51 + 142) = *(_WORD *)(v47 + v7) & 1;
+      *((_BYTE *)v51 + 143) = 0;
+      *((_BYTE *)v51 + 144) = (*(_WORD *)(v47 + v7) & 2) != 0;
+      *((_DWORD *)v51 + 31) = *(__int16 *)(v47 + v7 + 4);
+      *((_DWORD *)v51 + 32) = *(__int16 *)(v47 + v7 + 6);
+      v8 = *(__int16 *)(v47 + v7 + 16);
+      *((_DWORD *)v51 + 37) = v8;
+      v33 = *(__int16 *)(v47 + v7 + 18);
+      *((_DWORD *)v51 + 38) = v33;
+      if ( (*(_BYTE *)(v47 + v7) & 4) != 0 )
+      {
+        v9 = v7 + v47;
+        *((_DWORD *)v51 + 50) = a1[4] + a1[40] + *(_DWORD *)(v9 + 20);
+        *((_DWORD *)v51 + 52) = *(__int16 *)(v9 + 8);
+        *((_DWORD *)v51 + 53) = *(__int16 *)(v9 + 10);
+        *((_DWORD *)v51 + 54) = *(__int16 *)(v9 + 12);
+        *((_DWORD *)v51 + 55) = *(__int16 *)(v9 + 14);
+      }
+      v10 = v33;
+      if ( v8 > v33 )
+        v10 = v8;
+      v34 = v10;
+      if ( a3[6] )
+      {
+        v35 = v51;
+        v11 = v51;
+        v12 = v45 + a3[2] + v47;
+        v46 = v51;
+        v41 = (int *)(v12 + 8);
+        v48 = (char **)((char *)v51 + 172);
+        v13 = v51;
+        v14 = (char **)((char *)v51 + 184);
+        v42 = 0;
+        v44 = v51;
+        v37 = 0;
+        v36 = 0;
+        v43 = 0;
+        do
+        {
+          v15 = *v41;
+          v16 = a1[4];
+          v17 = a1[40];
+          v18 = (const char *)(v16 + v17 + *(v41 - 2));
+          v19 = (const char *)(v16 + *v41 + v17);
+          ++v42;
+          if ( !strcasecmp(v18, "anim") )
+          {
+            if ( !strcasecmp(v19, "none") )
+            {
+              v43 = 0;
+            }
+            else if ( !strcasecmp(v19, "once") )
+            {
+              v43 = 1;
+            }
+            else if ( !strcasecmp(v19, "loop") )
+            {
+              v43 = 3;
+            }
+            else if ( !strcasecmp(v19, "pingpong") )
+            {
+              v43 = 2;
+            }
+          }
+          else if ( !strcasecmp(v18, "framedelay") )
+          {
+            *((_DWORD *)v35 + 41) = atoi(v19);
+          }
+          else if ( !strcasecmp(v18, "begindelay") )
+          {
+            v36 = atoi(v19);
+          }
+          else if ( !strcasecmp(v18, "enddelay") )
+          {
+            v37 = atoi(v19);
+          }
+          else if ( !strcasecmp(v18, "perframedelay") )
+          {
+            v20 = *v48;
+            for ( *((_DWORD *)v11 + 44) = *v48; ; v20 = (char *)*((_DWORD *)v11 + 44) )
+            {
+              v22 = atoi(v19);
+              v50 = v22;
+              if ( v20 == *((char **)v46 + 45) )
+              {
+                std::vector<int>::_M_insert_aux((int)v48, v20, &v50);
+              }
+              else
+              {
+                v23 = 0;
+                if ( v20 )
+                {
+                  *(_DWORD *)v20 = v22;
+                  v23 = *((_DWORD *)v11 + 44);
+                }
+                *((_DWORD *)v11 + 44) = v23 + 4;
+              }
+              v21 = strchr(v19, 44);
+              if ( !v21 )
+                break;
+              v19 = v21 + 1;
+            }
+          }
+          else if ( !strcasecmp(v18, "framemap") )
+          {
+            v24 = *v14;
+            for ( *((_DWORD *)v13 + 47) = *v14; ; v24 = (char *)*((_DWORD *)v13 + 47) )
+            {
+              v26 = atoi(v19);
+              v49 = v26;
+              if ( v24 == *((char **)v44 + 48) )
+              {
+                std::vector<int>::_M_insert_aux((int)v14, v24, &v49);
+              }
+              else
+              {
+                v27 = 0;
+                if ( v24 )
+                {
+                  *(_DWORD *)v24 = v26;
+                  v27 = *((_DWORD *)v13 + 47);
+                }
+                *((_DWORD *)v13 + 47) = v27 + 4;
+              }
+              v25 = strchr(v19, 44);
+              if ( !v25 )
+                break;
+              v19 = v25 + 1;
+            }
+          }
+          else if ( !strcasecmp(v18, "nobits") )
+          {
+            if ( v15 )
+              *((_BYTE *)v40 + 138) = strcasecmp(v19, "true") == 0;
+            else
+              *((_BYTE *)v40 + 138) = 1;
+          }
+          v41 += 3;
+        }
+        while ( a3[6] > v42 );
+        v28 = v51;
+        *((_DWORD *)v51 + 40) = v43;
+        v29 = (Sexy::ResourceManager::ImageRes *)((char *)v28 + 160);
+        if ( v43 )
+          Sexy::AnimInfo::Compute(v29, v34, v36, v37);
+      }
+      else
+      {
+        *((_DWORD *)v51 + 40) = 0;
+      }
+      (*(void (__fastcall **)(Sexy::ResourceManager::ImageRes *))(*(_DWORD *)v51 + 12))(v31);
+      *((_DWORD *)v51 + 6) = *(_DWORD *)(*a2 + 320);
+      return 1;
+    }
+  }
+  return v3;
+}
+
+
+8468. __ZN4Sexy17ResStreamsManager29LoadSoundResourceFromManifestEPNS0_19ManifestLoadContextEPNS_21ResStream_BaseResDescE  (Address: 0x349b60)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::LoadSoundResourceFromManifest(_DWORD *a1, _DWORD *a2, int a3)
+{
+  int v3; // r5
+  unsigned int v4; // r8
+  _DWORD *v5; // r5
+  int v6; // r1
+  int v7; // r0
+  const char *v8; // r11
+  const char *v9; // r10
+  int v11; // [sp+Ch] [bp-ACh]
+  int v12; // [sp+10h] [bp-A8h]
+  Sexy::ResourceManager::BaseRes *v16; // [sp+24h] [bp-94h]
+
+  v11 = a1[39];
+  v12 = a1[4];
+  v16 = (Sexy::ResourceManager::BaseRes *)operator new(0x74u);
+  Sexy::ResourceManager::BaseRes::BaseRes(v16);
+  v3 = 0;
+  *(_DWORD *)v16 = off_546928;
+  *((_DWORD *)v16 + 7) = 1;
+  *((_DWORD *)v16 + 25) = -1;
+  *((_DWORD *)v16 + 27) = -1074790400;
+  *((_DWORD *)v16 + 26) = 0;
+  *((_DWORD *)v16 + 28) = 0;
+  if ( Sexy::ResStreamsManager::LoadCommonResourceFromManifest((int)a1, a2, a3, (int)v16, *a2 + 52) )
+  {
+    if ( *(_DWORD *)(a3 + 24) )
+    {
+      v4 = 0;
+      v5 = (_DWORD *)(v11 + *(_DWORD *)(a3 + 8) + v12 + 8);
+      do
+      {
+        ++v4;
+        v6 = a1[4];
+        v7 = a1[40];
+        v8 = (const char *)(v6 + v7 + *(v5 - 2));
+        v9 = (const char *)(v6 + *v5 + v7);
+        if ( !strcasecmp(v8, "volume") )
+        {
+          sscanf(v9, "%lf", (char *)v16 + 104);
+        }
+        else if ( !strcasecmp(v8, "pan") )
+        {
+          sscanf(v9, "%d", (char *)v16 + 112);
+        }
+        v5 += 3;
+      }
+      while ( *(_DWORD *)(a3 + 24) > v4 );
+    }
+    (*(void (__fastcall **)(Sexy::ResourceManager::BaseRes *))(*(_DWORD *)v16 + 12))(v16);
+    *((_DWORD *)v16 + 6) = *(_DWORD *)(*a2 + 320);
+    return 1;
+  }
+  return v3;
+}
+
+
+8469. __ZN4Sexy17ResStreamsManager24LoadResourceFromManifestEPNS0_19ManifestLoadContextEj  (Address: 0x349df8)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::LoadResourceFromManifest(_DWORD *a1, _DWORD *a2, int a3)
+{
+  int v3; // r2
+  int v4; // r3
+  int ImageResourceFromManifest; // r0
+
+  v3 = a1[4] + a1[39] + a3;
+  v4 = 1;
+  switch ( *(_WORD *)(v3 + 4) )
+  {
+    case 0:
+      ImageResourceFromManifest = Sexy::ResStreamsManager::LoadImageResourceFromManifest(a1, a2, (_DWORD *)v3);
+      goto LABEL_9;
+    case 1:
+      ImageResourceFromManifest = Sexy::ResStreamsManager::LoadSoundResourceFromManifest(a1, a2, v3);
+      goto LABEL_9;
+    case 2:
+      ImageResourceFromManifest = Sexy::ResStreamsManager::LoadFontResourceFromManifest(a1, a2, v3);
+      goto LABEL_9;
+    case 3:
+      ImageResourceFromManifest = Sexy::ResStreamsManager::LoadPopAnimResourceFromManifest((int)a1, a2, v3);
+      goto LABEL_9;
+    case 4:
+      ImageResourceFromManifest = Sexy::ResStreamsManager::LoadPIEffectResourceFromManifest((int)a1, a2, v3);
+      goto LABEL_9;
+    case 5:
+      ImageResourceFromManifest = Sexy::ResStreamsManager::LoadRenderEffectResourceFromManifest((int)a1, a2, v3);
+      goto LABEL_9;
+    case 6:
+      ImageResourceFromManifest = Sexy::ResStreamsManager::LoadGenericResFileFromManifest((int)a1, a2, v3);
+LABEL_9:
+      v4 = ImageResourceFromManifest;
+      break;
+    default:
+      return v4;
+  }
+  return v4;
+}
+
+
+8470. __ZN4Sexy17ResStreamsManager21LoadResourcesManifestEPNS_15ResourceManagerE  (Address: 0x349e8c)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::LoadResourcesManifest(Sexy::ResStreamsManager *this, Sexy::ResourceManager *a2)
+{
+  int v2; // r4
+  int *v3; // r5
+  int v4; // r6
+  int v5; // r4
+  int v6; // r11
+  int v7; // r6
+  int v8; // r8
+  int v9; // r10
+  int v10; // r6
+  __int64 v11; // r8
+  int v12; // r0
+  int v13; // r11
+  int v14; // r8
+  char *v15; // r6
+  unsigned int v16; // r8
+  char *v18; // [sp+0h] [bp-F8h]
+  int v19; // [sp+4h] [bp-F4h]
+  char *v20; // [sp+8h] [bp-F0h]
+  int v22; // [sp+10h] [bp-E8h]
+  int v23; // [sp+14h] [bp-E4h]
+  int *v24; // [sp+14h] [bp-E4h]
+  int v25; // [sp+18h] [bp-E0h]
+  int v26; // [sp+18h] [bp-E0h]
+  int v27; // [sp+18h] [bp-E0h]
+  _DWORD v29[6]; // [sp+20h] [bp-D8h] BYREF
+  _BYTE v30[8]; // [sp+38h] [bp-C0h] BYREF
+  _BYTE v31[8]; // [sp+40h] [bp-B8h] BYREF
+  _BYTE v32[4]; // [sp+48h] [bp-B0h] BYREF
+  int v33; // [sp+4Ch] [bp-ACh]
+  int v34; // [sp+50h] [bp-A8h]
+  _BYTE v35[8]; // [sp+58h] [bp-A0h] BYREF
+  _BYTE v36[4]; // [sp+60h] [bp-98h] BYREF
+  std::string *v37; // [sp+64h] [bp-94h]
+
+  v25 = *((_DWORD *)this + 4);
+  v23 = *((_DWORD *)this + 38);
+  v37 = (std::string *)v32;
+  v20 = (char *)a2 + 324;
+  v18 = (char *)a2 + 356;
+  v24 = (int *)(v25 + v23);
+  v19 = -1;
+  while ( *((_DWORD *)this + 37) > (unsigned int)++v19 )
+  {
+    v2 = *((_DWORD *)this + 40);
+    v26 = *((_DWORD *)this + 4);
+    v3 = v24 + 3;
+    v4 = *v24;
+    std::allocator<char>::allocator(v31, v26);
+    v22 = v26 + v2 + v4;
+    std::string::string(v30, v22, v31);
+    v27 = std::map<std::string,Sexy::ResourceManager::CompositeResGroup,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,Sexy::ResourceManager::CompositeResGroup>>>::operator[](
+            v18,
+            v30);
+    std::string::~string((std::string *)v30);
+    v5 = -1;
+    std::allocator<char>::~allocator(v31);
+    while ( v24[1] > (unsigned int)++v5 )
+    {
+      v6 = v3[2];
+      v7 = *((_DWORD *)this + 4);
+      v8 = *((_DWORD *)this + 40);
+      v9 = v24[2];
+      std::string::string(v37);
+      v10 = v7 + v8 + v6;
+      v11 = *(_QWORD *)(v27 + 4);
+      if ( (_DWORD)v11 == HIDWORD(v11) )
+      {
+        std::vector<Sexy::ResourceManager::SubGroup>::_M_insert_aux(v27, v11, v32);
+      }
+      else
+      {
+        v12 = 0;
+        if ( (_DWORD)v11 )
+        {
+          std::string::string((std::string *)v11, v37);
+          *(_DWORD *)(v11 + 4) = v33;
+          *(_DWORD *)(v11 + 8) = v34;
+          v12 = *(_DWORD *)(v27 + 4);
+        }
+        *(_DWORD *)(v27 + 4) = v12 + 12;
+      }
+      std::string::~string(v37);
+      v13 = *(_DWORD *)(v27 + 4);
+      std::string::operator=(v13 - 12, v10);
+      *(_DWORD *)(v13 - 8) = *v3;
+      *(_DWORD *)(v13 - 4) = v3[1];
+      std::allocator<char>::allocator(v36, v13 - 8);
+      std::string::string(v35, v10, v36);
+      v14 = std::map<std::string,std::vector<Sexy::ResourceManager::BaseRes *>,Sexy::StringLessNoCase,std::allocator<std::pair<std::string const,std::vector<Sexy::ResourceManager::BaseRes *>>>>::operator[](
+              v20,
+              v35);
+      std::string::~string((std::string *)v35);
+      std::allocator<char>::~allocator(v36);
+      v29[0] = a2;
+      v29[2] = v10;
+      v29[1] = v22;
+      v29[3] = *v3;
+      v29[4] = v14;
+      if ( v3[3] )
+      {
+        v15 = (char *)v3 + v9;
+        v16 = 0;
+        do
+        {
+          Sexy::ResStreamsManager::LoadResourceFromManifest(this, v29, *(_DWORD *)&v15[4 * v16]);
+          v9 += 4;
+          ++v16;
+        }
+        while ( v3[3] > v16 );
+      }
+      v3 = (int *)((char *)v3 + v9);
+    }
+    v24 = v3;
+  }
+  return 1;
+}
+
+
+8471. __ZN4Sexy17ResStreamsManager21StartResidentDataLoadEPNS_18ResStreamsLoadDescE  (Address: 0x34a2c0)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::StartResidentDataLoad(int a1, _DWORD *a2)
+{
+  int v4; // r6
+  _DWORD *v5; // r0
+  int v6; // r6
+  uint64_t v7; // kr00_8
+  int v8; // r0
+  int v9; // r6
+  uint64_t v10; // r0
+  unsigned int v11; // r8
+  int v12; // r0
+  unsigned int v13; // r10
+  int v14; // r0
+  int v15; // r3
+  int v16; // r12
+  int v17; // r0
+  int *v18; // r1
+  int v19; // r2
+
+  v4 = a2[1];
+  if ( !*(_BYTE *)(v4 + 4)
+    && (*(int (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(Sexy::gSexyAppBase + 28) + 16))(
+         *(_DWORD *)(Sexy::gSexyAppBase + 28),
+         a2[1]) )
+  {
+    *(_BYTE *)(v4 + 4) = 1;
+  }
+  (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD))(**(_DWORD **)(*(_DWORD *)(a1 + 4) + 28) + 24))(
+    *(_DWORD *)(*(_DWORD *)(a1 + 4) + 28),
+    a2[1],
+    a2[2],
+    *(_DWORD *)(*(_DWORD *)(a2[1] + 28) + 4 * a2[2]),
+    *a2);
+  *(_DWORD *)(*(_DWORD *)(a2[1] + 28) + 4 * a2[2]) = *a2;
+  v5 = (_DWORD *)*a2;
+  v5[10] = 0;
+  v5[9] = 0;
+  v5[12] = 0;
+  v5[11] = 0;
+  v5[16] = 0;
+  v5[15] = 0;
+  v5[17] = 0;
+  v5[18] = 0;
+  v5[14] = 0;
+  v5[13] = 0;
+  v6 = *a2;
+  v7 = mach_absolute_time();
+  v8 = dword_5331B4;
+  if ( !dword_5331B4 )
+  {
+    mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v8 = dword_5331B4;
+  }
+  *(_QWORD *)(v6 + 60) = v7
+                       / ((unsigned int)v8
+                        * (unsigned __int64)(unsigned int)&loc_F4240
+                        / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+  v9 = *a2;
+  v10 = mach_absolute_time();
+  v11 = v10;
+  v12 = dword_5331B4;
+  v13 = HIDWORD(v10);
+  if ( !dword_5331B4 )
+  {
+    mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v12 = dword_5331B4;
+  }
+  *(_QWORD *)(v9 + 76) = __PAIR64__(v13, v11)
+                       / ((unsigned int)v12
+                        * (unsigned __int64)(unsigned int)&loc_F4240
+                        / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo);
+  (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD))(**(_DWORD **)(a1 + 12) + 36))(
+    *(_DWORD *)(a1 + 12),
+    *(_DWORD *)(*a2 + 24),
+    0);
+  v14 = *(_DWORD *)(*a2 + 32);
+  v15 = *(_DWORD *)(v14 + 144);
+  v16 = *(_DWORD *)(v14 + 152);
+  if ( v16 + v15 )
+  {
+    v17 = (*(int (__fastcall **)(_DWORD, _DWORD, _DWORD, int))(**(_DWORD **)(*(_DWORD *)(a1 + 4) + 28) + 44))(
+            *(_DWORD *)(*(_DWORD *)(a1 + 4) + 28),
+            *(_DWORD *)(a1 + 12),
+            *(_DWORD *)(*(_DWORD *)(a2[1] + 32) + 8 * a2[2]),
+            v15 + v16);
+    *(_DWORD *)(v17 + 4) = 4097;
+    *(_DWORD *)(v17 + 8) = a2;
+    v18 = *(int **)(a1 + 84);
+    if ( v18 == *(int **)(a1 + 88) )
+    {
+      std::vector<void *>::_M_insert_aux(a1 + 80, v18);
+    }
+    else
+    {
+      v19 = 0;
+      if ( v18 )
+      {
+        *v18 = v17;
+        v19 = *(_DWORD *)(a1 + 84);
+      }
+      *(_DWORD *)(a1 + 84) = v19 + 4;
+    }
+  }
+  return 1;
+}
+
+
+8472. __ZN4Sexy17ResStreamsManager16StartGPUDataLoadEPNS_18ResStreamsLoadDescE  (Address: 0x34a500)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::StartGPUDataLoad(_DWORD *a1, int a2)
+{
+  _DWORD *v2; // r2
+  pthread_t v5; // r4
+  bool v6; // zf
+  int result; // r0
+  _DWORD *v8; // r4
+  int v9; // r1
+  int v10; // r6
+  int v11; // r8
+  unsigned int v12; // r1
+  unsigned int v13; // r0
+  int v14; // r1
+  int v15; // r6
+  unsigned int v16; // r8
+  unsigned int v17; // r2
+  int v18; // r0
+  int v19; // r1
+  int *v20; // r1
+  int v21; // r2
+
+  v2 = *(_DWORD **)a2;
+  if ( *(_DWORD *)(*(_DWORD *)(*(_DWORD *)a2 + 32) + 168) )
+  {
+    *(_DWORD *)(a2 + 24) = 0;
+    *(_DWORD *)(a2 + 36) = 0;
+    *(_DWORD *)(a2 + 44) = 0;
+    *(_DWORD *)(a2 + 48) = 0;
+    *(_DWORD *)(a2 + 52) = 0;
+    if ( v2[23] )
+    {
+      v10 = v2[24];
+      v11 = (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(a1[1] + 28) + 56))(*(_DWORD *)(a1[1] + 28), v10);
+      v12 = (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(a1[1] + 28) + 60))(*(_DWORD *)(a1[1] + 28), v10);
+      v13 = v11 + 4096 - (v11 & 0xFFF);
+      *(_DWORD *)(a2 + 60) = v12;
+      if ( (v11 & 0xFFF) == 0 )
+        v13 = v11;
+      *(_DWORD *)(a2 + 56) = v13 / v12;
+      v2 = *(_DWORD **)a2;
+    }
+    v14 = v2[8];
+    v15 = *(_DWORD *)(v14 + 140);
+    v16 = *(_DWORD *)(v14 + 168);
+    v17 = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(a1[1] + 28) + 68))(*(_DWORD *)(a1[1] + 28));
+    if ( v16 < v17 )
+      v17 = v16;
+    v18 = (*(int (__fastcall **)(_DWORD, _DWORD, unsigned int))(**(_DWORD **)(a1[1] + 28) + 40))(
+            *(_DWORD *)(a1[1] + 28),
+            a1[3],
+            v17);
+    v19 = 8194;
+    if ( !v15 )
+      v19 = 4098;
+    *(_DWORD *)(v18 + 4) = v19;
+    *(_DWORD *)(v18 + 8) = a2;
+    v20 = (int *)a1[21];
+    if ( v20 == (int *)a1[22] )
+    {
+      std::vector<void *>::_M_insert_aux((int)(a1 + 20), v20);
+    }
+    else
+    {
+      v21 = 0;
+      if ( v20 )
+      {
+        *v20 = v18;
+        v21 = a1[21];
+      }
+      a1[21] = v21 + 4;
+    }
+    return 1;
+  }
+  else
+  {
+    *(_BYTE *)(a2 + 14) = 1;
+    v5 = *(pthread_t *)(a1[1] + 1752);
+    v6 = v5 == Sexy::GetCurrentRunningThread(0);
+    result = 0;
+    if ( v6 )
+    {
+      v8 = a1 + 18;
+      while ( 1 )
+      {
+        v8 = (_DWORD *)*v8;
+        result = 0;
+        if ( v8 == a1 + 18 )
+          break;
+        v9 = v8[2];
+        if ( !*(_BYTE *)(v9 + 12) )
+        {
+          result = 0;
+          if ( v9 )
+          {
+            *(_BYTE *)(v9 + 12) = 1;
+            Sexy::ResStreamsManager::StartResidentDataLoad((int)a1, (_DWORD *)v9);
+            return 0;
+          }
+          return result;
+        }
+      }
+    }
+  }
+  return result;
+}
+
+
+8473. __ZN4Sexy17ResStreamsManager14OnTaskFinishedEPv  (Address: 0x34a6c8)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::OnTaskFinished(Sexy::ResStreamsManager *this, _DWORD *a2)
+{
+  __int64 v4; // r10
+  int result; // r0
+  _DWORD *v6; // r4
+  int v7; // r6
+  int v8; // r0
+  int v9; // r6
+  int v10; // r8
+  int v11; // r0
+  Sexy *inserted; // r0
+  Sexy **v13; // r1
+  unsigned int v14; // r6
+  int v15; // r4
+  unsigned int v16; // r8
+  int v17; // r4
+  unsigned int v18; // r2
+  int *v19; // r1
+  int v20; // r4
+  int v21; // r4
+  _DWORD *v22; // r11
+  int v23; // r1
+  int v24; // r6
+  int v25; // r6
+  int (__fastcall *v26)(int, int, _DWORD *); // r8
+  int v27; // r0
+  int v28; // r0
+  int *v29; // r1
+  int v30; // r11
+  int v31; // r1
+  int (__fastcall *v32)(int, int, int, bool); // [sp+0h] [bp-28h]
+
+  HIDWORD(v4) = a2[2];
+  result = (*(int (__fastcall **)(_DWORD *))(*a2 + 16))(a2);
+  switch ( result )
+  {
+    case 2:
+      if ( (a2[1] & 2) != 0 )
+      {
+        v31 = *(_DWORD *)(HIDWORD(v4) + 64) - 1;
+        *(_DWORD *)(HIDWORD(v4) + 64) = v31;
+        if ( *(_DWORD *)(HIDWORD(v4) + 48) >= *(_DWORD *)(*(_DWORD *)HIDWORD(v4) + 92) && !v31 )
+          *(_BYTE *)(HIDWORD(v4) + 14) = 1;
+      }
+      break;
+    case 1:
+      if ( (a2[1] & 3) == 2 )
+      {
+        v24 = *(_DWORD *)(HIDWORD(v4) + 36);
+        *(_DWORD *)(HIDWORD(v4) + 36) = (*(int (__fastcall **)(_DWORD *))(*a2 + 56))(a2) + v24;
+        if ( !(*(int (__fastcall **)(_DWORD *))(*a2 + 48))(a2) )
+        {
+          LODWORD(v4) = 8194;
+          v25 = *(_DWORD *)(*((_DWORD *)this + 1) + 28);
+          v26 = *(int (__fastcall **)(int, int, _DWORD *))(*(_DWORD *)v25 + 48);
+          v27 = (*(int (__fastcall **)(_DWORD *))(*a2 + 40))(a2);
+          v28 = v26(v25, v27, a2);
+          *(_QWORD *)(v28 + 4) = v4;
+          v29 = (int *)*((_DWORD *)this + 21);
+          if ( v29 == *((int **)this + 22) )
+          {
+            std::vector<void *>::_M_insert_aux((int)this + 80, v29);
+          }
+          else
+          {
+            v30 = 0;
+            if ( v29 )
+            {
+              *v29 = v28;
+              v30 = *((_DWORD *)this + 21);
+            }
+            *((_DWORD *)this + 21) = v30 + 4;
+          }
+        }
+        return (int)Sexy::ResStreamsManager::KickOffDecodeTask(this, a2);
+      }
+      break;
+    case 0:
+      result = a2[1];
+      if ( (result & 1) != 0 )
+      {
+        v6 = (_DWORD *)*(_DWORD *)HIDWORD(v4);
+        v7 = *(_DWORD *)(HIDWORD(v4) + 8);
+        v8 = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(HIDWORD(v4) + 4) + 32) + 8 * v7);
+        v6[22] = v8;
+        Sexy::CompiledMap::Init(v6 + 2, (unsigned __int8 *)(v8 + *(_DWORD *)(v8 + 76)), *(_DWORD *)(v8 + 72));
+        v6[21] = v7;
+        *(_BYTE *)(HIDWORD(v4) + 13) = 1;
+        return Sexy::ResStreamsManager::StartGPUDataLoad(this, SHIDWORD(v4));
+      }
+      else if ( (result & 2) != 0 )
+      {
+        *(_DWORD *)(HIDWORD(v4) + 24) += (*(int (__fastcall **)(_DWORD *))(*a2 + 56))(a2);
+        if ( *(_DWORD *)(*(_DWORD *)(*(_DWORD *)HIDWORD(v4) + 32) + 140) )
+        {
+          LODWORD(v4) = 0;
+          v9 = *(_DWORD *)(*((_DWORD *)this + 1) + 28);
+          v32 = *(int (__fastcall **)(int, int, int, bool))(*(_DWORD *)v9 + 52);
+          v10 = (*(int (__fastcall **)(_DWORD *))(*a2 + 44))(a2);
+          v11 = (*(int (__fastcall **)(_DWORD *))(*a2 + 56))(a2);
+          inserted = (Sexy *)v32(v9, v10, v11, *(_BYTE *)(HIDWORD(v4) + 16) == 0);
+          *(_BYTE *)(HIDWORD(v4) + 16) = 1;
+          *((_DWORD *)inserted + 1) = 8194;
+          *((_DWORD *)inserted + 2) = HIDWORD(v4);
+          v13 = (Sexy **)*((_DWORD *)this + 21);
+          if ( v13 == *((Sexy ***)this + 22) )
+          {
+            inserted = (Sexy *)std::vector<void *>::_M_insert_aux((int)this + 80, v13);
+          }
+          else
+          {
+            if ( v13 )
+            {
+              *v13 = inserted;
+              LODWORD(v4) = *((_DWORD *)this + 21);
+            }
+            *((_DWORD *)this + 21) = v4 + 4;
+          }
+        }
+        else
+        {
+          inserted = (Sexy *)Sexy::ResStreamsManager::KickOffDecodeTask(this, a2);
+        }
+        v14 = *(_DWORD *)(HIDWORD(v4) + 24);
+        v15 = *(_DWORD *)(*(_DWORD *)HIDWORD(v4) + 32);
+        v16 = *(_DWORD *)(v15 + 168);
+        if ( v14 >= v16 )
+        {
+          v21 = *(_DWORD *)(*((_DWORD *)this + 1) + 1752);
+          result = (int)Sexy::GetCurrentRunningThread(inserted);
+          if ( v21 == result )
+          {
+            v22 = (_DWORD *)((char *)this + 72);
+            while ( 1 )
+            {
+              v22 = (_DWORD *)*v22;
+              if ( v22 == (_DWORD *)((char *)this + 72) )
+                break;
+              v23 = v22[2];
+              if ( !*(_BYTE *)(v23 + 12) )
+              {
+                if ( v23 )
+                {
+                  *(_BYTE *)(v23 + 12) = 1;
+                  return Sexy::ResStreamsManager::StartResidentDataLoad((int)this, (_DWORD *)v23);
+                }
+                return result;
+              }
+            }
+          }
+        }
+        else
+        {
+          LODWORD(v4) = 8194;
+          v17 = *(_DWORD *)(v15 + 140);
+          v18 = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(*((_DWORD *)this + 1) + 28) + 68))(*(_DWORD *)(*((_DWORD *)this + 1) + 28));
+          if ( v16 - v14 < v18 )
+            v18 = v16 - v14;
+          result = (*(int (__fastcall **)(_DWORD, _DWORD, unsigned int))(**(_DWORD **)(*((_DWORD *)this + 1) + 28) + 40))(
+                     *(_DWORD *)(*((_DWORD *)this + 1) + 28),
+                     *((_DWORD *)this + 3),
+                     v18);
+          if ( !v17 )
+            LODWORD(v4) = 4098;
+          *(_QWORD *)(result + 4) = v4;
+          v19 = (int *)*((_DWORD *)this + 21);
+          if ( v19 == *((int **)this + 22) )
+          {
+            return std::vector<void *>::_M_insert_aux((int)this + 80, v19);
+          }
+          else
+          {
+            v20 = 0;
+            if ( v19 )
+            {
+              *v19 = result;
+              v20 = *((_DWORD *)this + 21);
+            }
+            *((_DWORD *)this + 21) = v20 + 4;
+          }
+        }
+      }
+      break;
+  }
+  return result;
+}
+
+
+8474. __ZN4Sexy17ResStreamsManager17InitializeWithRSBERKSs  (Address: 0x34aa58)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::InitializeWithRSB(Sexy::ResStreamsManager *this, const std::string *a2)
+{
+  int v2; // r5
+  int (__fastcall *v3)(int, _BYTE *); // r6
+  int v4; // r0
+  unsigned int v5; // r0
+  void *v6; // r0
+  unsigned int v7; // r1
+  unsigned int *v8; // r0
+  unsigned int v9; // r1
+  unsigned int v10; // r4
+  unsigned int v11; // r4
+  int v12; // r0
+  char *v13; // r5
+  int v14; // r6
+  int v15; // r8
+  char *v16; // r10
+  int v17; // r11
+  int v18; // r4
+  unsigned int v19; // r6
+  int v20; // r0
+  unsigned int v21; // r4
+  int v22; // r4
+  char *v23; // r4
+  int v24; // r5
+  char *v25; // r6
+  int v26; // r8
+  int v27; // r10
+  int v28; // r11
+  char *v29; // r5
+  unsigned int v30; // r4
+  unsigned int v31; // r5
+  int v32; // r1
+  int v33; // r8
+  _DWORD *v34; // r10
+  char *v35; // r11
+  char *v37; // [sp+8h] [bp-918h]
+  char *v38; // [sp+Ch] [bp-914h]
+  char *v39; // [sp+10h] [bp-910h]
+  char *v40; // [sp+14h] [bp-90Ch]
+  char *v41; // [sp+18h] [bp-908h]
+  int v42; // [sp+1Ch] [bp-904h]
+  char *v43; // [sp+20h] [bp-900h]
+  int v44; // [sp+24h] [bp-8FCh]
+  char *v45; // [sp+28h] [bp-8F8h]
+  int v46; // [sp+2Ch] [bp-8F4h]
+  char *v47; // [sp+30h] [bp-8F0h]
+  int v48; // [sp+34h] [bp-8ECh]
+  int v49; // [sp+38h] [bp-8E8h]
+  int v50; // [sp+3Ch] [bp-8E4h]
+  int v51; // [sp+40h] [bp-8E0h]
+  int v52; // [sp+44h] [bp-8DCh]
+  int v53; // [sp+44h] [bp-8DCh]
+  unsigned int v54; // [sp+44h] [bp-8DCh]
+  char *v55; // [sp+48h] [bp-8D8h]
+  char *v56; // [sp+48h] [bp-8D8h]
+  unsigned int *v58; // [sp+4Ch] [bp-8D4h]
+  int v59; // [sp+50h] [bp-8D0h]
+  char *v60; // [sp+50h] [bp-8D0h]
+  unsigned int v61; // [sp+50h] [bp-8D0h]
+  int i; // [sp+50h] [bp-8D0h]
+  _DWORD __src[512]; // [sp+58h] [bp-8C8h] BYREF
+  _BYTE v65[8]; // [sp+858h] [bp-C8h] BYREF
+  _BYTE v66[8]; // [sp+860h] [bp-C0h] BYREF
+  void *v67; // [sp+868h] [bp-B8h]
+  void *v68; // [sp+86Ch] [bp-B4h]
+  char *v69; // [sp+870h] [bp-B0h]
+  char *v70; // [sp+874h] [bp-ACh]
+  int v71; // [sp+878h] [bp-A8h]
+  void *v72; // [sp+87Ch] [bp-A4h]
+  void *v73; // [sp+880h] [bp-A0h]
+  char *v74; // [sp+884h] [bp-9Ch]
+  char *v75; // [sp+888h] [bp-98h]
+  int v76; // [sp+88Ch] [bp-94h]
+
+  v59 = 0;
+  if ( *(_DWORD *)(*((_DWORD *)this + 1) + 28) )
+  {
+    mach_absolute_time();
+    if ( !dword_5331B4 )
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v2 = *(_DWORD *)(*((_DWORD *)this + 1) + 20);
+    v3 = *(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)v2 + 52);
+    (*(void (__fastcall **)(_BYTE *, int))(*(_DWORD *)v2 + 32))(v66, v2);
+    std::string::string((std::string *)v65, (const std::string *)v66);
+    std::string::append((std::string *)v65, a2);
+    *((_DWORD *)this + 3) = v3(v2, v65);
+    std::string::~string((std::string *)v65);
+    std::string::~string((std::string *)v66);
+    v59 = 0;
+    v4 = *((_DWORD *)this + 3);
+    if ( v4 )
+    {
+      v59 = 0;
+      if ( (*(int (__fastcall **)(int, _DWORD *, int, _DWORD))(*(_DWORD *)v4 + 40))(v4, __src, 2048, 0) )
+      {
+        while ( (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 3) + 44))(*((_DWORD *)this + 3)) == 1 )
+          ;
+        v59 = 0;
+        if ( (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 3) + 44))(*((_DWORD *)this + 3)) != 2 )
+        {
+          v5 = __src[3];
+          *((_DWORD *)this + 5) = __src[3];
+          v6 = (void *)operator new[](v5);
+          *((_DWORD *)this + 4) = v6;
+          memcpy(v6, __src, 0x800u);
+          v7 = *((_DWORD *)this + 5);
+          if ( v7 <= 0x800 )
+            goto LABEL_12;
+          v59 = 0;
+          if ( (*(int (__fastcall **)(_DWORD, int, unsigned int, _DWORD))(**((_DWORD **)this + 3) + 40))(
+                 *((_DWORD *)this + 3),
+                 *((_DWORD *)this + 4) + 2048,
+                 v7 - 2048,
+                 0) )
+          {
+            while ( (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 3) + 44))(*((_DWORD *)this + 3)) == 1 )
+              ;
+            v59 = 0;
+            if ( (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 3) + 44))(*((_DWORD *)this + 3)) != 2 )
+            {
+LABEL_12:
+              v8 = (unsigned int *)*((_DWORD *)this + 4);
+              v58 = v8;
+              v9 = v8[5];
+              if ( v9 != -1 )
+              {
+                Sexy::CompiledMap::Init((_DWORD *)this + 6, (unsigned __int8 *)v8 + v9, v8[4]);
+                v8 = (unsigned int *)*((_DWORD *)this + 4);
+              }
+              Sexy::CompiledMap::Init((_DWORD *)this + 10, (unsigned __int8 *)v8 + v58[9], v58[8]);
+              *((_DWORD *)this + 16) = v58[18];
+              v10 = v58[18];
+              v67 = (void *)operator new[](44 * v10 + 4);
+              v68 = v67;
+              v69 = (char *)v67 + 4;
+              v60 = (char *)v67 + 4;
+              v70 = (char *)v67 + 4;
+              *(_DWORD *)v67 = v10;
+              v11 = v10 + 1;
+              v12 = 0;
+              while ( 1 )
+              {
+                v71 = v12;
+                --v11;
+                v55 = v70;
+                v52 = v12;
+                v13 = v70;
+                v14 = v12;
+                v15 = v12;
+                v16 = v70;
+                v17 = v12;
+                if ( !v11 )
+                  break;
+                std::string::string((std::string *)&v70[v71]);
+                v12 = v15 + 44;
+                *(_DWORD *)&v16[v17 + 24] = 0;
+                *(_DWORD *)&v13[v14 + 28] = 0;
+                v55[v52 + 4] = 0;
+              }
+              *((_DWORD *)this + 17) = v60;
+              if ( v58[18] )
+              {
+                v18 = 0;
+                v19 = 0;
+                while ( 1 )
+                {
+                  v20 = v58[19] + v58[20] * v19++;
+                  Sexy::ResStreamsPool::InitDescriptor((int)&v60[v18], (_DWORD *)(*((_DWORD *)this + 4) + v20));
+                  if ( v58[18] <= v19 )
+                    break;
+                  v18 += 44;
+                  v60 = (char *)*((_DWORD *)this + 17);
+                }
+              }
+              *((_DWORD *)this + 14) = v58[10];
+              v21 = v58[10];
+              v72 = (void *)operator new[](108 * v21 + 4);
+              v73 = v72;
+              v74 = (char *)v72 + 4;
+              v56 = (char *)v72 + 4;
+              v75 = (char *)v72 + 4;
+              *(_DWORD *)v72 = v21;
+              v61 = v21 + 1;
+              v41 = v56 + 68;
+              v40 = v56 + 60;
+              v39 = v56 + 52;
+              v38 = v56 + 44;
+              v37 = v56 + 36;
+              v22 = 0;
+              while ( 1 )
+              {
+                v76 = v22;
+                v51 = v22;
+                v50 = v22;
+                v53 = v22;
+                v49 = v22;
+                v48 = v22;
+                v47 = v75;
+                v46 = v22;
+                v45 = v75;
+                v44 = v22;
+                v43 = v75;
+                v42 = v22;
+                v23 = v75;
+                v24 = v76;
+                v25 = v75;
+                v26 = v76;
+                v27 = v76;
+                v28 = v76;
+                if ( !--v61 )
+                  break;
+                std::string::string((std::string *)&v75[v76]);
+                Sexy::CompiledMap::CompiledMap(&v56[v27 + 8]);
+                v29 = &v23[v24];
+                v22 = v28 + 108;
+                *(_DWORD *)&v25[v26 + 20] = 0;
+                *((_DWORD *)v29 + 21) = -1;
+                *(_DWORD *)&v43[v42 + 88] = 0;
+                *(_DWORD *)&v45[v44 + 104] = 0;
+                *(_DWORD *)&v47[v46 + 4] = 0;
+                *(_DWORD *)&v37[v48] = 0;
+                *(_DWORD *)&v37[v48 + 4] = 0;
+                *(_DWORD *)&v38[v49] = 0;
+                *(_DWORD *)&v38[v49 + 4] = 0;
+                *(_DWORD *)&v40[v50] = 0;
+                *(_DWORD *)&v40[v50 + 4] = 0;
+                *(_DWORD *)&v41[v51] = 0;
+                *(_DWORD *)&v41[v51 + 4] = 0;
+                *(_DWORD *)&v39[v53] = 0;
+                *(_DWORD *)&v39[v53 + 4] = 0;
+              }
+              *((_DWORD *)this + 15) = v56;
+              if ( v58[10] )
+              {
+                v30 = 0;
+                for ( i = 0; ; i += 108 )
+                {
+                  v31 = v58[23];
+                  v32 = v58[11] + v58[12] * v30;
+                  v54 = v58[22];
+                  ++v30;
+                  v33 = *((_DWORD *)this + 4);
+                  v34 = (_DWORD *)(v33 + v32);
+                  v35 = &v56[i];
+                  std::string::operator=(&v56[i], v33 + v32);
+                  *((_DWORD *)v35 + 6) = v34[32];
+                  *((_DWORD *)v35 + 7) = v34[33];
+                  *((_DWORD *)v35 + 4) = v34[34];
+                  *((_DWORD *)v35 + 8) = v34;
+                  *((_DWORD *)v35 + 25) = v31;
+                  *((_DWORD *)v35 + 24) = v33 + v54 + v34[50] * v31;
+                  *((_DWORD *)v35 + 23) = v34[49];
+                  *(_DWORD *)(*((_DWORD *)this + 15) + i + 16) = v34[34];
+                  *(_DWORD *)(*((_DWORD *)this + 15) + i + 20) = *((_DWORD *)this + 17) + 44 * v34[34];
+                  if ( v58[10] <= v30 )
+                    break;
+                  v56 = (char *)*((_DWORD *)this + 15);
+                }
+              }
+              Sexy::CompiledMap::Init(
+                (_DWORD *)this + 12,
+                (unsigned __int8 *)(*((_DWORD *)this + 4) + v58[17]),
+                v58[16]);
+              *((_DWORD *)this + 38) = v58[24];
+              *((_DWORD *)this + 39) = v58[25];
+              *((_DWORD *)this + 40) = v58[26];
+              *((_DWORD *)this + 37) = v58[13];
+              mach_absolute_time();
+              v59 = 1;
+              if ( !dword_5331B4 )
+              {
+                mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+                return 1;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return v59;
+}
+
+
+8475. __ZN4Sexy17ResStreamsManager6UpdateEv  (Address: 0x34b478)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::Update(Sexy::ResStreamsManager *this)
+{
+  int result; // r0
+  std::_List_node_base **v3; // r0
+  std::_List_node_base *v4; // r1
+  pthread_t v5; // r0
+  std::_List_node_base **v6; // r2
+  std::_List_node_base *v7; // r1
+  _DWORD *v8; // r5
+  _DWORD *v9; // r6
+  int v10; // r8
+  _BYTE *v11; // r0
+  _DWORD *v12; // r1
+  int v13; // r0
+  char *v14; // r5
+  char *v15; // r6
+  _DWORD *v16; // r8
+  char *v17; // r0
+  std::_List_node_base *v18; // r0
+  std::_List_node_base *v19; // r5
+  _BYTE *v20; // r6
+  bool v21; // zf
+  uint64_t v22; // r0
+  unsigned int v23; // r10
+  unsigned int v24; // r8
+  int v25; // r0
+  std::_List_node_base *v26; // r8
+  int v27; // [sp+4h] [bp-34h]
+  Sexy *v28; // [sp+8h] [bp-30h]
+  int v29; // [sp+8h] [bp-30h]
+  std::_List_node_base **v30; // [sp+Ch] [bp-2Ch]
+  pthread_t CurrentRunningThread; // [sp+10h] [bp-28h]
+  _opaque_pthread_t *v32; // [sp+18h] [bp-20h]
+
+  result = *(unsigned __int8 *)(*((_DWORD *)this + 1) + 809);
+  if ( !result )
+  {
+    result = pthread_mutex_trylock((pthread_mutex_t *)((char *)this + 104));
+    if ( !result )
+    {
+      v32 = *(_opaque_pthread_t **)(*((_DWORD *)this + 1) + 1752);
+      v30 = (std::_List_node_base **)((char *)this + 72);
+      CurrentRunningThread = Sexy::GetCurrentRunningThread((Sexy::ResStreamsManager *)((char *)this + 72));
+      v27 = -1;
+      while ( ++v27 < 5 )
+      {
+        if ( *((_DWORD *)this + 20) == *((_DWORD *)this + 21) )
+        {
+          v3 = (std::_List_node_base **)((char *)this + 72);
+          if ( *((_DWORD *)this + 23) == *((_DWORD *)this + 24) )
+          {
+            while ( 1 )
+            {
+              v3 = (std::_List_node_base **)*v3;
+              if ( v3 == v30 )
+                break;
+              v4 = v3[2];
+              if ( !*((_BYTE *)v4 + 12) )
+              {
+                if ( v4 )
+                {
+                  if ( *v30 != (std::_List_node_base *)v30 )
+                  {
+                    v28 = *(Sexy **)(*((_DWORD *)this + 1) + 1752);
+                    v5 = Sexy::GetCurrentRunningThread(v28);
+                    v6 = (std::_List_node_base **)((char *)this + 72);
+                    if ( v28 == (Sexy *)v5 )
+                    {
+                      while ( 1 )
+                      {
+                        v6 = (std::_List_node_base **)*v6;
+                        if ( v6 == v30 )
+                          break;
+                        v7 = v6[2];
+                        if ( !*((_BYTE *)v7 + 12) )
+                        {
+                          if ( v7 )
+                          {
+                            *((_BYTE *)v7 + 12) = 1;
+                            Sexy::ResStreamsManager::StartResidentDataLoad((int)this, v7);
+                          }
+                          goto LABEL_16;
+                        }
+                      }
+                    }
+                  }
+                }
+                break;
+              }
+            }
+          }
+        }
+LABEL_16:
+        v8 = (_DWORD *)*((_DWORD *)this + 20);
+LABEL_17:
+        v9 = v8++;
+        while ( v9 != *((_DWORD **)this + 21) )
+        {
+          v10 = *v9;
+          if ( !(*(int (__fastcall **)(_DWORD))(*(_DWORD *)*v9 + 20))(*v9)
+            || v32 != CurrentRunningThread && !(*(int (__fastcall **)(int))(*(_DWORD *)v10 + 60))(v10) )
+          {
+            goto LABEL_17;
+          }
+          v11 = (_BYTE *)*((_DWORD *)this + 21);
+          if ( v8 != (_DWORD *)v11 )
+          {
+            memmove(v9, v8, v11 - (_BYTE *)v8);
+            v11 = (_BYTE *)*((_DWORD *)this + 21);
+          }
+          *((_DWORD *)this + 21) = v11 - 4;
+          (*(void (__fastcall **)(int))(*(_DWORD *)v10 + 24))(v10);
+          v12 = (_DWORD *)*((_DWORD *)this + 24);
+          if ( v12 == *((_DWORD **)this + 25) )
+          {
+            std::vector<void *>::_M_insert_aux((int)this + 92, v12);
+          }
+          else
+          {
+            v13 = 0;
+            if ( v12 )
+            {
+              *v12 = v10;
+              v13 = *((_DWORD *)this + 24);
+            }
+            *((_DWORD *)this + 24) = v13 + 4;
+          }
+        }
+        v14 = (char *)*((_DWORD *)this + 23);
+LABEL_31:
+        v15 = v14 + 4;
+        while ( v14 != *((char **)this + 24) )
+        {
+          v16 = *(_DWORD **)v14;
+          (*(void (__fastcall **)(_DWORD))(**(_DWORD **)v14 + 12))(*(_DWORD *)v14);
+          if ( !(*(int (__fastcall **)(_DWORD *))(*v16 + 28))(v16) )
+          {
+            v14 += 4;
+            goto LABEL_31;
+          }
+          if ( (*(int (__fastcall **)(_DWORD *))(*v16 + 32))(v16) )
+          {
+            *((_BYTE *)this + 8) = 1;
+            return pthread_mutex_unlock((pthread_mutex_t *)((char *)this + 104));
+          }
+          Sexy::ResStreamsManager::OnTaskFinished(this, v16);
+          v17 = (char *)*((_DWORD *)this + 24);
+          if ( v15 != v17 )
+          {
+            memmove(v14, v14 + 4, v17 - v15);
+            v17 = (char *)*((_DWORD *)this + 24);
+          }
+          *((_DWORD *)this + 24) = v17 - 4;
+          (*(void (__fastcall **)(_DWORD *))(*v16 + 36))(v16);
+          if ( v16 )
+            (*(void (__fastcall **)(_DWORD *))(*v16 + 4))(v16);
+        }
+        v18 = (Sexy::ResStreamsManager *)((char *)this + 72);
+        v19 = *v30;
+        while ( v19 != v18 )
+        {
+          v20 = (_BYTE *)*((_DWORD *)v19 + 2);
+          if ( !v20[12] )
+            goto LABEL_40;
+          v21 = v20[14] == 0;
+          if ( v20[14] )
+            v21 = v20[13] == 0;
+          if ( v21 )
+          {
+LABEL_40:
+            v19 = *(std::_List_node_base **)v19;
+            v18 = (Sexy::ResStreamsManager *)((char *)this + 72);
+          }
+          else
+          {
+            *(_DWORD *)(*(_DWORD *)v20 + 4) = 3;
+            v29 = *(_DWORD *)v20;
+            v22 = mach_absolute_time();
+            v23 = HIDWORD(v22);
+            v24 = v22;
+            v25 = dword_5331B4;
+            if ( !dword_5331B4 )
+            {
+              mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+              v25 = dword_5331B4;
+            }
+            *(_QWORD *)(v29 + 36) = __PAIR64__(v23, v24)
+                                  / ((unsigned int)v25
+                                   * (unsigned __int64)(unsigned int)&loc_F4240
+                                   / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo)
+                                  - *(_QWORD *)(*(_DWORD *)v20 + 60);
+            v26 = *(std::_List_node_base **)v19;
+            std::_List_node_base::unhook(v19);
+            operator delete(v19);
+            if ( v20 )
+              operator delete(v20);
+            v19 = v26;
+            v18 = (Sexy::ResStreamsManager *)((char *)this + 72);
+          }
+        }
+      }
+      *((_BYTE *)this + 9) = *((_DWORD *)this + 18) == (_DWORD)v30;
+      return pthread_mutex_unlock((pthread_mutex_t *)((char *)this + 104));
+    }
+  }
+  return result;
+}
+
+
+8476. __ZN4Sexy17ResStreamsManager15GetGroupForFileERKSs  (Address: 0x34b874)
+伪c代码:
+unsigned int __fastcall Sexy::ResStreamsManager::GetGroupForFile(Sexy::ResStreamsManager *this, const std::string *a2)
+{
+  Sexy::CompiledMap *v2; // r5
+  _BOOL4 v4; // r0
+  int v5; // r1
+  std::string *v6; // r0
+  char *v7; // r4
+  const char *v8; // r0
+  unsigned int *v9; // r0
+  char v11[1036]; // [sp+0h] [bp-40Ch] BYREF
+
+  v2 = (Sexy::ResStreamsManager *)((char *)this + 24);
+  v4 = Sexy::CompiledMap::Initialized((Sexy::ResStreamsManager *)((char *)this + 24));
+  v5 = -1;
+  if ( !v4 )
+    return v5;
+  v6 = a2;
+  v7 = v11;
+  v8 = (const char *)std::string::c_str(v6);
+  strcpy(v11, v8);
+  while ( 1 )
+  {
+    if ( *v7 == 47 )
+    {
+      *v7 = 92;
+      goto LABEL_4;
+    }
+    if ( !*v7 )
+      break;
+LABEL_4:
+    ++v7;
+  }
+  v9 = Sexy::CompiledMap::Find(v2, v11);
+  v5 = -1;
+  if ( v9 )
+    return *v9;
+  return v5;
+}
+
+
+8477. __ZN4Sexy17ResStreamsManager9LoadGroupEj  (Address: 0x34b8fc)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::LoadGroup(Sexy::ResStreamsManager *this, unsigned int a2)
+{
+  unsigned int v2; // r8
+  int v3; // r4
+  unsigned int v4; // r0
+  unsigned int v5; // r5
+  _DWORD *i; // r6
+  int v7; // r0
+  unsigned int v8; // r4
+  int v9; // r6
+  unsigned int v10; // r0
+  int v11; // r1
+  _DWORD *v12; // r2
+  unsigned int v13; // r1
+  int v14; // r3
+  std::_List_node_base *v15; // r0
+  int v18; // [sp+4h] [bp-9Ch]
+
+  v18 = 0;
+  if ( a2 != -1 )
+  {
+    v18 = 0;
+    if ( Sexy::ResStreamsManager::CanLoadGroup(this, a2) )
+    {
+      if ( (a2 & 0x10000000) != 0 )
+      {
+        v2 = 0;
+        v3 = *((_DWORD *)this + 4);
+        v4 = *(_DWORD *)(v3 + 56) + *(_DWORD *)(v3 + 60) * (a2 & 0xFFFFFFF);
+        v5 = v4 + 1152;
+        for ( i = (_DWORD *)(v4 + v3 + 136); ; i += 4 )
+        {
+          v18 = 1;
+          if ( *(_DWORD *)(v3 + v5) <= v2 )
+            break;
+          v7 = *(i - 1);
+          if ( (!v7 || v7 == *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 1652) + 388))
+            && (!*i || *i == *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 1652) + 392)) )
+          {
+            v18 = 0;
+            if ( !Sexy::ResStreamsManager::LoadGroup(this, *(i - 2)) )
+              break;
+          }
+          ++v2;
+        }
+      }
+      else
+      {
+        pthread_mutex_lock((pthread_mutex_t *)((char *)this + 104));
+        if ( (unsigned int)(*(_DWORD *)(*((_DWORD *)this + 15) + 108 * a2 + 4) - 2) >= 2 )
+        {
+          v8 = 0;
+          *((_BYTE *)this + 9) = 0;
+          v9 = operator new(0x48u);
+          *(_WORD *)(v9 + 16) = 0;
+          *(_DWORD *)v9 = 0;
+          *(_DWORD *)(v9 + 4) = 0;
+          *(_DWORD *)(v9 + 8) = 0;
+          *(_DWORD *)(v9 + 12) = 0;
+          memset((void *)(v9 + 20), 0, 0x34u);
+          v10 = *((_DWORD *)this + 15) + 108 * a2;
+          *(_DWORD *)v9 = v10;
+          v11 = *((_DWORD *)this + 17) + 44 * *(_DWORD *)(v10 + 16);
+          *(_DWORD *)(v9 + 4) = v11;
+          v12 = (_DWORD *)(v11 + 24);
+          v13 = *(_DWORD *)(v11 + 8);
+          while ( 1 )
+          {
+            v14 = -1;
+            if ( v13 <= v8 )
+              break;
+            if ( !*(_DWORD *)(*v12 + 4 * v8) )
+            {
+              *(_DWORD *)(*v12 + 4 * v8) = v10;
+              v14 = v8;
+              break;
+            }
+            ++v8;
+          }
+          *(_DWORD *)(v9 + 8) = v14;
+          v15 = (std::_List_node_base *)operator new(0xCu);
+          if ( v15 != (std::_List_node_base *)-8 )
+            *((_DWORD *)v15 + 2) = v9;
+          std::_List_node_base::hook(v15, (_List_node_base *)this + 9);
+          *(_DWORD *)(*((_DWORD *)this + 15) + 108 * a2 + 4) = 2;
+        }
+        pthread_mutex_unlock((pthread_mutex_t *)((char *)this + 104));
+        return 1;
+      }
+    }
+  }
+  return v18;
+}
+
+
+8478. __ZN4Sexy17ResStreamsManager14ForceLoadGroupEjRKSs  (Address: 0x34bc18)
+伪c代码:
+bool __fastcall Sexy::ResStreamsManager::ForceLoadGroup(
+        Sexy::ResStreamsManager *this,
+        unsigned int a2,
+        const std::string *a3)
+{
+  _BOOL4 result; // r0
+  int GroupStatus; // r0
+  bool v7; // zf
+  _BYTE *v8; // r6
+
+  result = 0;
+  if ( a2 == -1 )
+    return result;
+  GroupStatus = Sexy::ResStreamsManager::GetGroupStatus(this, a2);
+  if ( GroupStatus )
+  {
+    v7 = GroupStatus == 3;
+    result = 1;
+    if ( !v7 )
+    {
+      v8 = (char *)this + 8;
+      goto LABEL_14;
+    }
+    return result;
+  }
+  v7 = Sexy::ResStreamsManager::LoadGroup(this, a2) == 0;
+  result = 0;
+  if ( v7 )
+    return result;
+  v8 = (char *)this + 8;
+  if ( a2 != -1 )
+  {
+LABEL_14:
+    while ( Sexy::ResStreamsManager::GetGroupStatus(this, a2) != 3 )
+    {
+      if ( *(_BYTE *)(Sexy::gSexyAppBase + 809) )
+        goto LABEL_16;
+      result = 0;
+      if ( *v8 )
+        return result;
+      Sexy::ResStreamsManager::Update(this);
+    }
+    return Sexy::ResStreamsManager::GetGroupStatus(this, a2) == 3;
+  }
+  while ( !*(_BYTE *)(Sexy::gSexyAppBase + 809) )
+  {
+    result = 0;
+    if ( *v8 )
+      return result;
+    Sexy::ResStreamsManager::Update(this);
+  }
+LABEL_16:
+  result = 0;
+  if ( a2 != -1 )
+    return Sexy::ResStreamsManager::GetGroupStatus(this, a2) == 3;
+  return result;
+}
+
+
+8479. __ZN4Sexy17ResStreamsManager14ForceLoadGroupERKSsS2_  (Address: 0x34bd34)
+伪c代码:
+bool __fastcall Sexy::ResStreamsManager::ForceLoadGroup(
+        Sexy::ResStreamsManager *this,
+        const std::string *a2,
+        const std::string *a3)
+{
+  const char *v5; // r0
+  unsigned int *v6; // r0
+  const std::string *v7; // r2
+  unsigned int v8; // r1
+  const char *v9; // r0
+  unsigned int *v10; // r0
+
+  v5 = (const char *)std::string::c_str(a2);
+  v6 = Sexy::CompiledMap::Find((Sexy::ResStreamsManager *)((char *)this + 48), v5);
+  if ( v6 )
+  {
+    v8 = *v6 | 0x10000000;
+  }
+  else
+  {
+    v9 = (const char *)std::string::c_str(a2);
+    v10 = Sexy::CompiledMap::Find((Sexy::ResStreamsManager *)((char *)this + 40), v9);
+    v8 = -1;
+    if ( v10 )
+      v8 = *v10;
+  }
+  return Sexy::ResStreamsManager::ForceLoadGroup(this, v8, v7);
+}
+
+
+8480. __ZN4Sexy17ResStreamsManager9LoadGroupERKSs  (Address: 0x34bd98)
+伪c代码:
+int __fastcall Sexy::ResStreamsManager::LoadGroup(Sexy::ResStreamsManager *this, const std::string *a2)
+{
+  const char *v4; // r0
+  unsigned int *v5; // r0
+  unsigned int v6; // r1
+  const char *v7; // r0
+  unsigned int *v8; // r0
+
+  v4 = (const char *)std::string::c_str(a2);
+  v5 = Sexy::CompiledMap::Find((Sexy::ResStreamsManager *)((char *)this + 48), v4);
+  if ( v5 )
+  {
+    v6 = *v5 | 0x10000000;
+  }
+  else
+  {
+    v7 = (const char *)std::string::c_str(a2);
+    v8 = Sexy::CompiledMap::Find((Sexy::ResStreamsManager *)((char *)this + 40), v7);
+    v6 = -1;
+    if ( v8 )
+      v6 = *v8;
+  }
+  return Sexy::ResStreamsManager::LoadGroup(this, v6);
+}
+
+
+8481. __ZN4Sexy17ResStreamsManagerD0Ev  (Address: 0x34bdfc)
+伪c代码:
+void __fastcall Sexy::ResStreamsManager::~ResStreamsManager(Sexy::ResStreamsManager *this)
+{
+  std::string *v1; // r0
+  std::string *v2; // r5
+  void *v3; // r0
+  void *v4; // r0
+  Sexy::ResStreamsManager **v5; // r0
+  Sexy::ResStreamsManager *v6; // r5
+  void *v7; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_545F58;
+  v7 = (void *)*((_DWORD *)this + 4);
+  if ( v7 )
+    operator delete[](v7);
+  v1 = (std::string *)*((_DWORD *)this + 15);
+  if ( v1 )
+  {
+    v2 = (std::string *)((char *)v1 + 108 * *((_DWORD *)v1 - 1));
+    while ( v2 != v1 )
+    {
+      v2 = (std::string *)((char *)v2 - 108);
+      std::string::~string(v2);
+      v1 = (std::string *)*((_DWORD *)this + 15);
+    }
+    operator delete[]((char *)v1 - 4);
+  }
+  pthread_mutex_destroy((pthread_mutex_t *)((char *)this + 104));
+  v3 = (void *)*((_DWORD *)this + 23);
+  if ( v3 )
+    operator delete(v3);
+  v4 = (void *)*((_DWORD *)this + 20);
+  if ( v4 )
+    operator delete(v4);
+  v5 = (Sexy::ResStreamsManager **)*((_DWORD *)this + 18);
+  if ( (Sexy::ResStreamsManager **)((char *)this + 72) != v5 )
+  {
+    do
+    {
+      v6 = *v5;
+      operator delete(v5);
+      v5 = (Sexy::ResStreamsManager **)v6;
+    }
+    while ( (Sexy::ResStreamsManager *)((char *)this + 72) != v6 );
+  }
+  operator delete(this);
+}
+
+
+8482. __ZN4Sexy17ResStreamsManagerD1Ev  (Address: 0x34c03c)
+伪c代码:
+void __fastcall Sexy::ResStreamsManager::~ResStreamsManager(Sexy::ResStreamsManager *this)
+{
+  Sexy::ResStreamsManager::~ResStreamsManager(this);
+}
+
+
+8483. __ZN4Sexy17ResStreamsManagerD2Ev  (Address: 0x34c04c)
+伪c代码:
+void __fastcall Sexy::ResStreamsManager::~ResStreamsManager(Sexy::ResStreamsManager *this)
+{
+  std::string *v1; // r0
+  std::string *v2; // r5
+  void *v3; // r0
+  void *v4; // r0
+  Sexy::ResStreamsManager **v5; // r0
+  Sexy::ResStreamsManager *v6; // r5
+  void *v7; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_545F58;
+  v7 = (void *)*((_DWORD *)this + 4);
+  if ( v7 )
+    operator delete[](v7);
+  v1 = (std::string *)*((_DWORD *)this + 15);
+  if ( v1 )
+  {
+    v2 = (std::string *)((char *)v1 + 108 * *((_DWORD *)v1 - 1));
+    while ( v2 != v1 )
+    {
+      v2 = (std::string *)((char *)v2 - 108);
+      std::string::~string(v2);
+      v1 = (std::string *)*((_DWORD *)this + 15);
+    }
+    operator delete[]((char *)v1 - 4);
+  }
+  pthread_mutex_destroy((pthread_mutex_t *)((char *)this + 104));
+  v3 = (void *)*((_DWORD *)this + 23);
+  if ( v3 )
+    operator delete(v3);
+  v4 = (void *)*((_DWORD *)this + 20);
+  if ( v4 )
+    operator delete(v4);
+  v5 = (Sexy::ResStreamsManager **)*((_DWORD *)this + 18);
+  if ( (Sexy::ResStreamsManager **)((char *)this + 72) != v5 )
+  {
+    do
+    {
+      v6 = *v5;
+      operator delete(v5);
+      v5 = (Sexy::ResStreamsManager **)v6;
+    }
+    while ( (Sexy::ResStreamsManager *)((char *)this + 72) != v6 );
+  }
+}
+
+
+8484. __ZN4Sexy17ResStreamsManagerC1EPNS_11SexyAppBaseE  (Address: 0x34c284)
+伪c代码:
+void __fastcall Sexy::ResStreamsManager::ResStreamsManager(Sexy::ResStreamsManager *this, Sexy::SexyAppBase *a2)
+{
+  Sexy::ResStreamsManager::ResStreamsManager(this, a2);
+}
+
+
+8486. __GLOBAL__I__ZN4Sexy17ResStreamsManagerC2EPNS_11SexyAppBaseE  (Address: 0x34c3d8)
+伪c代码:
+void `global constructor keyed to'Sexy::ResStreamsManager::ResStreamsManager()
+{
+  _BYTE v0[8]; // [sp+8h] [bp-B0h] BYREF
+  _BYTE v1[8]; // [sp+10h] [bp-A8h] BYREF
+  _BYTE v2[8]; // [sp+18h] [bp-A0h] BYREF
+  _BYTE v3[8]; // [sp+20h] [bp-98h] BYREF
+
+  Sexy::EaseFunction::EaseFunction((int)&unk_61DF24, 1.0, 1.0, 0.5, 0.5);
+  Sexy::EaseFunction::EaseFunction((int)&unk_61DF48, 0.0, 1.0, 1.0, 1.0);
+  Sexy::EaseFunction::EaseFunction((int)&unk_61DF6C, 1.0, 0.0, 0.0, 0.0);
+  Sexy::EaseFunction::EaseFunction((int)&unk_61DF90, 1.0, 1.0, 0.5, 0.5);
+  std::allocator<wchar_t>::allocator(v0);
+  std::wstring::basic_string(&unk_61DF14, "N", v0);
+  std::allocator<wchar_t>::~allocator(v0);
+  std::allocator<wchar_t>::allocator(v1);
+  std::wstring::basic_string(&unk_61DF18, "D", v1);
+  std::allocator<wchar_t>::~allocator(v1);
+  std::allocator<wchar_t>::allocator(v2);
+  std::wstring::basic_string(&unk_61DF1C, "P", v2);
+  std::allocator<wchar_t>::~allocator(v2);
+  std::allocator<wchar_t>::allocator(v3);
+  std::wstring::basic_string(&unk_61DF20, "R", v3);
+  std::allocator<wchar_t>::~allocator(v3);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_0_83, 0, (void *)&_mh_execute_header);
+}
+

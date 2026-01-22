@@ -1,0 +1,57 @@
+
+578. __GLOBAL__I__ZN4Sexy9MoreGames21BaseWebViewController25VRemoveOrientationSupportENS_14UI_ORIENTATIONE  (Address: 0x353ec)
+伪c代码:
+void __fastcall `global constructor keyed to'Sexy::MoreGames::BaseWebViewController::VRemoveOrientationSupport(
+        int a1,
+        int a2)
+{
+  int v2; // r1
+  int v3; // r1
+  int v4; // r1
+  int v5; // r1
+  int v6; // r1
+  int v7; // r1
+  int v8; // r1
+  _BYTE v9[8]; // [sp+0h] [bp-D0h] BYREF
+  _BYTE v10[8]; // [sp+8h] [bp-C8h] BYREF
+  _BYTE v11[8]; // [sp+10h] [bp-C0h] BYREF
+  _BYTE v12[8]; // [sp+18h] [bp-B8h] BYREF
+  _BYTE v13[8]; // [sp+20h] [bp-B0h] BYREF
+  _BYTE v14[8]; // [sp+28h] [bp-A8h] BYREF
+  _BYTE v15[8]; // [sp+30h] [bp-A0h] BYREF
+  _BYTE v16[8]; // [sp+38h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v9, a2);
+  std::string::string(&_MergedGlobals_24, "http://moreinfo.popcap.com/", v9);
+  std::allocator<char>::~allocator(v9);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_0_13, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v10, v2);
+  std::string::string(&unk_5DA1B4, "portrait", v10);
+  std::allocator<char>::~allocator(v10);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_1_12, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v11, v3);
+  std::string::string(&unk_5DA1B8, "portrait_upside_down", v11);
+  std::allocator<char>::~allocator(v11);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_2_11, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v12, v4);
+  std::string::string(&unk_5DA1BC, "landscape_left", v12);
+  std::allocator<char>::~allocator(v12);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_3_11, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v13, v5);
+  std::string::string(&unk_5DA1C0, "landscape_right", v13);
+  std::allocator<char>::~allocator(v13);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_4_11, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v14, v6);
+  std::string::string(&unk_5DA1C4, "face_up", v14);
+  std::allocator<char>::~allocator(v14);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_5_11, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v15, v7);
+  std::string::string(&unk_5DA1C8, "face_down", v15);
+  std::allocator<char>::~allocator(v15);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_6_11, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v16, v8);
+  std::string::string(&unk_5DA1CC, "unknown", v16);
+  std::allocator<char>::~allocator(v16);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_7_11, 0, (void *)&_mh_execute_header);
+}
+

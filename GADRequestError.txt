@@ -1,0 +1,219 @@
+5070. +[GADRequestError localizedStringForErrorCode:]  (Address: 0x243104)
+伪c代码:
+id __cdecl +[GADRequestError localizedStringForErrorCode:](id a1, SEL a2, int a3)
+{
+  int v3; // r0
+  __CFString *v4; // r2
+  id result; // r0
+  NSString *v6; // r2
+  int v7; // [sp+10h] [bp-10h] BYREF
+  int v8; // [sp+14h] [bp-Ch] BYREF
+  int v9; // [sp+18h] [bp-8h] BYREF
+
+  v3 = a3 - 1;
+  v4 = CFSTR("A network error occurred.");
+  switch ( v3 )
+  {
+    case 0:
+      result = objc_msgSend(CFSTR("Request Error: "), "stringByAppendingString:", CFSTR("No ad to show."));
+      break;
+    case 1:
+      goto LABEL_12;
+    case 2:
+      result = objc_msgSend(
+                 CFSTR("Request Error: "),
+                 "stringByAppendingString:",
+                 CFSTR("Server error processing the request."));
+      break;
+    case 3:
+      +[GADIdentifierUtilities getOSMajor:minor:bugFix:](
+        &OBJC_CLASS___GADIdentifierUtilities,
+        "getOSMajor:minor:bugFix:",
+        &v9,
+        &v8,
+        &v7);
+      v6 = MEMORY[0x621344](
+             &OBJC_CLASS___NSString,
+             "stringWithFormat:",
+             CFSTR("This device's OS is %i.%i.%i.  It is below the minimum of %i.%i."),
+             v9,
+             v8,
+             v7,
+             3,
+             0);
+      result = objc_msgSend(CFSTR("Request Error: "), "stringByAppendingString:", v6);
+      break;
+    case 4:
+      result = objc_msgSend(
+                 CFSTR("Request Error: "),
+                 "stringByAppendingString:",
+                 CFSTR("The Google Ad request was unable to be fulfilled before a timeout occurred."));
+      break;
+    case 5:
+      result = objc_msgSend(
+                 CFSTR("Request Error: "),
+                 "stringByAppendingString:",
+                 CFSTR("Will not send request because interstitial object has been used."));
+      break;
+    case 6:
+      result = objc_msgSend(
+                 CFSTR("Request Error: "),
+                 "stringByAppendingString:",
+                 CFSTR("The AdMob Mediation reponse was invalid."));
+      break;
+    case 7:
+      result = objc_msgSend(
+                 CFSTR("Request Error: "),
+                 "stringByAppendingString:",
+                 CFSTR("Cannot find an ad network adapter for mediation."));
+      break;
+    case 8:
+      result = objc_msgSend(
+                 CFSTR("Request Error: "),
+                 "stringByAppendingString:",
+                 CFSTR("No ad to show from all configured ad networks."));
+      break;
+    case 9:
+      result = objc_msgSend(
+                 CFSTR("Request Error: "),
+                 "stringByAppendingString:",
+                 CFSTR("Incompatible ad type requested."));
+      break;
+    default:
+      v4 = CFSTR("Invalid ad request parameter(s).  Check the Xcode console for details.");
+LABEL_12:
+      result = objc_msgSend(CFSTR("Request Error: "), "stringByAppendingString:", v4);
+      break;
+  }
+  return result;
+}
+
+------------------------------
+
+5071. -[GADRequestError initWithCode:request:httpStatusCode:customMessage:]  (Address: 0x243220)
+伪c代码:
+GADRequestError *__cdecl -[GADRequestError initWithCode:request:httpStatusCode:customMessage:](
+        GADRequestError *self,
+        SEL a2,
+        int a3,
+        id a4,
+        int a5,
+        id a6)
+{
+  id v9; // r4
+  id v10; // r6
+  id v11; // r0
+  NSString *v12; // r0
+  NSString *v13; // r0
+  objc_super v15; // [sp+4h] [bp-20h] BYREF
+
+  v9 = a6;
+  v10 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  if ( !a6 )
+    v9 = +[GADRequestError localizedStringForErrorCode:](
+           &OBJC_CLASS___GADRequestError,
+           "localizedStringForErrorCode:",
+           a3);
+  objc_msgSend(v10, "setObject:forKey:", v9, NSLocalizedDescriptionKey);
+  objc_msgSend(v10, "setObject:forKey:", v9, NSLocalizedFailureReasonErrorKey);
+  if ( a4 && !a3 )
+  {
+    v11 = objc_msgSend(a4, "parameters");
+    objc_msgSend(v10, "addEntriesFromDictionary:", v11);
+  }
+  if ( a5 >= 1 )
+  {
+    v12 = MEMORY[0x621AAC](&OBJC_CLASS___NSHTTPURLResponse, "localizedStringForStatusCode:", a5);
+    v13 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("HTTP status %i:  %@"), a5, v12);
+    objc_msgSend(v10, "setObject:forKey:", v13, kGADErrorHttpStatus[0]);
+  }
+  v15.receiver = self;
+  v15.super_class = (Class)&OBJC_CLASS___GADRequestError;
+  return MEMORY[0x621AB0](&v15, "initWithDomain:code:userInfo:", kGADErrorDomain[0], a3, v10);
+}
+
+------------------------------
+
+5072. +[GADRequestError errorWithCode:request:]  (Address: 0x243388)
+伪c代码:
+id __cdecl +[GADRequestError errorWithCode:request:](id a1, SEL a2, int a3, id a4)
+{
+  return +[GADRequestError errorWithCode:request:httpStatusCode:](
+           &OBJC_CLASS___GADRequestError,
+           "errorWithCode:request:httpStatusCode:",
+           a3,
+           a4,
+           0);
+}
+
+------------------------------
+
+5073. +[GADRequestError errorWithCode:request:httpStatusCode:]  (Address: 0x2433b8)
+伪c代码:
+id __cdecl +[GADRequestError errorWithCode:request:httpStatusCode:](id a1, SEL a2, int a3, id a4, int a5)
+{
+  return +[GADRequestError errorWithCode:request:httpStatusCode:customMessage:](
+           &OBJC_CLASS___GADRequestError,
+           "errorWithCode:request:httpStatusCode:customMessage:",
+           a3,
+           a4,
+           a5,
+           0);
+}
+
+------------------------------
+
+5074. +[GADRequestError errorWithCode:customMessage:]  (Address: 0x2433e8)
+伪c代码:
+id __cdecl +[GADRequestError errorWithCode:customMessage:](id a1, SEL a2, int a3, id a4)
+{
+  return +[GADRequestError errorWithCode:request:httpStatusCode:customMessage:](
+           &OBJC_CLASS___GADRequestError,
+           "errorWithCode:request:httpStatusCode:customMessage:",
+           a3,
+           0,
+           0,
+           a4);
+}
+
+------------------------------
+
+5075. +[GADRequestError errorWithCode:]  (Address: 0x243418)
+伪c代码:
+id __cdecl +[GADRequestError errorWithCode:](id a1, SEL a2, int a3)
+{
+  return +[GADRequestError errorWithCode:customMessage:](
+           &OBJC_CLASS___GADRequestError,
+           "errorWithCode:customMessage:",
+           a3,
+           0);
+}
+
+------------------------------
+
+5076. +[GADRequestError errorWithCode:request:httpStatusCode:customMessage:]  (Address: 0x24343c)
+伪c代码:
+id __cdecl +[GADRequestError errorWithCode:request:httpStatusCode:customMessage:](
+        id a1,
+        SEL a2,
+        int a3,
+        id a4,
+        int a5,
+        id a6)
+{
+  GADRequestError *v8; // r0
+  GADRequestError *v9; // r0
+
+  v8 = MEMORY[0x621AB4](&OBJC_CLASS___GADRequestError, "alloc");
+  v9 = -[GADRequestError initWithCode:request:httpStatusCode:customMessage:](
+         v8,
+         "initWithCode:request:httpStatusCode:customMessage:",
+         a3,
+         a4,
+         a5,
+         a6);
+  return MEMORY[0x621AB8](v9, "autorelease");
+}
+
+------------------------------
+

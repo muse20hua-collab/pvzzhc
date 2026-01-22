@@ -1,0 +1,49 @@
+
+7140. __ZN8BaseTaskD1Ev  (Address: 0x2cf4b8)
+伪c代码:
+void __fastcall BaseTask::~BaseTask(BaseTask *this)
+{
+  *(_DWORD *)this = off_532C18;
+}
+
+
+7141. __ZN8BaseTaskD0Ev  (Address: 0x2cf4d0)
+伪c代码:
+void __fastcall BaseTask::~BaseTask(BaseTask *this)
+{
+  *(_DWORD *)this = off_532C18;
+  operator delete(this);
+}
+
+
+7142. __ZN8BaseTask11IsExecutingEv  (Address: 0x2cf4f4)
+伪c代码:
+int __fastcall BaseTask::IsExecuting(BaseTask *this)
+{
+  return *((unsigned __int8 *)this + 20);
+}
+
+
+7143. __ZN8BaseTask7GetTypeEv  (Address: 0x2cf4fc)
+伪c代码:
+int __fastcall BaseTask::GetType(BaseTask *this)
+{
+  return *((_DWORD *)this + 4);
+}
+
+
+7144. __ZN8BaseTask6IsDoneEv  (Address: 0x2cf504)
+伪c代码:
+bool __fastcall BaseTask::IsDone(BaseTask *this)
+{
+  return *((_DWORD *)this + 6) != 0;
+}
+
+
+7145. __ZN8BaseTask8HasErrorEv  (Address: 0x2cf518)
+伪c代码:
+int __fastcall BaseTask::HasError(BaseTask *this)
+{
+  return *((_DWORD *)this + 6) >> 31;
+}
+

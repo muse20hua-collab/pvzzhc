@@ -1,0 +1,366 @@
+4874. -[FlurryHTTPResponse initWithResponse:body:error:]  (Address: 0x23da34)
+伪c代码:
+FlurryHTTPResponse *__cdecl -[FlurryHTTPResponse initWithResponse:body:error:](
+        FlurryHTTPResponse *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5)
+{
+  NSMutableDictionary *v7; // r8
+  id v8; // r0
+  id v9; // r0
+  id v10; // r4
+  int v11; // r8
+  unsigned int i; // r11
+  void *v13; // r5
+  NSMutableDictionary *headers; // r6
+  id v15; // r0
+  id v16; // r10
+  id v17; // r0
+  id v19; // [sp+20h] [bp-90h]
+  FlurryHTTPResponse *v20; // [sp+24h] [bp-8Ch]
+  id obj; // [sp+28h] [bp-88h]
+  _BYTE v22[64]; // [sp+2Ch] [bp-84h] BYREF
+  __int64 v23; // [sp+6Ch] [bp-44h] BYREF
+  __int64 v24; // [sp+74h] [bp-3Ch]
+  __int64 v25; // [sp+7Ch] [bp-34h]
+  __int64 v26; // [sp+84h] [bp-2Ch]
+  objc_super v27; // [sp+8Ch] [bp-24h] BYREF
+
+  v27.receiver = self;
+  v27.super_class = (Class)&OBJC_CLASS___FlurryHTTPResponse;
+  v20 = MEMORY[0x621984](&v27, "init");
+  if ( v20 )
+  {
+    if ( a3 )
+    {
+      v19 = a3;
+      v20->_body = (NSMutableData *)objc_msgSend(a4, "retain");
+      v20->_statusCode = (int)objc_msgSend(a3, "statusCode");
+      v7 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+      v8 = objc_msgSend(a3, "allHeaderFields");
+      v9 = objc_msgSend(v8, "count");
+      v20->_headers = MEMORY[0x621470](v7, "initWithCapacity:", v9);
+      v25 = 0;
+      v26 = 0;
+      v23 = 0;
+      v24 = 0;
+      obj = objc_msgSend(a3, "allHeaderFields");
+      v10 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v23, v22, 16);
+      if ( v10 )
+      {
+        v11 = *(_DWORD *)v24;
+        do
+        {
+          for ( i = 0; i < (unsigned int)v10; ++i )
+          {
+            if ( *(_DWORD *)v24 != v11 )
+              objc_enumerationMutation(obj);
+            v13 = *(void **)(HIDWORD(v23) + 4 * i);
+            headers = v20->_headers;
+            v15 = objc_msgSend(v19, "allHeaderFields");
+            v16 = objc_msgSend(v15, "objectForKey:", v13);
+            v17 = objc_msgSend(v13, "lowercaseString");
+            MEMORY[0x6213CC](headers, "setObject:forKey:", v16, v17);
+          }
+          v10 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v23, v22, 16);
+        }
+        while ( v10 );
+      }
+    }
+    v20->_error = (NSError *)objc_msgSend(a5, "retain");
+  }
+  return v20;
+}
+
+------------------------------
+
+4875. -[FlurryHTTPResponse initWithBody:statusCode:headers:error:]  (Address: 0x23dc3c)
+伪c代码:
+FlurryHTTPResponse *__cdecl -[FlurryHTTPResponse initWithBody:statusCode:headers:error:](
+        FlurryHTTPResponse *self,
+        SEL a2,
+        id a3,
+        int a4,
+        id a5,
+        id a6)
+{
+  FlurryHTTPResponse *v8; // r2
+  id v9; // r6
+  id v10; // r0
+  FlurryHTTPResponse *v11; // r5
+  NSMutableDictionary *v12; // r4
+  id v13; // r0
+  id v14; // r4
+  unsigned int i; // r10
+  void *v16; // r5
+  NSMutableDictionary *headers; // r11
+  void *v18; // r8
+  id v19; // r6
+  id v20; // r0
+  id v21; // r2
+  NSError *v22; // r0
+  int v24; // [sp+10h] [bp-9Ch]
+  FlurryHTTPResponse *v25; // [sp+24h] [bp-88h]
+  _BYTE v26[64]; // [sp+28h] [bp-84h] BYREF
+  __int64 v27; // [sp+68h] [bp-44h] BYREF
+  __int64 v28; // [sp+70h] [bp-3Ch]
+  __int64 v29; // [sp+78h] [bp-34h]
+  __int64 v30; // [sp+80h] [bp-2Ch]
+  objc_super v31; // [sp+88h] [bp-24h] BYREF
+
+  v31.receiver = self;
+  v31.super_class = (Class)&OBJC_CLASS___FlurryHTTPResponse;
+  v8 = MEMORY[0x621984](&v31, "init");
+  if ( v8 )
+  {
+    v9 = a5;
+    v10 = a3;
+    v11 = v8;
+    v25 = v8;
+    v8->_body = (NSMutableData *)objc_msgSend(v10, "retain");
+    v11->_statusCode = a4;
+    v12 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v13 = objc_msgSend(a5, "count");
+    v11->_headers = MEMORY[0x621470](v12, "initWithCapacity:", v13);
+    v29 = 0;
+    v30 = 0;
+    v27 = 0;
+    v28 = 0;
+    v14 = objc_msgSend(a5, "countByEnumeratingWithState:objects:count:", &v27, v26, 16);
+    if ( v14 )
+    {
+      v24 = *(_DWORD *)v28;
+      do
+      {
+        for ( i = 0; i < (unsigned int)v14; ++i )
+        {
+          if ( *(_DWORD *)v28 != v24 )
+            objc_enumerationMutation(v9);
+          v16 = *(void **)(HIDWORD(v27) + 4 * i);
+          headers = v25->_headers;
+          v18 = v9;
+          v19 = objc_msgSend(v9, "objectForKey:", v16);
+          v20 = objc_msgSend(v16, "lowercaseString");
+          v21 = v19;
+          v9 = v18;
+          MEMORY[0x6213CC](headers, "setObject:forKey:", v21, v20);
+        }
+        v14 = objc_msgSend(v18, "countByEnumeratingWithState:objects:count:", &v27, v26, 16);
+      }
+      while ( v14 );
+    }
+    v22 = (NSError *)objc_msgSend(a6, "retain");
+    v8 = v25;
+    v25->_error = v22;
+  }
+  return v8;
+}
+
+------------------------------
+
+4876. -[FlurryHTTPResponse dealloc]  (Address: 0x23de08)
+伪c代码:
+void __cdecl -[FlurryHTTPResponse dealloc](FlurryHTTPResponse *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621764](self->_body, "release");
+  MEMORY[0x6215AC](self->_error, "release");
+  MEMORY[0x621358](self->_headers, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___FlurryHTTPResponse;
+  -[FlurryHTTPResponse dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+4877. -[FlurryHTTPResponse isSuccess]  (Address: 0x23de80)
+伪c代码:
+char __cdecl -[FlurryHTTPResponse isSuccess](FlurryHTTPResponse *self, SEL a2)
+{
+  int statusCode; // r1
+  char result; // r0
+
+  statusCode = self->_statusCode;
+  result = 0;
+  if ( statusCode >= 200 )
+    return statusCode < 400;
+  return result;
+}
+
+------------------------------
+
+4878. -[FlurryHTTPResponse isError]  (Address: 0x23dea0)
+伪c代码:
+char __cdecl -[FlurryHTTPResponse isError](FlurryHTTPResponse *self, SEL a2)
+{
+  return -[FlurryHTTPResponse isSuccess](self, "isSuccess") == 0;
+}
+
+------------------------------
+
+4879. -[FlurryHTTPResponse description]  (Address: 0x23dec4)
+伪c代码:
+id __cdecl -[FlurryHTTPResponse description](FlurryHTTPResponse *self, SEL a2)
+{
+  NSString *v3; // r0
+  NSString *v4; // r5
+  int statusCode; // r8
+  NSString *v6; // r0
+  NSString *v7; // r4
+
+  v3 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v4 = MEMORY[0x621798](v3, "initWithData:encoding:", self->_body, 4);
+  statusCode = self->_statusCode;
+  v6 = MEMORY[0x621988](self->_error, "localizedDescription");
+  v7 = MEMORY[0x621344](
+         &OBJC_CLASS___NSString,
+         "stringWithFormat:",
+         CFSTR("status:%d error:%@ body:%@"),
+         statusCode,
+         v6,
+         v4);
+  MEMORY[0x621264](v4, "release");
+  return v7;
+}
+
+------------------------------
+
+4880. -[FlurryHTTPResponse saveToDisk]  (Address: 0x23df80)
+伪c代码:
+void __cdecl -[FlurryHTTPResponse saveToDisk](FlurryHTTPResponse *self, SEL a2)
+{
+  NSDate *v3; // r0
+  double v4; // r0
+  id v5; // r8
+  NSMutableDictionary *v6; // r0
+  NSMutableDictionary *v7; // r6
+  NSNumber *v8; // r0
+
+  v3 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+  LODWORD(v4) = MEMORY[0x62198C](v3, "timeIntervalSince1970");
+  v5 = +[FlurryHTTPResponse filePath:](&OBJC_CLASS___FlurryHTTPResponse, "filePath:", (int)v4);
+  v6 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+  v7 = MEMORY[0x621848](v6, "init");
+  v8 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", self->_statusCode);
+  MEMORY[0x621990](v7, "setValue:forKey:", v8, CFSTR("statusCode"));
+  MEMORY[0x621990](v7, "setValue:forKey:", self->_body, CFSTR("body"));
+  MEMORY[0x621990](v7, "setValue:forKey:", self->_headers, CFSTR("headers"));
+  MEMORY[0x621994](v7, "writeToFile:atomically:", v5, 1);
+  MEMORY[0x621358](v7, "release");
+}
+
+------------------------------
+
+4881. +[FlurryHTTPResponse readFromURL:]  (Address: 0x23e0c8)
+伪c代码:
+id __cdecl +[FlurryHTTPResponse readFromURL:](id a1, SEL a2, id a3)
+{
+  NSDictionary *v4; // r5
+  NSURL *v5; // r0
+  NSDictionary *v6; // r6
+  id v7; // r8
+  id v8; // r5
+  id v9; // r6
+  FlurryHTTPResponse *v10; // r4
+  id v11; // r0
+
+  v4 = MEMORY[0x62146C](&OBJC_CLASS___NSDictionary, "alloc");
+  v5 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", a3);
+  v6 = MEMORY[0x621998](v4, "initWithContentsOfURL:", v5);
+  v7 = MEMORY[0x621280](v6, "objectForKey:", CFSTR("body"));
+  v8 = MEMORY[0x621280](v6, "objectForKey:", CFSTR("statusCode"));
+  v9 = MEMORY[0x621280](v6, "objectForKey:", CFSTR("headers"));
+  v10 = MEMORY[0x62193C](&OBJC_CLASS___FlurryHTTPResponse, "alloc");
+  v11 = objc_msgSend(v8, "intValue");
+  return -[FlurryHTTPResponse initWithBody:statusCode:headers:error:](
+           v10,
+           "initWithBody:statusCode:headers:error:",
+           v7,
+           v11,
+           v9,
+           0);
+}
+
+------------------------------
+
+4882. +[FlurryHTTPResponse filePath:]  (Address: 0x23e1bc)
+伪c代码:
+id __cdecl +[FlurryHTTPResponse filePath:](id a1, SEL a2, int a3)
+{
+  NSArray *v4; // r0
+  id v5; // r5
+  NSString *v6; // r0
+  NSArray *v7; // r0
+  id v8; // r0
+  NSString *v9; // r5
+  NSFileManager *v10; // r0
+  NSFileManager *v11; // r0
+  NSString *v12; // r4
+  NSURL *v13; // r0
+
+  if ( +[FlurryUtil getSystemVersionAsAnInteger](&OBJC_CLASS___FlurryUtil, "getSystemVersionAsAnInteger") > 50000 )
+  {
+    v7 = NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, 1u, 1);
+    v8 = MEMORY[0x621294](v7, "objectAtIndex:", 0);
+    v9 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@/FlurryFiles"), v8);
+    v10 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+    if ( !MEMORY[0x621310](v10, "fileExistsAtPath:", v9) )
+    {
+      v11 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+      MEMORY[0x6213E8](v11, "createDirectoryAtPath:withIntermediateDirectories:attributes:error:", v9, 1, 0, 0);
+    }
+    v6 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@/flurryResponse%d"), v9, a3);
+  }
+  else
+  {
+    v4 = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, 1u, 1);
+    v5 = MEMORY[0x621294](v4, "objectAtIndex:", 0);
+    v6 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@/flurryResponse%d"), v5, a3);
+  }
+  v12 = v6;
+  v13 = MEMORY[0x6212E4](&OBJC_CLASS___NSURL, "fileURLWithPath:", v6);
+  +[FlurryUtil addSkipBackupAttributeToItemAtURL:](&OBJC_CLASS___FlurryUtil, "addSkipBackupAttributeToItemAtURL:", v13);
+  return v12;
+}
+
+------------------------------
+
+4883. -[FlurryHTTPResponse body]  (Address: 0x23e320)
+伪c代码:
+NSMutableData *__cdecl -[FlurryHTTPResponse body](FlurryHTTPResponse *self, SEL a2)
+{
+  return self->_body;
+}
+
+------------------------------
+
+4884. -[FlurryHTTPResponse statusCode]  (Address: 0x23e330)
+伪c代码:
+int __cdecl -[FlurryHTTPResponse statusCode](FlurryHTTPResponse *self, SEL a2)
+{
+  return self->_statusCode;
+}
+
+------------------------------
+
+4885. -[FlurryHTTPResponse error]  (Address: 0x23e340)
+伪c代码:
+NSError *__cdecl -[FlurryHTTPResponse error](FlurryHTTPResponse *self, SEL a2)
+{
+  return self->_error;
+}
+
+------------------------------
+
+4886. -[FlurryHTTPResponse headers]  (Address: 0x23e350)
+伪c代码:
+NSMutableDictionary *__cdecl -[FlurryHTTPResponse headers](FlurryHTTPResponse *self, SEL a2)
+{
+  return self->_headers;
+}
+
+------------------------------
+

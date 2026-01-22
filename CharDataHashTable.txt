@@ -1,0 +1,164 @@
+
+7818. __ZN4Sexy17CharDataHashTable11GetCharDataEwb  (Address: 0x312c24)
+伪c代码:
+int __fastcall Sexy::CharDataHashTable::GetCharData(int a1, int a2, int a3)
+{
+  int v5; // r6
+  unsigned int v6; // r6
+  int v7; // r6
+  int v8; // r1
+  int v9; // lr
+  int result; // r0
+  int v11; // r10
+  int v12; // r5
+  unsigned __int16 *v13; // r5
+  _DWORD *v14; // r1
+  int v15; // r12
+  int v16; // r1
+  int v17; // r6
+  int v18; // r10
+  _DWORD *v19; // r10
+  int v20; // t1
+  int v21; // r6
+  int v22; // r5
+  unsigned __int16 *v23; // r6
+  _DWORD *v24; // r1
+  int *v25; // r12
+  int v26; // t1
+  int v27; // r10
+  unsigned __int16 *v28; // r12
+  _DWORD v29[10]; // [sp+0h] [bp-70h] BYREF
+  __int16 v30; // [sp+28h] [bp-48h]
+  __int16 v31; // [sp+2Ah] [bp-46h]
+  int v32; // [sp+2Ch] [bp-44h]
+  _DWORD __b[16]; // [sp+30h] [bp-40h] BYREF
+
+  LOWORD(v5) = a2;
+  if ( !*(_BYTE *)a1 )
+  {
+    v6 = 1540483477 * ((1540483477 * (a2 ^ 0xBEEFCAFE)) ^ ((1540483477 * (a2 ^ 0xBEEFCAFE)) >> 13));
+    v5 = v6 ^ (v6 >> 15);
+  }
+  v7 = v5 & 0x3FF;
+  v8 = *(_DWORD *)(a1 + 16);
+  if ( *(unsigned __int16 *)(v8 + 8 * v7) == a2 )
+  {
+    v9 = *(unsigned __int16 *)(v8 + 8 * v7 + 2);
+    if ( v9 != 0xFFFF )
+      return *(_DWORD *)(a1 + 4) + 40 * v9;
+  }
+  if ( *(_WORD *)(v8 + 8 * v7) )
+  {
+    do
+    {
+      v27 = v7;
+      v28 = (unsigned __int16 *)(v8 + 8 * v7);
+      if ( *v28 == a2 )
+        return *(_DWORD *)(a1 + 4) + 40 * v28[1];
+      v26 = *((_DWORD *)v28 + 1);
+      v25 = (int *)(v28 + 2);
+      v7 = v26;
+    }
+    while ( v26 != -1 );
+    result = 0;
+    if ( a3 )
+    {
+      *v25 = (*(_DWORD *)(a1 + 20) - v8) >> 3;
+      v15 = 0;
+      v30 = 0;
+      v31 = -1;
+      v32 = -1;
+      v16 = *(_DWORD *)(a1 + 20);
+      if ( v16 == *(_DWORD *)(a1 + 24) )
+      {
+        std::vector<Sexy::CharDataHashEntry>::_M_insert_aux(a1 + 16);
+      }
+      else
+      {
+        if ( v16 )
+        {
+          *(_WORD *)v16 = 0;
+          *(_WORD *)(v16 + 2) = -1;
+          *(_DWORD *)(v16 + 4) = -1;
+          v15 = *(_DWORD *)(a1 + 20);
+        }
+        *(_DWORD *)(a1 + 20) = v15 + 8;
+      }
+      v17 = *(_DWORD *)(a1 + 16);
+      v18 = v17 + 8 * v27;
+      v20 = *(_DWORD *)(v18 + 4);
+      v19 = (_DWORD *)(v18 + 4);
+      *(_WORD *)(v17 + 8 * v20) = a2;
+      v21 = v17 + 8 * v20;
+      v22 = 0;
+      *(_WORD *)(v21 + 2) = (__int16)(*(_WORD *)(a1 + 8) - *(_WORD *)(a1 + 4)) / 40;
+      memset(__b, 0, 0x24u);
+      v23 = (unsigned __int16 *)(v21 + 2);
+      v24 = *(_DWORD **)(a1 + 8);
+      if ( v24 == *(_DWORD **)(a1 + 12) )
+      {
+        std::vector<Sexy::CharData>::_M_insert_aux(a1 + 4);
+      }
+      else
+      {
+        if ( v24 )
+        {
+          *v24 = __b[0];
+          v24[1] = __b[1];
+          v24[2] = __b[2];
+          v24[3] = __b[3];
+          v24[4] = __b[4];
+          v24[5] = __b[5];
+          v24[6] = __b[6];
+          v24[7] = __b[7];
+          v24[8] = __b[8];
+          v24[9] = __b[9];
+          v22 = *(_DWORD *)(a1 + 8);
+        }
+        *(_DWORD *)(a1 + 8) = v22 + 40;
+      }
+      result = *(_DWORD *)(a1 + 4) + 40 * *v23;
+      *(_DWORD *)(result + 36) = *v19;
+    }
+  }
+  else
+  {
+    result = 0;
+    if ( a3 )
+    {
+      *(_WORD *)(v8 + 8 * v7) = a2;
+      v11 = 0;
+      v12 = v8 + 8 * v7;
+      *(_WORD *)(v12 + 2) = (__int16)(*(_WORD *)(a1 + 8) - *(_WORD *)(a1 + 4)) / 40;
+      v13 = (unsigned __int16 *)(v12 + 2);
+      memset(v29, 0, 0x24u);
+      v14 = *(_DWORD **)(a1 + 8);
+      if ( v14 == *(_DWORD **)(a1 + 12) )
+      {
+        std::vector<Sexy::CharData>::_M_insert_aux(a1 + 4);
+      }
+      else
+      {
+        if ( v14 )
+        {
+          *v14 = v29[0];
+          v14[1] = v29[1];
+          v14[2] = v29[2];
+          v14[3] = v29[3];
+          v14[4] = v29[4];
+          v14[5] = v29[5];
+          v14[6] = v29[6];
+          v14[7] = v29[7];
+          v14[8] = v29[8];
+          v14[9] = v29[9];
+          v11 = *(_DWORD *)(a1 + 8);
+        }
+        *(_DWORD *)(a1 + 8) = v11 + 40;
+      }
+      result = *(_DWORD *)(a1 + 4) + 40 * *v13;
+      *(_DWORD *)(result + 36) = v7;
+    }
+  }
+  return result;
+}
+

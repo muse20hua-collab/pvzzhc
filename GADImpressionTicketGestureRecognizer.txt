@@ -1,0 +1,395 @@
+6062. -[GADImpressionTicketGestureRecognizer vars]  (Address: 0x261cf4)
+伪c代码:
+id __cdecl -[GADImpressionTicketGestureRecognizer vars](GADImpressionTicketGestureRecognizer *self, SEL a2)
+{
+  return +[GADPrivateUtilities privateObjectForKey:](&OBJC_CLASS___GADPrivateUtilities, "privateObjectForKey:", self);
+}
+
+------------------------------
+
+6063. -[GADImpressionTicketGestureRecognizer setGestureState:]  (Address: 0x261d18)
+伪c代码:
+void __cdecl -[GADImpressionTicketGestureRecognizer setGestureState:](
+        GADImpressionTicketGestureRecognizer *self,
+        SEL a2,
+        int a3)
+{
+  id v4; // r0
+
+  v4 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+  objc_msgSend(v4, "setGestureState:", a3);
+}
+
+------------------------------
+
+6064. -[GADImpressionTicketGestureRecognizer gestureState]  (Address: 0x261d44)
+伪c代码:
+int __cdecl -[GADImpressionTicketGestureRecognizer gestureState](GADImpressionTicketGestureRecognizer *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+  return (int)objc_msgSend(v2, "gestureState");
+}
+
+------------------------------
+
+6065. -[GADImpressionTicketGestureRecognizer setDistanceMoved:]  (Address: 0x261d6c)
+伪c代码:
+void __cdecl -[GADImpressionTicketGestureRecognizer setDistanceMoved:](
+        GADImpressionTicketGestureRecognizer *self,
+        SEL a2,
+        unsigned int a3)
+{
+  id v4; // r0
+
+  v4 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+  objc_msgSend(v4, "setDistanceMoved:", a3);
+}
+
+------------------------------
+
+6066. -[GADImpressionTicketGestureRecognizer distanceMoved]  (Address: 0x261d98)
+伪c代码:
+unsigned int __cdecl -[GADImpressionTicketGestureRecognizer distanceMoved](
+        GADImpressionTicketGestureRecognizer *self,
+        SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+  return (unsigned int)objc_msgSend(v2, "distanceMoved");
+}
+
+------------------------------
+
+6067. -[GADImpressionTicketGestureRecognizer init]  (Address: 0x261dc0)
+伪c代码:
+GADImpressionTicketGestureRecognizer *__cdecl -[GADImpressionTicketGestureRecognizer init](
+        GADImpressionTicketGestureRecognizer *self,
+        SEL a2)
+{
+  GADImpressionTicketGestureRecognizer *v2; // r4
+  GADImpressionTicketGestureRecognizerPrivate *v3; // r0
+  GADImpressionTicketGestureRecognizerPrivate *v4; // r5
+  objc_super v6; // [sp+0h] [bp-10h] BYREF
+
+  v6.receiver = self;
+  v6.super_class = (Class)&OBJC_CLASS___GADImpressionTicketGestureRecognizer;
+  v2 = -[GADImpressionTicketGestureRecognizer init](&v6, "init");
+  if ( v2 )
+  {
+    v3 = MEMORY[0x6221D8](&OBJC_CLASS___GADImpressionTicketGestureRecognizerPrivate, "alloc");
+    v4 = -[GADImpressionTicketGestureRecognizerPrivate init](v3, "init");
+    +[GADPrivateUtilities setPrivateObject:forKey:](
+      &OBJC_CLASS___GADPrivateUtilities,
+      "setPrivateObject:forKey:",
+      v4,
+      v2);
+    MEMORY[0x6221DC](v4, "release");
+  }
+  return v2;
+}
+
+------------------------------
+
+6068. -[GADImpressionTicketGestureRecognizer dealloc]  (Address: 0x261e4c)
+伪c代码:
+void __cdecl -[GADImpressionTicketGestureRecognizer dealloc](GADImpressionTicketGestureRecognizer *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  +[GADPrivateUtilities removePrivateObjectForKey:](
+    &OBJC_CLASS___GADPrivateUtilities,
+    "removePrivateObjectForKey:",
+    self);
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADImpressionTicketGestureRecognizer;
+  -[GADImpressionTicketGestureRecognizer dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+6069. -[GADImpressionTicketGestureRecognizer reset]  (Address: 0x261e98)
+伪c代码:
+void __cdecl -[GADImpressionTicketGestureRecognizer reset](GADImpressionTicketGestureRecognizer *self, SEL a2)
+{
+  id v3; // r0
+  id v4; // r0
+  objc_super v5; // [sp+0h] [bp-10h] BYREF
+
+  v3 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+  objc_msgSend(v3, "setGestureState:", 0);
+  v4 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+  objc_msgSend(v4, "setDistanceMoved:", 0);
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADImpressionTicketGestureRecognizer;
+  -[GADImpressionTicketGestureRecognizer reset](&v5, "reset");
+}
+
+------------------------------
+
+6070. -[GADImpressionTicketGestureRecognizer touchesBegan:withEvent:]  (Address: 0x261f08)
+伪c代码:
+void __cdecl -[GADImpressionTicketGestureRecognizer touchesBegan:withEvent:](
+        GADImpressionTicketGestureRecognizer *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  objc_super v6; // [sp+0h] [bp-10h] BYREF
+
+  v6.receiver = self;
+  v6.super_class = (Class)&OBJC_CLASS___GADImpressionTicketGestureRecognizer;
+  -[GADImpressionTicketGestureRecognizer touchesBegan:withEvent:](&v6, "touchesBegan:withEvent:", a3, a4);
+  if ( objc_msgSend(a3, "count") != (id)1 )
+    MEMORY[0x6221E0](self, "setState:", 5);
+}
+
+------------------------------
+
+6071. -[GADImpressionTicketGestureRecognizer touchesMoved:withEvent:]  (Address: 0x261f64)
+伪c代码:
+void __cdecl -[GADImpressionTicketGestureRecognizer touchesMoved:withEvent:](
+        GADImpressionTicketGestureRecognizer *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  float32x2_t v4; // d0
+  float32x2_t v5; // d1
+  const char *v8; // r6
+  id v9; // r3
+  const char *v10; // r6
+  id v11; // r3
+  float32x2_t v12; // d0
+  float v13; // s16
+  float v14; // s17
+  id v15; // r0
+  id v16; // r6
+  id v17; // r0
+  id v18; // r0
+  id v19; // r0
+  id v20; // r0
+  id v21; // r0
+  id v22; // r6
+  id v23; // r0
+  id v24; // r0
+  id v25; // r0
+  id v26; // r0
+  id v27; // r6
+  id v28; // r0
+  id v29; // r0
+  id v30; // r0
+  id v31; // r0
+  id v32; // r4
+  float v33; // s16
+  id v34; // s0
+  float v35; // [sp+0h] [bp-34h] BYREF
+  float32_t v36; // [sp+4h] [bp-30h]
+  float v37; // [sp+8h] [bp-2Ch] BYREF
+  __int32 v38; // [sp+Ch] [bp-28h]
+  objc_super v39; // [sp+10h] [bp-24h] BYREF
+
+  v39.receiver = self;
+  v39.super_class = (Class)&OBJC_CLASS___GADImpressionTicketGestureRecognizer;
+  -[GADImpressionTicketGestureRecognizer touchesMoved:withEvent:](&v39, "touchesMoved:withEvent:", a3, a4);
+  if ( MEMORY[0x6221E8](self, "state") != (id)5 )
+  {
+    v8 = (const char *)objc_msgSend(a3, "anyObject");
+    v9 = MEMORY[0x6221E4](self, "view");
+    if ( v8 )
+    {
+      objc_msgSend_stret(&v37, v8, "locationInView:", v9);
+    }
+    else
+    {
+      v38 = 0;
+      v37 = 0.0;
+    }
+    v10 = (const char *)objc_msgSend(a3, "anyObject");
+    v11 = MEMORY[0x6221E4](self, "view");
+    if ( v10 )
+    {
+      objc_msgSend_stret(&v35, v10, "previousLocationInView:", v11);
+      v4.f32[0] = v36;
+    }
+    else
+    {
+      v4.i32[0] = 0;
+      v36 = 0.0;
+      v35 = 0.0;
+    }
+    v5.i32[0] = v38;
+    v12 = vsub_f32(v5, v4);
+    if ( fabs(v12.f32[0]) <= 5.0 )
+    {
+      v13 = v35;
+      v14 = v37;
+      v15 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+      switch ( (unsigned int)objc_msgSend(v15, "gestureState") )
+      {
+        case 0u:
+          v12.f32[1] = v37;
+          if ( v37 < v35 )
+            break;
+          goto LABEL_11;
+        case 1u:
+          if ( v14 >= v13 )
+          {
+LABEL_11:
+            v16 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+            v12.f32[0] = v35;
+            v5.f32[0] = v37;
+            v17 = objc_msgSend(v16, "distanceMoved");
+            objc_msgSend(
+              v16,
+              "setDistanceMoved:",
+              (unsigned int)((double)(unsigned int)v17 + fabs(vsub_f32(v5, v12).f32[0])));
+            v18 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+            objc_msgSend(v18, "setGestureState:", 1);
+            return;
+          }
+          if ( v14 > v13 )
+            return;
+          v19 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+          if ( (unsigned int)objc_msgSend(v19, "distanceMoved") <= 0xE )
+            break;
+          v20 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+          v12.f32[0] = v35;
+          v5.f32[0] = v37;
+          objc_msgSend(v20, "setDistanceMoved:", (unsigned int)fabs(vsub_f32(v5, v12).f32[0]));
+          v21 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+          goto LABEL_16;
+        case 2u:
+          if ( v14 <= v13 )
+          {
+            v22 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+            v12.f32[0] = v35;
+            v5.f32[0] = v37;
+            v23 = objc_msgSend(v22, "distanceMoved");
+            objc_msgSend(
+              v22,
+              "setDistanceMoved:",
+              (unsigned int)((double)(unsigned int)v23 + fabs(vsub_f32(v5, v12).f32[0])));
+            v21 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+LABEL_16:
+            objc_msgSend(v21, "setGestureState:", 2);
+            return;
+          }
+          if ( v14 < v13 )
+            return;
+          v24 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+          if ( (unsigned int)objc_msgSend(v24, "distanceMoved") > 0xE )
+          {
+            v25 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+            v12.f32[0] = v35;
+            v5.f32[0] = v37;
+            objc_msgSend(v25, "setDistanceMoved:", (unsigned int)fabs(vsub_f32(v5, v12).f32[0]));
+            v26 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+            goto LABEL_22;
+          }
+          break;
+        case 3u:
+          if ( v14 >= v13 )
+          {
+            v27 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+            v12.f32[0] = v35;
+            v5.f32[0] = v37;
+            v28 = objc_msgSend(v27, "distanceMoved");
+            objc_msgSend(
+              v27,
+              "setDistanceMoved:",
+              (unsigned int)((double)(unsigned int)v28 + fabs(vsub_f32(v5, v12).f32[0])));
+            v26 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+LABEL_22:
+            objc_msgSend(v26, "setGestureState:", 3);
+            return;
+          }
+          if ( v14 > v13 )
+            return;
+          v29 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+          if ( (unsigned int)objc_msgSend(v29, "distanceMoved") > 0xE )
+          {
+            v30 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+            v12.f32[0] = v35;
+            v5.f32[0] = v37;
+            objc_msgSend(v30, "setDistanceMoved:", (unsigned int)fabs(vsub_f32(v5, v12).f32[0]));
+            v31 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+            objc_msgSend(v31, "setGestureState:", 4);
+            return;
+          }
+          break;
+        case 4u:
+          if ( v14 <= v13 )
+          {
+            v32 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+            v12.f32[0] = v35;
+            v5.f32[0] = v37;
+            v33 = vsub_f32(v5, v12).f32[0];
+            v34 = objc_msgSend(v32, "distanceMoved");
+            objc_msgSend(v32, "setDistanceMoved:", (unsigned int)((double)(unsigned int)v34 + fabs(v33)));
+            return;
+          }
+          if ( v14 >= v13 )
+            break;
+          return;
+        default:
+          return;
+      }
+    }
+    MEMORY[0x6221E0](self, "setState:", 5);
+  }
+}
+
+------------------------------
+
+6072. -[GADImpressionTicketGestureRecognizer touchesEnded:withEvent:]  (Address: 0x26249c)
+伪c代码:
+void __cdecl -[GADImpressionTicketGestureRecognizer touchesEnded:withEvent:](
+        GADImpressionTicketGestureRecognizer *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  id v5; // r0
+  id v6; // r0
+  objc_super v7; // [sp+0h] [bp-Ch] BYREF
+
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___GADImpressionTicketGestureRecognizer;
+  -[GADImpressionTicketGestureRecognizer touchesEnded:withEvent:](&v7, "touchesEnded:withEvent:", a3, a4);
+  if ( MEMORY[0x6221E8](self, "state")
+    || (v5 = -[GADImpressionTicketGestureRecognizer vars](self, "vars"), objc_msgSend(v5, "gestureState") != (id)4) )
+  {
+    MEMORY[0x6221E0](self, "setState:", 5);
+    v6 = -[GADImpressionTicketGestureRecognizer vars](self, "vars");
+    objc_msgSend(v6, "setGestureState:", 0);
+  }
+  else
+  {
+    MEMORY[0x6221E0](self, "setState:", 3);
+  }
+}
+
+------------------------------
+
+6073. -[GADImpressionTicketGestureRecognizer touchesCancelled:withEvent:]  (Address: 0x262550)
+伪c代码:
+void __cdecl -[GADImpressionTicketGestureRecognizer touchesCancelled:withEvent:](
+        GADImpressionTicketGestureRecognizer *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADImpressionTicketGestureRecognizer;
+  -[GADImpressionTicketGestureRecognizer touchesCancelled:withEvent:](&v5, "touchesCancelled:withEvent:", a3, a4);
+  MEMORY[0x6221E0](self, "setState:", 5);
+  -[GADImpressionTicketGestureRecognizer reset](self, "reset");
+}
+
+------------------------------
+

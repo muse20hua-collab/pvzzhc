@@ -1,0 +1,49 @@
+
+4228. __ZN4Sexy13IHttpListener20HttpReceivedResponseEPNS_16IHttpTransactionE  (Address: 0x1da124)
+伪c代码:
+void Sexy::IHttpListener::HttpReceivedResponse()
+{
+  ;
+}
+
+
+4229. __ZN4Sexy13IHttpListener16HttpReceivedDataEPNS_16IHttpTransactionEPvm  (Address: 0x1da128)
+伪c代码:
+void Sexy::IHttpListener::HttpReceivedData()
+{
+  ;
+}
+
+
+4230. __ZN4Sexy13IHttpListener23HttpTransactionCompleteEPNS_16IHttpTransactionE  (Address: 0x1da12c)
+伪c代码:
+void Sexy::IHttpListener::HttpTransactionComplete()
+{
+  ;
+}
+
+
+4231. __ZN4Sexy13IHttpListener20HttpTransactionErrorEPNS_16IHttpTransactionE  (Address: 0x1da130)
+伪c代码:
+void Sexy::IHttpListener::HttpTransactionError()
+{
+  ;
+}
+
+
+4234. __ZN4Sexy13IHttpListenerD1Ev  (Address: 0x1da13c)
+伪c代码:
+void __fastcall Sexy::IHttpListener::~IHttpListener(Sexy::IHttpListener *this)
+{
+  *(_DWORD *)this = off_52D488;
+}
+
+
+4235. __ZN4Sexy13IHttpListenerD0Ev  (Address: 0x1da154)
+伪c代码:
+void __fastcall Sexy::IHttpListener::~IHttpListener(Sexy::IHttpListener *this)
+{
+  *(_DWORD *)this = off_52D488;
+  operator delete(this);
+}
+

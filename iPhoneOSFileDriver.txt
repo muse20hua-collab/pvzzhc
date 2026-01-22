@@ -1,0 +1,709 @@
+
+8673. __ZN4Sexy18iPhoneOSFileDriver7FixPathERKSs  (Address: 0x3570fc)
+伪c代码:
+void __fastcall Sexy::iPhoneOSFileDriver::FixPath(
+        Sexy::iPhoneOSFileDriver *this,
+        const std::string *a2,
+        std::string *a3)
+{
+  const char *v3; // r0
+  char *v5; // [sp+Ch] [bp-49Ch]
+  char __dst[1008]; // [sp+10h] [bp-498h] BYREF
+  _BYTE v7[12]; // [sp+410h] [bp-98h] BYREF
+
+  v3 = (const char *)std::string::c_str(a3);
+  v5 = __dst;
+  strcpy(__dst, v3);
+  while ( 1 )
+  {
+    if ( *v5 == 92 )
+    {
+      *v5 = 47;
+      goto LABEL_3;
+    }
+    if ( !*v5 )
+      break;
+LABEL_3:
+    ++v5;
+  }
+  std::allocator<char>::allocator(v7, 0);
+  std::string::string(this, __dst, v7);
+  std::allocator<char>::~allocator(v7);
+}
+
+
+8681. __ZN4Sexy18iPhoneOSFileDriver18InitSaveDataFolderEv  (Address: 0x357348)
+伪c代码:
+void __fastcall Sexy::iPhoneOSFileDriver::InitSaveDataFolder(Sexy::iPhoneOSFileDriver *this)
+{
+  ;
+}
+
+
+8682. __ZN4Sexy18iPhoneOSFileDriver15GetLoadDataPathEv  (Address: 0x35734c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSFileDriver::GetLoadDataPath(Sexy::iPhoneOSFileDriver *this, int a2)
+{
+  return std::string::string(this, (const std::string *)(a2 + 12));
+}
+
+
+8683. __ZN4Sexy18iPhoneOSFileDriver15GetSaveDataPathEv  (Address: 0x357360)
+伪c代码:
+int __fastcall Sexy::iPhoneOSFileDriver::GetSaveDataPath(Sexy::iPhoneOSFileDriver *this, int a2)
+{
+  return std::string::string(this, (const std::string *)(a2 + 8));
+}
+
+
+8684. __ZN4Sexy18iPhoneOSFileDriverD0Ev  (Address: 0x357374)
+伪c代码:
+void __fastcall Sexy::iPhoneOSFileDriver::~iPhoneOSFileDriver(Sexy::iPhoneOSFileDriver *this)
+{
+  *(_DWORD *)this = off_545FD8;
+  std::string::~string((Sexy::iPhoneOSFileDriver *)((char *)this + 12));
+  std::string::~string((Sexy::iPhoneOSFileDriver *)((char *)this + 8));
+  operator delete(this);
+}
+
+
+8685. __ZN4Sexy18iPhoneOSFileDriverD1Ev  (Address: 0x3574a8)
+伪c代码:
+void __fastcall Sexy::iPhoneOSFileDriver::~iPhoneOSFileDriver(Sexy::iPhoneOSFileDriver *this)
+{
+  *(_DWORD *)this = off_545FD8;
+  std::string::~string((Sexy::iPhoneOSFileDriver *)((char *)this + 12));
+  std::string::~string((Sexy::iPhoneOSFileDriver *)((char *)this + 8));
+}
+
+
+8686. __ZN4Sexy18iPhoneOSFileDriver14InitFileDriverEPNS_11SexyAppBaseE  (Address: 0x3575d4)
+伪c代码:
+int __fastcall Sexy::iPhoneOSFileDriver::InitFileDriver(Sexy::iPhoneOSFileDriver *this, Sexy::iPhoneOSAppDriver **a2)
+{
+  _BYTE v4[8]; // [sp+8h] [bp-A0h] BYREF
+  _BYTE v5[8]; // [sp+10h] [bp-98h] BYREF
+
+  *((_DWORD *)this + 1) = a2;
+  Sexy::GetResourceFolder((Sexy *)v4, a2[2]);
+  std::string::operator=((char *)this + 12, v4);
+  std::string::~string((std::string *)v4);
+  Sexy::GetUserDataFolder((Sexy *)v5, *(Sexy::iPhoneOSAppDriver **)(*((_DWORD *)this + 1) + 8));
+  std::string::operator=((char *)this + 8, v5);
+  std::string::~string((std::string *)v5);
+  return 1;
+}
+
+
+8687. __ZN4Sexy18iPhoneOSFileDriver10GetCurPathEv  (Address: 0x357764)
+伪c代码:
+void __fastcall Sexy::iPhoneOSFileDriver::GetCurPath(Sexy::iPhoneOSFileDriver *this)
+{
+  int v1; // r1
+  char v3[1016]; // [sp+8h] [bp-498h] BYREF
+  _BYTE v4[8]; // [sp+408h] [bp-98h] BYREF
+
+  getcwd(v3, 0x400u);
+  std::allocator<char>::allocator(v4, v1);
+  std::string::string(this, v3, v4);
+  std::allocator<char>::~allocator(v4);
+}
+
+
+8688. __ZN4Sexy18iPhoneOSFileDriver10CreateFileERKSs  (Address: 0x35786c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSFileDriver::CreateFile(Sexy::iPhoneOSFileDriver *this, const std::string *a2)
+{
+  const char *v2; // r0
+  int v3; // r4
+  int st_size; // r4
+  size_t v5; // r5
+  void *v6; // r0
+  stat v9; // [sp+10h] [bp-108h] BYREF
+  _BYTE v10[8]; // [sp+80h] [bp-98h] BYREF
+
+  (*(void (__fastcall **)(_BYTE *))(*(_DWORD *)this + 16))(v10);
+  v2 = (const char *)std::string::c_str((std::string *)v10);
+  v3 = 0;
+  if ( !stat(v2, &v9) )
+  {
+    st_size = v9.st_size;
+    v5 = 2048 - SLODWORD(v9.st_size) % 2048 + LODWORD(v9.st_size);
+    v6 = malloc(v5);
+    v3 = (*(int (__fastcall **)(Sexy::iPhoneOSFileDriver *, _BYTE *, void *, size_t, int, int))(*(_DWORD *)this + 144))(
+           this,
+           v10,
+           v6,
+           v5,
+           st_size,
+           1);
+  }
+  std::string::~string((std::string *)v10);
+  return v3;
+}
+
+
+8689. __ZN4Sexy18iPhoneOSFileDriver20CreateFileWithBufferERKSsPhj  (Address: 0x3579f8)
+伪c代码:
+int __fastcall Sexy::iPhoneOSFileDriver::CreateFileWithBuffer(
+        Sexy::iPhoneOSFileDriver *this,
+        const std::string *a2,
+        unsigned __int8 *a3,
+        unsigned int a4)
+{
+  const char *v4; // r0
+  int v5; // r4
+  stat v10; // [sp+18h] [bp-108h] BYREF
+  _BYTE v11[8]; // [sp+88h] [bp-98h] BYREF
+
+  (*(void (__fastcall **)(_BYTE *))(*(_DWORD *)this + 16))(v11);
+  v4 = (const char *)std::string::c_str((std::string *)v11);
+  v5 = 0;
+  if ( !stat(v4, &v10) )
+  {
+    v5 = 0;
+    if ( 2048 - SLODWORD(v10.st_size) % 2048 + LODWORD(v10.st_size) <= a4 )
+      v5 = (*(int (__fastcall **)(Sexy::iPhoneOSFileDriver *, _BYTE *, unsigned __int8 *))(*(_DWORD *)this + 144))(
+             this,
+             v11,
+             a3);
+  }
+  std::string::~string((std::string *)v11);
+  return v5;
+}
+
+
+8690. __ZN4Sexy18iPhoneOSFileDriver16CreateFileDirectERKSs  (Address: 0x357b8c)
+伪c代码:
+Sexy::iPhoneFile *__fastcall Sexy::iPhoneOSFileDriver::CreateFileDirect(
+        Sexy::iPhoneOSFileDriver *this,
+        const std::string *a2)
+{
+  const char *v2; // r0
+  Sexy::iPhoneFile *v3; // r4
+  unsigned int v4; // r4
+  Sexy::iPhoneFile *v5; // r0
+  Sexy::iPhoneFile *v6; // r5
+  stat v10; // [sp+8h] [bp-110h] BYREF
+  _BYTE v11[8]; // [sp+78h] [bp-A0h] BYREF
+  Sexy::iPhoneFile *v12; // [sp+80h] [bp-98h]
+  Sexy::iPhoneFile *v13; // [sp+84h] [bp-94h]
+
+  (*(void (__fastcall **)(_BYTE *))(*(_DWORD *)this + 16))(v11);
+  v2 = (const char *)std::string::c_str((std::string *)v11);
+  v3 = 0;
+  if ( !stat(v2, &v10) )
+  {
+    v4 = (*(int (__fastcall **)(Sexy::iPhoneOSFileDriver *, const std::string *))(*(_DWORD *)this + 72))(this, a2);
+    v5 = (Sexy::iPhoneFile *)operator new(0x54u);
+    v12 = v5;
+    v13 = v5;
+    *(_DWORD *)v5 = off_546088;
+    *((_BYTE *)v12 + 72) = 1;
+    *((_DWORD *)v12 + 2) = 0;
+    *((_DWORD *)v12 + 3) = 0;
+    *((_BYTE *)v12 + 4) = 0;
+    *((_BYTE *)v12 + 20) = 0;
+    v6 = v12;
+    *((_BYTE *)v12 + 21) = 0;
+    *((_DWORD *)v12 + 20) = 0;
+    *((_DWORD *)v12 + 19) = 0;
+    if ( !Sexy::iPhoneFile::InitRead(v5, (const std::string *)v11, v4) )
+      *((_BYTE *)v6 + 21) = 1;
+    v3 = v12;
+  }
+  std::string::~string((std::string *)v11);
+  return v3;
+}
+
+
+8691. __ZN4Sexy18iPhoneOSFileDriver11GetFileSizeERKSs  (Address: 0x357dec)
+伪c代码:
+off_t __fastcall Sexy::iPhoneOSFileDriver::GetFileSize(Sexy::iPhoneOSFileDriver *this, const std::string *a2)
+{
+  const char *v2; // r0
+  off_t st_size; // r4
+  stat v5; // [sp+0h] [bp-108h] BYREF
+  _BYTE v6[8]; // [sp+70h] [bp-98h] BYREF
+
+  (*(void (__fastcall **)(_BYTE *, Sexy::iPhoneOSFileDriver *, const std::string *))(*(_DWORD *)this + 16))(
+    v6,
+    this,
+    a2);
+  v2 = (const char *)std::string::c_str((std::string *)v6);
+  st_size = 0;
+  if ( !stat(v2, &v5) )
+    st_size = v5.st_size;
+  std::string::~string((std::string *)v6);
+  return st_size;
+}
+
+
+8692. __ZN4Sexy18iPhoneOSFileDriver11GetFileTimeERKSs  (Address: 0x357f28)
+伪c代码:
+__int64 __fastcall Sexy::iPhoneOSFileDriver::GetFileTime(Sexy::iPhoneOSFileDriver *this, const std::string *a2)
+{
+  const char *v2; // r0
+  __int64 tv_sec; // r4
+  _BYTE v5[8]; // [sp+0h] [bp-108h] BYREF
+  stat v6; // [sp+8h] [bp-100h] BYREF
+
+  (*(void (__fastcall **)(_BYTE *, Sexy::iPhoneOSFileDriver *, const std::string *))(*(_DWORD *)this + 16))(
+    v5,
+    this,
+    a2);
+  v2 = (const char *)std::string::c_str((std::string *)v5);
+  tv_sec = 0;
+  if ( !stat(v2, &v6) )
+    tv_sec = v6.st_mtimespec.tv_sec;
+  std::string::~string((std::string *)v5);
+  return tv_sec;
+}
+
+
+8693. __ZN4Sexy18iPhoneOSFileDriver10FileExistsERKSsPb  (Address: 0x358064)
+伪c代码:
+int __fastcall Sexy::iPhoneOSFileDriver::FileExists(Sexy::iPhoneOSFileDriver *this, const std::string *a2, bool *a3)
+{
+  const char *v3; // r0
+  int v4; // r4
+  _BYTE v7[8]; // [sp+8h] [bp-108h] BYREF
+  stat v8; // [sp+10h] [bp-100h] BYREF
+
+  (*(void (__fastcall **)(_BYTE *, Sexy::iPhoneOSFileDriver *, const std::string *))(*(_DWORD *)this + 16))(
+    v7,
+    this,
+    a2);
+  v3 = (const char *)std::string::c_str((std::string *)v7);
+  v4 = 0;
+  if ( !stat(v3, &v8) )
+  {
+    v4 = 1;
+    if ( a3 )
+    {
+      v4 = 1;
+      *a3 = (v8.st_mode & 0xF000) == 0x4000;
+    }
+  }
+  std::string::~string((std::string *)v7);
+  return v4;
+}
+
+
+8694. __ZN4Sexy18iPhoneOSFileDriver11MakeFoldersERKSs  (Address: 0x3581c8)
+伪c代码:
+int __fastcall Sexy::iPhoneOSFileDriver::MakeFolders(Sexy::iPhoneOSFileDriver *this, const std::string *a2)
+{
+  unsigned int i; // r2
+  int first_of; // r11
+  const char *v4; // r0
+  const char *v6; // r0
+  _BYTE v7[8]; // [sp+0h] [bp-A8h] BYREF
+  _BYTE v8[8]; // [sp+8h] [bp-A0h] BYREF
+  _BYTE v9[8]; // [sp+10h] [bp-98h] BYREF
+
+  (*(void (__fastcall **)(_BYTE *, Sexy::iPhoneOSFileDriver *, const std::string *))(*(_DWORD *)this + 16))(
+    v9,
+    this,
+    a2);
+  std::string::string((std::string *)v8, (const std::string *)v9);
+  for ( i = 0; ; i = first_of + 1 )
+  {
+    first_of = std::string::find_first_of((std::string *)v8, "\\/", i);
+    if ( first_of == -1 )
+      break;
+    std::string::substr((std::string *)v7, (unsigned int)v8, 0);
+    v6 = (const char *)std::string::c_str((std::string *)v7);
+    mkdir(v6, 0x1FDu);
+    std::string::~string((std::string *)v7);
+  }
+  v4 = (const char *)std::string::c_str((std::string *)v8);
+  mkdir(v4, 0x1FDu);
+  std::string::~string((std::string *)v8);
+  std::string::~string((std::string *)v9);
+  return 1;
+}
+
+
+8695. __ZN4Sexy18iPhoneOSFileDriver10DeleteTreeERKSs  (Address: 0x3583fc)
+伪c代码:
+bool __fastcall Sexy::iPhoneOSFileDriver::DeleteTree(Sexy::iPhoneOSFileDriver *this, const std::string *a2)
+{
+  _BOOL4 v2; // r4
+  int v3; // r0
+  bool v4; // zf
+  const char *v5; // r0
+  DIR *v6; // r5
+  char v7; // r4
+  const char *d_name; // r11
+  const char *v9; // r0
+  int (__fastcall *v10)(Sexy::iPhoneOSFileDriver *, _BYTE *, char *); // r11
+  int v11; // r1
+  int v12; // r11
+  int v13; // r1
+  bool v14; // zf
+  int (__fastcall *v15)(Sexy::iPhoneOSFileDriver *, _BYTE *); // r4
+  _BYTE *v16; // r0
+  int (__fastcall *v17)(Sexy::iPhoneOSFileDriver *, _BYTE *); // r4
+  dirent *v18; // r11
+  bool v19; // zf
+  const char *v20; // r0
+  char v23[512]; // [sp+Fh] [bp-2C9h] BYREF
+  char v24; // [sp+20Fh] [bp-C9h] BYREF
+  _BYTE v25[8]; // [sp+210h] [bp-C8h] BYREF
+  _BYTE v26[8]; // [sp+218h] [bp-C0h] BYREF
+  _BYTE v27[8]; // [sp+220h] [bp-B8h] BYREF
+  _BYTE v28[8]; // [sp+228h] [bp-B0h] BYREF
+  _BYTE v29[8]; // [sp+230h] [bp-A8h] BYREF
+  _BYTE v30[8]; // [sp+238h] [bp-A0h] BYREF
+  _BYTE v31[8]; // [sp+240h] [bp-98h] BYREF
+
+  (*(void (__fastcall **)(_BYTE *))(*(_DWORD *)this + 16))(v25);
+  v24 = 0;
+  v2 = 0;
+  if ( !std::string::empty((std::string *)v25) )
+  {
+    v3 = (*(int (__fastcall **)(Sexy::iPhoneOSFileDriver *, _BYTE *, char *))(*(_DWORD *)this + 88))(this, v25, &v24);
+    v4 = v3 == 0;
+    v2 = 0;
+    if ( v3 )
+      v4 = v24 == 0;
+    if ( !v4 )
+    {
+      v5 = (const char *)std::string::c_str((std::string *)v25);
+      v6 = opendir(v5);
+      v2 = 0;
+      if ( v6 )
+      {
+        v7 = 1;
+        while ( 1 )
+        {
+          do
+          {
+            v18 = readdir(v6);
+            v19 = v18 == 0;
+            if ( v18 )
+              v19 = v7 == 0;
+            if ( v19 )
+            {
+              if ( v7 )
+              {
+                v2 = 0;
+                if ( closedir(v6) != -1 )
+                {
+                  v20 = (const char *)std::string::c_str((std::string *)v25);
+                  v2 = rmdir(v20) == 0;
+                }
+              }
+              else
+              {
+                v2 = 0;
+                closedir(v6);
+              }
+              goto LABEL_24;
+            }
+            v24 = 0;
+            d_name = v18->d_name;
+            memset(v23, 0, sizeof(v23));
+          }
+          while ( !strcmp(d_name, ".") || !strcmp(d_name, "..") );
+          v9 = (const char *)std::string::c_str((std::string *)v25);
+          sprintf(v23, "%s/%s", v9, d_name);
+          v10 = *(int (__fastcall **)(Sexy::iPhoneOSFileDriver *, _BYTE *, char *))(*(_DWORD *)this + 88);
+          std::allocator<char>::allocator(v27, v11);
+          std::string::string(v26, v23, v27);
+          v12 = v10(this, v26, &v24);
+          std::string::~string((std::string *)v26);
+          std::allocator<char>::~allocator(v27);
+          v14 = v12 == 0;
+          if ( v12 )
+            v14 = v24 == 0;
+          if ( !v14 )
+            break;
+          if ( v12 )
+          {
+            v17 = *(int (__fastcall **)(Sexy::iPhoneOSFileDriver *, _BYTE *))(*(_DWORD *)this + 112);
+            std::allocator<char>::allocator(v31, v13);
+            std::string::string(v30, v23, v31);
+            v7 = v17(this, v30);
+            std::string::~string((std::string *)v30);
+            v16 = v31;
+LABEL_15:
+            std::allocator<char>::~allocator(v16);
+          }
+        }
+        v15 = *(int (__fastcall **)(Sexy::iPhoneOSFileDriver *, _BYTE *))(*(_DWORD *)this + 104);
+        std::allocator<char>::allocator(v29, v13);
+        std::string::string(v28, v23, v29);
+        v7 = v15(this, v28);
+        std::string::~string((std::string *)v28);
+        v16 = v29;
+        goto LABEL_15;
+      }
+    }
+  }
+LABEL_24:
+  std::string::~string((std::string *)v25);
+  return v2;
+}
+
+
+8696. __ZN4Sexy18iPhoneOSFileDriver10DeleteFileERKSs  (Address: 0x3588d8)
+伪c代码:
+bool __fastcall Sexy::iPhoneOSFileDriver::DeleteFile(Sexy::iPhoneOSFileDriver *this, const std::string *a2)
+{
+  const char *v2; // r0
+  int v3; // r4
+  _BYTE v5[8]; // [sp+0h] [bp-98h] BYREF
+
+  (*(void (__fastcall **)(_BYTE *, Sexy::iPhoneOSFileDriver *, const std::string *))(*(_DWORD *)this + 16))(
+    v5,
+    this,
+    a2);
+  v2 = (const char *)std::string::c_str((std::string *)v5);
+  v3 = unlink(v2);
+  std::string::~string((std::string *)v5);
+  return v3 == 0;
+}
+
+
+8697. __ZN4Sexy18iPhoneOSFileDriver8MoveFileERKSsS2_  (Address: 0x3589fc)
+伪c代码:
+bool __fastcall Sexy::iPhoneOSFileDriver::MoveFile(
+        Sexy::iPhoneOSFileDriver *this,
+        const std::string *a2,
+        const std::string *a3)
+{
+  _BOOL4 v3; // r4
+  const char *v4; // r4
+  const char *v5; // r0
+  _BYTE v9[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE v10[8]; // [sp+18h] [bp-98h] BYREF
+
+  (*(void (__fastcall **)(_BYTE *, Sexy::iPhoneOSFileDriver *, const std::string *))(*(_DWORD *)this + 16))(
+    v10,
+    this,
+    a2);
+  (*(void (__fastcall **)(_BYTE *, Sexy::iPhoneOSFileDriver *, const std::string *))(*(_DWORD *)this + 16))(
+    v9,
+    this,
+    a3);
+  v3 = 0;
+  if ( !std::string::empty((std::string *)v10) )
+  {
+    v3 = 0;
+    if ( (*(int (__fastcall **)(Sexy::iPhoneOSFileDriver *, _BYTE *, _DWORD))(*(_DWORD *)this + 88))(this, v10, 0) )
+    {
+      v3 = 0;
+      if ( !std::string::empty((std::string *)v9) )
+      {
+        v3 = 0;
+        if ( (*(int (__fastcall **)(Sexy::iPhoneOSFileDriver *, _BYTE *, _DWORD))(*(_DWORD *)this + 88))(this, v9, 0) )
+        {
+          v4 = (const char *)std::string::c_str((std::string *)v10);
+          v5 = (const char *)std::string::c_str((std::string *)v9);
+          v3 = rename(v4, v5) == 0;
+        }
+      }
+    }
+  }
+  std::string::~string((std::string *)v9);
+  std::string::~string((std::string *)v10);
+  return v3;
+}
+
+
+8698. __ZN4Sexy18iPhoneOSFileDriver15FileSearchStartERKSsPNS_14FileSearchInfoE  (Address: 0x358c60)
+伪c代码:
+void *__fastcall Sexy::iPhoneOSFileDriver::FileSearchStart(int a1, const std::string *a2, int a3)
+{
+  const char *v4; // r0
+  DIR *v5; // r4
+  void *v6; // r5
+  void *v7; // r6
+  void (__fastcall *v9)(_BYTE *, int, _BYTE *); // [sp+4h] [bp-CCh]
+  _BYTE v12[8]; // [sp+10h] [bp-C0h] BYREF
+  _BYTE v13[8]; // [sp+18h] [bp-B8h] BYREF
+  _BYTE v14[8]; // [sp+20h] [bp-B0h] BYREF
+  _BYTE v15[8]; // [sp+28h] [bp-A8h] BYREF
+  _BYTE v16[8]; // [sp+30h] [bp-A0h] BYREF
+  _BYTE v17[4]; // [sp+38h] [bp-98h] BYREF
+  void *v18; // [sp+3Ch] [bp-94h]
+
+  std::string::string((std::string *)v13, a2);
+  v9 = *(void (__fastcall **)(_BYTE *, int, _BYTE *))(*(_DWORD *)a1 + 16);
+  Sexy::GetFileDir((Sexy *)v14, (const std::string *)v13, 1);
+  v9(v12, a1, v14);
+  std::string::~string((std::string *)v14);
+  Sexy::GetFileName((Sexy *)v15, (const std::string *)v13, 0);
+  std::string::operator=(v13, v15);
+  std::string::~string((std::string *)v15);
+  if ( !std::string::compare((std::string *)v13, "*.*") || !std::string::compare((std::string *)v13, "") )
+    std::string::operator=(v13, "*");
+  v4 = (const char *)std::string::c_str((std::string *)v12);
+  v5 = opendir(v4);
+  v6 = 0;
+  if ( v5 )
+  {
+    std::string::string((std::string *)v16, (const std::string *)v13);
+    std::string::string((std::string *)v17, (const std::string *)v12);
+    v18 = (void *)operator new(0x14u);
+    v7 = v18;
+    Sexy::iPhoneFileSearch::iPhoneFileSearch(v18, v16, v17, v5);
+    std::string::~string((std::string *)v17);
+    std::string::~string((std::string *)v16);
+    v6 = v18;
+    if ( !(*(int (__fastcall **)(int, void *, int))(*(_DWORD *)a1 + 136))(a1, v18, a3) )
+    {
+      if ( v18 )
+        (*(void (__fastcall **)(void *))(*(_DWORD *)v18 + 4))(v7);
+      v6 = 0;
+      closedir(v5);
+    }
+  }
+  std::string::~string((std::string *)v12);
+  std::string::~string((std::string *)v13);
+  return v6;
+}
+
+
+8699. __ZN4Sexy18iPhoneOSFileDriver14FileSearchNextEPNS_11IFileSearchEPNS_14FileSearchInfoE  (Address: 0x359094)
+伪c代码:
+int __fastcall Sexy::iPhoneOSFileDriver::FileSearchNext(int a1, DIR **a2, int a3)
+{
+  DIR *v3; // r0
+  const std::string *v4; // r4
+  std::string *v5; // r5
+  dirent *v6; // r0
+  const char *d_name; // r10
+  const char *v8; // r0
+  const char *v9; // r0
+  int v10; // r11
+  int v13; // [sp+8h] [bp-110h]
+  stat v15; // [sp+10h] [bp-108h] BYREF
+  _BYTE v16[8]; // [sp+80h] [bp-98h] BYREF
+
+  v13 = 0;
+  if ( a2 )
+  {
+    v3 = a2[2];
+    v13 = 0;
+    if ( v3 )
+    {
+      v4 = (const std::string *)(a2 + 3);
+      v5 = (std::string *)(a2 + 4);
+      v13 = 0;
+      while ( 1 )
+      {
+        v6 = readdir(v3);
+        if ( !v6 )
+          break;
+        d_name = v6->d_name;
+        v8 = (const char *)std::string::c_str(v5);
+        if ( !fnmatch(v8, d_name, 0) )
+        {
+          std::string::string((std::string *)v16, v4);
+          std::string::append((std::string *)v16, d_name);
+          v9 = (const char *)std::string::c_str((std::string *)v16);
+          v10 = stat(v9, &v15);
+          std::string::~string((std::string *)v16);
+          if ( !v10 )
+          {
+            *(_QWORD *)(a3 + 8) = v15.st_ctimespec.tv_sec;
+            *(_QWORD *)(a3 + 24) = v15.st_atimespec.tv_sec;
+            *(_QWORD *)(a3 + 16) = v15.st_mtimespec.tv_sec;
+            *(_QWORD *)(a3 + 32) = v15.st_size;
+            *(_BYTE *)(a3 + 4) = (v15.st_mode & 0xF000) == 0x4000;
+            std::string::operator=(a3, d_name);
+            return 1;
+          }
+        }
+        v3 = a2[2];
+      }
+    }
+  }
+  return v13;
+}
+
+
+8700. __ZN4Sexy18iPhoneOSFileDriver13FileSearchEndEPNS_11IFileSearchE  (Address: 0x359328)
+伪c代码:
+int __fastcall Sexy::iPhoneOSFileDriver::FileSearchEnd(Sexy::iPhoneOSFileDriver *this, Sexy::IFileSearch *a2)
+{
+  int result; // r0
+  DIR *v4; // r0
+
+  result = 0;
+  if ( a2 )
+  {
+    v4 = (DIR *)*((_DWORD *)a2 + 2);
+    if ( v4 )
+    {
+      closedir(v4);
+      (*(void (__fastcall **)(Sexy::IFileSearch *))(*(_DWORD *)a2 + 4))(a2);
+      return 1;
+    }
+    else
+    {
+      (*(void (__fastcall **)(Sexy::IFileSearch *))(*(_DWORD *)a2 + 4))(a2);
+      return 0;
+    }
+  }
+  return result;
+}
+
+
+8701. __ZN4Sexy18iPhoneOSFileDriver31CreateFileWithBufferAndAttrDataERKSsPhjjb  (Address: 0x359380)
+伪c代码:
+_BYTE *__fastcall Sexy::iPhoneOSFileDriver::CreateFileWithBufferAndAttrData(
+        Sexy::iPhoneOSFileDriver *this,
+        const std::string *a2,
+        unsigned __int8 *a3,
+        unsigned int a4,
+        unsigned int a5,
+        bool a6)
+{
+  _BYTE *v10; // [sp+10h] [bp-98h]
+
+  v10 = (_BYTE *)operator new(0x54u);
+  *(_DWORD *)v10 = off_546088;
+  v10[72] = 0;
+  *((_DWORD *)v10 + 19) = 0;
+  *((_DWORD *)v10 + 20) = 0;
+  *((_DWORD *)v10 + 2) = a3;
+  *((_DWORD *)v10 + 3) = a4;
+  v10[4] = a6;
+  v10[20] = 0;
+  v10[21] = 0;
+  if ( !Sexy::iPhoneFile::InitRead((Sexy::iPhoneFile *)v10, a2, a5) )
+    v10[21] = 1;
+  return v10;
+}
+
+
+8702. __ZN4Sexy18iPhoneOSFileDriverC2Ev  (Address: 0x359530)
+伪c代码:
+void __fastcall Sexy::iPhoneOSFileDriver::iPhoneOSFileDriver(Sexy::iPhoneOSFileDriver *this)
+{
+  std::string *v2; // [sp+10h] [bp-98h]
+
+  *(_DWORD *)this = off_545FD8;
+  v2 = (Sexy::iPhoneOSFileDriver *)((char *)this + 8);
+  std::string::string((Sexy::iPhoneOSFileDriver *)((char *)this + 8));
+  std::string::string((Sexy::iPhoneOSFileDriver *)((char *)this + 12));
+  *((_DWORD *)this + 1) = 0;
+  std::string::operator=((char *)this + 12, "");
+  std::string::operator=(v2, "");
+}
+
+
+8734. __GLOBAL__I__ZN4Sexy18iPhoneOSFileDriver7FixPathERKSs  (Address: 0x35af78)
+伪c代码:
+int `global constructor keyed to'Sexy::iPhoneOSFileDriver::FixPath()
+{
+  Sexy::EaseFunction::EaseFunction((int)&_MergedGlobals_109, 1.0, 1.0, 0.5, 0.5);
+  Sexy::EaseFunction::EaseFunction((int)&unk_61E004, 0.0, 1.0, 1.0, 1.0);
+  Sexy::EaseFunction::EaseFunction((int)&unk_61E028, 1.0, 0.0, 0.0, 0.0);
+  return Sexy::EaseFunction::EaseFunction((int)&unk_61E04C, 1.0, 1.0, 0.5, 0.5);
+}
+

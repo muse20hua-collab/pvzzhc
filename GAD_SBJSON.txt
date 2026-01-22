@@ -1,0 +1,1603 @@
+5094. +[GAD_SBJSON initialize]  (Address: 0x2442dc)
+伪c代码:
+void __cdecl +[GAD_SBJSON initialize](id a1, SEL a2)
+{
+  int v2; // r1
+  char *v3; // r2
+  char v4; // r3
+
+  ctrl[0] = 34;
+  v2 = -31;
+  byte_5E8BB1 = 92;
+  do
+  {
+    v3 = &ctrl[v2];
+    v4 = v2++ + 32;
+    v3[33] = v4;
+  }
+  while ( v2 );
+  byte_5E8BD1 = 0;
+}
+
+------------------------------
+
+5095. -[GAD_SBJSON init]  (Address: 0x244308)
+伪c代码:
+GAD_SBJSON *__cdecl -[GAD_SBJSON init](GAD_SBJSON *self, SEL a2)
+{
+  GAD_SBJSON *v2; // r0
+  GAD_SBJSON *v3; // r4
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GAD_SBJSON;
+  v2 = -[GAD_SBJSON init](&v5, "init");
+  v3 = v2;
+  if ( v2 )
+    -[GAD_SBJSON setMaxDepth:](v2, "setMaxDepth:", 512);
+  return v3;
+}
+
+------------------------------
+
+5096. -[GAD_SBJSON stringWithObject:allowScalar:error:]  (Address: 0x244350)
+伪c代码:
+id __cdecl -[GAD_SBJSON stringWithObject:allowScalar:error:](GAD_SBJSON *self, SEL a2, id a3, char a4, id *a5)
+{
+  NSMutableString *v8; // r4
+  id v9; // r0
+  id v10; // r0
+  void *v12; // [sp+4h] [bp-1Ch] BYREF
+
+  self->depth = 0;
+  v12 = 0;
+  v8 = MEMORY[0x6218D8](&OBJC_CLASS___NSMutableString, "stringWithCapacity:", 128);
+  if ( !a4 )
+  {
+    v9 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+    if ( !(unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v9) )
+    {
+      v10 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class");
+      if ( !(unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v10) )
+        err(4, (const char *)CFSTR("Not valid type for JSON"));
+    }
+  }
+  if ( !-[GAD_SBJSON appendValue:into:error:](self, "appendValue:into:error:", a3, v8, &v12) )
+  {
+    v8 = 0;
+    if ( a5 )
+    {
+      *a5 = v12;
+      return 0;
+    }
+  }
+  return v8;
+}
+
+------------------------------
+
+5098. -[GAD_SBJSON stringWithFragment:error:]  (Address: 0x2444b0)
+伪c代码:
+id __cdecl -[GAD_SBJSON stringWithFragment:error:](GAD_SBJSON *self, SEL a2, id a3, id *a4)
+{
+  return -[GAD_SBJSON stringWithObject:allowScalar:error:](self, "stringWithObject:allowScalar:error:", a3, 1, a4);
+}
+
+------------------------------
+
+5099. -[GAD_SBJSON stringWithObject:error:]  (Address: 0x2444d0)
+伪c代码:
+id __cdecl -[GAD_SBJSON stringWithObject:error:](GAD_SBJSON *self, SEL a2, id a3, id *a4)
+{
+  return -[GAD_SBJSON stringWithObject:allowScalar:error:](self, "stringWithObject:allowScalar:error:", a3, 0, a4);
+}
+
+------------------------------
+
+5100. -[GAD_SBJSON indent]  (Address: 0x2444f0)
+伪c代码:
+id __cdecl -[GAD_SBJSON indent](GAD_SBJSON *self, SEL a2)
+{
+  return objc_msgSend(
+           CFSTR("\n"),
+           "stringByPaddingToLength:withString:startingAtIndex:",
+           (2 * self->depth) | 1,
+           CFSTR(" "),
+           0);
+}
+
+------------------------------
+
+5101. -[GAD_SBJSON appendValue:into:error:]  (Address: 0x24453c)
+伪c代码:
+char __cdecl -[GAD_SBJSON appendValue:into:error:](GAD_SBJSON *self, SEL a2, id a3, id a4, id *a5)
+{
+  id v8; // r0
+  char **v9; // r0
+  char result; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  unsigned __int8 v14; // r0
+  __CFString *v15; // r3
+  __CFString *v16; // r2
+  id v17; // r0
+  id v18; // r2
+  id v19; // r2
+  id v20; // r0
+  NSString *v21; // r0
+
+  v8 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v8) )
+  {
+    v9 = &selRef_appendDictionary_into_error_;
+    return (unsigned __int8)objc_msgSend(self, *v9, a3, a4, a5) != 0;
+  }
+  v11 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v11) )
+  {
+    v9 = &selRef_appendArray_into_error_;
+    return (unsigned __int8)objc_msgSend(self, *v9, a3, a4, a5) != 0;
+  }
+  v12 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v12) )
+  {
+    v9 = &selRef_appendString_into_error_;
+    return (unsigned __int8)objc_msgSend(self, *v9, a3, a4, a5) != 0;
+  }
+  v13 = MEMORY[0x621ADC](&OBJC_CLASS___NSNumber, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v13) )
+  {
+    if ( *(_BYTE *)objc_msgSend(a3, "objCType") == 99 )
+    {
+      v14 = (unsigned __int8)objc_msgSend(a3, "boolValue");
+      v15 = CFSTR("true");
+      v16 = CFSTR("false");
+      if ( v14 )
+        v16 = CFSTR("true");
+    }
+    else
+    {
+      v16 = (__CFString *)objc_msgSend(a3, "stringValue");
+    }
+    goto LABEL_16;
+  }
+  v17 = MEMORY[0x621AE0](&OBJC_CLASS___NSNull, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v17) )
+  {
+    v16 = CFSTR("null");
+LABEL_16:
+    objc_msgSend(a4, "appendString:", v16, v15);
+    return 1;
+  }
+  if ( (unsigned __int8)objc_msgSend(a3, "respondsToSelector:", "stringValue") )
+  {
+    v18 = objc_msgSend(a3, "stringValue");
+    -[GAD_SBJSON appendString:into:error:](self, "appendString:into:error:", v18, a4, a5);
+    return 1;
+  }
+  if ( (unsigned __int8)objc_msgSend(a3, "respondsToSelector:", "description") )
+  {
+    v19 = objc_msgSend(a3, "description");
+    -[GAD_SBJSON appendString:into:error:](self, "appendString:into:error:", v19, a4, a5);
+    return 1;
+  }
+  result = 0;
+  if ( a5 )
+  {
+    v20 = objc_msgSend(a3, "class");
+    v21 = MEMORY[0x621344](
+            &OBJC_CLASS___NSString,
+            "stringWithFormat:",
+            CFSTR("JSON serialisation not supported for %@"),
+            v20);
+    err(1, (const char *)v21);
+  }
+  return result;
+}
+
+------------------------------
+
+5102. -[GAD_SBJSON appendArray:into:error:]  (Address: 0x2447b8)
+伪c代码:
+char __cdecl -[GAD_SBJSON appendArray:into:error:](GAD_SBJSON *self, SEL a2, id a3, id a4, id *a5)
+{
+  int v8; // r11
+  unsigned int v9; // r10
+  int v10; // r5
+  int v11; // r8
+  id v12; // r0
+  unsigned __int8 v13; // r1
+  char result; // r0
+  id v15; // r0
+  int v16; // [sp+8h] [bp-94h]
+  id v17; // [sp+18h] [bp-84h]
+  _BYTE v19[64]; // [sp+24h] [bp-78h] BYREF
+  __int64 v20; // [sp+64h] [bp-38h] BYREF
+  __int64 v21; // [sp+6Ch] [bp-30h]
+  __int64 v22; // [sp+74h] [bp-28h]
+  __int64 v23; // [sp+7Ch] [bp-20h]
+
+  objc_msgSend(a4, "appendString:", CFSTR("["));
+  ++self->depth;
+  v22 = 0;
+  v23 = 0;
+  v20 = 0;
+  v21 = 0;
+  v17 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v20, v19, 16);
+  if ( v17 )
+  {
+    v8 = 0;
+    v16 = *(_DWORD *)v21;
+LABEL_3:
+    v9 = 0;
+    while ( 1 )
+    {
+      if ( *(_DWORD *)v21 != v16 )
+        objc_enumerationMutation(a3);
+      v10 = 1;
+      v11 = *(_DWORD *)(HIDWORD(v20) + 4 * v9);
+      if ( (_BYTE)v8 )
+      {
+        v10 = v8;
+        objc_msgSend(a4, "appendString:", CFSTR(","));
+      }
+      if ( -[GAD_SBJSON humanReadable](self, "humanReadable") )
+      {
+        v12 = -[GAD_SBJSON indent](self, "indent");
+        objc_msgSend(a4, "appendString:", v12);
+      }
+      v13 = -[GAD_SBJSON appendValue:into:error:](self, "appendValue:into:error:", v11, a4, a5);
+      result = 0;
+      if ( !v13 )
+        break;
+      ++v9;
+      v8 = v10;
+      if ( v9 >= (unsigned int)v17 )
+      {
+        v8 = v10;
+        v17 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v20, v19, 16);
+        if ( v17 )
+          goto LABEL_3;
+        goto LABEL_13;
+      }
+    }
+  }
+  else
+  {
+LABEL_13:
+    --self->depth;
+    if ( -[GAD_SBJSON humanReadable](self, "humanReadable") )
+    {
+      if ( objc_msgSend(a3, "count") )
+      {
+        v15 = -[GAD_SBJSON indent](self, "indent");
+        objc_msgSend(a4, "appendString:", v15);
+      }
+    }
+    objc_msgSend(a4, "appendString:", CFSTR("]"));
+    return 1;
+  }
+  return result;
+}
+
+------------------------------
+
+5103. -[GAD_SBJSON appendDictionary:into:error:]  (Address: 0x24496c)
+伪c代码:
+char __cdecl -[GAD_SBJSON appendDictionary:into:error:](GAD_SBJSON *self, SEL a2, id a3, id a4, id *a5)
+{
+  unsigned __int8 v8; // r8
+  id v9; // r6
+  unsigned __int8 v10; // r0
+  __CFString *v11; // r2
+  id v12; // r5
+  int v13; // r10
+  unsigned int i; // r11
+  void *v15; // r6
+  int v16; // r0
+  id v17; // r0
+  id v18; // r0
+  unsigned __int8 v19; // r1
+  char result; // r0
+  id v21; // r0
+  NSString *v22; // r1
+  id v23; // r0
+  int v24; // [sp+8h] [bp-B0h]
+  id v25; // [sp+24h] [bp-94h]
+  __CFString *v26; // [sp+28h] [bp-90h]
+  id v28; // [sp+34h] [bp-84h]
+  int v29; // [sp+38h] [bp-80h]
+  _BYTE v30[64]; // [sp+40h] [bp-78h] BYREF
+  __int64 v31; // [sp+80h] [bp-38h] BYREF
+  __int64 v32; // [sp+88h] [bp-30h]
+  __int64 v33; // [sp+90h] [bp-28h]
+  __int64 v34; // [sp+98h] [bp-20h]
+
+  objc_msgSend(a4, "appendString:", CFSTR("{"));
+  ++self->depth;
+  v8 = -[GAD_SBJSON humanReadable](self, "humanReadable");
+  v9 = objc_msgSend(a3, "allKeys");
+  v10 = -[GAD_SBJSON sortKeys](self, "sortKeys");
+  v11 = CFSTR(":");
+  if ( v8 )
+    v11 = CFSTR(" : ");
+  v26 = v11;
+  v12 = a4;
+  if ( v10 )
+    v9 = objc_msgSend(v9, "sortedArrayUsingSelector:", "compare:");
+  v25 = v9;
+  v33 = 0;
+  v34 = 0;
+  v31 = 0;
+  v32 = 0;
+  v28 = objc_msgSend(v9, "countByEnumeratingWithState:objects:count:", &v31, v30, 16);
+  if ( v28 )
+  {
+    v13 = 0;
+    v24 = *(_DWORD *)v32;
+    while ( 2 )
+    {
+      for ( i = 0; i < (unsigned int)v28; ++i )
+      {
+        if ( *(_DWORD *)v32 != v24 )
+          objc_enumerationMutation(v9);
+        v15 = *(void **)(HIDWORD(v31) + 4 * i);
+        v16 = 1;
+        if ( (_BYTE)v13 )
+        {
+          objc_msgSend(v12, "appendString:", CFSTR(","));
+          v16 = v13;
+        }
+        v29 = v16;
+        if ( -[GAD_SBJSON humanReadable](self, "humanReadable") )
+        {
+          v17 = -[GAD_SBJSON indent](self, "indent");
+          objc_msgSend(v12, "appendString:", v17);
+        }
+        v18 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+        if ( !(unsigned __int8)objc_msgSend(v15, "isKindOfClass:", v18) )
+        {
+          result = 0;
+          if ( a5 )
+            err(1, (const char *)CFSTR("JSON object key must be string"));
+          return result;
+        }
+        v19 = -[GAD_SBJSON appendString:into:error:](self, "appendString:into:error:", v15, v12, a5);
+        result = 0;
+        if ( !v19 )
+          return result;
+        objc_msgSend(v12, "appendString:", v26);
+        v21 = objc_msgSend(a3, "objectForKey:", v15);
+        if ( !-[GAD_SBJSON appendValue:into:error:](self, "appendValue:into:error:", v21, v12, a5) )
+        {
+          result = 0;
+          if ( a5 )
+          {
+            v22 = MEMORY[0x621344](
+                    &OBJC_CLASS___NSString,
+                    "stringWithFormat:",
+                    CFSTR("Unsupported value for key %@ in object"),
+                    v15);
+            err(1, (const char *)v22);
+          }
+          return result;
+        }
+        v9 = v25;
+        v13 = v29;
+      }
+      v13 = v29;
+      v28 = objc_msgSend(v25, "countByEnumeratingWithState:objects:count:", &v31, v30, 16);
+      if ( v28 )
+        continue;
+      break;
+    }
+  }
+  --self->depth;
+  if ( -[GAD_SBJSON humanReadable](self, "humanReadable") && objc_msgSend(a3, "count") )
+  {
+    v23 = -[GAD_SBJSON indent](self, "indent");
+    objc_msgSend(v12, "appendString:", v23);
+  }
+  objc_msgSend(v12, "appendString:", CFSTR("}"));
+  return 1;
+}
+
+------------------------------
+
+5104. -[GAD_SBJSON appendString:into:error:]  (Address: 0x244c7c)
+伪c代码:
+char __cdecl -[GAD_SBJSON appendString:into:error:](GAD_SBJSON *self, SEL a2, id a3, id a4, id *a5)
+{
+  NSMutableCharacterSet *v7; // r0
+  id v8; // r10
+  int v9; // r8
+  int v10; // r0
+  int v12; // [sp+4h] [bp-20h] BYREF
+  int v13; // [sp+8h] [bp-1Ch]
+
+  if ( !-[GAD_SBJSON appendString:into:error:].kEscapeChars )
+  {
+    v7 = MEMORY[0x621AE4](&OBJC_CLASS___NSMutableCharacterSet, "characterSetWithRange:", 0, 32);
+    -[GAD_SBJSON appendString:into:error:].kEscapeChars = MEMORY[0x621AE8](v7, "retain");
+    objc_msgSend((id)-[GAD_SBJSON appendString:into:error:].kEscapeChars, "addCharactersInString:", CFSTR("\"\\"));
+  }
+  objc_msgSend(a4, "appendString:", CFSTR("\""));
+  if ( a3 )
+  {
+    objc_msgSend_stret(&v12, (SEL)a3, "rangeOfCharacterFromSet:", -[GAD_SBJSON appendString:into:error:].kEscapeChars);
+    if ( !v13 )
+      goto LABEL_6;
+    v8 = objc_msgSend(a3, "length");
+    if ( !v8 )
+      goto LABEL_26;
+    v9 = 0;
+    while ( 1 )
+    {
+      v10 = (int)objc_msgSend(a3, "characterAtIndex:", v9);
+      if ( v10 > 91 )
+      {
+        if ( v10 != 92 )
+          goto LABEL_22;
+        objc_msgSend(a4, "appendString:", CFSTR("\\\\"));
+      }
+      else
+      {
+        if ( v10 <= 33 )
+        {
+          switch ( v10 )
+          {
+            case 8:
+              objc_msgSend(a4, "appendString:", CFSTR("\\b"));
+              break;
+            case 9:
+              objc_msgSend(a4, "appendString:", CFSTR("\\t"));
+              break;
+            case 10:
+              objc_msgSend(a4, "appendString:", CFSTR("\\n"));
+              break;
+            case 12:
+              objc_msgSend(a4, "appendString:", CFSTR("\\f"));
+              break;
+            case 13:
+              objc_msgSend(a4, "appendString:", CFSTR("\\r"));
+              break;
+            default:
+              goto LABEL_22;
+          }
+          goto LABEL_25;
+        }
+        if ( v10 != 34 )
+        {
+LABEL_22:
+          if ( (unsigned int)v10 > 0x1F )
+            objc_msgSend(a4, "appendFormat:", CFSTR("%C"));
+          else
+            objc_msgSend(a4, "appendFormat:", CFSTR("\\u%04x"));
+          goto LABEL_25;
+        }
+        objc_msgSend(a4, "appendString:", CFSTR("\\\""));
+      }
+LABEL_25:
+      if ( v8 == (id)++v9 )
+        goto LABEL_26;
+    }
+  }
+  v13 = 0;
+  v12 = 0;
+LABEL_6:
+  objc_msgSend(a4, "appendString:", a3);
+LABEL_26:
+  objc_msgSend(a4, "appendString:", CFSTR("\""));
+  return 1;
+}
+
+------------------------------
+
+5105. -[GAD_SBJSON objectWithString:allowScalar:error:]  (Address: 0x244e44)
+伪c代码:
+id __cdecl -[GAD_SBJSON objectWithString:allowScalar:error:](GAD_SBJSON *self, SEL a2, id a3, char a4, id *a5)
+{
+  id result; // r0
+  void *v9; // r5
+  id v10; // r0
+  void *v11; // r5
+  id v12; // r0
+  NSAssertionHandler *v13; // r4
+  NSString *v14; // r0
+  void *v16; // [sp+14h] [bp-20h] BYREF
+  void *v17; // [sp+18h] [bp-1Ch] BYREF
+
+  if ( a3 )
+  {
+    self->depth = 0;
+    self->c = (const char *)objc_msgSend(a3, "UTF8String");
+    v16 = 0;
+    if ( -[GAD_SBJSON scanValue:error:](self, "scanValue:error:", &v17, &v16) )
+    {
+      if ( -[GAD_SBJSON scanIsAtEnd](self, "scanIsAtEnd") )
+      {
+        if ( a4
+          || (v9 = v17,
+              v10 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class"),
+              (unsigned __int8)objc_msgSend(v9, "isKindOfClass:", v10))
+          || (v11 = v17,
+              v12 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class"),
+              (unsigned __int8)objc_msgSend(v11, "isKindOfClass:", v12)) )
+        {
+          result = v17;
+          if ( !v17 )
+          {
+            v13 = MEMORY[0x6215C0](&OBJC_CLASS___NSAssertionHandler, "currentHandler");
+            v14 = MEMORY[0x6212C4](
+                    &OBJC_CLASS___NSString,
+                    "stringWithUTF8String:",
+                    "/Volumes/BuildData/pulse-data/agents/wpyj30.hot/recipes/157406957/base/branches/googleads_nextgen_ip"
+                    "hone_release_branch/googlemac/iPhone/GoogleAds/NextGen/../ThirdParty/json-framework/SBJSON.m");
+            MEMORY[0x6215D4](
+              v13,
+              "handleFailureInMethod:object:file:lineNumber:description:",
+              a2,
+              self,
+              v14,
+              362,
+              CFSTR("Should have a valid object from %@"),
+              a3);
+            return v17;
+          }
+        }
+        else
+        {
+          result = 0;
+          if ( a5 )
+            err(4, (const char *)CFSTR("Valid fragment, but not JSON"));
+        }
+      }
+      else
+      {
+        result = 0;
+        if ( a5 )
+          err(10, (const char *)CFSTR("Garbage after JSON"));
+      }
+    }
+    else
+    {
+      result = 0;
+      if ( a5 )
+      {
+        *a5 = v16;
+        return 0;
+      }
+    }
+  }
+  else
+  {
+    result = 0;
+    if ( a5 )
+      err(12, (const char *)CFSTR("Input was 'nil'"));
+  }
+  return result;
+}
+
+------------------------------
+
+5106. -[GAD_SBJSON fragmentWithString:error:]  (Address: 0x245010)
+伪c代码:
+id __cdecl -[GAD_SBJSON fragmentWithString:error:](GAD_SBJSON *self, SEL a2, id a3, id *a4)
+{
+  return -[GAD_SBJSON objectWithString:allowScalar:error:](self, "objectWithString:allowScalar:error:", a3, 1, a4);
+}
+
+------------------------------
+
+5107. -[GAD_SBJSON objectWithString:error:]  (Address: 0x245030)
+伪c代码:
+id __cdecl -[GAD_SBJSON objectWithString:error:](GAD_SBJSON *self, SEL a2, id a3, id *a4)
+{
+  return -[GAD_SBJSON objectWithString:allowScalar:error:](self, "objectWithString:allowScalar:error:", a3, 0, a4);
+}
+
+------------------------------
+
+5108. -[GAD_SBJSON scanValue:error:]  (Address: 0x245050)
+伪c代码:
+char __cdecl -[GAD_SBJSON scanValue:error:](GAD_SBJSON *self, SEL a2, id *a3, id *a4)
+{
+  const char *c; // r1
+  __darwin_ct_rune_t v8; // r0
+  __uint32_t v9; // r0
+  int v10; // r0
+  int v11; // r0
+  char result; // r0
+  char **v13; // r0
+
+  do
+  {
+    c = self->c;
+    v8 = *c;
+    if ( v8 < 0 )
+    {
+      v10 = __maskrune(v8, 0x4000u);
+      c = self->c;
+      v9 = v10 != 0;
+    }
+    else
+    {
+      v9 = (_DefaultRuneLocale.__runetype[v8] >> 14) & 1;
+    }
+    self->c = c + 1;
+  }
+  while ( v9 );
+  v11 = *c;
+  if ( v11 <= 33 )
+  {
+    if ( !*c )
+    {
+      result = 0;
+      if ( a4 )
+        err(11, (const char *)CFSTR("Unexpected end of string"));
+      return result;
+    }
+    goto LABEL_32;
+  }
+  if ( v11 <= 42 )
+  {
+    if ( v11 == 34 )
+    {
+      v13 = &selRef_scanRestOfString_error_;
+      return (unsigned __int8)objc_msgSend(self, *v13, a3, a4);
+    }
+    goto LABEL_32;
+  }
+  if ( v11 > 90 )
+  {
+    if ( v11 > 101 )
+    {
+      if ( v11 > 109 )
+      {
+        switch ( v11 )
+        {
+          case 'n':
+            v13 = &selRef_scanRestOfNull_error_;
+            return (unsigned __int8)objc_msgSend(self, *v13, a3, a4);
+          case 't':
+            v13 = &selRef_scanRestOfTrue_error_;
+            return (unsigned __int8)objc_msgSend(self, *v13, a3, a4);
+          case '{':
+            v13 = &selRef_scanRestOfDictionary_error_;
+            return (unsigned __int8)objc_msgSend(self, *v13, a3, a4);
+        }
+      }
+      else if ( v11 == 102 )
+      {
+        v13 = &selRef_scanRestOfFalse_error_;
+        return (unsigned __int8)objc_msgSend(self, *v13, a3, a4);
+      }
+    }
+    else if ( v11 == 91 )
+    {
+      v13 = &selRef_scanRestOfArray_error_;
+      return (unsigned __int8)objc_msgSend(self, *v13, a3, a4);
+    }
+LABEL_32:
+    result = 0;
+    if ( a4 )
+      err(3, (const char *)CFSTR("Unrecognised leading character"));
+    return result;
+  }
+  if ( v11 != 43 )
+  {
+    if ( v11 == 45 || (unsigned int)(v11 - 48) < 0xA )
+    {
+      --self->c;
+      return -[GAD_SBJSON scanNumber:error:](self, "scanNumber:error:", a3, a4);
+    }
+    goto LABEL_32;
+  }
+  result = 0;
+  if ( a4 )
+    err(2, (const char *)CFSTR("Leading + disallowed in number"));
+  return result;
+}
+
+------------------------------
+
+5109. -[GAD_SBJSON scanRestOfTrue:error:]  (Address: 0x2451a4)
+伪c代码:
+char __cdecl -[GAD_SBJSON scanRestOfTrue:error:](GAD_SBJSON *self, SEL a2, id *a3, id *a4)
+{
+  const char *c; // r5
+  char v8; // r6
+
+  c = self->c;
+  if ( !strncmp(c, "rue", 3u) )
+  {
+    self->c = c + 3;
+    v8 = 1;
+    *a3 = MEMORY[0x621554](&OBJC_CLASS___NSNumber, "numberWithBool:", 1);
+  }
+  else
+  {
+    v8 = 0;
+    if ( a4 )
+      err(3, (const char *)CFSTR("Expected 'true'"));
+  }
+  return v8;
+}
+
+------------------------------
+
+5110. -[GAD_SBJSON scanRestOfFalse:error:]  (Address: 0x245224)
+伪c代码:
+char __cdecl -[GAD_SBJSON scanRestOfFalse:error:](GAD_SBJSON *self, SEL a2, id *a3, id *a4)
+{
+  const char *c; // r5
+  char result; // r0
+
+  c = self->c;
+  if ( !strncmp(c, "alse", 4u) )
+  {
+    self->c = c + 4;
+    *a3 = MEMORY[0x621554](&OBJC_CLASS___NSNumber, "numberWithBool:", 0);
+    return 1;
+  }
+  else
+  {
+    result = 0;
+    if ( a4 )
+      err(3, (const char *)CFSTR("Expected 'false'"));
+  }
+  return result;
+}
+
+------------------------------
+
+5111. -[GAD_SBJSON scanRestOfNull:error:]  (Address: 0x2452a4)
+伪c代码:
+char __cdecl -[GAD_SBJSON scanRestOfNull:error:](GAD_SBJSON *self, SEL a2, id *a3, id *a4)
+{
+  const char *c; // r5
+  char result; // r0
+
+  c = self->c;
+  if ( !strncmp(c, "ull", 3u) )
+  {
+    self->c = c + 3;
+    *a3 = MEMORY[0x621AEC](&OBJC_CLASS___NSNull, "null");
+    return 1;
+  }
+  else
+  {
+    result = 0;
+    if ( a4 )
+      err(3, (const char *)CFSTR("Expected 'null'"));
+  }
+  return result;
+}
+
+------------------------------
+
+5112. -[GAD_SBJSON scanRestOfArray:error:]  (Address: 0x245320)
+伪c代码:
+char __cdecl -[GAD_SBJSON scanRestOfArray:error:](GAD_SBJSON *self, SEL a2, id *a3, id *a4)
+{
+  unsigned int v7; // r1
+  char result; // r0
+  const char *v9; // r2
+  __darwin_ct_rune_t v10; // r0
+  __uint32_t v11; // r0
+  const char *v12; // r2
+  __darwin_ct_rune_t v13; // r0
+  __uint32_t v14; // r0
+  int v15; // r0
+  int v16; // r0
+  const char *c; // r2
+  char v18; // r0
+  __uint32_t v19; // r0
+  int v20; // r0
+  _DWORD v21[7]; // [sp+0h] [bp-1Ch] BYREF
+
+  if ( self->maxDepth && (v7 = self->depth + 1, self->depth = v7, v7 > self->maxDepth) )
+  {
+    result = 0;
+    if ( a4 )
+      err(7, (const char *)CFSTR("Nested too deep"));
+  }
+  else
+  {
+    *a3 = MEMORY[0x621500](&OBJC_CLASS___NSMutableArray, "arrayWithCapacity:", 8);
+    while ( 1 )
+    {
+      c = self->c;
+      v18 = *c;
+      if ( !*c )
+        break;
+      while ( 1 )
+      {
+        if ( v18 < 0 )
+        {
+          v20 = __maskrune(v18, 0x4000u);
+          c = self->c;
+          v19 = v20 != 0;
+        }
+        else
+        {
+          v19 = (_DefaultRuneLocale.__runetype[v18] >> 14) & 1;
+        }
+        if ( !v19 )
+          break;
+        self->c = c + 1;
+        c = self->c;
+        v18 = *c;
+      }
+      if ( *c == 93 )
+      {
+        self->c = c + 1;
+        if ( c )
+        {
+          --self->depth;
+          return 1;
+        }
+      }
+      if ( !-[GAD_SBJSON scanValue:error:](self, "scanValue:error:", v21, a4) )
+      {
+        result = 0;
+        if ( a4 )
+        {
+          *a4 = (id)errWithUnderlier(3, (int)a4, (char *)CFSTR("Expected value while parsing array"));
+          return 0;
+        }
+        return result;
+      }
+      objc_msgSend(*a3, "addObject:", v21[0]);
+      while ( 1 )
+      {
+        v9 = self->c;
+        v10 = *v9;
+        if ( v10 < 0 )
+        {
+          v16 = __maskrune(v10, 0x4000u);
+          v9 = self->c;
+          v11 = v16 != 0;
+        }
+        else
+        {
+          v11 = (_DefaultRuneLocale.__runetype[v10] >> 14) & 1;
+        }
+        if ( !v11 )
+          break;
+        self->c = v9 + 1;
+      }
+      if ( *v9 == 44 )
+      {
+        self->c = v9 + 1;
+        if ( v9 )
+        {
+          while ( 1 )
+          {
+            v12 = self->c;
+            v13 = *v12;
+            if ( v13 < 0 )
+            {
+              v15 = __maskrune(v13, 0x4000u);
+              v12 = self->c;
+              v14 = v15 != 0;
+            }
+            else
+            {
+              v14 = (_DefaultRuneLocale.__runetype[v13] >> 14) & 1;
+            }
+            if ( !v14 )
+              break;
+            self->c = v12 + 1;
+          }
+          if ( *v12 == 93 )
+          {
+            result = 0;
+            if ( a4 )
+              err(9, (const char *)CFSTR("Trailing comma disallowed in array"));
+            return result;
+          }
+        }
+      }
+    }
+    result = 0;
+    if ( a4 )
+      err(11, (const char *)CFSTR("End of input while parsing array"));
+  }
+  return result;
+}
+
+------------------------------
+
+5114. -[GAD_SBJSON scanRestOfDictionary:error:]  (Address: 0x2455c0)
+伪c代码:
+char __cdecl -[GAD_SBJSON scanRestOfDictionary:error:](GAD_SBJSON *self, SEL a2, id *a3, id *a4)
+{
+  unsigned int v6; // r1
+  char result; // r0
+  const char *v8; // r2
+  __darwin_ct_rune_t v9; // r0
+  __uint32_t v10; // r0
+  const char *v11; // r2
+  __darwin_ct_rune_t v12; // r0
+  __uint32_t v13; // r0
+  int v14; // r0
+  const char *v15; // r2
+  __darwin_ct_rune_t v16; // r0
+  __uint32_t v17; // r0
+  int v18; // r0
+  int v19; // r0
+  const char *c; // r2
+  char v21; // r0
+  __uint32_t v22; // r0
+  int v23; // r0
+  int v24; // r0
+  char *v25; // r2
+  int v27; // [sp+4h] [bp-20h] BYREF
+  _DWORD v28[7]; // [sp+8h] [bp-1Ch] BYREF
+
+  if ( self->maxDepth && (v6 = self->depth + 1, self->depth = v6, v6 > self->maxDepth) )
+  {
+    result = 0;
+    if ( a4 )
+      err(7, (const char *)CFSTR("Nested too deep"));
+  }
+  else
+  {
+    *a3 = MEMORY[0x621AF0](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithCapacity:", 7);
+    while ( 1 )
+    {
+      c = self->c;
+      v21 = *c;
+      if ( !*c )
+        break;
+      while ( 1 )
+      {
+        if ( v21 < 0 )
+        {
+          v23 = __maskrune(v21, 0x4000u);
+          c = self->c;
+          v22 = v23 != 0;
+        }
+        else
+        {
+          v22 = (_DefaultRuneLocale.__runetype[v21] >> 14) & 1;
+        }
+        if ( !v22 )
+          break;
+        self->c = c + 1;
+        c = self->c;
+        v21 = *c;
+      }
+      v24 = *(unsigned __int8 *)c;
+      if ( v24 == 125 )
+      {
+        self->c = c + 1;
+        if ( c )
+        {
+          --self->depth;
+          return 1;
+        }
+        c = self->c;
+        LOBYTE(v24) = *c;
+      }
+      if ( (unsigned __int8)v24 != 34
+        || (self->c = c + 1, !c)
+        || !-[GAD_SBJSON scanRestOfString:error:](self, "scanRestOfString:error:", v28, a4) )
+      {
+        result = 0;
+        if ( !a4 )
+          return result;
+        v25 = (char *)CFSTR("Object key string expected");
+LABEL_48:
+        *a4 = errWithUnderlier(3, a4, v25);
+        return 0;
+      }
+      while ( 1 )
+      {
+        v15 = self->c;
+        v16 = *v15;
+        if ( v16 < 0 )
+        {
+          v18 = __maskrune(v16, 0x4000u);
+          v15 = self->c;
+          v17 = v18 != 0;
+        }
+        else
+        {
+          v17 = (_DefaultRuneLocale.__runetype[v16] >> 14) & 1;
+        }
+        if ( !v17 )
+          break;
+        self->c = v15 + 1;
+      }
+      if ( *v15 != 58 )
+      {
+        result = 0;
+        if ( a4 )
+          err(3, (const char *)CFSTR("Expected ':' separating key and value"));
+        return result;
+      }
+      self->c = v15 + 1;
+      if ( !-[GAD_SBJSON scanValue:error:](self, "scanValue:error:", &v27, a4) )
+      {
+        v25 = MEMORY[0x621344](
+                &OBJC_CLASS___NSString,
+                "stringWithFormat:",
+                CFSTR("Object value expected for key: %@"),
+                v28[0]);
+        result = 0;
+        if ( !a4 )
+          return result;
+        goto LABEL_48;
+      }
+      objc_msgSend(*a3, "setObject:forKey:", v27, v28[0]);
+      while ( 1 )
+      {
+        v8 = self->c;
+        v9 = *v8;
+        if ( v9 < 0 )
+        {
+          v19 = __maskrune(v9, 0x4000u);
+          v8 = self->c;
+          v10 = v19 != 0;
+        }
+        else
+        {
+          v10 = (_DefaultRuneLocale.__runetype[v9] >> 14) & 1;
+        }
+        if ( !v10 )
+          break;
+        self->c = v8 + 1;
+      }
+      if ( *v8 == 44 )
+      {
+        self->c = v8 + 1;
+        if ( v8 )
+        {
+          while ( 1 )
+          {
+            v11 = self->c;
+            v12 = *v11;
+            if ( v12 < 0 )
+            {
+              v14 = __maskrune(v12, 0x4000u);
+              v11 = self->c;
+              v13 = v14 != 0;
+            }
+            else
+            {
+              v13 = (_DefaultRuneLocale.__runetype[v12] >> 14) & 1;
+            }
+            if ( !v13 )
+              break;
+            self->c = v11 + 1;
+          }
+          if ( *v11 == 125 )
+          {
+            result = 0;
+            if ( a4 )
+              err(9, (const char *)CFSTR("Trailing comma disallowed in object"));
+            return result;
+          }
+        }
+      }
+    }
+    result = 0;
+    if ( a4 )
+      err(11, (const char *)CFSTR("End of input while parsing object"));
+  }
+  return result;
+}
+
+------------------------------
+
+5115. -[GAD_SBJSON scanRestOfString:error:]  (Address: 0x2458a0)
+伪c代码:
+char __cdecl -[GAD_SBJSON scanRestOfString:error:](GAD_SBJSON *self, SEL a2, id *a3, id *a4)
+{
+  const char *c; // r0
+  size_t v8; // r8
+  NSString *v9; // r0
+  NSString *v10; // r10
+  const char *v11; // r2
+  int v12; // r1
+  unsigned __int16 v13; // r1
+  NSString *v14; // r1
+  NSString *v15; // r1
+  char result; // r0
+  unsigned __int16 v17[14]; // [sp+20h] [bp-1Ch] BYREF
+
+  *a3 = MEMORY[0x6218D8](&OBJC_CLASS___NSMutableString, "stringWithCapacity:", 16);
+  c = self->c;
+  while ( 2 )
+  {
+    v8 = strcspn(c, ctrl);
+    if ( v8 )
+    {
+      v9 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+      v10 = MEMORY[0x621AF4](v9, "initWithBytesNoCopy:length:encoding:freeWhenDone:", self->c, v8, 4, 0);
+      if ( v10 )
+      {
+        objc_msgSend(*a3, "appendString:", v10);
+        MEMORY[0x621264](v10, "release");
+        self->c += v8;
+      }
+    }
+    v11 = self->c;
+    v12 = *(unsigned __int8 *)v11;
+    if ( v12 != 92 )
+    {
+      if ( v12 == 34 )
+      {
+        self->c = v11 + 1;
+        return 1;
+      }
+      if ( (char)v12 <= 31 )
+      {
+        result = 0;
+        if ( a4 )
+        {
+          v15 = MEMORY[0x621344](
+                  &OBJC_CLASS___NSString,
+                  "stringWithFormat:",
+                  CFSTR("Unescaped control character '0x%x'"),
+                  (char)v12);
+          err(5, (const char *)v15);
+        }
+        return result;
+      }
+      NSLog(&cfstr_ShouldNotBeAbl.isa);
+      goto LABEL_9;
+    }
+    self->c = v11 + 1;
+    v13 = v11[1];
+    v17[0] = v13;
+    if ( v13 <= 0x2Eu )
+    {
+      if ( v13 != 34 )
+        goto LABEL_26;
+      goto LABEL_31;
+    }
+    if ( v13 <= 0x5Bu )
+    {
+      if ( v13 != 47 )
+        goto LABEL_26;
+      goto LABEL_31;
+    }
+    if ( v13 <= 0x61u )
+    {
+      if ( v13 != 92 )
+      {
+LABEL_26:
+        result = 0;
+        if ( a4 )
+        {
+          v14 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Illegal escape sequence '0x%x'"));
+          err(8, (const char *)v14);
+        }
+        return result;
+      }
+      goto LABEL_31;
+    }
+    if ( v13 <= 0x6Du )
+    {
+      if ( v13 == 98 )
+      {
+        v13 = 8;
+      }
+      else
+      {
+        if ( v13 != 102 )
+          goto LABEL_26;
+        v13 = 12;
+      }
+LABEL_30:
+      v17[0] = v13;
+      goto LABEL_31;
+    }
+    switch ( v13 )
+    {
+      case 'n':
+        v13 = 10;
+        goto LABEL_30;
+      case 'r':
+        v13 = 13;
+        goto LABEL_30;
+      case 't':
+        v13 = 9;
+        goto LABEL_30;
+      case 'u':
+        ++self->c;
+        if ( -[GAD_SBJSON scanUnicodeChar:error:](self, "scanUnicodeChar:error:", v17, a4) )
+        {
+          --self->c;
+          v13 = v17[0];
+LABEL_31:
+          objc_msgSend(*a3, "appendFormat:", CFSTR("%C"), v13);
+          ++self->c;
+LABEL_9:
+          c = self->c;
+          if ( !*c )
+          {
+            result = 0;
+            if ( a4 )
+              err(11, (const char *)CFSTR("Unexpected EOF while parsing string"));
+            return result;
+          }
+          continue;
+        }
+        result = 0;
+        if ( a4 )
+        {
+          *a4 = errWithUnderlier(6, a4, (char *)CFSTR("Broken unicode character"));
+          return 0;
+        }
+        return result;
+      default:
+        goto LABEL_26;
+    }
+  }
+}
+
+------------------------------
+
+5116. -[GAD_SBJSON scanUnicodeChar:error:]  (Address: 0x245b28)
+伪c代码:
+char __cdecl -[GAD_SBJSON scanUnicodeChar:error:](GAD_SBJSON *self, SEL a2, unsigned __int16 *a3, id *a4)
+{
+  char result; // r0
+  unsigned __int16 v8; // r0
+  const char *c; // r2
+  const char *v10; // r2
+  const char *v11; // r1
+  const char *v12; // r1
+  __int16 v13; // [sp+0h] [bp-18h] BYREF
+  unsigned __int16 v14[10]; // [sp+4h] [bp-14h] BYREF
+
+  if ( !-[GAD_SBJSON scanHexQuad:error:](self, "scanHexQuad:error:", v14, a4) )
+  {
+    result = 0;
+    if ( a4 )
+      err(6, (const char *)CFSTR("Missing hex quad"));
+    return result;
+  }
+  v8 = v14[0];
+  if ( v14[0] < 0xD800u )
+    goto LABEL_20;
+  if ( v14[0] < 0xDC00u )
+  {
+    c = self->c;
+    if ( *c != 92
+      || (v10 = c + 1, (self->c = v10) == 0)
+      || (v11 = self->c, *v11 != 117)
+      || (v12 = v11 + 1, (self->c = v12) == 0)
+      || !-[GAD_SBJSON scanHexQuad:error:](self, "scanHexQuad:error:", &v13, a4) )
+    {
+      result = 0;
+      if ( a4 )
+      {
+        *a4 = errWithUnderlier(6, a4, (char *)CFSTR("Missing low character in surrogate pair"));
+        return 0;
+      }
+      return result;
+    }
+    if ( (unsigned __int16)(v13 + 9216) >= 0x3FFu )
+    {
+      result = 0;
+      if ( a4 )
+        err(6, (const char *)CFSTR("Invalid low surrogate char"));
+      return result;
+    }
+    v8 = v13 + (v14[0] << 10) + 9216;
+    v14[0] = v8;
+LABEL_20:
+    *a3 = v8;
+    return 1;
+  }
+  if ( v14[0] >= 0xE000u )
+    goto LABEL_20;
+  result = 0;
+  if ( a4 )
+    err(6, (const char *)CFSTR("Invalid high character in surrogate pair"));
+  return result;
+}
+
+------------------------------
+
+5117. -[GAD_SBJSON scanHexQuad:error:]  (Address: 0x245c2c)
+伪c代码:
+char __cdecl -[GAD_SBJSON scanHexQuad:error:](GAD_SBJSON *self, SEL a2, unsigned __int16 *a3, id *a4)
+{
+  int v5; // r3
+  char v6; // r1
+  const char *c; // r4
+  unsigned __int16 v8; // r6
+  unsigned int v9; // r1
+
+  *a3 = 0;
+  v5 = -1;
+  while ( 1 )
+  {
+    ++v5;
+    v6 = 1;
+    if ( v5 > 3 )
+      return v6;
+    c = self->c;
+    v8 = *c;
+    self->c = c + 1;
+    v9 = v8 - 48;
+    if ( v9 >= 0xA )
+    {
+      if ( (unsigned int)v8 - 97 > 5 )
+      {
+        if ( v8 < 0x41u )
+          goto LABEL_11;
+        v9 = v8 - 55;
+        if ( v8 >= 0x47u )
+          v9 = -1;
+      }
+      else
+      {
+        v9 = v8 - 87;
+      }
+      if ( v9 == -1 )
+      {
+LABEL_11:
+        v6 = 0;
+        if ( a4 )
+          err(6, (const char *)CFSTR("Missing hex digit in quad"));
+        return v6;
+      }
+    }
+    *a3 = v9 + 16 * *a3;
+  }
+}
+
+------------------------------
+
+5118. -[GAD_SBJSON scanNumber:error:]  (Address: 0x245cc0)
+伪c代码:
+char __cdecl -[GAD_SBJSON scanNumber:error:](GAD_SBJSON *self, SEL a2, id *a3, id *a4)
+{
+  const char *c; // r10
+  int v8; // r1
+  const char *v9; // r3
+  const char *v10; // r2
+  char result; // r0
+  const char *v12; // r3
+  const char *v13; // r1
+  bool v14; // zf
+  NSString *v15; // r0
+  NSString *v16; // r5
+  NSDecimalNumber *v17; // r1
+
+  c = self->c;
+  v8 = *(unsigned __int8 *)c;
+  if ( v8 == 45 )
+  {
+    self->c = c + 1;
+    v9 = self->c;
+    LOBYTE(v8) = *v9;
+  }
+  else
+  {
+    v9 = self->c;
+  }
+  if ( (unsigned __int8)v8 != 48 )
+  {
+    v10 = v9;
+LABEL_6:
+    if ( ((v8 & 0x80u) != 0 || (_DefaultRuneLocale.__runetype[(char)v8] & 0x400) == 0) && v10 != c )
+    {
+      result = 0;
+      if ( a4 )
+        err(2, (const char *)CFSTR("No digits after initial minus"));
+      return result;
+    }
+    while ( (v8 & 0x80u) == 0 )
+    {
+      if ( (_DefaultRuneLocale.__runetype[(char)v8] & 0x400) == 0 )
+        goto LABEL_19;
+      self->c = v10 + 1;
+      v10 = self->c;
+      LOBYTE(v8) = *v10;
+    }
+    goto LABEL_22;
+  }
+  self->c = v9 + 1;
+  v10 = self->c;
+  v8 = *v10;
+  if ( !v9 )
+    goto LABEL_6;
+  if ( v8 >= 0 )
+  {
+    if ( (_DefaultRuneLocale.__runetype[v8] & 0x400) != 0 )
+    {
+      result = 0;
+      if ( a4 )
+        err(2, (const char *)CFSTR("Leading 0 disallowed in number"));
+      return result;
+    }
+LABEL_19:
+    if ( (unsigned __int8)v8 == 46 )
+    {
+      self->c = v10 + 1;
+      v12 = self->c;
+      v8 = *v12;
+      if ( v10 )
+      {
+        if ( v8 < 0 || (_DefaultRuneLocale.__runetype[v8] & 0x400) == 0 )
+        {
+          result = 0;
+          if ( a4 )
+            err(2, (const char *)CFSTR("No digits after decimal point"));
+          return result;
+        }
+        while ( (v8 & 0x80u) == 0 && (_DefaultRuneLocale.__runetype[(char)v8] & 0x400) != 0 )
+        {
+          self->c = v12 + 1;
+          v12 = self->c;
+          LOBYTE(v8) = *v12;
+        }
+      }
+      v10 = v12;
+    }
+  }
+LABEL_22:
+  if ( ((unsigned __int8)v8 | 0x20) == 0x65 )
+  {
+    self->c = v10 + 1;
+    v13 = self->c;
+    v10 = (const char *)*(unsigned __int8 *)v13;
+    v14 = v10 == (const char *)43;
+    if ( v10 != (const char *)43 )
+      v14 = v10 == (const char *)45;
+    if ( v14 )
+    {
+      self->c = v13 + 1;
+      v13 = self->c;
+      LOBYTE(v10) = *v13;
+    }
+    if ( (char)v10 < 0 || (_DefaultRuneLocale.__runetype[(char)v10] & 0x400) == 0 )
+    {
+      result = 0;
+      if ( a4 )
+        err(2, (const char *)CFSTR("No digits after exponent"));
+      return result;
+    }
+    while ( 1 )
+    {
+      v10 = (const char *)(char)v10;
+      if ( (char)v10 < 0 )
+        break;
+      v10 = (const char *)BYTE1(_DefaultRuneLocale.__runetype[(char)v10]);
+      if ( ((unsigned __int8)v10 & 4) == 0 )
+        break;
+      self->c = v13 + 1;
+      v13 = self->c;
+      LOBYTE(v10) = *v13;
+    }
+  }
+  v15 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc", v10);
+  v16 = MEMORY[0x621AF4](v15, "initWithBytesNoCopy:length:encoding:freeWhenDone:", c, self->c - c, 4, 0);
+  MEMORY[0x621AFC](v16, "autorelease");
+  if ( !v16
+    || (v17 = MEMORY[0x621AF8](&OBJC_CLASS___NSDecimalNumber, "decimalNumberWithString:", v16),
+        result = 1,
+        (*a3 = v17) == 0) )
+  {
+    result = 0;
+    if ( a4 )
+      err(2, (const char *)CFSTR("Failed creating decimal instance"));
+  }
+  return result;
+}
+
+------------------------------
+
+5119. -[GAD_SBJSON scanIsAtEnd]  (Address: 0x245f2c)
+伪c代码:
+char __cdecl -[GAD_SBJSON scanIsAtEnd](GAD_SBJSON *self, SEL a2)
+{
+  const char *c; // r2
+  __darwin_ct_rune_t v4; // r0
+  __uint32_t v5; // r0
+  int v6; // r0
+
+  while ( 1 )
+  {
+    c = self->c;
+    v4 = *c;
+    if ( v4 < 0 )
+    {
+      v6 = __maskrune(v4, 0x4000u);
+      c = self->c;
+      v5 = v6 != 0;
+    }
+    else
+    {
+      v5 = (_DefaultRuneLocale.__runetype[v4] >> 14) & 1;
+    }
+    if ( !v5 )
+      break;
+    self->c = c + 1;
+  }
+  return *c == 0;
+}
+
+------------------------------
+
+5120. -[GAD_SBJSON humanReadable]  (Address: 0x245f88)
+伪c代码:
+char __cdecl -[GAD_SBJSON humanReadable](GAD_SBJSON *self, SEL a2)
+{
+  char result; // r0
+
+  result = self->humanReadable;
+  __dmb(0xBu);
+  return result;
+}
+
+------------------------------
+
+5121. -[GAD_SBJSON setHumanReadable:]  (Address: 0x245fa0)
+伪c代码:
+void __cdecl -[GAD_SBJSON setHumanReadable:](GAD_SBJSON *self, SEL a2, char a3)
+{
+  __dmb(0xBu);
+  self->humanReadable = a3;
+  __dmb(0xBu);
+}
+
+------------------------------
+
+5122. -[GAD_SBJSON sortKeys]  (Address: 0x245fb8)
+伪c代码:
+char __cdecl -[GAD_SBJSON sortKeys](GAD_SBJSON *self, SEL a2)
+{
+  char result; // r0
+
+  result = self->sortKeys;
+  __dmb(0xBu);
+  return result;
+}
+
+------------------------------
+
+5123. -[GAD_SBJSON setSortKeys:]  (Address: 0x245fd0)
+伪c代码:
+void __cdecl -[GAD_SBJSON setSortKeys:](GAD_SBJSON *self, SEL a2, char a3)
+{
+  __dmb(0xBu);
+  self->sortKeys = a3;
+  __dmb(0xBu);
+}
+
+------------------------------
+
+5124. -[GAD_SBJSON maxDepth]  (Address: 0x245fe8)
+伪c代码:
+unsigned int __cdecl -[GAD_SBJSON maxDepth](GAD_SBJSON *self, SEL a2)
+{
+  unsigned int result; // r0
+
+  result = self->maxDepth;
+  __dmb(0xBu);
+  return result;
+}
+
+------------------------------
+
+5125. -[GAD_SBJSON setMaxDepth:]  (Address: 0x245ffc)
+伪c代码:
+void __cdecl -[GAD_SBJSON setMaxDepth:](GAD_SBJSON *self, SEL a2, unsigned int a3)
+{
+  __dmb(0xBu);
+  self->maxDepth = a3;
+  __dmb(0xBu);
+}
+
+------------------------------
+

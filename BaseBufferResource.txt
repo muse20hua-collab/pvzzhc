@@ -1,0 +1,60 @@
+
+7138. __ZN4Sexy18BaseBufferResource7GetSizeEv  (Address: 0x2cf4a8)
+伪c代码:
+int __fastcall Sexy::BaseBufferResource::GetSize(Sexy::BaseBufferResource *this)
+{
+  return *((_DWORD *)this + 5);
+}
+
+
+7139. __ZN4Sexy18BaseBufferResource6GetPtrEv  (Address: 0x2cf4b0)
+伪c代码:
+int __fastcall Sexy::BaseBufferResource::GetPtr(Sexy::BaseBufferResource *this)
+{
+  return *((_DWORD *)this + 4);
+}
+
+
+7185. __ZN4Sexy18BaseBufferResourceC1Ej  (Address: 0x2cfcbc)
+伪c代码:
+void __fastcall Sexy::BaseBufferResource::BaseBufferResource(Sexy::BaseBufferResource *this, unsigned int a2)
+{
+  *(_DWORD *)this = off_532D38;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 2;
+  std::string::string((Sexy::BaseBufferResource *)((char *)this + 12));
+  *(_DWORD *)this = off_532EF8;
+  *((_QWORD *)this + 2) = __PAIR64__(a2, operator new[](a2));
+}
+
+
+7186. __ZN4Sexy18BaseBufferResourceD1Ev  (Address: 0x2cfe5c)
+伪c代码:
+void __fastcall Sexy::BaseBufferResource::~BaseBufferResource(Sexy::BaseBufferResource *this)
+{
+  void *v2; // r0
+
+  *(_DWORD *)this = off_532EF8;
+  v2 = (void *)*((_DWORD *)this + 4);
+  if ( v2 )
+    operator delete[](v2);
+  *(_DWORD *)this = off_532D38;
+  std::string::~string((Sexy::BaseBufferResource *)((char *)this + 12));
+}
+
+
+7187. __ZN4Sexy18BaseBufferResourceD0Ev  (Address: 0x2cfeac)
+伪c代码:
+void __fastcall Sexy::BaseBufferResource::~BaseBufferResource(Sexy::BaseBufferResource *this)
+{
+  void *v2; // r0
+
+  *(_DWORD *)this = off_532EF8;
+  v2 = (void *)*((_DWORD *)this + 4);
+  if ( v2 )
+    operator delete[](v2);
+  *(_DWORD *)this = off_532D38;
+  std::string::~string((Sexy::BaseBufferResource *)((char *)this + 12));
+  operator delete(this);
+}
+

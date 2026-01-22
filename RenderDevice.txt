@@ -1,0 +1,98 @@
+
+7042. __ZN4Sexy12RenderDevice8DrawRectERKNS_5TRectIiEERKNS_5ColorEi  (Address: 0x2c53b4)
+伪c代码:
+int __fastcall Sexy::RenderDevice::DrawRect(int a1, _DWORD *a2, int a3, int a4)
+{
+  int v6; // lr
+  int v9; // r9
+  void (__fastcall *v10)(int, _DWORD *); // r10
+  int v11; // r2
+  int v12; // r12
+  void (__fastcall *v13)(int, _DWORD *, int, int); // lr
+  int v14; // r0
+  __int64 v15; // r2
+  int v16; // r1
+  void (__fastcall *v17)(int, _DWORD *, int, int); // r12
+  int (__fastcall *v18)(int, _DWORD *, int, int); // r12
+  int v19; // r1
+  int v20; // r3
+  _DWORD v22[4]; // [sp+0h] [bp-58h] BYREF
+  _DWORD v23[4]; // [sp+10h] [bp-48h] BYREF
+  _DWORD v24[4]; // [sp+20h] [bp-38h] BYREF
+  _DWORD v25[10]; // [sp+30h] [bp-28h] BYREF
+
+  v6 = a2[1];
+  v9 = a2[2];
+  v10 = *(void (__fastcall **)(int, _DWORD *))(*(_DWORD *)a1 + 40);
+  v22[0] = *a2;
+  v22[1] = v6;
+  v22[2] = v9 + 1;
+  v22[3] = 1;
+  v10(a1, v22);
+  v11 = a2[1];
+  v12 = a2[3];
+  v13 = *(void (__fastcall **)(int, _DWORD *, int, int))(*(_DWORD *)a1 + 40);
+  v14 = a2[2] + 1;
+  v23[0] = *a2;
+  v23[1] = v12 + v11;
+  v23[2] = v14;
+  v23[3] = 1;
+  v13(a1, v23, a3, a4);
+  v15 = *(_QWORD *)a2;
+  v16 = a2[3];
+  v17 = *(void (__fastcall **)(int, _DWORD *, int, int))(*(_DWORD *)a1 + 40);
+  v24[0] = *a2;
+  v24[1] = HIDWORD(v15) + 1;
+  v24[2] = 1;
+  v24[3] = v16 - 1;
+  v17(a1, v24, a3, a4);
+  v18 = *(int (__fastcall **)(int, _DWORD *, int, int))(*(_DWORD *)a1 + 40);
+  v19 = a2[1];
+  v20 = a2[3];
+  v25[0] = a2[2] + *a2;
+  v25[1] = v19 + 1;
+  v25[2] = 1;
+  v25[3] = v20 - 1;
+  return v18(a1, v25, a3, a4);
+}
+
+
+7043. __ZN4Sexy12RenderDevice13FillScanLinesEPNS0_4SpanEiRKNS_5ColorEi  (Address: 0x2c54c0)
+伪c代码:
+int __fastcall Sexy::RenderDevice::FillScanLines(int result, int a2, int a3, int a4, int a5)
+{
+  int *v5; // r6
+  int v7; // r5
+  int v8; // r11
+  int *v9; // r2
+  int *v10; // r3
+  int v11; // r0
+  int v12; // r2
+  int (__fastcall *v13)(int, _DWORD *, int, int); // r12
+  _DWORD v14[10]; // [sp+0h] [bp-28h] BYREF
+
+  if ( a3 >= 1 )
+  {
+    v5 = (int *)(a2 + 8);
+    v7 = result;
+    v8 = a3;
+    do
+    {
+      v9 = v5 - 2;
+      v10 = v5 - 1;
+      v11 = *v5;
+      v5 += 3;
+      v12 = *v9;
+      v13 = *(int (__fastcall **)(int, _DWORD *, int, int))(*(_DWORD *)v7 + 40);
+      v14[0] = *v10;
+      v14[1] = v12;
+      v14[2] = v11;
+      v14[3] = 1;
+      result = v13(v7, v14, a4, a5);
+      --v8;
+    }
+    while ( v8 );
+  }
+  return result;
+}
+

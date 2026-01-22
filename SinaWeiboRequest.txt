@@ -1,0 +1,709 @@
+4528. -[SinaWeiboRequest connection:willCacheResponse:]  (Address: 0x22e424)
+伪c代码:
+id __cdecl -[SinaWeiboRequest connection:willCacheResponse:](SinaWeiboRequest *self, SEL a2, id a3, id a4)
+{
+  return 0;
+}
+
+------------------------------
+
+4529. -[SinaWeiboRequest delegate]  (Address: 0x22e428)
+伪c代码:
+SinaWeiboRequestDelegate *__cdecl -[SinaWeiboRequest delegate](SinaWeiboRequest *self, SEL a2)
+{
+  return self->delegate;
+}
+
+------------------------------
+
+4530. -[SinaWeiboRequest setDelegate:]  (Address: 0x22e438)
+伪c代码:
+void __cdecl -[SinaWeiboRequest setDelegate:](SinaWeiboRequest *self, SEL a2, id a3)
+{
+  self->delegate = (SinaWeiboRequestDelegate *)a3;
+}
+
+------------------------------
+
+4531. -[SinaWeiboRequest params]  (Address: 0x22e448)
+伪c代码:
+NSDictionary *__cdecl -[SinaWeiboRequest params](SinaWeiboRequest *self, SEL a2)
+{
+  return self->params;
+}
+
+------------------------------
+
+4532. -[SinaWeiboRequest httpMethod]  (Address: 0x22e458)
+伪c代码:
+NSString *__cdecl -[SinaWeiboRequest httpMethod](SinaWeiboRequest *self, SEL a2)
+{
+  return self->httpMethod;
+}
+
+------------------------------
+
+4533. -[SinaWeiboRequest url]  (Address: 0x22e468)
+伪c代码:
+NSString *__cdecl -[SinaWeiboRequest url](SinaWeiboRequest *self, SEL a2)
+{
+  return self->url;
+}
+
+------------------------------
+
+4534. -[SinaWeiboRequest sinaweibo]  (Address: 0x22e478)
+伪c代码:
+SinaWeibo *__cdecl -[SinaWeiboRequest sinaweibo](SinaWeiboRequest *self, SEL a2)
+{
+  return self->sinaweibo;
+}
+
+------------------------------
+
+4535. -[SinaWeiboRequest setSinaweibo:]  (Address: 0x22e488)
+伪c代码:
+void __cdecl -[SinaWeiboRequest setSinaweibo:](SinaWeiboRequest *self, SEL a2, id a3)
+{
+  self->sinaweibo = (SinaWeibo *)a3;
+}
+
+------------------------------
+
+4537. -[SinaWeiboRequest appendUTF8Body:dataString:]  (Address: 0x22e4b8)
+伪c代码:
+void __cdecl -[SinaWeiboRequest appendUTF8Body:dataString:](SinaWeiboRequest *self, SEL a2, id a3, id a4)
+{
+  id v5; // r0
+
+  v5 = objc_msgSend(a4, "dataUsingEncoding:", 4);
+  objc_msgSend(a3, "appendData:", v5);
+}
+
+------------------------------
+
+4538. -[SinaWeiboRequest handleResponseData:]  (Address: 0x22e4ec)
+伪c代码:
+void __cdecl -[SinaWeiboRequest handleResponseData:](SinaWeiboRequest *self, SEL a2, id a3)
+{
+  id v5; // r0
+  void *v6; // r8
+  id v7; // r0
+  id v8; // r0
+  id v9; // r3
+  _DWORD v10[7]; // [sp+0h] [bp-1Ch] BYREF
+
+  if ( (unsigned __int8)MEMORY[0x621734](self->delegate, "respondsToSelector:", "request:didReceiveRawData:") )
+    MEMORY[0x621730](self->delegate, "request:didReceiveRawData:", self, a3);
+  v10[0] = 0;
+  v5 = -[SinaWeiboRequest parseJSONData:error:](self, "parseJSONData:error:", a3, v10);
+  if ( v10[0] )
+  {
+    -[SinaWeiboRequest failedWithError:](self, "failedWithError:");
+  }
+  else
+  {
+    v6 = v5;
+    v7 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+    if ( (unsigned __int8)objc_msgSend(v6, "isKindOfClass:", v7) )
+    {
+      v8 = objc_msgSend(v6, "objectForKey:", CFSTR("error_code"));
+      objc_msgSend(v8, "intValue");
+    }
+    if ( (unsigned __int8)MEMORY[0x621734](self->delegate, "respondsToSelector:", "request:didFinishLoadingWithResult:") )
+    {
+      v9 = v6;
+      if ( !v6 )
+        v9 = a3;
+      MEMORY[0x62173C](self->delegate, "request:didFinishLoadingWithResult:", self, v9);
+    }
+  }
+}
+
+------------------------------
+
+4539. -[SinaWeiboRequest errorWithCode:userInfo:]  (Address: 0x22e618)
+伪c代码:
+id __cdecl -[SinaWeiboRequest errorWithCode:userInfo:](SinaWeiboRequest *self, SEL a2, int a3, id a4)
+{
+  return MEMORY[0x621600](
+           &OBJC_CLASS___NSError,
+           "errorWithDomain:code:userInfo:",
+           CFSTR("SinaWeiboSDKErrorDomain"),
+           a3,
+           a4);
+}
+
+------------------------------
+
+4540. -[SinaWeiboRequest failedWithError:]  (Address: 0x22e650)
+伪c代码:
+void __cdecl -[SinaWeiboRequest failedWithError:](SinaWeiboRequest *self, SEL a2, id a3)
+{
+  if ( (unsigned __int8)MEMORY[0x621734](self->delegate, "respondsToSelector:", "request:didFailWithError:") )
+    MEMORY[0x621740](self->delegate, "request:didFailWithError:", self, a3);
+}
+
+------------------------------
+
+4541. -[SinaWeiboRequest connect]  (Address: 0x22e6a4)
+伪c代码:
+void __cdecl -[SinaWeiboRequest connect](SinaWeiboRequest *self, SEL a2)
+{
+  id v3; // r0
+  id v4; // r0
+  NSURL *v5; // r0
+  NSMutableURLRequest *v6; // r5
+  NSString *v7; // r0
+  NSString *v8; // r0
+  id v9; // r0
+  NSString *v10; // r0
+  NSURLConnection *v11; // r0
+  _BYTE v12[28]; // [sp+8h] [bp-1Ch] BYREF
+
+  v3 = MEMORY[0x621744](self, "class");
+  v4 = objc_msgSend(v3, "serializeURL:params:httpMethod:", self->url, self->params, self->httpMethod);
+  v5 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v4);
+  v6 = MEMORY[0x621748](
+         &OBJC_CLASS___NSMutableURLRequest,
+         "requestWithURL:cachePolicy:timeoutInterval:",
+         v5,
+         1,
+         0,
+         1080459264);
+  v7 = -[SinaWeiboRequest httpMethod](self, "httpMethod");
+  MEMORY[0x621750](v6, "setHTTPMethod:", v7);
+  v8 = -[SinaWeiboRequest httpMethod](self, "httpMethod");
+  if ( MEMORY[0x62175C](v8, "isEqualToString:", CFSTR("POST")) )
+  {
+    v12[0] = 0;
+    v9 = -[SinaWeiboRequest postBodyHasRawData:](self, "postBodyHasRawData:", v12);
+    MEMORY[0x621754](v6, "setHTTPBody:", v9);
+    if ( v12[0] )
+    {
+      v10 = MEMORY[0x621344](
+              &OBJC_CLASS___NSString,
+              "stringWithFormat:",
+              CFSTR("multipart/form-data; boundary=%@"),
+              CFSTR("293iosfksdfkiowjksdf31jsiuwq003s02dsaffafass3qw"));
+      MEMORY[0x621758](v6, "setValue:forHTTPHeaderField:", v10, CFSTR("Content-Type"));
+    }
+  }
+  v11 = MEMORY[0x62174C](&OBJC_CLASS___NSURLConnection, "alloc");
+  self->connection = MEMORY[0x621760](v11, "initWithRequest:delegate:startImmediately:", v6, self, 1);
+}
+
+------------------------------
+
+4542. -[SinaWeiboRequest disconnect]  (Address: 0x22e880)
+伪c代码:
+void __cdecl -[SinaWeiboRequest disconnect](SinaWeiboRequest *self, SEL a2)
+{
+  MEMORY[0x621764](self->responseData, "release");
+  self->responseData = 0;
+  MEMORY[0x6215B0](self->connection, "cancel");
+  MEMORY[0x62159C](self->connection, "release");
+  self->connection = 0;
+}
+
+------------------------------
+
+4543. -[SinaWeiboRequest connection:didFailWithError:]  (Address: 0x22e8e8)
+伪c代码:
+void __cdecl -[SinaWeiboRequest connection:didFailWithError:](SinaWeiboRequest *self, SEL a2, id a3, id a4)
+{
+  -[SinaWeiboRequest failedWithError:](self, "failedWithError:", a4);
+  MEMORY[0x621764](self->responseData, "release");
+  self->responseData = 0;
+  MEMORY[0x6215B0](self->connection, "cancel");
+  MEMORY[0x62159C](self->connection, "release");
+  self->connection = 0;
+  -[SinaWeibo requestDidFinish:](self->sinaweibo, "requestDidFinish:", self);
+}
+
+------------------------------
+
+4544. +[SinaWeiboRequest requestWithURL:httpMethod:params:delegate:]  (Address: 0x22e980)
+伪c代码:
+SinaWeiboRequest *__cdecl +[SinaWeiboRequest requestWithURL:httpMethod:params:delegate:](
+        id a1,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5,
+        id a6)
+{
+  SinaWeiboRequest *v8; // r0
+  SinaWeiboRequest *v9; // r0
+  SinaWeiboRequest *v10; // r6
+
+  v8 = MEMORY[0x621768](&OBJC_CLASS___SinaWeiboRequest, "alloc");
+  v9 = MEMORY[0x62176C](v8, "init");
+  v10 = MEMORY[0x621770](v9, "autorelease");
+  -[SinaWeiboRequest setUrl:](v10, "setUrl:", a3);
+  -[SinaWeiboRequest setHttpMethod:](v10, "setHttpMethod:", a4);
+  -[SinaWeiboRequest setParams:](v10, "setParams:", a5);
+  -[SinaWeiboRequest setDelegate:](v10, "setDelegate:", a6);
+  return v10;
+}
+
+------------------------------
+
+4545. +[SinaWeiboRequest requestWithAccessToken:url:httpMethod:params:delegate:]  (Address: 0x22ea18)
+伪c代码:
+SinaWeiboRequest *__cdecl +[SinaWeiboRequest requestWithAccessToken:url:httpMethod:params:delegate:](
+        id a1,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5,
+        id a6,
+        id a7)
+{
+  NSMutableDictionary *v9; // r6
+
+  v9 = MEMORY[0x621468](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithDictionary:", a6);
+  MEMORY[0x6213CC](v9, "setObject:forKey:", a3, CFSTR("access_token"));
+  return +[SinaWeiboRequest requestWithURL:httpMethod:params:delegate:](
+           &OBJC_CLASS___SinaWeiboRequest,
+           "requestWithURL:httpMethod:params:delegate:",
+           a4,
+           a5,
+           v9,
+           a7);
+}
+
+------------------------------
+
+4546. +[SinaWeiboRequest serializeURL:params:httpMethod:]  (Address: 0x22ea8c)
+伪c代码:
+id __cdecl +[SinaWeiboRequest serializeURL:params:httpMethod:](id a1, SEL a2, id a3, id a4, id a5)
+{
+  NSURL *v6; // r0
+  NSString *v7; // r5
+  id v8; // r0
+  __CFString *v9; // r3
+  id v10; // r0
+  id v11; // r5
+  unsigned int v12; // r6
+  id v13; // r0
+  int v14; // r8
+  id v15; // r10
+  id v16; // r0
+  id v17; // r10
+  id v18; // r0
+  const __CFString *v19; // r0
+  __CFString *v20; // r10
+  NSString *v21; // r0
+  id v22; // r0
+  __CFString *v24; // [sp+8h] [bp-8Ch]
+  id v26; // [sp+10h] [bp-84h]
+  int v27; // [sp+14h] [bp-80h]
+  id v28; // [sp+18h] [bp-7Ch]
+  _DWORD __b[8]; // [sp+1Ch] [bp-78h] BYREF
+  _BYTE v30[88]; // [sp+3Ch] [bp-58h] BYREF
+
+  v6 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:");
+  v7 = MEMORY[0x62177C](v6, "query");
+  v28 = MEMORY[0x6213D0](&OBJC_CLASS___NSMutableArray, "array");
+  memset(__b, 0, sizeof(__b));
+  v8 = objc_msgSend(a4, "keyEnumerator");
+  v26 = v8;
+  v9 = CFSTR("&");
+  if ( !v7 )
+    v9 = CFSTR("?");
+  v24 = v9;
+  v10 = objc_msgSend(v8, "countByEnumeratingWithState:objects:count:", __b, v30, 16);
+  if ( v10 )
+  {
+    v11 = v10;
+    v27 = *(_DWORD *)__b[2];
+    do
+    {
+      v12 = 0;
+      do
+      {
+        if ( v27 != *(_DWORD *)__b[2] )
+        {
+          v13 = objc_msgSend(a4, "keyEnumerator");
+          objc_enumerationMutation(v13);
+        }
+        v14 = *(_DWORD *)(__b[1] + 4 * v12++);
+        v15 = objc_msgSend(a4, "objectForKey:", v14);
+        v16 = MEMORY[0x621774](&OBJC_CLASS___UIImage, "class");
+        if ( (unsigned __int8)objc_msgSend(v15, "isKindOfClass:", v16)
+          || (v17 = objc_msgSend(a4, "objectForKey:", v14),
+              v18 = MEMORY[0x621778](&OBJC_CLASS___NSData, "class"),
+              (unsigned __int8)objc_msgSend(v17, "isKindOfClass:", v18)) )
+        {
+          if ( (unsigned __int8)objc_msgSend(a5, "isEqualToString:", CFSTR("GET")) )
+            NSLog(&cfstr_CanNotUseGetTo.isa);
+        }
+        else
+        {
+          v19 = (const __CFString *)objc_msgSend(a4, "objectForKey:", v14);
+          v20 = (__CFString *)CFURLCreateStringByAddingPercentEscapes(
+                                0,
+                                v19,
+                                0,
+                                CFSTR("!*'();:@&=+$,/?%#[]"),
+                                0x8000100u);
+          v21 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@=%@"), v14, v20);
+          objc_msgSend(v28, "addObject:", v21);
+          MEMORY[0x621780](v20, "release");
+        }
+      }
+      while ( v12 < (unsigned int)v11 );
+      v11 = objc_msgSend(v26, "countByEnumeratingWithState:objects:count:", __b, v30, 16);
+    }
+    while ( v11 );
+  }
+  v22 = objc_msgSend(v28, "componentsJoinedByString:", CFSTR("&"));
+  return MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@%@%@"), a3, v24, v22);
+}
+
+------------------------------
+
+4547. +[SinaWeiboRequest getParamValueFromUrl:paramName:]  (Address: 0x22ed50)
+伪c代码:
+id __cdecl +[SinaWeiboRequest getParamValueFromUrl:paramName:](id a1, SEL a2, id a3, id a4)
+{
+  NSString *v5; // r4
+  id result; // r0
+  unsigned int v7; // r1
+  const char *v8; // r0
+  int v9; // r2
+  id v10; // r0
+  int v11; // [sp+0h] [bp-1Ch] BYREF
+  int v12; // [sp+8h] [bp-14h] BYREF
+  int v13; // [sp+Ch] [bp-10h]
+
+  v5 = (NSString *)a4;
+  if ( !(unsigned __int8)objc_msgSend(a4, "hasSuffix:", CFSTR("=")) )
+    v5 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@="), v5);
+  objc_msgSend_stret(&v12, (SEL)a3, "rangeOfString:", v5);
+  if ( !v12
+    || (result = 0, v12 != 0x7FFFFFFF)
+    && (v7 = (unsigned __int16)((unsigned __int16)objc_msgSend(a3, "characterAtIndex:", v12 - 1) - 35),
+        result = 0,
+        v7 <= 0x1C)
+    && ((1 << v7) & 0x10000009) != 0 )
+  {
+    v8 = (const char *)objc_msgSend(a3, "substringFromIndex:", v13 + v12);
+    objc_msgSend_stret(&v11, v8, "rangeOfString:", CFSTR("&"));
+    v9 = v13 + v12;
+    if ( v11 == 0x7FFFFFFF )
+      v10 = objc_msgSend(a3, "substringFromIndex:", v9);
+    else
+      v10 = objc_msgSend(a3, "substringWithRange:", v9);
+    return objc_msgSend(v10, "stringByReplacingPercentEscapesUsingEncoding:", 4);
+  }
+  return result;
+}
+
+------------------------------
+
+4548. -[SinaWeiboRequest setUrl:]  (Address: 0x22ee68)
+伪c代码:
+void __cdecl -[SinaWeiboRequest setUrl:](SinaWeiboRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 0);
+}
+
+------------------------------
+
+4549. -[SinaWeiboRequest setHttpMethod:]  (Address: 0x22ee90)
+伪c代码:
+void __cdecl -[SinaWeiboRequest setHttpMethod:](SinaWeiboRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 12, a3, 0, 0);
+}
+
+------------------------------
+
+4550. -[SinaWeiboRequest setParams:]  (Address: 0x22eeb8)
+伪c代码:
+void __cdecl -[SinaWeiboRequest setParams:](SinaWeiboRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 16, a3, 0, 0);
+}
+
+------------------------------
+
+4551. -[SinaWeiboRequest connectionDidFinishLoading:]  (Address: 0x22eee0)
+伪c代码:
+void __cdecl -[SinaWeiboRequest connectionDidFinishLoading:](SinaWeiboRequest *self, SEL a2, id a3)
+{
+  NSLog(&cfstr_Connectiondidf.isa, self->responseData, a3);
+  -[SinaWeiboRequest handleResponseData:](self, "handleResponseData:", self->responseData);
+  MEMORY[0x621764](self->responseData, "release");
+  self->responseData = 0;
+  MEMORY[0x6215B0](self->connection, "cancel");
+  MEMORY[0x62159C](self->connection, "release");
+  self->connection = 0;
+  -[SinaWeibo requestDidFinish:](self->sinaweibo, "requestDidFinish:", self);
+}
+
+------------------------------
+
+4552. -[SinaWeiboRequest connection:didReceiveData:]  (Address: 0x22ef90)
+伪c代码:
+void __cdecl -[SinaWeiboRequest connection:didReceiveData:](SinaWeiboRequest *self, SEL a2, id a3, id a4)
+{
+  NSLog(&cfstr_Didreceivedata.isa, a4, a3);
+  MEMORY[0x621784](self->responseData, "appendData:", a4);
+}
+
+------------------------------
+
+4553. -[SinaWeiboRequest connection:didReceiveResponse:]  (Address: 0x22efcc)
+伪c代码:
+void __cdecl -[SinaWeiboRequest connection:didReceiveResponse:](SinaWeiboRequest *self, SEL a2, id a3, id a4)
+{
+  NSMutableData *v6; // r0
+
+  NSLog(&cfstr_Didreceiveresp.isa, a4, a3);
+  v6 = MEMORY[0x621788](&OBJC_CLASS___NSMutableData, "alloc");
+  self->responseData = MEMORY[0x621790](v6, "init");
+  if ( (unsigned __int8)MEMORY[0x621734](self->delegate, "respondsToSelector:", "request:didReceiveResponse:") )
+    MEMORY[0x62178C](self->delegate, "request:didReceiveResponse:", self, a4);
+}
+
+------------------------------
+
+4554. -[SinaWeiboRequest parseJSONData:error:]  (Address: 0x22f070)
+伪c代码:
+id __cdecl -[SinaWeiboRequest parseJSONData:error:](SinaWeiboRequest *self, SEL a2, id a3, id *a4)
+{
+  NSString *v7; // r0
+  NSString *v8; // r0
+  NSString *v9; // r10
+  unsigned __int32 v10; // r0
+  NSString *v11; // r5
+  SBJSON *v12; // r0
+  SBJSON *v13; // r8
+  id v14; // r10
+  bool v15; // zf
+  NSDictionary *v16; // r0
+  int v18[7]; // [sp+Ch] [bp-1Ch] BYREF
+
+  v18[0] = 0;
+  v7 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v8 = MEMORY[0x621798](v7, "initWithData:encoding:", a3, 4);
+  if ( !v8 )
+  {
+    v9 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+    v10 = CFStringConvertEncodingToNSStringEncoding(0x632u);
+    v8 = MEMORY[0x621798](v9, "initWithData:encoding:", a3, v10);
+  }
+  v11 = v8;
+  v12 = MEMORY[0x621794](&OBJC_CLASS___SBJSON, "alloc");
+  v13 = -[SBJSON init](v12, "init");
+  v14 = -[SBJSON objectWithString:error:](v13, "objectWithString:error:", v11, v18);
+  NSLog(&stru_548C70.isa, v14);
+  MEMORY[0x621264](v11, "release");
+  MEMORY[0x62179C](v13, "release");
+  v15 = v18[0] == 0;
+  if ( v18[0] )
+    v15 = a4 == 0;
+  if ( !v15 )
+  {
+    v16 = MEMORY[0x621390](&OBJC_CLASS___NSDictionary, "dictionaryWithObjectsAndKeys:");
+    *a4 = -[SinaWeiboRequest errorWithCode:userInfo:](self, "errorWithCode:userInfo:", 200, v16);
+  }
+  return v14;
+}
+
+------------------------------
+
+4555. -[SinaWeiboRequest postBodyHasRawData:]  (Address: 0x22f1c4)
+伪c代码:
+id __cdecl -[SinaWeiboRequest postBodyHasRawData:](SinaWeiboRequest *self, SEL a2, char *a3)
+{
+  id v4; // r0
+  NSEnumerator *v5; // r0
+  int v6; // r5
+  id v7; // r6
+  id v8; // r0
+  id v9; // r4
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  NSString *v13; // r0
+  id v14; // r0
+  unsigned int v15; // r4
+  int v16; // r5
+  UIImage *v17; // r6
+  id v18; // r0
+  NSData *v19; // r6
+  NSString *v20; // r0
+  NSString *v21; // r0
+  id v22; // r0
+  NSString *v23; // r0
+  NSString *v24; // r0
+  NSEnumerator *v27; // [sp+8h] [bp-100h]
+  int v28; // [sp+Ch] [bp-FCh]
+  NSDictionary *params; // [sp+10h] [bp-F8h]
+  NSString *v30; // [sp+14h] [bp-F4h]
+  NSString *v31; // [sp+18h] [bp-F0h]
+  id v32; // [sp+1Ch] [bp-ECh]
+  int v33; // [sp+1Ch] [bp-ECh]
+  unsigned int i; // [sp+20h] [bp-E8h]
+  id v35; // [sp+20h] [bp-E8h]
+  id obj; // [sp+24h] [bp-E4h]
+  id v37; // [sp+28h] [bp-E0h]
+  _DWORD __b[8]; // [sp+30h] [bp-D8h] BYREF
+  _BYTE v40[64]; // [sp+50h] [bp-B8h] BYREF
+  _DWORD v41[8]; // [sp+90h] [bp-78h] BYREF
+  _BYTE v42[88]; // [sp+B0h] [bp-58h] BYREF
+
+  v30 = MEMORY[0x621344](
+          &OBJC_CLASS___NSString,
+          "stringWithFormat:",
+          CFSTR("--%@\r\n"),
+          CFSTR("293iosfksdfkiowjksdf31jsiuwq003s02dsaffafass3qw"));
+  v31 = MEMORY[0x621344](
+          &OBJC_CLASS___NSString,
+          "stringWithFormat:",
+          CFSTR("\r\n--%@--\r\n"),
+          CFSTR("293iosfksdfkiowjksdf31jsiuwq003s02dsaffafass3qw"));
+  obj = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  v37 = MEMORY[0x6217A0](&OBJC_CLASS___NSMutableData, "data");
+  -[SinaWeiboRequest appendUTF8Body:dataString:](self, "appendUTF8Body:dataString:");
+  memset(__b, 0, sizeof(__b));
+  params = self->params;
+  v27 = MEMORY[0x621454](params, "keyEnumerator");
+  v4 = MEMORY[0x6217B0](v27, "countByEnumeratingWithState:objects:count:", __b, v40, 16);
+  if ( v4 )
+  {
+    v32 = v4;
+    v28 = *(_DWORD *)__b[2];
+    do
+    {
+      for ( i = 0; i < (unsigned int)v32; ++i )
+      {
+        if ( v28 != *(_DWORD *)__b[2] )
+        {
+          v5 = MEMORY[0x621454](params, "keyEnumerator");
+          objc_enumerationMutation(v5);
+        }
+        v6 = *(_DWORD *)(__b[1] + 4 * i);
+        v7 = MEMORY[0x6217A4](self->params, "valueForKey:", v6);
+        v8 = MEMORY[0x621774](&OBJC_CLASS___UIImage, "class");
+        if ( (unsigned __int8)objc_msgSend(v7, "isKindOfClass:", v8)
+          || (v9 = MEMORY[0x6217A4](self->params, "valueForKey:", v6),
+              v10 = MEMORY[0x621778](&OBJC_CLASS___NSData, "class"),
+              (unsigned __int8)objc_msgSend(v9, "isKindOfClass:", v10)) )
+        {
+          v11 = MEMORY[0x6217A4](self->params, "valueForKey:", v6);
+          objc_msgSend(obj, "setObject:forKey:", v11, v6);
+        }
+        else
+        {
+          v12 = MEMORY[0x6217A4](self->params, "valueForKey:", v6);
+          v13 = MEMORY[0x621344](
+                  &OBJC_CLASS___NSString,
+                  "stringWithFormat:",
+                  CFSTR("Content-Disposition: form-data; name=\"%@\"\r\n\r\n%@\r\n"),
+                  v6,
+                  v12);
+          -[SinaWeiboRequest appendUTF8Body:dataString:](self, "appendUTF8Body:dataString:", v37, v13);
+          -[SinaWeiboRequest appendUTF8Body:dataString:](self, "appendUTF8Body:dataString:", v37, v30);
+        }
+      }
+      v32 = MEMORY[0x6217B0](v27, "countByEnumeratingWithState:objects:count:", __b, v40, 16);
+    }
+    while ( v32 );
+  }
+  if ( objc_msgSend(obj, "count") )
+  {
+    *a3 = 1;
+    memset(v41, 0, sizeof(v41));
+    v14 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", v41, v42, 16);
+    if ( v14 )
+    {
+      v35 = v14;
+      v33 = *(_DWORD *)v41[2];
+      do
+      {
+        v15 = 0;
+        do
+        {
+          if ( v33 != *(_DWORD *)v41[2] )
+            objc_enumerationMutation(obj);
+          v16 = *(_DWORD *)(v41[1] + 4 * v15++);
+          v17 = (UIImage *)objc_msgSend(obj, "valueForKey:", v16);
+          v18 = MEMORY[0x621774](&OBJC_CLASS___UIImage, "class");
+          if ( (unsigned __int8)MEMORY[0x6217AC](v17, "isKindOfClass:", v18) )
+          {
+            v19 = UIImagePNGRepresentation(v17);
+            v20 = MEMORY[0x621344](
+                    &OBJC_CLASS___NSString,
+                    "stringWithFormat:",
+                    CFSTR("Content-Disposition: form-data; name=\"%@\"; filename=\"file\"\r\n"),
+                    v16);
+            -[SinaWeiboRequest appendUTF8Body:dataString:](self, "appendUTF8Body:dataString:", v37, v20);
+            v21 = MEMORY[0x6217A8](
+                    &OBJC_CLASS___NSString,
+                    "stringWithString:",
+                    CFSTR("Content-Type: image/png\r\nContent-Transfer-Encoding: binary\r\n\r\n"));
+            -[SinaWeiboRequest appendUTF8Body:dataString:](self, "appendUTF8Body:dataString:", v37, v21);
+            objc_msgSend(v37, "appendData:", v19);
+          }
+          else
+          {
+            v22 = MEMORY[0x621778](&OBJC_CLASS___NSData, "class");
+            if ( (unsigned __int8)MEMORY[0x6217AC](v17, "isKindOfClass:", v22) )
+            {
+              v23 = MEMORY[0x621344](
+                      &OBJC_CLASS___NSString,
+                      "stringWithFormat:",
+                      CFSTR("Content-Disposition: form-data; name=\"%@\"; filename=\"file\"\r\n"),
+                      v16);
+              -[SinaWeiboRequest appendUTF8Body:dataString:](self, "appendUTF8Body:dataString:", v37, v23);
+              v24 = MEMORY[0x6217A8](
+                      &OBJC_CLASS___NSString,
+                      "stringWithString:",
+                      CFSTR("Content-Type: content/unknown\r\nContent-Transfer-Encoding: binary\r\n\r\n"));
+              -[SinaWeiboRequest appendUTF8Body:dataString:](self, "appendUTF8Body:dataString:", v37, v24);
+              objc_msgSend(v37, "appendData:", v17);
+            }
+          }
+          -[SinaWeiboRequest appendUTF8Body:dataString:](self, "appendUTF8Body:dataString:", v37, v31);
+        }
+        while ( v15 < (unsigned int)v35 );
+        v35 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", v41, v42, 16);
+      }
+      while ( v35 );
+    }
+  }
+  return v37;
+}
+
+------------------------------
+
+4556. -[SinaWeiboRequest dealloc]  (Address: 0x22f6f0)
+伪c代码:
+void __cdecl -[SinaWeiboRequest dealloc](SinaWeiboRequest *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-18h] BYREF
+
+  self->sinaweibo = 0;
+  MEMORY[0x621264](self->url, "release");
+  self->url = 0;
+  MEMORY[0x621264](self->httpMethod, "release");
+  self->httpMethod = 0;
+  MEMORY[0x621460](self->params, "release");
+  self->params = 0;
+  MEMORY[0x621764](self->responseData, "release");
+  self->responseData = 0;
+  MEMORY[0x6215B0](self->connection, "cancel");
+  MEMORY[0x62159C](self->connection, "release");
+  self->connection = 0;
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___SinaWeiboRequest;
+  -[SinaWeiboRequest dealloc](&v3, "dealloc");
+}
+
+------------------------------
+

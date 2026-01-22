@@ -1,0 +1,21 @@
+
+7174. __ZN4Sexy28BaseDecompressThreadResourceD1Ev  (Address: 0x2cf9f0)
+伪c代码:
+void __fastcall Sexy::BaseDecompressThreadResource::~BaseDecompressThreadResource(
+        Sexy::BaseDecompressThreadResource *this)
+{
+  *(_DWORD *)this = off_532D38;
+  std::string::~string((Sexy::BaseDecompressThreadResource *)((char *)this + 12));
+}
+
+
+7175. __ZN4Sexy28BaseDecompressThreadResourceD0Ev  (Address: 0x2cfa14)
+伪c代码:
+void __fastcall Sexy::BaseDecompressThreadResource::~BaseDecompressThreadResource(
+        Sexy::BaseDecompressThreadResource *this)
+{
+  *(_DWORD *)this = off_532D38;
+  std::string::~string((Sexy::BaseDecompressThreadResource *)((char *)this + 12));
+  operator delete(this);
+}
+

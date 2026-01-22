@@ -1,0 +1,122 @@
+
+8323. __ZN4Sexy15ListDataElementD0Ev  (Address: 0x33e994)
+伪c代码:
+void __fastcall Sexy::ListDataElement::~ListDataElement(Sexy::ListDataElement *this)
+{
+  int v1; // r0
+  _DWORD *v2; // r0
+  unsigned int i; // [sp+8h] [bp-98h]
+  void **v5; // [sp+Ch] [bp-94h]
+
+  *(_DWORD *)this = off_545E68;
+  v5 = (void **)((char *)this + 8);
+  for ( i = 0; ; ++i )
+  {
+    v2 = *v5;
+    if ( (*((_DWORD *)this + 3) - (int)*v5) >> 2 <= i )
+      break;
+    v1 = v2[i];
+    if ( v1 )
+      (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  }
+  if ( v2 )
+    operator delete(v2);
+  operator delete(this);
+}
+
+
+8324. __ZN4Sexy15ListDataElementD1Ev  (Address: 0x33eaec)
+伪c代码:
+void __fastcall Sexy::ListDataElement::~ListDataElement(Sexy::ListDataElement *this)
+{
+  int v1; // r0
+  _DWORD *v2; // r0
+  unsigned int i; // [sp+8h] [bp-98h]
+  void **v5; // [sp+Ch] [bp-94h]
+
+  *(_DWORD *)this = off_545E68;
+  v5 = (void **)((char *)this + 8);
+  for ( i = 0; ; ++i )
+  {
+    v2 = *v5;
+    if ( (*((_DWORD *)this + 3) - (int)*v5) >> 2 <= i )
+      break;
+    v1 = v2[i];
+    if ( v1 )
+      (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  }
+  if ( v2 )
+    operator delete(v2);
+}
+
+
+8325. __ZN4Sexy15ListDataElement9DuplicateEv  (Address: 0x33ec3c)
+伪c代码:
+Sexy::ListDataElement *__fastcall Sexy::ListDataElement::Duplicate(Sexy::ListDataElement *this)
+{
+  Sexy::ListDataElement *v3; // [sp+Ch] [bp-94h]
+
+  v3 = (Sexy::ListDataElement *)operator new(0x14u);
+  Sexy::ListDataElement::ListDataElement(v3, this);
+  return v3;
+}
+
+
+8329. __ZN4Sexy15ListDataElementC1Ev  (Address: 0x33f14c)
+伪c代码:
+int __fastcall Sexy::ListDataElement::ListDataElement(int this)
+{
+  *(_DWORD *)this = off_545E68;
+  *(_DWORD *)(this + 8) = 0;
+  *(_DWORD *)(this + 12) = 0;
+  *(_DWORD *)(this + 16) = 0;
+  *(_BYTE *)(this + 4) = 1;
+  return this;
+}
+
+
+8336. __ZN4Sexy15ListDataElementC2ERKS0_  (Address: 0x340f70)
+伪c代码:
+void __fastcall Sexy::ListDataElement::ListDataElement(Sexy::ListDataElement *this, const Sexy::ListDataElement *a2)
+{
+  int v2; // r0
+  char *v3; // r1
+  int v4; // r2
+  __int64 v5; // r0
+  char *v6; // [sp+4h] [bp-ACh]
+  unsigned int i; // [sp+Ch] [bp-A4h]
+  _DWORD v10[3]; // [sp+14h] [bp-9Ch] BYREF
+
+  v10[1] = this;
+  *(_DWORD *)this = off_545E68;
+  v6 = (char *)this + 8;
+  v10[2] = (char *)this + 8;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_BYTE *)this + 4) = 1;
+  for ( i = 0; ; ++i )
+  {
+    v5 = *((_QWORD *)a2 + 1);
+    if ( (HIDWORD(v5) - (int)v5) >> 2 <= i )
+      break;
+    v2 = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(v5 + 4 * i) + 8))(*(_DWORD *)(v5 + 4 * i));
+    v10[0] = v2;
+    v3 = (char *)*((_DWORD *)this + 3);
+    if ( v3 == *((char **)this + 4) )
+    {
+      std::vector<Sexy::DataElement *>::_M_insert_aux((int)v6, v3, v10);
+    }
+    else
+    {
+      v4 = 0;
+      if ( v3 )
+      {
+        *(_DWORD *)v3 = v2;
+        v4 = *((_DWORD *)this + 3);
+      }
+      *((_DWORD *)this + 3) = v4 + 4;
+    }
+  }
+}
+

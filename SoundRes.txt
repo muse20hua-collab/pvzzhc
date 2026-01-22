@@ -1,0 +1,79 @@
+
+9317. __ZN4Sexy15ResourceManager8SoundRes11ApplyConfigEv  (Address: 0x379fb0)
+伪c代码:
+int __fastcall Sexy::ResourceManager::SoundRes::ApplyConfig(int this)
+{
+  int v1; // r4
+
+  if ( *(_DWORD *)(this + 100) != -1 )
+  {
+    v1 = this;
+    this = *(_DWORD *)(this + 12);
+    if ( !this )
+    {
+      if ( *(double *)(v1 + 104) >= 0.0 )
+        this = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(Sexy::gSexyAppBase + 1316) + 36))(*(_DWORD *)(Sexy::gSexyAppBase + 1316));
+      if ( *(_DWORD *)(v1 + 112) )
+        return (*(int (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(Sexy::gSexyAppBase + 1316) + 40))(
+                 *(_DWORD *)(Sexy::gSexyAppBase + 1316),
+                 *(_DWORD *)(v1 + 100));
+    }
+  }
+  return this;
+}
+
+
+9321. __ZN4Sexy15ResourceManager8SoundRes14DeleteResourceEv  (Address: 0x37a148)
+伪c代码:
+int __fastcall Sexy::ResourceManager::SoundRes::DeleteResource(Sexy::ResourceManager::SoundRes *this)
+{
+  _DWORD *v1; // r1
+  int v3; // r0
+  _DWORD *v4; // r5
+  int result; // r0
+  _DWORD *v6; // r1
+
+  v1 = (_DWORD *)*((_DWORD *)this + 3);
+  if ( v1 )
+  {
+    v3 = v1[4] - 1;
+    v1[4] = v3;
+    if ( !v3 )
+      (*(void (__fastcall **)(_DWORD *))(*v1 + 8))(v1);
+    v4 = (_DWORD *)((char *)this + 100);
+    *((_DWORD *)this + 3) = 0;
+  }
+  else
+  {
+    v4 = (_DWORD *)((char *)this + 100);
+    if ( *((int *)this + 25) >= 0 )
+      (*(void (__fastcall **)(_DWORD))(**(_DWORD **)(Sexy::gSexyAppBase + 1316) + 20))(*(_DWORD *)(Sexy::gSexyAppBase
+                                                                                                 + 1316));
+  }
+  result = -1;
+  *v4 = -1;
+  v6 = (_DWORD *)*((_DWORD *)this + 2);
+  if ( v6 )
+    *v6 = -1;
+  return result;
+}
+
+
+9405. __ZN4Sexy15ResourceManager8SoundResD1Ev  (Address: 0x38be88)
+伪c代码:
+void __fastcall Sexy::ResourceManager::SoundRes::~SoundRes(Sexy::ResourceManager::SoundRes *this)
+{
+  *(_DWORD *)this = off_546928;
+  Sexy::ResourceManager::BaseRes::~BaseRes(this);
+}
+
+
+9406. __ZN4Sexy15ResourceManager8SoundResD0Ev  (Address: 0x38beac)
+伪c代码:
+void __fastcall Sexy::ResourceManager::SoundRes::~SoundRes(Sexy::ResourceManager::SoundRes *this)
+{
+  *(_DWORD *)this = off_546928;
+  Sexy::ResourceManager::BaseRes::~BaseRes(this);
+  operator delete(this);
+}
+

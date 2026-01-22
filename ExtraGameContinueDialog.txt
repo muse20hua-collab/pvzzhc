@@ -1,0 +1,235 @@
+
+1805. __ZThn152_N23ExtraGameContinueDialog13ButtonDepressEi  (Address: 0xc129c)
+伪c代码:
+int __fastcall `non-virtual thunk to'ExtraGameContinueDialog::ButtonDepress(ExtraGameContinueDialog *this, int a2)
+{
+  return ExtraGameContinueDialog::ButtonDepress((ExtraGameContinueDialog *)((char *)this - 152), a2);
+}
+
+
+1806. __ZN23ExtraGameContinueDialog13ButtonDepressEi  (Address: 0xc12b0)
+伪c代码:
+void __fastcall ExtraGameContinueDialog::ButtonDepress(ExtraGameContinueDialog *this, int a2)
+{
+  int GoldCoins; // r0
+  Board **v3; // r4
+  _DWORD *v4; // r4
+  void (__fastcall *v5)(Board **, int); // r5
+  _BYTE v7[8]; // [sp+18h] [bp-C8h] BYREF
+  _BYTE v8[8]; // [sp+20h] [bp-C0h] BYREF
+  _BYTE v9[8]; // [sp+28h] [bp-B8h] BYREF
+  _BYTE v10[8]; // [sp+30h] [bp-B0h] BYREF
+  _BYTE v11[8]; // [sp+38h] [bp-A8h] BYREF
+  _BYTE v12[8]; // [sp+40h] [bp-A0h] BYREF
+  _BYTE v13[8]; // [sp+48h] [bp-98h] BYREF
+
+  if ( a2 == 1 )
+  {
+    (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 71) + 316))(
+      *((_DWORD *)this + 71),
+      *((_DWORD *)this + 66));
+    LawnApp::NewGame(*((LawnApp **)this + 71));
+  }
+  else if ( !a2 )
+  {
+    GoldCoins = PlayerInfo::GetGoldCoins(*(PlayerInfo **)(*((_DWORD *)this + 71) + 1936), 1);
+    v3 = (Board **)*((_DWORD *)this + 71);
+    if ( GoldCoins < 20 )
+    {
+      v5 = (void (__fastcall *)(Board **, int))*((_DWORD *)*v3 + 73);
+      std::allocator<wchar_t>::allocator(v9);
+      std::wstring::basic_string(v8, &unk_4DB3E8, v9);
+      std::allocator<wchar_t>::allocator(v11);
+      std::wstring::basic_string(v10, &unk_4DB3EC, v11);
+      std::allocator<wchar_t>::allocator(v13);
+      std::wstring::basic_string(v12, &unk_4DB3E8, v13);
+      v5(v3, 71);
+      std::wstring::~wstring(v12);
+      std::allocator<wchar_t>::~allocator(v13);
+      std::wstring::~wstring(v10);
+      std::allocator<wchar_t>::~allocator(v11);
+      std::wstring::~wstring(v8);
+      std::allocator<wchar_t>::~allocator(v9);
+    }
+    else
+    {
+      Board::ReInitLawnMowers(v3[457]);
+      PlayerInfo::AddGoldCoins(*(PlayerInfo **)(*((_DWORD *)this + 71) + 1936), -20);
+      LawnApp::RestartLoopingSounds(*((LawnApp **)this + 71));
+      (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 71) + 316))(
+        *((_DWORD *)this + 71),
+        *((_DWORD *)this + 66));
+      v4 = (_DWORD *)*((_DWORD *)this + 71);
+      if ( v4[457] )
+      {
+        GetSavedGameName(v7, v4[472], *(_DWORD *)(v4[484] + 44));
+        Board::SaveGame(*(Board **)(*((_DWORD *)this + 71) + 1828), (const std::string *)v7);
+        std::string::~string((std::string *)v7);
+      }
+    }
+  }
+}
+
+
+1807. __ZN23ExtraGameContinueDialog18RemovedFromManagerEPN4Sexy13WidgetManagerE  (Address: 0xc1660)
+伪c代码:
+int __fastcall ExtraGameContinueDialog::RemovedFromManager(ExtraGameContinueDialog *this, Sexy::WidgetManager *a2)
+{
+  LawnDialog::RemovedFromManager(this, a2);
+  (*(void (__fastcall **)(ExtraGameContinueDialog *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 78));
+  return (*(int (__fastcall **)(ExtraGameContinueDialog *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 79));
+}
+
+
+1809. __ZN23ExtraGameContinueDialog14AddedToManagerEPN4Sexy13WidgetManagerE  (Address: 0xc16d8)
+伪c代码:
+int __fastcall ExtraGameContinueDialog::AddedToManager(ExtraGameContinueDialog *this, Sexy::WidgetManager *a2)
+{
+  LawnDialog::AddedToManager(this, a2);
+  (*(void (__fastcall **)(ExtraGameContinueDialog *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 78));
+  return (*(int (__fastcall **)(ExtraGameContinueDialog *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 79));
+}
+
+
+1811. __ZN23ExtraGameContinueDialog6ResizeEiiii  (Address: 0xc1750)
+伪c代码:
+int __fastcall ExtraGameContinueDialog::Resize(ExtraGameContinueDialog *this, int a2, int a3, int a4, int a5)
+{
+  __int64 v6; // r10
+  int v7; // r5
+
+  LawnDialog::Resize(this, a2, a3, a4, a5);
+  v6 = *(_QWORD *)(Sexy::IMAGE_BUTTON_LEFT + 20);
+  v7 = v6
+     + Sexy::ContinueDialog_ButtonMiddleMultiplier * *(_DWORD *)(Sexy::IMAGE_BUTTON_MIDDLE + 20)
+     + *(_DWORD *)(Sexy::IMAGE_BUTTON_RIGHT + 20);
+  (*(void (__fastcall **)(_DWORD, int, int, int, _DWORD))(**((_DWORD **)this + 78) + 184))(
+    *((_DWORD *)this + 78),
+    *((_DWORD *)this + 12) / 2 - v7 - Sexy::ContinueDialog_ContinueButton_Offset_X,
+    *((_DWORD *)this + 13) - HIDWORD(v6) - Sexy::ExtraGameContinueDialog_Button_Offset_Y,
+    v7,
+    *(_DWORD *)(Sexy::IMAGE_BUTTON_LEFT + 24));
+  return (*(int (__fastcall **)(_DWORD, int, _DWORD, int, _DWORD))(**((_DWORD **)this + 79) + 184))(
+           *((_DWORD *)this + 79),
+           Sexy::ContinueDialog_NewGameButton_Offset_X + *((_DWORD *)this + 12) / 2,
+           *(_DWORD *)(*((_DWORD *)this + 78) + 44),
+           v7,
+           HIDWORD(v6));
+}
+
+
+1813. __ZN23ExtraGameContinueDialog18GetPreferredHeightEi  (Address: 0xc19ac)
+伪c代码:
+int __fastcall ExtraGameContinueDialog::GetPreferredHeight(ExtraGameContinueDialog *this, int a2)
+{
+  return Sexy::ContinueDialog_PreferredHeight_Offset + Sexy::Dialog::GetPreferredHeight(this, a2);
+}
+
+
+1815. __ZN23ExtraGameContinueDialogD0Ev  (Address: 0xc19f4)
+伪c代码:
+void __fastcall ExtraGameContinueDialog::~ExtraGameContinueDialog(ExtraGameContinueDialog *this)
+{
+  int v1; // r0
+  int v2; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_53E9F8;
+  *((_DWORD *)this + 38) = &off_53EB98;
+  v2 = *((_DWORD *)this + 78);
+  if ( v2 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v2 + 4))(v2);
+  v1 = *((_DWORD *)this + 79);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  LawnDialog::~LawnDialog(this);
+  operator delete(this);
+}
+
+
+1816. __ZN23ExtraGameContinueDialogD1Ev  (Address: 0xc1b5c)
+伪c代码:
+void __fastcall ExtraGameContinueDialog::~ExtraGameContinueDialog(ExtraGameContinueDialog *this)
+{
+  int v1; // r0
+  int v2; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_53E9F8;
+  *((_DWORD *)this + 38) = &off_53EB98;
+  v2 = *((_DWORD *)this + 78);
+  if ( v2 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v2 + 4))(v2);
+  v1 = *((_DWORD *)this + 79);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  LawnDialog::~LawnDialog(this);
+}
+
+
+1821. __ZN23ExtraGameContinueDialogC2EP7LawnApp  (Address: 0xc2680)
+伪c代码:
+void __fastcall ExtraGameContinueDialog::ExtraGameContinueDialog(ExtraGameContinueDialog *this, LawnApp *a2)
+{
+  char *v2; // r4
+  _BYTE v5[8]; // [sp+20h] [bp-F0h] BYREF
+  _BYTE v6[8]; // [sp+28h] [bp-E8h] BYREF
+  _BYTE v7[8]; // [sp+30h] [bp-E0h] BYREF
+  _BYTE v8[8]; // [sp+38h] [bp-D8h] BYREF
+  _BYTE v9[8]; // [sp+40h] [bp-D0h] BYREF
+  _BYTE v10[8]; // [sp+48h] [bp-C8h] BYREF
+  _BYTE v11[8]; // [sp+50h] [bp-C0h] BYREF
+  _BYTE v12[8]; // [sp+58h] [bp-B8h] BYREF
+  _BYTE v13[8]; // [sp+60h] [bp-B0h] BYREF
+  _BYTE v14[8]; // [sp+68h] [bp-A8h] BYREF
+  _BYTE v15[8]; // [sp+70h] [bp-A0h] BYREF
+  _BYTE v16[4]; // [sp+78h] [bp-98h] BYREF
+  LawnDialog *v17; // [sp+7Ch] [bp-94h]
+
+  v17 = this;
+  std::allocator<wchar_t>::allocator(v6);
+  std::wstring::basic_string(v5, &unk_4DB3E8, v6);
+  std::allocator<wchar_t>::allocator(v8);
+  std::wstring::basic_string(v7, &unk_4DB3E8, v8);
+  std::allocator<wchar_t>::allocator(v10);
+  std::wstring::basic_string(v9, &unk_4DB3E8, v10);
+  LawnDialog::LawnDialog(v17, a2, 0, 38, 1, v5, v7, v9, 0);
+  std::wstring::~wstring(v9);
+  std::allocator<wchar_t>::~allocator(v10);
+  std::wstring::~wstring(v7);
+  std::allocator<wchar_t>::~allocator(v8);
+  std::wstring::~wstring(v5);
+  std::allocator<wchar_t>::~allocator(v6);
+  *(_DWORD *)this = off_53E9F8;
+  *((_DWORD *)this + 38) = &off_53EB98;
+  v2 = (char *)this + 188;
+  if ( LawnApp::IsChineseLevel(*((LawnApp **)this + 71)) )
+  {
+    TodStringTranslate((int)v11, unk_4DB448);
+    std::wstring::operator=(v2, v11);
+    std::wstring::~wstring(v11);
+  }
+  else
+  {
+    TodStringTranslate((int)v12, unk_4DB4E0);
+    std::wstring::operator=(v2, v12);
+    std::wstring::~wstring(v12);
+  }
+  std::allocator<wchar_t>::allocator(v14);
+  std::wstring::basic_string(v13, &unk_4DB534, v14);
+  *((_DWORD *)this + 78) = MakeButton(0, (char *)this + 152, v13);
+  std::wstring::~wstring(v13);
+  std::allocator<wchar_t>::~allocator(v14);
+  std::allocator<wchar_t>::allocator(v16);
+  std::wstring::basic_string(v15, &unk_4DB598, v16);
+  *((_DWORD *)this + 79) = MakeButton(1, (char *)this + 152, v15);
+  std::wstring::~wstring(v15);
+  std::allocator<wchar_t>::~allocator(v16);
+}
+
+
+1822. __ZN23ExtraGameContinueDialogC1EP7LawnApp  (Address: 0xc2b9c)
+伪c代码:
+void __fastcall ExtraGameContinueDialog::ExtraGameContinueDialog(ExtraGameContinueDialog *this, LawnApp *a2)
+{
+  ExtraGameContinueDialog::ExtraGameContinueDialog(this, a2);
+}
+

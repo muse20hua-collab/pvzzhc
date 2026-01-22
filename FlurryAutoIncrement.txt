@@ -1,0 +1,126 @@
+4887. +[FlurryAutoIncrement instance]  (Address: 0x23e360)
+伪c代码:
+id __cdecl +[FlurryAutoIncrement instance](id a1, SEL a2)
+{
+  id result; // r0
+  FlurryAutoIncrement *v3; // r0
+
+  result = (id)gInstance_2;
+  if ( !gInstance_2 )
+  {
+    v3 = MEMORY[0x62199C](&OBJC_CLASS___FlurryAutoIncrement, "alloc");
+    result = -[FlurryAutoIncrement init](v3, "init");
+    gInstance_2 = (int)result;
+  }
+  return result;
+}
+
+------------------------------
+
+4888. -[FlurryAutoIncrement init]  (Address: 0x23e3a8)
+伪c代码:
+FlurryAutoIncrement *__cdecl -[FlurryAutoIncrement init](FlurryAutoIncrement *self, SEL a2)
+{
+  FlurryAutoIncrement *v2; // r4
+  NSMutableDictionary *v3; // r0
+  NSMutableDictionary *v4; // r5
+  objc_super v6; // [sp+0h] [bp-10h] BYREF
+
+  v6.receiver = self;
+  v6.super_class = (Class)&OBJC_CLASS___FlurryAutoIncrement;
+  v2 = -[FlurryAutoIncrement init](&v6, "init");
+  if ( v2 )
+  {
+    v3 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v4 = MEMORY[0x621848](v3, "init");
+    -[FlurryAutoIncrement setCounters:](v2, "setCounters:", v4);
+    MEMORY[0x621358](v4, "release");
+  }
+  return v2;
+}
+
+------------------------------
+
+4889. -[FlurryAutoIncrement nextCountFor:]  (Address: 0x23e428)
+伪c代码:
+int __cdecl -[FlurryAutoIncrement nextCountFor:](FlurryAutoIncrement *self, SEL a2, int a3)
+{
+  NSNumber *v4; // r10
+  NSMutableDictionary *v5; // r0
+  id v6; // r5
+  NSNumber *v7; // r0
+  NSNumber *v8; // r4
+  NSNumber *v9; // r0
+  char *v10; // r2
+  NSNumber *v11; // r4
+  NSMutableDictionary *v12; // r0
+  id v13; // r5
+
+  v4 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", a3);
+  v5 = -[FlurryAutoIncrement counters](self, "counters");
+  v6 = MEMORY[0x621384](v5, "objectForKey:", v4);
+  v7 = MEMORY[0x6217D8](&OBJC_CLASS___NSNumber, "alloc");
+  v8 = v7;
+  if ( v6 )
+  {
+    v10 = (char *)objc_msgSend(v6, "intValue") + 1;
+    v9 = MEMORY[0x6217DC](v8, "initWithInt:", v10);
+  }
+  else
+  {
+    v9 = MEMORY[0x6217DC](v7, "initWithInt:", 1);
+  }
+  v11 = v9;
+  v12 = -[FlurryAutoIncrement counters](self, "counters");
+  MEMORY[0x6213CC](v12, "setObject:forKey:", v11, v4);
+  v13 = MEMORY[0x6219A0](v11, "intValue");
+  MEMORY[0x6217E0](v11, "release");
+  return (int)v13;
+}
+
+------------------------------
+
+4890. -[FlurryAutoIncrement resetAll]  (Address: 0x23e514)
+伪c代码:
+void __cdecl -[FlurryAutoIncrement resetAll](FlurryAutoIncrement *self, SEL a2)
+{
+  NSMutableDictionary *v2; // r0
+
+  v2 = -[FlurryAutoIncrement counters](self, "counters");
+  MEMORY[0x6219A4](v2, "removeAllObjects");
+}
+
+------------------------------
+
+4891. -[FlurryAutoIncrement dealloc]  (Address: 0x23e53c)
+伪c代码:
+void __cdecl -[FlurryAutoIncrement dealloc](FlurryAutoIncrement *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  -[FlurryAutoIncrement setCounters:](self, "setCounters:", 0);
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___FlurryAutoIncrement;
+  -[FlurryAutoIncrement dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+4892. -[FlurryAutoIncrement counters]  (Address: 0x23e580)
+伪c代码:
+NSMutableDictionary *__cdecl -[FlurryAutoIncrement counters](FlurryAutoIncrement *self, SEL a2)
+{
+  return self->counters;
+}
+
+------------------------------
+
+4893. -[FlurryAutoIncrement setCounters:]  (Address: 0x23e590)
+伪c代码:
+void __cdecl -[FlurryAutoIncrement setCounters:](FlurryAutoIncrement *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 0);
+}
+
+------------------------------
+

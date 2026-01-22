@@ -1,0 +1,63 @@
+5407. +[GADNumberUtilities stringWithFloat:]  (Address: 0x24db34)
+伪c代码:
+id __cdecl +[GADNumberUtilities stringWithFloat:](id a1, SEL a2, float a3)
+{
+  NSString *v3; // r4
+  char *v4; // r5
+  char *v5; // r2
+  id v6; // r0
+
+  v3 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%f"), a3);
+  v4 = (char *)MEMORY[0x6218E8](v3, "length") - 1;
+  while ( 1 )
+  {
+    v5 = v4--;
+    v6 = (id)MEMORY[0x621CDC](v3, "characterAtIndex:", v5);
+    if ( v6 == (id)46 )
+      break;
+    if ( v6 != (id)48 )
+      return MEMORY[0x621CE0](v3, "substringToIndex:", ++v4 + 1);
+  }
+  return MEMORY[0x621CE0](v3, "substringToIndex:", v4 + 1);
+}
+
+------------------------------
+
+5408. +[GADNumberUtilities md5OfString:]  (Address: 0x24dbc0)
+伪c代码:
+id __cdecl +[GADNumberUtilities md5OfString:](id a1, SEL a2, id a3)
+{
+  const char *v3; // r4
+  size_t v4; // r0
+  unsigned __int8 md[4]; // [sp+3Ch] [bp-14h] BYREF
+  unsigned int v7; // [sp+40h] [bp-10h]
+  unsigned int v8; // [sp+44h] [bp-Ch]
+  unsigned int v9; // [sp+48h] [bp-8h]
+
+  v3 = (const char *)objc_msgSend(a3, "UTF8String");
+  v4 = strlen(v3);
+  CC_MD5(v3, v4, md);
+  return MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x"),
+           md[0],
+           md[1],
+           md[2],
+           md[3],
+           (unsigned __int8)v7,
+           BYTE1(v7),
+           BYTE2(v7),
+           HIBYTE(v7),
+           (unsigned __int8)v8,
+           BYTE1(v8),
+           BYTE2(v8),
+           HIBYTE(v8),
+           (unsigned __int8)v9,
+           BYTE1(v9),
+           BYTE2(v9),
+           HIBYTE(v9));
+}
+
+------------------------------
+

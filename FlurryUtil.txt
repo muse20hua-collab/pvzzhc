@@ -1,0 +1,830 @@
+4816. +[FlurryUtil setDebugLogEnabled:]  (Address: 0x23bbb8)
+伪c代码:
+void __cdecl +[FlurryUtil setDebugLogEnabled:](id a1, SEL a2, char a3)
+{
+  gDebugLogEnabled = a3;
+}
+
+------------------------------
+
+4817. +[FlurryUtil isDebugLogEnabled]  (Address: 0x23bbc8)
+伪c代码:
+char __cdecl +[FlurryUtil isDebugLogEnabled](id a1, SEL a2)
+{
+  return gDebugLogEnabled;
+}
+
+------------------------------
+
+4818. +[FlurryUtil setShowErrorInLogEnabled:]  (Address: 0x23bbd8)
+伪c代码:
+void __cdecl +[FlurryUtil setShowErrorInLogEnabled:](id a1, SEL a2, char a3)
+{
+  gShowErrorInLog = a3;
+}
+
+------------------------------
+
+4819. +[FlurryUtil handleException:]  (Address: 0x23bbe8)
+伪c代码:
+void __cdecl +[FlurryUtil handleException:](id a1, SEL a2, id a3)
+{
+  id v4; // r0
+  id v5; // r6
+  id v6; // r2
+  id v7; // r1
+  id v8; // r0
+  id v9; // r6
+  id v10; // r2
+
+  v4 = MEMORY[0x62190C](&OBJC_CLASS___NSException, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v4) )
+  {
+    if ( gShowErrorInLog )
+    {
+      if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+        NSLog(&cfstr_FlurryCaughtEx.isa);
+      if ( gShowErrorInLog )
+      {
+        if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+          NSLog(&cfstr_Flurry_0.isa);
+        if ( gShowErrorInLog )
+        {
+          if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+          {
+            v5 = objc_msgSend(a3, "name");
+            v6 = objc_msgSend(a3, "reason");
+            NSLog(&cfstr_FlurryNameReas.isa, v5, v6);
+          }
+LABEL_11:
+          if ( gShowErrorInLog )
+          {
+            if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+            {
+              v7 = objc_msgSend(a3, "userInfo");
+              NSLog(&cfstr_Flurry_1.isa, v7);
+            }
+          }
+        }
+      }
+    }
+  }
+  else
+  {
+    v8 = MEMORY[0x621910](&OBJC_CLASS___NSError, "class");
+    if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v8) )
+    {
+      if ( gShowErrorInLog && +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+        NSLog(&cfstr_FlurryCaughtEr.isa);
+      if ( gShowErrorInLog )
+      {
+        if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+          NSLog(&cfstr_Flurry_0.isa);
+        if ( gShowErrorInLog )
+        {
+          if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+          {
+            v9 = objc_msgSend(a3, "code");
+            v10 = objc_msgSend(a3, "domain");
+            NSLog(&cfstr_FlurryCodeDDom.isa, v9, v10);
+          }
+          goto LABEL_11;
+        }
+      }
+    }
+    else
+    {
+      if ( gShowErrorInLog && +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+        NSLog(&cfstr_FlurryCaughtEr.isa);
+      if ( gShowErrorInLog && +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+        NSLog(&cfstr_Flurry_1.isa, a3);
+    }
+  }
+}
+
+------------------------------
+
+4820. +[FlurryUtil getOrientationStrFromInterfaceOrientation:]  (Address: 0x23be90)
+伪c代码:
+id __cdecl +[FlurryUtil getOrientationStrFromInterfaceOrientation:](id a1, SEL a2, int a3)
+{
+  id result; // r0
+
+  result = CFSTR("landscapeLeft");
+  switch ( a3 )
+  {
+    case 1:
+      result = CFSTR("portrait");
+      break;
+    case 2:
+      result = CFSTR("portraitUpsideDown");
+      break;
+    case 3:
+      result = CFSTR("landscapeRight");
+      break;
+    case 4:
+      return result;
+    default:
+      result = 0;
+      break;
+  }
+  return result;
+}
+
+------------------------------
+
+4821. +[FlurryUtil screenBounds:]  (Address: 0x23bed0)
+伪c代码:
+CGRect *__cdecl +[FlurryUtil screenBounds:](CGRect *__return_ptr retstr, id a2, SEL a3, id a4)
+{
+  __int64 v4; // d8
+  __int64 v5; // d9
+  CGRect *result; // r0
+  UIScreen *v9; // r1
+  float v10; // s16
+  float v11; // s18
+  __int64 v12; // [sp+0h] [bp-28h] BYREF
+  __int64 v13; // [sp+8h] [bp-20h]
+  __int64 v14; // [sp+10h] [bp-18h]
+  __int64 v15; // [sp+18h] [bp-10h]
+
+  v14 = v4;
+  v15 = v5;
+  if ( a4 )
+  {
+    v9 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen", a3);
+    if ( v9 )
+    {
+      objc_msgSend_stret(&v12, (SEL)v9, "bounds");
+      v10 = *(float *)&v13;
+      v11 = *((float *)&v13 + 1) + 0.1;
+    }
+    else
+    {
+      v10 = 0.0;
+      v11 = 0.1;
+      v12 = 0;
+      v13 = 0;
+    }
+    if ( +[FlurryUtil canvasInLandscape:](&OBJC_CLASS___FlurryUtil, "canvasInLandscape:", a4) )
+    {
+      v10 = *((float *)&v13 + 1) + 0.1;
+      v11 = *(float *)&v13;
+    }
+    result = 0;
+    retstr->origin.x = 0.0;
+    retstr->origin.y = 0.0;
+    retstr->size.width = v10;
+    retstr->size.height = v11;
+  }
+  else if ( &OBJC_CLASS___FlurryUtil )
+  {
+    objc_msgSend_stret(retstr, (SEL)&OBJC_CLASS___FlurryUtil, "screenBounds");
+  }
+  else
+  {
+    result = 0;
+    retstr->origin.x = 0.0;
+    retstr->origin.y = 0.0;
+    retstr->size.width = 0.0;
+    retstr->size.height = 0.0;
+  }
+  return result;
+}
+
+------------------------------
+
+4822. +[FlurryUtil screenBounds]  (Address: 0x23bfe8)
+伪c代码:
+CGRect *__cdecl +[FlurryUtil screenBounds](CGRect *__return_ptr retstr, id a2, SEL a3)
+{
+  __int64 v3; // d8
+  __int64 v4; // d9
+  UIScreen *v6; // r1
+  float v7; // s16
+  float v8; // s18
+  CGRect *result; // r0
+  __int64 v10; // [sp+0h] [bp-28h] BYREF
+  __int64 v11; // [sp+8h] [bp-20h]
+  __int64 v12; // [sp+14h] [bp-14h]
+  __int64 v13; // [sp+1Ch] [bp-Ch]
+
+  v12 = v3;
+  v13 = v4;
+  v6 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen", a3);
+  if ( v6 )
+  {
+    objc_msgSend_stret(&v10, (SEL)v6, "bounds");
+    v7 = *(float *)&v11;
+    v8 = *((float *)&v11 + 1) + 0.1;
+  }
+  else
+  {
+    v7 = 0.0;
+    v8 = 0.1;
+    v10 = 0;
+    v11 = 0;
+  }
+  if ( +[FlurryUtil canvasInLandscape](&OBJC_CLASS___FlurryUtil, "canvasInLandscape") )
+  {
+    v7 = *((float *)&v11 + 1) + 0.1;
+    v8 = *(float *)&v11;
+  }
+  result = 0;
+  retstr->origin.x = 0.0;
+  retstr->origin.y = 0.0;
+  retstr->size.width = v7;
+  retstr->size.height = v8;
+  return result;
+}
+
+------------------------------
+
+4823. +[FlurryUtil canvasInLandscape:]  (Address: 0x23c0c4)
+伪c代码:
+char __cdecl +[FlurryUtil canvasInLandscape:](id a1, SEL a2, id a3)
+{
+  unsigned __int8 v4; // r5
+  char v5; // r1
+  char result; // r0
+
+  if ( !a3 )
+    return +[FlurryUtil canvasInLandscape](&OBJC_CLASS___FlurryUtil, "canvasInLandscape");
+  v4 = +[FlurryUtil canvasInLandscapeRight:](&OBJC_CLASS___FlurryUtil, "canvasInLandscapeRight:", a3);
+  v5 = +[FlurryUtil canvasInLandscapeLeft:](&OBJC_CLASS___FlurryUtil, "canvasInLandscapeLeft:", a3);
+  result = 1;
+  if ( !v4 )
+  {
+    result = v5;
+    if ( v5 )
+      return 1;
+  }
+  return result;
+}
+
+------------------------------
+
+4824. +[FlurryUtil canvasInLandscapeRight:]  (Address: 0x23c12c)
+伪c代码:
+char __cdecl +[FlurryUtil canvasInLandscapeRight:](id a1, SEL a2, id a3)
+{
+  if ( a3 )
+    return objc_msgSend(a3, "caseInsensitiveCompare:", CFSTR("landscapeRight")) == 0;
+  else
+    return +[FlurryUtil canvasInLandscapeRight](&OBJC_CLASS___FlurryUtil, "canvasInLandscapeRight");
+}
+
+------------------------------
+
+4825. +[FlurryUtil canvasInLandscapeLeft:]  (Address: 0x23c17c)
+伪c代码:
+char __cdecl +[FlurryUtil canvasInLandscapeLeft:](id a1, SEL a2, id a3)
+{
+  if ( a3 )
+    return objc_msgSend(a3, "caseInsensitiveCompare:", CFSTR("landscapeLeft")) == 0;
+  else
+    return +[FlurryUtil canvasInLandscapeLeft](&OBJC_CLASS___FlurryUtil, "canvasInLandscapeLeft");
+}
+
+------------------------------
+
+4826. +[FlurryUtil canvasInPortraitUpsideDown:]  (Address: 0x23c1cc)
+伪c代码:
+char __cdecl +[FlurryUtil canvasInPortraitUpsideDown:](id a1, SEL a2, id a3)
+{
+  if ( a3 )
+    return objc_msgSend(a3, "caseInsensitiveCompare:", CFSTR("portraitUpsideDown")) == 0;
+  else
+    return +[FlurryUtil canvasInPortraitUpsideDown](&OBJC_CLASS___FlurryUtil, "canvasInPortraitUpsideDown");
+}
+
+------------------------------
+
+4827. +[FlurryUtil getCanvasOrientation]  (Address: 0x23c21c)
+伪c代码:
+id __cdecl +[FlurryUtil getCanvasOrientation](id a1, SEL a2)
+{
+  unsigned __int8 v2; // r1
+  id result; // r0
+  unsigned __int8 v4; // r1
+  unsigned __int8 v5; // r1
+
+  v2 = +[FlurryUtil canvasInLandscapeRight](&OBJC_CLASS___FlurryUtil, "canvasInLandscapeRight");
+  result = CFSTR("landscapeRight");
+  if ( !v2 )
+  {
+    v4 = +[FlurryUtil canvasInLandscapeLeft](&OBJC_CLASS___FlurryUtil, "canvasInLandscapeLeft");
+    result = CFSTR("landscapeLeft");
+    if ( !v4 )
+    {
+      v5 = +[FlurryUtil canvasInPortraitUpsideDown](&OBJC_CLASS___FlurryUtil, "canvasInPortraitUpsideDown");
+      result = CFSTR("portraitUpsideDown");
+      if ( !v5 )
+        return CFSTR("portrait");
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+4828. +[FlurryUtil canvasInLandscape]  (Address: 0x23c2a8)
+伪c代码:
+char __cdecl +[FlurryUtil canvasInLandscape](id a1, SEL a2)
+{
+  unsigned __int8 v2; // r4
+  char v3; // r1
+  char result; // r0
+
+  v2 = +[FlurryUtil canvasInLandscapeRight](&OBJC_CLASS___FlurryUtil, "canvasInLandscapeRight");
+  v3 = +[FlurryUtil canvasInLandscapeLeft](&OBJC_CLASS___FlurryUtil, "canvasInLandscapeLeft");
+  result = 1;
+  if ( !v2 )
+  {
+    result = v3;
+    if ( v3 )
+      return 1;
+  }
+  return result;
+}
+
+------------------------------
+
+4829. +[FlurryUtil canvasInLandscapeRight]  (Address: 0x23c2f4)
+伪c代码:
+char __cdecl +[FlurryUtil canvasInLandscapeRight](id a1, SEL a2)
+{
+  UIApplication *v2; // r0
+
+  v2 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  return MEMORY[0x621660](v2, "statusBarOrientation") == UIInterfaceOrientationLandscapeRight;
+}
+
+------------------------------
+
+4830. +[FlurryUtil canvasInLandscapeLeft]  (Address: 0x23c330)
+伪c代码:
+char __cdecl +[FlurryUtil canvasInLandscapeLeft](id a1, SEL a2)
+{
+  UIApplication *v2; // r0
+
+  v2 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  return MEMORY[0x621660](v2, "statusBarOrientation") == UIInterfaceOrientationLandscapeLeft;
+}
+
+------------------------------
+
+4831. +[FlurryUtil canvasInPortraitUpsideDown]  (Address: 0x23c36c)
+伪c代码:
+char __cdecl +[FlurryUtil canvasInPortraitUpsideDown](id a1, SEL a2)
+{
+  UIApplication *v2; // r0
+
+  v2 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  return MEMORY[0x621660](v2, "statusBarOrientation") == UIInterfaceOrientationPortraitUpsideDown;
+}
+
+------------------------------
+
+4832. +[FlurryUtil currentInterfaceOrientation]  (Address: 0x23c3a8)
+伪c代码:
+int __cdecl +[FlurryUtil currentInterfaceOrientation](id a1, SEL a2)
+{
+  UIDevice *v2; // r0
+  int result; // r0
+  UIApplication *v4; // r0
+
+  v2 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  result = MEMORY[0x621914](v2, "orientation");
+  if ( (unsigned int)(result - 1) >= 4 )
+  {
+    v4 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    return MEMORY[0x621660](v4, "statusBarOrientation");
+  }
+  return result;
+}
+
+------------------------------
+
+4833. +[FlurryUtil removeViewFromSuperview:]  (Address: 0x23c410)
+伪c代码:
+void __cdecl +[FlurryUtil removeViewFromSuperview:](id a1, SEL a2, id a3)
+{
+  if ( a3 )
+    objc_msgSend(a3, "removeFromSuperview");
+}
+
+------------------------------
+
+4834. +[FlurryUtil convertStrToNum:]  (Address: 0x23c430)
+伪c代码:
+id __cdecl +[FlurryUtil convertStrToNum:](id a1, SEL a2, id a3)
+{
+  NSNumberFormatter *v4; // r0
+  NSNumberFormatter *v5; // r5
+  NSNumber *v6; // r4
+
+  v4 = MEMORY[0x621438](&OBJC_CLASS___NSNumberFormatter, "alloc");
+  v5 = MEMORY[0x62143C](v4, "init");
+  MEMORY[0x621444](v5, "setNumberStyle:", 1);
+  v6 = MEMORY[0x621918](v5, "numberFromString:", a3);
+  MEMORY[0x621450](v5, "release");
+  return v6;
+}
+
+------------------------------
+
+4835. +[FlurryUtil isIPad]  (Address: 0x23c4a4)
+伪c代码:
+char __cdecl +[FlurryUtil isIPad](id a1, SEL a2)
+{
+  UIDevice *v2; // r0
+  UIDevice *v3; // r0
+
+  v2 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  if ( !(unsigned __int8)MEMORY[0x621630](v2, "respondsToSelector:", "userInterfaceIdiom") )
+    return 0;
+  v3 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  return MEMORY[0x621634](v3, "userInterfaceIdiom") == UIUserInterfaceIdiomPad;
+}
+
+------------------------------
+
+4836. +[FlurryUtil addToSet:obj:]  (Address: 0x23c508)
+伪c代码:
+char __cdecl +[FlurryUtil addToSet:obj:](id a1, SEL a2, id a3, id a4)
+{
+  unsigned __int8 v6; // r6
+
+  v6 = (unsigned __int8)objc_msgSend(a3, "containsObject:", a4);
+  if ( !v6 )
+    objc_msgSend(a3, "addObject:", a4);
+  return v6 == 0;
+}
+
+------------------------------
+
+4837. +[FlurryUtil getSystemVersionAsAnInteger]  (Address: 0x23c54c)
+伪c代码:
+int __cdecl +[FlurryUtil getSystemVersionAsAnInteger](id a1, SEL a2)
+{
+  int result; // r0
+  UIDevice *v3; // r0
+  NSString *v4; // r0
+  NSArray *v5; // r0
+  id v6; // r0
+  __int32 v7; // r8
+  int v8; // r11
+  int32x2_t v9; // d16
+  id v10; // r4
+  bool v11; // cc
+  NSEnumerator *v12; // [sp+0h] [bp-1Ch]
+
+  result = _MergedGlobals_89;
+  if ( !_MergedGlobals_89 )
+  {
+    v3 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+    v4 = -[GADMAdNetworkConnector credentials](v3, "systemVersion");
+    v5 = MEMORY[0x6212B0](v4, "componentsSeparatedByString:", CFSTR("."));
+    v12 = MEMORY[0x62191C](v5, "objectEnumerator");
+    v6 = MEMORY[0x62145C](v12, "nextObject");
+    if ( v6 )
+    {
+      v7 = 2;
+      v8 = 1;
+      do
+      {
+        v9.i32[0] = v7;
+        v9.i32[1] = v7;
+        v10 = objc_msgSend(v6, "intValue");
+        v9.i32[0] = powf(100.0, vcvt_f32_s32(v9).f32[0]);
+        v9.i32[1] = v9.i32[0];
+        _MergedGlobals_89 += (_DWORD)v10 * vcvt_s32_f32((float32x2_t)v9).u32[0];
+        v6 = MEMORY[0x62145C](v12, "nextObject");
+        if ( !v6 )
+          break;
+        v11 = v8 < 3;
+        --v7;
+        ++v8;
+      }
+      while ( v11 );
+    }
+    return _MergedGlobals_89;
+  }
+  return result;
+}
+
+------------------------------
+
+4838. +[FlurryUtil addSkipBackupAttributeToItemAtURL:]  (Address: 0x23c644)
+伪c代码:
+char __cdecl +[FlurryUtil addSkipBackupAttributeToItemAtURL:](id a1, SEL a2, id a3)
+{
+  char v4; // r4
+  id v5; // r0
+  const char *v6; // r0
+  char value[12]; // [sp+8h] [bp-Ch] BYREF
+
+  v4 = 0;
+  if ( +[FlurryUtil getSystemVersionAsAnInteger](&OBJC_CLASS___FlurryUtil, "getSystemVersionAsAnInteger") >= 50001 )
+  {
+    v5 = objc_msgSend(a3, "path");
+    v6 = (const char *)objc_msgSend(v5, "fileSystemRepresentation");
+    value[0] = 1;
+    return setxattr(v6, "com.apple.MobileBackup", value, 1u, 0, 0) == 0;
+  }
+  return v4;
+}
+
+------------------------------
+
+4839. +[FlurryUtil decodeFromPercentEscapeString:]  (Address: 0x23c6bc)
+伪c代码:
+id __cdecl +[FlurryUtil decodeFromPercentEscapeString:](id a1, SEL a2, id a3)
+{
+  return (id)CFURLCreateStringByReplacingPercentEscapesUsingEncoding(0, (CFStringRef)a3, &stru_5483C0, 0x8000100u);
+}
+
+------------------------------
+
+4840. +[FlurryUtil encodeToPercentEscapeString:]  (Address: 0x23c6dc)
+伪c代码:
+id __cdecl +[FlurryUtil encodeToPercentEscapeString:](id a1, SEL a2, id a3)
+{
+  return (id)CFURLCreateStringByAddingPercentEscapes(0, (CFStringRef)a3, 0, CFSTR("!*'();:@&=+$,/?%#[]"), 0x8000100u);
+}
+
+------------------------------
+
+4841. +[FlurryUtil viewIsVisible:]  (Address: 0x23c704)
+伪c代码:
+char __cdecl +[FlurryUtil viewIsVisible:](id a1, SEL a2, id a3)
+{
+  __int64 v3; // d8
+  __int64 v4; // d9
+  __int64 v5; // d10
+  __int64 v6; // d11
+  __int64 v7; // d12
+  __int64 v8; // d13
+  __int64 v9; // d14
+  __int64 v10; // d15
+  UIApplication *v11; // r0
+  id v12; // r0
+  char v13; // r4
+  const char *v14; // r1
+  const char *v15; // r1
+  CGFloat MidY; // s2
+  UIWindow *v18; // [sp+14h] [bp-C4h]
+  CGFloat MidX; // [sp+18h] [bp-C0h]
+  CGRect v21; // [sp+1Ch] [bp-BCh] BYREF
+  CGRect v22; // [sp+2Ch] [bp-ACh] BYREF
+  __int64 v23; // [sp+3Ch] [bp-9Ch] BYREF
+  __int64 v24; // [sp+44h] [bp-94h]
+  __int64 v25; // [sp+80h] [bp-58h]
+  __int64 v26; // [sp+88h] [bp-50h]
+  __int64 v27; // [sp+90h] [bp-48h]
+  __int64 v28; // [sp+98h] [bp-40h]
+  __int64 v29; // [sp+A0h] [bp-38h]
+  __int64 v30; // [sp+A8h] [bp-30h]
+  __int64 v31; // [sp+B0h] [bp-28h]
+  __int64 v32; // [sp+B8h] [bp-20h]
+
+  v25 = v3;
+  v26 = v4;
+  v27 = v5;
+  v28 = v6;
+  v29 = v7;
+  v30 = v8;
+  v31 = v9;
+  v32 = v10;
+  v11 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  v18 = MEMORY[0x62155C](v11, "keyWindow");
+  v12 = objc_msgSend(a3, "window");
+  v13 = 0;
+  if ( (unsigned __int8)MEMORY[0x621924](v18, "isEqual:", v12) )
+  {
+    v13 = 0;
+    if ( !(unsigned __int8)objc_msgSend(a3, "isHidden") )
+    {
+      v14 = (const char *)objc_msgSend(a3, "layer");
+      if ( v14 )
+      {
+        objc_msgSend_stret(&v23, v14, "visibleRect");
+      }
+      else
+      {
+        v23 = 0;
+        v24 = 0;
+      }
+      v15 = (const char *)MEMORY[0x621920](v18, "layer");
+      if ( v15 )
+        objc_msgSend_stret(&v22, v15, "visibleRect");
+      else
+        memset(&v22, 0, sizeof(v22));
+      if ( a3 )
+        objc_msgSend_stret(&v21, (SEL)a3, "convertRect:toView:", v23, v24, v18);
+      else
+        memset(&v21, 0, sizeof(v21));
+      MidX = CGRectGetMidX(v21);
+      MidY = CGRectGetMidY(v21);
+      return CGRectContainsPoint(v22, (CGPoint)__PAIR64__(LODWORD(MidY), LODWORD(MidX)));
+    }
+  }
+  return v13;
+}
+
+------------------------------
+
+4842. +[FlurryUtil generateChecksumTable]  (Address: 0x23c95c)
+伪c代码:
+void __cdecl +[FlurryUtil generateChecksumTable](id a1, SEL a2)
+{
+  unsigned int i; // r1
+  int v3; // r0
+  unsigned int v4; // r2
+  unsigned int v5; // r3
+  int *v6; // r0
+
+  if ( !+[FlurryUtil generateChecksumTable].generatedTable.b )
+  {
+    for ( i = 0; i != 256; ++i )
+    {
+      v3 = 8;
+      v4 = i;
+      do
+      {
+        v5 = (v4 >> 1) ^ 0xEDB88320;
+        --v3;
+        if ( (v4 & 1) == 0 )
+          v5 = v4 >> 1;
+        v4 = v5;
+      }
+      while ( v3 > 0 );
+      v6 = &_MergedGlobals_89[i];
+      v6[1] = v5;
+    }
+    +[FlurryUtil generateChecksumTable].generatedTable.b = 1;
+  }
+}
+
+------------------------------
+
+4843. +[FlurryUtil dataChecksum:]  (Address: 0x23c9bc)
+伪c代码:
+int __cdecl +[FlurryUtil dataChecksum:](id a1, SEL a2, id a3)
+{
+  unsigned __int8 *v4; // r10
+  id v5; // r1
+  int result; // r0
+  unsigned int v7; // r4
+  unsigned int v8; // r5
+
+  +[FlurryUtil generateChecksumTable](&OBJC_CLASS___FlurryUtil, "generateChecksumTable");
+  v4 = (unsigned __int8 *)objc_msgSend(a3, "bytes");
+  v5 = objc_msgSend(a3, "length");
+  result = 0;
+  if ( v5 )
+  {
+    v7 = -1;
+    v8 = 0;
+    do
+      v7 = _MergedGlobals_89[(v4[v8++] ^ (unsigned __int8)v7) + 1] ^ (v7 >> 8);
+    while ( v8 < (unsigned int)objc_msgSend(a3, "length") );
+    return ~v7;
+  }
+  return result;
+}
+
+------------------------------
+
+4844. +[FlurryUtil createParamKeysDictFromUrlParams:paramsHeader:paramsKVString:]  (Address: 0x23ca48)
+伪c代码:
+id __cdecl +[FlurryUtil createParamKeysDictFromUrlParams:paramsHeader:paramsKVString:](
+        id a1,
+        SEL a2,
+        id a3,
+        id *a4,
+        id *a5)
+{
+  char *v7; // r6
+  id v8; // r0
+  id v9; // r6
+  NSMutableDictionary *v10; // r0
+  int i; // r8
+  id v12; // r0
+  id v13; // r0
+  id v14; // r4
+  id v15; // r0
+  id v16; // r0
+  id v17; // r0
+  int v19; // [sp+Ch] [bp-2Ch]
+  NSMutableDictionary *v20; // [sp+14h] [bp-24h]
+  int v21; // [sp+18h] [bp-20h] BYREF
+  int v22; // [sp+1Ch] [bp-1Ch]
+
+  v7 = (char *)objc_msgSend(a3, "length");
+  if ( !a3 )
+  {
+    v22 = 0;
+    v21 = 0;
+LABEL_3:
+    if ( a4 )
+      *a4 = objc_msgSend(a3, "substringWithRange:", 0);
+    v8 = objc_msgSend(a3, "substringWithRange:", v22 + v21, &v7[-v22 - v21]);
+    if ( a5 )
+      *a5 = v8;
+    v9 = objc_msgSend(v8, "componentsSeparatedByString:", CFSTR("&"));
+    v19 = (int)objc_msgSend(v9, "count");
+    v10 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v20 = MEMORY[0x621470](v10, "initWithCapacity:", v19);
+    if ( v19 >= 1 )
+    {
+      for ( i = 0; i != v19; ++i )
+      {
+        v12 = objc_msgSend(v9, "objectAtIndex:", i);
+        v13 = objc_msgSend(v12, "componentsSeparatedByString:", CFSTR("="));
+        v14 = objc_msgSend(v13, "objectAtIndex:", 0);
+        v15 = objc_msgSend(v9, "objectAtIndex:", i);
+        v16 = objc_msgSend(v15, "componentsSeparatedByString:", CFSTR("="));
+        v17 = objc_msgSend(v16, "objectAtIndex:", 1);
+        MEMORY[0x6213CC](v20, "setObject:forKey:", v17, v14);
+      }
+    }
+    return v20;
+  }
+  objc_msgSend_stret(&v21, (SEL)a3, "rangeOfString:options:range:", CFSTR("?"), 0, 0, v7);
+  if ( v21 != 0x7FFFFFFF )
+    goto LABEL_3;
+  v20 = 0;
+  if ( a4 )
+  {
+    *a4 = a3;
+    return 0;
+  }
+  return v20;
+}
+
+------------------------------
+
+4845. +[FlurryUtil flurryRangeOfData:inData:]  (Address: 0x23cbe4)
+伪c代码:
+_NSRange *__cdecl +[FlurryUtil flurryRangeOfData:inData:](_NSRange *__return_ptr retstr, id a2, SEL a3, id a4, id a5)
+{
+  bool v7; // zf
+  id v8; // r6
+  _NSRange *result; // r0
+  unsigned __int8 *v10; // r11
+  unsigned int v11; // r5
+  _BYTE *v12; // r8
+  NSUInteger v13; // r8
+  char *v14; // r6
+  int v15; // r5
+  _NSRange *v16; // [sp+0h] [bp-20h]
+  char *v17; // [sp+4h] [bp-1Ch]
+
+  v7 = a4 == 0;
+  if ( a4 )
+    v7 = a5 == 0;
+  if ( !v7 && objc_msgSend(a4, "length", a3) && (v8 = objc_msgSend(a4, "length"), v8 <= objc_msgSend(a5, "length")) )
+  {
+    v16 = retstr;
+    v10 = (unsigned __int8 *)objc_msgSend(a4, "bytes");
+    v11 = 0;
+    v17 = (char *)objc_msgSend(a5, "bytes");
+LABEL_9:
+    v12 = objc_msgSend(a5, "length");
+    if ( v11 >= v12 + 1 - (_BYTE *)objc_msgSend(a4, "length") )
+    {
+      result = 0;
+      v16->location = 0;
+      v16->length = 0;
+    }
+    else
+    {
+      v13 = v11;
+      v14 = &v17[v11];
+      v15 = -1;
+      do
+      {
+        if ( v10[v15 + 1] == (unsigned __int8)v14[v15 + 1] && ++v15 < (unsigned int)objc_msgSend(a4, "length") )
+          continue;
+        v11 = v13 + 1;
+        goto LABEL_9;
+      }
+      while ( (_BYTE *)v15 != (char *)objc_msgSend(a4, "length") - 1 );
+      result = (_NSRange *)objc_msgSend(a4, "length");
+      v16->location = v13;
+      v16->length = (NSUInteger)result;
+    }
+  }
+  else
+  {
+    result = 0;
+    retstr->location = 0;
+    retstr->length = 0;
+  }
+  return result;
+}
+
+------------------------------
+

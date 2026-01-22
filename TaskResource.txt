@@ -1,0 +1,17 @@
+
+7126. __ZN4Sexy17IResStreamsDriver12TaskResourceD1Ev  (Address: 0x2cf3f8)
+伪c代码:
+void __fastcall Sexy::IResStreamsDriver::TaskResource::~TaskResource(Sexy::IResStreamsDriver::TaskResource *this)
+{
+  *(_DWORD *)this = off_532BD8;
+}
+
+
+7127. __ZN4Sexy17IResStreamsDriver12TaskResourceD0Ev  (Address: 0x2cf410)
+伪c代码:
+void __fastcall Sexy::IResStreamsDriver::TaskResource::~TaskResource(Sexy::IResStreamsDriver::TaskResource *this)
+{
+  *(_DWORD *)this = off_532BD8;
+  operator delete(this);
+}
+

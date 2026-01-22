@@ -1,0 +1,27 @@
+
+3581. __ZN18StoreScreenOverlay4DrawEPN4Sexy8GraphicsE  (Address: 0x18907c)
+伪c代码:
+int __fastcall StoreScreenOverlay::Draw(int a1)
+{
+  return (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(a1 + 152) + 200))(*(_DWORD *)(a1 + 152));
+}
+
+
+3582. __ZN18StoreScreenOverlayD1Ev  (Address: 0x189098)
+伪c代码:
+void __fastcall StoreScreenOverlay::~StoreScreenOverlay(StoreScreenOverlay *this)
+{
+  *(_DWORD *)this = off_52C648;
+  Sexy::Widget::~Widget(this);
+}
+
+
+3583. __ZN18StoreScreenOverlayD0Ev  (Address: 0x1890bc)
+伪c代码:
+void __fastcall StoreScreenOverlay::~StoreScreenOverlay(StoreScreenOverlay *this)
+{
+  *(_DWORD *)this = off_52C648;
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+

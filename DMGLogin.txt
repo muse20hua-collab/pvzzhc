@@ -1,0 +1,223 @@
+8433. -[DMGLogin init]  (Address: 0x34706c)
+伪c代码:
+DMGLogin *__cdecl -[DMGLogin init](DMGLogin *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-8h] BYREF
+
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___DMGLogin;
+  return -[DMGLogin init](&v3, "init");
+}
+
+------------------------------
+
+8434. -[DMGLogin connection:didReceiveData:]  (Address: 0x347098)
+伪c代码:
+void __cdecl -[DMGLogin connection:didReceiveData:](DMGLogin *self, SEL a2, id a3, id a4)
+{
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGLogin_receivedData), "appendData:", a4);
+}
+
+------------------------------
+
+8435. -[DMGLogin connection:didFailWithError:]  (Address: 0x3470bc)
+伪c代码:
+void __cdecl -[DMGLogin connection:didFailWithError:](DMGLogin *self, SEL a2, id a3, id a4)
+{
+  NSString *v5; // r0
+
+  v5 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMGLogin: Connection Fail -- %@"), a4);
+  PrintLog(v5);
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGLogin_receivedData), "release");
+  MTXDMG_LoginDone();
+}
+
+------------------------------
+
+8436. -[DMGLogin connectionDidFinishLoading:]  (Address: 0x347108)
+伪c代码:
+void __cdecl -[DMGLogin connectionDidFinishLoading:](DMGLogin *self, SEL a2, id a3)
+{
+  NSString *v5; // r0
+  NSString *v6; // r0
+  NSString *v7; // r0
+
+  v5 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v6 = MEMORY[0x621798](
+         v5,
+         "initWithData:encoding:",
+         *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGLogin_receivedData),
+         4);
+  v7 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMGLogin: Done Connection: %@"), v6);
+  PrintLog(v7);
+  objc_msgSend(a3, "release");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGLogin_receivedData), "release");
+  MTXDMG_LoginDone();
+}
+
+------------------------------
+
+8437. -[DMGLogin connection:didReceiveResponse:]  (Address: 0x347198)
+伪c代码:
+void __cdecl -[DMGLogin connection:didReceiveResponse:](DMGLogin *self, SEL a2, id a3, id a4)
+{
+  id v6; // r0
+  NSString *v7; // r0
+
+  v6 = objc_msgSend(a4, "statusCode", a3);
+  v7 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMGLogin: Http Response Code: %d"), v6);
+  PrintLog(v7);
+  if ( objc_msgSend(a4, "statusCode") == (id)200 )
+    -[DMGLogin saveLoginFlag](self, "saveLoginFlag");
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGLogin_receivedData), "setLength:", 0);
+}
+
+------------------------------
+
+8438. -[DMGLogin sendLoginRequest:]  (Address: 0x347224)
+伪c代码:
+void __cdecl -[DMGLogin sendLoginRequest:](DMGLogin *self, SEL a2, int a3)
+{
+  id v5; // r0
+  int DeviceId; // r8
+  id v7; // r0
+  NSString *v8; // r8
+  NSString *v9; // r0
+  NSString *v10; // r0
+  NSURL *v11; // r0
+  NSMutableURLRequest *v12; // r4
+  NSData *v13; // r0
+  NSURLConnection *v14; // r0
+  int v15; // r4
+  id v16; // r0
+  NSString *v17; // [sp+Ch] [bp-1Ch]
+
+  if ( -[DMGLogin loadLoginFlag](self, "loadLoginFlag") )
+  {
+    MTXDMG_LoginDone();
+  }
+  else
+  {
+    v5 = +[DMGController serverAddress](&OBJC_CLASS___DMGController, "serverAddress");
+    v17 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@/j2play-rest/auth/login"), v5);
+    DeviceId = GetDeviceId();
+    v7 = -[DMGLogin macAddress](self, "macAddress");
+    v8 = MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("socialid=%@&password=%@&networkname=apple&screenname=guest&gameid=%d&clienttype=iphone"),
+           DeviceId,
+           v7,
+           a3);
+    v9 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMGLogin: URL: %@"), v17);
+    PrintLog(v9);
+    v10 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMGLogin: Post Data: %@"), v8);
+    PrintLog(v10);
+    v11 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v17);
+    v12 = MEMORY[0x621748](
+            &OBJC_CLASS___NSMutableURLRequest,
+            "requestWithURL:cachePolicy:timeoutInterval:",
+            v11,
+            0,
+            0,
+            1079902208);
+    MEMORY[0x621750](v12, "setHTTPMethod:", CFSTR("POST"));
+    v13 = MEMORY[0x6218E4](v8, "dataUsingEncoding:", 4);
+    MEMORY[0x621754](v12, "setHTTPBody:", v13);
+    v14 = MEMORY[0x62174C](&OBJC_CLASS___NSURLConnection, "alloc");
+    if ( MEMORY[0x621760](v14, "initWithRequest:delegate:startImmediately:", v12, self, 1) )
+    {
+      v15 = OBJC_IVAR___DMGLogin_receivedData;
+      v16 = MEMORY[0x6217A0](&OBJC_CLASS___NSMutableData, "data");
+      *(Class *)((char *)&self->super.isa + v15) = (Class)objc_msgSend(v16, "retain");
+    }
+  }
+}
+
+------------------------------
+
+8439. -[DMGLogin saveLoginFlag]  (Address: 0x3473dc)
+伪c代码:
+void __cdecl -[DMGLogin saveLoginFlag](DMGLogin *self, SEL a2)
+{
+  NSString *v2; // r0
+  NSData *v3; // r0
+  NSData *v4; // r4
+
+  v2 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), 1);
+  v3 = MEMORY[0x622350](&OBJC_CLASS___NSKeyedArchiver, "archivedDataWithRootObject:", v2);
+  v4 = v3;
+  if ( v3 )
+  {
+    if ( MEMORY[0x6220A0](v3, "length") )
+      SavePreferences(v4, &cfstr_Loggedin.isa, 0);
+  }
+}
+
+------------------------------
+
+8440. -[DMGLogin loadLoginFlag]  (Address: 0x347448)
+伪c代码:
+bool __cdecl -[DMGLogin loadLoginFlag](DMGLogin *self, SEL a2)
+{
+  void *Preferences; // r0
+
+  Preferences = (void *)LoadPreferences(&cfstr_Loggedin.isa, 0);
+  if ( Preferences )
+    LOBYTE(Preferences) = objc_msgSend(Preferences, "length") != 0;
+  return (char)Preferences;
+}
+
+------------------------------
+
+8441. -[DMGLogin macAddress]  (Address: 0x347474)
+伪c代码:
+id __cdecl -[DMGLogin macAddress](DMGLogin *self, SEL a2)
+{
+  __CFString *v2; // r8
+  ifaddrs *i; // r4
+  NSString *v4; // r0
+  sockaddr *ifa_addr; // r3
+  unsigned __int8 *v6; // r12
+  ifaddrs *v8; // [sp+14h] [bp-18h] BYREF
+
+  v8 = 0;
+  v2 = &stru_5483C0;
+  if ( !getifaddrs(&v8) )
+  {
+    for ( i = v8; i; i = i->ifa_next )
+    {
+      if ( i->ifa_addr->sa_family == 18 )
+      {
+        v4 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", i->ifa_name);
+        if ( MEMORY[0x62175C](v4, "isEqualToString:", CFSTR("en0")) )
+        {
+          ifa_addr = i->ifa_addr;
+          if ( ifa_addr )
+          {
+            if ( ifa_addr->sa_data[4] == 6 )
+            {
+              v6 = (unsigned __int8 *)&ifa_addr->sa_data[(unsigned __int8)ifa_addr->sa_data[3] + 6];
+              v2 = MEMORY[0x621344](
+                     &OBJC_CLASS___NSString,
+                     "stringWithFormat:",
+                     CFSTR("%02X-%02X-%02X-%02X-%02X-%02X"),
+                     *v6,
+                     v6[1],
+                     v6[2],
+                     v6[3],
+                     v6[4],
+                     v6[5]);
+              break;
+            }
+          }
+        }
+      }
+    }
+    freeifaddrs(v8);
+  }
+  return v2;
+}
+
+------------------------------
+

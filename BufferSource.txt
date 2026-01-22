@@ -1,0 +1,70 @@
+
+6340. __ZN8ImageLib12BufferSource10InitSourceEP22jpeg_decompress_struct  (Address: 0x28c550)
+伪c代码:
+void ImageLib::BufferSource::InitSource()
+{
+  ;
+}
+
+
+6341. __ZN8ImageLib12BufferSource15FillInputBufferEP22jpeg_decompress_struct  (Address: 0x28c554)
+伪c代码:
+int __fastcall ImageLib::BufferSource::FillInputBuffer(_DWORD **a1)
+{
+  (*a1)[5] = 120;
+  ((void (__fastcall *)(_DWORD **, int))(*a1)[1])(a1, -1);
+  ImageLib::BufferSource::FillInputBuffer(jpeg_decompress_struct *)::mybuffer = -1;
+  byte_52E585 = -39;
+  *a1[6] = &ImageLib::BufferSource::FillInputBuffer(jpeg_decompress_struct *)::mybuffer;
+  a1[6][1] = 2;
+  return 1;
+}
+
+
+6342. __ZN8ImageLib12BufferSource13SkipInputDataEP22jpeg_decompress_structl  (Address: 0x28c5b4)
+伪c代码:
+int __fastcall ImageLib::BufferSource::SkipInputData(int result, int a2)
+{
+  int v2; // r4
+  int v3; // r5
+  int v4; // r6
+  int v5; // r8
+  __int64 v6; // r2
+
+  if ( a2 >= 1 )
+  {
+    v2 = *(_DWORD *)(result + 24);
+    v3 = *(_DWORD *)(v2 + 4);
+    if ( v3 < a2 )
+    {
+      v5 = result;
+      v4 = a2;
+      do
+      {
+        (*(void (__fastcall **)(int))(v2 + 12))(v5);
+        v4 -= v3;
+        result = *(_DWORD *)(v2 + 4);
+        v3 = result;
+      }
+      while ( result < v4 );
+    }
+    else
+    {
+      result = *(_DWORD *)(v2 + 4);
+      v4 = a2;
+    }
+    HIDWORD(v6) = result - v4;
+    LODWORD(v6) = *(_DWORD *)v2 + v4;
+    *(_QWORD *)v2 = v6;
+  }
+  return result;
+}
+
+
+6343. __ZN8ImageLib12BufferSource10TermSourceEP22jpeg_decompress_struct  (Address: 0x28c624)
+伪c代码:
+void ImageLib::BufferSource::TermSource()
+{
+  ;
+}
+

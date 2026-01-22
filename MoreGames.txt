@@ -1,0 +1,405 @@
+
+556. __GLOBAL__I__ZN4Sexy9MoreGames7gMgmPtrE  (Address: 0x3409c)
+伪c代码:
+void __fastcall `global constructor keyed to'Sexy::MoreGames::gMgmPtr(int a1, int a2)
+{
+  int v2; // r1
+  int v3; // r1
+  int v4; // r1
+  int v5; // r1
+  int v6; // r1
+  int v7; // r1
+  int v8; // r1
+  _BYTE v9[8]; // [sp+0h] [bp-D0h] BYREF
+  _BYTE v10[8]; // [sp+8h] [bp-C8h] BYREF
+  _BYTE v11[8]; // [sp+10h] [bp-C0h] BYREF
+  _BYTE v12[8]; // [sp+18h] [bp-B8h] BYREF
+  _BYTE v13[8]; // [sp+20h] [bp-B0h] BYREF
+  _BYTE v14[8]; // [sp+28h] [bp-A8h] BYREF
+  _BYTE v15[8]; // [sp+30h] [bp-A0h] BYREF
+  _BYTE v16[8]; // [sp+38h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v9, a2);
+  std::string::string(&unk_5DA164, "http://moreinfo.popcap.com/", v9);
+  std::allocator<char>::~allocator(v9);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_1_10, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v10, v2);
+  std::string::string(&unk_5DA168, "portrait", v10);
+  std::allocator<char>::~allocator(v10);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_2_9, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v11, v3);
+  std::string::string(&unk_5DA16C, "portrait_upside_down", v11);
+  std::allocator<char>::~allocator(v11);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_3_9, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v12, v4);
+  std::string::string(&unk_5DA170, "landscape_left", v12);
+  std::allocator<char>::~allocator(v12);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_4_9, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v13, v5);
+  std::string::string(&unk_5DA174, "landscape_right", v13);
+  std::allocator<char>::~allocator(v13);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_5_9, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v14, v6);
+  std::string::string(&unk_5DA178, "face_up", v14);
+  std::allocator<char>::~allocator(v14);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_6_9, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v15, v7);
+  std::string::string(&unk_5DA17C, "face_down", v15);
+  std::allocator<char>::~allocator(v15);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_7_9, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v16, v8);
+  std::string::string(&unk_5DA180, "unknown", v16);
+  std::allocator<char>::~allocator(v16);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_8_9, 0, (void *)&_mh_execute_header);
+}
+
+
+644. __GLOBAL__I__ZN4Sexy9MoreGames10MgmToLowerESsRSs  (Address: 0x37afc)
+伪c代码:
+void __fastcall `global constructor keyed to'Sexy::MoreGames::MgmToLower(int a1, int a2)
+{
+  int v2; // r1
+  int v3; // r1
+  int v4; // r1
+  int v5; // r1
+  int v6; // r1
+  int v7; // r1
+  int v8; // r1
+  _BYTE v9[8]; // [sp+0h] [bp-D0h] BYREF
+  _BYTE v10[8]; // [sp+8h] [bp-C8h] BYREF
+  _BYTE v11[8]; // [sp+10h] [bp-C0h] BYREF
+  _BYTE v12[8]; // [sp+18h] [bp-B8h] BYREF
+  _BYTE v13[8]; // [sp+20h] [bp-B0h] BYREF
+  _BYTE v14[8]; // [sp+28h] [bp-A8h] BYREF
+  _BYTE v15[8]; // [sp+30h] [bp-A0h] BYREF
+  _BYTE v16[8]; // [sp+38h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v9, a2);
+  std::string::string(&unk_5DA27C, "http://moreinfo.popcap.com/", v9);
+  std::allocator<char>::~allocator(v9);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_0_18, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v10, v2);
+  std::string::string(&_MergedGlobals_29, "portrait", v10);
+  std::allocator<char>::~allocator(v10);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_1_17, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v11, v3);
+  std::string::string(&unk_5DA264, "portrait_upside_down", v11);
+  std::allocator<char>::~allocator(v11);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_2_16, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v12, v4);
+  std::string::string(&unk_5DA268, "landscape_left", v12);
+  std::allocator<char>::~allocator(v12);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_3_16, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v13, v5);
+  std::string::string(&unk_5DA26C, "landscape_right", v13);
+  std::allocator<char>::~allocator(v13);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_4_16, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v14, v6);
+  std::string::string(&unk_5DA270, "face_up", v14);
+  std::allocator<char>::~allocator(v14);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_5_16, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v15, v7);
+  std::string::string(&unk_5DA274, "face_down", v15);
+  std::allocator<char>::~allocator(v15);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_6_16, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v16, v8);
+  std::string::string(&unk_5DA278, "unknown", v16);
+  std::allocator<char>::~allocator(v16);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_7_16, 0, (void *)&_mh_execute_header);
+}
+
+
+4249. __ZN9MoreGames12GetCachesDirEbPKc  (Address: 0x1db284)
+伪c代码:
+void __fastcall MoreGames::GetCachesDir(MoreGames *this, int a2, const char *a3)
+{
+  NSArray *v3; // r0
+  id v4; // r0
+  id v5; // r0
+  _BYTE v8[8]; // [sp+10h] [bp-B0h] BYREF
+  _BYTE v9[8]; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v10[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v11[4]; // [sp+28h] [bp-98h] BYREF
+  std::string *v12; // [sp+2Ch] [bp-94h]
+
+  v12 = this;
+  std::string::string(this);
+  if ( std::string::empty(v12) )
+  {
+    v3 = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, 1u, 1);
+    v4 = MEMORY[0x621294](v3, "objectAtIndex:", 0);
+    v5 = objc_msgSend(v4, "UTF8String");
+    std::string::operator=(v12, v5);
+    if ( a2 )
+    {
+      std::allocator<char>::allocator(v11, a2);
+      std::string::string(v10, a3, v11);
+      std::operator+<char>((std::string *)v9, "/moregames_offline/", (std::string *)v10);
+      std::string::string((std::string *)v8, (const std::string *)v9);
+      std::string::append((std::string *)v8, "/");
+      std::string::operator+=(v12, v8);
+      std::string::~string((std::string *)v8);
+      std::string::~string((std::string *)v9);
+      std::string::~string((std::string *)v10);
+      std::allocator<char>::~allocator(v11);
+    }
+    else
+    {
+      std::string::operator+=(v12, "/moregames/");
+    }
+  }
+}
+
+
+4250. __ZN9MoreGames15SyncBundleCacheERKSsS1_  (Address: 0x1db5e0)
+伪c代码:
+void __fastcall MoreGames::SyncBundleCache(MoreGames *this, const std::string *a2, const std::string *a3)
+{
+  const char *v3; // r0
+  const std::string *v4; // r1
+  bool *v5; // r2
+  _BOOL4 v6; // r4
+  __int64 v7; // r0
+  unsigned int v8; // r6
+  _BOOL4 v9; // r4
+  unsigned int v10; // r1
+  _BOOL4 v11; // r0
+  const std::string *v12; // r1
+  const std::string *v13; // r2
+  _BYTE v15[8]; // [sp+8h] [bp-B0h] BYREF
+  _BYTE v16[8]; // [sp+10h] [bp-A8h] BYREF
+  _BYTE v17[8]; // [sp+18h] [bp-A0h] BYREF
+  _BYTE v18[8]; // [sp+20h] [bp-98h] BYREF
+
+  v3 = (const char *)std::string::c_str(a2);
+  MoreGames::GetCachesDir((MoreGames *)v17, 1, v3);
+  std::string::string((std::string *)v16, (const std::string *)v17);
+  std::string::append((std::string *)v16, "/finish.ok");
+  std::string::string((std::string *)v15, this);
+  std::string::append((std::string *)v15, "/finish.ok");
+  std::string::string((std::string *)v18, (const std::string *)v17);
+  std::string::append((std::string *)v18, "/finish.ok");
+  v6 = 1;
+  if ( Sexy::Ext::FileExists((Sexy::Ext *)v18, v4, v5) )
+  {
+    v7 = ((__int64 (__fastcall *)(int, _BYTE *))*(_DWORD *)(*(_DWORD *)Sexy::gFileDriver + 80))(Sexy::gFileDriver, v16);
+    v8 = HIDWORD(v7);
+    v9 = (unsigned int)v7 < (*(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)Sexy::gFileDriver + 80))(
+                              Sexy::gFileDriver,
+                              v15);
+    v11 = v8 < v10;
+    if ( v8 == v10 )
+      v11 = v9;
+    v6 = v11;
+  }
+  std::string::~string((std::string *)v18);
+  if ( v6 )
+  {
+    Sexy::Ext::ClearDir((Sexy::Ext *)v17, v12);
+    Sexy::Ext::CopyDirectory(this, (const std::string *)v17, v13);
+  }
+  std::string::~string((std::string *)v15);
+  std::string::~string((std::string *)v16);
+  std::string::~string((std::string *)v17);
+}
+
+
+4251. __ZN9MoreGames19UpdateOfflineFolderEPKc  (Address: 0x1db9c4)
+伪c代码:
+void __fastcall MoreGames::UpdateOfflineFolder(MoreGames *this, const char *a2)
+{
+  const std::string *v2; // r1
+  const std::string *v3; // r2
+  _BYTE v5[8]; // [sp+8h] [bp-A8h] BYREF
+  _BYTE v6[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE v7[8]; // [sp+18h] [bp-98h] BYREF
+
+  MoreGames::GetCachesDir((MoreGames *)v5, 1, (const char *)this);
+  Sexy::Ext::ClearDir((Sexy::Ext *)v5, v2);
+  std::string::~string((std::string *)v5);
+  MoreGames::GetCachesDir((MoreGames *)v6, 0, "");
+  MoreGames::GetCachesDir((MoreGames *)v7, 1, (const char *)this);
+  Sexy::Ext::CopyDirectory((Sexy::Ext *)v6, (const std::string *)v7, v3);
+  std::string::~string((std::string *)v7);
+  std::string::~string((std::string *)v6);
+}
+
+
+4253. __ZN9MoreGames15ClearCacheFilesEv  (Address: 0x1dc030)
+伪c代码:
+void __fastcall MoreGames::ClearCacheFiles(MoreGames *this)
+{
+  int v1; // r5
+  _BYTE v2[40]; // [sp+0h] [bp-D0h] BYREF
+  _BYTE v3[8]; // [sp+28h] [bp-A8h] BYREF
+  _BYTE v4[8]; // [sp+30h] [bp-A0h] BYREF
+  _BYTE v5[4]; // [sp+38h] [bp-98h] BYREF
+  std::string *v6; // [sp+3Ch] [bp-94h]
+
+  MoreGames::GetCachesDir((MoreGames *)v4, 0, "");
+  std::string::string((std::string *)v3, (const std::string *)v4);
+  std::string::append((std::string *)v3, "*.*");
+  v6 = (std::string *)v2;
+  std::string::string((std::string *)v2);
+  v1 = (*(int (__fastcall **)(int, _BYTE *, _BYTE *))(*(_DWORD *)Sexy::gFileDriver + 128))(Sexy::gFileDriver, v3, v2);
+  while ( (*(int (__fastcall **)(int, int, _BYTE *))(*(_DWORD *)Sexy::gFileDriver + 136))(Sexy::gFileDriver, v1, v2) )
+  {
+    if ( !v2[4] )
+    {
+      std::string::string((std::string *)v5, v6);
+      TranslateToCacheFileName((std::string *)v5, 0, "");
+      (*(void (__fastcall **)(int, _BYTE *))(*(_DWORD *)Sexy::gFileDriver + 112))(Sexy::gFileDriver, v5);
+      std::string::~string((std::string *)v5);
+    }
+  }
+  (*(void (__fastcall **)(int, int))(*(_DWORD *)Sexy::gFileDriver + 140))(Sexy::gFileDriver, v1);
+  std::string::~string(v6);
+  std::string::~string((std::string *)v3);
+  std::string::~string((std::string *)v4);
+}
+
+
+4254. __ZN9MoreGames15CacheFileExistsESsbPKc  (Address: 0x1dc368)
+伪c代码:
+int __fastcall MoreGames::CacheFileExists(std::string *a1, int a2, const char *a3)
+{
+  const char *v4; // r0
+
+  TranslateToCacheFileName(a1, a2, a3);
+  v4 = (const char *)std::string::c_str(a1);
+  printf("%s", v4);
+  return (*(int (__fastcall **)(int, std::string *, _DWORD))(*(_DWORD *)Sexy::gFileDriver + 88))(
+           Sexy::gFileDriver,
+           a1,
+           0);
+}
+
+
+4255. __ZN9MoreGames23ReadBufferFromCacheFileESsRN4Sexy6BufferEbPKc  (Address: 0x1dc3bc)
+伪c代码:
+int __fastcall MoreGames::ReadBufferFromCacheFile(std::string *a1, Sexy::Buffer *a2, int a3, const char *a4)
+{
+  PakInterface *v6; // r0
+  const char *v7; // r2
+  _DWORD *v8; // r0
+  int v9; // r1
+  void *v10; // r5
+  bool v11; // zf
+  int v12; // r0
+  bool v13; // zf
+  unsigned int v14; // r8
+  bool v15; // zf
+  void *v16; // r0
+  void *v17; // r6
+  bool v18; // zf
+  int v19; // r2
+  size_t v20; // r10
+  unsigned int v21; // r0
+  int v22; // r0
+
+  TranslateToCacheFileName(a1, a3, a4);
+  v6 = (PakInterface *)std::string::c_str(a1);
+  v8 = (_DWORD *)PakInterface::FOpen_File(v6, "rb", v7);
+  v9 = 0;
+  if ( v8 )
+  {
+    v10 = v8;
+    v11 = gPakInterface == 0;
+    if ( gPakInterface )
+      v11 = *v8 == 0;
+    if ( v11 )
+      v8[5] = v8[4];
+    else
+      (*(void (__fastcall **)(int, _DWORD *, _DWORD, int))(*(_DWORD *)gPakInterface + 16))(gPakInterface, v8, 0, 2);
+    v12 = gPakInterface;
+    v13 = gPakInterface == 0;
+    if ( gPakInterface )
+      v13 = *(_DWORD *)v10 == 0;
+    if ( v13 )
+    {
+      v14 = *((_DWORD *)v10 + 5);
+    }
+    else
+    {
+      v14 = (*(int (__fastcall **)(int, void *))(*(_DWORD *)gPakInterface + 20))(gPakInterface, v10);
+      v12 = gPakInterface;
+    }
+    v15 = v12 == 0;
+    if ( v12 )
+      v15 = *(_DWORD *)v10 == 0;
+    if ( v15 )
+      *((_DWORD *)v10 + 5) = 0;
+    else
+      (*(void (__fastcall **)(int, void *, _DWORD, _DWORD))(*(_DWORD *)v12 + 16))(v12, v10, 0, 0);
+    v16 = (void *)operator new[](v14);
+    v17 = v16;
+    v18 = gPakInterface == 0;
+    if ( gPakInterface )
+      v18 = *(_DWORD *)v10 == 0;
+    if ( v18 )
+    {
+      v19 = *((_DWORD *)v10 + 5);
+      v20 = v14;
+      v21 = *((_DWORD *)v10 + 4);
+      if ( v19 + v14 > v21 )
+        v20 = v21 - v19;
+      memcpy(v17, (const void *)(*((_DWORD *)v10 + 3) + v19), v20);
+      *((_DWORD *)v10 + 5) += v20;
+    }
+    else
+    {
+      (*(void (__fastcall **)(int, void *, int, unsigned int, void *))(*(_DWORD *)gPakInterface + 24))(
+        gPakInterface,
+        v16,
+        1,
+        v14,
+        v10);
+    }
+    if ( !*(_DWORD *)v10 )
+    {
+      v22 = *((_DWORD *)v10 + 2);
+      if ( v22 )
+        (*(void (__fastcall **)(int))(*(_DWORD *)v22 + 4))(v22);
+    }
+    if ( *((_BYTE *)v10 + 24) )
+      operator delete(*((void **)v10 + 3));
+    operator delete(v10);
+    Sexy::Buffer::Clear(a2);
+    Sexy::Buffer::SetData(a2, (unsigned __int8 *)v17, v14);
+    v9 = 1;
+    if ( v17 )
+    {
+      operator delete[](v17);
+      return 1;
+    }
+  }
+  return v9;
+}
+
+
+4256. __ZN9MoreGames22WriteBufferToCacheFileESsRN4Sexy6BufferE  (Address: 0x1dc5c0)
+伪c代码:
+int __fastcall MoreGames::WriteBufferToCacheFile(const std::string *a1, Sexy::Buffer *a2)
+{
+  const char *v2; // r0
+  int v3; // r5
+  _BYTE v7[8]; // [sp+8h] [bp-A0h] BYREF
+  _BYTE v8[8]; // [sp+10h] [bp-98h] BYREF
+
+  std::string::string((std::string *)v7, a1);
+  TranslateToCacheFileName((std::string *)v7, 0, "");
+  v2 = (const char *)std::string::c_str((std::string *)v7);
+  printf("%s", v2);
+  v3 = (*(int (__fastcall **)(int, _BYTE *, _DWORD))(*(_DWORD *)Sexy::gFileDriver + 88))(Sexy::gFileDriver, v7, 0);
+  std::string::~string((std::string *)v7);
+  if ( v3 )
+  {
+    std::string::string((std::string *)v8, a1);
+    TranslateToCacheFileName((std::string *)v8, 0, "");
+    (*(void (__fastcall **)(int, _BYTE *))(*(_DWORD *)Sexy::gFileDriver + 112))(Sexy::gFileDriver, v8);
+    std::string::~string((std::string *)v8);
+  }
+  TranslateToCacheFileName(a1, 0, "");
+  return Sexy::SexyAppBase::WriteBufferToFile(Sexy::gSexyAppBase, (int)a1, a2);
+}
+

@@ -1,0 +1,58 @@
+
+2033. __ZN15LawnStoneButton4DrawEPN4Sexy8GraphicsE  (Address: 0xd81a8)
+伪c代码:
+int __fastcall LawnStoneButton::Draw(int this, Sexy::Graphics *a2)
+{
+  bool v2; // zf
+  int v3; // r12
+
+  if ( !*(_BYTE *)(this + 253) )
+  {
+    v2 = *(_BYTE *)(this + 80) == 0;
+    if ( *(_BYTE *)(this + 80) )
+      v2 = *(_BYTE *)(this + 81) == 0;
+    v3 = !v2 && *(_BYTE *)(this + 78) == 0;
+    return DrawStoneButton(
+             a2,
+             0,
+             0,
+             *(_DWORD *)(this + 48),
+             *(_DWORD *)(this + 52),
+             *(unsigned __int8 *)(this + 252) != v3,
+             0,
+             this + 156);
+  }
+  return this;
+}
+
+
+2039. __ZN15LawnStoneButton8SetLabelERKSbIwSt11char_traitsIwESaIwEE  (Address: 0xd8a54)
+伪c代码:
+void __fastcall LawnStoneButton::SetLabel(int a1, int a2)
+{
+  _BYTE v3[8]; // [sp+8h] [bp-98h] BYREF
+
+  TodStringTranslate((int)v3, a2);
+  std::wstring::operator=(a1 + 156, v3);
+  std::wstring::~wstring(v3);
+}
+
+
+2049. __ZN15LawnStoneButtonD0Ev  (Address: 0xd9af0)
+伪c代码:
+void __fastcall LawnStoneButton::~LawnStoneButton(LawnStoneButton *this)
+{
+  *(_DWORD *)this = off_5461B8;
+  Sexy::ButtonWidget::~ButtonWidget(this);
+  operator delete(this);
+}
+
+
+2050. __ZN15LawnStoneButtonD1Ev  (Address: 0xd9b20)
+伪c代码:
+void __fastcall LawnStoneButton::~LawnStoneButton(LawnStoneButton *this)
+{
+  *(_DWORD *)this = off_5461B8;
+  Sexy::ButtonWidget::~ButtonWidget(this);
+}
+

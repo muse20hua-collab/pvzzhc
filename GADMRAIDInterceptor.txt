@@ -1,0 +1,330 @@
+6074. +[GADMRAIDInterceptor disallow]  (Address: 0x2625a4)
+伪c代码:
+void __cdecl +[GADMRAIDInterceptor disallow](id a1, SEL a2)
+{
+  id v2; // r0
+
+  isAllowed_b = 1;
+  v2 = MEMORY[0x6221EC](&OBJC_CLASS___GADMRAIDInterceptor, "class");
+  MEMORY[0x6221F0](&OBJC_CLASS___NSURLProtocol, "unregisterClass:", v2);
+}
+
+------------------------------
+
+6075. +[GADMRAIDInterceptor allow]  (Address: 0x2625f4)
+伪c代码:
+void __cdecl +[GADMRAIDInterceptor allow](id a1, SEL a2)
+{
+  id v2; // r0
+
+  isAllowed_b = 0;
+  v2 = MEMORY[0x6221EC](&OBJC_CLASS___GADMRAIDInterceptor, "class");
+  MEMORY[0x6221F4](&OBJC_CLASS___NSURLProtocol, "registerClass:", v2);
+}
+
+------------------------------
+
+6076. +[GADMRAIDInterceptor setBannerImplementationPath:]  (Address: 0x262644)
+伪c代码:
+void __cdecl +[GADMRAIDInterceptor setBannerImplementationPath:](id a1, SEL a2, id a3)
+{
+  MEMORY[0x6217B8](_MergedGlobals_4[0], "autorelease");
+  _MergedGlobals_4[0] = (__CFString *)objc_msgSend(a3, "retain");
+}
+
+------------------------------
+
+6077. +[GADMRAIDInterceptor bannerImplementationPath]  (Address: 0x26267c)
+伪c代码:
+id __cdecl +[GADMRAIDInterceptor bannerImplementationPath](id a1, SEL a2)
+{
+  return _MergedGlobals_4[0];
+}
+
+------------------------------
+
+6078. +[GADMRAIDInterceptor setInterstitialImplementationPath:]  (Address: 0x26268c)
+伪c代码:
+void __cdecl +[GADMRAIDInterceptor setInterstitialImplementationPath:](id a1, SEL a2, id a3)
+{
+  MEMORY[0x6217B8](off_52E3BC[0], "autorelease");
+  off_52E3BC[0] = (__CFString *)objc_msgSend(a3, "retain");
+}
+
+------------------------------
+
+6079. +[GADMRAIDInterceptor interstitialImplementationPath]  (Address: 0x2626c4)
+伪c代码:
+id __cdecl +[GADMRAIDInterceptor interstitialImplementationPath](id a1, SEL a2)
+{
+  return off_52E3BC[0];
+}
+
+------------------------------
+
+6080. +[GADMRAIDInterceptor setExpandedBannerImplementationPath:]  (Address: 0x2626d4)
+伪c代码:
+void __cdecl +[GADMRAIDInterceptor setExpandedBannerImplementationPath:](id a1, SEL a2, id a3)
+{
+  objc_msgSend(off_52E3C0, "autorelease");
+  off_52E3C0 = (__CFString *)objc_msgSend(a3, "retain");
+}
+
+------------------------------
+
+6081. +[GADMRAIDInterceptor expandedBannerImplementationPath]  (Address: 0x26270c)
+伪c代码:
+id __cdecl +[GADMRAIDInterceptor expandedBannerImplementationPath](id a1, SEL a2)
+{
+  return off_52E3C0;
+}
+
+------------------------------
+
+6082. +[GADMRAIDInterceptor refererURLFromRequest:]  (Address: 0x26271c)
+伪c代码:
+id __cdecl +[GADMRAIDInterceptor refererURLFromRequest:](id a1, SEL a2, id a3)
+{
+  id v3; // r4
+  id v4; // r1
+  id result; // r0
+
+  v3 = objc_msgSend(a3, "valueForHTTPHeaderField:", CFSTR("referer"));
+  v4 = objc_msgSend(v3, "length");
+  result = 0;
+  if ( v4 )
+    return MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v3);
+  return result;
+}
+
+------------------------------
+
+6083. +[GADMRAIDInterceptor shouldRedirectForMRAID:]  (Address: 0x26277c)
+伪c代码:
+char __cdecl +[GADMRAIDInterceptor shouldRedirectForMRAID:](id a1, SEL a2, id a3)
+{
+  id v4; // r0
+  id v5; // r5
+  unsigned __int8 v6; // r1
+  char result; // r0
+  unsigned __int8 v8; // r1
+  unsigned __int8 v9; // r1
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+
+  v4 = objc_msgSend(a3, "URL");
+  v5 = objc_msgSend(v4, "absoluteString");
+  v6 = (unsigned __int8)objc_msgSend(v5, "isEqualToString:", _MergedGlobals_4[0]);
+  result = 0;
+  if ( !v6 )
+  {
+    v8 = (unsigned __int8)objc_msgSend(v5, "isEqualToString:", off_52E3BC[0]);
+    result = 0;
+    if ( !v8 )
+    {
+      v9 = (unsigned __int8)objc_msgSend(v5, "isEqualToString:", off_52E3C0);
+      result = 0;
+      if ( !v9 )
+      {
+        v10 = objc_msgSend(a3, "URL");
+        v11 = objc_msgSend(v10, "path");
+        v12 = objc_msgSend(v11, "lastPathComponent");
+        return (unsigned __int8)objc_msgSend(v12, "isEqualToString:", CFSTR("mraid.js"));
+      }
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+6084. +[GADMRAIDInterceptor canInitWithRequest:]  (Address: 0x262840)
+伪c代码:
+char __cdecl +[GADMRAIDInterceptor canInitWithRequest:](id a1, SEL a2, id a3)
+{
+  char result; // r0
+  unsigned __int8 v5; // r1
+  id v6; // r0
+
+  result = 0;
+  if ( !isAllowed_b )
+  {
+    v5 = +[GADMRAIDInterceptor shouldRedirectForMRAID:](
+           &OBJC_CLASS___GADMRAIDInterceptor,
+           "shouldRedirectForMRAID:",
+           a3);
+    result = 0;
+    if ( v5 )
+    {
+      v6 = +[GADMRAIDInterceptor refererURLFromRequest:](
+             &OBJC_CLASS___GADMRAIDInterceptor,
+             "refererURLFromRequest:",
+             a3);
+      return +[GADAdURLStash viewForURL:](&OBJC_CLASS___GADAdURLStash, "viewForURL:", v6) != 0;
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+6085. +[GADMRAIDInterceptor canonicalRequestForRequest:]  (Address: 0x2628bc)
+伪c代码:
+id __cdecl +[GADMRAIDInterceptor canonicalRequestForRequest:](id a1, SEL a2, id a3)
+{
+  return a3;
+}
+
+------------------------------
+
+6086. -[GADMRAIDInterceptor initWithRequest:cachedResponse:client:]  (Address: 0x2628c0)
+伪c代码:
+GADMRAIDInterceptor *__cdecl -[GADMRAIDInterceptor initWithRequest:cachedResponse:client:](
+        GADMRAIDInterceptor *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5)
+{
+  GADMRAIDInterceptor *v6; // r8
+  id v7; // r5
+  id v8; // r4
+  id v9; // r0
+  id v10; // r0
+  id v11; // r5
+  id v12; // r0
+  NSString *v13; // r0
+  objc_super v15; // [sp+4h] [bp-18h] BYREF
+
+  v15.receiver = self;
+  v15.super_class = (Class)&OBJC_CLASS___GADMRAIDInterceptor;
+  v6 = -[GADMRAIDInterceptor initWithRequest:cachedResponse:client:](
+         &v15,
+         "initWithRequest:cachedResponse:client:",
+         a3,
+         a4,
+         a5);
+  if ( v6
+    && +[GADMRAIDInterceptor refererURLFromRequest:](&OBJC_CLASS___GADMRAIDInterceptor, "refererURLFromRequest:", a3) )
+  {
+    v7 = +[GADAdURLStash viewForURL:](&OBJC_CLASS___GADAdURLStash, "viewForURL:");
+    v8 = objc_msgSend(v7, "delegate");
+    v9 = MEMORY[0x6221F8](&OBJC_CLASS___GADBannerWebViewDelegate, "class");
+    if ( (unsigned __int8)objc_msgSend(v8, "isKindOfClass:", v9) )
+    {
+      v10 = objc_msgSend(v7, "delegate");
+      v11 = objc_msgSend(v10, "objectPrivate");
+      v12 = objc_msgSend(v11, "adType");
+      if ( (unsigned __int8)objc_msgSend(v12, "isInterstitial") )
+        v13 = (NSString *)MEMORY[0x6221FC](off_52E3BC[0], "copy");
+      else
+        v13 = (NSString *)MEMORY[0x6221FC](_MergedGlobals_4[0], "copy");
+      v6->mraidLocationToLoad_ = v13;
+      objc_msgSend(v11, "setIsMRAID:", 1);
+    }
+    else
+    {
+      v6->mraidLocationToLoad_ = (NSString *)objc_msgSend(off_52E3C0, "copy");
+    }
+  }
+  return v6;
+}
+
+------------------------------
+
+6087. -[GADMRAIDInterceptor dealloc]  (Address: 0x262a70)
+伪c代码:
+void __cdecl -[GADMRAIDInterceptor dealloc](GADMRAIDInterceptor *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  MEMORY[0x621264](self->mraidLocationToLoad_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADMRAIDInterceptor;
+  -[GADMRAIDInterceptor dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+6088. -[GADMRAIDInterceptor startLoading]  (Address: 0x262abc)
+伪c代码:
+void __cdecl -[GADMRAIDInterceptor startLoading](GADMRAIDInterceptor *self, SEL a2)
+{
+  NSError *v3; // r5
+  id v4; // r0
+  NSURL *v5; // r6
+  NSData *v6; // r8
+  NSURLResponse *v7; // r5
+  id v8; // r0
+  NSURLResponse *v9; // r0
+  NSURLResponse *v10; // r5
+  id v11; // r6
+
+  if ( self->mraidLocationToLoad_ )
+  {
+    v5 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:");
+    v6 = MEMORY[0x622200](&OBJC_CLASS___NSData, "dataWithContentsOfURL:", v5);
+    v7 = MEMORY[0x622204](&OBJC_CLASS___NSURLResponse, "alloc");
+    v8 = MEMORY[0x6220A0](v6, "length");
+    v9 = MEMORY[0x62220C](
+           v7,
+           "initWithURL:MIMEType:expectedContentLength:textEncodingName:",
+           v5,
+           CFSTR("application/javascript"),
+           v8,
+           0);
+    v10 = MEMORY[0x6221C8](v9, "autorelease");
+    v11 = MEMORY[0x622208](self, "client");
+    objc_msgSend(v11, "URLProtocol:didReceiveResponse:cacheStoragePolicy:", self, v10, 0);
+    objc_msgSend(v11, "URLProtocol:didLoadData:", self, v6);
+    objc_msgSend(v11, "URLProtocolDidFinishLoading:", self);
+  }
+  else
+  {
+    v3 = MEMORY[0x621600](&OBJC_CLASS___NSError, "errorWithDomain:code:userInfo:", NSCocoaErrorDomain, -1000, 0);
+    v4 = MEMORY[0x622208](self, "client");
+    objc_msgSend(v4, "URLProtocol:didFailWithError:", self, v3);
+  }
+}
+
+------------------------------
+
+6089. -[GADMRAIDInterceptor stopLoading]  (Address: 0x262c40)
+伪c代码:
+void __cdecl -[GADMRAIDInterceptor stopLoading](GADMRAIDInterceptor *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+6090. +[GADMRAIDInterceptor isAllowed]  (Address: 0x262c44)
+伪c代码:
+char __cdecl +[GADMRAIDInterceptor isAllowed](id a1, SEL a2)
+{
+  return isAllowed_b ^ 1;
+}
+
+------------------------------
+
+6091. +[GADMRAIDInterceptor resetToDefaultPaths]  (Address: 0x262c58)
+伪c代码:
+void __cdecl +[GADMRAIDInterceptor resetToDefaultPaths](id a1, SEL a2)
+{
+  +[GADMRAIDInterceptor setBannerImplementationPath:](
+    &OBJC_CLASS___GADMRAIDInterceptor,
+    "setBannerImplementationPath:",
+    CFSTR("http://media.admob.com/mraid/v1/mraid_app_banner.js"));
+  +[GADMRAIDInterceptor setExpandedBannerImplementationPath:](
+    &OBJC_CLASS___GADMRAIDInterceptor,
+    "setExpandedBannerImplementationPath:",
+    CFSTR("http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js"));
+  +[GADMRAIDInterceptor setInterstitialImplementationPath:](
+    &OBJC_CLASS___GADMRAIDInterceptor,
+    "setInterstitialImplementationPath:",
+    CFSTR("http://media.admob.com/mraid/v1/mraid_app_interstitial.js"));
+}
+
+------------------------------
+

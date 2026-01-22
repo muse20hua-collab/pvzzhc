@@ -1,0 +1,262 @@
+8550. -[DMGImageLoader imgLoadingFinished]  (Address: 0x350964)
+伪c代码:
+char __cdecl -[DMGImageLoader imgLoadingFinished](DMGImageLoader *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGImageLoader_imgLoadingFinished);
+}
+
+------------------------------
+
+8551. -[DMGImageLoader setImgLoadingFinished:]  (Address: 0x350974)
+伪c代码:
+void __cdecl -[DMGImageLoader setImgLoadingFinished:](DMGImageLoader *self, SEL a2, char a3)
+{
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGImageLoader_imgLoadingFinished) = a3;
+}
+
+------------------------------
+
+8552. -[DMGImageLoader connection:didFailWithError:]  (Address: 0x350984)
+伪c代码:
+void __cdecl -[DMGImageLoader connection:didFailWithError:](DMGImageLoader *self, SEL a2, id a3, id a4)
+{
+  if ( *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_prevFileName)
+    && (unsigned __int8)objc_msgSend(
+                          *(id *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_fileName),
+                          "isEqual:") )
+  {
+    if ( *(int *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_noOfAttempts) > 2 )
+    {
+      objc_msgSend(
+        *(id *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_cachedImagesList),
+        "removeObjectForKey:",
+        *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_fileName));
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_fileName) = 0;
+      *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_prevFileName) = 0;
+    }
+    ++*(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_noOfAttempts);
+  }
+  else
+  {
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_noOfAttempts) = 0;
+  }
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGImageLoader_requestStarted) = 0;
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_loadedData), "release");
+  objc_msgSend(a3, "release");
+}
+
+------------------------------
+
+8553. -[DMGImageLoader connection:didReceiveResponse:]  (Address: 0x350a50)
+伪c代码:
+void __cdecl -[DMGImageLoader connection:didReceiveResponse:](DMGImageLoader *self, SEL a2, id a3, id a4)
+{
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_loadedData), "setLength:", 0);
+}
+
+------------------------------
+
+8554. -[DMGImageLoader connection:didReceiveData:]  (Address: 0x350a74)
+伪c代码:
+void __cdecl -[DMGImageLoader connection:didReceiveData:](DMGImageLoader *self, SEL a2, id a3, id a4)
+{
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_loadedData), "appendData:", a4);
+}
+
+------------------------------
+
+8555. -[DMGImageLoader downloadImage]  (Address: 0x350a98)
+伪c代码:
+bool __cdecl -[DMGImageLoader downloadImage](DMGImageLoader *self, SEL a2)
+{
+  id v3; // r0
+  NSURL *v4; // r0
+  NSMutableURLRequest *v5; // r0
+  NSMutableURLRequest *v6; // r4
+  NSURLConnection *v7; // r0
+  NSURLConnection *v8; // r0
+  int v9; // r4
+  id v10; // r0
+
+  v3 = objc_msgSend(
+         *(id *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_imgURL),
+         "stringByAddingPercentEscapesUsingEncoding:",
+         4);
+  v4 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v3);
+  v5 = MEMORY[0x621748](
+         &OBJC_CLASS___NSMutableURLRequest,
+         "requestWithURL:cachePolicy:timeoutInterval:",
+         v4,
+         0,
+         0,
+         1079902208);
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGImageLoader_requestStarted) = 1;
+  v6 = v5;
+  v7 = MEMORY[0x62174C](&OBJC_CLASS___NSURLConnection, "alloc");
+  v8 = MEMORY[0x621760](v7, "initWithRequest:delegate:startImmediately:", v6, self, 1);
+  if ( v8 )
+  {
+    v9 = OBJC_IVAR___DMGImageLoader_loadedData;
+    v10 = MEMORY[0x6217A0](&OBJC_CLASS___NSMutableData, "data");
+    *(Class *)((char *)&self->super.isa + v9) = (Class)objc_msgSend(v10, "retain");
+    LOBYTE(v8) = 1;
+  }
+  return (char)v8;
+}
+
+------------------------------
+
+8556. -[DMGImageLoader Run:]  (Address: 0x350b7c)
+伪c代码:
+void __cdecl -[DMGImageLoader Run:](DMGImageLoader *self, SEL a2, id a3)
+{
+  int v5; // r4
+  void *v6; // r0
+  id v7; // r0
+  int v8; // r10
+  objc_class *v9; // r2
+  id v10; // r0
+  int v11; // r4
+
+  v5 = *((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_requestStarted);
+  if ( !*((_BYTE *)&self->super.isa + OBJC_IVAR___DMGImageLoader_requestStarted) )
+  {
+    v6 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_cachedImagesList);
+    if ( v6 && (v7 = objc_msgSend(v6, "allKeys"), objc_msgSend(v7, "count")) )
+    {
+      v8 = OBJC_IVAR___DMGImageLoader_fileName;
+      v9 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_fileName);
+      if ( v9 )
+        *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_prevFileName) = v9;
+      v10 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_cachedImagesList), "allKeys");
+      *(Class *)((char *)&self->super.isa + v8) = (Class)objc_msgSend(v10, "objectAtIndex:", v5);
+      v11 = OBJC_IVAR___DMGImageLoader_imgURL;
+      *(Class *)((char *)&self->super.isa + v11) = (Class)objc_msgSend(
+                                                            *(id *)((char *)&self->super.isa
+                                                                  + OBJC_IVAR___DMGImageLoader_cachedImagesList),
+                                                            "valueForKey:",
+                                                            *(Class *)((char *)&self->super.isa
+                                                                     + OBJC_IVAR___DMGImageLoader_fileName));
+      -[DMGImageLoader downloadImage](self, "downloadImage");
+    }
+    else
+    {
+      *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGImageLoader_imgLoadingFinished) = 1;
+    }
+  }
+  if ( *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGImageLoader_exitLoader) )
+  {
+    objc_msgSend(a3, "invalidate");
+    objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_cacheTimer), "release");
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_cacheTimer) = 0;
+  }
+}
+
+------------------------------
+
+8557. -[DMGImageLoader addImage::]  (Address: 0x350ca0)
+伪c代码:
+void __cdecl -[DMGImageLoader addImage::](DMGImageLoader *self, SEL a2, id a3, id a4)
+{
+  int v7; // r5
+  NSMutableDictionary *v8; // r0
+  int v9; // r11
+
+  v7 = OBJC_IVAR___DMGImageLoader_cachedImagesList;
+  if ( !*(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_cachedImagesList) )
+  {
+    v8 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    *(Class *)((char *)&self->super.isa + v7) = (Class)MEMORY[0x621848](v8, "init");
+    v9 = OBJC_IVAR___DMGImageLoader_cacheTimer;
+    *(Class *)((char *)&self->super.isa + v9) = (Class)MEMORY[0x62136C](
+                                                         &OBJC_CLASS___NSTimer,
+                                                         "scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:",
+                                                         -1717986918,
+                                                         1068079513,
+                                                         self,
+                                                         "Run:",
+                                                         0,
+                                                         1);
+    objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_cacheTimer), "retain");
+  }
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGImageLoader_imgLoadingFinished) = 0;
+  objc_msgSend(
+    *(id *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_cachedImagesList),
+    "setValue:forKey:",
+    a3,
+    a4);
+}
+
+------------------------------
+
+8558. -[DMGImageLoader connectionDidFinishLoading:]  (Address: 0x350d78)
+伪c代码:
+void __cdecl -[DMGImageLoader connectionDidFinishLoading:](DMGImageLoader *self, SEL a2, id a3)
+{
+  NSArray *v4; // r0
+  id v5; // r8
+  NSString *v6; // r11
+  NSString *v7; // r0
+  NSFileManager *v8; // r10
+  void *v9; // r0
+  NSString *v10; // r0
+
+  v4 = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, 1u, 1);
+  v5 = MEMORY[0x621294](v4, "objectAtIndex:", 0);
+  v6 = MEMORY[0x621344](
+         &OBJC_CLASS___NSString,
+         "stringWithFormat:",
+         CFSTR("%@/images/%@"),
+         v5,
+         *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_fileName));
+  v7 = MEMORY[0x621344](
+         &OBJC_CLASS___NSString,
+         "stringWithFormat:",
+         CFSTR("!!! [DMG - DMGImageLoader::connectionDidFinishLoading] dir()=%@"),
+         v5);
+  PrintLog(v7);
+  v8 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  v9 = *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_loadedData);
+  if ( v9 && objc_msgSend(v9, "length") )
+  {
+    v10 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@/images"), v5);
+    if ( MEMORY[0x6213E8](v8, "createDirectoryAtPath:withIntermediateDirectories:attributes:error:", v10, 1, 0, 0) )
+      PrintLog(&cfstr_DmgImagesDirec.isa);
+    if ( MEMORY[0x6218A8](
+           v8,
+           "createFileAtPath:contents:attributes:",
+           v6,
+           *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_loadedData),
+           0) )
+    {
+      PrintLog(&cfstr_DmgFileSaved.isa);
+    }
+  }
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_loadedData), "release");
+  objc_msgSend(a3, "release");
+  objc_msgSend(
+    *(id *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_cachedImagesList),
+    "removeObjectForKey:",
+    *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_fileName));
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_fileName) = 0;
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_prevFileName) = 0;
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGImageLoader_requestStarted) = 0;
+}
+
+------------------------------
+
+8559. -[DMGImageLoader dealloc]  (Address: 0x350f0c)
+伪c代码:
+void __cdecl -[DMGImageLoader dealloc](DMGImageLoader *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  *((_BYTE *)&self->super.isa + OBJC_IVAR___DMGImageLoader_exitLoader) = 1;
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___DMGImageLoader_cachedImagesList), "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___DMGImageLoader;
+  -[DMGImageLoader dealloc](&v3, "dealloc");
+}
+
+------------------------------
+

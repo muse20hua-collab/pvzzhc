@@ -1,0 +1,181 @@
+
+8113. __ZN4Sexy17IOSFacebookDriver36DialogShouldOpenURLInExternalBrowserEP8FBDialogP5NSURL  (Address: 0x3364c0)
+伪c代码:
+bool __fastcall Sexy::IOSFacebookDriver::DialogShouldOpenURLInExternalBrowser(
+        Sexy::IOSFacebookDriver *this,
+        FBDialog *a2,
+        NSURL *a3)
+{
+  NSString *v3; // r0
+  const char *v4; // r4
+  int v5; // r1
+  int v6; // r4
+  _BYTE v10[8]; // [sp+10h] [bp-A0h] BYREF
+  _BYTE v11[8]; // [sp+18h] [bp-98h] BYREF
+
+  if ( !*((_DWORD *)this + 56) || !*((_BYTE *)this + 240) )
+    return 0;
+  v3 = MEMORY[0x621A14](a3, "absoluteString");
+  v4 = MEMORY[0x622374](v3, "cStringUsingEncoding:", 4);
+  std::allocator<char>::allocator(v11, v5);
+  std::string::string(v10, v4, v11);
+  std::allocator<char>::~allocator(v11);
+  v6 = (*(int (__fastcall **)(_DWORD, char *, _BYTE *))(**((_DWORD **)this + 56) + 12))(
+         *((_DWORD *)this + 56),
+         (char *)this + 244,
+         v10);
+  std::string::~string((std::string *)v10);
+  return v6 != 0;
+}
+
+
+8114. __ZN4Sexy17IOSFacebookDriver22DialogDidFailWithErrorEP8FBDialogP7NSError  (Address: 0x336694)
+伪c代码:
+void __fastcall Sexy::IOSFacebookDriver::DialogDidFailWithError(
+        Sexy::IOSFacebookDriver *this,
+        FBDialog *a2,
+        NSError *a3)
+{
+  id v3; // r0
+  NSString *v4; // r0
+  const char *v5; // r0
+  NSDictionary *v6; // r0
+  id v7; // r0
+  const char *v8; // r0
+  _BYTE v11[28]; // [sp+10h] [bp-D0h] BYREF
+  void *v12; // [sp+2Ch] [bp-B4h]
+  void *v13; // [sp+3Ch] [bp-A4h]
+
+  if ( *((_DWORD *)this + 56) && *((_BYTE *)this + 240) )
+  {
+    Sexy::StructuredData::StructuredData((Sexy::StructuredData *)v11);
+    Sexy::StructuredData::BeginObject((Sexy::StructuredData *)v11, (const char *)Sexy::StructuredData::noName);
+    v3 = MEMORY[0x622378](a3, "code");
+    Sexy::StructuredData::AddInteger((Sexy::StructuredData *)v11, "code", (int)v3);
+    v4 = MEMORY[0x62237C](a3, "domain");
+    v5 = MEMORY[0x622374](v4, "cStringUsingEncoding:", 4);
+    Sexy::StructuredData::AddString((Sexy::StructuredData *)v11, "domain", v5);
+    v6 = MEMORY[0x622380](a3, "userInfo");
+    v7 = MEMORY[0x6217A4](v6, "valueForKey:", NSLocalizedDescriptionKey);
+    if ( v7 )
+    {
+      v8 = (const char *)objc_msgSend(v7, "cStringUsingEncoding:", 4);
+      Sexy::StructuredData::AddString((Sexy::StructuredData *)v11, "description", v8);
+    }
+    (*(void (__fastcall **)(_DWORD, char *, _BYTE *))(**((_DWORD **)this + 56) + 8))(
+      *((_DWORD *)this + 56),
+      (char *)this + 244,
+      v11);
+    if ( v13 )
+      operator delete(v13);
+    if ( v12 )
+      operator delete(v12);
+    Sexy::Buffer::~Buffer((Sexy::Buffer *)v11);
+  }
+  *((_BYTE *)this + 240) = 0;
+}
+
+
+8115. __ZN4Sexy17IOSFacebookDriver21DialogCompleteWithUrlEP5NSURL  (Address: 0x336970)
+伪c代码:
+void __fastcall Sexy::IOSFacebookDriver::DialogCompleteWithUrl(Sexy::IOSFacebookDriver *this, NSURL *a2)
+{
+  NSString *v2; // r0
+  NSMutableDictionary *String; // r4
+  id v4; // r0
+  id v5; // r6
+  int v6; // r5
+  unsigned int i; // r8
+  id v8; // r0
+  void *v9; // r10
+  const char *v10; // r11
+  id v11; // r0
+  const char *v12; // r0
+  id v15; // [sp+Ch] [bp-134h]
+  _BYTE v16[28]; // [sp+10h] [bp-130h] BYREF
+  void *v17; // [sp+2Ch] [bp-114h]
+  void *v18; // [sp+3Ch] [bp-104h]
+  int v19; // [sp+50h] [bp-F0h] BYREF
+  int v20; // [sp+54h] [bp-ECh]
+  int *v21; // [sp+58h] [bp-E8h]
+  int v22; // [sp+5Ch] [bp-E4h]
+  int v23; // [sp+60h] [bp-E0h]
+  int v24; // [sp+64h] [bp-DCh]
+  int v25; // [sp+68h] [bp-D8h]
+  int v26; // [sp+6Ch] [bp-D4h]
+  _BYTE v27[64]; // [sp+70h] [bp-D0h] BYREF
+
+  if ( *((_DWORD *)this + 56) && *((_BYTE *)this + 240) )
+  {
+    Sexy::StructuredData::StructuredData((Sexy::StructuredData *)v16);
+    Sexy::StructuredData::BeginObject((Sexy::StructuredData *)v16, (const char *)Sexy::StructuredData::noName);
+    v2 = MEMORY[0x62177C](a2, "query");
+    String = DictionaryFromQueryString(v2);
+    v26 = 0;
+    v25 = 0;
+    v24 = 0;
+    v23 = 0;
+    v22 = 0;
+    v21 = 0;
+    v20 = 0;
+    v19 = 0;
+    v15 = MEMORY[0x622384](String, "keyEnumerator");
+    v4 = objc_msgSend(v15, "countByEnumeratingWithState:objects:count:", &v19, v27, 16);
+    if ( v4 )
+    {
+      v5 = v4;
+      v6 = *v21;
+      do
+      {
+        for ( i = 0; i < (unsigned int)v5; ++i )
+        {
+          if ( *v21 != v6 )
+          {
+            v8 = MEMORY[0x622384](String, "keyEnumerator");
+            objc_enumerationMutation(v8);
+          }
+          v9 = *(void **)(v20 + 4 * i);
+          v10 = (const char *)objc_msgSend(v9, "cStringUsingEncoding:", 4);
+          v11 = MEMORY[0x621B40](String, "valueForKey:", v9);
+          v12 = (const char *)objc_msgSend(v11, "cStringUsingEncoding:", 4);
+          Sexy::StructuredData::AddString((Sexy::StructuredData *)v16, v10, v12);
+        }
+        v5 = objc_msgSend(v15, "countByEnumeratingWithState:objects:count:", &v19, v27, 16);
+      }
+      while ( v5 );
+    }
+    Sexy::StructuredData::EndObject((Sexy::StructuredData *)v16);
+    (***((void (__fastcall ****)(_DWORD, char *, _BYTE *))this + 56))(*((_DWORD *)this + 56), (char *)this + 244, v16);
+    if ( v18 )
+      operator delete(v18);
+    if ( v17 )
+      operator delete(v17);
+    Sexy::Buffer::~Buffer((Sexy::Buffer *)v16);
+  }
+  *((_BYTE *)this + 240) = 0;
+}
+
+
+8116. __ZN4Sexy17IOSFacebookDriver17DialogDidCompleteEP8FBDialog  (Address: 0x336ce8)
+伪c代码:
+void __fastcall Sexy::IOSFacebookDriver::DialogDidComplete(Sexy::IOSFacebookDriver *this, FBDialog *a2)
+{
+  _BYTE v3[28]; // [sp+8h] [bp-D0h] BYREF
+  void *v4; // [sp+24h] [bp-B4h]
+  void *v5; // [sp+34h] [bp-A4h]
+
+  if ( *((_DWORD *)this + 56) && *((_BYTE *)this + 240) )
+  {
+    Sexy::StructuredData::StructuredData((Sexy::StructuredData *)v3);
+    Sexy::StructuredData::BeginObject((Sexy::StructuredData *)v3, (const char *)Sexy::StructuredData::noName);
+    Sexy::StructuredData::EndObject((Sexy::StructuredData *)v3);
+    (***((void (__fastcall ****)(_DWORD, char *, _BYTE *))this + 56))(*((_DWORD *)this + 56), (char *)this + 244, v3);
+    if ( v5 )
+      operator delete(v5);
+    if ( v4 )
+      operator delete(v4);
+    Sexy::Buffer::~Buffer((Sexy::Buffer *)v3);
+  }
+  *((_BYTE *)this + 240) = 0;
+}
+

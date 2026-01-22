@@ -1,0 +1,577 @@
+
+107. __Z14AttachParticleR12AttachmentIDP17TodParticleSystemff  (Address: 0x8b48)
+伪c代码:
+int __fastcall AttachParticle(int *a1, int a2, int a3, int a4)
+{
+  int v4; // r4
+  int v9; // r2
+  int v10; // r6
+  _DWORD *v11; // r0
+  int v12; // r8
+  int v13; // r0
+  int v14; // r0
+
+  v4 = 0;
+  if ( a2 )
+  {
+    v9 = *a1;
+    v10 = *(_DWORD *)(*(_DWORD *)(a2 + 40) + 4);
+    v11 = *(_DWORD **)(gEffectSystem + 12);
+    if ( !v9
+      || v11[2] <= (unsigned int)(unsigned __int16)v9
+      || *(_DWORD *)(*v11 + 8 * (unsigned __int16)v9 + 4) != v9
+      || (v12 = *(_DWORD *)(*v11 + 8 * (unsigned __int16)v9)) == 0
+      || *(_BYTE *)(v12 + 772) )
+    {
+      v13 = TodLib::DataArray<Attachment>::DataArrayAlloc(v11);
+      *a1 = *(_DWORD *)(*(_DWORD *)(v13 + 776) + 4);
+      v12 = v13;
+    }
+    v14 = 3 * *(_DWORD *)(v12 + 768);
+    v4 = v12 + 48 * *(_DWORD *)(v12 + 768);
+    *(_DWORD *)(v4 + 4) = 0;
+    *(_DWORD *)(v12 + 16 * v14) = v10;
+    *(_BYTE *)(v4 + 44) = 0;
+    Sexy::SexyMatrix3::LoadIdentity((Sexy::SexyMatrix3 *)(v4 + 8));
+    *(_DWORD *)(v4 + 16) = a3;
+    *(_DWORD *)(v4 + 28) = a4;
+    ++*(_DWORD *)(v12 + 768);
+    *(_BYTE *)(a2 + 29) = 1;
+  }
+  return v4;
+}
+
+
+108. __Z12AttachReanimR12AttachmentIDP11Reanimationff  (Address: 0x8c40)
+伪c代码:
+int __fastcall AttachReanim(int *a1, int a2, int a3, int a4)
+{
+  int v7; // r4
+  int v8; // r5
+  _DWORD *v9; // r2
+  int v10; // r4
+  int v12; // r0
+  int v13; // r0
+  int v14; // r8
+
+  v7 = *a1;
+  v8 = *(_DWORD *)(*(_DWORD *)(a2 + 160) + 4);
+  v9 = *(_DWORD **)(gEffectSystem + 12);
+  if ( !*a1
+    || v9[2] <= (unsigned int)(unsigned __int16)v7
+    || *(_DWORD *)(*v9 + 8 * (unsigned __int16)v7 + 4) != v7
+    || (v10 = *(_DWORD *)(*v9 + 8 * (unsigned __int16)v7)) == 0
+    || *(_BYTE *)(v10 + 772) )
+  {
+    v12 = TodLib::DataArray<Attachment>::DataArrayAlloc(*(_DWORD *)(gEffectSystem + 12));
+    *a1 = *(_DWORD *)(*(_DWORD *)(v12 + 776) + 4);
+    v10 = v12;
+  }
+  v13 = 3 * *(_DWORD *)(v10 + 768);
+  v14 = v10 + 48 * *(_DWORD *)(v10 + 768);
+  *(_DWORD *)(v14 + 4) = 2;
+  *(_DWORD *)(v10 + 16 * v13) = v8;
+  *(_BYTE *)(v14 + 44) = 0;
+  Sexy::SexyMatrix3::LoadIdentity((Sexy::SexyMatrix3 *)(v14 + 8));
+  *(_DWORD *)(v14 + 16) = a3;
+  *(_DWORD *)(v14 + 28) = a4;
+  ++*(_DWORD *)(v10 + 768);
+  *(_BYTE *)(a2 + 100) = 1;
+  return v14;
+}
+
+
+6584. __ZN4Sexy16BaseRenderDeviceINS_18iPhoneOSGL11VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoENS_24iPhoneOSRenderDeviceES11EE13PushTransformERKNS_11SexyMatrix3Eb  (Address: 0x29b84c)
+伪c代码:
+int __fastcall Sexy::BaseRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES11>::PushTransform(
+        _DWORD *a1,
+        int a2,
+        int a3)
+{
+  int v3; // s25
+  int v4; // s26
+  int v5; // s29
+  int v6; // s30
+  float *v7; // r4
+  float *v8; // r3
+  _DWORD *v9; // r5
+  int result; // r0
+  int v14; // r5
+  float v15; // r5
+  int v16; // r1
+  int v17; // r2
+  int v18; // r3
+  int v19; // r12
+  int v20; // r5
+  _DWORD *v21; // r0
+  float *v22; // r1
+  float *v23; // r2
+  float v29; // s8
+  float v30; // s11
+  float v31; // s16
+  float v32; // s4
+  float v33; // s5
+  float v34; // s6
+  float v35; // s0
+  float v36; // s1
+  float v37; // s2
+  int v39; // r5
+  float v40; // r5
+  int v41; // r2
+  float v42; // r3
+  int v43; // r12
+  int v44; // lr
+  float v45; // r5
+  float v46; // [sp+0h] [bp-78h] BYREF
+  int v47; // [sp+4h] [bp-74h]
+  int v48; // [sp+8h] [bp-70h]
+  float v49; // [sp+Ch] [bp-6Ch]
+  int v50; // [sp+10h] [bp-68h]
+  int v51; // [sp+14h] [bp-64h]
+  float v52; // [sp+18h] [bp-60h]
+  int v53; // [sp+1Ch] [bp-5Ch]
+  int v54; // [sp+20h] [bp-58h]
+
+  v7 = (float *)a1[18];
+  v9 = a1 + 17;
+  v8 = (float *)a1[17];
+  _ZF = v8 == v7;
+  if ( v8 != v7 )
+    _ZF = a3 == 0;
+  if ( !_ZF )
+  {
+    Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)&v46);
+    __asm { VMRS            R0, FPSCR }
+    _R0 = _R0 & 0xFFC8FFFF | 0x30000;
+    __asm { VMSR            FPSCR, R0 }
+    v29 = *(float *)a2;
+    v30 = *(float *)(a2 + 12);
+    v31 = *(float *)(a2 + 24);
+    v32 = *(v7 - 6);
+    v33 = *(v7 - 5);
+    v34 = *(v7 - 4);
+    v46 = (float)((float)(*(float *)a2 * *(v7 - 9)) + (float)(v30 * *(v7 - 8))) + (float)(v31 * *(v7 - 7));
+    v47 = v3;
+    v48 = v4;
+    v35 = *(v7 - 3);
+    v36 = *(v7 - 2);
+    v37 = *(v7 - 1);
+    v49 = (float)((float)(v29 * v32) + (float)(v30 * v33)) + (float)(v31 * v34);
+    v50 = v5;
+    v51 = v6;
+    v52 = (float)((float)(v29 * v35) + (float)(v30 * v36)) + (float)(v31 * v37);
+    v53 = v3;
+    v54 = v4;
+    __asm { VMRS            R0, FPSCR }
+    _R0 &= 0xFFC8FFFF;
+    __asm { VMSR            FPSCR, R0 }
+    v22 = (float *)a1[18];
+    result = a1[19];
+    if ( v22 != (float *)result )
+    {
+      v39 = 0;
+      if ( v22 )
+      {
+        v40 = v46;
+        v41 = v48;
+        v42 = v49;
+        v43 = v50;
+        v44 = v51;
+        *((_DWORD *)v22 + 1) = v47;
+        *((_DWORD *)v22 + 2) = v41;
+        v22[3] = v42;
+        *((_DWORD *)v22 + 4) = v43;
+        *((_DWORD *)v22 + 5) = v44;
+        *v22 = v40;
+        v45 = v52;
+        result = v53;
+        *((_DWORD *)v22 + 8) = v54;
+        *((_DWORD *)v22 + 7) = result;
+        v22[6] = v45;
+        v39 = a1[18];
+      }
+      a1[18] = v39 + 36;
+      return result;
+    }
+    v23 = &v46;
+    v21 = v9;
+    return std::vector<Sexy::SexyMatrix3>::_M_insert_aux(v21, v22, v23);
+  }
+  result = a1[19];
+  if ( v7 == (float *)result )
+  {
+    v21 = v9;
+    v22 = v7;
+    v23 = (float *)a2;
+    return std::vector<Sexy::SexyMatrix3>::_M_insert_aux(v21, v22, v23);
+  }
+  v14 = 0;
+  if ( v7 )
+  {
+    v15 = *(float *)a2;
+    v16 = *(_DWORD *)(a2 + 8);
+    v17 = *(_DWORD *)(a2 + 12);
+    v18 = *(_DWORD *)(a2 + 16);
+    v19 = *(_DWORD *)(a2 + 20);
+    v7[1] = *(float *)(a2 + 4);
+    *((_DWORD *)v7 + 2) = v16;
+    *((_DWORD *)v7 + 3) = v17;
+    *((_DWORD *)v7 + 4) = v18;
+    *((_DWORD *)v7 + 5) = v19;
+    *v7 = v15;
+    v20 = *(_DWORD *)(a2 + 24);
+    result = *(_DWORD *)(a2 + 28);
+    v7[8] = *(float *)(a2 + 32);
+    *((_DWORD *)v7 + 7) = result;
+    *((_DWORD *)v7 + 6) = v20;
+    v14 = a1[18];
+  }
+  a1[18] = v14 + 36;
+  return result;
+}
+
+
+6585. __ZN4Sexy16BaseRenderDeviceINS_18iPhoneOSGL11VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoENS_24iPhoneOSRenderDeviceES11EE12PopTransformERNS_11SexyMatrix3E  (Address: 0x29b9cc)
+伪c代码:
+int __fastcall Sexy::BaseRenderDevice<Sexy::iPhoneOSGL11Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES11>::PopTransform(
+        int a1,
+        _DWORD *a2)
+{
+  __int64 v2; // r2
+  int v5; // r1
+  int v6; // lr
+  int v7; // r12
+  int v8; // r1
+  int v9; // r1
+  int v10; // r2
+  int v11; // r3
+  int v12; // r12
+  int v13; // lr
+  int v14; // r1
+  int v15; // r2
+  _DWORD v17[12]; // [sp+0h] [bp-30h] BYREF
+
+  v2 = *(_QWORD *)(a1 + 68);
+  if ( (_DWORD)v2 == HIDWORD(v2) )
+  {
+    Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)v17);
+    Sexy::SexyMatrix3::LoadIdentity((Sexy::SexyMatrix3 *)v17);
+    v9 = v17[1];
+    v10 = v17[2];
+    v11 = v17[3];
+    v12 = v17[4];
+    v13 = v17[5];
+    *a2 = v17[0];
+    a2[1] = v9;
+    a2[2] = v10;
+    a2[3] = v11;
+    a2[4] = v12;
+    a2[5] = v13;
+    v14 = v17[7];
+    v15 = v17[8];
+    a2[6] = v17[6];
+    a2[7] = v14;
+    a2[8] = v15;
+  }
+  else
+  {
+    v5 = *(_DWORD *)(HIDWORD(v2) - 28);
+    v6 = *(_DWORD *)(HIDWORD(v2) - 24);
+    LODWORD(v2) = *(_DWORD *)(HIDWORD(v2) - 36);
+    v7 = *(_DWORD *)(HIDWORD(v2) - 32);
+    *((_QWORD *)a2 + 2) = *(_QWORD *)(HIDWORD(v2) - 20);
+    a2[3] = v6;
+    a2[2] = v5;
+    *a2 = v2;
+    a2[1] = v7;
+    v8 = *(_DWORD *)(HIDWORD(v2) - 12);
+    *(_QWORD *)(a2 + 7) = *(_QWORD *)(HIDWORD(v2) - 8);
+    a2[6] = v8;
+  }
+  return (*(int (__fastcall **)(int))(*(_DWORD *)a1 + 164))(a1);
+}
+
+
+7580. __ZN4Sexy6PAPoolINS_11PAObjectPosEE5AllocEv  (Address: 0x307204)
+伪c代码:
+int __fastcall Sexy::PAPool<Sexy::PAObjectPos>::Alloc(_DWORD *a1)
+{
+  int v1; // r6
+  Sexy::SexyMatrix3 *v2; // r4
+  Sexy::SexyMatrix3 *i; // r5
+  char *v4; // r1
+  int v5; // r0
+  int v6; // r4
+  Sexy::SexyMatrix3 *v7; // r5
+  Sexy::SexyMatrix3 **v9; // [sp+4h] [bp-9Ch]
+
+  v9 = (Sexy::SexyMatrix3 **)(a1 + 3);
+  if ( !a1[3] || (int)a1[4] >= 128 )
+  {
+    v1 = -129;
+    a1[4] = 0;
+    v2 = (Sexy::SexyMatrix3 *)operator new[](0x1A00u);
+    for ( i = v2; ++v1; i = (Sexy::SexyMatrix3 *)((char *)i + 52) )
+    {
+      Sexy::SexyMatrix3::SexyMatrix3(i);
+      Sexy::SexyMatrix3::LoadIdentity(i);
+    }
+    *v9 = v2;
+    v4 = (char *)a1[1];
+    if ( v4 == (char *)a1[2] )
+    {
+      std::vector<Sexy::PAObjectPos *>::_M_insert_aux((int)a1, v4, v9);
+    }
+    else
+    {
+      v5 = 0;
+      if ( v4 )
+      {
+        *(_DWORD *)v4 = v2;
+        v5 = a1[1];
+      }
+      a1[1] = v5 + 4;
+    }
+  }
+  v6 = a1[4];
+  v7 = *v9;
+  a1[4] = v6 + 1;
+  return (int)v7 + 52 * v6;
+}
+
+
+7718. __ZN4Sexy11SexyMatrix3C1Ev  (Address: 0x30e954)
+伪c代码:
+void __fastcall Sexy::SexyMatrix3::SexyMatrix3(Sexy::SexyMatrix3 *this)
+{
+  ;
+}
+
+
+7719. __ZN4Sexy11SexyMatrix312LoadIdentityEv  (Address: 0x30e958)
+伪c代码:
+_DWORD *__fastcall Sexy::SexyMatrix3::LoadIdentity(_DWORD *this)
+{
+  this[8] = 1065353216;
+  this[1] = 0;
+  this[2] = 0;
+  this[3] = 0;
+  this[4] = 1065353216;
+  this[5] = 0;
+  this[6] = 0;
+  this[7] = 0;
+  *this = 1065353216;
+  return this;
+}
+
+
+10094. __ZN4Sexy16BaseRenderDeviceINS_18iPhoneOSGL20VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoENS_24iPhoneOSRenderDeviceES20EE13PushTransformERKNS_11SexyMatrix3Eb  (Address: 0x3f508c)
+伪c代码:
+int __fastcall Sexy::BaseRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES20>::PushTransform(
+        _DWORD *a1,
+        int a2,
+        int a3)
+{
+  int v3; // s25
+  int v4; // s26
+  int v5; // s29
+  int v6; // s30
+  float *v7; // r4
+  float *v8; // r3
+  _DWORD *v9; // r5
+  int result; // r0
+  int v14; // r5
+  float v15; // r5
+  int v16; // r1
+  int v17; // r2
+  int v18; // r3
+  int v19; // r12
+  int v20; // r5
+  _DWORD *v21; // r0
+  float *v22; // r1
+  float *v23; // r2
+  float v29; // s8
+  float v30; // s11
+  float v31; // s16
+  float v32; // s4
+  float v33; // s5
+  float v34; // s6
+  float v35; // s0
+  float v36; // s1
+  float v37; // s2
+  int v39; // r5
+  float v40; // r5
+  int v41; // r2
+  float v42; // r3
+  int v43; // r12
+  int v44; // lr
+  float v45; // r5
+  float v46; // [sp+0h] [bp-78h] BYREF
+  int v47; // [sp+4h] [bp-74h]
+  int v48; // [sp+8h] [bp-70h]
+  float v49; // [sp+Ch] [bp-6Ch]
+  int v50; // [sp+10h] [bp-68h]
+  int v51; // [sp+14h] [bp-64h]
+  float v52; // [sp+18h] [bp-60h]
+  int v53; // [sp+1Ch] [bp-5Ch]
+  int v54; // [sp+20h] [bp-58h]
+
+  v7 = (float *)a1[18];
+  v9 = a1 + 17;
+  v8 = (float *)a1[17];
+  _ZF = v8 == v7;
+  if ( v8 != v7 )
+    _ZF = a3 == 0;
+  if ( !_ZF )
+  {
+    Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)&v46);
+    __asm { VMRS            R0, FPSCR }
+    _R0 = _R0 & 0xFFC8FFFF | 0x30000;
+    __asm { VMSR            FPSCR, R0 }
+    v29 = *(float *)a2;
+    v30 = *(float *)(a2 + 12);
+    v31 = *(float *)(a2 + 24);
+    v32 = *(v7 - 6);
+    v33 = *(v7 - 5);
+    v34 = *(v7 - 4);
+    v46 = (float)((float)(*(float *)a2 * *(v7 - 9)) + (float)(v30 * *(v7 - 8))) + (float)(v31 * *(v7 - 7));
+    v47 = v3;
+    v48 = v4;
+    v35 = *(v7 - 3);
+    v36 = *(v7 - 2);
+    v37 = *(v7 - 1);
+    v49 = (float)((float)(v29 * v32) + (float)(v30 * v33)) + (float)(v31 * v34);
+    v50 = v5;
+    v51 = v6;
+    v52 = (float)((float)(v29 * v35) + (float)(v30 * v36)) + (float)(v31 * v37);
+    v53 = v3;
+    v54 = v4;
+    __asm { VMRS            R0, FPSCR }
+    _R0 &= 0xFFC8FFFF;
+    __asm { VMSR            FPSCR, R0 }
+    v22 = (float *)a1[18];
+    result = a1[19];
+    if ( v22 != (float *)result )
+    {
+      v39 = 0;
+      if ( v22 )
+      {
+        v40 = v46;
+        v41 = v48;
+        v42 = v49;
+        v43 = v50;
+        v44 = v51;
+        *((_DWORD *)v22 + 1) = v47;
+        *((_DWORD *)v22 + 2) = v41;
+        v22[3] = v42;
+        *((_DWORD *)v22 + 4) = v43;
+        *((_DWORD *)v22 + 5) = v44;
+        *v22 = v40;
+        v45 = v52;
+        result = v53;
+        *((_DWORD *)v22 + 8) = v54;
+        *((_DWORD *)v22 + 7) = result;
+        v22[6] = v45;
+        v39 = a1[18];
+      }
+      a1[18] = v39 + 36;
+      return result;
+    }
+    v23 = &v46;
+    v21 = v9;
+    return std::vector<Sexy::SexyMatrix3>::_M_insert_aux(v21, v22, v23);
+  }
+  result = a1[19];
+  if ( v7 == (float *)result )
+  {
+    v21 = v9;
+    v22 = v7;
+    v23 = (float *)a2;
+    return std::vector<Sexy::SexyMatrix3>::_M_insert_aux(v21, v22, v23);
+  }
+  v14 = 0;
+  if ( v7 )
+  {
+    v15 = *(float *)a2;
+    v16 = *(_DWORD *)(a2 + 8);
+    v17 = *(_DWORD *)(a2 + 12);
+    v18 = *(_DWORD *)(a2 + 16);
+    v19 = *(_DWORD *)(a2 + 20);
+    v7[1] = *(float *)(a2 + 4);
+    *((_DWORD *)v7 + 2) = v16;
+    *((_DWORD *)v7 + 3) = v17;
+    *((_DWORD *)v7 + 4) = v18;
+    *((_DWORD *)v7 + 5) = v19;
+    *v7 = v15;
+    v20 = *(_DWORD *)(a2 + 24);
+    result = *(_DWORD *)(a2 + 28);
+    v7[8] = *(float *)(a2 + 32);
+    *((_DWORD *)v7 + 7) = result;
+    *((_DWORD *)v7 + 6) = v20;
+    v14 = a1[18];
+  }
+  a1[18] = v14 + 36;
+  return result;
+}
+
+
+10095. __ZN4Sexy16BaseRenderDeviceINS_18iPhoneOSGL20VertexENS_11GLTexHolderENS_21GLExtraRenderDataInfoENS_24iPhoneOSRenderDeviceES20EE12PopTransformERNS_11SexyMatrix3E  (Address: 0x3f520c)
+伪c代码:
+int __fastcall Sexy::BaseRenderDevice<Sexy::iPhoneOSGL20Vertex,Sexy::GLTexHolder,Sexy::GLExtraRenderDataInfo,Sexy::iPhoneOSRenderDeviceES20>::PopTransform(
+        int a1,
+        _DWORD *a2)
+{
+  __int64 v2; // r2
+  int v5; // r1
+  int v6; // lr
+  int v7; // r12
+  int v8; // r1
+  int v9; // r1
+  int v10; // r2
+  int v11; // r3
+  int v12; // r12
+  int v13; // lr
+  int v14; // r1
+  int v15; // r2
+  _DWORD v17[12]; // [sp+0h] [bp-30h] BYREF
+
+  v2 = *(_QWORD *)(a1 + 68);
+  if ( (_DWORD)v2 == HIDWORD(v2) )
+  {
+    Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)v17);
+    Sexy::SexyMatrix3::LoadIdentity(v17);
+    v9 = v17[1];
+    v10 = v17[2];
+    v11 = v17[3];
+    v12 = v17[4];
+    v13 = v17[5];
+    *a2 = v17[0];
+    a2[1] = v9;
+    a2[2] = v10;
+    a2[3] = v11;
+    a2[4] = v12;
+    a2[5] = v13;
+    v14 = v17[7];
+    v15 = v17[8];
+    a2[6] = v17[6];
+    a2[7] = v14;
+    a2[8] = v15;
+  }
+  else
+  {
+    v5 = *(_DWORD *)(HIDWORD(v2) - 28);
+    v6 = *(_DWORD *)(HIDWORD(v2) - 24);
+    LODWORD(v2) = *(_DWORD *)(HIDWORD(v2) - 36);
+    v7 = *(_DWORD *)(HIDWORD(v2) - 32);
+    *((_QWORD *)a2 + 2) = *(_QWORD *)(HIDWORD(v2) - 20);
+    a2[3] = v6;
+    a2[2] = v5;
+    *a2 = v2;
+    a2[1] = v7;
+    v8 = *(_DWORD *)(HIDWORD(v2) - 12);
+    *(_QWORD *)(a2 + 7) = *(_QWORD *)(HIDWORD(v2) - 8);
+    a2[6] = v8;
+  }
+  return (*(int (__fastcall **)(int))(*(_DWORD *)a1 + 164))(a1);
+}
+

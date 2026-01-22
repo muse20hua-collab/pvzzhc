@@ -1,0 +1,9 @@
+2238. __GLOBAL__I_InAppNotification.cpp  (Address: 0xef348)
+伪c代码:
+int __fastcall `global constructor keyed to'_InAppNotification.cpp(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+
+------------------------------
+

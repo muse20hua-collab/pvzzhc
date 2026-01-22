@@ -1,0 +1,828 @@
+
+1075. __ZN4Sexy18AchievementsWidgetC2EP7LawnApp  (Address: 0x546fc)
+伪c代码:
+void __fastcall Sexy::AchievementsWidget::AchievementsWidget(Sexy::AchievementsWidget *this, LawnApp *a2)
+{
+  int v3; // r1
+  int v4; // r2
+  int v5; // r3
+  _DWORD v8[6]; // [sp+10h] [bp-A8h] BYREF
+
+  v8[5] = this;
+  Sexy::Widget::Widget(this);
+  *(_DWORD *)this = off_53DF88;
+  Sexy::Color::Color((Sexy::AchievementsWidget *)((char *)this + 180));
+  *((_DWORD *)this + 38) = a2;
+  *((_DWORD *)this + 12) = *((_DWORD *)a2 + 27);
+  *((_DWORD *)this + 13) = (char *)Sexy::HOLE_START_OFFSET_Y
+                         + (_DWORD)Sexy::CHINA_IMG_HEIGHT
+                         + 128 * Sexy::HOLE_IMG_HEIGHT
+                         + (unsigned int)Sexy::HOLE_CHINA_OFFSET_Y
+                         - 42;
+  *((_DWORD *)this + 39) = 0;
+  *((_DWORD *)this + 40) = 0;
+  *((_DWORD *)this + 41) = 0;
+  *((_DWORD *)this + 42) = 0;
+  *((_DWORD *)this + 43) = 0;
+  *((_DWORD *)this + 44) = -1;
+  Sexy::Color::Color((Sexy::Color *)v8, 65280);
+  v3 = v8[1];
+  v4 = v8[2];
+  v5 = v8[3];
+  *((_DWORD *)this + 45) = v8[0];
+  *((_DWORD *)this + 46) = v3;
+  *((_DWORD *)this + 47) = v4;
+  *((_DWORD *)this + 48) = v5;
+}
+
+
+1076. __ZN4Sexy18AchievementsWidget17CheckIfFoundChinaEv  (Address: 0x548c4)
+伪c代码:
+void __fastcall Sexy::AchievementsWidget::CheckIfFoundChina(Sexy::AchievementsWidget *this)
+{
+  ;
+}
+
+
+1102. __ZN4Sexy18AchievementsWidget4DrawEPNS_8GraphicsE  (Address: 0x54c58)
+伪c代码:
+void __fastcall Sexy::AchievementsWidget::Draw(Sexy::AchievementsWidget *this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d9
+  float32x2_t v5; // d10
+  int v6; // r4
+  float32x2_t v7; // d0
+  int v8; // r8
+  int v9; // r11
+  int v10; // r11
+  int v11; // r11
+  int v12; // r11
+  __int64 v13; // r4
+  int v14; // r3
+  int v15; // r2
+  int *v16; // r0
+  int v17; // r4
+  float32x2_t v18; // d0
+  int *v19; // r0
+  int v20; // r1
+  int v21; // r2
+  int v22; // r1
+  int v23; // r6
+  char v24; // r0
+  const Sexy::Color *v25; // r1
+  Sexy::Graphics *v26; // r0
+  __int64 AchievementIcon; // r0
+  Sexy::Image *ImageById; // r0
+  const Sexy::Color *v29; // r1
+  Sexy::Graphics *v30; // r0
+  __int64 v31; // r0
+  Sexy::Image *v32; // r0
+  int v33; // r10
+  int v34; // r5
+  int v35; // r4
+  int v36; // r0
+  int AchievementName; // r5
+  int v38; // r5
+  int v39; // r10
+  int v40; // r5
+  int v41; // r0
+  int v42; // r0
+  int v43; // r1
+  _BYTE *v44; // r0
+  float v45; // r0
+  int AchievementDescription; // r10
+  int v47; // r10
+  int v48; // r8
+  int v49; // r6
+  int v50; // r0
+  MessageWidget *v51; // r4
+  char *v52; // [sp+1Ch] [bp-234h]
+  _DWORD v55[4]; // [sp+28h] [bp-228h] BYREF
+  _BYTE v56[8]; // [sp+38h] [bp-218h] BYREF
+  _BYTE v57[8]; // [sp+40h] [bp-210h] BYREF
+  _DWORD v58[4]; // [sp+48h] [bp-208h] BYREF
+  _DWORD v59[4]; // [sp+58h] [bp-1F8h] BYREF
+  _DWORD v60[4]; // [sp+68h] [bp-1E8h] BYREF
+  _DWORD v61[4]; // [sp+78h] [bp-1D8h] BYREF
+  _DWORD v62[4]; // [sp+88h] [bp-1C8h] BYREF
+  _DWORD v63[4]; // [sp+98h] [bp-1B8h] BYREF
+  _DWORD v64[4]; // [sp+A8h] [bp-1A8h] BYREF
+  _DWORD v65[4]; // [sp+B8h] [bp-198h] BYREF
+  _DWORD v66[4]; // [sp+C8h] [bp-188h] BYREF
+  _DWORD v67[4]; // [sp+D8h] [bp-178h] BYREF
+  _DWORD v68[4]; // [sp+E8h] [bp-168h] BYREF
+  _DWORD v69[4]; // [sp+F8h] [bp-158h] BYREF
+  _DWORD v70[4]; // [sp+108h] [bp-148h] BYREF
+  _BYTE v71[16]; // [sp+118h] [bp-138h] BYREF
+  _BYTE v72[16]; // [sp+128h] [bp-128h] BYREF
+  _BYTE v73[16]; // [sp+138h] [bp-118h] BYREF
+  _BYTE v74[8]; // [sp+148h] [bp-108h] BYREF
+  _BYTE v75[8]; // [sp+150h] [bp-100h] BYREF
+  _BYTE v76[8]; // [sp+158h] [bp-F8h] BYREF
+  _BYTE v77[8]; // [sp+160h] [bp-F0h] BYREF
+  _BYTE v78[16]; // [sp+168h] [bp-E8h] BYREF
+  _BYTE v79[8]; // [sp+178h] [bp-D8h] BYREF
+  _BYTE v80[8]; // [sp+180h] [bp-D0h] BYREF
+  _BYTE v81[8]; // [sp+188h] [bp-C8h] BYREF
+  _BYTE v82[8]; // [sp+190h] [bp-C0h] BYREF
+  _BYTE v83[8]; // [sp+198h] [bp-B8h] BYREF
+  _BYTE v84[8]; // [sp+1A0h] [bp-B0h] BYREF
+  _BYTE v85[8]; // [sp+1A8h] [bp-A8h] BYREF
+  _BYTE v86[8]; // [sp+1B0h] [bp-A0h] BYREF
+  _BYTE v87[8]; // [sp+1B8h] [bp-98h] BYREF
+
+  if ( !Sexy::IMAGE_SELECTORSCREEN_ACHIEVEMENTS_HOLE_CHINA )
+    return;
+  v6 = 128;
+  v52 = (char *)Sexy::HOLE_START_OFFSET_Y - 43;
+  do
+  {
+    v59[0] = 0;
+    v59[1] = 0;
+    v59[2] = 1024;
+    v59[3] = 144;
+    Sexy::Graphics::DrawImage((int)a2, (Sexy::Image *)Sexy::IMAGE_ACHIEVEMENTS_HOLE_FILL, 0, (int)v52, (int)v59);
+    --v6;
+    v52 += Sexy::HOLE_IMG_HEIGHT;
+  }
+  while ( v6 );
+  v2.i32[0] = 1131741184;
+  v3.i32[0] = *((_DWORD *)a2 + 3);
+  v7 = vadd_f32(v3, v2);
+  *((_DWORD *)a2 + 3) = v7.i32[0];
+  v60[0] = 0;
+  v60[1] = 0;
+  v60[2] = 173;
+  v60[3] = 156;
+  v8 = 15 * Sexy::HOLE_IMG_HEIGHT;
+  Sexy::Graphics::DrawImage(
+    (int)a2,
+    (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ZOM_WORM,
+    50,
+    15 * Sexy::HOLE_IMG_HEIGHT + 112,
+    (int)v60);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_1, 400, v8 + 115);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_1, 600, v8 + 100);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_1, 280, v8 + 35);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_1, 800, v8 + 240);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_2, 250, v8 + 190);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_2, 650, v8 + 210);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_2, 500, v8 + 125);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_2, 800, v8 + 30);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 280, v8 + 225);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 330, v8 + 45);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 210, v8 + 80);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 720, v8 + 185);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 750, v8 + 135);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_4, 290, v8 + 215);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_4, 740, v8 + 175);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_4, 220, v8 + 70);
+  v61[0] = 0;
+  v61[1] = 0;
+  v61[2] = 73;
+  v61[3] = 128;
+  v9 = 3 * Sexy::HOLE_IMG_HEIGHT;
+  Sexy::Graphics::DrawImage(
+    (int)a2,
+    (Sexy::Image *)Sexy::IMAGE_EASTEREGG_GREEN_JEWEL,
+    10,
+    24 * Sexy::HOLE_IMG_HEIGHT + 15,
+    (int)v61);
+  v62[0] = 0;
+  v62[1] = 0;
+  v62[2] = 70;
+  v62[3] = 139;
+  Sexy::Graphics::DrawImage((int)a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_PURPLE_JEWEL, 35, 8 * v9 + 140, (int)v62);
+  v63[0] = 0;
+  v63[1] = 0;
+  v63[2] = 90;
+  v63[3] = 113;
+  Sexy::Graphics::DrawImage((int)a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_RED_JEWEL, 935, 8 * v9, (int)v63);
+  v64[0] = 0;
+  v64[1] = 0;
+  v64[2] = 95;
+  v64[3] = 163;
+  Sexy::Graphics::DrawImage((int)a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_YELLOW_JEWEL, 920, 8 * v9 + 110, (int)v64);
+  v65[0] = 0;
+  v65[1] = 0;
+  v65[2] = 320;
+  v65[3] = 278;
+  Sexy::Graphics::DrawImage((int)a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_JEWEL, 350, 8 * v9 + 10, (int)v65);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_2, 180, 8 * v9 + 165);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_2, 650, 8 * v9 + 50);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 280, 8 * v9 + 245);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 700, 8 * v9 + 200);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 800, 8 * v9 + 170);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_4, 290, 8 * v9 + 235);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_4, 800, 8 * v9 + 230);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_1, 300, 8 * v9 + 45);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_1, 650, 8 * v9 + 189);
+  v66[0] = 0;
+  v66[1] = 0;
+  v66[2] = 334;
+  v66[3] = 262;
+  v10 = 50 * Sexy::HOLE_IMG_HEIGHT;
+  Sexy::Graphics::DrawImage(
+    (int)a2,
+    (Sexy::Image *)Sexy::IMAGE_EASTEREGG_CHUZZLE,
+    350,
+    50 * Sexy::HOLE_IMG_HEIGHT + 30,
+    (int)v66);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_1, 720, v10 + 100);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_2, 250, v10 + 190);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_2, 800, v10 + 50);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 280, v10 + 235);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 760, v10 + 110);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 785, v10 + 255);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_4, 290, v10 + 225);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_4, 800, v10 + 250);
+  v67[0] = 0;
+  v67[1] = 0;
+  v67[2] = 81;
+  v67[3] = 135;
+  v11 = 75 * Sexy::HOLE_IMG_HEIGHT;
+  Sexy::Graphics::DrawImage(
+    (int)a2,
+    (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ORANGE_PEG,
+    200,
+    75 * Sexy::HOLE_IMG_HEIGHT + 120,
+    (int)v67);
+  v68[0] = 0;
+  v68[1] = 0;
+  v68[2] = 106;
+  v68[3] = 115;
+  Sexy::Graphics::DrawImage((int)a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_BLUE_PEG, 655, v11 + 76, (int)v68);
+  v69[0] = 0;
+  v69[1] = 0;
+  v69[2] = 324;
+  v69[3] = 251;
+  Sexy::Graphics::DrawImage((int)a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_BJORN, 350, v11 + 20, (int)v69);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_1, 250, v11 + 50);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_2, 727, v11 + 68);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 790, v11 + 195);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_4, 800, v11 + 190);
+  v12 = 100 * Sexy::HOLE_IMG_HEIGHT;
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_BLUE_BALL, 270, (100 * Sexy::HOLE_IMG_HEIGHT) | 2);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_GREEN_BALL, 735, v12 - 109);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_TIKI, 450, v12 - 105);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_REDBALL, 160, v12 - 115);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_1, 300, v12 - 110);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_1, 750, v12 + 35);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_2, 180, v12 + 25);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_2, 380, v12 - 20);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 210, v12 + 70);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 800, v12 + 45);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_3, 770, v12 + 85);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_4, 220, v12 + 60);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_ROCK_4, 780, v12 + 80);
+  v13 = (unsigned int)Sexy::HOLE_START_OFFSET_Y;
+  do
+  {
+    if ( (v13 & 0x100000000LL) != 0 )
+    {
+      Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_LEFTSIDE_ROCK_1, 65, v13 + 10);
+      v14 = v13 - 15;
+      v15 = 950;
+      v16 = &Sexy::IMAGE_EASTEREGG_RIGHTSIDE_ROCK_1;
+    }
+    else
+    {
+      Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_LEFTSIDE_ROCK_2, 40, v13 + 10);
+      v14 = v13 - 82;
+      v15 = 917;
+      v16 = &Sexy::IMAGE_EASTEREGG_RIGHTSIDE_ROCK_2;
+    }
+    Sexy::Graphics::DrawImage(a2, (Sexy::Image *)*v16, v15, v14);
+    ++HIDWORD(v13);
+    LODWORD(v13) = Sexy::HOLE_IMG_HEIGHT + v13;
+  }
+  while ( HIDWORD(v13) != 125 );
+  v17 = 0;
+  v70[0] = 0;
+  v70[1] = 0;
+  v70[2] = 90;
+  v70[3] = 147;
+  Sexy::Graphics::DrawImage((int)a2, (Sexy::Image *)Sexy::IMAGE_EASTEREGG_LEX, 910, v8 + 120, (int)v70);
+  v7.i32[0] = -1015742464;
+  v3.i32[0] = *((_DWORD *)a2 + 3);
+  v18 = vadd_f32(v3, v7);
+  *((_DWORD *)a2 + 3) = v18.i32[0];
+  Sexy::Graphics::DrawImage(
+    a2,
+    (Sexy::Image *)Sexy::IMAGE_SELECTORSCREEN_ACHIEVEMENTS_HOLE_CHINA,
+    0,
+    (int)&v52[(_DWORD)Sexy::HOLE_CHINA_OFFSET_Y]);
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_SELECTORSCREEN_ACHIEVEMENTS, 0, 0);
+  if ( *((_BYTE *)this + 80) )
+  {
+    v20 = *((_DWORD *)this + 3);
+    v21 = *(_DWORD *)(v20 + 212);
+    if ( v21 < Sexy::AchievementWidget_BackButton_Rect
+      || v21 >= dword_591768 + Sexy::AchievementWidget_BackButton_Rect
+      || (v22 = *(_DWORD *)(v20 + 216), v22 < dword_591764)
+      || v22 >= dword_59176C + dword_591764 )
+    {
+      v19 = &Sexy::IMAGE_REANIM_SELECTORSCREEN_ACHIEVEMENTS_BACK_BUTTON;
+    }
+    else
+    {
+      v19 = &Sexy::IMAGE_REANIM_SELECTORSCREEN_ACHIEVEMENTS_BACK_HIGHLIGHT;
+    }
+  }
+  else
+  {
+    v19 = &Sexy::IMAGE_REANIM_SELECTORSCREEN_ACHIEVEMENTS_BACK_BUTTON;
+  }
+  Sexy::Graphics::DrawImage(
+    a2,
+    (Sexy::Image *)*v19,
+    Sexy::AchievementWidget_BackButton_X,
+    Sexy::AchievementWidget_BackButton_Y);
+  Sexy::Graphics::SetColorizeImages(a2, 1);
+  v23 = 331;
+  while ( 1 )
+  {
+    v33 = v17;
+    if ( v17 >= 46 )
+      break;
+    v24 = *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 38) + 1936) + v17 + 14964);
+    if ( v17 == 14 )
+    {
+      v17 = 15;
+      if ( v24 )
+        goto LABEL_22;
+    }
+    else
+    {
+      if ( *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 38) + 1936) + v17 + 14964) )
+      {
+LABEL_22:
+        v25 = (const Sexy::Color *)&Sexy::Color::White;
+        v26 = a2;
+        goto LABEL_24;
+      }
+      Sexy::Color::Color((Sexy::Color *)v71, 0xFFFFFF, 32);
+      v26 = a2;
+      v25 = (const Sexy::Color *)v71;
+LABEL_24:
+      Sexy::Graphics::SetColor(v26, v25);
+      AchievementIcon = LawnApp::GetAchievementIcon(*((_DWORD *)this + 38), v33);
+      ImageById = (Sexy::Image *)Sexy::GetImageById((Sexy *)AchievementIcon, SHIDWORD(AchievementIcon));
+      Sexy::Graphics::DrawImage(a2, ImageById, 140, v23);
+      if ( v33 + 1 <= 45 )
+      {
+        if ( *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 38) + 1936) + v33 + 1 + 14964) )
+        {
+          v29 = (const Sexy::Color *)&Sexy::Color::White;
+          v30 = a2;
+        }
+        else
+        {
+          Sexy::Color::Color((Sexy::Color *)v72, 0xFFFFFF, 32);
+          v30 = a2;
+          v29 = (const Sexy::Color *)v72;
+        }
+        Sexy::Graphics::SetColor(v30, v29);
+        v31 = LawnApp::GetAchievementIcon(*((_DWORD *)this + 38), v33 + 1);
+        v32 = (Sexy::Image *)Sexy::GetImageById((Sexy *)v31, SHIDWORD(v31));
+        Sexy::Graphics::DrawImage(a2, v32, 525, v23);
+      }
+      v23 += 72;
+      v17 = v33 + 2;
+    }
+  }
+  v34 = 0;
+  Sexy::Graphics::SetColorizeImages(a2, 0);
+  Sexy::Graphics::SetFont(a2, (Sexy::Font *)Sexy::FONT_DWARVENTODCRAFT15);
+  Sexy::Color::Color((Sexy::Color *)v73, 21, 175, 0);
+  Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v73);
+  v35 = 352;
+  while ( 1 )
+  {
+    v39 = v34;
+    if ( v34 >= 46 )
+      break;
+    v36 = *((_DWORD *)this + 38);
+    if ( v34 == 14 )
+    {
+      v34 = 15;
+      if ( !*(_BYTE *)(*(_DWORD *)(v36 + 1936) + 14978) )
+        continue;
+    }
+    AchievementName = LawnApp::GetAchievementName(v36, v39);
+    std::allocator<wchar_t>::allocator(v75);
+    std::wstring::basic_string(v74, AchievementName, v75);
+    Sexy::Graphics::DrawString(a2, v74, 270, v35);
+    std::wstring::~wstring(v74);
+    std::allocator<wchar_t>::~allocator(v75);
+    if ( v39 + 1 <= 45 )
+    {
+      v38 = LawnApp::GetAchievementName(*((_DWORD *)this + 38), v39 + 1);
+      std::allocator<wchar_t>::allocator(v77);
+      std::wstring::basic_string(v76, v38, v77);
+      Sexy::Graphics::DrawString(a2, v76, 650, v35);
+      std::wstring::~wstring(v76);
+      std::allocator<wchar_t>::~allocator(v77);
+    }
+    v35 += 72;
+    v34 = v39 + 2;
+  }
+  Sexy::Graphics::SetFont(a2, (Sexy::Font *)Sexy::FONT_DWARVENTODCRAFT12);
+  Sexy::Color::Color((Sexy::Color *)v78, 255, 255, 255);
+  Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v78);
+  v40 = 327;
+  v41 = 0;
+  while ( 1 )
+  {
+    v49 = v41;
+    if ( v41 >= 46 )
+      break;
+    v58[0] = Sexy::AchievementWidget_Description_Box;
+    v58[1] = v40 + dword_591774;
+    v58[2] = dword_591778;
+    v58[3] = dword_59177C;
+    v42 = *((_DWORD *)this + 38);
+    if ( v49 == 14 )
+    {
+      v43 = *(_DWORD *)(v42 + 1936);
+      v41 = 15;
+      if ( !*(_BYTE *)(v43 + 14978) )
+        continue;
+      v18.i32[0] = *(_DWORD *)(v43 + 15192);
+      v18 = vcvt_f32_s32((int32x2_t)v18);
+      if ( v18.f32[0] == -1.0 )
+      {
+        TodStringTranslate((int)v79, (const __int32 *)"[");
+        Sexy::Graphics::WriteWordWrapped(a2, v58, v79, Sexy::Achievements_Description_LineSpacing, -1, 0, -1, 0, 0, 1);
+        v44 = v79;
+      }
+      else
+      {
+        v4.f32[0] = v18.f32[0] / 1000.0;
+        v5.i32[0] = 1120403456;
+        v18.i32[0] = fmodf(v18.f32[0] / 1000.0, 1.0);
+        v45 = floorf(vmul_f32(v18, v5).f32[0]);
+        Sexy::StrFormat(v57, "%", COERCE_UNSIGNED_INT64((float)(v45 / 100.0)));
+        AchievementDescription = LawnApp::GetAchievementDescription(*((_DWORD *)this + 38), 14);
+        std::allocator<wchar_t>::allocator(v81);
+        std::wstring::basic_string(v80, AchievementDescription, v81);
+        v18 = (float32x2_t)vcvt_s32_f32(v4);
+        TodReplaceNumberString((int)v56, (int)v80, (const __int32 *)"{", v18.i32[0]);
+        std::wstring::~wstring(v80);
+        std::allocator<wchar_t>::~allocator(v81);
+        std::wstring::substr(v83, v57, 2, -1);
+        TodReplaceString((int)v82, (int)v56, (const __int32 *)"{");
+        std::wstring::operator=(v56, v82);
+        std::wstring::~wstring(v82);
+        std::wstring::~wstring(v83);
+        Sexy::Graphics::WriteWordWrapped(a2, v58, v56, Sexy::Achievements_Description_LineSpacing, -1, 0, -1, 0, 0, 1);
+        std::wstring::~wstring(v56);
+        v44 = v57;
+      }
+      std::wstring::~wstring(v44);
+    }
+    else
+    {
+      v47 = LawnApp::GetAchievementDescription(v42, v49);
+      std::allocator<wchar_t>::allocator(v85);
+      std::wstring::basic_string(v84, v47, v85);
+      Sexy::Graphics::WriteWordWrapped(a2, v58, v84, 12, -1, 0, -1, 0, 0, 1);
+      std::wstring::~wstring(v84);
+      std::allocator<wchar_t>::~allocator(v85);
+    }
+    if ( v49 + 1 <= 45 )
+    {
+      v55[0] = 610;
+      v55[1] = v40 + dword_591774;
+      v55[2] = dword_591778;
+      v55[3] = dword_59177C;
+      v48 = LawnApp::GetAchievementDescription(*((_DWORD *)this + 38), v49 + 1);
+      std::allocator<wchar_t>::allocator(v87);
+      std::wstring::basic_string(v86, v48, v87);
+      Sexy::Graphics::WriteWordWrapped(a2, v55, v86, 12, -1, 0, -1, 0, 0, 1);
+      std::wstring::~wstring(v86);
+      std::allocator<wchar_t>::~allocator(v87);
+    }
+    v40 += 72;
+    v41 = v49 + 2;
+  }
+  if ( *((_DWORD *)this + 39) )
+  {
+    Sexy::Graphics::Translate(a2, *((_DWORD *)this + 10), -*((_DWORD *)this + 11));
+    MessageWidget::Update(*((MessageWidget **)this + 39));
+    MessageWidget::Draw(*((MessageWidget **)this + 39), a2);
+    v50 = *((_DWORD *)this + 40) - 1;
+    *((_DWORD *)this + 40) = v50;
+    if ( v50 < 0 )
+    {
+      v51 = (MessageWidget *)*((_DWORD *)this + 39);
+      if ( v51 )
+      {
+        MessageWidget::~MessageWidget(v51);
+        operator delete(v51);
+      }
+      *((_DWORD *)this + 39) = 0;
+    }
+  }
+}
+
+
+1103. __ZN4Sexy18AchievementsWidget9MouseDownEiii  (Address: 0x563ec)
+伪c代码:
+unsigned int __fastcall Sexy::AchievementsWidget::MouseDown(Sexy::AchievementsWidget *this, int a2, int a3, int a4)
+{
+  Win32Emulation *TickCount; // r0
+  unsigned int result; // r0
+
+  if ( Sexy::AchievementWidget_BackButton_Rect > a2
+    || dword_591768 + Sexy::AchievementWidget_BackButton_Rect <= a2
+    || dword_591764 > a3
+    || dword_59176C + dword_591764 <= a3 )
+  {
+    TickCount = (Win32Emulation *)Sexy::Achievements_ScrollThreshold_Y;
+    if ( ((*((_DWORD *)this + 11) + (*((int *)this + 11) >> 31)) ^ (*((int *)this + 11) >> 31)) <= Sexy::Achievements_ScrollThreshold_Y )
+    {
+      *((_DWORD *)this + 42) = 1;
+      TickCount = (Win32Emulation *)Win32Emulation::GetTickCount((Win32Emulation *)1);
+      *((_DWORD *)this + 41) = TickCount;
+    }
+  }
+  else
+  {
+    TickCount = (Win32Emulation *)(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 38) + 216))(
+                                    *((_DWORD *)this + 38),
+                                    Sexy::SOUND_GRAVEBUTTON);
+  }
+  result = Win32Emulation::GetTickCount(TickCount);
+  *((_DWORD *)this + 44) = result;
+  return result;
+}
+
+
+1104. __ZN4Sexy18AchievementsWidget7MouseUpEiii  (Address: 0x564a0)
+伪c代码:
+int __fastcall Sexy::AchievementsWidget::MouseUp(Sexy::AchievementsWidget *this, int a2, int a3, int a4)
+{
+  int result; // r0
+  int v7; // r1
+
+  if ( Sexy::AchievementWidget_BackButton_Rect <= a2
+    && dword_591768 + Sexy::AchievementWidget_BackButton_Rect > a2
+    && dword_591764 <= a3
+    && dword_59176C + dword_591764 > a3 )
+  {
+    (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)(*((_DWORD *)this + 38) + 1836) + 360))(
+      *(_DWORD *)(*((_DWORD *)this + 38) + 1836),
+      120);
+  }
+  result = a3 - ((*((_DWORD *)this + 11) + (*((int *)this + 11) >> 31)) ^ (*((int *)this + 11) >> 31));
+  if ( result <= 69 )
+  {
+    Sexy::ScrollWidget::ScrollToMin(*((Sexy::ScrollWidget **)this + 4), 1);
+    v7 = 2;
+    result = *((_DWORD *)this + 42) - 3;
+    if ( (unsigned int)result < 2 )
+      v7 = 4;
+    *((_DWORD *)this + 42) = v7;
+  }
+  return result;
+}
+
+
+1106. __ZN4Sexy18AchievementsWidget25SetScrollAchievementTimerE10ScrollFade  (Address: 0x56568)
+伪c代码:
+Win32Emulation *__fastcall Sexy::AchievementsWidget::SetScrollAchievementTimer(Win32Emulation *result, int a2)
+{
+  Win32Emulation *v2; // r4
+
+  v2 = result;
+  *((_DWORD *)result + 42) = a2;
+  switch ( a2 )
+  {
+    case 0:
+      *((_DWORD *)result + 41) = 0;
+      goto LABEL_7;
+    case 3:
+LABEL_7:
+      result = 0;
+      *(_QWORD *)((char *)v2 + 172) = 0xFFFFFFFF00000000LL;
+      return result;
+    case 1:
+      result = (Win32Emulation *)Win32Emulation::GetTickCount(result);
+      *((_DWORD *)v2 + 41) = result;
+      break;
+  }
+  return result;
+}
+
+
+1107. __ZN4Sexy18AchievementsWidget23UpdateScrollAchievementEv  (Address: 0x565b8)
+伪c代码:
+void __fastcall Sexy::AchievementsWidget::UpdateScrollAchievement(Sexy::AchievementsWidget *this)
+{
+  bool v1; // zf
+  Win32Emulation *v2; // r0
+  int v3; // r0
+  int v4; // r0
+  int v5; // r1
+  int v6; // r0
+  int v7; // r1
+  unsigned int TickCount; // r0
+  int v9; // r2
+  int v10; // r4
+  int v11; // r2
+  bool v12; // cc
+  int AchievementName; // r5
+  int v14; // r1
+  int v15; // r0
+  int v16; // r0
+  const char *v17; // [sp+4h] [bp-D4h]
+  int v18; // [sp+8h] [bp-D0h]
+  _BYTE v20[8]; // [sp+10h] [bp-C8h] BYREF
+  _BYTE v21[8]; // [sp+18h] [bp-C0h] BYREF
+  _BYTE v22[8]; // [sp+20h] [bp-B8h] BYREF
+  _BYTE v23[8]; // [sp+28h] [bp-B0h] BYREF
+  _BYTE v24[8]; // [sp+30h] [bp-A8h] BYREF
+  _BYTE v25[8]; // [sp+38h] [bp-A0h] BYREF
+  _BYTE v26[4]; // [sp+40h] [bp-98h] BYREF
+  MessageWidget *v27; // [sp+44h] [bp-94h]
+
+  v18 = *((_DWORD *)this + 42);
+  if ( v18 )
+  {
+    v1 = v18 == 2;
+    if ( v18 != 2 )
+      v1 = v18 == 4;
+    if ( !v1 )
+    {
+      v2 = (Win32Emulation *)*((_DWORD *)this + 44);
+      if ( v2 != (Win32Emulation *)-1 )
+      {
+        if ( Win32Emulation::GetTickCount(v2) - *((_DWORD *)this + 44) > 0x2710 )
+        {
+          *((_DWORD *)this + 42) = 2;
+          *((_DWORD *)this + 44) = -1;
+          return;
+        }
+        v18 = *((_DWORD *)this + 42);
+      }
+    }
+    switch ( v18 )
+    {
+      case 1:
+        v3 = *((_DWORD *)this + 43);
+        if ( ((*((_DWORD *)this + 11) + (*((int *)this + 11) >> 31)) ^ (*((int *)this + 11) >> 31)) <= *((_DWORD *)this + 13) / 8 )
+          goto LABEL_17;
+        v4 = v3 + 2;
+        goto LABEL_11;
+      case 2:
+        v3 = *((_DWORD *)this + 43);
+LABEL_17:
+        v4 = v3 - 2;
+LABEL_11:
+        v5 = 0;
+        if ( v4 >= 1 )
+        {
+          if ( v4 >= 255 )
+            v4 = 255;
+          v5 = v4;
+        }
+        *((_DWORD *)this + 43) = v5;
+        break;
+      case 3:
+        v7 = *((_DWORD *)this + 43) + 1;
+        *((_DWORD *)this + 43) = v7;
+        if ( v7 >= 700 || !*((_DWORD *)this + 39) )
+        {
+          v18 = 4;
+          *((_DWORD *)this + 42) = 4;
+        }
+        break;
+      case 4:
+        v6 = *((_DWORD *)this + 43) - 2;
+        if ( v6 > 0 )
+        {
+          if ( v6 >= 255 )
+            v6 = 255;
+          *((_DWORD *)this + 43) = v6;
+        }
+        else
+        {
+          *((_DWORD *)this + 43) = 0;
+          v18 = 0;
+          *((_DWORD *)this + 41) = 0;
+          *((_DWORD *)this + 42) = 0;
+          *((_DWORD *)this + 43) = 0;
+          *((_DWORD *)this + 44) = -1;
+        }
+        break;
+      default:
+        break;
+    }
+    if ( ((*((_DWORD *)this + 11) + (*((int *)this + 11) >> 31)) ^ (*((int *)this + 11) >> 31)) >= (int)((int)Sexy::HOLE_CHINA_OFFSET_Y + 128 * Sexy::HOLE_IMG_HEIGHT + (_DWORD)Sexy::HOLE_START_OFFSET_Y + (unsigned int)Sexy::CHINA_IMG_HEIGHT + 0xFFFFFCD5)
+      && (unsigned int)(v18 - 2) >= 3 )
+    {
+      TickCount = Win32Emulation::GetTickCount((Win32Emulation *)0xFFFFFFFF);
+      v9 = *(_DWORD *)(*((_DWORD *)this + 38) + 1936);
+      v10 = TickCount - *((_DWORD *)this + 41);
+      if ( *(_BYTE *)(v9 + 14978) )
+        v11 = *(_DWORD *)(v9 + 15192);
+      else
+        v11 = 70000;
+      v12 = v10 <= v11;
+      if ( v10 > v11 )
+        v12 = v11 <= 0;
+      if ( v12 )
+      {
+        v27 = (MessageWidget *)operator new(0x620u);
+        MessageWidget::MessageWidget(v27, *((LawnApp **)this + 38));
+        *((_DWORD *)this + 39) = v27;
+        std::wstring::basic_string(v21);
+        if ( *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 38) + 1936) + 14978) )
+        {
+          std::wstring::operator=(v21, "[");
+        }
+        else
+        {
+          std::allocator<wchar_t>::allocator(v24);
+          std::wstring::basic_string(v23, "[", v24);
+          AchievementName = LawnApp::GetAchievementName(*((_DWORD *)this + 38), 14);
+          std::allocator<wchar_t>::allocator(v26);
+          std::wstring::basic_string(v25, AchievementName, v26);
+          TodReplaceString((int)v22, (int)v23, (const __int32 *)"{");
+          std::wstring::operator=(v21, v22);
+          std::wstring::~wstring(v22);
+          std::wstring::~wstring(v25);
+          std::allocator<wchar_t>::~allocator(v26);
+          std::wstring::~wstring(v23);
+          std::allocator<wchar_t>::~allocator(v24);
+        }
+        *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 38) + 1936) + 15192) = v10;
+        MessageWidget::SetLabel(*((_DWORD *)this + 39), v21, 18, 0);
+        v14 = *((_DWORD *)this + 38);
+        v15 = *(_DWORD *)(v14 + 1936);
+        if ( !*(_BYTE *)(v15 + 14978) )
+        {
+          LawnApp::GetAchievementGameCenterID((LawnApp *)v20, v14);
+          v16 = std::string::c_str((std::string *)v20);
+          Sexy::LogEvent((Sexy *)((char *)&loc_11174 + 3), 15, v16, 0, 0, v17);
+          std::string::~string((std::string *)v20);
+          v15 = *(_DWORD *)(*((_DWORD *)this + 38) + 1936);
+        }
+        *(_BYTE *)(v15 + 14978) = 1;
+        *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 38) + 1936) + 14878) = 1;
+        (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 38) + 216))(
+          *((_DWORD *)this + 38),
+          Sexy::SOUND_ACHIEVEMENT);
+        *((_DWORD *)this + 40) = 210;
+        LawnApp::WriteCurrentUserConfig(*((LawnApp **)this + 38));
+        *((_DWORD *)this + 42) = 3;
+        *((_DWORD *)this + 43) = 0;
+        *((_DWORD *)this + 44) = -1;
+        std::wstring::~wstring(v21);
+      }
+      else
+      {
+        *((_DWORD *)this + 42) = 2;
+      }
+    }
+  }
+}
+
+
+1108. __ZN4Sexy18AchievementsWidgetC1EP7LawnApp  (Address: 0x56cbc)
+伪c代码:
+void __fastcall Sexy::AchievementsWidget::AchievementsWidget(Sexy::AchievementsWidget *this, LawnApp *a2)
+{
+  Sexy::AchievementsWidget::AchievementsWidget(this, a2);
+}
+
+
+1109. __ZN4Sexy18AchievementsWidgetD0Ev  (Address: 0x56ccc)
+伪c代码:
+void __fastcall Sexy::AchievementsWidget::~AchievementsWidget(Sexy::AchievementsWidget *this)
+{
+  *(_DWORD *)this = off_53DF88;
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+
+
+1110. __ZN4Sexy18AchievementsWidgetD1Ev  (Address: 0x56cfc)
+伪c代码:
+void __fastcall Sexy::AchievementsWidget::~AchievementsWidget(Sexy::AchievementsWidget *this)
+{
+  *(_DWORD *)this = off_53DF88;
+  Sexy::Widget::~Widget(this);
+}
+
+
+1111. __GLOBAL__I__ZN4Sexy18AchievementsWidgetC2EP7LawnApp  (Address: 0x56d20)
+伪c代码:
+int __fastcall `global constructor keyed to'Sexy::AchievementsWidget::AchievementsWidget(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

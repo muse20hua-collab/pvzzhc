@@ -1,0 +1,576 @@
+4689. +[FlurryPageViewDelegate createInvocationOnSelector:target:]  (Address: 0x234af8)
+伪c代码:
+id __cdecl +[FlurryPageViewDelegate createInvocationOnSelector:target:](id a1, SEL a2, SEL a3, id a4)
+{
+  id v6; // r0
+  NSInvocation *v7; // r6
+
+  v6 = objc_msgSend(a4, "methodSignatureForSelector:");
+  v7 = MEMORY[0x621810](&OBJC_CLASS___NSInvocation, "invocationWithMethodSignature:", v6);
+  MEMORY[0x621814](v7, "setTarget:", a4);
+  MEMORY[0x621818](v7, "setSelector:", a3);
+  return v7;
+}
+
+------------------------------
+
+4690. +[FlurryPageViewDelegate createDelegateOnTarget:]  (Address: 0x234b60)
+伪c代码:
+id __cdecl +[FlurryPageViewDelegate createDelegateOnTarget:](id a1, SEL a2, id a3)
+{
+  id v4; // r0
+  id v5; // r0
+  FlurryPageViewDelegate *v6; // r5
+  FlurryPageViewDelegate *v7; // r5
+  id v8; // r6
+  id v9; // r0
+
+  v4 = MEMORY[0x62181C](&OBJC_CLASS___UINavigationController, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v4)
+    || (v5 = MEMORY[0x621824](&OBJC_CLASS___UITabBarController, "class"),
+        v6 = 0,
+        (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v5)) )
+  {
+    v7 = MEMORY[0x621820](&OBJC_CLASS___FlurryPageViewDelegate, "alloc");
+    v8 = +[FlurrySession currentSession](&OBJC_CLASS___FlurrySession, "currentSession");
+    v9 = objc_msgSend(a3, "delegate");
+    v6 = -[FlurryPageViewDelegate initWithSession:delegate:](v7, "initWithSession:delegate:", v8, v9);
+    objc_msgSend(a3, "setDelegate:", v6);
+  }
+  return v6;
+}
+
+------------------------------
+
+4691. -[FlurryPageViewDelegate initWithSession:delegate:]  (Address: 0x234c44)
+伪c代码:
+FlurryPageViewDelegate *__cdecl -[FlurryPageViewDelegate initWithSession:delegate:](
+        FlurryPageViewDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  FlurryPageViewDelegate *v6; // r4
+  objc_super v8; // [sp+0h] [bp-18h] BYREF
+
+  v8.receiver = self;
+  v8.super_class = (Class)&OBJC_CLASS___FlurryPageViewDelegate;
+  v6 = MEMORY[0x621828](&v8, "init");
+  if ( v6 )
+  {
+    v6->_session = (FlurrySession *)objc_msgSend(a3, "retain");
+    v6->_delegate = (NSObject *)objc_msgSend(a4, "retain");
+  }
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurrypageview.isa, v6->_session, v6->_delegate);
+  return v6;
+}
+
+------------------------------
+
+4692. -[FlurryPageViewDelegate dealloc]  (Address: 0x234d08)
+伪c代码:
+void __cdecl -[FlurryPageViewDelegate dealloc](FlurryPageViewDelegate *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x62182C](self->_session, "release");
+  MEMORY[0x621830](self->_delegate, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___FlurryPageViewDelegate;
+  -[FlurryPageViewDelegate dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+4693. -[FlurryPageViewDelegate navigationController:didShowViewController:animated:]  (Address: 0x234d6c)
+伪c代码:
+void __cdecl -[FlurryPageViewDelegate navigationController:didShowViewController:animated:](
+        FlurryPageViewDelegate *self,
+        SEL a2,
+        id a3,
+        id a4,
+        char a5)
+{
+  __int64 v5; // d8
+  __int64 v6; // d9
+  __int64 v7; // d10
+  __int64 v8; // d11
+  __int64 v9; // d12
+  __int64 v10; // d13
+  __int64 v11; // d14
+  __int64 v12; // d15
+  NSObject *delegate; // r0
+  FlurrySession *v14; // r0
+  FlurrySession *v15; // r0
+  id v16; // r0
+  id v18; // [sp+8h] [bp-A0h]
+  char v20[4]; // [sp+10h] [bp-98h] BYREF
+  id v21; // [sp+14h] [bp-94h] BYREF
+  id v22; // [sp+18h] [bp-90h] BYREF
+  __int64 v23; // [sp+50h] [bp-58h]
+  __int64 v24; // [sp+58h] [bp-50h]
+  __int64 v25; // [sp+60h] [bp-48h]
+  __int64 v26; // [sp+68h] [bp-40h]
+  __int64 v27; // [sp+70h] [bp-38h]
+  __int64 v28; // [sp+78h] [bp-30h]
+  __int64 v29; // [sp+80h] [bp-28h]
+  __int64 v30; // [sp+88h] [bp-20h]
+
+  v23 = v5;
+  v24 = v6;
+  v25 = v7;
+  v26 = v8;
+  v27 = v9;
+  v28 = v10;
+  v29 = v11;
+  v30 = v12;
+  v22 = a3;
+  v20[0] = a5;
+  v21 = a4;
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurrypageview_0.isa, a3);
+  delegate = self->_delegate;
+  if ( delegate && (unsigned __int8)MEMORY[0x621834](delegate, "respondsToSelector:") )
+  {
+    v18 = +[FlurryPageViewDelegate createInvocationOnSelector:target:](
+            &OBJC_CLASS___FlurryPageViewDelegate,
+            "createInvocationOnSelector:target:",
+            "navigationController:didShowViewController:animated:",
+            self->_delegate);
+    objc_msgSend(v18, "setArgument:atIndex:", &v22, 2);
+    objc_msgSend(v18, "setArgument:atIndex:", &v21, 3);
+    objc_msgSend(v18, "setArgument:atIndex:", v20, 4);
+    objc_msgSend(v18, "invoke");
+  }
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurrypageview_1.isa, v22);
+  v14 = -[FlurryPageViewDelegate session](self, "session");
+  -[FlurrySession maybeIncrementPageView](v14, "maybeIncrementPageView");
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+  {
+    v15 = -[FlurryPageViewDelegate session](self, "session");
+    v16 = -[FlurrySession pageViewCount](v15, "pageViewCount");
+    NSLog(&cfstr_Flurrypageview_2.isa, v16);
+  }
+}
+
+------------------------------
+
+4694. -[FlurryPageViewDelegate navigationController:willShowViewController:animated:]  (Address: 0x234ffc)
+伪c代码:
+void __cdecl -[FlurryPageViewDelegate navigationController:willShowViewController:animated:](
+        FlurryPageViewDelegate *self,
+        SEL a2,
+        id a3,
+        id a4,
+        char a5)
+{
+  __int64 v5; // d8
+  __int64 v6; // d9
+  __int64 v7; // d10
+  __int64 v8; // d11
+  __int64 v9; // d12
+  __int64 v10; // d13
+  __int64 v11; // d14
+  __int64 v12; // d15
+  NSObject *delegate; // r0
+  id v17; // [sp+Ch] [bp-9Ch]
+  char v18[4]; // [sp+10h] [bp-98h] BYREF
+  id v19; // [sp+14h] [bp-94h] BYREF
+  id v20; // [sp+18h] [bp-90h] BYREF
+  __int64 v21; // [sp+50h] [bp-58h]
+  __int64 v22; // [sp+58h] [bp-50h]
+  __int64 v23; // [sp+60h] [bp-48h]
+  __int64 v24; // [sp+68h] [bp-40h]
+  __int64 v25; // [sp+70h] [bp-38h]
+  __int64 v26; // [sp+78h] [bp-30h]
+  __int64 v27; // [sp+80h] [bp-28h]
+  __int64 v28; // [sp+88h] [bp-20h]
+
+  v21 = v5;
+  v22 = v6;
+  v23 = v7;
+  v24 = v8;
+  v25 = v9;
+  v26 = v10;
+  v27 = v11;
+  v28 = v12;
+  v20 = a3;
+  v18[0] = a5;
+  v19 = a4;
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurrypageview_3.isa, a3, a4, a5);
+  delegate = self->_delegate;
+  if ( delegate )
+  {
+    if ( (unsigned __int8)MEMORY[0x621834](delegate, "respondsToSelector:") )
+    {
+      v17 = +[FlurryPageViewDelegate createInvocationOnSelector:target:](
+              &OBJC_CLASS___FlurryPageViewDelegate,
+              "createInvocationOnSelector:target:",
+              "navigationController:willShowViewController:animated:",
+              self->_delegate);
+      objc_msgSend(v17, "setArgument:atIndex:", &v20, 2);
+      objc_msgSend(v17, "setArgument:atIndex:", &v19, 3);
+      objc_msgSend(v17, "setArgument:atIndex:", v18, 4);
+      objc_msgSend(v17, "invoke");
+    }
+  }
+}
+
+------------------------------
+
+4695. -[FlurryPageViewDelegate tabBarController:shouldSelectViewController:]  (Address: 0x2351dc)
+伪c代码:
+char __cdecl -[FlurryPageViewDelegate tabBarController:shouldSelectViewController:](
+        FlurryPageViewDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  __int64 v4; // d8
+  __int64 v5; // d9
+  __int64 v6; // d10
+  __int64 v7; // d11
+  __int64 v8; // d12
+  __int64 v9; // d13
+  __int64 v10; // d14
+  __int64 v11; // d15
+  NSObject *delegate; // r0
+  id v17; // [sp+Ch] [bp-9Ch]
+  char v18[4]; // [sp+10h] [bp-98h] BYREF
+  id v19; // [sp+14h] [bp-94h] BYREF
+  id v20; // [sp+18h] [bp-90h] BYREF
+  __int64 v21; // [sp+50h] [bp-58h]
+  __int64 v22; // [sp+58h] [bp-50h]
+  __int64 v23; // [sp+60h] [bp-48h]
+  __int64 v24; // [sp+68h] [bp-40h]
+  __int64 v25; // [sp+70h] [bp-38h]
+  __int64 v26; // [sp+78h] [bp-30h]
+  __int64 v27; // [sp+80h] [bp-28h]
+  __int64 v28; // [sp+88h] [bp-20h]
+
+  v21 = v4;
+  v22 = v5;
+  v23 = v6;
+  v24 = v7;
+  v25 = v8;
+  v26 = v9;
+  v27 = v10;
+  v28 = v11;
+  v20 = a3;
+  v19 = a4;
+  v18[0] = 1;
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurrypageview_4.isa, a3, a4);
+  delegate = self->_delegate;
+  if ( delegate && (unsigned __int8)MEMORY[0x621834](delegate, "respondsToSelector:") )
+  {
+    v17 = +[FlurryPageViewDelegate createInvocationOnSelector:target:](
+            &OBJC_CLASS___FlurryPageViewDelegate,
+            "createInvocationOnSelector:target:",
+            "tabBarController:shouldSelectViewController:",
+            self->_delegate);
+    objc_msgSend(v17, "setArgument:atIndex:", &v20, 2);
+    objc_msgSend(v17, "setArgument:atIndex:", &v19, 3);
+    objc_msgSend(v17, "invoke");
+    objc_msgSend(v17, "getReturnValue:", v18);
+  }
+  return v18[0];
+}
+
+------------------------------
+
+4696. -[FlurryPageViewDelegate tabBarController:didSelectViewController:]  (Address: 0x2353c0)
+伪c代码:
+void __cdecl -[FlurryPageViewDelegate tabBarController:didSelectViewController:](
+        FlurryPageViewDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  __int64 v4; // d8
+  __int64 v5; // d9
+  __int64 v6; // d10
+  __int64 v7; // d11
+  __int64 v8; // d12
+  __int64 v9; // d13
+  __int64 v10; // d14
+  __int64 v11; // d15
+  NSObject *delegate; // r0
+  FlurrySession *v13; // r0
+  FlurrySession *v14; // r0
+  id v15; // r0
+  id v18; // [sp+Ch] [bp-9Ch]
+  id v20; // [sp+14h] [bp-94h] BYREF
+  id v21; // [sp+18h] [bp-90h] BYREF
+  __int64 v22; // [sp+50h] [bp-58h]
+  __int64 v23; // [sp+58h] [bp-50h]
+  __int64 v24; // [sp+60h] [bp-48h]
+  __int64 v25; // [sp+68h] [bp-40h]
+  __int64 v26; // [sp+70h] [bp-38h]
+  __int64 v27; // [sp+78h] [bp-30h]
+  __int64 v28; // [sp+80h] [bp-28h]
+  __int64 v29; // [sp+88h] [bp-20h]
+
+  v22 = v4;
+  v23 = v5;
+  v24 = v6;
+  v25 = v7;
+  v26 = v8;
+  v27 = v9;
+  v28 = v10;
+  v29 = v11;
+  v21 = a3;
+  v20 = a4;
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurrypageview_5.isa, a3, a4);
+  delegate = self->_delegate;
+  if ( delegate && (unsigned __int8)MEMORY[0x621834](delegate, "respondsToSelector:") )
+  {
+    v18 = +[FlurryPageViewDelegate createInvocationOnSelector:target:](
+            &OBJC_CLASS___FlurryPageViewDelegate,
+            "createInvocationOnSelector:target:",
+            "tabBarController:didSelectViewController:",
+            self->_delegate);
+    objc_msgSend(v18, "setArgument:atIndex:", &v21, 2);
+    objc_msgSend(v18, "setArgument:atIndex:", &v20, 3);
+    objc_msgSend(v18, "invoke");
+  }
+  v13 = -[FlurryPageViewDelegate session](self, "session");
+  -[FlurrySession maybeIncrementPageView](v13, "maybeIncrementPageView");
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+  {
+    v14 = -[FlurryPageViewDelegate session](self, "session");
+    v15 = -[FlurrySession pageViewCount](v14, "pageViewCount");
+    NSLog(&cfstr_Flurrypageview_2.isa, v15);
+  }
+}
+
+------------------------------
+
+4697. -[FlurryPageViewDelegate tabBarController:willBeginCustomizingViewControllers:]  (Address: 0x235604)
+伪c代码:
+void __cdecl -[FlurryPageViewDelegate tabBarController:willBeginCustomizingViewControllers:](
+        FlurryPageViewDelegate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  __int64 v4; // d8
+  __int64 v5; // d9
+  __int64 v6; // d10
+  __int64 v7; // d11
+  __int64 v8; // d12
+  __int64 v9; // d13
+  __int64 v10; // d14
+  __int64 v11; // d15
+  NSObject *delegate; // r0
+  id v16; // [sp+10h] [bp-98h]
+  id v17; // [sp+14h] [bp-94h] BYREF
+  id v18; // [sp+18h] [bp-90h] BYREF
+  __int64 v19; // [sp+50h] [bp-58h]
+  __int64 v20; // [sp+58h] [bp-50h]
+  __int64 v21; // [sp+60h] [bp-48h]
+  __int64 v22; // [sp+68h] [bp-40h]
+  __int64 v23; // [sp+70h] [bp-38h]
+  __int64 v24; // [sp+78h] [bp-30h]
+  __int64 v25; // [sp+80h] [bp-28h]
+  __int64 v26; // [sp+88h] [bp-20h]
+
+  v19 = v4;
+  v20 = v5;
+  v21 = v6;
+  v22 = v7;
+  v23 = v8;
+  v24 = v9;
+  v25 = v10;
+  v26 = v11;
+  v18 = a3;
+  v17 = a4;
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurrypageview_6.isa, a3, a4);
+  delegate = self->_delegate;
+  if ( delegate )
+  {
+    if ( (unsigned __int8)MEMORY[0x621834](delegate, "respondsToSelector:") )
+    {
+      v16 = +[FlurryPageViewDelegate createInvocationOnSelector:target:](
+              &OBJC_CLASS___FlurryPageViewDelegate,
+              "createInvocationOnSelector:target:",
+              "tabBarController:willBeginCustomizingViewControllers:",
+              self->_delegate);
+      objc_msgSend(v16, "setArgument:atIndex:", &v18, 2);
+      objc_msgSend(v16, "setArgument:atIndex:", &v17, 3);
+      objc_msgSend(v16, "invoke");
+    }
+  }
+}
+
+------------------------------
+
+4698. -[FlurryPageViewDelegate tabBarController:willEndCustomizingViewControllers:changed:]  (Address: 0x2357c4)
+伪c代码:
+void __cdecl -[FlurryPageViewDelegate tabBarController:willEndCustomizingViewControllers:changed:](
+        FlurryPageViewDelegate *self,
+        SEL a2,
+        id a3,
+        id a4,
+        char a5)
+{
+  __int64 v5; // d8
+  __int64 v6; // d9
+  __int64 v7; // d10
+  __int64 v8; // d11
+  __int64 v9; // d12
+  __int64 v10; // d13
+  __int64 v11; // d14
+  __int64 v12; // d15
+  NSObject *delegate; // r0
+  id v17; // [sp+Ch] [bp-9Ch]
+  char v18[4]; // [sp+10h] [bp-98h] BYREF
+  id v19; // [sp+14h] [bp-94h] BYREF
+  id v20; // [sp+18h] [bp-90h] BYREF
+  __int64 v21; // [sp+50h] [bp-58h]
+  __int64 v22; // [sp+58h] [bp-50h]
+  __int64 v23; // [sp+60h] [bp-48h]
+  __int64 v24; // [sp+68h] [bp-40h]
+  __int64 v25; // [sp+70h] [bp-38h]
+  __int64 v26; // [sp+78h] [bp-30h]
+  __int64 v27; // [sp+80h] [bp-28h]
+  __int64 v28; // [sp+88h] [bp-20h]
+
+  v21 = v5;
+  v22 = v6;
+  v23 = v7;
+  v24 = v8;
+  v25 = v9;
+  v26 = v10;
+  v27 = v11;
+  v28 = v12;
+  v20 = a3;
+  v18[0] = a5;
+  v19 = a4;
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurrypageview_7.isa, a3, a4, a5);
+  delegate = self->_delegate;
+  if ( delegate )
+  {
+    if ( (unsigned __int8)MEMORY[0x621834](delegate, "respondsToSelector:") )
+    {
+      v17 = +[FlurryPageViewDelegate createInvocationOnSelector:target:](
+              &OBJC_CLASS___FlurryPageViewDelegate,
+              "createInvocationOnSelector:target:",
+              "tabBarController:willEndCustomizingViewControllers:changed:",
+              self->_delegate);
+      objc_msgSend(v17, "setArgument:atIndex:", &v20, 2);
+      objc_msgSend(v17, "setArgument:atIndex:", &v19, 3);
+      objc_msgSend(v17, "setArgument:atIndex:", v18, 4);
+      objc_msgSend(v17, "invoke");
+    }
+  }
+}
+
+------------------------------
+
+4699. -[FlurryPageViewDelegate tabBarController:didEndCustomizingViewControllers:changed:]  (Address: 0x2359a4)
+伪c代码:
+void __cdecl -[FlurryPageViewDelegate tabBarController:didEndCustomizingViewControllers:changed:](
+        FlurryPageViewDelegate *self,
+        SEL a2,
+        id a3,
+        id a4,
+        char a5)
+{
+  __int64 v5; // d8
+  __int64 v6; // d9
+  __int64 v7; // d10
+  __int64 v8; // d11
+  __int64 v9; // d12
+  __int64 v10; // d13
+  __int64 v11; // d14
+  __int64 v12; // d15
+  NSObject *delegate; // r0
+  id v17; // [sp+Ch] [bp-9Ch]
+  char v18[4]; // [sp+10h] [bp-98h] BYREF
+  id v19; // [sp+14h] [bp-94h] BYREF
+  id v20; // [sp+18h] [bp-90h] BYREF
+  __int64 v21; // [sp+50h] [bp-58h]
+  __int64 v22; // [sp+58h] [bp-50h]
+  __int64 v23; // [sp+60h] [bp-48h]
+  __int64 v24; // [sp+68h] [bp-40h]
+  __int64 v25; // [sp+70h] [bp-38h]
+  __int64 v26; // [sp+78h] [bp-30h]
+  __int64 v27; // [sp+80h] [bp-28h]
+  __int64 v28; // [sp+88h] [bp-20h]
+
+  v21 = v5;
+  v22 = v6;
+  v23 = v7;
+  v24 = v8;
+  v25 = v9;
+  v26 = v10;
+  v27 = v11;
+  v28 = v12;
+  v20 = a3;
+  v18[0] = a5;
+  v19 = a4;
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurrypageview_8.isa, a3, a4, a5);
+  delegate = self->_delegate;
+  if ( delegate )
+  {
+    if ( (unsigned __int8)MEMORY[0x621834](delegate, "respondsToSelector:") )
+    {
+      v17 = +[FlurryPageViewDelegate createInvocationOnSelector:target:](
+              &OBJC_CLASS___FlurryPageViewDelegate,
+              "createInvocationOnSelector:target:",
+              "tabBarController:didEndCustomizingViewControllers:changed:",
+              self->_delegate);
+      objc_msgSend(v17, "setArgument:atIndex:", &v20, 2);
+      objc_msgSend(v17, "setArgument:atIndex:", &v19, 3);
+      objc_msgSend(v17, "setArgument:atIndex:", v18, 4);
+      objc_msgSend(v17, "invoke");
+    }
+  }
+}
+
+------------------------------
+
+4700. -[FlurryPageViewDelegate delegate]  (Address: 0x235b84)
+伪c代码:
+NSObject *__cdecl -[FlurryPageViewDelegate delegate](FlurryPageViewDelegate *self, SEL a2)
+{
+  return self->_delegate;
+}
+
+------------------------------
+
+4701. -[FlurryPageViewDelegate setDelegate:]  (Address: 0x235b94)
+伪c代码:
+void __cdecl -[FlurryPageViewDelegate setDelegate:](FlurryPageViewDelegate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 0);
+}
+
+------------------------------
+
+4702. -[FlurryPageViewDelegate session]  (Address: 0x235bb8)
+伪c代码:
+FlurrySession *__cdecl -[FlurryPageViewDelegate session](FlurryPageViewDelegate *self, SEL a2)
+{
+  return self->_session;
+}
+
+------------------------------
+
+4703. -[FlurryPageViewDelegate setSession:]  (Address: 0x235bc8)
+伪c代码:
+void __cdecl -[FlurryPageViewDelegate setSession:](FlurryPageViewDelegate *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 0);
+}
+
+------------------------------
+

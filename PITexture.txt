@@ -1,0 +1,48 @@
+
+9829. __ZN4Sexy9PITextureD1Ev  (Address: 0x3df124)
+伪c代码:
+void __fastcall Sexy::PITexture::~PITexture(Sexy::PITexture *this)
+{
+  Sexy::SharedImageRef *v1; // r4
+  Sexy::SharedImageRef *v2; // r5
+  void *v3; // r0
+
+  Sexy::SharedImageRef::~SharedImageRef((Sexy::PITexture *)((char *)this + 28));
+  v1 = (Sexy::SharedImageRef *)*((_DWORD *)this + 4);
+  v2 = (Sexy::SharedImageRef *)*((_DWORD *)this + 5);
+  if ( v1 == v2 )
+  {
+    v3 = (void *)*((_DWORD *)this + 4);
+  }
+  else
+  {
+    do
+    {
+      Sexy::SharedImageRef::~SharedImageRef(v1);
+      v1 = (Sexy::SharedImageRef *)((char *)v1 + 12);
+    }
+    while ( v2 != v1 );
+    v3 = (void *)*((_DWORD *)this + 4);
+  }
+  if ( v3 )
+    operator delete(v3);
+  std::string::~string((Sexy::PITexture *)((char *)this + 12));
+  if ( *(_DWORD *)this )
+    operator delete(*(void **)this);
+}
+
+
+9831. __ZN4Sexy9PITextureC2Ev  (Address: 0x3df714)
+伪c代码:
+void __fastcall Sexy::PITexture::PITexture(Sexy::PITexture *this)
+{
+  *(_DWORD *)this = 0;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 0;
+  std::string::string((Sexy::PITexture *)((char *)this + 12));
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = 0;
+  *((_DWORD *)this + 6) = 0;
+  Sexy::SharedImageRef::SharedImageRef((int)this + 28);
+}
+

@@ -1,0 +1,585 @@
+
+10412. __ZN4Sexy16PropertiesParserC1EPNS_11SexyAppBaseE  (Address: 0x413760)
+伪c代码:
+int __fastcall Sexy::PropertiesParser::PropertiesParser(Sexy::PropertiesParser *this, Sexy::SexyAppBase *a2)
+{
+  int result; // r0
+
+  *(_DWORD *)this = off_546F50;
+  std::wstring::basic_string((char *)this + 12);
+  *((_DWORD *)this + 1) = a2;
+  result = 0;
+  *((_BYTE *)this + 16) = 0;
+  *((_DWORD *)this + 2) = 0;
+  return result;
+}
+
+
+10413. __ZN4Sexy16PropertiesParserD1Ev  (Address: 0x4137a0)
+伪c代码:
+void __fastcall Sexy::PropertiesParser::~PropertiesParser(Sexy::PropertiesParser *this)
+{
+  *(_DWORD *)this = off_546F50;
+  std::wstring::~wstring((char *)this + 12);
+}
+
+
+10414. __ZN4Sexy16PropertiesParserD0Ev  (Address: 0x4137c4)
+伪c代码:
+void __fastcall Sexy::PropertiesParser::~PropertiesParser(Sexy::PropertiesParser *this)
+{
+  *(_DWORD *)this = off_546F50;
+  std::wstring::~wstring((char *)this + 12);
+  operator delete(this);
+}
+
+
+10415. __ZN4Sexy16PropertiesParser12GetErrorTextEv  (Address: 0x4137f4)
+伪c代码:
+int __fastcall Sexy::PropertiesParser::GetErrorText(Sexy::PropertiesParser *this, int a2)
+{
+  return std::wstring::basic_string(this, a2 + 12);
+}
+
+
+10416. __ZN4Sexy16PropertiesParser18ParseSingleElementEPSbIwSt11char_traitsIwESaIwEE  (Address: 0x413808)
+伪c代码:
+int __fastcall Sexy::PropertiesParser::ParseSingleElement(int a1, int a2)
+{
+  int v2; // r11
+  _DWORD v6[2]; // [sp+8h] [bp-F8h] BYREF
+  _BYTE v7[80]; // [sp+10h] [bp-F0h] BYREF
+  _BYTE v8[8]; // [sp+60h] [bp-A0h] BYREF
+  _BYTE v9[8]; // [sp+68h] [bp-98h] BYREF
+
+  std::wstring::operator=(a2, &unk_4ED578);
+  while ( 1 )
+  {
+    Sexy::XMLElement::XMLElement((Sexy::XMLElement *)v6);
+    v2 = 0;
+    if ( !(*(int (__fastcall **)(_DWORD, _DWORD *))(**(_DWORD **)(a1 + 8) + 40))(*(_DWORD *)(a1 + 8), v6) )
+      break;
+    if ( v6[0] == 3 )
+    {
+      std::wstring::operator=(a2, v7);
+    }
+    else
+    {
+      v2 = 1;
+      if ( v6[0] == 2 )
+        break;
+      if ( v6[0] == 1 )
+      {
+        std::operator+<wchar_t>((int)v9, unk_4ED57C, (int)v7);
+        std::wstring::basic_string(v8, v9);
+        std::wstring::append(v8, &unk_4ED5D4);
+        if ( !*(_BYTE *)(a1 + 16) )
+          *(_BYTE *)(a1 + 16) = 1;
+        std::wstring::~wstring(v8);
+        v2 = 0;
+        std::wstring::~wstring(v9);
+        break;
+      }
+    }
+    Sexy::XMLElement::~XMLElement((Sexy::XMLElement *)v6);
+  }
+  Sexy::XMLElement::~XMLElement((Sexy::XMLElement *)v6);
+  return v2;
+}
+
+
+10417. __ZN4Sexy16PropertiesParser16ParseStringArrayEPSt6vectorISsSaISsEE  (Address: 0x413aac)
+伪c代码:
+int __fastcall Sexy::PropertiesParser::ParseStringArray(int a1, int *a2)
+{
+  std::string *v2; // r5
+  int v3; // r10
+  int v4; // r11
+  std::string *v5; // r1
+  int v6; // r10
+  int v8; // [sp+0h] [bp-128h]
+  std::string *v9; // [sp+4h] [bp-124h]
+  _BYTE v12[8]; // [sp+10h] [bp-118h] BYREF
+  _DWORD v13[2]; // [sp+18h] [bp-110h] BYREF
+  _BYTE v14[80]; // [sp+20h] [bp-108h] BYREF
+  _BYTE v15[8]; // [sp+70h] [bp-B8h] BYREF
+  _BYTE v16[8]; // [sp+78h] [bp-B0h] BYREF
+  _BYTE v17[8]; // [sp+80h] [bp-A8h] BYREF
+  _BYTE v18[8]; // [sp+88h] [bp-A0h] BYREF
+  _BYTE v19[8]; // [sp+90h] [bp-98h] BYREF
+
+  v9 = (std::string *)a2[1];
+  v8 = *a2;
+  if ( v9 != (std::string *)*a2 )
+  {
+    v2 = (std::string *)*a2;
+    do
+    {
+      std::string::~string(v2);
+      v2 = (std::string *)((char *)v2 + 4);
+    }
+    while ( v9 != v2 );
+  }
+  a2[1] = v8;
+  while ( 1 )
+  {
+    Sexy::XMLElement::XMLElement((Sexy::XMLElement *)v13);
+    v3 = 0;
+    if ( !(*(int (__fastcall **)(_DWORD, _DWORD *))(**(_DWORD **)(a1 + 8) + 40))(*(_DWORD *)(a1 + 8), v13) )
+      break;
+    if ( v13[0] == 3 )
+    {
+      std::operator+<wchar_t>((int)v19, unk_4ED640, (int)v14);
+      std::wstring::basic_string(v18, v19);
+      std::wstring::append(v18, &unk_4ED5D4);
+      if ( !*(_BYTE *)(a1 + 16) )
+        *(_BYTE *)(a1 + 16) = 1;
+      std::wstring::~wstring(v18);
+      v3 = 0;
+      std::wstring::~wstring(v19);
+      break;
+    }
+    v3 = 1;
+    if ( v13[0] == 2 )
+      break;
+    if ( v13[0] == 1 )
+    {
+      if ( std::wstring::compare(v14, &unk_4ED5DC) )
+      {
+        std::operator+<wchar_t>((int)v17, unk_4ED5F8, (int)v14);
+        std::wstring::basic_string(v16, v17);
+        std::wstring::append(v16, &unk_4ED5D4);
+        if ( !*(_BYTE *)(a1 + 16) )
+          *(_BYTE *)(a1 + 16) = 1;
+        std::wstring::~wstring(v16);
+        v3 = 0;
+        std::wstring::~wstring(v17);
+        break;
+      }
+      std::wstring::basic_string(v12);
+      v4 = 0;
+      if ( Sexy::PropertiesParser::ParseSingleElement(a1, (int)v12) )
+      {
+        Sexy::WStringToString((std::string *)v15, (int)v12, 0);
+        v5 = (std::string *)a2[1];
+        if ( v5 == (std::string *)a2[2] )
+        {
+          std::vector<std::string>::_M_insert_aux(a2, (int)v5, (const std::string *)v15);
+        }
+        else
+        {
+          v6 = 0;
+          if ( v5 )
+          {
+            std::string::string(v5, (const std::string *)v15);
+            v6 = a2[1];
+          }
+          a2[1] = v6 + 4;
+        }
+        v4 = 1;
+        std::string::~string((std::string *)v15);
+      }
+      std::wstring::~wstring(v12);
+      v3 = 0;
+      if ( !v4 )
+        break;
+    }
+    Sexy::XMLElement::~XMLElement((Sexy::XMLElement *)v13);
+  }
+  Sexy::XMLElement::~XMLElement((Sexy::XMLElement *)v13);
+  return v3;
+}
+
+
+10418. __ZN4Sexy16PropertiesParser15ParsePropertiesEv  (Address: 0x414008)
+伪c代码:
+int __fastcall Sexy::PropertiesParser::ParseProperties(Sexy::PropertiesParser *this)
+{
+  int v1; // r8
+  int v2; // r10
+  char *v3; // r0
+  char *v4; // r0
+  int v5; // r8
+  std::string *v6; // r8
+  std::string *v7; // r11
+  bool v8; // r8
+  char *v9; // r0
+  int v10; // r8
+  char *v11; // r0
+  int v12; // r8
+  char *v13; // r0
+  _BYTE v16[8]; // [sp+10h] [bp-220h] BYREF
+  double v17; // [sp+18h] [bp-218h] BYREF
+  _BYTE v18[8]; // [sp+20h] [bp-210h] BYREF
+  _BYTE v19[4]; // [sp+28h] [bp-208h] BYREF
+  int v20; // [sp+2Ch] [bp-204h] BYREF
+  _BYTE v21[8]; // [sp+30h] [bp-200h] BYREF
+  _BYTE v22[8]; // [sp+38h] [bp-1F8h] BYREF
+  _BYTE v23[8]; // [sp+40h] [bp-1F0h] BYREF
+  _BYTE v24[8]; // [sp+48h] [bp-1E8h] BYREF
+  int v25; // [sp+50h] [bp-1E0h] BYREF
+  _DWORD v26[3]; // [sp+54h] [bp-1DCh] BYREF
+  _BYTE v27[8]; // [sp+60h] [bp-1D0h] BYREF
+  _BYTE v28[8]; // [sp+68h] [bp-1C8h] BYREF
+  _DWORD v29[2]; // [sp+70h] [bp-1C0h] BYREF
+  _BYTE v30[12]; // [sp+78h] [bp-1B8h] BYREF
+  _DWORD v31[17]; // [sp+84h] [bp-1ACh] BYREF
+  _BYTE v32[8]; // [sp+C8h] [bp-168h] BYREF
+  _BYTE v33[8]; // [sp+D0h] [bp-160h] BYREF
+  _BYTE v34[8]; // [sp+D8h] [bp-158h] BYREF
+  _BYTE v35[8]; // [sp+E0h] [bp-150h] BYREF
+  _BYTE v36[8]; // [sp+E8h] [bp-148h] BYREF
+  void *v37; // [sp+F0h] [bp-140h] BYREF
+  _DWORD v38[3]; // [sp+F4h] [bp-13Ch] BYREF
+  _BYTE v39[8]; // [sp+100h] [bp-130h] BYREF
+  _BYTE v40[8]; // [sp+108h] [bp-128h] BYREF
+  _BYTE v41[8]; // [sp+110h] [bp-120h] BYREF
+  _BYTE v42[8]; // [sp+118h] [bp-118h] BYREF
+  _BYTE v43[8]; // [sp+120h] [bp-110h] BYREF
+  _BYTE v44[8]; // [sp+128h] [bp-108h] BYREF
+  _BYTE v45[8]; // [sp+130h] [bp-100h] BYREF
+  _BYTE v46[8]; // [sp+138h] [bp-F8h] BYREF
+  _BYTE v47[8]; // [sp+140h] [bp-F0h] BYREF
+  _BYTE v48[8]; // [sp+148h] [bp-E8h] BYREF
+  _BYTE v49[8]; // [sp+150h] [bp-E0h] BYREF
+  _BYTE v50[8]; // [sp+158h] [bp-D8h] BYREF
+  _BYTE v51[8]; // [sp+160h] [bp-D0h] BYREF
+  _BYTE v52[8]; // [sp+168h] [bp-C8h] BYREF
+  _BYTE v53[8]; // [sp+170h] [bp-C0h] BYREF
+  _BYTE v54[8]; // [sp+178h] [bp-B8h] BYREF
+  _BYTE v55[8]; // [sp+180h] [bp-B0h] BYREF
+  _BYTE v56[8]; // [sp+188h] [bp-A8h] BYREF
+  _BYTE v57[4]; // [sp+190h] [bp-A0h] BYREF
+  int *v58; // [sp+194h] [bp-9Ch]
+  std::string **v59; // [sp+198h] [bp-98h]
+  std::string *v60; // [sp+19Ch] [bp-94h]
+
+  v58 = &v25;
+  v59 = (std::string **)v26;
+  v60 = (std::string *)&v37;
+  while ( 1 )
+  {
+    Sexy::XMLElement::XMLElement((Sexy::XMLElement *)v29);
+    v1 = 0;
+    if ( !(*(int (__fastcall **)(_DWORD, _DWORD *))(**((_DWORD **)this + 2) + 40))(*((_DWORD *)this + 2), v29) )
+      break;
+    if ( v29[0] == 3 )
+    {
+      std::operator+<wchar_t>((int)v57, unk_4ED640, (int)v30);
+      std::wstring::basic_string(v56, v57);
+      std::wstring::append(v56, &unk_4ED5D4);
+      if ( !*((_BYTE *)this + 16) )
+        *((_BYTE *)this + 16) = 1;
+      std::wstring::~wstring(v56);
+      v1 = 0;
+      std::wstring::~wstring(v57);
+      break;
+    }
+    v1 = 1;
+    if ( v29[0] == 2 )
+      break;
+    if ( v29[0] == 1 )
+    {
+      if ( std::wstring::compare(v30, &unk_4ED5DC) )
+      {
+        if ( std::wstring::compare(v30, &unk_4ED6A8) )
+        {
+          if ( std::wstring::compare(v30, &unk_4ED6D8) )
+          {
+            if ( std::wstring::compare(v30, &unk_4ED7D0) )
+            {
+              if ( std::wstring::compare(v30, &unk_4ED854) )
+              {
+                std::operator+<wchar_t>((int)v55, unk_4ED5F8, (int)v30);
+                std::wstring::basic_string(v54, v55);
+                std::wstring::append(v54, &unk_4ED5D4);
+                if ( !*((_BYTE *)this + 16) )
+                  *((_BYTE *)this + 16) = 1;
+                std::wstring::~wstring(v54);
+                v1 = 0;
+                std::wstring::~wstring(v55);
+                break;
+              }
+              std::wstring::basic_string(v18);
+              v2 = 0;
+              if ( Sexy::PropertiesParser::ParseSingleElement((int)this, (int)v18) )
+              {
+                std::wstring::basic_string(v49, v18);
+                v12 = Sexy::StringToDouble((int)v49, &v17);
+                std::wstring::~wstring(v49);
+                if ( v12 )
+                {
+                  std::allocator<wchar_t>::allocator(v53);
+                  std::wstring::basic_string(v52, &unk_4ED69C, v53);
+                  v13 = std::map<std::wstring,std::wstring>::operator[](v31, (int)v52);
+                  Sexy::WStringToString((std::string *)v16, (int)v13, 0);
+                  std::wstring::~wstring(v52);
+                  std::allocator<wchar_t>::~allocator(v53);
+                  Sexy::SexyAppBase::SetDouble(*((Sexy::SexyAppBase **)this + 1), (const std::string *)v16, v17);
+                  v2 = 1;
+                  std::string::~string((std::string *)v16);
+                }
+                else
+                {
+                  std::operator+<wchar_t>((int)v51, unk_4ED870, (int)v18);
+                  std::wstring::basic_string(v50, v51);
+                  std::wstring::append(v50, &unk_4ED5D4);
+                  if ( !*((_BYTE *)this + 16) )
+                    *((_BYTE *)this + 16) = 1;
+                  std::wstring::~wstring(v50);
+                  v2 = 0;
+                  std::wstring::~wstring(v51);
+                }
+              }
+              std::wstring::~wstring(v18);
+            }
+            else
+            {
+              std::wstring::basic_string(v21);
+              v2 = 0;
+              if ( Sexy::PropertiesParser::ParseSingleElement((int)this, (int)v21) )
+              {
+                std::wstring::basic_string(v44, v21);
+                v10 = Sexy::StringToInt((int)v44, &v20);
+                std::wstring::~wstring(v44);
+                if ( v10 )
+                {
+                  std::allocator<wchar_t>::allocator(v48);
+                  std::wstring::basic_string(v47, &unk_4ED69C, v48);
+                  v11 = std::map<std::wstring,std::wstring>::operator[](v31, (int)v47);
+                  Sexy::WStringToString((std::string *)v19, (int)v11, 0);
+                  std::wstring::~wstring(v47);
+                  std::allocator<wchar_t>::~allocator(v48);
+                  Sexy::SexyAppBase::SetInteger(*((Sexy::SexyAppBase **)this + 1), (const std::string *)v19, v20);
+                  v2 = 1;
+                  std::string::~string((std::string *)v19);
+                }
+                else
+                {
+                  std::operator+<wchar_t>((int)v46, unk_4ED7F0, (int)v21);
+                  std::wstring::basic_string(v45, v46);
+                  std::wstring::append(v45, &unk_4ED5D4);
+                  if ( !*((_BYTE *)this + 16) )
+                    *((_BYTE *)this + 16) = 1;
+                  std::wstring::~wstring(v45);
+                  v2 = 0;
+                  std::wstring::~wstring(v46);
+                }
+              }
+              std::wstring::~wstring(v21);
+            }
+          }
+          else
+          {
+            std::wstring::basic_string(v23);
+            v2 = 0;
+            if ( Sexy::PropertiesParser::ParseSingleElement((int)this, (int)v23) )
+            {
+              Sexy::Upper((int)v39, (int)v23);
+              std::wstring::operator=(v23, v39);
+              std::wstring::~wstring(v39);
+              v8 = 1;
+              if ( std::wstring::compare(v23, &unk_4ED6F8)
+                && (v8 = 1, std::wstring::compare(v23, &unk_4ED700))
+                && (v8 = 1, std::wstring::compare(v23, &unk_4ED710))
+                && (v8 = 1, std::wstring::compare(v23, &unk_4ED71C))
+                && (v8 = 0, std::wstring::compare(v23, &unk_4ED730))
+                && (v8 = 0, std::wstring::compare(v23, &unk_4ED738))
+                && (v8 = 0, std::wstring::compare(v23, &unk_4ED744))
+                && (v8 = 0, std::wstring::compare(v23, &unk_4ED754)) )
+              {
+                std::operator+<wchar_t>((int)v41, unk_4ED76C, (int)v23);
+                std::wstring::basic_string(v40, v41);
+                std::wstring::append(v40, &unk_4ED5D4);
+                if ( !*((_BYTE *)this + 16) )
+                  *((_BYTE *)this + 16) = 1;
+                std::wstring::~wstring(v40);
+                v2 = 0;
+                std::wstring::~wstring(v41);
+              }
+              else
+              {
+                std::allocator<wchar_t>::allocator(v43);
+                std::wstring::basic_string(v42, &unk_4ED69C, v43);
+                v9 = std::map<std::wstring,std::wstring>::operator[](v31, (int)v42);
+                Sexy::WStringToString((std::string *)v22, (int)v9, 0);
+                std::wstring::~wstring(v42);
+                std::allocator<wchar_t>::~allocator(v43);
+                Sexy::SexyAppBase::SetBoolean(*((Sexy::SexyAppBase **)this + 1), (const std::string *)v22, v8);
+                v2 = 1;
+                std::string::~string((std::string *)v22);
+              }
+            }
+            std::wstring::~wstring(v23);
+          }
+        }
+        else
+        {
+          *v58 = 0;
+          *v59 = 0;
+          v26[1] = 0;
+          v2 = 0;
+          if ( Sexy::PropertiesParser::ParseStringArray((int)this, &v25) )
+          {
+            std::allocator<wchar_t>::allocator(v35);
+            std::wstring::basic_string(v34, &unk_4ED69C, v35);
+            v4 = std::map<std::wstring,std::wstring>::operator[](v31, (int)v34);
+            Sexy::WStringToString((std::string *)v24, (int)v4, 0);
+            std::wstring::~wstring(v34);
+            std::allocator<wchar_t>::~allocator(v35);
+            v5 = *((_DWORD *)this + 1);
+            std::string::string(v60, (const std::string *)v24);
+            std::vector<std::string>::vector(v38, &v25);
+            std::_Rb_tree<std::string,std::pair<std::string const,std::vector<std::string>>,std::_Select1st<std::pair<std::string const,std::vector<std::string>>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::vector<std::string>>>>::_M_insert_unique(
+              (int)v36,
+              v5 + 1628,
+              (std::string *)&v37);
+            std::pair<std::string const,std::vector<std::string>>::~pair(&v37);
+            v2 = 1;
+            std::string::~string((std::string *)v24);
+          }
+          v6 = (std::string *)*v58;
+          v7 = *v59;
+          if ( (std::string *)*v58 != *v59 )
+          {
+            do
+            {
+              std::string::~string(v6);
+              v6 = (std::string *)((char *)v6 + 4);
+            }
+            while ( v7 != v6 );
+            v6 = (std::string *)*v58;
+          }
+          if ( v6 )
+            operator delete(v6);
+        }
+      }
+      else
+      {
+        std::wstring::basic_string(v28);
+        v2 = 0;
+        if ( Sexy::PropertiesParser::ParseSingleElement((int)this, (int)v28) )
+        {
+          std::allocator<wchar_t>::allocator(v33);
+          std::wstring::basic_string(v32, &unk_4ED69C, v33);
+          v3 = std::map<std::wstring,std::wstring>::operator[](v31, (int)v32);
+          Sexy::WStringToString((std::string *)v27, (int)v3, 0);
+          std::wstring::~wstring(v32);
+          std::allocator<wchar_t>::~allocator(v33);
+          Sexy::SexyAppBase::SetString(*((_DWORD *)this + 1), (const std::string *)v27, (int)v28);
+          v2 = 1;
+          std::string::~string((std::string *)v27);
+        }
+        std::wstring::~wstring(v28);
+      }
+      v1 = 0;
+      if ( !v2 )
+        break;
+    }
+    Sexy::XMLElement::~XMLElement((Sexy::XMLElement *)v29);
+  }
+  Sexy::XMLElement::~XMLElement((Sexy::XMLElement *)v29);
+  return v1;
+}
+
+
+10419. __ZN4Sexy16PropertiesParser17DoParsePropertiesEv  (Address: 0x415434)
+伪c代码:
+bool __fastcall Sexy::PropertiesParser::DoParseProperties(Sexy::PropertiesParser *this)
+{
+  int v1; // r0
+  _DWORD v4[2]; // [sp+8h] [bp-110h] BYREF
+  _BYTE v5[80]; // [sp+10h] [bp-108h] BYREF
+  _BYTE v6[8]; // [sp+60h] [bp-B8h] BYREF
+  _BYTE v7[8]; // [sp+68h] [bp-B0h] BYREF
+  _BYTE v8[8]; // [sp+70h] [bp-A8h] BYREF
+  _BYTE v9[8]; // [sp+78h] [bp-A0h] BYREF
+  _BYTE v10[8]; // [sp+80h] [bp-98h] BYREF
+
+  if ( !Sexy::XMLParser::HasFailed(*((Sexy::XMLParser **)this + 2)) )
+  {
+    while ( 1 )
+    {
+      Sexy::XMLElement::XMLElement((Sexy::XMLElement *)v4);
+      if ( !(*(int (__fastcall **)(_DWORD, _DWORD *))(**((_DWORD **)this + 2) + 40))(*((_DWORD *)this + 2), v4) )
+        break;
+      if ( v4[0] == 3 )
+      {
+        std::operator+<wchar_t>((int)v9, unk_4ED640, (int)v5);
+        std::wstring::basic_string(v8, v9);
+        std::wstring::append(v8, &unk_4ED5D4);
+        if ( !*((_BYTE *)this + 16) )
+          *((_BYTE *)this + 16) = 1;
+        std::wstring::~wstring(v8);
+        std::wstring::~wstring(v9);
+        break;
+      }
+      if ( v4[0] == 1 )
+      {
+        if ( std::wstring::compare(v5, &unk_4ED8D0) )
+        {
+          std::operator+<wchar_t>((int)v7, unk_4ED5F8, (int)v5);
+          std::wstring::basic_string(v6, v7);
+          std::wstring::append(v6, &unk_4ED5D4);
+          if ( !*((_BYTE *)this + 16) )
+            *((_BYTE *)this + 16) = 1;
+          std::wstring::~wstring(v6);
+          std::wstring::~wstring(v7);
+          break;
+        }
+        if ( !Sexy::PropertiesParser::ParseProperties(this) )
+          break;
+      }
+      Sexy::XMLElement::~XMLElement((Sexy::XMLElement *)v4);
+    }
+    Sexy::XMLElement::~XMLElement((Sexy::XMLElement *)v4);
+  }
+  if ( Sexy::XMLParser::HasFailed(*((Sexy::XMLParser **)this + 2)) )
+  {
+    Sexy::XMLParser::GetErrorText((Sexy::XMLParser *)v10);
+    if ( !*((_BYTE *)this + 16) )
+      *((_BYTE *)this + 16) = 1;
+    std::wstring::~wstring(v10);
+  }
+  v1 = *((_DWORD *)this + 2);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  *((_DWORD *)this + 2) = 0;
+  return *((_BYTE *)this + 16) == 0;
+}
+
+
+10420. __ZN4Sexy16PropertiesParser19ParsePropertiesFileERKSs  (Address: 0x415878)
+伪c代码:
+bool __fastcall Sexy::PropertiesParser::ParsePropertiesFile(Sexy::PropertiesParser *this, const std::string *a2)
+{
+  Sexy::XMLParser *v4; // [sp+Ch] [bp-94h]
+
+  v4 = (Sexy::XMLParser *)operator new(0x34u);
+  Sexy::XMLParser::XMLParser(v4);
+  *((_DWORD *)this + 2) = v4;
+  (*(void (**)(void))(*(_DWORD *)v4 + 12))();
+  return Sexy::PropertiesParser::DoParseProperties(this);
+}
+
+
+10421. __ZN4Sexy16PropertiesParser21ParsePropertiesBufferERKNS_6BufferE  (Address: 0x415998)
+伪c代码:
+bool __fastcall Sexy::PropertiesParser::ParsePropertiesBuffer(Sexy::PropertiesParser *this, const Sexy::Buffer *a2)
+{
+  void (__fastcall *v2)(Sexy::XMLParser *, _BYTE *); // r5
+  Sexy::XMLParser *v5; // [sp+8h] [bp-A0h]
+  _BYTE v7[4]; // [sp+10h] [bp-98h] BYREF
+  void *v8; // [sp+14h] [bp-94h]
+
+  v8 = (void *)operator new(0x34u);
+  v5 = (Sexy::XMLParser *)v8;
+  Sexy::XMLParser::XMLParser((Sexy::XMLParser *)v8);
+  *((_DWORD *)this + 2) = v8;
+  v2 = *(void (__fastcall **)(Sexy::XMLParser *, _BYTE *))(*(_DWORD *)v8 + 24);
+  Sexy::Buffer::UTF8ToWideString((Sexy::Buffer *)v7, a2);
+  v2(v5, v7);
+  std::wstring::~wstring(v7);
+  return Sexy::PropertiesParser::DoParseProperties(this);
+}
+

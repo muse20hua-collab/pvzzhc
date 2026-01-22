@@ -1,0 +1,656 @@
+
+10909. __ZN4Sexy22iPhoneOSGraphicsDriverC2EPNS_17iPhoneOSAppDriverEPNS_11SexyAppBaseE  (Address: 0x4484f0)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGraphicsDriver::iPhoneOSGraphicsDriver(
+        pthread_mutex_t *this,
+        Sexy::iPhoneOSAppDriver *a2,
+        Sexy::SexyAppBase *a3)
+{
+  Sexy::IGraphicsDriver *v3; // r1
+  pthread_mutexattr_t v7; // [sp+10h] [bp-A8h] BYREF
+  pthread_mutex_t *v8; // [sp+20h] [bp-98h]
+  #806 *v9; // [sp+24h] [bp-94h]
+
+  v8 = this;
+  this->__sig = (__int32)off_53CF58;
+  Sexy::NativeDisplay::NativeDisplay((Sexy::NativeDisplay *)this->__opaque);
+  v8->__sig = (__int32)off_547718;
+  Sexy::Ratio::Ratio(&this[71].__opaque[32]);
+  Sexy::Ratio::Ratio(&this[72].__opaque[4]);
+  Sexy::Ratio::Ratio(&this[72].__opaque[20]);
+  pthread_mutexattr_init(&v7);
+  pthread_mutexattr_settype(&v7, 2);
+  v9 = this + 73;
+  pthread_mutex_init(this + 73, &v7);
+  pthread_mutexattr_destroy(&v7);
+  this[74].__sig = 0;
+  *(_DWORD *)this[71].__opaque = 0;
+  *(_DWORD *)&this[71].__opaque[4] = 0;
+  if ( Sexy::IsOpenGLES20(a2, (Sexy::iPhoneOSAppDriver *)this) )
+    *(_DWORD *)&this[71].__opaque[4] = Sexy::CreateGL20RenderDevice((Sexy *)this, v3);
+  else
+    *(_DWORD *)this[71].__opaque = Sexy::CreateGL11RenderDevice((Sexy *)this, v3);
+  *(_DWORD *)&this[71].__opaque[8] = a2;
+  *(_DWORD *)&this[71].__opaque[12] = a3;
+  *(_DWORD *)this[74].__opaque = 0;
+  *(_DWORD *)&this[74].__opaque[4] = 0;
+}
+
+
+10910. __ZN4Sexy22iPhoneOSGraphicsDriver4Is3DEv  (Address: 0x448768)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::Is3D(Sexy::iPhoneOSGraphicsDriver *this)
+{
+  return 1;
+}
+
+
+10911. __ZN4Sexy22iPhoneOSGraphicsDriver10GetVersionEv  (Address: 0x448770)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::GetVersion(Sexy::iPhoneOSGraphicsDriver *this)
+{
+  return 0;
+}
+
+
+10912. __ZN4Sexy22iPhoneOSGraphicsDriver18GetRenderModeFlagsEv  (Address: 0x448778)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::GetRenderModeFlags(Sexy::iPhoneOSGraphicsDriver *this)
+{
+  return *((_DWORD *)this + 787);
+}
+
+
+10913. __ZN4Sexy22iPhoneOSGraphicsDriver18SetRenderModeFlagsEm  (Address: 0x448780)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::SetRenderModeFlags(int this, unsigned int a2)
+{
+  *(_DWORD *)(this + 3148) = a2;
+  return this;
+}
+
+
+10914. __ZN4Sexy22iPhoneOSGraphicsDriver13GetRenderModeEv  (Address: 0x448788)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::GetRenderMode(Sexy::iPhoneOSGraphicsDriver *this)
+{
+  return *((_DWORD *)this + 786);
+}
+
+
+10915. __ZN4Sexy22iPhoneOSGraphicsDriver13SetRenderModeENS_15IGraphicsDriver11ERenderModeE  (Address: 0x448790)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::SetRenderMode(int result, int a2)
+{
+  *(_DWORD *)(result + 3144) = a2;
+  return result;
+}
+
+
+10916. __ZN4Sexy22iPhoneOSGraphicsDriver14AddDeviceImageEPNS_11DeviceImageE  (Address: 0x448798)
+伪c代码:
+void Sexy::iPhoneOSGraphicsDriver::AddDeviceImage()
+{
+  ;
+}
+
+
+10917. __ZN4Sexy22iPhoneOSGraphicsDriver17RemoveDeviceImageEPNS_11DeviceImageE  (Address: 0x44879c)
+伪c代码:
+void Sexy::iPhoneOSGraphicsDriver::RemoveDeviceImage()
+{
+  ;
+}
+
+
+10918. __ZN4Sexy22iPhoneOSGraphicsDriver12Remove3DDataEPNS_11MemoryImageE  (Address: 0x4487a0)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::Remove3DData(int a1)
+{
+  int v1; // r2
+
+  v1 = *(_DWORD *)(a1 + 3128);
+  if ( v1 )
+    return (*(int (__fastcall **)(_DWORD))(*(_DWORD *)v1 + 124))(*(_DWORD *)(a1 + 3128));
+  else
+    return (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(a1 + 3132) + 124))(*(_DWORD *)(a1 + 3132));
+}
+
+
+10919. __ZN4Sexy22iPhoneOSGraphicsDriver12WindowResizeEii  (Address: 0x4487dc)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGraphicsDriver::WindowResize(Sexy::iPhoneOSGraphicsDriver *this, int a2, int a3)
+{
+  ;
+}
+
+
+10920. __ZN4Sexy22iPhoneOSGraphicsDriver10RemapMouseERiS1_  (Address: 0x4487e0)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGraphicsDriver::RemapMouse(Sexy::iPhoneOSGraphicsDriver *this, int *a2, int *a3)
+{
+  ;
+}
+
+
+10921. __ZN4Sexy22iPhoneOSGraphicsDriver14SetCursorImageEPNS_5ImageE  (Address: 0x4487e4)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::SetCursorImage(Sexy::iPhoneOSGraphicsDriver *this, Sexy::Image *a2)
+{
+  return 1;
+}
+
+
+10922. __ZN4Sexy22iPhoneOSGraphicsDriver12SetCursorPosEii  (Address: 0x4487ec)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGraphicsDriver::SetCursorPos(Sexy::iPhoneOSGraphicsDriver *this, int a2, int a3)
+{
+  ;
+}
+
+
+10923. __ZN4Sexy22iPhoneOSGraphicsDriver12RemoveShaderEPKv  (Address: 0x4487f0)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGraphicsDriver::RemoveShader(Sexy::iPhoneOSGraphicsDriver *this, const void *a2)
+{
+  ;
+}
+
+
+10924. __ZN4Sexy22iPhoneOSGraphicsDriver28CreateRenderEffectDefinitionEmPKvPKc  (Address: 0x4487f4)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::CreateRenderEffectDefinition(
+        Sexy::iPhoneOSGraphicsDriver *this,
+        unsigned int a2,
+        const void *a3,
+        const char *a4)
+{
+  return 0;
+}
+
+
+10925. __ZN4Sexy22iPhoneOSGraphicsDriver19CreateDeviceSurfaceEv  (Address: 0x4487fc)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::CreateDeviceSurface(Sexy::iPhoneOSGraphicsDriver *this)
+{
+  return 0;
+}
+
+
+10926. __ZN4Sexy22iPhoneOSGraphicsDriver20GetNativeDisplayInfoEv  (Address: 0x448804)
+伪c代码:
+char *__fastcall Sexy::iPhoneOSGraphicsDriver::GetNativeDisplayInfo(Sexy::iPhoneOSGraphicsDriver *this)
+{
+  return (char *)this + 4;
+}
+
+
+10927. __ZN4Sexy22iPhoneOSGraphicsDriver15GetRenderDeviceEv  (Address: 0x44880c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::GetRenderDevice(Sexy::iPhoneOSGraphicsDriver *this)
+{
+  char *v1; // r1
+  char *v2; // r0
+  int v3; // t1
+
+  v1 = (char *)this + 3132;
+  v3 = *((_DWORD *)this + 782);
+  v2 = (char *)this + 3128;
+  if ( !v3 )
+    v2 = v1;
+  return *(_DWORD *)v2;
+}
+
+
+10928. __ZN4Sexy22iPhoneOSGraphicsDriver17GetRenderDevice3DEv  (Address: 0x448828)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::GetRenderDevice3D(Sexy::iPhoneOSGraphicsDriver *this)
+{
+  char *v1; // r1
+  char *v2; // r0
+  int v3; // t1
+
+  v1 = (char *)this + 3132;
+  v3 = *((_DWORD *)this + 782);
+  v2 = (char *)this + 3128;
+  if ( !v3 )
+    v2 = v1;
+  return *(_DWORD *)v2;
+}
+
+
+10929. __ZN4Sexy22iPhoneOSGraphicsDriver14GetAspectRatioEv  (Address: 0x448844)
+伪c代码:
+_QWORD *__fastcall Sexy::iPhoneOSGraphicsDriver::GetAspectRatio(_QWORD *this, int a2)
+{
+  *this = *(_QWORD *)(a2 + 3160);
+  return this;
+}
+
+
+10930. __ZN4Sexy22iPhoneOSGraphicsDriver15GetDisplayWidthEv  (Address: 0x448854)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::GetDisplayWidth(Sexy::iPhoneOSGraphicsDriver *this)
+{
+  return *((_DWORD *)this + 796);
+}
+
+
+10931. __ZN4Sexy22iPhoneOSGraphicsDriver16GetDisplayHeightEv  (Address: 0x44885c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::GetDisplayHeight(Sexy::iPhoneOSGraphicsDriver *this)
+{
+  return *((_DWORD *)this + 797);
+}
+
+
+10932. __ZN4Sexy22iPhoneOSGraphicsDriver11GetCritSectEv  (Address: 0x448864)
+伪c代码:
+char *__fastcall Sexy::iPhoneOSGraphicsDriver::GetCritSect(Sexy::iPhoneOSGraphicsDriver *this)
+{
+  return (char *)this + 3212;
+}
+
+
+10933. __ZN4Sexy22iPhoneOSGraphicsDriver31SetRotationForDeviceOrientationEf  (Address: 0x448870)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGraphicsDriver::SetRotationForDeviceOrientation(
+        Sexy::iPhoneOSGraphicsDriver *this,
+        float a2)
+{
+  ;
+}
+
+
+10934. __ZN4Sexy22iPhoneOSGraphicsDriver7AddMeshEPNS_4MeshE  (Address: 0x448874)
+伪c代码:
+void Sexy::iPhoneOSGraphicsDriver::AddMesh()
+{
+  ;
+}
+
+
+10935. __ZN4Sexy22iPhoneOSGraphicsDriver10RemoveMeshEPNS_4MeshE  (Address: 0x448878)
+伪c代码:
+void Sexy::iPhoneOSGraphicsDriver::RemoveMesh()
+{
+  ;
+}
+
+
+10936. __ZN4Sexy22iPhoneOSGraphicsDriver19GetRenderModeStringENS_15IGraphicsDriver11ERenderModeEmbb  (Address: 0x44887c)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGraphicsDriver::GetRenderModeString(int a1, int a2)
+{
+  _BYTE v3[8]; // [sp+8h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v3, a2);
+  std::string::string(a1, "", v3);
+  std::allocator<char>::~allocator(v3);
+}
+
+
+10937. __ZN4Sexy22iPhoneOSGraphicsDriver8LoadMeshERKSsPNS_12MeshListenerE  (Address: 0x44896c)
+伪c代码:
+Sexy::Mesh *__fastcall Sexy::iPhoneOSGraphicsDriver::LoadMesh(int a1, int a2, int a3)
+{
+  int v3; // r0
+  Sexy::Mesh *v4; // r5
+  int v6; // r0
+  pthread_mutex_t *v10; // [sp+10h] [bp-98h]
+  Sexy::Mesh *v11; // [sp+14h] [bp-94h]
+
+  v10 = (pthread_mutex_t *)(a1 + 3212);
+  pthread_mutex_lock((pthread_mutex_t *)(a1 + 3212));
+  v11 = (Sexy::Mesh *)operator new(0x18u);
+  Sexy::Mesh::Mesh(v11);
+  *((_DWORD *)v11 + 2) = a3;
+  std::string::operator=((char *)v11 + 4, a2);
+  v3 = *(_DWORD *)(a1 + 3132);
+  if ( v3 )
+  {
+    v4 = v11;
+    if ( !(*(int (__fastcall **)(int, Sexy::Mesh *))(*(_DWORD *)v3 + 300))(v3, v11) )
+    {
+      v4 = 0;
+      if ( v11 )
+      {
+LABEL_4:
+        Sexy::Mesh::~Mesh(v11);
+        v4 = 0;
+        operator delete(v11);
+      }
+    }
+  }
+  else
+  {
+    v4 = v11;
+    v6 = *(_DWORD *)(a1 + 3128);
+    if ( v6 )
+    {
+      v4 = v11;
+      if ( !(*(int (__fastcall **)(int, Sexy::Mesh *))(*(_DWORD *)v6 + 300))(v6, v11) )
+      {
+        v4 = 0;
+        if ( v11 )
+          goto LABEL_4;
+      }
+    }
+  }
+  pthread_mutex_unlock(v10);
+  return v4;
+}
+
+
+10938. __ZN4Sexy22iPhoneOSGraphicsDriver17GetOptimizedImageERKSsbb  (Address: 0x448bb8)
+伪c代码:
+Sexy::DeviceImage *__fastcall Sexy::iPhoneOSGraphicsDriver::GetOptimizedImage(
+        Sexy **this,
+        const std::string *a2,
+        const std::string *a3,
+        bool a4)
+{
+  bool v5; // [sp+0h] [bp-8h]
+
+  if ( this[783] )
+    return Sexy::GetGL20OptimizedImage(this[783], a2, a3, a4, v5);
+  else
+    return Sexy::GetGL11OptimizedImage(this[782], a2, a3, a4, v5);
+}
+
+
+10939. __ZN4Sexy22iPhoneOSGraphicsDriver21GetImageFromResStreamERKSsPvPNS_28ResStreamFileGPULocationInfoE  (Address: 0x448be4)
+伪c代码:
+Sexy::DeviceImage *__fastcall Sexy::iPhoneOSGraphicsDriver::GetImageFromResStream(int a1, int a2, int a3, int a4)
+{
+  if ( *(_DWORD *)(a1 + 3128) )
+    return Sexy::GetGL11ImageFromResStream(*(_DWORD *)(a1 + 3128), a2, a3, a4);
+  else
+    return Sexy::GetGL20ImageFromResStream(*(_DWORD *)(a1 + 3132), a2, a3, a4);
+}
+
+
+10940. __ZN4Sexy22iPhoneOSGraphicsDriver14GetScreenImageEv  (Address: 0x448c10)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::GetScreenImage(Sexy::iPhoneOSGraphicsDriver *this)
+{
+  if ( *((_DWORD *)this + 782) )
+    return *((_DWORD *)this + 815);
+  else
+    return Sexy::GetGL20ScreenImage(*((_DWORD *)this + 783));
+}
+
+
+10941. __ZN4Sexy22iPhoneOSGraphicsDriver6RedrawEPNS_5TRectIiEE  (Address: 0x448c38)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::Redraw(int a1)
+{
+  int v1; // r2
+  int GL20ScreenImage; // r0
+  int *v4; // r1
+  int v5; // r0
+  Sexy::iPhoneOSAppDriver *v6; // r1
+  int v8; // [sp+8h] [bp-4h]
+
+  v1 = *(_DWORD *)(a1 + 3128);
+  if ( v1 )
+  {
+    (*(void (__fastcall **)(_DWORD, int))(*(_DWORD *)v1 + 92))(*(_DWORD *)(a1 + 3128), 2);
+    Sexy::SetGL11RenderTargetFBO(*(_DWORD *)(a1 + 3128));
+  }
+  else
+  {
+    (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)(a1 + 3132) + 92))(*(_DWORD *)(a1 + 3132), 2);
+    Sexy::SetGL20RenderTargetFBO(*(_DWORD *)(a1 + 3132));
+    GL20ScreenImage = Sexy::GetGL20ScreenImage(*(_DWORD *)(a1 + 3132));
+    v4 = *(int **)(a1 + 3264);
+    if ( v4 == (int *)GL20ScreenImage )
+      Sexy::GL20BltSwapScreen(*(Sexy **)(a1 + 3132), (Sexy::RenderDevice3D *)v4, 0, 0, v4[5], v4[6], v8);
+  }
+  v5 = *(_DWORD *)(a1 + 3128);
+  if ( !v5 )
+    v5 = *(_DWORD *)(a1 + 3132);
+  (*(void (__fastcall **)(int, int))(*(_DWORD *)v5 + 92))(v5, 2);
+  Sexy::PresentGLView(*(id **)(a1 + 3136), v6);
+  pc_glClearColor(0.0, 0.0, 0.0, 1.0);
+  glClear(0x4000u);
+  return 1;
+}
+
+
+10942. __ZN4Sexy22iPhoneOSGraphicsDriver24DetermineScreenImageTypeEv  (Address: 0x448d10)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGraphicsDriver::DetermineScreenImageType(int this)
+{
+  int v1; // r4
+  int v2; // r5
+  Sexy::Image *v3; // [sp+0h] [bp-8h]
+
+  if ( !*(_DWORD *)(this + 3128) )
+  {
+    v1 = this;
+    Sexy::SetGL20BackbufferImages(
+      *(Sexy **)(this + 3136),
+      *(Sexy::iPhoneOSAppDriver **)(v1 + 3132),
+      *(Sexy::RenderDevice3D **)(v1 + 3260),
+      *(Sexy::Image **)(v1 + 3264),
+      v3);
+    v2 = *(_DWORD *)(*(_DWORD *)(v1 + 3140) + 768);
+    this = (*(int (__fastcall **)(int))(*(_DWORD *)v1 + 48))(v1);
+    *(_DWORD *)(v2 + 88) = this;
+  }
+  return this;
+}
+
+
+10943. __ZN4Sexy22iPhoneOSGraphicsDriverD0Ev  (Address: 0x448d5c)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGraphicsDriver::~iPhoneOSGraphicsDriver(pthread_mutex_t *this)
+{
+  this->__sig = (__int32)off_547718;
+  pthread_mutex_destroy(this + 73);
+  operator delete(this);
+}
+
+
+10944. __ZN4Sexy22iPhoneOSGraphicsDriverD1Ev  (Address: 0x448d8c)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGraphicsDriver::~iPhoneOSGraphicsDriver(pthread_mutex_t *this)
+{
+  this->__sig = (__int32)off_547718;
+  pthread_mutex_destroy(this + 73);
+}
+
+
+10945. __ZN4Sexy22iPhoneOSGraphicsDriver23ReInitForDeviceRotationENS_14UI_ORIENTATIONE  (Address: 0x448db0)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGraphicsDriver::ReInitForDeviceRotation(int a1, Sexy::iPhoneOSAppDriver *a2)
+{
+  int v2; // r0
+  int v3; // r0
+  Sexy::DeviceImage *v4; // r4
+  int v5; // r0
+  int v6; // r0
+  Sexy::Image *v7; // r3
+  Sexy::iPhoneOSAppDriver *v8; // r1
+  Sexy *v9; // r0
+  Sexy::DeviceImage *v10; // r5
+  int v11; // r0
+  int v12; // r0
+  int v13; // r6
+  Sexy::Image *v14; // [sp+0h] [bp-A8h]
+  int v16; // [sp+8h] [bp-A0h]
+
+  Sexy::SetGLViewContext(*(id **)(a1 + 3136), a2);
+  v16 = *(_DWORD *)(a1 + 3128);
+  if ( v16 )
+    Sexy::SetGL11RenderTargetImage(v16);
+  else
+    Sexy::SetGL20RenderTargetImage(*(_DWORD *)(a1 + 3132));
+  if ( *(_DWORD *)(a1 + 3260) )
+  {
+    (*(void (__fastcall **)(_DWORD))(**(_DWORD **)(a1 + 3136) + 36))(*(_DWORD *)(a1 + 3136));
+    v2 = *(_DWORD *)(a1 + 3260);
+    if ( v2 )
+      (*(void (__fastcall **)(int))(*(_DWORD *)v2 + 4))(v2);
+    *(_DWORD *)(a1 + 3260) = 0;
+  }
+  if ( *(_DWORD *)(a1 + 3264) )
+  {
+    (*(void (__fastcall **)(_DWORD))(**(_DWORD **)(a1 + 3136) + 36))(*(_DWORD *)(a1 + 3136));
+    v3 = *(_DWORD *)(a1 + 3264);
+    if ( v3 )
+      (*(void (__fastcall **)(int))(*(_DWORD *)v3 + 4))(v3);
+    *(_DWORD *)(a1 + 3264) = 0;
+  }
+  v4 = (Sexy::DeviceImage *)operator new(0xC8u);
+  Sexy::DeviceImage::DeviceImage(v4, *(Sexy::SexyAppBase **)(a1 + 3140));
+  *(_DWORD *)(a1 + 3260) = v4;
+  *((_DWORD *)v4 + 1) |= 0x10u;
+  v5 = *(_DWORD *)(a1 + 3260);
+  if ( (unsigned int)a2 - 1 > 1 )
+  {
+    *(_DWORD *)(v5 + 20) = *(_DWORD *)(a1 + 3156);
+    v6 = *(_DWORD *)(a1 + 3152);
+  }
+  else
+  {
+    *(_DWORD *)(v5 + 20) = *(_DWORD *)(a1 + 3152);
+    v6 = *(_DWORD *)(a1 + 3156);
+  }
+  *(_DWORD *)(*(_DWORD *)(a1 + 3260) + 24) = v6;
+  *(_DWORD *)(*(_DWORD *)(a1 + 3260) + 64) = 0;
+  (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD))(**(_DWORD **)(a1 + 3260) + 120))(*(_DWORD *)(a1 + 3260), 0, 0);
+  *(_DWORD *)(a1 + 3264) = 0;
+  v8 = *(Sexy::iPhoneOSAppDriver **)(a1 + 3128);
+  v9 = *(Sexy **)(a1 + 3136);
+  if ( v8 )
+    goto LABEL_21;
+  if ( !*(_BYTE *)(*((_DWORD *)v9 + 1) + 1764) )
+    goto LABEL_22;
+  v10 = (Sexy::DeviceImage *)operator new(0xC8u);
+  Sexy::DeviceImage::DeviceImage(v10, *(Sexy::SexyAppBase **)(a1 + 3140));
+  *(_DWORD *)(a1 + 3264) = v10;
+  *((_DWORD *)v10 + 1) |= 0x10u;
+  v11 = *(_DWORD *)(a1 + 3264);
+  if ( (unsigned int)a2 - 1 > 1 )
+  {
+    *(_DWORD *)(v11 + 20) = *(_DWORD *)(a1 + 3156);
+    v12 = *(_DWORD *)(a1 + 3152);
+  }
+  else
+  {
+    *(_DWORD *)(v11 + 20) = *(_DWORD *)(a1 + 3152);
+    v12 = *(_DWORD *)(a1 + 3156);
+  }
+  *(_DWORD *)(*(_DWORD *)(a1 + 3264) + 24) = v12;
+  *(_DWORD *)(*(_DWORD *)(a1 + 3264) + 64) = 0;
+  (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD))(**(_DWORD **)(a1 + 3264) + 120))(*(_DWORD *)(a1 + 3264), 0, 0);
+  Sexy::Image::CreateRenderData(*(Sexy::Image **)(a1 + 3264));
+  v8 = *(Sexy::iPhoneOSAppDriver **)(a1 + 3128);
+  v9 = *(Sexy **)(a1 + 3136);
+  if ( v8 )
+  {
+LABEL_21:
+    Sexy::SetGL11BackbufferImage(v9, v8, *(Sexy::RenderDevice3D **)(a1 + 3260), v7);
+    Sexy::SetGL11RenderTargetImage(*(_DWORD *)(a1 + 3128));
+  }
+  else
+  {
+LABEL_22:
+    Sexy::SetGL20BackbufferImages(
+      v9,
+      *(Sexy::iPhoneOSAppDriver **)(a1 + 3132),
+      *(Sexy::RenderDevice3D **)(a1 + 3260),
+      *(Sexy::Image **)(a1 + 3264),
+      v14);
+    v13 = *(_DWORD *)(*(_DWORD *)(a1 + 3140) + 768);
+    *(_DWORD *)(v13 + 88) = (*(int (__fastcall **)(int))(*(_DWORD *)a1 + 48))(a1);
+  }
+}
+
+
+10946. __ZN4Sexy22iPhoneOSGraphicsDriver4InitENS_14UI_ORIENTATIONE  (Address: 0x449188)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGraphicsDriver::Init(int a1, Sexy::iPhoneOSAppDriver *a2, int *a3)
+{
+  int v5; // r0
+  int v6; // r6
+  int v7; // r11
+  Sexy::iPhoneOSAppDriver *v8; // r1
+  int v9; // r8
+  float v10; // r2
+  int *v11; // r3
+  bool v12; // cc
+  int v13; // r1
+  int v14; // r6
+  int v15; // r0
+  int v16; // r6
+  int v17; // r0
+  int v18; // [sp+0h] [bp-1Ch] BYREF
+  int v19[6]; // [sp+4h] [bp-18h] BYREF
+
+  v5 = *(_DWORD *)(a1 + 3140);
+  v6 = *(_DWORD *)(v5 + 108);
+  v7 = *(_DWORD *)(v5 + 112);
+  Sexy::GetScreenSizeInPoints((Sexy *)&v18, v19, a3);
+  v9 = v6;
+  if ( v6 < v7 )
+    v9 = v7;
+  if ( Sexy::CanSetGLViewScaleFactor(*(id **)(a1 + 3136), v8) )
+  {
+    if ( v7 < v6 )
+      v6 = v7;
+    v12 = v6 <= v18;
+    if ( v6 <= v18 )
+      v12 = v9 <= v19[0];
+    if ( !v12 )
+      Sexy::SetGLViewScaleFactor(*(id **)(a1 + 3136), (Sexy::iPhoneOSAppDriver *)0x40000000, v10);
+  }
+  Sexy::GetGLViewSize(*(Sexy **)(a1 + 3136), (Sexy::iPhoneOSAppDriver *)(a1 + 3152), (int *)(a1 + 3156), v11);
+  Sexy::Ratio::Set((Sexy::Ratio *)(a1 + 3160), *(_DWORD *)(a1 + 3152), *(_DWORD *)(a1 + 3156));
+  *(_DWORD *)(a1 + 3184) = *(_DWORD *)(a1 + 3152);
+  *(_DWORD *)(a1 + 3188) = *(_DWORD *)(a1 + 3156);
+  v13 = *(_DWORD *)(a1 + 3164);
+  *(_DWORD *)(a1 + 3192) = *(_DWORD *)(a1 + 3160);
+  *(_DWORD *)(a1 + 3196) = v13;
+  *(_DWORD *)(a1 + 3148) = 0;
+  v14 = *(_DWORD *)(a1 + 3128);
+  if ( v14 )
+  {
+    v15 = (*(int (__fastcall **)(int))(*(_DWORD *)a1 + 16))(a1);
+    Sexy::SetGL11RenderModeFlags(v14, v15);
+    Sexy::SetGL11FramebufferSize(*(_DWORD *)(a1 + 3128), *(_DWORD *)(a1 + 3152), *(_DWORD *)(a1 + 3156));
+  }
+  else
+  {
+    v16 = *(_DWORD *)(a1 + 3132);
+    v17 = (*(int (__fastcall **)(int))(*(_DWORD *)a1 + 16))(a1);
+    Sexy::SetGL20RenderModeFlags(v16, v17);
+    Sexy::SetGL20FramebufferSize(*(_DWORD *)(a1 + 3132), *(_DWORD *)(a1 + 3152), *(_DWORD *)(a1 + 3156));
+  }
+  Sexy::iPhoneOSGraphicsDriver::ReInitForDeviceRotation(a1, a2);
+}
+
+
+10947. __ZN4Sexy22iPhoneOSGraphicsDriverC1EPNS_17iPhoneOSAppDriverEPNS_11SexyAppBaseE  (Address: 0x4492d0)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGraphicsDriver::iPhoneOSGraphicsDriver(
+        pthread_mutex_t *this,
+        Sexy::iPhoneOSAppDriver *a2,
+        Sexy::SexyAppBase *a3)
+{
+  Sexy::iPhoneOSGraphicsDriver::iPhoneOSGraphicsDriver(this, a2, a3);
+}
+
+
+10950. __GLOBAL__I__ZN4Sexy22iPhoneOSGraphicsDriverC2EPNS_17iPhoneOSAppDriverEPNS_11SexyAppBaseE  (Address: 0x44931c)
+伪c代码:
+int `global constructor keyed to'Sexy::iPhoneOSGraphicsDriver::iPhoneOSGraphicsDriver()
+{
+  Sexy::EaseFunction::EaseFunction((int)&_MergedGlobals_119, 1.0, 1.0, 0.5, 0.5);
+  Sexy::EaseFunction::EaseFunction((int)&unk_620404, 0.0, 1.0, 1.0, 1.0);
+  Sexy::EaseFunction::EaseFunction((int)&unk_620428, 1.0, 0.0, 0.0, 0.0);
+  return Sexy::EaseFunction::EaseFunction((int)&unk_62044C, 1.0, 1.0, 0.5, 0.5);
+}
+

@@ -1,0 +1,154 @@
+
+8914. __ZN4Sexy4Mesh11SetListenerEPNS_12MeshListenerE  (Address: 0x361b10)
+伪c代码:
+int __fastcall Sexy::Mesh::SetListener(int result, int a2)
+{
+  *(_DWORD *)(result + 8) = a2;
+  return result;
+}
+
+
+8915. __ZN4Sexy4Mesh7CleanupEv  (Address: 0x361b18)
+伪c代码:
+char *__fastcall Sexy::Mesh::Cleanup(Sexy::Mesh *this)
+{
+  char *v2; // r4
+  char *v3; // r5
+  char *result; // r0
+  int v5; // r0
+  char *v6; // r5
+
+  v2 = (char *)this + 16;
+  v3 = (char *)*((_DWORD *)this + 4);
+  if ( v3 == (char *)this + 16 )
+  {
+    result = (char *)*((_DWORD *)this + 4);
+  }
+  else
+  {
+    do
+    {
+      v5 = *((_DWORD *)v3 + 2);
+      if ( v5 )
+        (*(void (__fastcall **)(int))(*(_DWORD *)v5 + 4))(v5);
+      v3 = *(char **)v3;
+    }
+    while ( v3 != v2 );
+    result = (char *)*((_DWORD *)this + 4);
+  }
+  if ( v2 != result )
+  {
+    do
+    {
+      v6 = *(char **)result;
+      operator delete(result);
+      result = v6;
+    }
+    while ( v2 != v6 );
+  }
+  *((_DWORD *)this + 4) = v2;
+  *((_DWORD *)this + 5) = v2;
+  return result;
+}
+
+
+8916. __ZN4Sexy4MeshD2Ev  (Address: 0x361b8c)
+伪c代码:
+void __fastcall Sexy::Mesh::~Mesh(Sexy::Mesh *this)
+{
+  char *v1; // r4
+  char *v2; // r0
+  int v3; // r0
+  char *v4; // r4
+  char *v5; // r0
+  char *v6; // r4
+  int v7; // [sp+0h] [bp-A0h]
+  char **v9; // [sp+8h] [bp-98h]
+  char *v10; // [sp+Ch] [bp-94h]
+
+  *(_DWORD *)this = &off_546180;
+  v7 = *((_DWORD *)this + 2);
+  if ( v7 )
+    (*(void (__fastcall **)(int, Sexy::Mesh *))(*(_DWORD *)v7 + 28))(v7, this);
+  v9 = (char **)((char *)this + 16);
+  v1 = (char *)*((_DWORD *)this + 4);
+  v10 = (char *)this + 16;
+  if ( v1 == (char *)this + 16 )
+  {
+    v2 = (char *)*((_DWORD *)this + 4);
+  }
+  else
+  {
+    do
+    {
+      v3 = *((_DWORD *)v1 + 2);
+      if ( v3 )
+        (*(void (__fastcall **)(int))(*(_DWORD *)v3 + 4))(v3);
+      v1 = *(char **)v1;
+    }
+    while ( v1 != v10 );
+    v2 = *v9;
+  }
+  if ( v10 != v2 )
+  {
+    do
+    {
+      v4 = *(char **)v2;
+      operator delete(v2);
+      v2 = v4;
+    }
+    while ( v10 != v4 );
+  }
+  *v9 = v10;
+  *((_DWORD *)this + 5) = v10;
+  (*(void (__fastcall **)(_DWORD, Sexy::Mesh *))(**(_DWORD **)(Sexy::gSexyAppBase + 16) + 116))(
+    *(_DWORD *)(Sexy::gSexyAppBase + 16),
+    this);
+  v5 = *v9;
+  if ( v10 != *v9 )
+  {
+    do
+    {
+      v6 = *(char **)v5;
+      operator delete(v5);
+      v5 = v6;
+    }
+    while ( v10 != v6 );
+  }
+  std::string::~string((Sexy::Mesh *)((char *)this + 4));
+}
+
+
+8917. __ZN4Sexy4MeshD1Ev  (Address: 0x361e20)
+伪c代码:
+void __fastcall Sexy::Mesh::~Mesh(Sexy::Mesh *this)
+{
+  Sexy::Mesh::~Mesh(this);
+}
+
+
+8918. __ZN4Sexy4MeshC2Ev  (Address: 0x361e30)
+伪c代码:
+void __fastcall Sexy::Mesh::Mesh(Sexy::Mesh *this)
+{
+  *(_DWORD *)this = &off_546180;
+  std::string::string((Sexy::Mesh *)((char *)this + 4));
+  *((_DWORD *)this + 5) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 4) = (char *)this + 16;
+  *((_DWORD *)this + 5) = (char *)this + 16;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 3) = 0;
+  (*(void (__fastcall **)(_DWORD, Sexy::Mesh *))(**(_DWORD **)(Sexy::gSexyAppBase + 16) + 112))(
+    *(_DWORD *)(Sexy::gSexyAppBase + 16),
+    this);
+}
+
+
+8919. __ZN4Sexy4MeshC1Ev  (Address: 0x361fcc)
+伪c代码:
+void __fastcall Sexy::Mesh::Mesh(Sexy::Mesh *this)
+{
+  Sexy::Mesh::Mesh(this);
+}
+

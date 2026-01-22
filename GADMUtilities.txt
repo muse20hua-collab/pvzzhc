@@ -1,0 +1,99 @@
+6098. +[GADMUtilities replace:with:inString:]  (Address: 0x262eec)
+伪c代码:
+void __cdecl +[GADMUtilities replace:with:inString:](id a1, SEL a2, id a3, id a4, id a5)
+{
+  id v7; // r0
+
+  if ( a4 )
+  {
+    v7 = objc_msgSend(a5, "length");
+    objc_msgSend(a5, "replaceOccurrencesOfString:withString:options:range:", a3, a4, 2, 0, v7);
+  }
+}
+
+------------------------------
+
+6099. +[GADMUtilities mediationUrlFrom:adLocationId:adNetworkRefresh:allocationId:adNetworkId:qData:sessionId:sequenceNum:]  (Address: 0x262f30)
+伪c代码:
+id __cdecl +[GADMUtilities mediationUrlFrom:adLocationId:adNetworkRefresh:allocationId:adNetworkId:qData:sessionId:sequenceNum:](
+        id a1,
+        SEL a2,
+        id a3,
+        id a4,
+        char a5,
+        id a6,
+        id a7,
+        id a8,
+        id a9,
+        id a10)
+{
+  id v11; // r4
+  id v12; // r0
+  __CFString *v13; // r3
+  id v14; // r0
+
+  v11 = objc_msgSend(a3, "mutableCopy");
+  +[GADMUtilities replace:with:inString:](
+    &OBJC_CLASS___GADMUtilities,
+    "replace:with:inString:",
+    CFSTR("@gw_adlocid@"),
+    a4,
+    v11);
+  +[GADMUtilities replace:with:inString:](
+    &OBJC_CLASS___GADMUtilities,
+    "replace:with:inString:",
+    CFSTR("@gw_qdata@"),
+    a8,
+    v11);
+  v12 = +[GADRequest sdkVersion](&OBJC_CLASS___GADRequest, "sdkVersion");
+  +[GADMUtilities replace:with:inString:](
+    &OBJC_CLASS___GADMUtilities,
+    "replace:with:inString:",
+    CFSTR("@gw_sdkver@"),
+    v12,
+    v11);
+  +[GADMUtilities replace:with:inString:](
+    &OBJC_CLASS___GADMUtilities,
+    "replace:with:inString:",
+    CFSTR("@gw_sessid@"),
+    a9,
+    v11);
+  +[GADMUtilities replace:with:inString:](
+    &OBJC_CLASS___GADMUtilities,
+    "replace:with:inString:",
+    CFSTR("@gw_seqnum@"),
+    a10,
+    v11);
+  +[GADMUtilities replace:with:inString:](
+    &OBJC_CLASS___GADMUtilities,
+    "replace:with:inString:",
+    CFSTR("@gw_devid@"),
+    &stru_5483C0,
+    v11);
+  v13 = CFSTR("0");
+  if ( a5 )
+    v13 = CFSTR("1");
+  +[GADMUtilities replace:with:inString:](
+    &OBJC_CLASS___GADMUtilities,
+    "replace:with:inString:",
+    CFSTR("@gw_adnetrefresh@"),
+    v13,
+    v11);
+  +[GADMUtilities replace:with:inString:](
+    &OBJC_CLASS___GADMUtilities,
+    "replace:with:inString:",
+    CFSTR("@gw_adnetid@"),
+    a7,
+    v11);
+  +[GADMUtilities replace:with:inString:](
+    &OBJC_CLASS___GADMUtilities,
+    "replace:with:inString:",
+    CFSTR("@gw_allocid@"),
+    a6,
+    v11);
+  v14 = objc_msgSend(v11, "autorelease");
+  return MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v14);
+}
+
+------------------------------
+

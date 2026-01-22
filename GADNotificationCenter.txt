@@ -1,0 +1,86 @@
+5467. -[GADNotificationCenter postNotificationFromURL:object:]  (Address: 0x2500f4)
+伪c代码:
+void __cdecl -[GADNotificationCenter postNotificationFromURL:object:](
+        GADNotificationCenter *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  id v6; // r0
+  void *v7; // r6
+  id v8; // r4
+  id v9; // r0
+
+  v6 = +[GADNotification notificationFromURL:](&OBJC_CLASS___GADNotification, "notificationFromURL:", a3);
+  v7 = v6;
+  if ( v6 )
+  {
+    v8 = objc_msgSend(v6, "name");
+    v9 = objc_msgSend(v7, "parameters");
+    MEMORY[0x621D70](self, "postNotificationName:object:userInfo:", v8, a4, v9);
+  }
+}
+
+------------------------------
+
+5468. -[GADNotificationCenter delayedPosting:]  (Address: 0x250168)
+伪c代码:
+void __cdecl -[GADNotificationCenter delayedPosting:](GADNotificationCenter *self, SEL a2, id a3)
+{
+  id v5; // r5
+  id v6; // r0
+
+  v5 = objc_msgSend(a3, "objectForKey:", CFSTR("url"));
+  v6 = objc_msgSend(a3, "objectForKey:", CFSTR("object"));
+  -[GADNotificationCenter postNotificationFromURL:object:](self, "postNotificationFromURL:object:", v5, v6);
+}
+
+------------------------------
+
+5469. -[GADNotificationCenter postNotificationFromURL:object:withDelay:]  (Address: 0x2501c4)
+伪c代码:
+void __cdecl -[GADNotificationCenter postNotificationFromURL:object:withDelay:](
+        GADNotificationCenter *self,
+        SEL a2,
+        id a3,
+        id a4,
+        double a5)
+{
+  id v8; // r5
+
+  v8 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  objc_msgSend(v8, "setObject:forKey:", a3, CFSTR("url"));
+  if ( a4 )
+    objc_msgSend(v8, "setObject:forKey:", a4, CFSTR("object"));
+  MEMORY[0x621D74](self, "performSelector:withObject:afterDelay:", "delayedPosting:", v8, a5);
+}
+
+------------------------------
+
+5470. -[GADNotificationCenter postJSNotification:userInfo:webView:]  (Address: 0x250258)
+伪c代码:
+void __cdecl -[GADNotificationCenter postJSNotification:userInfo:webView:](
+        GADNotificationCenter *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5)
+{
+  id v7; // r4
+  id v8; // r0
+
+  v7 = MEMORY[0x621B0C](&OBJC_CLASS___NSMutableString, "string");
+  if ( a4 )
+  {
+    v8 = +[GADMacros jsonifyDictionary:](&OBJC_CLASS___GADMacros, "jsonifyDictionary:", a4);
+    objc_msgSend(v7, "appendFormat:", CFSTR("%@('%@', %@);"), CFSTR("AFMA_ReceiveMessage"), a3, v8);
+  }
+  else
+  {
+    objc_msgSend(v7, "appendFormat:", CFSTR("%@('%@');"), CFSTR("AFMA_ReceiveMessage"), a3);
+  }
+  objc_msgSend(a5, "stringByEvaluatingJavaScriptFromString:", v7);
+}
+
+------------------------------
+

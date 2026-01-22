@@ -1,0 +1,149 @@
+8103. -[FBDriverDelegate dialogDidNotCompleteWithUrl:]  (Address: 0x33623c)
+伪c代码:
+void __cdecl -[FBDriverDelegate dialogDidNotCompleteWithUrl:](FBDriverDelegate *self, SEL a2, id a3)
+{
+  IOSFacebookDriver *mDriver; // r4
+  IFBDialogListener *var13; // r0
+  bool v5; // zf
+
+  mDriver = self->mDriver;
+  var13 = mDriver->var13;
+  v5 = var13 == 0;
+  if ( var13 )
+    v5 = !mDriver->var17;
+  if ( !v5 )
+    (*(void (__fastcall **)(IFBDialogListener *, basic_string<char,std::char_traits<char>,std::allocator<char> > *))(*(_DWORD *)var13 + 4))(
+      var13,
+      &mDriver->var18);
+  mDriver->var17 = 0;
+}
+
+------------------------------
+
+8104. -[FBDriverDelegate dialogDidNotComplete:]  (Address: 0x336284)
+伪c代码:
+void __cdecl -[FBDriverDelegate dialogDidNotComplete:](FBDriverDelegate *self, SEL a2, id a3)
+{
+  IOSFacebookDriver *mDriver; // r4
+  IFBDialogListener *var13; // r0
+  bool v5; // zf
+
+  mDriver = self->mDriver;
+  var13 = mDriver->var13;
+  v5 = var13 == 0;
+  if ( var13 )
+    v5 = !mDriver->var17;
+  if ( !v5 )
+    (*(void (__fastcall **)(IFBDialogListener *, basic_string<char,std::char_traits<char>,std::allocator<char> > *))(*(_DWORD *)var13 + 4))(
+      var13,
+      &mDriver->var18);
+  mDriver->var17 = 0;
+}
+
+------------------------------
+
+8105. -[FBDriverDelegate initWithDriver:]  (Address: 0x3362cc)
+伪c代码:
+FBDriverDelegate *__cdecl -[FBDriverDelegate initWithDriver:](FBDriverDelegate *self, SEL a2, IOSFacebookDriver *a3)
+{
+  FBDriverDelegate *result; // r0
+  objc_super v5; // [sp+0h] [bp-10h] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___FBDriverDelegate;
+  result = MEMORY[0x622370](&v5, "init");
+  if ( result )
+    result->mDriver = a3;
+  return result;
+}
+
+------------------------------
+
+8106. -[FBDriverDelegate dialog:shouldOpenURLInExternalBrowser:]  (Address: 0x336328)
+伪c代码:
+char __cdecl -[FBDriverDelegate dialog:shouldOpenURLInExternalBrowser:](FBDriverDelegate *self, SEL a2, id a3, id a4)
+{
+  return Sexy::IOSFacebookDriver::DialogShouldOpenURLInExternalBrowser(
+           (Sexy::IOSFacebookDriver *)self->mDriver,
+           (FBDialog *)4,
+           (NSURL *)a4);
+}
+
+------------------------------
+
+8107. -[FBDriverDelegate dialog:didFailWithError:]  (Address: 0x33634c)
+伪c代码:
+void __cdecl -[FBDriverDelegate dialog:didFailWithError:](FBDriverDelegate *self, SEL a2, id a3, id a4)
+{
+  Sexy::IOSFacebookDriver::DialogDidFailWithError(
+    (Sexy::IOSFacebookDriver *)self->mDriver,
+    (FBDialog *)4,
+    (NSError *)a4);
+}
+
+------------------------------
+
+8108. -[FBDriverDelegate dialogCompleteWithUrl:]  (Address: 0x336370)
+伪c代码:
+void __cdecl -[FBDriverDelegate dialogCompleteWithUrl:](FBDriverDelegate *self, SEL a2, id a3)
+{
+  Sexy::IOSFacebookDriver::DialogCompleteWithUrl((Sexy::IOSFacebookDriver *)self->mDriver, (NSURL *)a3);
+}
+
+------------------------------
+
+8109. -[FBDriverDelegate dialogDidComplete:]  (Address: 0x336394)
+伪c代码:
+void __cdecl -[FBDriverDelegate dialogDidComplete:](FBDriverDelegate *self, SEL a2, id a3)
+{
+  Sexy::IOSFacebookDriver::DialogDidComplete((Sexy::IOSFacebookDriver *)self->mDriver, (FBDialog *)4);
+}
+
+------------------------------
+
+8110. -[FBDriverDelegate fbDidLogout]  (Address: 0x3363b4)
+伪c代码:
+void __cdecl -[FBDriverDelegate fbDidLogout](FBDriverDelegate *self, SEL a2)
+{
+  IOSFacebookDriver *mDriver; // r4
+
+  mDriver = self->mDriver;
+  std::string::clear((std::string *)&mDriver->var10);
+  (*((void (__fastcall **)(IOSFacebookDriver *))mDriver->var0 + 27))(mDriver);
+  Sexy::BaseFacebookDriver::FireDidLogout((Sexy::BaseFacebookDriver *)mDriver);
+}
+
+------------------------------
+
+8111. -[FBDriverDelegate fbDidNotLogin:]  (Address: 0x3363f0)
+伪c代码:
+void __cdecl -[FBDriverDelegate fbDidNotLogin:](FBDriverDelegate *self, SEL a2, char a3)
+{
+  Sexy::BaseFacebookDriver::FireDidNotLogin((Sexy::BaseFacebookDriver *)self->mDriver, a3 != 0);
+}
+
+------------------------------
+
+8112. -[FBDriverDelegate fbDidLogin]  (Address: 0x33641c)
+伪c代码:
+void __cdecl -[FBDriverDelegate fbDidLogin](FBDriverDelegate *self, SEL a2)
+{
+  IOSFacebookDriver *mDriver; // r4
+  id v3; // r0
+  id v4; // r0
+  id v5; // r0
+  double v6; // r0
+
+  mDriver = self->mDriver;
+  v3 = objc_msgSend(mDriver->var14, "accessToken");
+  v4 = objc_msgSend(v3, "cStringUsingEncoding:", 1);
+  std::string::operator=(&mDriver->var3, v4);
+  v5 = objc_msgSend(mDriver->var14, "expirationDate");
+  LODWORD(v6) = objc_msgSend(v5, "timeIntervalSince1970");
+  mDriver->var4 = (int)floor(v6);
+  (*((void (__fastcall **)(IOSFacebookDriver *))mDriver->var0 + 29))(mDriver);
+  (*((void (__fastcall **)(IOSFacebookDriver *))mDriver->var0 + 19))(mDriver);
+}
+
+------------------------------
+

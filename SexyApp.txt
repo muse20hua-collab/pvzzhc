@@ -1,0 +1,1044 @@
+
+10555. __ZN4Sexy7SexyApp16OpenHTMLTemplateERKSsRKSt3mapISsSsSt4lessISsESaISt4pairIS1_SsEEE  (Address: 0x42432c)
+伪c代码:
+int Sexy::SexyApp::OpenHTMLTemplate()
+{
+  return 0;
+}
+
+
+10556. __ZN4Sexy7SexyApp20ShouldCheckForUpdateEv  (Address: 0x424334)
+伪c代码:
+int __fastcall Sexy::SexyApp::ShouldCheckForUpdate(Sexy::SexyApp *this)
+{
+  return 0;
+}
+
+
+10557. __ZN4Sexy7SexyApp12PreTerminateEv  (Address: 0x42433c)
+伪c代码:
+void __fastcall Sexy::SexyApp::PreTerminate(Sexy::SexyApp *this)
+{
+  ;
+}
+
+
+10558. __ZN4Sexy7SexyApp13OpenUpdateURLEv  (Address: 0x424340)
+伪c代码:
+int __fastcall Sexy::SexyApp::OpenUpdateURL(Sexy::SexyApp *this)
+{
+  return (*(int (__fastcall **)(Sexy::SexyApp *))(*(_DWORD *)this + 176))(this);
+}
+
+
+10559. __ZN4Sexy7SexyApp34HandleNotifyGameMessageCommandLineERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x424358)
+伪c代码:
+void Sexy::SexyApp::HandleNotifyGameMessageCommandLine()
+{
+  ;
+}
+
+
+10560. __ZN4Sexy7SexyApp14PreDisplayHookEv  (Address: 0x42435c)
+伪c代码:
+void __fastcall Sexy::SexyApp::PreDisplayHook(Sexy::SexyApp *this)
+{
+  ;
+}
+
+
+10561. __ZN4Sexy7SexyApp12UpdateFramesEv  (Address: 0x424360)
+伪c代码:
+void __fastcall Sexy::SexyApp::UpdateFrames(Sexy::SexyApp *this)
+{
+  Sexy::SexyAppBase::UpdateFrames(this);
+}
+
+
+10562. __ZN4Sexy7SexyApp4InitEv  (Address: 0x424370)
+伪c代码:
+int __fastcall Sexy::SexyApp::Init(Sexy::SexyApp *this)
+{
+  int result; // r0
+
+  Sexy::SexyAppBase::Init(this);
+  if ( Sexy::SexyAppBase::IsScreenSaver(this) )
+    *((_BYTE *)this + 1788) = 1;
+  result = *((_DWORD *)this + 455) + 1;
+  *((_DWORD *)this + 455) = result;
+  return result;
+}
+
+
+10563. __ZN4Sexy7SexyApp18InitPropertiesHookEv  (Address: 0x4243a4)
+伪c代码:
+void __fastcall Sexy::SexyApp::InitPropertiesHook(Sexy::SexyApp *this)
+{
+  int v1; // r1
+  _BOOL4 v2; // r4
+  int v3; // r1
+  int Boolean; // r4
+  Sexy::SexyApp *v5; // r1
+  int v6; // r1
+  _BYTE v8[8]; // [sp+10h] [bp-128h] BYREF
+  _BYTE v9[8]; // [sp+18h] [bp-120h] BYREF
+  _BYTE v10[8]; // [sp+20h] [bp-118h] BYREF
+  _BYTE v11[8]; // [sp+28h] [bp-110h] BYREF
+  _BYTE v12[8]; // [sp+30h] [bp-108h] BYREF
+  _BYTE v13[8]; // [sp+38h] [bp-100h] BYREF
+  _BYTE v14[8]; // [sp+40h] [bp-F8h] BYREF
+  _BYTE v15[8]; // [sp+48h] [bp-F0h] BYREF
+  _BYTE v16[8]; // [sp+50h] [bp-E8h] BYREF
+  _BYTE v17[8]; // [sp+58h] [bp-E0h] BYREF
+  _BYTE v18[8]; // [sp+60h] [bp-D8h] BYREF
+  _BYTE v19[8]; // [sp+68h] [bp-D0h] BYREF
+  _BYTE v20[8]; // [sp+70h] [bp-C8h] BYREF
+  _BYTE v21[8]; // [sp+78h] [bp-C0h] BYREF
+  _BYTE v22[8]; // [sp+80h] [bp-B8h] BYREF
+  _BYTE v23[8]; // [sp+88h] [bp-B0h] BYREF
+  _BYTE v24[8]; // [sp+90h] [bp-A8h] BYREF
+  _BYTE v25[8]; // [sp+98h] [bp-A0h] BYREF
+  _BYTE v26[8]; // [sp+A0h] [bp-98h] BYREF
+
+  if ( Sexy::SexyAppBase::IsScreenSaver(this) )
+    v2 = 0;
+  else
+    v2 = *((_BYTE *)this + 1790) != 0;
+  std::allocator<char>::allocator(v10, v1);
+  std::string::string(v9, "properties\\partner.xml", v10);
+  Sexy::SexyAppBase::LoadProperties(this, (const std::string *)v9, 0, v2, 1);
+  std::string::~string((std::string *)v9);
+  std::allocator<char>::~allocator(v10);
+  std::allocator<char>::allocator(v12, v3);
+  std::string::string(v11, "NoReg", v12);
+  Boolean = Sexy::SexyAppBase::GetBoolean(this, (const std::string *)v11, 0);
+  std::string::~string((std::string *)v11);
+  std::allocator<char>::~allocator(v12);
+  if ( Boolean )
+  {
+    v5 = this;
+    *((_BYTE *)this + 1812) = 1;
+    *((_BYTE *)this + 1813) = 1;
+  }
+  std::allocator<char>::allocator(v16, v5);
+  std::string::string(v15, "ProdName", v16);
+  Sexy::StringToSexyString((Sexy *)v17, (Sexy::SexyApp *)((char *)this + 64));
+  Sexy::SexyAppBase::GetString((int)v14, (int)this, (std::string *)v15, (int)v17);
+  Sexy::SexyStringToString((std::string *)v13, (int)v14);
+  std::string::operator=((char *)this + 64, v13);
+  std::string::~string((std::string *)v13);
+  std::wstring::~wstring(v14);
+  std::wstring::~wstring(v17);
+  std::string::~string((std::string *)v15);
+  std::allocator<char>::~allocator(v16);
+  if ( !*((_BYTE *)this + 814) )
+  {
+    std::allocator<char>::allocator(v19, v6);
+    std::string::string(v18, "DefaultWindowed", v19);
+    *((_BYTE *)this + 811) = Sexy::SexyAppBase::GetBoolean(
+                               this,
+                               (const std::string *)v18,
+                               *((unsigned __int8 *)this + 811));
+    std::string::~string((std::string *)v18);
+    std::allocator<char>::~allocator(v19);
+  }
+  std::allocator<char>::allocator(v21, v6);
+  std::string::string(v20, "Title", v21);
+  std::allocator<wchar_t>::allocator(v23);
+  std::wstring::basic_string(v22, &unk_4ED944, v23);
+  Sexy::SexyAppBase::GetString((int)v8, (int)this, (std::string *)v20, (int)v22);
+  std::wstring::~wstring(v22);
+  std::allocator<wchar_t>::~allocator(v23);
+  std::string::~string((std::string *)v20);
+  std::allocator<char>::~allocator(v21);
+  if ( std::wstring::length(v8) )
+  {
+    std::wstring::basic_string(v25, v8);
+    std::wstring::append(v25, " ");
+    Sexy::StringToSexyString((Sexy *)v26, (Sexy::SexyApp *)((char *)this + 844));
+    std::wstring::basic_string(v24, v25);
+    std::wstring::append(v24, v26);
+    std::wstring::operator=((char *)this + 68, v24);
+    std::wstring::~wstring(v24);
+    std::wstring::~wstring(v26);
+    std::wstring::~wstring(v25);
+  }
+  std::wstring::~wstring(v8);
+}
+
+
+10564. __ZN4Sexy7SexyApp16OpenRegisterPageEv  (Address: 0x424b68)
+伪c代码:
+int __fastcall Sexy::SexyApp::OpenRegisterPage(Sexy::SexyApp *this)
+{
+  int v1; // r4
+  _BYTE v3[4]; // [sp+8h] [bp-A8h] BYREF
+  int v4; // [sp+Ch] [bp-A4h] BYREF
+  int v5; // [sp+10h] [bp-A0h]
+  int *v6; // [sp+14h] [bp-9Ch]
+  int *v7; // [sp+18h] [bp-98h]
+  int v8; // [sp+1Ch] [bp-94h]
+
+  v5 = 0;
+  v8 = 0;
+  v4 = 0;
+  v6 = &v4;
+  v7 = &v4;
+  v1 = (*(int (__fastcall **)(Sexy::SexyApp *, _BYTE *))(*(_DWORD *)this + 468))(this, v3);
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
+    (int)v3,
+    v5);
+  return v1;
+}
+
+
+10565. __ZN4Sexy7SexyApp15GetSEHWebParamsEPSt3mapISsSsSt4lessISsESaISt4pairIKSsSsEEE  (Address: 0x424cec)
+伪c代码:
+void __fastcall Sexy::SexyApp::GetSEHWebParams(_DWORD *a1, _DWORD *a2)
+{
+  int v2; // r1
+  int v3; // r1
+  int v4; // r1
+  _BYTE v7[8]; // [sp+8h] [bp-138h] BYREF
+  _BYTE v8[4]; // [sp+10h] [bp-130h] BYREF
+  int v9; // [sp+14h] [bp-12Ch] BYREF
+  _BYTE v10[8]; // [sp+18h] [bp-128h] BYREF
+  _BYTE v11[8]; // [sp+20h] [bp-120h] BYREF
+  _BYTE v12[8]; // [sp+28h] [bp-118h] BYREF
+  _BYTE v13[4]; // [sp+30h] [bp-110h] BYREF
+  int v14; // [sp+34h] [bp-10Ch] BYREF
+  _BYTE v15[8]; // [sp+38h] [bp-108h] BYREF
+  _BYTE v16[8]; // [sp+40h] [bp-100h] BYREF
+  _BYTE v17[8]; // [sp+48h] [bp-F8h] BYREF
+  _BYTE v18[8]; // [sp+50h] [bp-F0h] BYREF
+  _BYTE v19[4]; // [sp+58h] [bp-E8h] BYREF
+  int v20; // [sp+5Ch] [bp-E4h] BYREF
+  _BYTE v21[8]; // [sp+60h] [bp-E0h] BYREF
+  _BYTE v22[8]; // [sp+68h] [bp-D8h] BYREF
+  _BYTE v23[8]; // [sp+70h] [bp-D0h] BYREF
+  _BYTE v24[4]; // [sp+78h] [bp-C8h] BYREF
+  int v25; // [sp+7Ch] [bp-C4h] BYREF
+  _BYTE v26[8]; // [sp+80h] [bp-C0h] BYREF
+  _BYTE v27[8]; // [sp+88h] [bp-B8h] BYREF
+  std::string *v28; // [sp+90h] [bp-B0h]
+  std::string *v29; // [sp+94h] [bp-ACh]
+  std::string *v30; // [sp+98h] [bp-A8h]
+  std::string *v31; // [sp+9Ch] [bp-A4h]
+  std::string *v32; // [sp+A0h] [bp-A0h]
+  std::string *v33; // [sp+A4h] [bp-9Ch]
+  std::string *v34; // [sp+A8h] [bp-98h]
+  std::string *v35; // [sp+ACh] [bp-94h]
+
+  std::allocator<char>::allocator(v11, a2);
+  std::string::string(v10, "username", v11);
+  v28 = (std::string *)v8;
+  std::string::string((std::string *)v8, (const std::string *)v10);
+  v29 = (std::string *)&v9;
+  std::string::string((std::string *)&v9, (const std::string *)(a1 + 450));
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v7,
+    a2,
+    (std::string *)v8);
+  std::string::~string(v29);
+  std::string::~string(v28);
+  std::string::~string((std::string *)v10);
+  std::allocator<char>::~allocator(v11);
+  std::allocator<char>::allocator(v16, v2);
+  std::string::string(v15, "buildnum", v16);
+  Sexy::StrFormat((Sexy *)v17, "%d", a1[448]);
+  v30 = (std::string *)v13;
+  std::string::string((std::string *)v13, (const std::string *)v15);
+  v31 = (std::string *)&v14;
+  std::string::string((std::string *)&v14, (const std::string *)v17);
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v12,
+    a2,
+    (std::string *)v13);
+  std::string::~string(v31);
+  std::string::~string(v30);
+  std::string::~string((std::string *)v17);
+  std::string::~string((std::string *)v15);
+  std::allocator<char>::~allocator(v16);
+  std::allocator<char>::allocator(v22, v3);
+  std::string::string(v21, "builddate", v22);
+  v32 = (std::string *)v19;
+  std::string::string((std::string *)v19, (const std::string *)v21);
+  v33 = (std::string *)&v20;
+  std::string::string((std::string *)&v20, (const std::string *)(a1 + 449));
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v18,
+    a2,
+    (std::string *)v19);
+  std::string::~string(v33);
+  std::string::~string(v32);
+  std::string::~string((std::string *)v21);
+  std::allocator<char>::~allocator(v22);
+  std::allocator<char>::allocator(v27, v4);
+  std::string::string(v26, "referid", v27);
+  v34 = (std::string *)v24;
+  std::string::string((std::string *)v24, (const std::string *)v26);
+  v35 = (std::string *)&v25;
+  std::string::string((std::string *)&v25, (const std::string *)(a1 + 442));
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v23,
+    a2,
+    (std::string *)v24);
+  std::string::~string(v35);
+  std::string::~string(v34);
+  std::string::~string((std::string *)v26);
+  std::allocator<char>::~allocator(v27);
+}
+
+
+10566. __ZN4Sexy7SexyApp14GetGameSEHInfoEv  (Address: 0x4255b0)
+伪c代码:
+void __fastcall Sexy::SexyApp::GetGameSEHInfo(Sexy::SexyApp *this, _DWORD *a2)
+{
+  int v3; // r1
+  char v5[16]; // [sp+8h] [bp-110h] BYREF
+  _BYTE v6[8]; // [sp+18h] [bp-100h] BYREF
+  _BYTE v7[8]; // [sp+20h] [bp-F8h] BYREF
+  _BYTE v8[8]; // [sp+28h] [bp-F0h] BYREF
+  _BYTE v9[8]; // [sp+30h] [bp-E8h] BYREF
+  _BYTE v10[8]; // [sp+38h] [bp-E0h] BYREF
+  _BYTE v11[8]; // [sp+40h] [bp-D8h] BYREF
+  _BYTE v12[8]; // [sp+48h] [bp-D0h] BYREF
+  _BYTE v13[8]; // [sp+50h] [bp-C8h] BYREF
+  _BYTE v14[8]; // [sp+58h] [bp-C0h] BYREF
+  _BYTE v15[8]; // [sp+60h] [bp-B8h] BYREF
+  _BYTE v16[8]; // [sp+68h] [bp-B0h] BYREF
+  _BYTE v17[8]; // [sp+70h] [bp-A8h] BYREF
+  _BYTE v18[8]; // [sp+78h] [bp-A0h] BYREF
+  _BYTE v19[4]; // [sp+80h] [bp-98h] BYREF
+  std::string *v20; // [sp+84h] [bp-94h]
+
+  v20 = this;
+  sprintf(v5, "%d", a2[454]);
+  Sexy::SexyAppBase::GetGameSEHInfo((Sexy::SexyAppBase *)v14, (int)a2);
+  std::string::string((std::string *)v13, (const std::string *)v14);
+  std::string::append((std::string *)v13, "Times Played: ");
+  std::allocator<char>::allocator(v16, v3);
+  std::string::string(v15, v5, v16);
+  std::string::string((std::string *)v12, (const std::string *)v13);
+  std::string::append((std::string *)v12, (const std::string *)v15);
+  std::string::string((std::string *)v11, (const std::string *)v12);
+  std::string::append((std::string *)v11, "\r\n");
+  std::string::string((std::string *)v10, (const std::string *)v11);
+  std::string::append((std::string *)v10, "Build Num: ");
+  Sexy::StrFormat((Sexy *)v17, "%d", a2[448]);
+  std::string::string((std::string *)v9, (const std::string *)v10);
+  std::string::append((std::string *)v9, (const std::string *)v17);
+  std::string::string((std::string *)v8, (const std::string *)v9);
+  std::string::append((std::string *)v8, "\r\n");
+  std::string::string((std::string *)v7, (const std::string *)v8);
+  std::string::append((std::string *)v7, "Build Date: ");
+  std::string::string((std::string *)v6, (const std::string *)v7);
+  std::string::append((std::string *)v6, (const std::string *)(a2 + 449));
+  std::string::string(v20, (const std::string *)v6);
+  std::string::append(v20, "\r\n");
+  std::string::~string((std::string *)v6);
+  std::string::~string((std::string *)v7);
+  std::string::~string((std::string *)v8);
+  std::string::~string((std::string *)v9);
+  std::string::~string((std::string *)v17);
+  std::string::~string((std::string *)v10);
+  std::string::~string((std::string *)v11);
+  std::string::~string((std::string *)v12);
+  std::string::~string((std::string *)v15);
+  std::allocator<char>::~allocator(v16);
+  std::string::~string((std::string *)v13);
+  std::string::~string((std::string *)v14);
+  if ( std::string::length((std::string *)(a2 + 442)) )
+  {
+    std::operator+<char>((std::string *)v19, "ReferId: ", (std::string *)(a2 + 442));
+    std::string::string((std::string *)v18, (const std::string *)v19);
+    std::string::append((std::string *)v18, "\r\n");
+    std::string::operator+=(v20, v18);
+    std::string::~string((std::string *)v18);
+    std::string::~string((std::string *)v19);
+  }
+}
+
+
+10567. __ZN4Sexy7SexyApp18HandleCmdLineParamERKSsS2_  (Address: 0x425eb4)
+伪c代码:
+void __fastcall Sexy::SexyApp::HandleCmdLineParam(Sexy::SexyApp *this, const std::string *a2, const std::string *a3)
+{
+  void (__fastcall *v3)(Sexy::SexyApp *, _BYTE *, _BYTE *, _DWORD); // r4
+  int v4; // r1
+  _BYTE v7[8]; // [sp+10h] [bp-100h] BYREF
+  _BYTE v8[8]; // [sp+18h] [bp-F8h] BYREF
+  _BYTE v9[8]; // [sp+20h] [bp-F0h] BYREF
+  _BYTE v10[8]; // [sp+28h] [bp-E8h] BYREF
+  _BYTE v11[8]; // [sp+30h] [bp-E0h] BYREF
+  _BYTE v12[8]; // [sp+38h] [bp-D8h] BYREF
+  _BYTE v13[8]; // [sp+40h] [bp-D0h] BYREF
+  _BYTE v14[8]; // [sp+48h] [bp-C8h] BYREF
+  _BYTE v15[8]; // [sp+50h] [bp-C0h] BYREF
+  _BYTE v16[8]; // [sp+58h] [bp-B8h] BYREF
+  _BYTE v17[8]; // [sp+60h] [bp-B0h] BYREF
+  _BYTE v18[8]; // [sp+68h] [bp-A8h] BYREF
+  _BYTE v19[8]; // [sp+70h] [bp-A0h] BYREF
+  _BYTE v20[8]; // [sp+78h] [bp-98h] BYREF
+
+  if ( !std::string::compare(a2, "-version") )
+  {
+    std::operator+<char>((std::string *)v16, "Product: ", (Sexy::SexyApp *)((char *)this + 64));
+    std::string::string((std::string *)v15, (const std::string *)v16);
+    std::string::append((std::string *)v15, "\r\n");
+    std::string::string((std::string *)v14, (const std::string *)v15);
+    std::string::append((std::string *)v14, "Version: ");
+    std::string::string((std::string *)v13, (const std::string *)v14);
+    std::string::append((std::string *)v13, (Sexy::SexyApp *)((char *)this + 844));
+    std::string::string((std::string *)v12, (const std::string *)v13);
+    std::string::append((std::string *)v12, "\r\n");
+    std::string::string((std::string *)v11, (const std::string *)v12);
+    std::string::append((std::string *)v11, "Build Num: ");
+    Sexy::StrFormat((int)v18, (int)"%", *((_DWORD *)this + 448));
+    Sexy::SexyStringToString((std::string *)v17, (int)v18);
+    std::string::string((std::string *)v10, (const std::string *)v11);
+    std::string::append((std::string *)v10, (const std::string *)v17);
+    std::string::string((std::string *)v9, (const std::string *)v10);
+    std::string::append((std::string *)v9, "\r\n");
+    std::string::string((std::string *)v8, (const std::string *)v9);
+    std::string::append((std::string *)v8, "Build Date: ");
+    std::string::string((std::string *)v7, (const std::string *)v8);
+    std::string::append((std::string *)v7, (Sexy::SexyApp *)((char *)this + 1796));
+    std::string::~string((std::string *)v8);
+    std::string::~string((std::string *)v9);
+    std::string::~string((std::string *)v10);
+    std::string::~string((std::string *)v17);
+    std::wstring::~wstring(v18);
+    std::string::~string((std::string *)v11);
+    std::string::~string((std::string *)v12);
+    std::string::~string((std::string *)v13);
+    std::string::~string((std::string *)v14);
+    std::string::~string((std::string *)v15);
+    std::string::~string((std::string *)v16);
+    v3 = *(void (__fastcall **)(Sexy::SexyApp *, _BYTE *, _BYTE *, _DWORD))(*(_DWORD *)this + 140);
+    std::allocator<char>::allocator(v20, v4);
+    std::string::string(v19, "Version Info", v20);
+    v3(this, v7, v19, 0);
+    std::string::~string((std::string *)v19);
+    std::allocator<char>::~allocator(v20);
+    Sexy::SexyAppBase::DoExit(this, 0);
+    std::string::~string((std::string *)v7);
+  }
+  else if ( std::string::compare(a2, "-betasite") )
+  {
+    Sexy::SexyAppBase::HandleCmdLineParam((int)this);
+  }
+}
+
+
+10568. __ZN4Sexy7SexyApp14CheckSignatureERKNS_6BufferERKSs  (Address: 0x426798)
+伪c代码:
+int __fastcall Sexy::SexyApp::CheckSignature(Sexy::SexyApp *this, const Sexy::Buffer *a2, const std::string *a3)
+{
+  int v3; // r4
+  const char *v4; // r0
+  FILE *v5; // r5
+  int DataLen; // r0
+  int *v7; // r10
+  int v8; // r4
+  unsigned __int8 v9; // r11
+  __uint32_t v10; // r0
+  int v11; // r1
+  int v12; // r1
+  int v13; // r1
+  unsigned __int8 Byte; // [sp+17h] [bp-161h] BYREF
+  _BYTE v17[24]; // [sp+18h] [bp-160h] BYREF
+  char v18[24]; // [sp+30h] [bp-148h] BYREF
+  char v19[24]; // [sp+48h] [bp-130h] BYREF
+  _BYTE v20[24]; // [sp+60h] [bp-118h] BYREF
+  char v21[20]; // [sp+78h] [bp-100h] BYREF
+  char __dst[4]; // [sp+8Ch] [bp-ECh] BYREF
+  int v23; // [sp+90h] [bp-E8h]
+  char v24; // [sp+94h] [bp-E4h]
+  _BYTE __ptr[25]; // [sp+97h] [bp-E1h] BYREF
+  _BYTE v26[8]; // [sp+B0h] [bp-C8h] BYREF
+  _BYTE v27[8]; // [sp+B8h] [bp-C0h] BYREF
+  _BYTE v28[8]; // [sp+C0h] [bp-B8h] BYREF
+  _BYTE v29[8]; // [sp+C8h] [bp-B0h] BYREF
+  _BYTE v30[8]; // [sp+D0h] [bp-A8h] BYREF
+  _BYTE v31[8]; // [sp+D8h] [bp-A0h] BYREF
+  _BYTE v32[8]; // [sp+E0h] [bp-98h] BYREF
+
+  v3 = 1;
+  if ( !*((_BYTE *)this + 155) )
+  {
+    std::string::string((std::string *)v26, a3);
+    std::string::append((std::string *)v26, ".sig");
+    v4 = (const char *)std::string::c_str((std::string *)v26);
+    v5 = fopen(v4, "rb");
+    std::string::~string((std::string *)v26);
+    v3 = 0;
+    if ( v5 )
+    {
+      fread(__ptr, 1u, 0x18u, v5);
+      __ptr[24] = 0;
+      fclose(v5);
+      DataLen = Sexy::Buffer::GetDataLen(a2);
+      v24 = 0;
+      v23 = 0;
+      *(_DWORD *)__dst = 0;
+      v7 = (int *)operator new[](DataLen + 4);
+      strncpy(__dst, (const char *)SIGNATURE_CODE_MARKER, 8u);
+      *v7 = atoi(__dst);
+      v8 = 4;
+      Sexy::Buffer::SeekFront((int)a2);
+      while ( !Sexy::Buffer::AtEnd(a2) )
+      {
+        Byte = Sexy::Buffer::ReadByte(a2);
+        fread(&Byte, 1u, 1u, v5);
+        v9 = Byte;
+        if ( (Byte & 0x80u) != 0 )
+          v10 = __maskrune(Byte, 0x4000u) != 0;
+        else
+          v10 = (_DefaultRuneLocale.__runetype[Byte] >> 14) & 1;
+        if ( !v10 )
+          *((_BYTE *)v7 + v8++) = v9;
+      }
+      std::allocator<char>::allocator(v28, v11);
+      std::string::string(v27, "D99BC76AB7B2578738E606F7", v28);
+      BigInt::BigInt((BigInt *)v21, (const std::string *)v27);
+      std::string::~string((std::string *)v27);
+      std::allocator<char>::~allocator(v28);
+      std::allocator<char>::allocator(v30, v12);
+      std::string::string(v29, "11", v30);
+      BigInt::BigInt((BigInt *)v20, (const std::string *)v29);
+      std::string::~string((std::string *)v29);
+      std::allocator<char>::~allocator(v30);
+      HashData(v19, (int)v7, v8);
+      operator delete(v7);
+      std::allocator<char>::allocator(v32, v13);
+      std::string::string(v31, __ptr, v32);
+      BigInt::BigInt((BigInt *)v18, (const std::string *)v31);
+      std::string::~string((std::string *)v31);
+      std::allocator<char>::~allocator(v32);
+      BigInt::ModPow((BigInt *)v17, (const BigInt *)v18, (const BigInt *)v20, (const BigInt *)v21);
+      v3 = BigInt::operator==((int)v17, (int)v19);
+      BigInt::~BigInt((BigInt *)v17);
+      BigInt::~BigInt((BigInt *)v18);
+      BigInt::~BigInt((BigInt *)v19);
+      BigInt::~BigInt((BigInt *)v20);
+      BigInt::~BigInt((BigInt *)v21);
+    }
+  }
+  return v3;
+}
+
+
+10569. __ZN4Sexy7SexyApp16URLOpenSucceededERKSs  (Address: 0x426dd0)
+伪c代码:
+int __fastcall Sexy::SexyApp::URLOpenSucceeded(_BYTE *a1)
+{
+  int result; // r0
+
+  Sexy::SexyAppBase::URLOpenSucceeded(a1);
+  result = (unsigned __int8)a1[901];
+  if ( a1[901] )
+  {
+    result = 1;
+    a1[1788] = 1;
+  }
+  return result;
+}
+
+
+10570. __ZN4Sexy7SexyApp18UpdateCheckQueriedEv  (Address: 0x426df4)
+伪c代码:
+time_t __fastcall Sexy::SexyApp::UpdateCheckQueried(Sexy::SexyApp *this)
+{
+  time_t result; // r0
+  time_t v3; // [sp+0h] [bp-8h] BYREF
+
+  time(&v3);
+  result = v3;
+  *((_DWORD *)this + 446) = v3;
+  return result;
+}
+
+
+10571. __ZN4Sexy7SexyApp16OpenRegisterPageERKSt3mapISsSsSt4lessISsESaISt4pairIKSsSsEEE  (Address: 0x426e1c)
+伪c代码:
+int __fastcall Sexy::SexyApp::OpenRegisterPage(int a1, int a2)
+{
+  int v2; // r1
+  int v3; // r1
+  int v4; // r1
+  int v5; // r1
+  int v6; // r1
+  int v7; // r1
+  int v8; // r1
+  int v9; // r1
+  int v10; // r4
+  int v11; // r1
+  const char *v12; // r1
+  int v13; // r1
+  const _Rb_tree_node_base *v14; // r4
+  int v15; // r0
+  int v16; // r0
+  int v17; // r1
+  int v18; // r4
+  int v19; // r1
+  int v20; // r0
+  int (__fastcall *v21)(int, _BYTE *, int *); // r4
+  int v22; // r4
+  _BYTE v26[8]; // [sp+10h] [bp-2C8h] BYREF
+  _BYTE v27[8]; // [sp+18h] [bp-2C0h] BYREF
+  _BYTE v28[8]; // [sp+20h] [bp-2B8h] BYREF
+  int v29; // [sp+28h] [bp-2B0h] BYREF
+  int v30; // [sp+2Ch] [bp-2ACh] BYREF
+  int v31; // [sp+30h] [bp-2A8h]
+  int *v32; // [sp+34h] [bp-2A4h]
+  int *v33; // [sp+38h] [bp-2A0h]
+  int v34; // [sp+3Ch] [bp-29Ch]
+  _BYTE v35[8]; // [sp+40h] [bp-298h] BYREF
+  _BYTE v36[4]; // [sp+48h] [bp-290h] BYREF
+  int v37; // [sp+4Ch] [bp-28Ch] BYREF
+  _BYTE v38[8]; // [sp+50h] [bp-288h] BYREF
+  _BYTE v39[8]; // [sp+58h] [bp-280h] BYREF
+  _BYTE v40[8]; // [sp+60h] [bp-278h] BYREF
+  _BYTE v41[4]; // [sp+68h] [bp-270h] BYREF
+  int v42; // [sp+6Ch] [bp-26Ch] BYREF
+  _BYTE v43[8]; // [sp+70h] [bp-268h] BYREF
+  _BYTE v44[8]; // [sp+78h] [bp-260h] BYREF
+  _BYTE v45[8]; // [sp+80h] [bp-258h] BYREF
+  _BYTE v46[4]; // [sp+88h] [bp-250h] BYREF
+  int v47; // [sp+8Ch] [bp-24Ch] BYREF
+  _BYTE v48[8]; // [sp+90h] [bp-248h] BYREF
+  _BYTE v49[8]; // [sp+98h] [bp-240h] BYREF
+  _BYTE v50[8]; // [sp+A0h] [bp-238h] BYREF
+  _BYTE v51[4]; // [sp+A8h] [bp-230h] BYREF
+  int v52; // [sp+ACh] [bp-22Ch] BYREF
+  _BYTE v53[8]; // [sp+B0h] [bp-228h] BYREF
+  _BYTE v54[8]; // [sp+B8h] [bp-220h] BYREF
+  _BYTE v55[8]; // [sp+C0h] [bp-218h] BYREF
+  _BYTE v56[4]; // [sp+C8h] [bp-210h] BYREF
+  int v57; // [sp+CCh] [bp-20Ch] BYREF
+  _BYTE v58[8]; // [sp+D0h] [bp-208h] BYREF
+  _BYTE v59[8]; // [sp+D8h] [bp-200h] BYREF
+  _BYTE v60[8]; // [sp+E0h] [bp-1F8h] BYREF
+  _BYTE v61[4]; // [sp+E8h] [bp-1F0h] BYREF
+  int v62; // [sp+ECh] [bp-1ECh] BYREF
+  _BYTE v63[8]; // [sp+F0h] [bp-1E8h] BYREF
+  _BYTE v64[8]; // [sp+F8h] [bp-1E0h] BYREF
+  _BYTE v65[8]; // [sp+100h] [bp-1D8h] BYREF
+  _BYTE v66[8]; // [sp+108h] [bp-1D0h] BYREF
+  _BYTE v67[4]; // [sp+110h] [bp-1C8h] BYREF
+  int v68; // [sp+114h] [bp-1C4h] BYREF
+  _BYTE v69[8]; // [sp+118h] [bp-1C0h] BYREF
+  _BYTE v70[8]; // [sp+120h] [bp-1B8h] BYREF
+  _BYTE v71[8]; // [sp+128h] [bp-1B0h] BYREF
+  _BYTE v72[8]; // [sp+130h] [bp-1A8h] BYREF
+  _BYTE v73[4]; // [sp+138h] [bp-1A0h] BYREF
+  int v74; // [sp+13Ch] [bp-19Ch] BYREF
+  _BYTE v75[8]; // [sp+140h] [bp-198h] BYREF
+  _BYTE v76[8]; // [sp+148h] [bp-190h] BYREF
+  _BYTE v77[8]; // [sp+150h] [bp-188h] BYREF
+  _BYTE v78[8]; // [sp+158h] [bp-180h] BYREF
+  _BYTE v79[4]; // [sp+160h] [bp-178h] BYREF
+  int v80; // [sp+164h] [bp-174h] BYREF
+  _BYTE v81[8]; // [sp+168h] [bp-170h] BYREF
+  _BYTE v82[8]; // [sp+170h] [bp-168h] BYREF
+  _BYTE v83[8]; // [sp+178h] [bp-160h] BYREF
+  _BYTE v84[8]; // [sp+180h] [bp-158h] BYREF
+  _BYTE v85[8]; // [sp+188h] [bp-150h] BYREF
+  _BYTE v86[8]; // [sp+190h] [bp-148h] BYREF
+  _BYTE v87[8]; // [sp+198h] [bp-140h] BYREF
+  _BYTE v88[8]; // [sp+1A0h] [bp-138h] BYREF
+  _BYTE v89[8]; // [sp+1A8h] [bp-130h] BYREF
+  _BYTE v90[8]; // [sp+1B0h] [bp-128h] BYREF
+  _BYTE v91[8]; // [sp+1B8h] [bp-120h] BYREF
+  _BYTE v92[4]; // [sp+1C0h] [bp-118h] BYREF
+  int v93; // [sp+1C4h] [bp-114h] BYREF
+  _BYTE v94[8]; // [sp+1C8h] [bp-110h] BYREF
+  _BYTE v95[8]; // [sp+1D0h] [bp-108h] BYREF
+  _BYTE v96[8]; // [sp+1D8h] [bp-100h] BYREF
+  _BYTE v97[8]; // [sp+1E0h] [bp-F8h] BYREF
+  _BYTE v98[8]; // [sp+1E8h] [bp-F0h] BYREF
+  _BYTE v99[4]; // [sp+1F0h] [bp-E8h] BYREF
+  std::string *v100; // [sp+1F4h] [bp-E4h]
+  std::string *v101; // [sp+1F8h] [bp-E0h]
+  int v102; // [sp+1FCh] [bp-DCh]
+  std::string *v103; // [sp+200h] [bp-D8h]
+  std::string *v104; // [sp+204h] [bp-D4h]
+  std::string *v105; // [sp+208h] [bp-D0h]
+  std::string *v106; // [sp+20Ch] [bp-CCh]
+  std::string *v107; // [sp+210h] [bp-C8h]
+  std::string *v108; // [sp+214h] [bp-C4h]
+  std::string *v109; // [sp+218h] [bp-C0h]
+  std::string *v110; // [sp+21Ch] [bp-BCh]
+  std::string *v111; // [sp+220h] [bp-B8h]
+  std::string *v112; // [sp+224h] [bp-B4h]
+  std::string *v113; // [sp+228h] [bp-B0h]
+  std::string *v114; // [sp+22Ch] [bp-ACh]
+  std::string *v115; // [sp+230h] [bp-A8h]
+  std::string *v116; // [sp+234h] [bp-A4h]
+  std::string *v117; // [sp+238h] [bp-A0h]
+  std::string *v118; // [sp+23Ch] [bp-9Ch]
+  std::string *v119; // [sp+240h] [bp-98h]
+  std::string *v120; // [sp+244h] [bp-94h]
+
+  v31 = 0;
+  v34 = 0;
+  v30 = 0;
+  v32 = &v30;
+  v33 = &v30;
+  std::allocator<char>::allocator(v39, a2);
+  std::string::string(v38, "Src", v39);
+  v100 = (std::string *)v36;
+  std::string::string((std::string *)v36, (const std::string *)v38);
+  v101 = (std::string *)&v37;
+  std::string::string((std::string *)&v37, (const std::string *)(a1 + 1780));
+  v102 = (int)&v29;
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v35,
+    &v29,
+    (std::string *)v36);
+  std::string::~string(v101);
+  std::string::~string(v100);
+  std::string::~string((std::string *)v38);
+  std::allocator<char>::~allocator(v39);
+  std::allocator<char>::allocator(v44, v2);
+  std::string::string(v43, "ProdName", v44);
+  v103 = (std::string *)v41;
+  std::string::string((std::string *)v41, (const std::string *)v43);
+  v104 = (std::string *)&v42;
+  std::string::string((std::string *)&v42, (const std::string *)(a1 + 64));
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v40,
+    (_DWORD *)v102,
+    (std::string *)v41);
+  std::string::~string(v104);
+  std::string::~string(v103);
+  std::string::~string((std::string *)v43);
+  std::allocator<char>::~allocator(v44);
+  std::allocator<char>::allocator(v49, v3);
+  std::string::string(v48, "Version", v49);
+  v105 = (std::string *)v46;
+  std::string::string((std::string *)v46, (const std::string *)v48);
+  v106 = (std::string *)&v47;
+  std::string::string((std::string *)&v47, (const std::string *)(a1 + 844));
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v45,
+    (_DWORD *)v102,
+    (std::string *)v46);
+  std::string::~string(v106);
+  std::string::~string(v105);
+  std::string::~string((std::string *)v48);
+  std::allocator<char>::~allocator(v49);
+  std::allocator<char>::allocator(v54, v4);
+  std::string::string(v53, "Variation", v54);
+  v107 = (std::string *)v51;
+  std::string::string((std::string *)v51, (const std::string *)v53);
+  v108 = (std::string *)&v52;
+  std::string::string((std::string *)&v52, (const std::string *)(a1 + 1772));
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v50,
+    (_DWORD *)v102,
+    (std::string *)v51);
+  std::string::~string(v108);
+  std::string::~string(v107);
+  std::string::~string((std::string *)v53);
+  std::allocator<char>::~allocator(v54);
+  std::allocator<char>::allocator(v59, v5);
+  std::string::string(v58, "ReferId", v59);
+  v109 = (std::string *)v56;
+  std::string::string((std::string *)v56, (const std::string *)v58);
+  v110 = (std::string *)&v57;
+  std::string::string((std::string *)&v57, (const std::string *)(a1 + 1768));
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v55,
+    (_DWORD *)v102,
+    (std::string *)v56);
+  std::string::~string(v110);
+  std::string::~string(v109);
+  std::string::~string((std::string *)v58);
+  std::allocator<char>::~allocator(v59);
+  std::allocator<char>::allocator(v64, v6);
+  std::string::string(v63, "DownloadId", v64);
+  Sexy::StrFormat((Sexy *)v65, "%d", *(_DWORD *)(a1 + 1776));
+  v111 = (std::string *)v61;
+  std::string::string((std::string *)v61, (const std::string *)v63);
+  v112 = (std::string *)&v62;
+  std::string::string((std::string *)&v62, (const std::string *)v65);
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v60,
+    (_DWORD *)v102,
+    (std::string *)v61);
+  std::string::~string(v112);
+  std::string::~string(v111);
+  std::string::~string((std::string *)v65);
+  std::string::~string((std::string *)v63);
+  std::allocator<char>::~allocator(v64);
+  std::allocator<char>::allocator(v70, v7);
+  std::string::string(v69, "TimesPlayed", v70);
+  Sexy::StrFormat((Sexy *)v71, "%d", *(_DWORD *)(a1 + 1816));
+  v113 = (std::string *)v67;
+  std::string::string((std::string *)v67, (const std::string *)v69);
+  v114 = (std::string *)&v68;
+  std::string::string((std::string *)&v68, (const std::string *)v71);
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v66,
+    (_DWORD *)v102,
+    (std::string *)v67);
+  std::string::~string(v114);
+  std::string::~string(v113);
+  std::string::~string((std::string *)v71);
+  std::string::~string((std::string *)v69);
+  std::allocator<char>::~allocator(v70);
+  std::allocator<char>::allocator(v76, v8);
+  std::string::string(v75, "TimesExecuted", v76);
+  Sexy::StrFormat((Sexy *)v77, "%d", *(_DWORD *)(a1 + 1820));
+  v115 = (std::string *)v73;
+  std::string::string((std::string *)v73, (const std::string *)v75);
+  v116 = (std::string *)&v74;
+  std::string::string((std::string *)&v74, (const std::string *)v77);
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v72,
+    (_DWORD *)v102,
+    (std::string *)v73);
+  std::string::~string(v116);
+  std::string::~string(v115);
+  std::string::~string((std::string *)v77);
+  std::string::~string((std::string *)v75);
+  std::allocator<char>::~allocator(v76);
+  std::allocator<char>::allocator(v82, v9);
+  std::string::string(v81, "TimedOut", v82);
+  v10 = *(unsigned __int8 *)(a1 + 1824);
+  std::allocator<char>::allocator(v84, v11);
+  v12 = "Y";
+  if ( !v10 )
+    v12 = "N";
+  std::string::string(v83, v12, v84);
+  v117 = (std::string *)v79;
+  std::string::string((std::string *)v79, (const std::string *)v81);
+  v118 = (std::string *)&v80;
+  std::string::string((std::string *)&v80, (const std::string *)v83);
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v78,
+    (_DWORD *)v102,
+    (std::string *)v79);
+  std::string::~string(v118);
+  std::string::~string(v117);
+  std::string::~string((std::string *)v83);
+  std::allocator<char>::~allocator(v84);
+  std::string::~string((std::string *)v81);
+  std::allocator<char>::~allocator(v82);
+  std::string::string((std::string *)v28);
+  v13 = a2;
+  v14 = *(const _Rb_tree_node_base **)(a2 + 12);
+  while ( v14 != (const _Rb_tree_node_base *)(a2 + 4) )
+  {
+    std::string::string((std::string *)v27, (const std::string *)&v14[1]);
+    std::string::string((std::string *)v26, (const std::string *)&v14[1]._M_parent);
+    v15 = std::string::length((std::string *)v27);
+    Sexy::StrFormat((Sexy *)v89, "%04X", v15);
+    std::string::string((std::string *)v88, (const std::string *)v89);
+    std::string::append((std::string *)v88, (const std::string *)v27);
+    std::string::string((std::string *)v87, (const std::string *)v88);
+    std::string::append((std::string *)v87, "S");
+    v16 = std::string::length((std::string *)v26);
+    Sexy::StrFormat((Sexy *)v90, "%04X", v16);
+    std::string::string((std::string *)v86, (const std::string *)v87);
+    std::string::append((std::string *)v86, (const std::string *)v90);
+    std::string::string((std::string *)v85, (const std::string *)v86);
+    std::string::append((std::string *)v85, (const std::string *)v26);
+    std::string::operator+=(v28, v85);
+    std::string::~string((std::string *)v85);
+    std::string::~string((std::string *)v86);
+    std::string::~string((std::string *)v90);
+    std::string::~string((std::string *)v87);
+    std::string::~string((std::string *)v88);
+    std::string::~string((std::string *)v89);
+    v14 = (const _Rb_tree_node_base *)std::_Rb_tree_increment(v14);
+    std::string::~string((std::string *)v26);
+    std::string::~string((std::string *)v27);
+  }
+  std::allocator<char>::allocator(v95, v13);
+  std::string::string(v94, "Stats", v95);
+  v119 = (std::string *)v92;
+  std::string::string((std::string *)v92, (const std::string *)v94);
+  v120 = (std::string *)&v93;
+  std::string::string((std::string *)&v93, (const std::string *)v28);
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_insert_unique(
+    (int)v91,
+    (_DWORD *)v102,
+    (std::string *)v92);
+  std::string::~string(v120);
+  std::string::~string(v119);
+  std::string::~string((std::string *)v94);
+  std::allocator<char>::~allocator(v95);
+  std::allocator<char>::allocator(v97, v17);
+  std::string::string(v96, "register.tpl", v97);
+  v18 = Sexy::SexyAppBase::FileExists(a1, (int)v96);
+  std::string::~string((std::string *)v96);
+  std::allocator<char>::~allocator(v97);
+  v20 = *(_DWORD *)a1;
+  if ( v18 )
+  {
+    v21 = *(int (__fastcall **)(int, _BYTE *, int *))(v20 + 476);
+    std::allocator<char>::allocator(v99, v19);
+    std::string::string(v98, "register.tpl", v99);
+    v22 = v21(a1, v98, &v29);
+    std::string::~string((std::string *)v98);
+    std::allocator<char>::~allocator(v99);
+  }
+  else
+  {
+    v22 = (*(int (__fastcall **)(int, int, _DWORD))(v20 + 168))(a1, a1 + 840, 0);
+  }
+  std::string::~string((std::string *)v28);
+  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
+    v102,
+    v31);
+  return v22;
+}
+
+
+10572. __ZN4Sexy7SexyApp15WriteToRegistryEv  (Address: 0x428a8c)
+伪c代码:
+void __fastcall Sexy::SexyApp::WriteToRegistry(Sexy::SexyApp *this, int a2)
+{
+  int v2; // r1
+  const std::string *v3; // r5
+  _BYTE v5[8]; // [sp+8h] [bp-B0h] BYREF
+  _BYTE v6[8]; // [sp+10h] [bp-A8h] BYREF
+  _BYTE v7[8]; // [sp+18h] [bp-A0h] BYREF
+  _BYTE v8[8]; // [sp+20h] [bp-98h] BYREF
+
+  Sexy::SexyAppBase::WriteToRegistry(this, a2);
+  std::allocator<char>::allocator(v6, v2);
+  std::string::string(v5, "LastVerCheckQueryTime", v6);
+  Sexy::SexyAppBase::RegistryWriteInteger((int)this);
+  std::string::~string((std::string *)v5);
+  std::allocator<char>::~allocator(v6);
+  v3 = (Sexy::SexyApp *)((char *)this + 1804);
+  if ( !std::string::length((Sexy::SexyApp *)((char *)this + 1804))
+    && std::string::length((Sexy::SexyApp *)((char *)this + 1800))
+    && std::string::length((Sexy::SexyApp *)((char *)this + 1808)) )
+  {
+    std::string::operator=(v3, (char *)this + 1800);
+  }
+  std::string::string((std::string *)v7, v3);
+  std::string::string((std::string *)v8, (Sexy::SexyApp *)((char *)this + 1808));
+  std::string::~string((std::string *)v8);
+  std::string::~string((std::string *)v7);
+}
+
+
+10573. __ZN4Sexy7SexyApp16ReadFromRegistryEv  (Address: 0x428cd4)
+伪c代码:
+void __fastcall Sexy::SexyApp::ReadFromRegistry(Sexy::SexyApp *this)
+{
+  Sexy::SexyAppBase::ReadFromRegistry(this);
+}
+
+
+10574. __ZN4Sexy7SexyAppD0Ev  (Address: 0x428ce4)
+伪c代码:
+void __fastcall Sexy::SexyApp::~SexyApp(Sexy::SexyApp *this)
+{
+  *(_DWORD *)this = &off_547458;
+  *((_DWORD *)this + 1) = off_54764C;
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1808));
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1804));
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1800));
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1796));
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1780));
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1772));
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1768));
+  Sexy::SexyAppBase::~SexyAppBase(this);
+  operator delete(this);
+}
+
+
+10575. __ZN4Sexy7SexyAppD1Ev  (Address: 0x428fdc)
+伪c代码:
+void __fastcall Sexy::SexyApp::~SexyApp(Sexy::SexyApp *this)
+{
+  Sexy::SexyApp::~SexyApp(this);
+}
+
+
+10576. __ZN4Sexy7SexyAppD2Ev  (Address: 0x428fec)
+伪c代码:
+void __fastcall Sexy::SexyApp::~SexyApp(Sexy::SexyApp *this)
+{
+  *(_DWORD *)this = &off_547458;
+  *((_DWORD *)this + 1) = off_54764C;
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1808));
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1804));
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1800));
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1796));
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1780));
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1772));
+  std::string::~string((Sexy::SexyApp *)((char *)this + 1768));
+  Sexy::SexyAppBase::~SexyAppBase(this);
+}
+
+
+10577. __ZN4Sexy7SexyAppC2Ev  (Address: 0x4292dc)
+伪c代码:
+void __fastcall Sexy::SexyApp::SexyApp(Sexy::SexyApp *this)
+{
+  __int64 v2; // r8
+  int v3; // r0
+  char __dst[4]; // [sp+Ch] [bp-BCh] BYREF
+  int v6; // [sp+10h] [bp-B8h]
+  char v7; // [sp+14h] [bp-B4h]
+  Sexy::SexyAppBase *v8; // [sp+18h] [bp-B0h]
+  std::string *v9; // [sp+1Ch] [bp-ACh]
+  std::string *v10; // [sp+20h] [bp-A8h]
+  std::string *v11; // [sp+24h] [bp-A4h]
+  std::string *v12; // [sp+28h] [bp-A0h]
+  std::string *v13; // [sp+2Ch] [bp-9Ch]
+  std::string *v14; // [sp+30h] [bp-98h]
+  std::string *v15; // [sp+34h] [bp-94h]
+
+  v8 = this;
+  Sexy::SexyAppBase::SexyAppBase(this);
+  LODWORD(v2) = &off_547458;
+  HIDWORD(v2) = off_54764C;
+  *(_QWORD *)this = v2;
+  v9 = (Sexy::SexyApp *)((char *)this + 1768);
+  std::string::string((Sexy::SexyApp *)((char *)this + 1768));
+  v10 = (Sexy::SexyApp *)((char *)this + 1772);
+  std::string::string((Sexy::SexyApp *)((char *)this + 1772));
+  v11 = (Sexy::SexyApp *)((char *)this + 1780);
+  std::string::string((Sexy::SexyApp *)((char *)this + 1780));
+  v12 = (Sexy::SexyApp *)((char *)this + 1796);
+  std::string::string((Sexy::SexyApp *)((char *)this + 1796));
+  v13 = (Sexy::SexyApp *)((char *)this + 1800);
+  std::string::string((Sexy::SexyApp *)((char *)this + 1800));
+  v14 = (Sexy::SexyApp *)((char *)this + 1804);
+  std::string::string((Sexy::SexyApp *)((char *)this + 1804));
+  v15 = (Sexy::SexyApp *)((char *)this + 1808);
+  std::string::string((Sexy::SexyApp *)((char *)this + 1808));
+  Sexy::gSexyApp = (int)this;
+  *((_DWORD *)this + 454) = 0;
+  *((_DWORD *)this + 455) = 0;
+  *((_BYTE *)this + 1824) = 0;
+  *((_BYTE *)this + 1790) = 1;
+  *((_BYTE *)this + 1812) = 0;
+  *((_BYTE *)this + 1813) = 0;
+  *((_DWORD *)this + 444) = 0;
+  std::string::operator=(v11, "ingame");
+  *((_BYTE *)this + 1788) = 0;
+  *((_BYTE *)this + 1789) = 0;
+  *((_DWORD *)this + 446) = 0;
+  std::string::operator=((char *)this + 56, "PopCap");
+  std::string::operator=((char *)this + 60, "PopCap Games");
+  *((_BYTE *)this + 252) = 0;
+  v7 = 0;
+  v6 = 0;
+  *(_DWORD *)__dst = 0;
+  strncpy(__dst, (const char *)BUILD_INFO_MARKER, 8u);
+  v3 = atoi(__dst);
+  *((_DWORD *)this + 448) = v3;
+  if ( v3 )
+    std::string::operator=(v12, (char *)BUILD_INFO_MARKER + 8);
+}
+

@@ -1,0 +1,9 @@
+
+11523. __ZNSs12_Alloc_hiderC1EPcRKSaIcE  (Address: 0x4851d4)
+伪c代码:
+// attributes: thunk
+int __fastcall std::string::_Alloc_hider::_Alloc_hider(int a1, int a2, int a3)
+{
+  return __imp___ZNSs12_Alloc_hiderC1EPcRKSaIcE(a1, a2, a3);
+}
+

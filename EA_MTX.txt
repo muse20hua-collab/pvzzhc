@@ -1,0 +1,250 @@
+8081. -[EA_MTX metricsEnabled]  (Address: 0x334fbc)
+伪c代码:
+char __cdecl -[EA_MTX metricsEnabled](EA_MTX *self, SEL a2)
+{
+  return self->metricsEnabled;
+}
+
+------------------------------
+
+8082. -[EA_MTX setMetricsEnabled:]  (Address: 0x334fd4)
+伪c代码:
+void __cdecl -[EA_MTX setMetricsEnabled:](EA_MTX *self, SEL a2, char a3)
+{
+  self->metricsEnabled = a3;
+}
+
+------------------------------
+
+8083. -[EA_MTX saveAppVersion:]  (Address: 0x334fe8)
+伪c代码:
+void __cdecl -[EA_MTX saveAppVersion:](EA_MTX *self, SEL a2, id a3)
+{
+  NSUserDefaults *v4; // r5
+  NSData *v5; // r0
+
+  v4 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+  v5 = MEMORY[0x622350](&OBJC_CLASS___NSKeyedArchiver, "archivedDataWithRootObject:", a3);
+  MEMORY[0x621474](v4, "setObject:forKey:", v5, CFSTR("appVersion"));
+}
+
+------------------------------
+
+8084. -[EA_MTX loadAppVersion]  (Address: 0x33505c)
+伪c代码:
+id __cdecl -[EA_MTX loadAppVersion](EA_MTX *self, SEL a2)
+{
+  NSUserDefaults *v2; // r0
+  id v3; // r0
+
+  v2 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+  v3 = MEMORY[0x621290](v2, "objectForKey:", CFSTR("appVersion"));
+  return MEMORY[0x622354](&OBJC_CLASS___NSKeyedUnarchiver, "unarchiveObjectWithData:", v3);
+}
+
+------------------------------
+
+8085. -[EA_MTX saveMetricsEnabled]  (Address: 0x3350c0)
+伪c代码:
+void __cdecl -[EA_MTX saveMetricsEnabled](EA_MTX *self, SEL a2)
+{
+  NSUserDefaults *v3; // r5
+  __CFString *v4; // r2
+  NSData *v5; // r0
+
+  v3 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+  v4 = CFSTR("YES");
+  if ( !self->metricsEnabled )
+    v4 = CFSTR("NO");
+  v5 = MEMORY[0x622350](&OBJC_CLASS___NSKeyedArchiver, "archivedDataWithRootObject:", v4);
+  MEMORY[0x621474](v3, "setObject:forKey:", v5, CFSTR("metricsEnabled"));
+}
+
+------------------------------
+
+8086. -[EA_MTX loadMetricsEnabled]  (Address: 0x335160)
+伪c代码:
+char __cdecl -[EA_MTX loadMetricsEnabled](EA_MTX *self, SEL a2)
+{
+  NSUserDefaults *v2; // r0
+  id v3; // r0
+  id v4; // r0
+  char v5; // r1
+
+  v2 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+  v3 = MEMORY[0x621290](v2, "objectForKey:", CFSTR("metricsEnabled"));
+  v4 = MEMORY[0x622354](&OBJC_CLASS___NSKeyedUnarchiver, "unarchiveObjectWithData:", v3);
+  v5 = 1;
+  if ( v4 )
+    return (unsigned __int8)objc_msgSend(v4, "boolValue");
+  return v5;
+}
+
+------------------------------
+
+8087. +[EA_MTX sharedInstance]  (Address: 0x3351e8)
+伪c代码:
+id __cdecl +[EA_MTX sharedInstance](id a1, SEL a2)
+{
+  EA_MTX *v2; // r0
+  void *v4; // [sp+0h] [bp-98h]
+
+  v4 = (void *)+[EA_MTX(hidden) sharedInstance]::mEA_MTX;
+  if ( !+[EA_MTX(hidden) sharedInstance]::mEA_MTX )
+  {
+    objc_sync_enter(a1);
+    if ( !+[EA_MTX(hidden) sharedInstance]::mEA_MTX )
+    {
+      v2 = MEMORY[0x622358](&OBJC_CLASS___EA_MTX, "alloc");
+      +[EA_MTX(hidden) sharedInstance]::mEA_MTX = MEMORY[0x62235C](v2, "init");
+    }
+    objc_sync_exit(a1);
+    return (id)+[EA_MTX(hidden) sharedInstance]::mEA_MTX;
+  }
+  return v4;
+}
+
+------------------------------
+
+8088. -[EA_MTX logEvent:eventKeyType01:eventValue01:eventKeyType02:eventValue02:]  (Address: 0x335348)
+伪c代码:
+void __cdecl -[EA_MTX logEvent:eventKeyType01:eventValue01:eventKeyType02:eventValue02:](
+        EA_MTX *self,
+        SEL a2,
+        int a3,
+        int a4,
+        const char *a5,
+        int a6,
+        const char *a7)
+{
+  NSString *v9; // r8
+  NSString *v10; // r0
+  NSString *v11; // r0
+  NSString *v12; // r6
+  NSString *v13; // r0
+  NSDate *v14; // r0
+
+  v9 = 0;
+  v10 = 0;
+  if ( a5 )
+  {
+    v11 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+    v10 = -[GADAdMobExtras autorelease](v11, "initWithUTF8String:", a5);
+  }
+  v12 = v10;
+  if ( a7 )
+  {
+    v13 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+    v9 = -[GADAdMobExtras autorelease](v13, "initWithUTF8String:", a7);
+  }
+  v14 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+  LogEAServer(a3, a4, v12, a6, v9, v14);
+  if ( v12 )
+    MEMORY[0x621264](v12, "release");
+  if ( v9 )
+    MEMORY[0x621264](v9, "release");
+}
+
+------------------------------
+
+8089. -[EA_MTX enableMetrics:]  (Address: 0x335468)
+伪c代码:
+void __cdecl -[EA_MTX enableMetrics:](EA_MTX *self, SEL a2, char a3)
+{
+  bool v4; // r0
+
+  -[EA_MTX setMetricsEnabled:](self, "setMetricsEnabled:", a3);
+  -[EA_MTX saveMetricsEnabled](self, "saveMetricsEnabled");
+  v4 = -[EA_MTX metricsEnabled](self, "metricsEnabled") == 0;
+  SetLoggingDisable(v4);
+}
+
+------------------------------
+
+8090. -[EA_MTX initIPSP:]  (Address: 0x3354c0)
+伪c代码:
+void __cdecl -[EA_MTX initIPSP:](EA_MTX *self, SEL a2, id a3)
+{
+  id v5; // r0
+  id v6; // r6
+  NSBundle *v7; // r0
+  NSDictionary *v8; // r0
+  id v9; // r0
+  void *v10; // r8
+  bool v11; // zf
+  id v12; // r0
+  id v13; // r6
+  id v14; // r0
+  id v15; // r4
+  int v16; // r0
+  NSDate *v17; // r0
+  NSDate *v18; // r0
+  bool v19; // zf
+  NSDate *v20; // [sp+4h] [bp-18h]
+
+  RegisterHandler(MTX_EventHandlerCallback);
+  SetLoggingConfig(30.0, 600.0, 1000.0);
+  GetLanguage();
+  v5 = (id)-[EA_MTX loadMetricsEnabled](self, "loadMetricsEnabled");
+  -[EA_MTX enableMetrics:](self, "enableMetrics:", v5);
+  v6 = -[EA_MTX loadAppVersion](self, "loadAppVersion");
+  v7 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v8 = MEMORY[0x62127C](v7, "infoDictionary");
+  v9 = MEMORY[0x6217A4](v8, "valueForKey:", CFSTR("CFBundleVersion"));
+  v10 = v9;
+  if ( a3 )
+  {
+    if ( objc_msgSend(a3, "valueForKey:", CFSTR("UIApplicationLaunchOptionsRemoteNotificationKey")) )
+    {
+      v17 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+      LogEAServer(10001, 0, 0, 0, 0, v17);
+    }
+    else if ( objc_msgSend(a3, "valueForKey:", CFSTR("UIApplicationLaunchOptionsURLKey")) )
+    {
+      v18 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+      LogEAServer(10009, 0, 0, 0, 0, v18);
+    }
+    else
+    {
+      v19 = v6 == 0;
+      if ( v6 )
+        v19 = v10 == 0;
+      if ( !v19 )
+        goto LABEL_5;
+      if ( v10 )
+        goto LABEL_19;
+    }
+  }
+  else
+  {
+    v11 = v6 == 0;
+    if ( v6 )
+      v11 = v9 == 0;
+    if ( !v11 )
+    {
+LABEL_5:
+      v12 = objc_msgSend(v6, "stringByReplacingOccurrencesOfString:withString:", CFSTR("."), CFSTR("0"));
+      v13 = objc_msgSend(v12, "intValue");
+      v14 = objc_msgSend(v10, "stringByReplacingOccurrencesOfString:withString:", CFSTR("."), CFSTR("0"));
+      v15 = objc_msgSend(v14, "intValue");
+      v20 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+      if ( v13 == v15 )
+        v16 = 10000;
+      else
+        v16 = 10003;
+      goto LABEL_20;
+    }
+    if ( v9 )
+    {
+LABEL_19:
+      v20 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+      v16 = 10002;
+LABEL_20:
+      LogEAServer(v16, 0, 0, 0, 0, v20);
+    }
+  }
+  -[EA_MTX saveAppVersion:](self, "saveAppVersion:", v10);
+}
+
+------------------------------
+

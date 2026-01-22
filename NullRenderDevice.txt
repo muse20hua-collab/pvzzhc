@@ -1,0 +1,168 @@
+
+7021. __ZN4Sexy16NullRenderDevice5Get3DEv  (Address: 0x2c5350)
+伪c代码:
+int __fastcall Sexy::NullRenderDevice::Get3D(Sexy::NullRenderDevice *this)
+{
+  return 0;
+}
+
+
+7022. __ZN4Sexy16NullRenderDevice13CreateContextEPNS_5ImageERKNS_14HRenderContextE  (Address: 0x2c5358)
+伪c代码:
+int Sexy::NullRenderDevice::CreateContext()
+{
+  return 1;
+}
+
+
+7023. __ZN4Sexy16NullRenderDevice13DeleteContextERKNS_14HRenderContextE  (Address: 0x2c5360)
+伪c代码:
+void Sexy::NullRenderDevice::DeleteContext()
+{
+  ;
+}
+
+
+7024. __ZN4Sexy16NullRenderDevice17SetCurrentContextERKNS_14HRenderContextE  (Address: 0x2c5364)
+伪c代码:
+void Sexy::NullRenderDevice::SetCurrentContext()
+{
+  ;
+}
+
+
+7025. __ZNK4Sexy16NullRenderDevice17GetCurrentContextEv  (Address: 0x2c5368)
+伪c代码:
+int __fastcall Sexy::NullRenderDevice::GetCurrentContext(Sexy::NullRenderDevice *this)
+{
+  return 1;
+}
+
+
+7026. __ZN4Sexy16NullRenderDevice9PushStateEv  (Address: 0x2c5370)
+伪c代码:
+void __fastcall Sexy::NullRenderDevice::PushState(Sexy::NullRenderDevice *this)
+{
+  ;
+}
+
+
+7027. __ZN4Sexy16NullRenderDevice8PopStateEv  (Address: 0x2c5374)
+伪c代码:
+void __fastcall Sexy::NullRenderDevice::PopState(Sexy::NullRenderDevice *this)
+{
+  ;
+}
+
+
+7028. __ZN4Sexy16NullRenderDevice11CanFillPolyEv  (Address: 0x2c5378)
+伪c代码:
+int __fastcall Sexy::NullRenderDevice::CanFillPoly(Sexy::NullRenderDevice *this)
+{
+  return 0;
+}
+
+
+7029. __ZN4Sexy16NullRenderDevice5ClearERNS_5ColorE  (Address: 0x2c5380)
+伪c代码:
+void Sexy::NullRenderDevice::Clear()
+{
+  ;
+}
+
+
+7030. __ZN4Sexy16NullRenderDevice9ClearRectERKNS_5TRectIiEE  (Address: 0x2c5384)
+伪c代码:
+void Sexy::NullRenderDevice::ClearRect()
+{
+  ;
+}
+
+
+7031. __ZN4Sexy16NullRenderDevice8FillRectERKNS_5TRectIiEERKNS_5ColorEi  (Address: 0x2c5388)
+伪c代码:
+void Sexy::NullRenderDevice::FillRect()
+{
+  ;
+}
+
+
+7032. __ZN4Sexy16NullRenderDevice25FillScanLinesWithCoverageEPNS_12RenderDevice4SpanEiRKNS_5ColorEiPKhiiii  (Address: 0x2c538c)
+伪c代码:
+void Sexy::NullRenderDevice::FillScanLinesWithCoverage()
+{
+  ;
+}
+
+
+7033. __ZN4Sexy16NullRenderDevice8FillPolyEPKNS_6TPointIiEEiPKNS_5TRectIiEERKNS_5ColorEiii  (Address: 0x2c5390)
+伪c代码:
+void Sexy::NullRenderDevice::FillPoly()
+{
+  ;
+}
+
+
+7034. __ZN4Sexy16NullRenderDevice8DrawLineEddddRKNS_5ColorEib  (Address: 0x2c5394)
+伪c代码:
+void Sexy::NullRenderDevice::DrawLine()
+{
+  ;
+}
+
+
+7035. __ZN4Sexy16NullRenderDevice3BltEPNS_5ImageEiiRKNS_5TRectIiEERKNS_5ColorEi  (Address: 0x2c5398)
+伪c代码:
+void Sexy::NullRenderDevice::Blt()
+{
+  ;
+}
+
+
+7036. __ZN4Sexy16NullRenderDevice4BltFEPNS_5ImageEffRKNS_5TRectIiEES6_RKNS_5ColorEi  (Address: 0x2c539c)
+伪c代码:
+void Sexy::NullRenderDevice::BltF()
+{
+  ;
+}
+
+
+7037. __ZN4Sexy16NullRenderDevice10BltRotatedEPNS_5ImageEffRKNS_5TRectIiEES6_RKNS_5ColorEidff  (Address: 0x2c53a0)
+伪c代码:
+void Sexy::NullRenderDevice::BltRotated()
+{
+  ;
+}
+
+
+7038. __ZN4Sexy16NullRenderDevice9BltMatrixEPNS_5ImageEffRKNS_11SexyMatrix3ERKNS_5TRectIiEERKNS_5ColorEiS9_b  (Address: 0x2c53a4)
+伪c代码:
+void Sexy::NullRenderDevice::BltMatrix()
+{
+  ;
+}
+
+
+7039. __ZN4Sexy16NullRenderDevice12BltTrianglesEPNS_5ImageEPA3_KNS_12SexyVertex2DEiRKNS_5ColorEiffbPKNS_5TRectIiEE  (Address: 0x2c53a8)
+伪c代码:
+void Sexy::NullRenderDevice::BltTriangles()
+{
+  ;
+}
+
+
+7040. __ZN4Sexy16NullRenderDevice9BltMirrorEPNS_5ImageEiiRKNS_5TRectIiEERKNS_5ColorEi  (Address: 0x2c53ac)
+伪c代码:
+void Sexy::NullRenderDevice::BltMirror()
+{
+  ;
+}
+
+
+7041. __ZN4Sexy16NullRenderDevice12BltStretchedEPNS_5ImageERKNS_5TRectIiEES6_S6_RKNS_5ColorEibb  (Address: 0x2c53b0)
+伪c代码:
+void Sexy::NullRenderDevice::BltStretched()
+{
+  ;
+}
+

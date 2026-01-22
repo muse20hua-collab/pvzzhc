@@ -1,0 +1,9 @@
+
+11565. __ZNSt9exceptionD2Ev  (Address: 0x485474)
+伪c代码:
+// attributes: thunk
+void __cdecl std::exception::~exception(std::exception *this)
+{
+  __imp___ZNSt9exceptionD2Ev(this);
+}
+

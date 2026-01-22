@@ -1,0 +1,139 @@
+
+7575. __ZN4Sexy10PopAnimDefC2Ev  (Address: 0x3063c0)
+伪c代码:
+void __fastcall Sexy::PopAnimDef::PopAnimDef(Sexy::PopAnimDef *this)
+{
+  int v1; // r4
+  int v2; // r4
+  _DWORD *v5; // [sp+8h] [bp-98h]
+
+  *(_DWORD *)this = 0;
+  v5 = (_DWORD *)((char *)this + 4);
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 4) = 0;
+  v1 = operator new(0x400u);
+  if ( *(_DWORD *)this )
+    operator delete(*(void **)this);
+  *(_DWORD *)this = v1;
+  *v5 = v1;
+  *((_DWORD *)this + 2) = v1 + 1024;
+  *((_DWORD *)this + 5) = 0;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 0;
+  *((_DWORD *)this + 8) = 0;
+  *((_DWORD *)this + 9) = 0;
+  v2 = operator new(0x400u);
+  if ( *((_DWORD *)this + 5) )
+    operator delete(*((void **)this + 5));
+  *((_DWORD *)this + 5) = v2;
+  *((_DWORD *)this + 6) = v2;
+  *((_DWORD *)this + 7) = v2 + 1024;
+  *((_DWORD *)this + 15) = 0;
+  *((_DWORD *)this + 10) = 0;
+  *((_DWORD *)this + 11) = 0;
+  *((_DWORD *)this + 12) = 0;
+  *((_DWORD *)this + 13) = 0;
+  *((_DWORD *)this + 14) = 0;
+  *((_DWORD *)this + 14) = (char *)this + 56;
+  *((_DWORD *)this + 15) = (char *)this + 56;
+  *((_DWORD *)this + 17) = 0;
+}
+
+
+7576. __ZN4Sexy10PopAnimDefD2Ev  (Address: 0x30663c)
+伪c代码:
+void __fastcall Sexy::PopAnimDef::~PopAnimDef(Sexy::PopAnimDef *this)
+{
+  _DWORD *v1; // r4
+  _DWORD *v2; // r8
+  void *v3; // r0
+  Sexy::PASpriteDef *v4; // r4
+  Sexy::PASpriteDef *v5; // r5
+  void *v6; // r0
+  int v7; // r1
+  _DWORD *v8; // r2
+  int v9; // r6
+  void *v10; // r0
+  int v11; // r1
+  _DWORD *v12; // r2
+  int v13; // r6
+  void *v14; // r0
+  Sexy::PASpriteDef *v15; // [sp+0h] [bp-A0h]
+
+  v15 = (Sexy::PASpriteDef *)*((_DWORD *)this + 10);
+  if ( v15 )
+  {
+    Sexy::PASpriteDef::~PASpriteDef(v15);
+    operator delete(v15);
+  }
+  v1 = (_DWORD *)*((_DWORD *)this + 14);
+  while ( (_DWORD *)((char *)this + 56) != v1 )
+  {
+    v2 = (_DWORD *)*v1;
+    std::string::~string((std::string *)(v1 + 2));
+    v3 = v1;
+    v1 = v2;
+    operator delete(v3);
+  }
+  v4 = (Sexy::PASpriteDef *)*((_DWORD *)this + 11);
+  v5 = (Sexy::PASpriteDef *)*((_DWORD *)this + 12);
+  if ( v4 == v5 )
+  {
+    v6 = (void *)*((_DWORD *)this + 11);
+  }
+  else
+  {
+    do
+    {
+      Sexy::PASpriteDef::~PASpriteDef(v4);
+      v4 = (Sexy::PASpriteDef *)((char *)v4 + 64);
+    }
+    while ( v5 != v4 );
+    v6 = (void *)*((_DWORD *)this + 11);
+  }
+  if ( v6 )
+    operator delete(v6);
+  v7 = *((_DWORD *)this + 6);
+  v8 = (_DWORD *)*((_DWORD *)this + 5);
+  if ( v7 - (int)v8 >= 1 )
+  {
+    v9 = 0;
+    do
+    {
+      v10 = (void *)v8[v9];
+      if ( v10 )
+      {
+        operator delete[](v10);
+        v8 = (_DWORD *)*((_DWORD *)this + 5);
+        v7 = *((_DWORD *)this + 6);
+      }
+      ++v9;
+    }
+    while ( (v7 - (int)v8) >> 2 > v9 );
+  }
+  if ( v8 )
+    operator delete(v8);
+  v11 = *((_DWORD *)this + 1);
+  v12 = *(_DWORD **)this;
+  if ( v11 - *(_DWORD *)this >= 1 )
+  {
+    v13 = 0;
+    do
+    {
+      v14 = (void *)v12[v13];
+      if ( v14 )
+      {
+        operator delete[](v14);
+        v12 = *(_DWORD **)this;
+        v11 = *((_DWORD *)this + 1);
+      }
+      ++v13;
+    }
+    while ( (v11 - (int)v12) >> 2 > v13 );
+  }
+  if ( v12 )
+    operator delete(v12);
+}
+

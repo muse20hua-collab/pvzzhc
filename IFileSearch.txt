@@ -1,0 +1,17 @@
+
+6758. __ZN4Sexy11IFileSearchD1Ev  (Address: 0x2b2e40)
+伪c代码:
+void __fastcall Sexy::IFileSearch::~IFileSearch(Sexy::IFileSearch *this)
+{
+  *(_DWORD *)this = off_532AF8;
+}
+
+
+6759. __ZN4Sexy11IFileSearchD0Ev  (Address: 0x2b2e58)
+伪c代码:
+void __fastcall Sexy::IFileSearch::~IFileSearch(Sexy::IFileSearch *this)
+{
+  *(_DWORD *)this = off_532AF8;
+  operator delete(this);
+}
+

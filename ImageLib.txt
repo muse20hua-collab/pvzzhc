@@ -1,0 +1,1970 @@
+
+6333. __ZN8ImageLibL11init_sourceEP22jpeg_decompress_struct  (Address: 0x28bc8c)
+伪c代码:
+int __fastcall ImageLib::init_source(int a1)
+{
+  int result; // r0
+
+  result = *(_DWORD *)(a1 + 24);
+  *(_BYTE *)(result + 36) = 1;
+  return result;
+}
+
+
+6334. __ZN8ImageLibL11term_sourceEP22jpeg_decompress_struct  (Address: 0x28bc9c)
+伪c代码:
+void ImageLib::term_source()
+{
+  ;
+}
+
+
+6335. __ZN8ImageLibL17fill_input_bufferEP22jpeg_decompress_struct  (Address: 0x28bca0)
+伪c代码:
+int __fastcall ImageLib::fill_input_buffer(_DWORD *a1)
+{
+  int v2; // r4
+  __int64 v3; // r8
+  bool v4; // zf
+  int v5; // r2
+  unsigned int v6; // r0
+  size_t v7; // r6
+  int result; // r0
+
+  v2 = a1[6];
+  v3 = *(_QWORD *)(v2 + 28);
+  v4 = gPakInterface == 0;
+  if ( gPakInterface )
+    v4 = *(_DWORD *)v3 == 0;
+  if ( v4 )
+  {
+    v5 = *(_DWORD *)(v3 + 20);
+    v6 = *(_DWORD *)(v3 + 16);
+    v7 = v6 - v5;
+    if ( v5 + 4096 <= v6 )
+      v7 = 4096;
+    memcpy((void *)HIDWORD(v3), (const void *)(*(_DWORD *)(v3 + 12) + v5), v7);
+    *(_DWORD *)(v3 + 20) += v7;
+  }
+  else
+  {
+    v7 = (*(int (__fastcall **)(int, _DWORD, int, int, _DWORD))(*(_DWORD *)gPakInterface + 24))(
+           gPakInterface,
+           HIDWORD(v3),
+           1,
+           4096,
+           v3);
+  }
+  if ( !v7 )
+  {
+    if ( *(_BYTE *)(v2 + 36) )
+    {
+      *(_DWORD *)(*a1 + 20) = 42;
+      (*(void (__fastcall **)(_DWORD *))*a1)(a1);
+    }
+    *(_DWORD *)(*a1 + 20) = 120;
+    (*(void (__fastcall **)(_DWORD *, int))(*a1 + 4))(a1, -1);
+    **(_BYTE **)(v2 + 32) = -1;
+    *(_BYTE *)(*(_DWORD *)(v2 + 32) + 1) = -39;
+    v7 = 2;
+  }
+  *(_DWORD *)v2 = *(_DWORD *)(v2 + 32);
+  *(_DWORD *)(v2 + 4) = v7;
+  result = 1;
+  *(_BYTE *)(v2 + 36) = 0;
+  return result;
+}
+
+
+6336. __ZN8ImageLibL15skip_input_dataEP22jpeg_decompress_structl  (Address: 0x28bdcc)
+伪c代码:
+_DWORD *__fastcall ImageLib::skip_input_data(_DWORD *result, int a2)
+{
+  _DWORD *v2; // r4
+  int v3; // r5
+  int v4; // r6
+  _DWORD *v5; // r8
+  __int64 v6; // r2
+
+  if ( a2 >= 1 )
+  {
+    v2 = (_DWORD *)result[6];
+    v3 = v2[1];
+    if ( v3 < a2 )
+    {
+      v5 = result;
+      v4 = a2;
+      do
+      {
+        v4 -= v3;
+        ImageLib::fill_input_buffer(v5);
+        result = (_DWORD *)v2[1];
+        v3 = (int)result;
+      }
+      while ( (int)result < v4 );
+    }
+    else
+    {
+      result = (_DWORD *)v2[1];
+      v4 = a2;
+    }
+    HIDWORD(v6) = (char *)result - v4;
+    LODWORD(v6) = *v2 + v4;
+    *(_QWORD *)v2 = v6;
+  }
+  return result;
+}
+
+
+6337. __ZN8ImageLibL9ReadImageEPNS_5ImageEP22jpeg_decompress_struct  (Address: 0x28be38)
+伪c代码:
+int __fastcall ImageLib::ReadImage(_DWORD *a1, _DWORD *a2)
+{
+  int v4; // r0
+  int v5; // r1
+  unsigned int *v6; // r6
+  int v7; // r0
+  unsigned int v8; // r1
+  _DWORD *v9; // r5
+  unsigned int v10; // r3
+  unsigned __int8 *v11; // r0
+  unsigned int v12; // r1
+  int v13; // t1
+  unsigned int v14; // r1
+  unsigned __int8 *v15; // r0
+  unsigned __int8 *v16; // r3
+  unsigned __int8 *v17; // r12
+  int v18; // r2
+
+  jpeg_read_header(a2, 1);
+  jpeg_start_decompress(a2);
+  v4 = a2[23];
+  a1[1] = v4;
+  v5 = a2[24];
+  a1[2] = v5;
+  v6 = (unsigned int *)operator new[](4 * v5 * v4);
+  a1[3] = v6;
+  v7 = (*(int (__fastcall **)(_DWORD *, int, int, int))(a2[1] + 8))(a2, 1, a2[26] * a2[23], 1);
+  v8 = a2[24];
+  v9 = (_DWORD *)v7;
+  v10 = a2[30];
+  if ( a2[26] == 1 )
+  {
+    if ( v10 < v8 )
+    {
+      do
+      {
+        jpeg_read_scanlines(a2, v9, 1);
+        if ( a2[23] )
+        {
+          v11 = (unsigned __int8 *)*v9;
+          v12 = 0;
+          do
+          {
+            v13 = *v11++;
+            ++v12;
+            *v6++ = v13 | (v13 << 8) | (v13 << 16) | 0xFF000000;
+          }
+          while ( a2[23] > v12 );
+        }
+      }
+      while ( a2[30] < a2[24] );
+    }
+  }
+  else if ( v10 < v8 )
+  {
+    do
+    {
+      jpeg_read_scanlines(a2, v9, 1);
+      if ( a2[23] )
+      {
+        v14 = 0;
+        v15 = (unsigned __int8 *)(*v9 + 2);
+        do
+        {
+          v16 = v15 - 2;
+          v17 = v15 - 1;
+          v18 = *v15;
+          v15 += 3;
+          ++v14;
+          *v6++ = v18 | (*v16 << 16) | (*v17 << 8) | 0xFF000000;
+        }
+        while ( a2[23] > v14 );
+      }
+    }
+    while ( a2[30] < a2[24] );
+  }
+  return jpeg_finish_decompress(a2);
+}
+
+
+6338. __ZN8ImageLib12GetJPEGImageEPKN4Sexy6BufferE  (Address: 0x28bfa4)
+伪c代码:
+ImageLib::Image *__fastcall ImageLib::GetJPEGImage(ImageLib *this, const Sexy::Buffer *a2)
+{
+  ImageLib::Image *v2; // r4
+  _DWORD *v3; // r0
+  _DWORD *v4; // r4
+  ImageLib::Image *v6; // [sp+8h] [bp-340h]
+  void (__noreturn *v8[33])(); // [sp+10h] [bp-338h] BYREF
+  int v9[29]; // [sp+94h] [bp-2B4h] BYREF
+  _DWORD __b[6]; // [sp+108h] [bp-240h] BYREF
+  _DWORD *v11; // [sp+120h] [bp-228h]
+  void *v12; // [sp+2B4h] [bp-94h]
+
+  v12 = (void *)operator new(0x10u);
+  v6 = (ImageLib::Image *)v12;
+  ImageLib::Image::Image((ImageLib::Image *)v12);
+  __b[0] = jpeg_std_error(v8);
+  v8[0] = ImageLib::ErrorHandler::OnErrorExit;
+  if ( setjmp(v9) )
+  {
+    jpeg_destroy_decompress(__b);
+    v2 = 0;
+    if ( v12 )
+    {
+      (*(void (__fastcall **)(ImageLib::Image *))(*(_DWORD *)v12 + 4))(v6);
+      return 0;
+    }
+  }
+  else
+  {
+    jpeg_CreateDecompress(__b);
+    v3 = v11;
+    if ( !v11 )
+    {
+      v3 = (_DWORD *)(*(int (__fastcall **)(_DWORD *, _DWORD, int))__b[1])(__b, 0, 28);
+      v11 = v3;
+    }
+    v4 = v3;
+    v3[2] = ImageLib::BufferSource::InitSource;
+    v3[3] = ImageLib::BufferSource::FillInputBuffer;
+    v3[4] = ImageLib::BufferSource::SkipInputData;
+    v3[5] = jpeg_resync_to_restart;
+    v3[6] = ImageLib::BufferSource::TermSource;
+    v3[1] = Sexy::Buffer::GetDataLen(this);
+    *v4 = Sexy::Buffer::GetDataPtr(this);
+    ImageLib::ReadImage(v6, __b);
+    v2 = v6;
+    jpeg_destroy_decompress(__b);
+  }
+  return v2;
+}
+
+
+6339. __ZN8ImageLib12GetJPEGImageERKSsi  (Address: 0x28c1e8)
+伪c代码:
+ImageLib::Image *__fastcall ImageLib::GetJPEGImage(ImageLib *this, const std::string *a2, int a3)
+{
+  const char *v3; // r2
+  int v4; // r0
+  int v5; // r4
+  ImageLib::Image *v6; // r5
+  int v7; // r0
+  void *v8; // r0
+  _DWORD *v9; // r0
+  int v10; // r0
+  PakInterface *v12; // [sp+8h] [bp-340h]
+  void (__noreturn *v14[33])(); // [sp+10h] [bp-338h] BYREF
+  int v15[29]; // [sp+94h] [bp-2B4h] BYREF
+  int __b; // [sp+108h] [bp-240h] BYREF
+  int (__fastcall **v17)(int *, _DWORD, int); // [sp+10Ch] [bp-23Ch]
+  int v18; // [sp+120h] [bp-228h]
+  ImageLib::Image *v19; // [sp+2B4h] [bp-94h]
+
+  v12 = (PakInterface *)std::string::c_str(this);
+  if ( gPakInterface )
+    v4 = (*(int (__fastcall **)(int, PakInterface *, const char *, const std::string *))(*(_DWORD *)gPakInterface + 4))(
+           gPakInterface,
+           v12,
+           "rb",
+           a2);
+  else
+    v4 = PakInterface::FOpen_File(v12, "rb", v3);
+  v5 = v4;
+  v6 = 0;
+  if ( v4 )
+  {
+    v19 = (ImageLib::Image *)operator new(0x10u);
+    v6 = v19;
+    ImageLib::Image::Image(v19);
+    __b = jpeg_std_error(v14);
+    v14[0] = ImageLib::ErrorHandler::OnErrorExit;
+    if ( setjmp(v15) )
+    {
+      jpeg_destroy_decompress(&__b);
+      if ( v19 )
+        (*(void (__fastcall **)(ImageLib::Image *))(*(_DWORD *)v19 + 4))(v6);
+      v6 = 0;
+      if ( v5 )
+      {
+        if ( !*(_DWORD *)v5 )
+        {
+          v7 = *(_DWORD *)(v5 + 8);
+          if ( v7 )
+            (*(void (__fastcall **)(int))(*(_DWORD *)v7 + 4))(v7);
+        }
+        if ( *(_BYTE *)(v5 + 24) )
+          operator delete(*(void **)(v5 + 12));
+        v8 = (void *)v5;
+        v6 = 0;
+LABEL_24:
+        operator delete(v8);
+      }
+    }
+    else
+    {
+      jpeg_CreateDecompress(&__b);
+      v9 = (_DWORD *)v18;
+      if ( !v18 )
+      {
+        v18 = (*v17)(&__b, 0, 40);
+        *(_DWORD *)(v18 + 32) = (*v17)(&__b, 0, 4096);
+        v9 = (_DWORD *)v18;
+      }
+      *v9 = 0;
+      v9[1] = 0;
+      v9[2] = ImageLib::init_source;
+      v9[3] = ImageLib::fill_input_buffer;
+      v9[4] = ImageLib::skip_input_data;
+      v9[5] = jpeg_resync_to_restart;
+      v9[6] = ImageLib::term_source;
+      v9[7] = v5;
+      ImageLib::ReadImage(v6, &__b);
+      jpeg_destroy_decompress(&__b);
+      if ( v5 )
+      {
+        if ( !*(_DWORD *)v5 )
+        {
+          v10 = *(_DWORD *)(v5 + 8);
+          if ( v10 )
+            (*(void (__fastcall **)(int))(*(_DWORD *)v10 + 4))(v10);
+        }
+        if ( *(_BYTE *)(v5 + 24) )
+          operator delete(*(void **)(v5 + 12));
+        v8 = (void *)v5;
+        goto LABEL_24;
+      }
+    }
+  }
+  return v6;
+}
+
+
+6376. __ZN8ImageLib8PngErrorEP14png_struct_defPKc  (Address: 0x2906ec)
+伪c代码:
+int __fastcall ImageLib::PngError(int a1, char *a2)
+{
+  return puts(a2);
+}
+
+
+6377. __ZN8ImageLibL17png_pak_read_dataEP14png_struct_defPhm  (Address: 0x290700)
+伪c代码:
+int __fastcall ImageLib::png_pak_read_data(int a1, void *__dst, size_t a3)
+{
+  size_t v3; // r5
+  _DWORD *v4; // r4
+  bool v5; // zf
+  unsigned int v6; // r2
+  int v7; // r3
+  int result; // r0
+
+  v3 = a3;
+  v4 = *(_DWORD **)(a1 + 132);
+  v5 = gPakInterface == 0;
+  if ( gPakInterface )
+    v5 = *v4 == 0;
+  if ( !v5 )
+    return (*(int (__fastcall **)(int, void *, int, size_t, _DWORD *))(*(_DWORD *)gPakInterface + 24))(
+             gPakInterface,
+             __dst,
+             1,
+             a3,
+             v4);
+  v6 = v4[4];
+  v7 = v4[5];
+  if ( v7 + v3 > v6 )
+    v3 = v6 - v7;
+  memcpy(__dst, (const void *)(v4[3] + v7), v3);
+  result = v4[5];
+  v4[5] = result + v3;
+  return result;
+}
+
+
+6378. __ZN8ImageLib13WritePNGImageERKSsPNS_5ImageEi  (Address: 0x290794)
+伪c代码:
+int __fastcall ImageLib::WritePNGImage(ImageLib *this, const std::string *a2, ImageLib::Image *a3, int a4)
+{
+  int32x2_t v4; // d0
+  float32x2_t v5; // d1
+  const char *v8; // r0
+  FILE *v9; // r6
+  int result; // r0
+  unsigned __int32 v11; // r3
+  int v12; // r4
+  _BYTE __src[8]; // [sp+18h] [bp-20h] BYREF
+  int info_struct; // [sp+20h] [bp-18h] BYREF
+  int *__attribute__((__org_typedef(jmp_buf))) v15[5]; // [sp+24h] [bp-14h] BYREF
+
+  v8 = (const char *)std::string::c_str(this);
+  v9 = fopen(v8, "wb");
+  result = 0;
+  if ( v9 )
+  {
+    v15[0] = (int *)png_create_write_struct("1.0.5", 0, 0, 0);
+    if ( !v15[0] )
+    {
+LABEL_3:
+      fclose(v9);
+      return 0;
+    }
+    info_struct = png_create_info_struct();
+    if ( info_struct )
+    {
+      if ( setjmp(v15[0]) )
+      {
+        png_destroy_write_struct(v15, &info_struct);
+        goto LABEL_3;
+      }
+      memset(__src, 8, 3);
+      __src[4] = 8;
+      png_set_sBIT((int)v15[0], info_struct, __src);
+      png_set_bgr(v15[0]);
+      png_set_IHDR(v15[0], info_struct, *((_DWORD *)a2 + 1), *((_DWORD *)a2 + 2), 8, 6, 0, 0, 0);
+      if ( a3 )
+      {
+        v4.i32[0] = (__int32)a3;
+        v5.i32[0] = 1109228278;
+        v11 = vcvt_u32_f32(vmul_f32(vcvt_f32_s32(v4), v5)).u32[0];
+        png_set_pHYs(v15[0], info_struct, v11, v11, 1);
+      }
+      png_write_info(v15[0], info_struct);
+      if ( *((int *)a2 + 2) >= 1 )
+      {
+        v12 = 0;
+        do
+        {
+          ++v12;
+          png_write_rows((int)v15[0]);
+        }
+        while ( *((_DWORD *)a2 + 2) > v12 );
+      }
+      png_write_end((int)v15[0]);
+      png_destroy_write_struct(v15, &info_struct);
+      fclose(v9);
+      return 1;
+    }
+    else
+    {
+      fclose(v9);
+      png_destroy_write_struct(v15, 0);
+      return 0;
+    }
+  }
+  return result;
+}
+
+
+6379. __ZN8ImageLibL20png_buffer_read_dataEP14png_struct_defPhm  (Address: 0x290968)
+伪c代码:
+int __fastcall ImageLib::png_buffer_read_data(int a1, unsigned __int8 *a2, int a3)
+{
+  Sexy::Buffer *v3; // r6
+
+  v3 = *(Sexy::Buffer **)(a1 + 132);
+  Sexy::Buffer::GetBytesAvailable(v3);
+  return Sexy::Buffer::ReadBytes(v3, a2, a3);
+}
+
+
+6380. __ZN8ImageLib11GetPNGImageEP14png_struct_defP15png_info_struct  (Address: 0x290998)
+伪c代码:
+ImageLib::Image *__fastcall ImageLib::GetPNGImage(int a1, int a2)
+{
+  int v2; // r0
+  unsigned int i; // r4
+  ImageLib::Image *v4; // r4
+  int v6; // [sp+1Ch] [bp-BCh]
+  int v7; // [sp+24h] [bp-B4h]
+  char v8[4]; // [sp+28h] [bp-B0h] BYREF
+  char v9[4]; // [sp+2Ch] [bp-ACh] BYREF
+  char v10[4]; // [sp+30h] [bp-A8h] BYREF
+  unsigned int v11; // [sp+34h] [bp-A4h] BYREF
+  int v12; // [sp+38h] [bp-A0h] BYREF
+  int v13; // [sp+3Ch] [bp-9Ch] BYREF
+  int v14; // [sp+40h] [bp-98h] BYREF
+  ImageLib::Image *v15; // [sp+44h] [bp-94h]
+
+  v14 = a1;
+  v13 = a2;
+  png_read_info();
+  png_get_IHDR(v14, v13, &v12, &v11, v10, v9, v8, 0, 0);
+  png_set_expand(v14);
+  png_set_filler(v14, 255, 1);
+  png_set_palette_to_rgb(v14);
+  png_set_gray_to_rgb(v14);
+  png_set_bgr(v14);
+  v6 = operator new[](4 * v12 * v11);
+  v7 = v6;
+  if ( v11 )
+  {
+    v2 = v14;
+    for ( i = 0; i < v11; ++i )
+    {
+      png_read_rows(v2);
+      v7 += 4 * v12;
+      v2 = v14;
+    }
+  }
+  else
+  {
+    v2 = v14;
+  }
+  png_read_end(v2, v13);
+  png_destroy_read_struct(&v14, &v13, 0);
+  v15 = (ImageLib::Image *)operator new(0x10u);
+  v4 = v15;
+  ImageLib::Image::Image(v15);
+  *((_DWORD *)v15 + 1) = v12;
+  *((_DWORD *)v15 + 2) = v11;
+  *((_DWORD *)v15 + 3) = v6;
+  return v4;
+}
+
+
+6381. __ZN8ImageLib11GetPNGImageERKSsi  (Address: 0x290bbc)
+伪c代码:
+ImageLib::Image *__fastcall ImageLib::GetPNGImage(ImageLib *this, const std::string *a2, int a3)
+{
+  PakInterface *v4; // r0
+  int v5; // r0
+  int v6; // r4
+  ImageLib::Image *PNGImage; // r5
+  int v8; // r0
+  void *v9; // r0
+  int v10; // r0
+  int v11; // r0
+  int info_struct; // [sp+0h] [bp-10h] BYREF
+  int *__attribute__((__org_typedef(jmp_buf))) v14[3]; // [sp+4h] [bp-Ch] BYREF
+
+  v4 = (PakInterface *)std::string::c_str(this);
+  if ( gPakInterface )
+    v5 = (*(int (__fastcall **)(int, PakInterface *, const char *, const std::string *))(*(_DWORD *)gPakInterface + 4))(
+           gPakInterface,
+           v4,
+           "rb",
+           a2);
+  else
+    v5 = PakInterface::FOpen_File(v4, "rb", "rb");
+  v6 = v5;
+  PNGImage = 0;
+  if ( v5 )
+  {
+    v14[0] = (int *)png_create_read_struct("1.0.5", 0, 0, 0);
+    png_set_read_fn(v14[0], v6, ImageLib::png_pak_read_data);
+    if ( !v14[0] )
+      goto LABEL_6;
+    v14[0][28] = (int)ImageLib::PngError;
+    info_struct = png_create_info_struct(v14[0]);
+    if ( info_struct )
+    {
+      if ( !setjmp(v14[0]) )
+      {
+        PNGImage = ImageLib::GetPNGImage((int)v14[0], info_struct);
+        if ( !*(_DWORD *)v6 )
+        {
+          v11 = *(_DWORD *)(v6 + 8);
+          if ( v11 )
+            (*(void (__fastcall **)(int))(*(_DWORD *)v11 + 4))(v11);
+        }
+        if ( *(_BYTE *)(v6 + 24) )
+          operator delete(*(void **)(v6 + 12));
+        v9 = (void *)v6;
+        goto LABEL_27;
+      }
+      png_destroy_read_struct(v14, &info_struct, 0);
+LABEL_6:
+      if ( !*(_DWORD *)v6 )
+      {
+        v8 = *(_DWORD *)(v6 + 8);
+        if ( v8 )
+          (*(void (__fastcall **)(int))(*(_DWORD *)v8 + 4))(v8);
+      }
+      if ( *(_BYTE *)(v6 + 24) )
+        operator delete(*(void **)(v6 + 12));
+      v9 = (void *)v6;
+      PNGImage = 0;
+LABEL_27:
+      operator delete(v9);
+      return PNGImage;
+    }
+    if ( !*(_DWORD *)v6 )
+    {
+      v10 = *(_DWORD *)(v6 + 8);
+      if ( v10 )
+        (*(void (__fastcall **)(int))(*(_DWORD *)v10 + 4))(v10);
+    }
+    if ( *(_BYTE *)(v6 + 24) )
+      operator delete(*(void **)(v6 + 12));
+    PNGImage = 0;
+    operator delete((void *)v6);
+    png_destroy_read_struct(v14, 0, 0);
+  }
+  return PNGImage;
+}
+
+
+6382. __ZN8ImageLib11GetPNGImageEPKN4Sexy6BufferE  (Address: 0x290db8)
+伪c代码:
+ImageLib::Image *__fastcall ImageLib::GetPNGImage(ImageLib *this, const Sexy::Buffer *a2)
+{
+  int v3; // r5
+  int *v4; // r0
+  int *p_info_struct; // r1
+  int info_struct; // [sp+0h] [bp-10h] BYREF
+  int *__attribute__((__org_typedef(jmp_buf))) v8; // [sp+4h] [bp-Ch] BYREF
+
+  v3 = 0;
+  v4 = (int *)png_create_read_struct("1.0.5", 0, 0, 0);
+  v8 = v4;
+  if ( v4 )
+  {
+    png_set_read_fn(v4, this, ImageLib::png_buffer_read_data);
+    v8[28] = (int)ImageLib::PngError;
+    info_struct = png_create_info_struct(v8);
+    if ( info_struct )
+    {
+      if ( !setjmp(v8) )
+        return ImageLib::GetPNGImage((int)v8, info_struct);
+      p_info_struct = &info_struct;
+      v3 = 0;
+    }
+    else
+    {
+      v3 = 0;
+      p_info_struct = 0;
+    }
+    png_destroy_read_struct(&v8, p_info_struct, 0);
+  }
+  return (ImageLib::Image *)v3;
+}
+
+
+6481. __ZN8ImageLib13ReadBlobBlockEP5PFILEPc  (Address: 0x294698)
+伪c代码:
+int __fastcall ImageLib::ReadBlobBlock(_DWORD *a1, void *a2)
+{
+  bool v4; // zf
+  int v5; // r8
+  unsigned int v6; // r0
+  size_t v7; // r10
+  unsigned __int8 v8; // r8
+  bool v9; // zf
+  size_t v10; // r4
+  unsigned int v11; // r1
+  int v12; // r2
+  _BYTE __dst[21]; // [sp+7h] [bp-15h] BYREF
+
+  __dst[0] = 0;
+  v4 = gPakInterface == 0;
+  if ( gPakInterface )
+    v4 = *a1 == 0;
+  if ( v4 )
+  {
+    v5 = a1[5];
+    v6 = a1[4];
+    v7 = v6 - v5;
+    if ( v5 + 1 <= v6 )
+      v7 = 1;
+    memcpy(__dst, (const void *)(a1[3] + v5), v7);
+    a1[5] = v5 + v7;
+  }
+  else
+  {
+    (*(void (__fastcall **)(int, _BYTE *, int, int, _DWORD *))(*(_DWORD *)gPakInterface + 24))(
+      gPakInterface,
+      __dst,
+      1,
+      1,
+      a1);
+  }
+  v8 = __dst[0];
+  v9 = gPakInterface == 0;
+  if ( gPakInterface )
+    v9 = *a1 == 0;
+  if ( v9 )
+  {
+    v10 = __dst[0];
+    v11 = a1[4];
+    v12 = a1[5];
+    if ( v12 + (unsigned int)__dst[0] > v11 )
+      v10 = v11 - v12;
+    memcpy(a2, (const void *)(a1[3] + v12), v10);
+    a1[5] += v10;
+  }
+  else
+  {
+    (*(void (__fastcall **)(int, void *, int, _DWORD, _DWORD *))(*(_DWORD *)gPakInterface + 24))(
+      gPakInterface,
+      a2,
+      1,
+      __dst[0],
+      a1);
+    return __dst[0];
+  }
+  return v8;
+}
+
+
+6482. __ZN8ImageLib11GetGIFImageEPKN4Sexy6BufferE  (Address: 0x2947b4)
+伪c代码:
+ImageLib::Image *__fastcall ImageLib::GetGIFImage(ImageLib *this, const Sexy::Buffer *a2)
+{
+  ImageLib::Image *v2; // r4
+  char Byte; // r6
+  int v4; // r8
+  char v5; // r6
+  unsigned __int8 *v6; // r0
+  int v7; // r0
+  int v8; // r0
+  int v9; // r4
+  char *v10; // r10
+  bool v11; // r0
+  char *v12; // r0
+  int v13; // r10
+  int v14; // r0
+  int v15; // r10
+  int v16; // r10
+  char v17; // r5
+  unsigned int *v18; // r0
+  bool v19; // zf
+  unsigned __int8 *v20; // r4
+  unsigned __int8 *v21; // r3
+  int v22; // r1
+  int v23; // r2
+  unsigned __int8 *v24; // r6
+  unsigned int *v25; // r0
+  unsigned __int8 *v26; // r4
+  unsigned __int8 *v27; // r3
+  int v28; // r1
+  int v29; // r2
+  int v30; // r0
+  int v31; // r3
+  int v32; // r1
+  _BYTE *v33; // r12
+  _WORD *v34; // lr
+  int v35; // r4
+  unsigned int v36; // r6
+  int v37; // r5
+  _BYTE *v38; // r8
+  unsigned __int8 *v39; // r0
+  int v40; // r1
+  int v41; // r3
+  int v42; // t1
+  unsigned int v43; // r1
+  int v44; // r0
+  bool v45; // cc
+  int v46; // r0
+  int v47; // r1
+  int v49; // [sp+8h] [bp-790h]
+  int v50; // [sp+10h] [bp-788h]
+  int v51; // [sp+14h] [bp-784h]
+  int v52; // [sp+18h] [bp-780h]
+  unsigned int *v53; // [sp+1Ch] [bp-77Ch]
+  int v54; // [sp+24h] [bp-774h]
+  int v55; // [sp+28h] [bp-770h]
+  int v56; // [sp+2Ch] [bp-76Ch]
+  int v57; // [sp+30h] [bp-768h]
+  int v58; // [sp+34h] [bp-764h]
+  int v59; // [sp+38h] [bp-760h]
+  __int16 *v60; // [sp+3Ch] [bp-75Ch]
+  unsigned __int8 *v61; // [sp+40h] [bp-758h]
+  int Short; // [sp+44h] [bp-754h]
+  int v63; // [sp+48h] [bp-750h]
+  unsigned __int8 *v64; // [sp+4Ch] [bp-74Ch]
+  int v66; // [sp+54h] [bp-744h]
+  int v67; // [sp+58h] [bp-740h]
+  _BYTE *v68; // [sp+5Ch] [bp-73Ch]
+  int v69; // [sp+60h] [bp-738h]
+  int v70; // [sp+64h] [bp-734h]
+  _BYTE *v71; // [sp+68h] [bp-730h]
+  int v72; // [sp+6Ch] [bp-72Ch]
+  unsigned __int8 *v73; // [sp+70h] [bp-728h]
+  char v74; // [sp+70h] [bp-728h]
+  int v75; // [sp+74h] [bp-724h]
+  int v76; // [sp+74h] [bp-724h]
+  char __s1[12]; // [sp+78h] [bp-720h] BYREF
+  unsigned __int8 v78[892]; // [sp+84h] [bp-714h] BYREF
+  ImageLib::Image *v79; // [sp+704h] [bp-94h]
+
+  Sexy::Buffer::ReadBytes(this, (unsigned __int8 *)__s1, 6);
+  if ( !strncmp(__s1, "GIF87", 5u) || (v2 = 0, !strncmp(__s1, "GIF89", 5u)) )
+  {
+    Sexy::Buffer::ReadShort(this);
+    Sexy::Buffer::ReadShort(this);
+    Byte = Sexy::Buffer::ReadByte(this);
+    Sexy::Buffer::ReadByte(this);
+    Sexy::Buffer::ReadByte(this);
+    v4 = 0;
+    v73 = 0;
+    if ( Byte < 0 )
+    {
+      v5 = (Byte & 7) + 1;
+      v2 = 0;
+      v6 = (unsigned __int8 *)operator new[](3 << v5);
+      if ( !v6 )
+        return v2;
+      v73 = v6;
+      Sexy::Buffer::ReadBytes(this, v6, 3 << v5);
+      v4 = 1 << v5;
+    }
+    v54 = -1;
+    do
+    {
+      v2 = 0;
+      if ( Sexy::Buffer::AtEnd(this) )
+        return v2;
+      v2 = 0;
+      v7 = Sexy::Buffer::ReadByte(this);
+      if ( v7 == 59 )
+        return v2;
+      if ( v7 == 33 )
+      {
+        v8 = Sexy::Buffer::ReadByte(this);
+        v75 = v8;
+        switch ( v8 )
+        {
+          case 249:
+            do
+            {
+              v13 = Sexy::Buffer::ReadByte(this);
+              Sexy::Buffer::ReadBytes(this, v78, v13);
+            }
+            while ( v13 );
+            if ( (v78[0] & 1) != 0 )
+              v54 = v78[3];
+            break;
+          case 255:
+            v14 = Sexy::Buffer::ReadByte(this);
+            Sexy::Buffer::ReadBytes(this, v78, v14);
+            do
+            {
+              v15 = Sexy::Buffer::ReadByte(this);
+              Sexy::Buffer::ReadBytes(this, v78, v15);
+            }
+            while ( v15 );
+            break;
+          case 254:
+            v9 = Sexy::Buffer::ReadByte(this);
+            Sexy::Buffer::ReadBytes(this, v78, v9);
+            if ( v9 )
+            {
+              v10 = 0;
+              v11 = 1;
+              do
+              {
+                if ( v11 )
+                {
+                  v12 = (char *)operator new[](v9 + 1);
+                  v10 = 0;
+                  if ( v12 )
+                  {
+                    *v12 = 0;
+                    v10 = v12;
+                  }
+                }
+                v78[v9] = 0;
+                strcat(v10, (const char *)v78);
+                v9 = Sexy::Buffer::ReadByte(this);
+                Sexy::Buffer::ReadBytes(this, v78, v9);
+                v11 = v10 == 0;
+              }
+              while ( v9 );
+              if ( v10 )
+                operator delete(v10);
+            }
+            break;
+          default:
+            do
+            {
+              v16 = Sexy::Buffer::ReadByte(this);
+              Sexy::Buffer::ReadBytes(this, v78, v16);
+            }
+            while ( v16 );
+            break;
+        }
+      }
+      else
+      {
+        v75 = v7;
+      }
+    }
+    while ( v75 != 44 );
+    Sexy::Buffer::ReadShort(this);
+    Sexy::Buffer::ReadShort(this);
+    Short = Sexy::Buffer::ReadShort(this);
+    v52 = Sexy::Buffer::ReadShort(this);
+    v17 = Sexy::Buffer::ReadShort(this);
+    if ( v17 < 0 )
+      v4 = 1 << ((v17 & 7) + 1);
+    v18 = (unsigned int *)operator new[](4 * v4);
+    v2 = 0;
+    v19 = (unsigned __int16)Short == 0;
+    if ( (_WORD)Short )
+      v19 = (unsigned __int16)v52 == 0;
+    if ( !v19 )
+    {
+      v53 = v18;
+      if ( v17 < 0 )
+      {
+        v24 = (unsigned __int8 *)operator new[](3 * v4);
+        Sexy::Buffer::ReadBytes(this, v24, 3 * v4);
+        if ( v4 >= 1 )
+        {
+          v25 = v53;
+          v26 = v24 + 2;
+          do
+          {
+            v27 = v26 - 1;
+            v28 = *v26;
+            --v4;
+            v29 = *(v26 - 2);
+            v26 += 3;
+            *v25++ = v28 | (v29 << 16) | (*v27 << 8) | 0xFF000000;
+          }
+          while ( v4 );
+        }
+        operator delete(v24);
+      }
+      else if ( v4 >= 1 )
+      {
+        v20 = v73 + 2;
+        do
+        {
+          v21 = v20 - 1;
+          v22 = *v20;
+          --v4;
+          v23 = *(v20 - 2);
+          v20 += 3;
+          *v18++ = v22 | (v23 << 16) | (*v21 << 8) | 0xFF000000;
+        }
+        while ( v4 );
+        goto LABEL_46;
+      }
+      if ( !v73 )
+      {
+LABEL_47:
+        v61 = (unsigned __int8 *)operator new[](0x100u);
+        v60 = (__int16 *)operator new[](0x2000u);
+        v71 = (_BYTE *)operator new[](0x1000u);
+        v68 = (_BYTE *)operator new[](0x1001u);
+        v30 = Sexy::Buffer::ReadByte(this);
+        v69 = 1 << v30;
+        if ( 1 << v30 >= 1 )
+        {
+          v31 = 1 << v30;
+          v32 = 0;
+          v33 = v71;
+          v34 = v60;
+          do
+          {
+            *v34++ = 0;
+            --v31;
+            *v33++ = v32++;
+          }
+          while ( v31 );
+        }
+        v59 = (1 << v30) + 2;
+        v58 = v30 + 1;
+        v67 = (1 << v30) + 1;
+        v57 = (1 << (v30 + 1)) - 1;
+        v49 = v17 & 0x40;
+        v35 = 0;
+        v50 = operator new[](4 * Short * v52);
+        v72 = v59;
+        v51 = -1;
+        v36 = 0;
+        v70 = v57;
+        v37 = v58;
+        v66 = 0;
+        v56 = 0;
+        v76 = -1;
+        v55 = 0;
+        v74 = 0;
+        v64 = 0;
+        v38 = v68;
+        while ( 1 )
+        {
+          if ( v52 <= ++v51 )
+          {
+LABEL_98:
+            operator delete(v68);
+            operator delete(v71);
+            operator delete(v60);
+            operator delete(v61);
+            operator delete(v53);
+            v79 = (ImageLib::Image *)operator new(0x10u);
+            v2 = v79;
+            ImageLib::Image::Image(v79);
+            *((_DWORD *)v79 + 1) = Short;
+            *((_DWORD *)v79 + 2) = v52;
+            *((_DWORD *)v79 + 3) = v50;
+            return v2;
+          }
+          v63 = 0;
+LABEL_74:
+          while ( Short > v63 )
+          {
+            while ( 1 )
+            {
+              if ( v68 != v38 )
+                goto LABEL_70;
+              if ( v35 < v37 )
+                break;
+              v44 = v36 & v70;
+              v36 >>= v37;
+              if ( v44 > v72 || v44 == v67 )
+                goto LABEL_78;
+              if ( v44 == v69 )
+              {
+                v35 -= v37;
+                v37 = v58;
+                v76 = -1;
+                v72 = v59;
+                v70 = v57;
+                goto LABEL_74;
+              }
+              if ( v76 != -1 )
+              {
+                if ( v44 >= v72 )
+                {
+                  *v38++ = v74;
+                  v40 = v76;
+                }
+                else
+                {
+                  v40 = v44;
+                }
+                while ( 1 )
+                {
+                  v74 = v71[v40];
+                  if ( v40 < v69 )
+                    break;
+                  *v38++ = v74;
+                  v40 = v60[v40];
+                }
+                if ( v72 >= 4096 )
+                {
+LABEL_78:
+                  v35 -= v37;
+                  goto LABEL_79;
+                }
+                v35 -= v37;
+                *v38++ = v74;
+                v60[v72] = v76;
+                v76 = v44;
+                v71[v72] = v74;
+                v41 = v72 + 1;
+                v72 = v41;
+                v37 += (v70 & v41) == 0 && v41 < 4096;
+                if ( (v70 & v41) != 0 || v41 >= 4096 )
+                  v41 = 0;
+                v70 += v41;
+LABEL_70:
+                v42 = (unsigned __int8)*--v38;
+                v43 = v53[v42];
+                if ( v42 == v54 )
+                  v43 = 0;
+                *(_DWORD *)(v50 + 4 * Short * v56 + 4 * v63++) = v43;
+                goto LABEL_74;
+              }
+              v35 -= v37;
+              v76 = v44;
+              v74 = v44;
+              *v38++ = v71[v44];
+            }
+            if ( v66 )
+            {
+              v39 = v64;
+            }
+            else
+            {
+              v66 = Sexy::Buffer::ReadByte(this);
+              Sexy::Buffer::ReadBytes(this, v61, v66);
+              v39 = v61;
+              if ( !v66 )
+                break;
+            }
+            v64 = v39 + 1;
+            v36 += *v39 << v35;
+            --v66;
+            v35 += 8;
+          }
+LABEL_79:
+          if ( v49 )
+          {
+            if ( v55 == 1 )
+            {
+              v56 += 8;
+              v45 = v52 <= v56;
+              v46 = v52 <= v56;
+              v47 = v46 + 1;
+              if ( v52 <= v56 )
+                v46 = 2;
+              goto LABEL_86;
+            }
+            if ( v55 == 2 )
+            {
+              v56 += 4;
+              v45 = v52 <= v56;
+              v46 = v52 <= v56;
+              v47 = v46 + 2;
+              if ( v52 <= v56 )
+                v46 = 1;
+              goto LABEL_86;
+            }
+            if ( v55 != 3 )
+            {
+              v56 += 8;
+              v45 = v52 <= v56;
+              v46 = v52 <= v56;
+              v47 = v46 + v55;
+              if ( v52 <= v56 )
+                v46 = 4;
+LABEL_86:
+              v55 = v47;
+              if ( v45 )
+                v56 = v46;
+              goto LABEL_96;
+            }
+            v56 += 2;
+            v55 = 3;
+          }
+          else
+          {
+            ++v56;
+          }
+LABEL_96:
+          if ( Short > v63 )
+            goto LABEL_98;
+        }
+      }
+LABEL_46:
+      operator delete[](v73);
+      goto LABEL_47;
+    }
+  }
+  return v2;
+}
+
+
+6483. __ZN8ImageLib11GetGIFImageERKSsi  (Address: 0x2951dc)
+伪c代码:
+ImageLib::Image *__fastcall ImageLib::GetGIFImage(ImageLib *this, const std::string *a2, int a3)
+{
+  const char *v3; // r2
+  _DWORD *v4; // r0
+  ImageLib::Image *v5; // r4
+  unsigned int v6; // r1
+  int v7; // r2
+  size_t v8; // r5
+  size_t v9; // r5
+  int v10; // r4
+  unsigned int v11; // r0
+  size_t v12; // r5
+  int v13; // r4
+  unsigned int v14; // r0
+  unsigned int v15; // r1
+  int v16; // r5
+  size_t v17; // r6
+  unsigned int v18; // r1
+  int v19; // r5
+  size_t v20; // r6
+  unsigned int v21; // r1
+  int v22; // r5
+  size_t v23; // r6
+  char v24; // r6
+  size_t v25; // r8
+  unsigned __int8 *v26; // r0
+  unsigned int v27; // r1
+  int v28; // r2
+  unsigned int v29; // r1
+  int v30; // r10
+  size_t v31; // r11
+  int v32; // r0
+  bool v33; // zf
+  unsigned int v34; // r1
+  int v35; // r10
+  size_t v36; // r11
+  int BlobBlock; // r0
+  char *v38; // r8
+  bool v39; // r1
+  int v40; // r10
+  char *v41; // r0
+  size_t v42; // r5
+  int v43; // r4
+  unsigned int v44; // r0
+  size_t v45; // r5
+  int v46; // r4
+  unsigned int v47; // r0
+  size_t v48; // r5
+  int v49; // r4
+  unsigned int v50; // r0
+  size_t v51; // r5
+  int v52; // r4
+  unsigned int v53; // r0
+  unsigned int v54; // r1
+  int v55; // r5
+  size_t v56; // r6
+  unsigned __int8 v57; // r0
+  unsigned int *v58; // r0
+  unsigned __int8 *v59; // r4
+  unsigned __int8 *v60; // r2
+  unsigned __int8 *v61; // r3
+  int v62; // r1
+  size_t v63; // r4
+  unsigned __int8 *v64; // r5
+  int v65; // r2
+  unsigned int v66; // r0
+  unsigned int *v67; // r0
+  unsigned __int8 *v68; // r4
+  unsigned __int8 *v69; // r2
+  unsigned __int8 *v70; // r3
+  int v71; // r1
+  unsigned int v72; // r1
+  PakInterface *v73; // r2
+  size_t v74; // r5
+  int v75; // r1
+  int v76; // r4
+  _BYTE *v77; // r2
+  _WORD *v78; // r3
+  int v79; // r5
+  int v80; // r6
+  int v81; // r4
+  unsigned int v82; // r8
+  char v83; // r10
+  int v84; // r0
+  _BYTE *v85; // r11
+  int v86; // r2
+  int v87; // r3
+  int v88; // t1
+  unsigned int v89; // r2
+  unsigned __int8 *v90; // r1
+  unsigned __int8 *v91; // r1
+  int v92; // r1
+  int v93; // t1
+  bool v94; // cc
+  int v95; // r1
+  int v96; // r2
+  int v97; // r0
+  void *v98; // r0
+  int v99; // r0
+  int v101; // [sp+Ch] [bp-784h]
+  int v102; // [sp+10h] [bp-780h]
+  int v103; // [sp+14h] [bp-77Ch]
+  unsigned int *v104; // [sp+18h] [bp-778h]
+  int v105; // [sp+1Ch] [bp-774h]
+  int v106; // [sp+20h] [bp-770h]
+  int v107; // [sp+24h] [bp-76Ch]
+  int v108; // [sp+28h] [bp-768h]
+  int v109; // [sp+2Ch] [bp-764h]
+  __int16 *v110; // [sp+30h] [bp-760h]
+  _DWORD *v111; // [sp+34h] [bp-75Ch]
+  unsigned __int8 *v112; // [sp+38h] [bp-758h]
+  unsigned __int8 *v113; // [sp+3Ch] [bp-754h]
+  int v114; // [sp+40h] [bp-750h]
+  _BYTE *v115; // [sp+44h] [bp-74Ch]
+  unsigned __int8 v116; // [sp+48h] [bp-748h]
+  int v117; // [sp+48h] [bp-748h]
+  int v118; // [sp+4Ch] [bp-744h]
+  int v120; // [sp+50h] [bp-740h]
+  unsigned __int8 *v121; // [sp+54h] [bp-73Ch]
+  _BYTE *v122; // [sp+54h] [bp-73Ch]
+  PakInterface *v123; // [sp+58h] [bp-738h]
+  int v124; // [sp+58h] [bp-738h]
+  PakInterface *v125; // [sp+58h] [bp-738h]
+  PakInterface *v126; // [sp+58h] [bp-738h]
+  int v127; // [sp+58h] [bp-738h]
+  unsigned __int8 v128; // [sp+5Fh] [bp-731h] BYREF
+  __int16 v129; // [sp+60h] [bp-730h] BYREF
+  __int16 v130; // [sp+62h] [bp-72Eh] BYREF
+  __int16 v131; // [sp+64h] [bp-72Ch] BYREF
+  __int16 v132; // [sp+66h] [bp-72Ah] BYREF
+  __int16 v133; // [sp+68h] [bp-728h] BYREF
+  __int16 v134; // [sp+6Ah] [bp-726h] BYREF
+  char __dst[12]; // [sp+6Dh] [bp-723h] BYREF
+  char v136[1415]; // [sp+79h] [bp-717h] BYREF
+  unsigned __int8 v137; // [sp+6F9h] [bp-97h] BYREF
+  unsigned __int8 v138; // [sp+6FAh] [bp-96h] BYREF
+  char v139; // [sp+6FBh] [bp-95h] BYREF
+  ImageLib::Image *v140; // [sp+6FCh] [bp-94h]
+
+  v123 = (PakInterface *)std::string::c_str(this);
+  if ( gPakInterface )
+    v4 = (_DWORD *)(*(int (__fastcall **)(int, PakInterface *, const char *, const std::string *))(*(_DWORD *)gPakInterface
+                                                                                                 + 4))(
+                     gPakInterface,
+                     v123,
+                     "rb",
+                     a2);
+  else
+    v4 = (_DWORD *)PakInterface::FOpen_File(v123, "rb", v3);
+  v111 = v4;
+  v5 = 0;
+  if ( !v4 )
+    return v5;
+  if ( gPakInterface && *v4 )
+  {
+    (*(void (__fastcall **)(int))(*(_DWORD *)gPakInterface + 24))(gPakInterface);
+  }
+  else
+  {
+    v6 = v4[4];
+    v7 = v4[5];
+    v8 = v6 - v7;
+    if ( v7 + 6 <= v6 )
+      v8 = 6;
+    memcpy(__dst, (const void *)(v4[3] + v7), v8);
+    v111[5] += v8;
+  }
+  if ( strncmp(__dst, "GIF87", 5u) )
+  {
+    v5 = 0;
+    if ( strncmp(__dst, "GIF89", 5u) )
+      return v5;
+  }
+  if ( gPakInterface && *v111 )
+  {
+    (*(void (__fastcall **)(int))(*(_DWORD *)gPakInterface + 24))(gPakInterface);
+  }
+  else
+  {
+    v9 = 2;
+    v10 = v111[5];
+    v11 = v111[4];
+    if ( v10 + 2 > v11 )
+      v9 = (v11 - v10) & 0xFFFFFFFE;
+    memcpy(&v134, (const void *)(v111[3] + v10), v9);
+    v111[5] = v10 + v9;
+  }
+  if ( gPakInterface && *v111 )
+  {
+    (*(void (__fastcall **)(int))(*(_DWORD *)gPakInterface + 24))(gPakInterface);
+  }
+  else
+  {
+    v12 = 2;
+    v13 = v111[5];
+    v14 = v111[4];
+    if ( v13 + 2 > v14 )
+      v12 = (v14 - v13) & 0xFFFFFFFE;
+    memcpy(&v133, (const void *)(v111[3] + v13), v12);
+    v111[5] = v13 + v12;
+  }
+  v134 = EndianShort(v134);
+  v133 = EndianShort(v133);
+  if ( gPakInterface && *v111 )
+  {
+    (*(void (__fastcall **)(int))(*(_DWORD *)gPakInterface + 24))(gPakInterface);
+  }
+  else
+  {
+    v15 = v111[4];
+    v16 = v111[5];
+    v17 = v15 - v16;
+    if ( v16 + 1 <= v15 )
+      v17 = 1;
+    memcpy(&v137, (const void *)(v111[3] + v16), v17);
+    v111[5] = v16 + v17;
+  }
+  if ( gPakInterface && *v111 )
+  {
+    (*(void (__fastcall **)(int))(*(_DWORD *)gPakInterface + 24))(gPakInterface);
+  }
+  else
+  {
+    v18 = v111[4];
+    v19 = v111[5];
+    v20 = v18 - v19;
+    if ( v19 + 1 <= v18 )
+      v20 = 1;
+    memcpy(&v139, (const void *)(v111[3] + v19), v20);
+    v111[5] = v19 + v20;
+  }
+  if ( gPakInterface && *v111 )
+  {
+    (*(void (__fastcall **)(int))(*(_DWORD *)gPakInterface + 24))(gPakInterface);
+  }
+  else
+  {
+    v21 = v111[4];
+    v22 = v111[5];
+    v23 = v21 - v22;
+    if ( v22 + 1 <= v21 )
+      v23 = 1;
+    memcpy(&v138, (const void *)(v111[3] + v22), v23);
+    v111[5] = v22 + v23;
+  }
+  v124 = 0;
+  v121 = 0;
+  if ( (v137 & 0x80u) != 0 )
+  {
+    v24 = (v137 & 7) + 1;
+    v25 = 3 << v24;
+    v5 = 0;
+    v26 = (unsigned __int8 *)operator new[](3 << v24);
+    if ( !v26 )
+      return v5;
+    v121 = v26;
+    v124 = 1 << v24;
+    if ( gPakInterface && *v111 )
+    {
+      (*(void (__fastcall **)(int))(*(_DWORD *)gPakInterface + 24))(gPakInterface);
+    }
+    else
+    {
+      v27 = v111[4];
+      v28 = v111[5];
+      if ( v28 + v25 > v27 )
+        v25 = v27 - v28;
+      memcpy(v26, (const void *)(v111[3] + v28), v25);
+      v111[5] += v25;
+    }
+  }
+  v106 = -1;
+  while ( 1 )
+  {
+    if ( gPakInterface && *v111 )
+    {
+      v32 = (*(int (__fastcall **)(int))(*(_DWORD *)gPakInterface + 24))(gPakInterface);
+      v31 = v32;
+    }
+    else
+    {
+      v29 = v111[4];
+      v30 = v111[5];
+      v31 = v29 - v30;
+      if ( v30 + 1 <= v29 )
+        v31 = 1;
+      memcpy(&v138, (const void *)(v111[3] + v30), v31);
+      v32 = v30 + v31;
+      v111[5] = v30 + v31;
+    }
+    v33 = v31 == 0;
+    if ( v31 )
+    {
+      v32 = v138;
+      v33 = v138 == 59;
+    }
+    if ( v33 )
+      break;
+    if ( v32 == 33 )
+    {
+      if ( gPakInterface && *v111 )
+      {
+        (*(void (__fastcall **)(int, unsigned __int8 *, int, int, _DWORD *))(*(_DWORD *)gPakInterface + 24))(
+          gPakInterface,
+          &v138,
+          1,
+          1,
+          v111);
+      }
+      else
+      {
+        v34 = v111[4];
+        v35 = v111[5];
+        v36 = v34 - v35;
+        if ( v35 + 1 <= v34 )
+          v36 = 1;
+        memcpy(&v138, (const void *)(v111[3] + v35), v36);
+        v111[5] = v35 + v36;
+      }
+      switch ( v138 )
+      {
+        case 0xF9u:
+          while ( ImageLib::ReadBlobBlock(v111, v136) > 0 )
+            ;
+          if ( (v136[0] & 1) != 0 )
+            v106 = (unsigned __int8)v136[3];
+          break;
+        case 0xFFu:
+          ImageLib::ReadBlobBlock(v111, v136);
+          while ( ImageLib::ReadBlobBlock(v111, v136) > 0 )
+            ;
+          break;
+        case 0xFEu:
+          BlobBlock = ImageLib::ReadBlobBlock(v111, v136);
+          if ( BlobBlock >= 1 )
+          {
+            v38 = 0;
+            v39 = 1;
+            do
+            {
+              v40 = BlobBlock;
+              if ( v39 )
+              {
+                v41 = (char *)operator new[](BlobBlock + 1);
+                v38 = 0;
+                if ( v41 )
+                {
+                  v38 = v41;
+                  *v41 = 0;
+                }
+              }
+              v136[v40] = 0;
+              strcat(v38, v136);
+              BlobBlock = ImageLib::ReadBlobBlock(v111, v136);
+              v39 = v38 == 0;
+            }
+            while ( BlobBlock > 0 );
+            if ( v38 )
+              operator delete(v38);
+          }
+          break;
+        default:
+          while ( ImageLib::ReadBlobBlock(v111, v136) > 0 )
+            ;
+          break;
+      }
+    }
+    if ( v138 == 44 )
+    {
+      if ( gPakInterface && *v111 )
+      {
+        (*(void (__fastcall **)(int))(*(_DWORD *)gPakInterface + 24))(gPakInterface);
+      }
+      else
+      {
+        v42 = 2;
+        v43 = v111[5];
+        v44 = v111[4];
+        if ( v43 + 2 > v44 )
+          v42 = (v44 - v43) & 0xFFFFFFFE;
+        memcpy(&v132, (const void *)(v111[3] + v43), v42);
+        v111[5] = v43 + v42;
+      }
+      v132 = EndianShort(v132);
+      if ( gPakInterface && *v111 )
+      {
+        (*(void (__fastcall **)(int))(*(_DWORD *)gPakInterface + 24))(gPakInterface);
+      }
+      else
+      {
+        v45 = 2;
+        v46 = v111[5];
+        v47 = v111[4];
+        if ( v46 + 2 > v47 )
+          v45 = (v47 - v46) & 0xFFFFFFFE;
+        memcpy(&v131, (const void *)(v111[3] + v46), v45);
+        v111[5] = v46 + v45;
+      }
+      v131 = EndianShort(v131);
+      if ( gPakInterface && *v111 )
+      {
+        (*(void (__fastcall **)(int))(*(_DWORD *)gPakInterface + 24))(gPakInterface);
+      }
+      else
+      {
+        v48 = 2;
+        v49 = v111[5];
+        v50 = v111[4];
+        if ( v49 + 2 > v50 )
+          v48 = (v50 - v49) & 0xFFFFFFFE;
+        memcpy(&v130, (const void *)(v111[3] + v49), v48);
+        v111[5] = v49 + v48;
+      }
+      v130 = EndianShort(v130);
+      if ( gPakInterface && *v111 )
+      {
+        (*(void (__fastcall **)(int))(*(_DWORD *)gPakInterface + 24))(gPakInterface);
+      }
+      else
+      {
+        v51 = 2;
+        v52 = v111[5];
+        v53 = v111[4];
+        if ( v52 + 2 > v53 )
+          v51 = (v53 - v52) & 0xFFFFFFFE;
+        memcpy(&v129, (const void *)(v111[3] + v52), v51);
+        v111[5] = v52 + v51;
+      }
+      v129 = EndianShort(v129);
+      if ( gPakInterface && *v111 )
+      {
+        (*(void (__fastcall **)(int))(*(_DWORD *)gPakInterface + 24))(gPakInterface);
+      }
+      else
+      {
+        v54 = v111[4];
+        v55 = v111[5];
+        v56 = v54 - v55;
+        if ( v55 + 1 <= v54 )
+          v56 = 1;
+        memcpy(&v137, (const void *)(v111[3] + v55), v56);
+        v111[5] = v55 + v56;
+      }
+      v57 = EndianShort(v137);
+      v137 = v57;
+      if ( (v57 & 0x80u) != 0 )
+        v124 = 1 << ((v57 & 7) + 1);
+      v5 = 0;
+      v58 = (unsigned int *)operator new[](4 * v124);
+      if ( !v130 )
+        return v5;
+      v5 = 0;
+      if ( !v129 )
+        return v5;
+      v116 = v137;
+      v104 = v58;
+      if ( (v137 & 0x80u) != 0 )
+      {
+        v63 = 3 * v124;
+        v64 = (unsigned __int8 *)operator new[](3 * v124);
+        if ( gPakInterface && *v111 )
+        {
+          (*(void (__fastcall **)(int, unsigned __int8 *, int, size_t, _DWORD *))(*(_DWORD *)gPakInterface + 24))(
+            gPakInterface,
+            v64,
+            1,
+            v63,
+            v111);
+        }
+        else
+        {
+          v65 = v111[5];
+          v66 = v111[4];
+          if ( v65 + v63 > v66 )
+            v63 = v66 - v65;
+          memcpy(v64, (const void *)(v111[3] + v65), v63);
+          v111[5] += v63;
+        }
+        if ( v124 >= 1 )
+        {
+          v67 = v104;
+          v68 = v64 + 2;
+          do
+          {
+            v69 = v68 - 2;
+            v70 = v68 - 1;
+            v71 = *v68;
+            v68 += 3;
+            *v67++ = v71 | (*v69 << 16) | (*v70 << 8) | 0xFF000000;
+            --v124;
+          }
+          while ( v124 );
+        }
+        operator delete(v64);
+      }
+      else if ( v124 >= 1 )
+      {
+        v59 = v121 + 2;
+        do
+        {
+          v60 = v59 - 2;
+          v61 = v59 - 1;
+          v62 = *v59;
+          v59 += 3;
+          *v58++ = v62 | (*v60 << 16) | (*v61 << 8) | 0xFF000000;
+          --v124;
+        }
+        while ( v124 );
+LABEL_132:
+        operator delete[](v121);
+LABEL_133:
+        v112 = (unsigned __int8 *)operator new[](0x100u);
+        v110 = (__int16 *)operator new[](0x2000u);
+        v122 = (_BYTE *)operator new[](0x1000u);
+        v115 = (_BYTE *)operator new[](0x1001u);
+        if ( gPakInterface && *v111 )
+        {
+          (*(void (__fastcall **)(int, unsigned __int8 *, int, int, _DWORD *))(*(_DWORD *)gPakInterface + 24))(
+            gPakInterface,
+            &v128,
+            1,
+            1,
+            v111);
+        }
+        else
+        {
+          v72 = v111[4];
+          v73 = (PakInterface *)v111[5];
+          v74 = v72 - (_DWORD)v73;
+          v125 = v73;
+          if ( (unsigned int)v73 + 1 <= v72 )
+            v74 = 1;
+          memcpy(&v128, (char *)v73 + v111[3], v74);
+          v111[5] = (char *)v125 + v74;
+        }
+        v126 = (PakInterface *)v128;
+        v118 = 1 << v128;
+        if ( 1 << v128 >= 1 )
+        {
+          v75 = 1 << v128;
+          v76 = 0;
+          v77 = v122;
+          v78 = v110;
+          do
+          {
+            *v78++ = 0;
+            --v75;
+            *v77++ = v76++;
+          }
+          while ( v75 );
+        }
+        v79 = 0;
+        v80 = -1;
+        v109 = (1 << (char)v126) + 2;
+        v114 = (1 << (char)v126) + 1;
+        v81 = (int)v126 + 1;
+        v138 = 0;
+        v82 = 0;
+        v120 = (1 << ((_BYTE)v126 + 1)) - 1;
+        v83 = 0;
+        v102 = operator new[](4 * v130 * v129);
+        v103 = -1;
+        v84 = 0;
+        v101 = v116 & 0x40;
+        v127 = v109;
+        v108 = 0;
+        v107 = 0;
+        v113 = 0;
+        v85 = v115;
+        while ( 2 )
+        {
+          if ( v129 <= ++v103 )
+          {
+LABEL_192:
+            operator delete(v115);
+            operator delete(v122);
+            operator delete(v110);
+            operator delete(v112);
+            operator delete(v104);
+            v140 = (ImageLib::Image *)operator new(0x10u);
+            v5 = v140;
+            ImageLib::Image::Image(v140);
+            *((_DWORD *)v140 + 1) = v130;
+            *((_DWORD *)v140 + 2) = v129;
+            *((_DWORD *)v140 + 3) = v102;
+            if ( v111 )
+            {
+              if ( !*v111 )
+              {
+                v97 = v111[2];
+                if ( v97 )
+                  (*(void (__fastcall **)(int))(*(_DWORD *)v97 + 4))(v97);
+              }
+              if ( *((_BYTE *)v111 + 24) )
+                operator delete((void *)v111[3]);
+              v98 = v111;
+              goto LABEL_206;
+            }
+            return v5;
+          }
+          v105 = v102 + 4 * v108 * v130;
+          v117 = 0;
+LABEL_154:
+          v90 = v113;
+LABEL_165:
+          v113 = v90;
+          while ( v130 > v117 )
+          {
+            if ( v115 != v85 )
+              goto LABEL_151;
+            if ( v79 < v81 )
+            {
+              if ( v84 )
+              {
+                v91 = v113;
+              }
+              else
+              {
+                v84 = ImageLib::ReadBlobBlock(v111, v112);
+                v91 = v112;
+                if ( v84 < 1 )
+                  break;
+              }
+              v93 = *v91;
+              v90 = v91 + 1;
+              --v84;
+              v82 += v93 << v79;
+              v79 += 8;
+              goto LABEL_165;
+            }
+            v92 = v82 & v120;
+            v82 >>= v81;
+            if ( v92 > v127 || v92 == v114 )
+              goto LABEL_172;
+            if ( v92 == v118 )
+            {
+              v79 -= v81;
+              v80 = -1;
+              v127 = v109;
+              v81 = v128 + 1;
+              v120 = (1 << v81) - 1;
+              goto LABEL_154;
+            }
+            if ( v80 != -1 )
+            {
+              if ( v92 >= v127 )
+              {
+                *v85++ = v83;
+                v86 = v80;
+              }
+              else
+              {
+                v86 = v92;
+              }
+              while ( 1 )
+              {
+                v83 = v122[v86];
+                if ( v86 < v118 )
+                  break;
+                *v85++ = v83;
+                v86 = v110[v86];
+              }
+              if ( v127 >= 4096 )
+              {
+LABEL_172:
+                v79 -= v81;
+                break;
+              }
+              v79 -= v81;
+              *v85++ = v83;
+              v110[v127] = v80;
+              v122[v127] = v83;
+              v87 = v127 + 1;
+              v127 = v87;
+              v81 += (v120 & v87) == 0 && v87 < 4096;
+              if ( (v120 & v87) != 0 || v87 >= 4096 )
+                v87 = 0;
+              v120 += v87;
+              v80 = v92;
+LABEL_151:
+              v88 = (unsigned __int8)*--v85;
+              v89 = v104[v88];
+              if ( v88 == v106 )
+                v89 = 0;
+              *(_DWORD *)(v105 + 4 * v117++) = v89;
+              goto LABEL_154;
+            }
+            v79 -= v81;
+            v83 = v92;
+            *v85++ = v122[v92];
+            v80 = v92;
+          }
+          if ( !v101 )
+          {
+            ++v108;
+            goto LABEL_190;
+          }
+          switch ( v107 )
+          {
+            case 1:
+              v108 += 8;
+              v94 = v129 <= v108;
+              v95 = v94;
+              v96 = v94 + 1;
+              if ( v129 <= v108 )
+                v95 = 2;
+              break;
+            case 2:
+              v108 += 4;
+              v94 = v129 <= v108;
+              v95 = v94;
+              v96 = v94 + 2;
+              if ( v129 <= v108 )
+                v95 = 1;
+              break;
+            case 3:
+              v108 += 2;
+              v107 = 3;
+LABEL_190:
+              if ( v130 > v117 )
+                goto LABEL_192;
+              continue;
+            default:
+              v108 += 8;
+              v94 = v129 <= v108;
+              v95 = v94;
+              v96 = v94 + v107;
+              if ( v129 <= v108 )
+                v95 = 4;
+              goto LABEL_180;
+          }
+          break;
+        }
+LABEL_180:
+        v107 = v96;
+        if ( v94 )
+          v108 = v95;
+        goto LABEL_190;
+      }
+      if ( v121 )
+        goto LABEL_132;
+      goto LABEL_133;
+    }
+  }
+  v5 = 0;
+  if ( v111 )
+  {
+    if ( !*v111 )
+    {
+      v99 = v111[2];
+      if ( v99 )
+        (*(void (__fastcall **)(int))(*(_DWORD *)v99 + 4))(v99);
+    }
+    if ( *((_BYTE *)v111 + 24) )
+      operator delete((void *)v111[3]);
+    v98 = v111;
+    v5 = 0;
+LABEL_206:
+    operator delete(v98);
+  }
+  return v5;
+}
+
+
+9146. __ZN8ImageLib8GetImageEPKN4Sexy6BufferE  (Address: 0x36c3b4)
+伪c代码:
+ImageLib::Image *__fastcall ImageLib::GetImage(ImageLib *this, const Sexy::Buffer *a2)
+{
+  ImageLib::Image *result; // r0
+  const Sexy::Buffer *v4; // r1
+  const Sexy::Buffer *v5; // r1
+
+  result = ImageLib::GetJPEGImage(this, a2);
+  if ( !result )
+  {
+    result = ImageLib::GetPNGImage(this, v4);
+    if ( !result )
+      return ImageLib::GetGIFImage(this, v5);
+  }
+  return result;
+}
+
+
+9150. __ZN8ImageLib8GetImageERKSsbi  (Address: 0x36e0c8)
+伪c代码:
+_DWORD *__fastcall ImageLib::GetImage(ImageLib *this, const std::string *a2, int a3, int a4)
+{
+  _DWORD *result; // r0
+
+  if ( a3 == -1 )
+  {
+    a3 = 3;
+    if ( !gPakInterface )
+      return GetImage_Phys(this, (int)a2, (const std::string *)a3);
+    a3 = (*(int (__fastcall **)(int))(*(_DWORD *)gPakInterface + 68))(gPakInterface);
+  }
+  if ( !a3 )
+  {
+    result = GetImage_Phys(this, (int)a2, (const std::string *)2);
+    if ( result )
+      return result;
+    a3 = 3;
+  }
+  return GetImage_Phys(this, (int)a2, (const std::string *)a3);
+}
+

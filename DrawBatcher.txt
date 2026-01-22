@@ -1,0 +1,311 @@
+
+9734. __ZN4Sexy11DrawBatcher13FlushTriQueueEv  (Address: 0x3a9764)
+伪c代码:
+_DWORD *__fastcall Sexy::DrawBatcher::FlushTriQueue(_DWORD *this)
+{
+  _DWORD *v1; // r4
+  _DWORD *v2; // r5
+
+  v1 = this + 8193;
+  if ( this[8193] )
+  {
+    v2 = this;
+    (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD))(*(_DWORD *)*this + 260))(*this, 0, this[8195]);
+    this = (_DWORD *)(*(int (__fastcall **)(_DWORD, int, int, _DWORD *, int, int *, _DWORD, _DWORD, _DWORD, int, _DWORD))(*(_DWORD *)*v2 + 152))(
+                       *v2,
+                       452,
+                       4,
+                       v2 + 1,
+                       *v1 / 3,
+                       &Sexy::Color::White,
+                       v2[8194],
+                       v2[8196],
+                       v2[8197],
+                       1,
+                       0);
+    *v1 = 0;
+  }
+  return this;
+}
+
+
+9735. __ZN4Sexy11DrawBatcher9QueueQuadEPNS_5ImageEiPNS_12SexyVertex2DE  (Address: 0x3a9834)
+伪c代码:
+int __fastcall Sexy::DrawBatcher::QueueQuad(_DWORD *a1, int a2, int a3, _DWORD *a4)
+{
+  _DWORD *v4; // r4
+  int v8; // r0
+  _DWORD *v9; // r10
+  int v10; // r2
+  int v11; // r3
+  int v12; // r12
+  int v13; // lr
+  int v14; // r4
+  _DWORD *v15; // r9
+  int v16; // r11
+  int v17; // r1
+  int v18; // r12
+  int v19; // lr
+  int v20; // r4
+  int v21; // r9
+  int v22; // r10
+  _DWORD *v23; // r1
+  int v24; // r3
+  int v25; // r12
+  int v26; // lr
+  int v27; // r4
+  int v28; // r9
+  int v29; // r10
+  _DWORD *v30; // r1
+  int v31; // r3
+  int v32; // r12
+  int v33; // lr
+  int v34; // r4
+  int v35; // r9
+  int v36; // r10
+  _DWORD *v37; // r1
+  int v38; // r3
+  int v39; // r1
+  int result; // r0
+  int v41; // r12
+  int v42; // lr
+  int v43; // r4
+  int v44; // r9
+  int v45; // r10
+  _DWORD *v46; // r1
+  int v47; // r3
+  _DWORD *v48; // r1
+  int v49; // r12
+  int v50; // lr
+  int v51; // r4
+  int v52; // r9
+  int v53; // r10
+  int v54; // r3
+
+  v4 = a1 + 8194;
+  if ( a1[8194] != a3 || a1[8195] != a2 || (v8 = a1[8193], v8 >= 1018) )
+  {
+    v9 = a1 + 8193;
+    if ( a1[8193] )
+    {
+      (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD))(*(_DWORD *)*a1 + 260))(*a1, 0, a1[8195]);
+      (*(void (__fastcall **)(_DWORD, int, int, _DWORD *, int, int *, _DWORD, _DWORD, _DWORD, int, _DWORD))(*(_DWORD *)*a1 + 152))(
+        *a1,
+        452,
+        4,
+        a1 + 1,
+        *v9 / 3,
+        &Sexy::Color::White,
+        *v4,
+        a1[8196],
+        a1[8197],
+        1,
+        0);
+      *v9 = 0;
+    }
+    v8 = 0;
+    *v4 = a3;
+    a1[8195] = a2;
+  }
+  v10 = a4[1];
+  v11 = a4[2];
+  v12 = a4[3];
+  v13 = a4[4];
+  v14 = a4[5];
+  a1[8 * v8 + 1] = *a4;
+  v15 = &a1[8 * v8 + 1];
+  v16 = v8 + 5;
+  v15[5] = v14;
+  v15[1] = v10;
+  v15[2] = v11;
+  v15[3] = v12;
+  v15[4] = v13;
+  v17 = a4[6];
+  v15[7] = a4[7];
+  v15[6] = v17;
+  a1[8193] = v8 + 1;
+  v18 = a4[9];
+  v19 = a4[10];
+  v20 = a4[11];
+  v21 = a4[12];
+  v22 = a4[13];
+  a1[8 * v8 + 9] = a4[8];
+  v23 = &a1[8 * v8 + 9];
+  v23[3] = v20;
+  v23[4] = v21;
+  v23[5] = v22;
+  v23[1] = v18;
+  v23[2] = v19;
+  v24 = a4[14];
+  v23[7] = a4[15];
+  v23[6] = v24;
+  a1[8193] = v8 + 2;
+  v25 = a4[17];
+  v26 = a4[18];
+  v27 = a4[19];
+  v28 = a4[20];
+  v29 = a4[21];
+  a1[8 * v8 + 17] = a4[16];
+  v30 = &a1[8 * v8 + 17];
+  v30[3] = v27;
+  v30[4] = v28;
+  v30[5] = v29;
+  v30[1] = v25;
+  v30[2] = v26;
+  v31 = a4[22];
+  v30[7] = a4[23];
+  v30[6] = v31;
+  a1[8193] = v8 + 3;
+  v32 = a4[17];
+  v33 = a4[18];
+  v34 = a4[19];
+  v35 = a4[20];
+  v36 = a4[21];
+  a1[8 * v8 + 25] = a4[16];
+  v37 = &a1[8 * v8 + 25];
+  v37[3] = v34;
+  v37[4] = v35;
+  v37[5] = v36;
+  v37[1] = v32;
+  v37[2] = v33;
+  v38 = a4[22];
+  v37[7] = a4[23];
+  v37[6] = v38;
+  v39 = v8 + 4;
+  a1[8193] = v8 + 4;
+  result = v8 + 6;
+  v41 = a4[9];
+  v42 = a4[10];
+  v43 = a4[11];
+  v44 = a4[12];
+  v45 = a4[13];
+  a1[8 * v39 + 1] = a4[8];
+  v46 = &a1[8 * v39 + 1];
+  v46[3] = v43;
+  v46[4] = v44;
+  v46[5] = v45;
+  v46[1] = v41;
+  v46[2] = v42;
+  v47 = a4[14];
+  v46[7] = a4[15];
+  v46[6] = v47;
+  v48 = &a1[8 * v16 + 1];
+  a1[8193] = v16;
+  v49 = a4[25];
+  v50 = a4[26];
+  v51 = a4[27];
+  v52 = a4[28];
+  v53 = a4[29];
+  *v48 = a4[24];
+  v48[3] = v51;
+  v48[4] = v52;
+  v48[5] = v53;
+  v48[1] = v49;
+  v48[2] = v50;
+  v54 = a4[30];
+  v48[7] = a4[31];
+  v48[6] = v54;
+  a1[8193] = result;
+  return result;
+}
+
+
+9736. __ZN4Sexy11DrawBatcher18StartVertexSectionEPNS_5ImageEii  (Address: 0x3a9ad4)
+伪c代码:
+char *__fastcall Sexy::DrawBatcher::StartVertexSection(Sexy::DrawBatcher *this, Sexy::Image *a2, int a3, int a4)
+{
+  _DWORD *v4; // r4
+  int v8; // r0
+  _DWORD *v9; // r10
+  int v10; // r1
+  char *result; // r0
+
+  v4 = (_DWORD *)((char *)this + 32776);
+  if ( *((_DWORD *)this + 8194) != a3
+    || *((Sexy::Image **)this + 8195) != a2
+    || (v8 = *((_DWORD *)this + 8193), v8 + a4 >= 1024) )
+  {
+    v9 = (_DWORD *)((char *)this + 32772);
+    if ( *((_DWORD *)this + 8193) )
+    {
+      (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD))(**(_DWORD **)this + 260))(
+        *(_DWORD *)this,
+        0,
+        *((_DWORD *)this + 8195));
+      (*(void (__fastcall **)(_DWORD, int, int, char *, int, int *, _DWORD, _DWORD, _DWORD, int, _DWORD))(**(_DWORD **)this + 152))(
+        *(_DWORD *)this,
+        452,
+        4,
+        (char *)this + 4,
+        *v9 / 3,
+        &Sexy::Color::White,
+        *v4,
+        *((_DWORD *)this + 8196),
+        *((_DWORD *)this + 8197),
+        1,
+        0);
+      *v9 = 0;
+    }
+    v8 = 0;
+    *v4 = a3;
+    *((_DWORD *)this + 8195) = a2;
+  }
+  v10 = v8 + a4;
+  result = (char *)this + 32 * v8 + 4;
+  *((_DWORD *)this + 8193) = v10;
+  return result;
+}
+
+
+9741. __ZN4Sexy11DrawBatcher5SetupEPNS_8GraphicsE  (Address: 0x3aa548)
+伪c代码:
+int __fastcall Sexy::DrawBatcher::Setup(Sexy::DrawBatcher *this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  _DWORD *v4; // r4
+  _DWORD *v7; // r8
+  _DWORD *v8; // r10
+  _DWORD *v9; // r11
+  float32x2_t v10; // d1
+  int result; // r0
+
+  v4 = (_DWORD *)((char *)this + 32772);
+  if ( *((_DWORD *)this + 8193) )
+  {
+    (*(void (**)(void))(**(_DWORD **)this + 260))();
+    v8 = (_DWORD *)((char *)this + 32788);
+    v9 = (_DWORD *)((char *)this + 32784);
+    v7 = (_DWORD *)((char *)this + 32776);
+    (*(void (__fastcall **)(_DWORD, int, int, char *, int, int *, _DWORD, _DWORD, _DWORD, int, _DWORD))(**(_DWORD **)this + 152))(
+      *(_DWORD *)this,
+      452,
+      4,
+      (char *)this + 4,
+      *v4 / 3,
+      &Sexy::Color::White,
+      *((_DWORD *)this + 8194),
+      *((_DWORD *)this + 8196),
+      *((_DWORD *)this + 8197),
+      1,
+      0);
+    *v4 = 0;
+  }
+  else
+  {
+    v7 = (_DWORD *)((char *)this + 32776);
+    v8 = (_DWORD *)((char *)this + 32788);
+    v9 = (_DWORD *)((char *)this + 32784);
+  }
+  v2.i32[0] = -0.5;
+  v3.i32[0] = *((_DWORD *)a2 + 2);
+  v10 = vadd_f32(v3, v2);
+  *v9 = v10.i32[0];
+  v10.i32[0] = *((_DWORD *)a2 + 3);
+  *v8 = vadd_f32(v10, v2).u32[0];
+  result = *(_DWORD *)(Sexy::Graphics::Get3D(a2) + 4);
+  *(_DWORD *)this = result;
+  *v7 = 0;
+  return result;
+}
+

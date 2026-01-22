@@ -1,0 +1,1035 @@
+
+10000. __ZN4Sexy24iPhoneOSGL20RenderEffect9GetDeviceEv  (Address: 0x3f031c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL20RenderEffect::GetDevice(Sexy::iPhoneOSGL20RenderEffect *this)
+{
+  return *((_DWORD *)this + 1);
+}
+
+
+10001. __ZN4Sexy24iPhoneOSGL20RenderEffect13GetDefinitionEv  (Address: 0x3f0324)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL20RenderEffect::GetDefinition(Sexy::iPhoneOSGL20RenderEffect *this)
+{
+  return *((_DWORD *)this + 2);
+}
+
+
+10002. __ZN4Sexy24iPhoneOSGL20RenderEffect9SetMatrixERKSsPKf  (Address: 0x3f032c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL20RenderEffect::SetMatrix(int a1, int a2, int a3)
+{
+  return (*(int (__fastcall **)(int, int, int, int))(*(_DWORD *)a1 + 16))(a1, a2, a3, 16);
+}
+
+
+10003. __ZN4Sexy24iPhoneOSGL20RenderEffect22GetParameterBySemanticEmPfm  (Address: 0x3f0348)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGL20RenderEffect::GetParameterBySemantic(
+        Sexy::iPhoneOSGL20RenderEffect *this,
+        unsigned int a2,
+        float *a3,
+        unsigned int a4)
+{
+  ;
+}
+
+
+10004. __ZN4Sexy24iPhoneOSGL20RenderEffect5BeginERPvRKNS_14HRenderContextE  (Address: 0x3f034c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL20RenderEffect::Begin(_DWORD *a1, int *a2, int *a3)
+{
+  int *v5; // r3
+  int v6; // r0
+  int v7; // r0
+  int result; // r0
+  int v9; // r1
+  int v10[4]; // [sp+0h] [bp-10h] BYREF
+
+  v10[0] = *a3;
+  v5 = (int *)a1[1];
+  v6 = *v5;
+  if ( v10[0] )
+  {
+    (*(void (__fastcall **)(int *, int *))(v6 + 16))(v5, v10);
+    v7 = v10[0];
+  }
+  else
+  {
+    v7 = (*(int (__fastcall **)(int *))(v6 + 20))(v5);
+    v10[0] = v7;
+  }
+  *a2 = v7;
+  a1[17] = 0;
+  result = 1;
+  v9 = a1[3];
+  if ( v9 )
+    return *(_DWORD *)(v9 + 8);
+  return result;
+}
+
+
+10005. __ZN4Sexy24iPhoneOSGL20RenderEffect7EndPassERKPvi  (Address: 0x3f03c8)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL20RenderEffect::EndPass(Sexy::iPhoneOSGL20RenderEffect *this, void *const *a2, int a3)
+{
+  int v4; // r0
+  void (__fastcall *v5)(int, int *); // r2
+  int result; // r0
+  int v7; // [sp+0h] [bp-8h] BYREF
+
+  v4 = *((_DWORD *)this + 1);
+  v5 = *(void (__fastcall **)(int, int *))(*(_DWORD *)v4 + 16);
+  v7 = (int)*a2;
+  v5(v4, &v7);
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 1) + 28))(*((_DWORD *)this + 1));
+  result = *((_DWORD *)this + 10) - 1;
+  *((_DWORD *)this + 10) = result;
+  return result;
+}
+
+
+10006. __ZN4Sexy24iPhoneOSGL20RenderEffect3EndERKPv  (Address: 0x3f041c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL20RenderEffect::End(Sexy::iPhoneOSGL20RenderEffect *this, void *const *a2)
+{
+  int v2; // r0
+  int (__fastcall *v3)(int, int *); // r2
+  int v5; // [sp+0h] [bp-10h] BYREF
+
+  v2 = *((_DWORD *)this + 1);
+  v3 = *(int (__fastcall **)(int, int *))(*(_DWORD *)v2 + 16);
+  v5 = (int)*a2;
+  return v3(v2, &v5);
+}
+
+
+10007. __ZN4Sexy24iPhoneOSGL20RenderEffect20PassUsesVertexShaderEi  (Address: 0x3f0450)
+伪c代码:
+bool __fastcall Sexy::iPhoneOSGL20RenderEffect::PassUsesVertexShader(Sexy::iPhoneOSGL20RenderEffect *this, int a2)
+{
+  int v2; // r3
+  int v3; // r2
+
+  v2 = *((_DWORD *)this + 3);
+  v3 = 0;
+  if ( v2 )
+    return *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 5) + 60)
+                     + *(_DWORD *)(*((_DWORD *)this + 5) + 64) * (*(_DWORD *)(v2 + 12) + a2)
+                     + *((_DWORD *)this + 4)
+                     + 20) != -1;
+  return v3;
+}
+
+
+10008. __ZN4Sexy24iPhoneOSGL20RenderEffect19PassUsesPixelShaderEi  (Address: 0x3f049c)
+伪c代码:
+bool __fastcall Sexy::iPhoneOSGL20RenderEffect::PassUsesPixelShader(Sexy::iPhoneOSGL20RenderEffect *this, int a2)
+{
+  int v2; // r3
+  int v3; // r2
+
+  v2 = *((_DWORD *)this + 3);
+  v3 = 0;
+  if ( v2 )
+    return *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 5) + 60)
+                     + *(_DWORD *)(*((_DWORD *)this + 5) + 64) * (*(_DWORD *)(v2 + 12) + a2)
+                     + *((_DWORD *)this + 4)
+                     + 24) != -1;
+  return v3;
+}
+
+
+10009. __ZN4Sexy24iPhoneOSGL20RenderEffect23GetCurrentTechniqueNameEv  (Address: 0x3f04e8)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGL20RenderEffect::GetCurrentTechniqueName(Sexy::iPhoneOSGL20RenderEffect *this, int a2)
+{
+  const char *v2; // r4
+  __int64 v3; // r4
+  _DWORD *v4; // [sp+4h] [bp-A4h]
+  _BYTE v6[8]; // [sp+10h] [bp-98h] BYREF
+
+  v4 = *(_DWORD **)(a2 + 12);
+  if ( v4 )
+  {
+    v3 = *(_QWORD *)(a2 + 16);
+    a2 = *(_DWORD *)(HIDWORD(v3) + 92);
+    v2 = (const char *)(v3
+                      + *(_DWORD *)(*(_DWORD *)(HIDWORD(v3) + 36) + *(_DWORD *)(HIDWORD(v3) + 40) * *v4 + v3 + 8)
+                      + a2);
+  }
+  else
+  {
+    v2 = "";
+  }
+  std::allocator<char>::allocator(v6, a2);
+  std::string::string(this, v2, v6);
+  std::allocator<char>::~allocator(v6);
+}
+
+
+10010. __ZN4Sexy24iPhoneOSGL20RenderEffect12SetParameterERKSsPKfm  (Address: 0x3f0624)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL20RenderEffect::SetParameter(
+        Sexy::iPhoneOSGL20RenderEffect *this,
+        const std::string *a2,
+        const float *a3,
+        unsigned int a4)
+{
+  Sexy::iPhoneOSGL20RenderEffect::ParamData *ParamNamed; // r0
+  int result; // r0
+
+  ParamNamed = (Sexy::iPhoneOSGL20RenderEffect::ParamData *)Sexy::iPhoneOSGL20RenderEffect::ParamCollection::GetParamNamed(
+                                                              (Sexy::iPhoneOSGL20RenderEffect *)((char *)this + 44),
+                                                              a2,
+                                                              1);
+  Sexy::iPhoneOSGL20RenderEffect::ParamData::SetValue(ParamNamed, a3, a4);
+  result = *((_DWORD *)this + 10);
+  if ( result )
+  {
+    result = *((_DWORD *)this + 3);
+    if ( result )
+      return Sexy::iPhoneOSGL20RenderEffect::UpdateParams(this);
+  }
+  return result;
+}
+
+
+10011. __ZN4Sexy24iPhoneOSGL20RenderEffect19SetCurrentTechniqueERKSsb  (Address: 0x3f0670)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL20RenderEffect::SetCurrentTechnique(
+        Sexy::iPhoneOSGL20RenderEffect *this,
+        const std::string *a2,
+        bool a3)
+{
+  char *v4; // r0
+  _DWORD *v5; // r5
+  unsigned int v6; // r6
+  int result; // r0
+  int v8; // r8
+  int v9; // r10
+  int v10; // r11
+  int v11; // r1
+  unsigned int v12; // [sp+0h] [bp-20h]
+  char *v13; // [sp+4h] [bp-1Ch]
+
+  v4 = (char *)std::string::c_str(a2);
+  v5 = (_DWORD *)*((_DWORD *)this + 5);
+  v13 = v4;
+  v6 = 0;
+  result = v5[2];
+  v12 = result;
+  while ( 1 )
+  {
+    if ( v12 <= v6 )
+    {
+      *((_DWORD *)this + 3) = 0;
+      return result;
+    }
+    v8 = v5[3] + v5[4] * v6;
+    v9 = *((_DWORD *)this + 4);
+    v10 = v9 + v8;
+    result = strcasecmp((const char *)(v9 + *(_DWORD *)(v5[9] + v5[10] * *(_DWORD *)(v9 + v8) + v9 + 8) + v5[23]), v13);
+    if ( !result )
+      break;
+    ++v6;
+  }
+  *((_DWORD *)this + 3) = v10;
+  if ( v10 )
+  {
+    v11 = *((_DWORD *)this + 7);
+    result = *(unsigned __int8 *)(v11 + 16 * *(_DWORD *)(v8 + v9 + 4) + 12);
+    if ( !*(_BYTE *)(v11 + 16 * *(_DWORD *)(v8 + v9 + 4) + 12) )
+    {
+      result = 0;
+      *((_DWORD *)this + 3) = 0;
+    }
+  }
+  return result;
+}
+
+
+10012. __ZN4Sexy24iPhoneOSGL20RenderEffect9BeginPassERKPvi  (Address: 0x3f0738)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL20RenderEffect::BeginPass(Sexy::iPhoneOSGL20RenderEffect *this, void *const *a2, int a3)
+{
+  int v5; // r0
+  void (__fastcall *v6)(int, _DWORD *); // r2
+  int result; // r0
+  int v8; // r4
+  Sexy::iPhoneOSGL20StateManager **v9; // r6
+  Sexy::RenderStateManager **v10; // r8
+  _DWORD v11[6]; // [sp+0h] [bp-18h] BYREF
+
+  v5 = *((_DWORD *)this + 1);
+  v6 = *(void (__fastcall **)(int, _DWORD *))(*(_DWORD *)v5 + 16);
+  v11[0] = *a2;
+  v6(v5, v11);
+  ++*((_DWORD *)this + 10);
+  *((_DWORD *)this + 17) = a3;
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 1) + 24))(*((_DWORD *)this + 1));
+  result = *((_DWORD *)this + 3);
+  if ( result )
+  {
+    v8 = *(_DWORD *)(*((_DWORD *)this + 7) + 16 * *(_DWORD *)(result + 4)) + 36 * a3;
+    result = *(_DWORD *)(v8 + 12);
+    if ( result )
+    {
+      v9 = (Sexy::iPhoneOSGL20StateManager **)*((_DWORD *)this + 1);
+      (*((void (__fastcall **)(Sexy::iPhoneOSGL20StateManager **))*v9 + 85))(v9);
+      v10 = v9 + 8222;
+      if ( Sexy::iPhoneOSGL20StateManager::GetShader(v9[8222]) != v8 )
+      {
+        (*((void (__fastcall **)(Sexy::iPhoneOSGL20StateManager **))*v9 + 85))(v9);
+        (*(void (__fastcall **)(Sexy::RenderStateManager *, int))(*(_DWORD *)*v10 + 60))(*v10, v8);
+      }
+      Sexy::RenderStateManager::CommitState(*v10);
+      return Sexy::iPhoneOSGL20RenderEffect::UpdateParams(this);
+    }
+  }
+  return result;
+}
+
+
+10013. __ZN4Sexy24iPhoneOSGL20RenderEffect12UpdateParamsEv  (Address: 0x3f0828)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGL20RenderEffect::UpdateParams(Sexy::iPhoneOSGL20RenderEffect *this)
+{
+  char *v2; // r6
+  int v3; // r2
+  int v4; // r3
+  int v5; // r1
+  char *v6; // r0
+  GLuint i; // r5
+  char *v8; // r10
+  const GLchar *v9; // r0
+  GLint UniformLocation; // r0
+  const GLfloat *v11; // r3
+  unsigned int v12; // r1
+  int v13; // r0
+  __int64 v14; // r0
+  __int64 v15; // r0
+  GLint v16; // r0
+  int v17; // r1
+  GLfloat *v18; // r2
+  GLfloat *v19; // r2
+  GLfloat *v20; // r2
+  int v21; // r1
+  GLint v22; // r0
+  int v23; // r1
+  GLfloat *v24; // r2
+  GLfloat *v25; // r2
+  GLfloat *v26; // r2
+  int v27; // r1
+  GLint v28; // r0
+  int v29; // r1
+  GLfloat *v30; // r2
+  GLfloat *v31; // r2
+  GLfloat *v32; // r2
+  int v33; // r1
+  int v34; // r0
+  int v35; // lr
+  GLint v36; // r5
+  int v37; // r2
+  GLfloat *v38; // r3
+  GLfloat *v39; // r3
+  GLfloat *v40; // r3
+  int v41; // r2
+  int v42; // r2
+  float *v43; // r3
+  float *v44; // r3
+  float *v45; // r3
+  int v46; // r2
+  int v47; // r0
+  float *v48; // r1
+  float *v49; // r1
+  float *v50; // r1
+  float *v51; // r0
+  GLfloat v52[15]; // [sp+0h] [bp-118h] BYREF
+  const Sexy::SexyMatrix4 *v53; // [sp+3Ch] [bp-DCh]
+  float v54[16]; // [sp+40h] [bp-D8h] BYREF
+  float v55[14]; // [sp+80h] [bp-98h] BYREF
+  const Sexy::SexyMatrix4 *v56; // [sp+B8h] [bp-60h]
+  int v57; // [sp+BCh] [bp-5Ch]
+  GLfloat value; // [sp+C0h] [bp-58h] BYREF
+  GLfloat v59; // [sp+C4h] [bp-54h]
+  GLfloat v60; // [sp+C8h] [bp-50h]
+  GLfloat v61; // [sp+CCh] [bp-4Ch]
+  GLfloat v62; // [sp+D0h] [bp-48h]
+  GLfloat v63; // [sp+D4h] [bp-44h]
+  GLfloat v64; // [sp+D8h] [bp-40h]
+  GLfloat v65; // [sp+DCh] [bp-3Ch]
+  GLfloat v66; // [sp+E0h] [bp-38h]
+  GLfloat v67; // [sp+E4h] [bp-34h]
+  GLfloat v68; // [sp+E8h] [bp-30h]
+  GLfloat v69; // [sp+ECh] [bp-2Ch]
+  GLfloat v70; // [sp+F0h] [bp-28h]
+  GLfloat v71; // [sp+F4h] [bp-24h]
+  GLfloat v72; // [sp+F8h] [bp-20h]
+  const Sexy::SexyMatrix4 *v73; // [sp+FCh] [bp-1Ch]
+
+  v2 = (char *)this + 48;
+  v3 = *((_DWORD *)this + 7);
+  v4 = *((_DWORD *)this + 17);
+  v5 = *(_DWORD *)(*((_DWORD *)this + 3) + 4);
+  v6 = (char *)*((_DWORD *)this + 14);
+  for ( i = *(_DWORD *)(*(_DWORD *)(v3 + 16 * v5) + 36 * v4);
+        v6 != v2;
+        v6 = (char *)std::_Rb_tree_increment((_Rb_tree_node_base *)v8) )
+  {
+    v8 = v6;
+    v9 = (const GLchar *)std::string::c_str((std::string *)(v6 + 16));
+    UniformLocation = glGetUniformLocation(i, v9);
+    if ( UniformLocation != -1 )
+    {
+      v11 = (const GLfloat *)*((_DWORD *)v8 + 5);
+      v12 = (*((_DWORD *)v8 + 6) - (int)v11) >> 2;
+      if ( v12 >> 2 == 4 )
+        glUniformMatrix4fv(UniformLocation, 1, 0, v11);
+      else
+        glUniform4fv(UniformLocation, v12 >> 2, *((const GLfloat **)v8 + 5));
+    }
+  }
+  v13 = glGetUniformLocation(i, "Tex0");
+  if ( v13 != -1 )
+    pc_glUniform1i((unsigned int)v13);
+  LODWORD(v14) = glGetUniformLocation(i, "Tex1");
+  if ( (_DWORD)v14 != -1 )
+  {
+    HIDWORD(v14) = 1;
+    pc_glUniform1i(v14);
+  }
+  LODWORD(v15) = glGetUniformLocation(i, "Tex2");
+  if ( (_DWORD)v15 != -1 )
+  {
+    HIDWORD(v15) = 2;
+    pc_glUniform1i(v15);
+  }
+  v16 = glGetUniformLocation(i, "world");
+  if ( v16 != -1 )
+  {
+    v17 = *(_DWORD *)(*((_DWORD *)this + 1) + 32888);
+    v18 = **(GLfloat ***)(v17 + 388);
+    value = v18[8];
+    v59 = v18[9];
+    v60 = v18[10];
+    v61 = v18[11];
+    v19 = **(GLfloat ***)(v17 + 388);
+    v62 = v19[39];
+    v63 = v19[40];
+    v64 = v19[41];
+    v65 = v19[42];
+    v20 = **(GLfloat ***)(v17 + 388);
+    v66 = v20[70];
+    v67 = v20[71];
+    v68 = v20[72];
+    v69 = v20[73];
+    v21 = **(_DWORD **)(v17 + 388);
+    v70 = *(float *)(v21 + 404);
+    v71 = *(float *)(v21 + 408);
+    v72 = *(float *)(v21 + 412);
+    v73 = *(const Sexy::SexyMatrix4 **)(v21 + 416);
+    glUniformMatrix4fv(v16, 1, 0, &value);
+  }
+  v22 = glGetUniformLocation(i, "view");
+  if ( v22 != -1 )
+  {
+    v23 = *(_DWORD *)(*((_DWORD *)this + 1) + 32888);
+    v24 = *(GLfloat **)(*(_DWORD *)(v23 + 388) + 12);
+    value = v24[8];
+    v59 = v24[9];
+    v60 = v24[10];
+    v61 = v24[11];
+    v25 = *(GLfloat **)(*(_DWORD *)(v23 + 388) + 12);
+    v62 = v25[39];
+    v63 = v25[40];
+    v64 = v25[41];
+    v65 = v25[42];
+    v26 = *(GLfloat **)(*(_DWORD *)(v23 + 388) + 12);
+    v66 = v26[70];
+    v67 = v26[71];
+    v68 = v26[72];
+    v69 = v26[73];
+    v27 = *(_DWORD *)(*(_DWORD *)(v23 + 388) + 12);
+    v70 = *(float *)(v27 + 404);
+    v71 = *(float *)(v27 + 408);
+    v72 = *(float *)(v27 + 412);
+    v73 = *(const Sexy::SexyMatrix4 **)(v27 + 416);
+    glUniformMatrix4fv(v22, 1, 0, &value);
+  }
+  v28 = glGetUniformLocation(i, "projection");
+  if ( v28 != -1 )
+  {
+    v29 = *(_DWORD *)(*((_DWORD *)this + 1) + 32888);
+    v30 = *(GLfloat **)(*(_DWORD *)(v29 + 388) + 24);
+    value = v30[8];
+    v59 = v30[9];
+    v60 = v30[10];
+    v61 = v30[11];
+    v31 = *(GLfloat **)(*(_DWORD *)(v29 + 388) + 24);
+    v62 = v31[39];
+    v63 = v31[40];
+    v64 = v31[41];
+    v65 = v31[42];
+    v32 = *(GLfloat **)(*(_DWORD *)(v29 + 388) + 24);
+    v66 = v32[70];
+    v67 = v32[71];
+    v68 = v32[72];
+    v69 = v32[73];
+    v33 = *(_DWORD *)(*(_DWORD *)(v29 + 388) + 24);
+    v70 = *(float *)(v33 + 404);
+    v71 = *(float *)(v33 + 408);
+    v72 = *(float *)(v33 + 412);
+    v73 = *(const Sexy::SexyMatrix4 **)(v33 + 416);
+    glUniformMatrix4fv(v28, 1, 0, &value);
+  }
+  v34 = glGetUniformLocation(i, "worldViewProj");
+  if ( v34 != -1 )
+  {
+    v35 = *((_DWORD *)this + 1);
+    v36 = v34;
+    v37 = *(_DWORD *)(v35 + 32888);
+    v38 = **(GLfloat ***)(v37 + 388);
+    value = v38[8];
+    v59 = v38[9];
+    v60 = v38[10];
+    v61 = v38[11];
+    v39 = **(GLfloat ***)(v37 + 388);
+    v62 = v39[39];
+    v63 = v39[40];
+    v64 = v39[41];
+    v65 = v39[42];
+    v40 = **(GLfloat ***)(v37 + 388);
+    v66 = v40[70];
+    v67 = v40[71];
+    v68 = v40[72];
+    v69 = v40[73];
+    v41 = **(_DWORD **)(v37 + 388);
+    v70 = *(float *)(v41 + 404);
+    v71 = *(float *)(v41 + 408);
+    v72 = *(float *)(v41 + 412);
+    v73 = *(const Sexy::SexyMatrix4 **)(v41 + 416);
+    v42 = *(_DWORD *)(v35 + 32888);
+    v43 = *(float **)(*(_DWORD *)(v42 + 388) + 12);
+    v55[0] = v43[8];
+    v55[1] = v43[9];
+    v55[2] = v43[10];
+    v55[3] = v43[11];
+    v44 = *(float **)(*(_DWORD *)(v42 + 388) + 12);
+    v55[4] = v44[39];
+    v55[5] = v44[40];
+    v55[6] = v44[41];
+    v55[7] = v44[42];
+    v45 = *(float **)(*(_DWORD *)(v42 + 388) + 12);
+    v55[8] = v45[70];
+    v55[9] = v45[71];
+    v55[10] = v45[72];
+    v55[11] = v45[73];
+    v46 = *(_DWORD *)(*(_DWORD *)(v42 + 388) + 12);
+    v55[12] = *(float *)(v46 + 404);
+    v55[13] = *(float *)(v46 + 408);
+    v56 = *(const Sexy::SexyMatrix4 **)(v46 + 412);
+    v57 = *(_DWORD *)(v46 + 416);
+    v47 = *(_DWORD *)(v35 + 32888);
+    v48 = *(float **)(*(_DWORD *)(v47 + 388) + 24);
+    v54[0] = v48[8];
+    v54[1] = v48[9];
+    v54[2] = v48[10];
+    v54[3] = v48[11];
+    v49 = *(float **)(*(_DWORD *)(v47 + 388) + 24);
+    v54[4] = v49[39];
+    v54[5] = v49[40];
+    v54[6] = v49[41];
+    v54[7] = v49[42];
+    v50 = *(float **)(*(_DWORD *)(v47 + 388) + 24);
+    v54[8] = v50[70];
+    v54[9] = v50[71];
+    v54[10] = v50[72];
+    v54[11] = v50[73];
+    v51 = *(float **)(*(_DWORD *)(v47 + 388) + 24);
+    v54[12] = v51[101];
+    v54[13] = v51[102];
+    v54[14] = v51[103];
+    v54[15] = v51[104];
+    Sexy::SexyMatrixMultiply_Static(v52, (Sexy::SexyMatrix4 *)&value, (const Sexy::SexyMatrix4 *)v55, v56);
+    value = v52[0];
+    v59 = v52[1];
+    v60 = v52[2];
+    v61 = v52[3];
+    v62 = v52[4];
+    v63 = v52[5];
+    v64 = v52[6];
+    v65 = v52[7];
+    v66 = v52[8];
+    v67 = v52[9];
+    v68 = v52[10];
+    v69 = v52[11];
+    v70 = v52[12];
+    v71 = v52[13];
+    v72 = v52[14];
+    v73 = v53;
+    Sexy::SexyMatrixMultiply_Static(v52, (Sexy::SexyMatrix4 *)&value, (const Sexy::SexyMatrix4 *)v54, v53);
+    glUniformMatrix4fv(v36, 1, 0, v52);
+  }
+}
+
+
+10016. __ZN4Sexy24iPhoneOSGL20RenderEffect14InitializePassEPN11PopFXFormat9PopFXPassERNS_21RenderEffectTechniqueE  (Address: 0x3f0f9c)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL20RenderEffect::InitializePass(int a1, int a2, int a3)
+{
+  int v6; // r8
+  GLuint *v7; // r1
+  GLuint v8; // r8
+  GLuint v9; // r2
+  GLuint v10; // r3
+  GLuint v11; // r12
+  GLuint v12; // lr
+  GLuint v13; // r8
+  GLuint v14; // r0
+  int v15; // r8
+  int v16; // r4
+  int v17; // r10
+  int v18; // r0
+  const char *v19; // r3
+  __int64 v20; // r0
+  const char *v21; // r3
+  int v22; // r1
+  GLuint v23; // r5
+  bool v24; // zf
+  GLuint *v25; // r6
+  GLuint Program; // r0
+  GLuint v27; // r10
+  unsigned int v28; // r1
+  GLuint v29; // r0
+  GLuint *v30; // r6
+  GLuint v31; // r0
+  unsigned int v32; // r1
+  GLuint v34; // [sp+4h] [bp-44h] BYREF
+  GLuint shader; // [sp+8h] [bp-40h] BYREF
+  GLuint v36[15]; // [sp+Ch] [bp-3Ch] BYREF
+
+  memset(&v36[1], 0, 0x24u);
+  v6 = 0;
+  v7 = *(GLuint **)(a3 + 4);
+  if ( v7 == *(GLuint **)(a3 + 8) )
+  {
+    std::vector<Sexy::RenderEffectPass>::_M_insert_aux(a3);
+    v15 = *(_DWORD *)(a3 + 4);
+  }
+  else
+  {
+    if ( v7 )
+    {
+      v8 = v36[1];
+      v9 = v36[3];
+      v10 = v36[4];
+      v11 = v36[5];
+      v12 = v36[6];
+      v7[1] = v36[2];
+      v7[2] = v9;
+      v7[3] = v10;
+      v7[4] = v11;
+      v7[5] = v12;
+      *v7 = v8;
+      v13 = v36[7];
+      v14 = v36[8];
+      v7[8] = v36[9];
+      v7[7] = v14;
+      v7[6] = v13;
+      v6 = *(_DWORD *)(a3 + 4);
+    }
+    v15 = v6 + 36;
+    *(_DWORD *)(a3 + 4) = v15;
+  }
+  v16 = 0;
+  v36[0] = 0;
+  shader = 0;
+  v34 = 0;
+  v17 = *(_DWORD *)(a2 + 20);
+  v18 = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(a1 + 4) + 100))(*(_DWORD *)(a1 + 4)) & 4;
+  if ( v17 == -1 )
+  {
+    if ( v18 )
+    {
+      Sexy::CompileShader(
+        v36,
+        0x8B31u,
+        "precision mediump float;\n"
+        "attribute vec4 position;\n"
+        "attribute vec4 color;\n"
+        "attribute vec2 texcoord0;\n"
+        "attribute vec2 texcoord1;\n"
+        "varying vec4 xlat_varying_POSITION;\n"
+        "varying vec4 xlat_varying_COLOR0;\n"
+        "varying vec4 xlat_varying_TEXCOORD0;\n"
+        "varying vec4 xlat_varying_TEXCOORD1;\n"
+        "uniform mat4  screenMatrix;\n"
+        "void main()\n"
+        "{\n"
+        "gl_Position = xlat_varying_POSITION = screenMatrix * vec4(position.x,position.y,position.z,1.0);\n"
+        "xlat_varying_COLOR0 = color;\n"
+        "xlat_varying_TEXCOORD0 = vec4(texcoord0.x,texcoord0.y,0.0,0.0);\n"
+        "xlat_varying_TEXCOORD1 = vec4(texcoord1.x,texcoord1.y,0.0,0.0);\n"
+        "}\n",
+        v19);
+      Sexy::CompileShader(
+        &shader,
+        0x8B31u,
+        "precision mediump float;\n"
+        "attribute vec4 position;\n"
+        "attribute vec4 color;\n"
+        "attribute vec2 texcoord0;\n"
+        "varying vec4 xlat_varying_POSITION;\n"
+        "varying vec4 xlat_varying_COLOR0;\n"
+        "varying vec4 xlat_varying_TEXCOORD0;\n"
+        "varying vec4 xlat_varying_TEXCOORD1;\n"
+        "uniform mat4  screenMatrix;\n"
+        "void main()\n"
+        "{\n"
+        "gl_Position = xlat_varying_POSITION = screenMatrix * vec4(position.x * 1.0/16.0,position.y * 1.0/16.0, position."
+        "z * 1.0/16.0,1.0);\n"
+        "xlat_varying_COLOR0 = color;\n"
+        "xlat_varying_TEXCOORD0 = xlat_varying_TEXCOORD1 = vec4(texcoord0.x * 1.0/8192.0,texcoord0.y * 1.0/8192.0,0.0,0.0);\n}\n",
+        v21);
+    }
+  }
+  else
+  {
+    if ( !v18 )
+      return v16;
+    v20 = *(_QWORD *)(a1 + 16);
+    v16 = 0;
+    if ( !Sexy::CompileShader(
+            v36,
+            0x8B31u,
+            (GLchar *)(v20
+                     + *(_DWORD *)(*(_DWORD *)(HIDWORD(v20) + 36)
+                                 + *(_DWORD *)(HIDWORD(v20) + 40)
+                                 * *(_DWORD *)(*(_DWORD *)(HIDWORD(v20) + 84)
+                                             + *(_DWORD *)(HIDWORD(v20) + 88) * *(_DWORD *)(a2 + 20)
+                                             + v20
+                                             + 4)
+                                 + v20
+                                 + 8)
+                     + *(_DWORD *)(HIDWORD(v20) + 92)),
+            *(const char **)(HIDWORD(v20) + 40)) )
+      return v16;
+    shader = v36[0];
+  }
+  if ( *(_DWORD *)(a2 + 24) == -1
+    || (v16 = 0, ((*(int (__fastcall **)(_DWORD))(**(_DWORD **)(a1 + 4) + 100))(*(_DWORD *)(a1 + 4)) & 2) != 0)
+    && (v22 = *(_DWORD *)(a1 + 20),
+        v16 = 0,
+        Sexy::CompileShader(
+          &v34,
+          0x8B30u,
+          (GLchar *)(*(_DWORD *)(a1 + 16)
+                   + *(_DWORD *)(*(_DWORD *)(v22 + 36)
+                               + *(_DWORD *)(v22 + 40)
+                               * *(_DWORD *)(*(_DWORD *)(v22 + 84)
+                                           + *(_DWORD *)(v22 + 88) * *(_DWORD *)(a2 + 24)
+                                           + *(_DWORD *)(a1 + 16)
+                                           + 4)
+                               + *(_DWORD *)(a1 + 16)
+                               + 8)
+                   + *(_DWORD *)(v22 + 92)),
+          *(const char **)(v22 + 40))) )
+  {
+    v23 = v36[0];
+    v24 = v36[0] == 0;
+    if ( !v36[0] )
+      v24 = v34 == 0;
+    if ( v24 )
+    {
+      *(_DWORD *)(v15 - 36) = 0;
+      *(_DWORD *)(v15 - 24) = 0;
+      return 1;
+    }
+    v16 = 0;
+    if ( ((*(int (__fastcall **)(_DWORD))(**(_DWORD **)(a1 + 4) + 100))(*(_DWORD *)(a1 + 4)) & 2) != 0 )
+    {
+      v16 = 0;
+      if ( ((*(int (__fastcall **)(_DWORD))(**(_DWORD **)(a1 + 4) + 100))(*(_DWORD *)(a1 + 4)) & 4) != 0 )
+      {
+        v25 = (GLuint *)(v15 - 36);
+        Program = glCreateProgram();
+        *(_DWORD *)(v15 - 36) = Program;
+        if ( shader )
+          glAttachShader(Program, shader);
+        v27 = v34;
+        if ( v34 )
+          glAttachShader(*v25, v34);
+        v16 = 0;
+        glBindAttribLocation(*v25, 0, "position");
+        glBindAttribLocation(*v25, 2u, "texcoord0");
+        glBindAttribLocation(*v25, 1u, "color");
+        if ( Sexy::LinkProgram((Sexy *)*v25, v28) )
+        {
+          v29 = *v25;
+          v30 = (GLuint *)(v15 - 24);
+          *(_DWORD *)(v15 - 32) = glGetUniformLocation(v29, "screenMatrix");
+          *(_DWORD *)(v15 - 28) = 0;
+          v31 = glCreateProgram();
+          *(_DWORD *)(v15 - 24) = v31;
+          if ( v23 )
+            glAttachShader(v31, v23);
+          if ( v27 )
+            glAttachShader(*v30, v27);
+          v16 = 0;
+          glBindAttribLocation(*v30, 0, "position");
+          glBindAttribLocation(*v30, 2u, "texcoord0");
+          glBindAttribLocation(*v30, 3u, "texcoord1");
+          glBindAttribLocation(*v30, 1u, "color");
+          if ( Sexy::LinkProgram((Sexy *)*v30, v32) )
+          {
+            *(_DWORD *)(v15 - 20) = glGetUniformLocation(*v30, "screenMatrix");
+            *(_DWORD *)(v15 - 16) = 0;
+            return 1;
+          }
+        }
+      }
+    }
+  }
+  return v16;
+}
+
+
+10017. __ZN4Sexy24iPhoneOSGL20RenderEffect19InitializeTechniqueEPN11PopFXFormat14PopFXTechniqueE  (Address: 0x3f1378)
+伪c代码:
+int __fastcall Sexy::iPhoneOSGL20RenderEffect::InitializeTechnique(int a1, int a2)
+{
+  __int64 v2; // kr00_8
+  int v3; // r0
+  unsigned int v4; // r6
+  int v5; // r4
+  _BYTE *v6; // r4
+  int v7; // r5
+  _DWORD v11[5]; // [sp+10h] [bp-A8h] BYREF
+  void **v12; // [sp+24h] [bp-94h]
+
+  v12 = (void **)v11;
+  memset(v11, 0, 12);
+  v2 = *(_QWORD *)(a1 + 32);
+  if ( (_DWORD)v2 == HIDWORD(v2) )
+  {
+    std::vector<Sexy::RenderEffectTechnique>::_M_insert_aux(a1 + 28, v2, v11);
+    if ( *v12 )
+      operator delete(*v12);
+  }
+  else
+  {
+    v3 = 0;
+    if ( (_DWORD)v2 )
+    {
+      *(_DWORD *)v2 = 0;
+      *(_DWORD *)(v2 + 4) = 0;
+      *(_DWORD *)(v2 + 8) = 0;
+      v3 = *(_DWORD *)(a1 + 32);
+    }
+    *(_DWORD *)(a1 + 32) = v3 + 16;
+  }
+  v4 = 0;
+  v5 = *(_DWORD *)(a1 + 32);
+  while ( *(_DWORD *)(a2 + 8) > v4 )
+  {
+    if ( !Sexy::iPhoneOSGL20RenderEffect::InitializePass(
+            a1,
+            *(_DWORD *)(a1 + 16)
+          + *(_DWORD *)(*(_DWORD *)(a1 + 20) + 60)
+          + *(_DWORD *)(*(_DWORD *)(a1 + 20) + 64) * (v4 + *(_DWORD *)(a2 + 12)),
+            v5 - 16) )
+    {
+      v6 = (_BYTE *)(v5 - 4);
+      v7 = 0;
+      goto LABEL_13;
+    }
+    ++v4;
+  }
+  v6 = (_BYTE *)(v5 - 4);
+  v7 = 1;
+LABEL_13:
+  *v6 = v7;
+  return v7;
+}
+
+
+10018. __ZN4Sexy24iPhoneOSGL20RenderEffectC2EPNS_14RenderDevice3DEPNS_22RenderEffectDefinitionE  (Address: 0x3f1560)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGL20RenderEffect::iPhoneOSGL20RenderEffect(
+        Sexy::iPhoneOSGL20RenderEffect *this,
+        Sexy::RenderDevice3D *a2,
+        char **a3)
+{
+  Sexy::iPhoneOSGL20RenderEffect *v3; // r12
+  Sexy::iPhoneOSGL20RenderEffect *v4; // lr
+  char *v5; // r0
+  char *v6; // r0
+  unsigned int v7; // r4
+  unsigned int v8; // r5
+  _DWORD *v9; // r4
+  unsigned int v10; // r6
+  int v11; // r8
+  int v12; // r10
+  int v13; // r11
+  Sexy::iPhoneOSGL20RenderEffect *v14; // [sp+4h] [bp-C4h]
+  Sexy::iPhoneOSGL20RenderEffect *v15; // [sp+8h] [bp-C0h]
+  int v16; // [sp+Ch] [bp-BCh]
+  Sexy::iPhoneOSGL20RenderEffect *v17; // [sp+10h] [bp-B8h]
+  char *v18; // [sp+14h] [bp-B4h]
+  char *v19; // [sp+14h] [bp-B4h]
+  _BYTE v20[8]; // [sp+18h] [bp-B0h] BYREF
+  _BYTE v21[8]; // [sp+20h] [bp-A8h] BYREF
+  Sexy::iPhoneOSGL20RenderEffect *v22; // [sp+28h] [bp-A0h]
+  Sexy::iPhoneOSGL20RenderEffect *v23; // [sp+2Ch] [bp-9Ch]
+  _DWORD *v24; // [sp+30h] [bp-98h]
+  char *v25; // [sp+34h] [bp-94h]
+
+  v22 = this;
+  v23 = this;
+  *(_DWORD *)this = off_546BE8;
+  v24 = (_DWORD *)((char *)v22 + 28);
+  v16 = 0;
+  *((_DWORD *)v22 + 7) = 0;
+  v25 = (char *)v22 + 32;
+  *((_DWORD *)v22 + 8) = 0;
+  *((_DWORD *)v22 + 9) = 0;
+  v3 = v22;
+  v4 = v22;
+  v5 = (char *)v22 + 48;
+  *((_DWORD *)v22 + 12) = 0;
+  *((_DWORD *)v3 + 13) = 0;
+  *((_DWORD *)v3 + 14) = 0;
+  *((_DWORD *)v3 + 15) = 0;
+  *((_DWORD *)v3 + 16) = 0;
+  *((_DWORD *)v4 + 14) = v5;
+  *((_DWORD *)v22 + 15) = v5;
+  *((_DWORD *)v22 + 1) = a2;
+  *((_DWORD *)v22 + 2) = a3;
+  v18 = *a3;
+  v17 = v22;
+  *((_DWORD *)v22 + 4) = *a3;
+  v14 = v22;
+  *((_DWORD *)v22 + 3) = 0;
+  *((_DWORD *)v22 + 10) = 0;
+  v15 = v22;
+  *((_DWORD *)v22 + 5) = v18;
+  if ( *(_DWORD *)v18 == 1885562488 )
+  {
+    v16 = 1;
+    if ( *((_DWORD *)v18 + 2) )
+    {
+      v6 = v18;
+      v7 = 0;
+      while ( 1 )
+      {
+        Sexy::iPhoneOSGL20RenderEffect::InitializeTechnique(
+          (int)v22,
+          (int)&v18[*((_DWORD *)v6 + 3) + *((_DWORD *)v6 + 4) * v7]);
+        v16 = 1;
+        ++v7;
+        v6 = (char *)*((_DWORD *)v15 + 5);
+        if ( *((_DWORD *)v6 + 2) <= v7 )
+          break;
+        v18 = (char *)*((_DWORD *)v17 + 4);
+      }
+    }
+  }
+  *((_BYTE *)v22 + 24) = v16;
+  std::allocator<char>::allocator(v21, v16);
+  std::string::string(v20, "Default", v21);
+  v8 = 0;
+  v19 = (char *)std::string::c_str((std::string *)v20);
+  v9 = (_DWORD *)*((_DWORD *)v15 + 5);
+  v10 = v9[2];
+  while ( 1 )
+  {
+    if ( v10 <= v8 )
+    {
+      *((_DWORD *)v14 + 3) = 0;
+      goto LABEL_14;
+    }
+    v11 = v9[3] + v9[4] * v8;
+    v12 = *((_DWORD *)v17 + 4);
+    v13 = v12 + v11;
+    if ( !strcasecmp((const char *)(v12 + *(_DWORD *)(v9[9] + v9[10] * *(_DWORD *)(v12 + v11) + v12 + 8) + v9[23]), v19) )
+      break;
+    ++v8;
+  }
+  *((_DWORD *)v14 + 3) = v13;
+  if ( v13 && !*(_BYTE *)(*v24 + 16 * *(_DWORD *)(v11 + v12 + 4) + 12) )
+    *((_DWORD *)v14 + 3) = 0;
+LABEL_14:
+  std::string::~string((std::string *)v20);
+  std::allocator<char>::~allocator(v21);
+}
+
+
+10078. __ZN4Sexy24iPhoneOSGL20RenderEffectD0Ev  (Address: 0x3f3758)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGL20RenderEffect::~iPhoneOSGL20RenderEffect(Sexy::iPhoneOSGL20RenderEffect *this)
+{
+  void **v1; // r5
+  void **v2; // r6
+  void *v3; // r0
+
+  *(_DWORD *)this = off_546BE8;
+  std::_Rb_tree<std::string,std::pair<std::string const,Sexy::iPhoneOSGL20RenderEffect::ParamData>,std::_Select1st<std::pair<std::string const,Sexy::iPhoneOSGL20RenderEffect::ParamData>>,std::less<std::string>,std::allocator<std::pair<std::string const,Sexy::iPhoneOSGL20RenderEffect::ParamData>>>::_M_erase(
+    (int)this + 44,
+    *((_DWORD **)this + 13));
+  v1 = (void **)*((_DWORD *)this + 7);
+  v2 = (void **)*((_DWORD *)this + 8);
+  if ( v1 == v2 )
+  {
+    v3 = (void *)*((_DWORD *)this + 7);
+  }
+  else
+  {
+    do
+    {
+      if ( *v1 )
+        operator delete(*v1);
+      v1 += 4;
+    }
+    while ( v2 != v1 );
+    v3 = (void *)*((_DWORD *)this + 7);
+  }
+  if ( v3 )
+    operator delete(v3);
+  operator delete(this);
+}
+
+
+10079. __ZN4Sexy24iPhoneOSGL20RenderEffectD1Ev  (Address: 0x3f3918)
+伪c代码:
+void __fastcall Sexy::iPhoneOSGL20RenderEffect::~iPhoneOSGL20RenderEffect(Sexy::iPhoneOSGL20RenderEffect *this)
+{
+  void **v1; // r5
+  void **v2; // r6
+  void *v3; // r0
+
+  *(_DWORD *)this = off_546BE8;
+  std::_Rb_tree<std::string,std::pair<std::string const,Sexy::iPhoneOSGL20RenderEffect::ParamData>,std::_Select1st<std::pair<std::string const,Sexy::iPhoneOSGL20RenderEffect::ParamData>>,std::less<std::string>,std::allocator<std::pair<std::string const,Sexy::iPhoneOSGL20RenderEffect::ParamData>>>::_M_erase(
+    (int)this + 44,
+    *((_DWORD **)this + 13));
+  v1 = (void **)*((_DWORD *)this + 7);
+  v2 = (void **)*((_DWORD *)this + 8);
+  if ( v1 == v2 )
+  {
+    v3 = (void *)*((_DWORD *)this + 7);
+  }
+  else
+  {
+    do
+    {
+      if ( *v1 )
+        operator delete(*v1);
+      v1 += 4;
+    }
+    while ( v2 != v1 );
+    v3 = (void *)*((_DWORD *)this + 7);
+  }
+  if ( v3 )
+    operator delete(v3);
+}
+

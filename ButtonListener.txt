@@ -1,0 +1,56 @@
+
+42. __ZN4Sexy14ButtonListener11ButtonPressEii  (Address: 0x4de8)
+伪c代码:
+int __fastcall Sexy::ButtonListener::ButtonPress(Sexy::ButtonListener *this, int a2, int a3)
+{
+  return (**(int (__fastcall ***)(Sexy::ButtonListener *, int))this)(this, a2);
+}
+
+
+43. __ZN4Sexy14ButtonListener16ButtonMouseEnterEi  (Address: 0x4e00)
+伪c代码:
+void __fastcall Sexy::ButtonListener::ButtonMouseEnter(Sexy::ButtonListener *this, int a2)
+{
+  ;
+}
+
+
+44. __ZN4Sexy14ButtonListener16ButtonMouseLeaveEi  (Address: 0x4e04)
+伪c代码:
+void __fastcall Sexy::ButtonListener::ButtonMouseLeave(Sexy::ButtonListener *this, int a2)
+{
+  ;
+}
+
+
+45. __ZN4Sexy14ButtonListener15ButtonMouseMoveEiii  (Address: 0x4e08)
+伪c代码:
+void __fastcall Sexy::ButtonListener::ButtonMouseMove(Sexy::ButtonListener *this, int a2, int a3, int a4)
+{
+  ;
+}
+
+
+1241. __ZN4Sexy14ButtonListener11ButtonPressEi  (Address: 0x69f30)
+伪c代码:
+void __fastcall Sexy::ButtonListener::ButtonPress(Sexy::ButtonListener *this, int a2)
+{
+  ;
+}
+
+
+1242. __ZN4Sexy14ButtonListener13ButtonDepressEi  (Address: 0x69f34)
+伪c代码:
+void __fastcall Sexy::ButtonListener::ButtonDepress(Sexy::ButtonListener *this, int a2)
+{
+  ;
+}
+
+
+1243. __ZN4Sexy14ButtonListener14ButtonDownTickEi  (Address: 0x69f38)
+伪c代码:
+void __fastcall Sexy::ButtonListener::ButtonDownTick(Sexy::ButtonListener *this, int a2)
+{
+  ;
+}
+

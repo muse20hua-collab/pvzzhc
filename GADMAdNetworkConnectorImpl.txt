@@ -1,0 +1,636 @@
+5815. +[GADMAdNetworkConnectorImpl stripCredentials:andExtractShareLocationInto:]  (Address: 0x25b48c)
+伪c代码:
+id __cdecl +[GADMAdNetworkConnectorImpl stripCredentials:andExtractShareLocationInto:](id a1, SEL a2, id a3, char *a4)
+{
+  NSMutableDictionary *v5; // r4
+  id v6; // r6
+
+  v5 = MEMORY[0x621468](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithDictionary:", a3);
+  v6 = MEMORY[0x621384](v5, "objectForKey:", CFSTR("gwhirl_share_location"));
+  MEMORY[0x621804](v5, "removeObjectForKey:", CFSTR("gwhirl_share_location"));
+  *a4 = (unsigned __int8)objc_msgSend(v6, "isEqualToString:", CFSTR("1"));
+  if ( v6 && !(unsigned __int8)objc_msgSend(v6, "isEqualToString:", CFSTR("0")) )
+    objc_msgSend(v6, "isEqualToString:", CFSTR("1"));
+  return v5;
+}
+
+------------------------------
+
+5816. -[GADMAdNetworkConnectorImpl initWithGADMDelegate:ad:config:networkConfig:]  (Address: 0x25b540)
+伪c代码:
+GADMAdNetworkConnectorImpl *__cdecl -[GADMAdNetworkConnectorImpl initWithGADMDelegate:ad:config:networkConfig:](
+        GADMAdNetworkConnectorImpl *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5,
+        id a6)
+{
+  GADMAdNetworkConnectorImpl *v8; // r0
+  GADMAdNetworkConnectorImpl *v9; // r4
+  id v10; // r0
+  id v11; // r5
+  NSDictionary *v12; // r0
+  id v13; // r0
+  objc_class *v14; // r0
+  objc_class *v15; // r0
+  objc_super v17; // [sp+0h] [bp-1Ch] BYREF
+
+  v17.receiver = self;
+  v17.super_class = (Class)&OBJC_CLASS___GADMAdNetworkConnectorImpl;
+  v8 = MEMORY[0x621FC8](&v17, "init");
+  v9 = v8;
+  if ( v8 )
+  {
+    -[GADMAdNetworkConnectorImpl setGadmDelegate:](v8, "setGadmDelegate:", a3);
+    v10 = MEMORY[0x621F1C](&OBJC_CLASS___GADMView, "class");
+    if ( (unsigned __int8)objc_msgSend(a4, "isKindOfClass:", v10) )
+    {
+      -[GADMAdNetworkConnectorImpl setGadmView:](v9, "setGadmView:", a4);
+      -[GADMAdNetworkConnectorImpl setGadmInterstitial:](v9, "setGadmInterstitial:", 0);
+    }
+    else
+    {
+      -[GADMAdNetworkConnectorImpl setGadmView:](v9, "setGadmView:", 0);
+      -[GADMAdNetworkConnectorImpl setGadmInterstitial:](v9, "setGadmInterstitial:", a4);
+    }
+    -[GADMAdNetworkConnectorImpl setGadmConfig:](v9, "setGadmConfig:", a5);
+    -[GADMAdNetworkConnectorImpl setNetworkConfig:](v9, "setNetworkConfig:", a6);
+    v11 = MEMORY[0x621FCC](v9, "class");
+    v12 = -[GADMAdNetworkConfig credentials](v9->networkConfig_, "credentials");
+    v13 = objc_msgSend(v11, "stripCredentials:andExtractShareLocationInto:", v12, &v9->shareLocation_);
+    v9->strippedCredentials_ = (NSDictionary *)objc_msgSend(v13, "retain");
+    v14 = -[GADMAdNetworkConfig adapterClass](v9->networkConfig_, "adapterClass");
+    v15 = -[GADMAdNetworkConnector userLatitude](v14, "alloc");
+    v9->adapter_ = (GADMAdNetworkAdapter *)MEMORY[0x621FD0](v15, "initWithGADMAdNetworkConnector:", v9);
+  }
+  return v9;
+}
+
+------------------------------
+
+5817. -[GADMAdNetworkConnectorImpl getAdFromAdapterWithType:]  (Address: 0x25b6f4)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl getAdFromAdapterWithType:](GADMAdNetworkConnectorImpl *self, SEL a2, id a3)
+{
+  GADMAdNetworkAdapter *adapter; // r4
+  _DWORD v6[3]; // [sp+4h] [bp-24h] BYREF
+  _DWORD v7[6]; // [sp+10h] [bp-18h] BYREF
+
+  if ( a3 )
+  {
+    if ( (unsigned __int8)objc_msgSend(a3, "isInterstitial") )
+    {
+      MEMORY[0x621FD4](self->adapter_, "getInterstitial");
+    }
+    else
+    {
+      objc_msgSend_stret(v7, (SEL)a3, "adSize");
+      if ( (unsigned __int8)IsGADAdSizeValid(v7[0], v7[1], v7[2]) )
+      {
+        adapter = self->adapter_;
+        objc_msgSend_stret(v6, (SEL)a3, "adSize");
+        MEMORY[0x621FD8](adapter, "getBannerWithSize:", v6[0], v6[1], v6[2]);
+      }
+    }
+  }
+}
+
+------------------------------
+
+5818. -[GADMAdNetworkConnectorImpl askAdapterToStopBeingDelegate]  (Address: 0x25b794)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl askAdapterToStopBeingDelegate](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  MEMORY[0x621FDC](self->adapter_, "stopBeingDelegate");
+}
+
+------------------------------
+
+5819. -[GADMAdNetworkConnectorImpl askAdapterIsBannerAnimationOK:]  (Address: 0x25b7b8)
+伪c代码:
+char __cdecl -[GADMAdNetworkConnectorImpl askAdapterIsBannerAnimationOK:](
+        GADMAdNetworkConnectorImpl *self,
+        SEL a2,
+        int a3)
+{
+  return (unsigned __int8)MEMORY[0x621FE0](self->adapter_, "isBannerAnimationOK:", a3);
+}
+
+------------------------------
+
+5820. -[GADMAdNetworkConnectorImpl dealloc]  (Address: 0x25b7dc)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl dealloc](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-1Ch] BYREF
+
+  MEMORY[0x621FDC](self->adapter_, "stopBeingDelegate");
+  self->gadmDelegate_ = 0;
+  self->gadmInterstitial_ = 0;
+  self->gadmView_ = 0;
+  MEMORY[0x621F24](self->gadmConfig_, "release");
+  self->gadmConfig_ = 0;
+  MEMORY[0x621F48](self->networkConfig_, "release");
+  self->networkConfig_ = 0;
+  MEMORY[0x621FE4](self->adapter_, "release");
+  self->adapter_ = 0;
+  MEMORY[0x621460](self->strippedCredentials_, "release");
+  self->strippedCredentials_ = 0;
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADMAdNetworkConnectorImpl;
+  -[GADMAdNetworkConnectorImpl dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5821. -[GADMAdNetworkConnectorImpl publisherId]  (Address: 0x25b8d0)
+伪c代码:
+id __cdecl -[GADMAdNetworkConnectorImpl publisherId](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  return -[GADMAdNetworkConfig pubId](self->networkConfig_, "pubId");
+}
+
+------------------------------
+
+5822. -[GADMAdNetworkConnectorImpl credentials]  (Address: 0x25b8f4)
+伪c代码:
+id __cdecl -[GADMAdNetworkConnectorImpl credentials](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  return self->strippedCredentials_;
+}
+
+------------------------------
+
+5823. -[GADMAdNetworkConnectorImpl testMode]  (Address: 0x25b904)
+伪c代码:
+char __cdecl -[GADMAdNetworkConnectorImpl testMode](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  unsigned __int8 v3; // r1
+  char result; // r0
+
+  v3 = (unsigned __int8)MEMORY[0x621EF0](self->gadmDelegate_, "respondsToSelector:", "gadmTestMode");
+  result = 0;
+  if ( v3 )
+    return (unsigned __int8)MEMORY[0x621FE8](self->gadmDelegate_, "gadmTestMode");
+  return result;
+}
+
+------------------------------
+
+5824. -[GADMAdNetworkConnectorImpl networkExtras]  (Address: 0x25b950)
+伪c代码:
+id __cdecl -[GADMAdNetworkConnectorImpl networkExtras](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  objc_class *v3; // r6
+  NSString *v4; // r6
+  NSString *v5; // r0
+  NSString *v6; // r0
+  id v8; // r0
+
+  v3 = -[GADMAdNetworkConfig adapterClass](self->networkConfig_, "adapterClass");
+  if ( (unsigned __int8)MEMORY[0x621FF0](v3, "respondsToSelector:", "networkExtrasClass") )
+  {
+    v8 = MEMORY[0x6218EC](v3, "performSelector:", "networkExtrasClass");
+    return MEMORY[0x621FEC](self->gadmDelegate_, "networkExtrasFor:", v8);
+  }
+  else
+  {
+    v4 = NSStringFromClass(v3);
+    v5 = NSStringFromSelector("networkExtrasClass");
+    v6 = MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("Adapter class %@ does not response to SEL: %@. Unable to retrieve network extras."),
+           v4,
+           v5);
+    +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v6);
+    return 0;
+  }
+}
+
+------------------------------
+
+5825. -[GADMAdNetworkConnectorImpl viewControllerForPresentingModalView]  (Address: 0x25ba40)
+伪c代码:
+id __cdecl -[GADMAdNetworkConnectorImpl viewControllerForPresentingModalView](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  return MEMORY[0x621FF4](self->gadmDelegate_, "viewControllerForPresentingModalView");
+}
+
+------------------------------
+
+5826. -[GADMAdNetworkConnectorImpl userGender]  (Address: 0x25ba64)
+伪c代码:
+int __cdecl -[GADMAdNetworkConnectorImpl userGender](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  return (int)MEMORY[0x621FF8](self->gadmDelegate_, "userGender");
+}
+
+------------------------------
+
+5827. -[GADMAdNetworkConnectorImpl userBirthday]  (Address: 0x25ba88)
+伪c代码:
+id __cdecl -[GADMAdNetworkConnectorImpl userBirthday](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  return MEMORY[0x621FFC](self->gadmDelegate_, "userBirthday");
+}
+
+------------------------------
+
+5828. -[GADMAdNetworkConnectorImpl userHasLocation]  (Address: 0x25baac)
+伪c代码:
+char __cdecl -[GADMAdNetworkConnectorImpl userHasLocation](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  char v2; // r1
+  id v3; // r0
+
+  v2 = 0;
+  if ( self->shareLocation_ )
+  {
+    v3 = MEMORY[0x622000](self->gadmDelegate_, "userLocation");
+    return (unsigned __int8)objc_msgSend(v3, "isPreciseLocation");
+  }
+  return v2;
+}
+
+------------------------------
+
+5829. -[GADMAdNetworkConnectorImpl userLatitude]  (Address: 0x25baf8)
+伪c代码:
+float __cdecl -[GADMAdNetworkConnectorImpl userLatitude](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  id v3; // s0
+  id v4; // r0
+
+  if ( -[GADMAdNetworkConnectorImpl userHasLocation](self, "userHasLocation") )
+  {
+    v4 = MEMORY[0x622000](self->gadmDelegate_, "userLocation");
+    v3 = objc_msgSend(v4, "latitude");
+  }
+  else
+  {
+    v3 = 0;
+  }
+  return *(float *)&v3;
+}
+
+------------------------------
+
+5830. -[GADMAdNetworkConnectorImpl userLongitude]  (Address: 0x25bb58)
+伪c代码:
+float __cdecl -[GADMAdNetworkConnectorImpl userLongitude](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  id v3; // s0
+  id v4; // r0
+
+  if ( -[GADMAdNetworkConnectorImpl userHasLocation](self, "userHasLocation") )
+  {
+    v4 = MEMORY[0x622000](self->gadmDelegate_, "userLocation");
+    v3 = objc_msgSend(v4, "longitude");
+  }
+  else
+  {
+    v3 = 0;
+  }
+  return *(float *)&v3;
+}
+
+------------------------------
+
+5831. -[GADMAdNetworkConnectorImpl userLocationAccuracyInMeters]  (Address: 0x25bbb8)
+伪c代码:
+float __cdecl -[GADMAdNetworkConnectorImpl userLocationAccuracyInMeters](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  id v3; // s0
+  id v4; // r0
+
+  if ( -[GADMAdNetworkConnectorImpl userHasLocation](self, "userHasLocation") )
+  {
+    v4 = MEMORY[0x622000](self->gadmDelegate_, "userLocation");
+    v3 = objc_msgSend(v4, "accuracy");
+  }
+  else
+  {
+    v3 = 0;
+  }
+  return *(float *)&v3;
+}
+
+------------------------------
+
+5832. -[GADMAdNetworkConnectorImpl userLocationDescription]  (Address: 0x25bc18)
+伪c代码:
+id __cdecl -[GADMAdNetworkConnectorImpl userLocationDescription](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  void *v2; // r1
+  id v3; // r0
+
+  v2 = 0;
+  if ( self->shareLocation_ )
+  {
+    v3 = MEMORY[0x622000](self->gadmDelegate_, "userLocation");
+    return objc_msgSend(v3, "description");
+  }
+  return v2;
+}
+
+------------------------------
+
+5833. -[GADMAdNetworkConnectorImpl userKeywords]  (Address: 0x25bc64)
+伪c代码:
+id __cdecl -[GADMAdNetworkConnectorImpl userKeywords](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  return MEMORY[0x622004](self->gadmDelegate_, "userKeywords");
+}
+
+------------------------------
+
+5834. -[GADMAdNetworkConnectorImpl adapter:didReceiveAdView:]  (Address: 0x25bc88)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl adapter:didReceiveAdView:](
+        GADMAdNetworkConnectorImpl *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  if ( self->adapter_ == a3 )
+    -[GADMView adNetworkConnector:didReceiveAdView:](self->gadmView_, "adNetworkConnector:didReceiveAdView:", self, a4);
+}
+
+------------------------------
+
+5835. -[GADMAdNetworkConnectorImpl adapter:didFailAd:]  (Address: 0x25bcc8)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl adapter:didFailAd:](GADMAdNetworkConnectorImpl *self, SEL a2, id a3, id a4)
+{
+  if ( self->adapter_ == a3 )
+    -[GADMView adNetworkConnector:didFailAd:](self->gadmView_, "adNetworkConnector:didFailAd:", self, a4);
+}
+
+------------------------------
+
+5836. -[GADMAdNetworkConnectorImpl adapter:didReceiveInterstitial:]  (Address: 0x25bd08)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl adapter:didReceiveInterstitial:](
+        GADMAdNetworkConnectorImpl *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  if ( self->adapter_ == a3 )
+    -[GADMInterstitial adNetworkConnector:didReceiveInterstitial:](
+      self->gadmInterstitial_,
+      "adNetworkConnector:didReceiveInterstitial:",
+      self,
+      a4);
+}
+
+------------------------------
+
+5837. -[GADMAdNetworkConnectorImpl adapter:didFailInterstitial:]  (Address: 0x25bd48)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl adapter:didFailInterstitial:](
+        GADMAdNetworkConnectorImpl *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  if ( self->adapter_ == a3 )
+    -[GADMInterstitial adNetworkConnector:didFailInterstitial:](
+      self->gadmInterstitial_,
+      "adNetworkConnector:didFailInterstitial:",
+      self,
+      a4);
+}
+
+------------------------------
+
+5838. -[GADMAdNetworkConnectorImpl adapter:clickDidOccurInBanner:]  (Address: 0x25bd88)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl adapter:clickDidOccurInBanner:](
+        GADMAdNetworkConnectorImpl *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  if ( self->adapter_ == a3 )
+    -[GADMView adNetworkConnectorReportClick:](self->gadmView_, "adNetworkConnectorReportClick:", self);
+}
+
+------------------------------
+
+5839. -[GADMAdNetworkConnectorImpl adapterWillPresentFullScreenModal:]  (Address: 0x25bdc4)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl adapterWillPresentFullScreenModal:](
+        GADMAdNetworkConnectorImpl *self,
+        SEL a2,
+        id a3)
+{
+  -[GADMView setShowingModalView:](self->gadmView_, "setShowingModalView:", 1);
+  if ( (unsigned __int8)MEMORY[0x621EF0](self->gadmDelegate_, "respondsToSelector:", "gadmWillPresentFullScreenModal") )
+    MEMORY[0x622008](self->gadmDelegate_, "gadmWillPresentFullScreenModal");
+  -[GADMView adNetworkConnectorReportClick:](self->gadmView_, "adNetworkConnectorReportClick:", self);
+}
+
+------------------------------
+
+5840. -[GADMAdNetworkConnectorImpl adapterWillDismissFullScreenModal:]  (Address: 0x25be4c)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl adapterWillDismissFullScreenModal:](
+        GADMAdNetworkConnectorImpl *self,
+        SEL a2,
+        id a3)
+{
+  if ( (unsigned __int8)MEMORY[0x621EF0](self->gadmDelegate_, "respondsToSelector:", "gadmWillDismissFullScreenModal") )
+    MEMORY[0x62200C](self->gadmDelegate_, "gadmWillDismissFullScreenModal");
+}
+
+------------------------------
+
+5841. -[GADMAdNetworkConnectorImpl adapterDidDismissFullScreenModal:]  (Address: 0x25be94)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl adapterDidDismissFullScreenModal:](
+        GADMAdNetworkConnectorImpl *self,
+        SEL a2,
+        id a3)
+{
+  if ( (unsigned __int8)MEMORY[0x621EF0](self->gadmDelegate_, "respondsToSelector:", "gadmDidDismissFullScreenModal") )
+    MEMORY[0x622010](self->gadmDelegate_, "gadmDidDismissFullScreenModal");
+  -[GADMView setShowingModalView:](self->gadmView_, "setShowingModalView:", 0);
+}
+
+------------------------------
+
+5842. -[GADMAdNetworkConnectorImpl adapterWillPresentInterstitial:]  (Address: 0x25bef8)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl adapterWillPresentInterstitial:](
+        GADMAdNetworkConnectorImpl *self,
+        SEL a2,
+        id a3)
+{
+  GADMAdManager *v4; // r8
+  NSString *v5; // r6
+  NSString *v6; // r0
+
+  if ( (unsigned __int8)MEMORY[0x621EF0](self->gadmDelegate_, "respondsToSelector:", "gadmWillPresentInterstitial") )
+    MEMORY[0x622014](self->gadmDelegate_, "gadmWillPresentInterstitial");
+  v4 = -[GADMInterstitial adManager](self->gadmInterstitial_, "adManager");
+  v5 = -[GADMAdNetworkConfig nid](self->networkConfig_, "nid");
+  v6 = -[GADMAdNetworkConfig allocationId](self->networkConfig_, "allocationId");
+  -[GADMAdManager reportImpression:allocationId:isRefresh:](v4, "reportImpression:allocationId:isRefresh:", v5, v6, 0);
+}
+
+------------------------------
+
+5843. -[GADMAdNetworkConnectorImpl adapterWillDismissInterstitial:]  (Address: 0x25bfb8)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl adapterWillDismissInterstitial:](
+        GADMAdNetworkConnectorImpl *self,
+        SEL a2,
+        id a3)
+{
+  self->calledWillDismissInterstitial_ = 1;
+  if ( (unsigned __int8)MEMORY[0x621EF0](self->gadmDelegate_, "respondsToSelector:", "gadmWillDismissInterstitial") )
+    MEMORY[0x622018](self->gadmDelegate_, "gadmWillDismissInterstitial");
+}
+
+------------------------------
+
+5844. -[GADMAdNetworkConnectorImpl adapterDidDismissInterstitial:]  (Address: 0x25c010)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl adapterDidDismissInterstitial:](
+        GADMAdNetworkConnectorImpl *self,
+        SEL a2,
+        id a3)
+{
+  if ( !self->calledWillDismissInterstitial_ )
+    -[GADMAdNetworkConnectorImpl adapterWillDismissInterstitial:](self, "adapterWillDismissInterstitial:", a3);
+  if ( (unsigned __int8)MEMORY[0x621EF0](self->gadmDelegate_, "respondsToSelector:", "gadmDidDismissInterstitial") )
+    MEMORY[0x62201C](self->gadmDelegate_, "gadmDidDismissInterstitial");
+}
+
+------------------------------
+
+5845. -[GADMAdNetworkConnectorImpl adapterWillLeaveApplication:]  (Address: 0x25c078)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl adapterWillLeaveApplication:](
+        GADMAdNetworkConnectorImpl *self,
+        SEL a2,
+        id a3)
+{
+  if ( (unsigned __int8)MEMORY[0x621EF0](self->gadmDelegate_, "respondsToSelector:", "gadmWillLeaveApplication") )
+    MEMORY[0x622020](self->gadmDelegate_, "gadmWillLeaveApplication");
+  -[GADMView adNetworkConnectorReportClick:](self->gadmView_, "adNetworkConnectorReportClick:", self);
+}
+
+------------------------------
+
+5846. -[GADMAdNetworkConnectorImpl gadmDelegate]  (Address: 0x25c0dc)
+伪c代码:
+GADMDelegate *__cdecl -[GADMAdNetworkConnectorImpl gadmDelegate](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  return self->gadmDelegate_;
+}
+
+------------------------------
+
+5847. -[GADMAdNetworkConnectorImpl setGadmDelegate:]  (Address: 0x25c0ec)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl setGadmDelegate:](GADMAdNetworkConnectorImpl *self, SEL a2, id a3)
+{
+  self->gadmDelegate_ = (GADMDelegate *)a3;
+}
+
+------------------------------
+
+5848. -[GADMAdNetworkConnectorImpl gadmInterstitial]  (Address: 0x25c0fc)
+伪c代码:
+GADMInterstitial *__cdecl -[GADMAdNetworkConnectorImpl gadmInterstitial](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  return self->gadmInterstitial_;
+}
+
+------------------------------
+
+5849. -[GADMAdNetworkConnectorImpl setGadmInterstitial:]  (Address: 0x25c10c)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl setGadmInterstitial:](GADMAdNetworkConnectorImpl *self, SEL a2, id a3)
+{
+  self->gadmInterstitial_ = (GADMInterstitial *)a3;
+}
+
+------------------------------
+
+5850. -[GADMAdNetworkConnectorImpl gadmView]  (Address: 0x25c11c)
+伪c代码:
+GADMView *__cdecl -[GADMAdNetworkConnectorImpl gadmView](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  return self->gadmView_;
+}
+
+------------------------------
+
+5851. -[GADMAdNetworkConnectorImpl setGadmView:]  (Address: 0x25c12c)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl setGadmView:](GADMAdNetworkConnectorImpl *self, SEL a2, id a3)
+{
+  self->gadmView_ = (GADMView *)a3;
+}
+
+------------------------------
+
+5852. -[GADMAdNetworkConnectorImpl gadmConfig]  (Address: 0x25c13c)
+伪c代码:
+GADMConfig *__cdecl -[GADMAdNetworkConnectorImpl gadmConfig](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  return self->gadmConfig_;
+}
+
+------------------------------
+
+5853. -[GADMAdNetworkConnectorImpl setGadmConfig:]  (Address: 0x25c14c)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl setGadmConfig:](GADMAdNetworkConnectorImpl *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 28, a3, 0, 0);
+}
+
+------------------------------
+
+5854. -[GADMAdNetworkConnectorImpl networkConfig]  (Address: 0x25c170)
+伪c代码:
+GADMAdNetworkConfig *__cdecl -[GADMAdNetworkConnectorImpl networkConfig](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  return self->networkConfig_;
+}
+
+------------------------------
+
+5855. -[GADMAdNetworkConnectorImpl setNetworkConfig:]  (Address: 0x25c180)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl setNetworkConfig:](GADMAdNetworkConnectorImpl *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 32, a3, 0, 0);
+}
+
+------------------------------
+
+5856. -[GADMAdNetworkConnectorImpl adapter]  (Address: 0x25c1a4)
+伪c代码:
+GADMAdNetworkAdapter *__cdecl -[GADMAdNetworkConnectorImpl adapter](GADMAdNetworkConnectorImpl *self, SEL a2)
+{
+  return self->adapter_;
+}
+
+------------------------------
+
+5857. -[GADMAdNetworkConnectorImpl setAdapter:]  (Address: 0x25c1b4)
+伪c代码:
+void __cdecl -[GADMAdNetworkConnectorImpl setAdapter:](GADMAdNetworkConnectorImpl *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 36, a3, 0, 0);
+}
+
+------------------------------
+

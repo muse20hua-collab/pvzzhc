@@ -1,0 +1,58 @@
+
+517. __ZN11TrailHolderC1Ev  (Address: 0x31470)
+伪c代码:
+void __fastcall TrailHolder::TrailHolder(TrailHolder *this)
+{
+  *(_DWORD *)this = 0;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = 1;
+  *((_DWORD *)this + 6) = 0;
+}
+
+
+535. __ZN11TrailHolder13DisposeHolderEv  (Address: 0x316e4)
+伪c代码:
+_DWORD *__fastcall TrailHolder::DisposeHolder(_DWORD *this)
+{
+  if ( *this )
+    return (_DWORD *)TodLib::DataArray<Trail>::DataArrayDispose();
+  return this;
+}
+
+
+536. __ZN11TrailHolderD1Ev  (Address: 0x31700)
+伪c代码:
+void __fastcall TrailHolder::~TrailHolder(TrailHolder *this)
+{
+  TrailHolder *v1; // [sp+8h] [bp-98h]
+
+  v1 = this;
+  if ( *(_DWORD *)this )
+  {
+    TodLib::DataArray<Trail>::DataArrayDispose(this);
+    v1 = this;
+  }
+  TodLib::DataArray<Trail>::DataArrayDispose(v1);
+}
+
+
+537. __ZN11TrailHolder16InitializeHolderEv  (Address: 0x31820)
+伪c代码:
+int __fastcall TrailHolder::InitializeHolder(TrailHolder *this)
+{
+  void *v2; // r0
+  __int64 v3; // r0
+
+  v2 = (void *)operator new[](0x2000u);
+  *(_DWORD *)this = v2;
+  memset(v2, 0, 0x2000u);
+  *((_DWORD *)this + 2) = 1024;
+  HIDWORD(v3) = "trails";
+  LODWORD(v3) = 53857;
+  *(_QWORD *)((char *)this + 20) = v3;
+  return v3;
+}
+

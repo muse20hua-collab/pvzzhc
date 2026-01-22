@@ -1,0 +1,61 @@
+
+9330. __ZN4Sexy15ResourceManager15RenderEffectRes14DeleteResourceEv  (Address: 0x37a9ac)
+伪c代码:
+int __fastcall Sexy::ResourceManager::RenderEffectRes::DeleteResource(Sexy::ResourceManager::RenderEffectRes *this)
+{
+  _DWORD *v1; // r1
+  int v3; // r0
+  _DWORD *v4; // r5
+  void *v5; // r6
+  int result; // r0
+  _DWORD *v7; // r1
+
+  v1 = (_DWORD *)*((_DWORD *)this + 3);
+  if ( v1 )
+  {
+    v3 = v1[4] - 1;
+    v1[4] = v3;
+    if ( !v3 )
+      (*(void (__fastcall **)(_DWORD *))(*v1 + 8))(v1);
+    v4 = (_DWORD *)((char *)this + 100);
+    *((_DWORD *)this + 3) = 0;
+  }
+  else
+  {
+    v4 = (_DWORD *)((char *)this + 100);
+    v5 = (void *)*((_DWORD *)this + 25);
+    if ( v5 )
+    {
+      Sexy::RenderEffectDefinition::~RenderEffectDefinition(*((Sexy::RenderEffectDefinition **)this + 25));
+      operator delete(v5);
+    }
+  }
+  result = 0;
+  *v4 = 0;
+  v7 = (_DWORD *)*((_DWORD *)this + 2);
+  if ( v7 )
+    *v7 = 0;
+  return result;
+}
+
+
+9410. __ZN4Sexy15ResourceManager15RenderEffectResD1Ev  (Address: 0x38c434)
+伪c代码:
+void __fastcall Sexy::ResourceManager::RenderEffectRes::~RenderEffectRes(Sexy::ResourceManager::RenderEffectRes *this)
+{
+  *(_DWORD *)this = off_546988;
+  std::string::~string((Sexy::ResourceManager::RenderEffectRes *)((char *)this + 104));
+  Sexy::ResourceManager::BaseRes::~BaseRes(this);
+}
+
+
+9411. __ZN4Sexy15ResourceManager15RenderEffectResD0Ev  (Address: 0x38c558)
+伪c代码:
+void __fastcall Sexy::ResourceManager::RenderEffectRes::~RenderEffectRes(Sexy::ResourceManager::RenderEffectRes *this)
+{
+  *(_DWORD *)this = off_546988;
+  std::string::~string((Sexy::ResourceManager::RenderEffectRes *)((char *)this + 104));
+  Sexy::ResourceManager::BaseRes::~BaseRes(this);
+  operator delete(this);
+}
+

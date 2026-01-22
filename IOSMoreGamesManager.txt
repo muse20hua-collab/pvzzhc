@@ -1,0 +1,61 @@
+
+617. __GLOBAL__I__ZN4Sexy9MoreGames19IOSMoreGamesManager19VIsNetworkAvailableEv  (Address: 0x36b94)
+伪c代码:
+void __fastcall `global constructor keyed to'Sexy::MoreGames::IOSMoreGamesManager::VIsNetworkAvailable(int a1, int a2)
+{
+  int v2; // r1
+  int v3; // r1
+  int v4; // r1
+  int v5; // r1
+  int v6; // r1
+  int v7; // r1
+  int v8; // r1
+  int v9; // r1
+  _BYTE v10[8]; // [sp+0h] [bp-D8h] BYREF
+  _BYTE v11[8]; // [sp+8h] [bp-D0h] BYREF
+  _BYTE v12[8]; // [sp+10h] [bp-C8h] BYREF
+  _BYTE v13[8]; // [sp+18h] [bp-C0h] BYREF
+  _BYTE v14[8]; // [sp+20h] [bp-B8h] BYREF
+  _BYTE v15[8]; // [sp+28h] [bp-B0h] BYREF
+  _BYTE v16[8]; // [sp+30h] [bp-A8h] BYREF
+  _BYTE v17[8]; // [sp+38h] [bp-A0h] BYREF
+  _BYTE v18[8]; // [sp+40h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v10, a2);
+  std::string::string(&_MergedGlobals_26, "http://moreinfo.popcap.com/", v10);
+  std::allocator<char>::~allocator(v10);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_0_15, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v11, v2);
+  std::string::string(&unk_5DA1F4, "portrait", v11);
+  std::allocator<char>::~allocator(v11);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_1_14, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v12, v3);
+  std::string::string(&unk_5DA1F8, "portrait_upside_down", v12);
+  std::allocator<char>::~allocator(v12);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_2_13, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v13, v4);
+  std::string::string(&unk_5DA1FC, "landscape_left", v13);
+  std::allocator<char>::~allocator(v13);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_3_13, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v14, v5);
+  std::string::string(&unk_5DA200, "landscape_right", v14);
+  std::allocator<char>::~allocator(v14);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_4_13, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v15, v6);
+  std::string::string(&unk_5DA204, "face_up", v15);
+  std::allocator<char>::~allocator(v15);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_5_13, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v16, v7);
+  std::string::string(&unk_5DA208, "face_down", v16);
+  std::allocator<char>::~allocator(v16);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_6_13, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v17, v8);
+  std::string::string(&unk_5DA20C, "unknown", v17);
+  std::allocator<char>::~allocator(v17);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_7_13, 0, (void *)&_mh_execute_header);
+  std::allocator<char>::allocator(v18, v9);
+  std::string::string(&unk_5DA210, "CustomCache", v18);
+  std::allocator<char>::~allocator(v18);
+  __cxa_atexit((void (__fastcall *)(void *))__tcf_8_10, 0, (void *)&_mh_execute_header);
+}
+

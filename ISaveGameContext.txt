@@ -1,0 +1,17 @@
+
+10234. __ZN4Sexy16ISaveGameContextD1Ev  (Address: 0x40430c)
+伪c代码:
+void __fastcall Sexy::ISaveGameContext::~ISaveGameContext(Sexy::ISaveGameContext *this)
+{
+  *(_DWORD *)this = off_53A0A8;
+}
+
+
+10235. __ZN4Sexy16ISaveGameContextD0Ev  (Address: 0x404324)
+伪c代码:
+void __fastcall Sexy::ISaveGameContext::~ISaveGameContext(Sexy::ISaveGameContext *this)
+{
+  *(_DWORD *)this = off_53A0A8;
+  operator delete(this);
+}
+

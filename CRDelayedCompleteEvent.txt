@@ -1,0 +1,102 @@
+8827. -[CRDelayedCompleteEvent isComplete]  (Address: 0x35edd4)
+伪c代码:
+bool __cdecl -[CRDelayedCompleteEvent isComplete](CRDelayedCompleteEvent *self, SEL a2)
+{
+  return 1;
+}
+
+------------------------------
+
+8828. -[CRDelayedCompleteEvent m_Results]  (Address: 0x35edd8)
+伪c代码:
+id __cdecl -[CRDelayedCompleteEvent m_Results](CRDelayedCompleteEvent *self, SEL a2)
+{
+  return *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___CRDelayedCompleteEvent_m_Results);
+}
+
+------------------------------
+
+8829. -[CRDelayedCompleteEvent initWithResults:]  (Address: 0x35ede8)
+伪c代码:
+CRDelayedCompleteEvent *__cdecl -[CRDelayedCompleteEvent initWithResults:](CRDelayedCompleteEvent *self, SEL a2, id a3)
+{
+  CRDelayedCompleteEvent *v4; // r0
+  CRDelayedCompleteEvent *v5; // r4
+  objc_super v7; // [sp+0h] [bp-10h] BYREF
+
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___CRDelayedCompleteEvent;
+  v4 = -[ChainedRequest init](&v7, "init");
+  v5 = v4;
+  if ( v4 )
+    -[CRDelayedCompleteEvent setM_Results:](v4, "setM_Results:", a3);
+  return v5;
+}
+
+------------------------------
+
+8830. -[CRDelayedCompleteEvent dealloc]  (Address: 0x35ee2c)
+伪c代码:
+void __cdecl -[CRDelayedCompleteEvent dealloc](CRDelayedCompleteEvent *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  objc_msgSend(*(id *)((char *)&self->super.super.isa + OBJC_IVAR___CRDelayedCompleteEvent_m_Results), "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___CRDelayedCompleteEvent;
+  -[ChainedRequest dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+8831. -[CRDelayedCompleteEvent sendCompleteEvent]  (Address: 0x35ee74)
+伪c代码:
+void __cdecl -[CRDelayedCompleteEvent sendCompleteEvent](CRDelayedCompleteEvent *self, SEL a2)
+{
+  int v3; // r0
+  int v4; // r6
+  id v5; // r8
+  objc_super v6; // [sp+4h] [bp-18h] BYREF
+
+  v3 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___ChainedRequest_m_OriginalSuccessEvent);
+  if ( v3 < 0 )
+    v4 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___ChainedRequest_m_OriginalErrorEvent);
+  else
+    v4 = v3;
+  v5 = +[ChainedRequestManager getInstance](&OBJC_CLASS___ChainedRequestManager, "getInstance");
+  if ( objc_msgSend(
+         v5,
+         "isChainedRequestWaitingforResponseFromRequestId:event:",
+         *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___ChainedRequest_m_OriginalRequestId),
+         v4) )
+  {
+    objc_msgSend(
+      v5,
+      "handleResponseFromRequestId:event:data:",
+      *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___ChainedRequest_m_OriginalRequestId),
+      v4,
+      *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___CRDelayedCompleteEvent_m_Results));
+  }
+  else
+  {
+    MTX_Events_Send(
+      v4,
+      *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___ChainedRequest_m_OriginalRequestId),
+      *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___CRDelayedCompleteEvent_m_Results));
+  }
+  v6.receiver = self;
+  v6.super_class = (Class)&OBJC_CLASS___CRDelayedCompleteEvent;
+  -[ChainedRequest finishChainedRequest](&v6, "finishChainedRequest");
+}
+
+------------------------------
+
+8832. -[CRDelayedCompleteEvent setM_Results:]  (Address: 0x35ef44)
+伪c代码:
+void __cdecl -[CRDelayedCompleteEvent setM_Results:](CRDelayedCompleteEvent *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, OBJC_IVAR___CRDelayedCompleteEvent_m_Results, a3, 0, 0);
+}
+
+------------------------------
+

@@ -1,0 +1,85 @@
+
+7705. __ZN4Sexy10IAppDriver15CreateAppDriverEPNS_11SexyAppBaseE  (Address: 0x30e3cc)
+伪c代码:
+Sexy::iPhoneOSAppDriver *__fastcall Sexy::IAppDriver::CreateAppDriver(Sexy::IAppDriver *this, Sexy::SexyAppBase *a2)
+{
+  Sexy::iPhoneOSAppDriver *v4; // [sp+Ch] [bp-94h]
+
+  v4 = (Sexy::iPhoneOSAppDriver *)operator new(0xBCu);
+  Sexy::iPhoneOSAppDriver::iPhoneOSAppDriver(v4, this);
+  return v4;
+}
+
+
+7706. __ZN4Sexy10IAppDriver10SEHOccuredEv  (Address: 0x30e4b8)
+伪c代码:
+void __fastcall Sexy::IAppDriver::SEHOccured(Sexy::IAppDriver *this)
+{
+  ;
+}
+
+
+7707. __ZN4Sexy10IAppDriver15GetSEHWebParamsEPSt3mapISsSsSt4lessISsESaISt4pairIKSsSsEEE  (Address: 0x30e4bc)
+伪c代码:
+void Sexy::IAppDriver::GetSEHWebParams()
+{
+  ;
+}
+
+
+7708. __ZN4Sexy10IAppDriver22IsUIOrientationAllowedENS_14UI_ORIENTATIONE  (Address: 0x30e4c0)
+伪c代码:
+int Sexy::IAppDriver::IsUIOrientationAllowed()
+{
+  return 1;
+}
+
+
+7709. __ZN4Sexy10IAppDriver16GetUIOrientationEv  (Address: 0x30e4c8)
+伪c代码:
+int __fastcall Sexy::IAppDriver::GetUIOrientation(Sexy::IAppDriver *this)
+{
+  return 4;
+}
+
+
+7710. __ZN4Sexy10IAppDriver17IsSystemUIShowingEv  (Address: 0x30e4d0)
+伪c代码:
+int __fastcall Sexy::IAppDriver::IsSystemUIShowing(Sexy::IAppDriver *this)
+{
+  return 0;
+}
+
+
+7711. __ZN4Sexy10IAppDriver14ReadFromConfigEv  (Address: 0x30e4d8)
+伪c代码:
+void __fastcall Sexy::IAppDriver::ReadFromConfig(Sexy::IAppDriver *this)
+{
+  ;
+}
+
+
+7712. __ZN4Sexy10IAppDriver13WriteToConfigEv  (Address: 0x30e4dc)
+伪c代码:
+void __fastcall Sexy::IAppDriver::WriteToConfig(Sexy::IAppDriver *this)
+{
+  ;
+}
+
+
+7714. __ZN4Sexy10IAppDriverD1Ev  (Address: 0x30e4e8)
+伪c代码:
+void __fastcall Sexy::IAppDriver::~IAppDriver(Sexy::IAppDriver *this)
+{
+  *(_DWORD *)this = off_533098;
+}
+
+
+7715. __ZN4Sexy10IAppDriverD0Ev  (Address: 0x30e500)
+伪c代码:
+void __fastcall Sexy::IAppDriver::~IAppDriver(Sexy::IAppDriver *this)
+{
+  *(_DWORD *)this = off_533098;
+  operator delete(this);
+}
+

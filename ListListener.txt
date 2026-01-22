@@ -1,0 +1,16 @@
+
+3684. __ZN4Sexy12ListListener10ListClosedEi  (Address: 0x1912c8)
+伪c代码:
+void __fastcall Sexy::ListListener::ListClosed(Sexy::ListListener *this, int a2)
+{
+  ;
+}
+
+
+3685. __ZN4Sexy12ListListener17ListHiliteChangedEiii  (Address: 0x1912cc)
+伪c代码:
+void __fastcall Sexy::ListListener::ListHiliteChanged(Sexy::ListListener *this, int a2, int a3, int a4)
+{
+  ;
+}
+

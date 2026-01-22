@@ -1,0 +1,50 @@
+
+4282. __ZN4Sexy25PvZMoreGamesOverlayWidget4DrawEPNS_8GraphicsE  (Address: 0x1dcbb0)
+伪c代码:
+int *__fastcall Sexy::PvZMoreGamesOverlayWidget::Draw(Sexy::PvZMoreGamesOverlayWidget *this, Sexy::Graphics *a2)
+{
+  int *result; // r0
+
+  Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_BG1_MOREGAMES_FRONT_TOP, 0, 0);
+  Sexy::Graphics::DrawImage(
+    a2,
+    (Sexy::Image *)Sexy::IMAGE_BG1_MOREGAMES_FRONT_BTM,
+    0,
+    *(_DWORD *)(Sexy::IMAGE_BG1_MOREGAMES_FRONT_TOP + 24));
+  result = &Sexy::IMAGE_CH_BG1_C;
+  if ( Sexy::IMAGE_CH_BG1_C )
+    return (int *)Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_CH_BG1_C, Sexy::MORE_GAMES_ORIGIN_X, 0);
+  return result;
+}
+
+
+4283. __ZN4Sexy25PvZMoreGamesOverlayWidgetC1Ev  (Address: 0x1dcc38)
+伪c代码:
+void __fastcall Sexy::PvZMoreGamesOverlayWidget::PvZMoreGamesOverlayWidget(Sexy::PvZMoreGamesOverlayWidget *this)
+{
+  Sexy::Widget::Widget(this);
+  *(_DWORD *)this = off_541AF8;
+  Sexy::Widget::Resize(this, Sexy::MORE_GAMES_ORIGIN_X, 0, 1024, 768);
+  *((_BYTE *)this + 78) = 1;
+  *((_DWORD *)this + 16) |= 0x10u;
+}
+
+
+4284. __ZN4Sexy25PvZMoreGamesOverlayWidgetD0Ev  (Address: 0x1dcd8c)
+伪c代码:
+void __fastcall Sexy::PvZMoreGamesOverlayWidget::~PvZMoreGamesOverlayWidget(Sexy::PvZMoreGamesOverlayWidget *this)
+{
+  *(_DWORD *)this = off_541AF8;
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+
+
+4285. __ZN4Sexy25PvZMoreGamesOverlayWidgetD1Ev  (Address: 0x1dcdbc)
+伪c代码:
+void __fastcall Sexy::PvZMoreGamesOverlayWidget::~PvZMoreGamesOverlayWidget(Sexy::PvZMoreGamesOverlayWidget *this)
+{
+  *(_DWORD *)this = off_541AF8;
+  Sexy::Widget::~Widget(this);
+}
+

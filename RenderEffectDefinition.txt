@@ -1,0 +1,149 @@
+
+7380. __ZN4Sexy22RenderEffectDefinition11LoadFromMemEmPKvPKcS4_  (Address: 0x2e4f20)
+伪c代码:
+int __fastcall Sexy::RenderEffectDefinition::LoadFromMem(
+        Sexy::RenderEffectDefinition *this,
+        unsigned int a2,
+        const void *__src,
+        const char *a4,
+        const char *a5)
+{
+  _BYTE *v6; // r5
+  char *v7; // r12
+  size_t v10; // r10
+  char *v11; // r11
+  unsigned __int8 v14[25]; // [sp+7h] [bp-19h] BYREF
+
+  v6 = *(_BYTE **)this;
+  v7 = (char *)*((_DWORD *)this + 1);
+  if ( *((_DWORD *)this + 2) - *(_DWORD *)this < a2 )
+  {
+    v10 = v7 - v6;
+    v11 = (char *)operator new(a2);
+    memmove(v11, v6, v10);
+    if ( *(_DWORD *)this )
+      operator delete(*(void **)this);
+    v7 = &v11[v10];
+    *(_DWORD *)this = v11;
+    *((_DWORD *)this + 1) = &v11[v10];
+    *((_DWORD *)this + 2) = &v11[a2];
+    v6 = v11;
+  }
+  v14[0] = 0;
+  if ( v7 - v6 <= a2 )
+    std::vector<unsigned char>::_M_fill_insert((char *)this, v7, a2 - (v7 - v6), v14);
+  else
+    *((_DWORD *)this + 1) = &v6[a2];
+  if ( a2 )
+    memcpy(*(void **)this, __src, a2);
+  std::string::operator=((char *)this + 12, a4);
+  std::string::operator=((char *)this + 16, a5);
+  return 1;
+}
+
+
+7381. __ZN4Sexy22RenderEffectDefinition12LoadFromFileEPKcS2_  (Address: 0x2e500c)
+伪c代码:
+int __fastcall Sexy::RenderEffectDefinition::LoadFromFile(
+        Sexy::RenderEffectDefinition *this,
+        const char *a2,
+        const char *a3)
+{
+  int v3; // r1
+  int v4; // r1
+  int v5; // r4
+  unsigned int v6; // r2
+  unsigned int DataLen; // r4
+  const void *DataPtr; // r5
+  const char *v9; // r0
+  _BYTE v14[8]; // [sp+10h] [bp-110h] BYREF
+  _DWORD v15[8]; // [sp+18h] [bp-108h] BYREF
+  _BYTE v16[8]; // [sp+38h] [bp-E8h] BYREF
+  _BYTE v17[8]; // [sp+40h] [bp-E0h] BYREF
+  _BYTE v18[8]; // [sp+48h] [bp-D8h] BYREF
+  _BYTE v19[8]; // [sp+50h] [bp-D0h] BYREF
+  _BYTE v20[8]; // [sp+58h] [bp-C8h] BYREF
+  _BYTE v21[8]; // [sp+60h] [bp-C0h] BYREF
+  _BYTE v22[8]; // [sp+68h] [bp-B8h] BYREF
+  _BYTE v23[8]; // [sp+70h] [bp-B0h] BYREF
+  _BYTE v24[8]; // [sp+78h] [bp-A8h] BYREF
+  _BYTE v25[8]; // [sp+80h] [bp-A0h] BYREF
+  _BYTE v26[8]; // [sp+88h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v17, a2);
+  std::string::string(v16, a2, v17);
+  std::allocator<char>::~allocator(v17);
+  std::allocator<char>::allocator(v20, v3);
+  std::string::string(v19, a2, v20);
+  Sexy::GetFileDir((Sexy *)v18, (const std::string *)v19, 1);
+  std::string::operator=(v16, v18);
+  std::string::~string((std::string *)v18);
+  std::string::~string((std::string *)v19);
+  std::allocator<char>::~allocator(v20);
+  std::allocator<char>::allocator(v23, v4);
+  std::string::string(v22, a2, v23);
+  Sexy::GetFileName((Sexy *)v21, (const std::string *)v22, 1);
+  std::string::operator+=(v16, v21);
+  std::string::~string((std::string *)v21);
+  std::string::~string((std::string *)v22);
+  std::allocator<char>::~allocator(v23);
+  std::string::operator+=(v16, ".popfx");
+  Sexy::Buffer::Buffer(v15);
+  v5 = 0;
+  if ( Sexy::SexyAppBase::ReadBufferFromFile(
+         (Sexy::SexyAppBase *)Sexy::gSexyAppBase,
+         (const std::string *)v16,
+         (Sexy::Buffer *)v15,
+         1) )
+  {
+    std::string::string((std::string *)v14);
+    v6 = std::string::rfind((std::string *)v16, 46, 0xFFFFFFFF);
+    if ( v6 != -1 )
+    {
+      std::string::substr((std::string *)v25, (unsigned int)v16, v6);
+      Sexy::Lower((Sexy *)v24, (const std::string *)v25);
+      std::string::operator=(v14, v24);
+      std::string::~string((std::string *)v24);
+      std::string::~string((std::string *)v25);
+    }
+    if ( std::string::length((std::string *)v14) >= 2u )
+    {
+      std::string::substr((std::string *)v26, (unsigned int)v14, 1u);
+      std::string::operator=(v14, v26);
+      std::string::~string((std::string *)v26);
+    }
+    DataLen = Sexy::Buffer::GetDataLen((Sexy::Buffer *)v15);
+    DataPtr = (const void *)Sexy::Buffer::GetDataPtr((Sexy::Buffer *)v15);
+    v9 = (const char *)std::string::c_str((std::string *)v14);
+    Sexy::RenderEffectDefinition::LoadFromMem(this, DataLen, DataPtr, a3, v9);
+    v5 = 1;
+    std::string::~string((std::string *)v14);
+  }
+  Sexy::Buffer::~Buffer((Sexy::Buffer *)v15);
+  std::string::~string((std::string *)v16);
+  return v5;
+}
+
+
+9417. __ZN4Sexy22RenderEffectDefinitionC2Ev  (Address: 0x38ce8c)
+伪c代码:
+void __fastcall Sexy::RenderEffectDefinition::RenderEffectDefinition(Sexy::RenderEffectDefinition *this)
+{
+  *(_DWORD *)this = 0;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 0;
+  std::string::string((Sexy::RenderEffectDefinition *)((char *)this + 12));
+  std::string::string((Sexy::RenderEffectDefinition *)((char *)this + 16));
+}
+
+
+9418. __ZN4Sexy22RenderEffectDefinitionD1Ev  (Address: 0x38cfd8)
+伪c代码:
+void __fastcall Sexy::RenderEffectDefinition::~RenderEffectDefinition(void **this)
+{
+  std::string::~string((std::string *)(this + 4));
+  std::string::~string((std::string *)(this + 3));
+  if ( *this )
+    operator delete(*this);
+}
+

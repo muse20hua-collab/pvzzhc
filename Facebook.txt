@@ -1,0 +1,771 @@
+8283. -[Facebook localAppId]  (Address: 0x33c508)
+伪c代码:
+NSString *__cdecl -[Facebook localAppId](Facebook *self, SEL a2)
+{
+  return self->_localAppId;
+}
+
+------------------------------
+
+8284. -[Facebook permissions]  (Address: 0x33c51c)
+伪c代码:
+NSArray *__cdecl -[Facebook permissions](Facebook *self, SEL a2)
+{
+  return self->_permissions;
+}
+
+------------------------------
+
+8285. -[Facebook sessionDelegate]  (Address: 0x33c530)
+伪c代码:
+FBSessionDelegate *__cdecl -[Facebook sessionDelegate](Facebook *self, SEL a2)
+{
+  return self->_sessionDelegate;
+}
+
+------------------------------
+
+8286. -[Facebook setSessionDelegate:]  (Address: 0x33c544)
+伪c代码:
+void __cdecl -[Facebook setSessionDelegate:](Facebook *self, SEL a2, id a3)
+{
+  self->_sessionDelegate = (FBSessionDelegate *)a3;
+}
+
+------------------------------
+
+8287. -[Facebook expirationDate]  (Address: 0x33c558)
+伪c代码:
+NSDate *__cdecl -[Facebook expirationDate](Facebook *self, SEL a2)
+{
+  return self->_expirationDate;
+}
+
+------------------------------
+
+8288. -[Facebook accessToken]  (Address: 0x33c56c)
+伪c代码:
+NSString *__cdecl -[Facebook accessToken](Facebook *self, SEL a2)
+{
+  return self->_accessToken;
+}
+
+------------------------------
+
+8289. -[Facebook initWithAppId:andDelegate:]  (Address: 0x33c580)
+伪c代码:
+Facebook *__cdecl -[Facebook initWithAppId:andDelegate:](Facebook *self, SEL a2, id a3, id a4)
+{
+  Facebook *v6; // r0
+  Facebook *v7; // r6
+  objc_super v9; // [sp+0h] [bp-18h] BYREF
+
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___Facebook;
+  v6 = MEMORY[0x6223F0](&v9, "init");
+  v7 = v6;
+  if ( v6 )
+  {
+    MEMORY[0x621264](v6->_appId, "release");
+    v7->_appId = (NSString *)objc_msgSend(a3, "copy");
+    -[Facebook setSessionDelegate:](v7, "setSessionDelegate:", a4);
+  }
+  return v7;
+}
+
+------------------------------
+
+8290. -[Facebook setAccessToken:]  (Address: 0x33c63c)
+伪c代码:
+void __cdecl -[Facebook setAccessToken:](Facebook *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 1);
+}
+
+------------------------------
+
+8291. -[Facebook setExpirationDate:]  (Address: 0x33c670)
+伪c代码:
+void __cdecl -[Facebook setExpirationDate:](Facebook *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 1);
+}
+
+------------------------------
+
+8292. -[Facebook setPermissions:]  (Address: 0x33c6a4)
+伪c代码:
+void __cdecl -[Facebook setPermissions:](Facebook *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 36, a3, 0, 0);
+}
+
+------------------------------
+
+8293. -[Facebook setLocalAppId:]  (Address: 0x33c6d8)
+伪c代码:
+void __cdecl -[Facebook setLocalAppId:](Facebook *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 32, a3, 0, 1);
+}
+
+------------------------------
+
+8294. -[Facebook request:didFailWithError:]  (Address: 0x33c70c)
+伪c代码:
+void __cdecl -[Facebook request:didFailWithError:](Facebook *self, SEL a2, id a3, id a4)
+{
+  NSLog(&cfstr_FailedToExpire.isa, a2, a3, a4);
+}
+
+------------------------------
+
+8295. -[Facebook fbDialogNotLogin:]  (Address: 0x33c728)
+伪c代码:
+void __cdecl -[Facebook fbDialogNotLogin:](Facebook *self, SEL a2, char a3)
+{
+  int v3; // r4
+  FBSessionDelegate *v5; // r0
+
+  v3 = a3;
+  v5 = -[Facebook sessionDelegate](self, "sessionDelegate");
+  if ( (unsigned __int8)MEMORY[0x6223F8](v5, "respondsToSelector:", "fbDidNotLogin:") )
+    MEMORY[0x6223F4](self->_sessionDelegate, "fbDidNotLogin:", v3);
+}
+
+------------------------------
+
+8296. -[Facebook fbDialogLogin:expirationDate:]  (Address: 0x33c794)
+伪c代码:
+void __cdecl -[Facebook fbDialogLogin:expirationDate:](Facebook *self, SEL a2, id a3, id a4)
+{
+  FBSessionDelegate *v6; // r0
+
+  -[Facebook setAccessToken:](self, "setAccessToken:", a3);
+  -[Facebook setExpirationDate:](self, "setExpirationDate:", a4);
+  v6 = -[Facebook sessionDelegate](self, "sessionDelegate");
+  if ( (unsigned __int8)MEMORY[0x6223F8](v6, "respondsToSelector:", "fbDidLogin") )
+    MEMORY[0x6223FC](self->_sessionDelegate, "fbDidLogin");
+}
+
+------------------------------
+
+8297. -[Facebook isSessionValid]  (Address: 0x33c828)
+伪c代码:
+char __cdecl -[Facebook isSessionValid](Facebook *self, SEL a2)
+{
+  NSDate *v3; // r4
+  NSDate *v4; // r0
+
+  if ( !-[Facebook accessToken](self, "accessToken") || !-[Facebook expirationDate](self, "expirationDate") )
+    return 0;
+  v3 = -[Facebook expirationDate](self, "expirationDate");
+  v4 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+  return MEMORY[0x621614](v3, "compare:", v4) == NSOrderedDescending;
+}
+
+------------------------------
+
+8298. -[Facebook dialog:andParams:andDelegate:]  (Address: 0x33c8d8)
+伪c代码:
+void __cdecl -[Facebook dialog:andParams:andDelegate:](Facebook *self, SEL a2, id a3, id a4, id a5)
+{
+  id v8; // r8
+  FBLoginDialog *v9; // r0
+  NSString *v10; // r0
+  NSString *v11; // r0
+  FBDialog *v12; // r0
+
+  MEMORY[0x622400](self->_fbDialog, "release");
+  v8 = objc_msgSend(CFSTR("https://m.facebook.com/dialog/"), "stringByAppendingString:", a3);
+  objc_msgSend(a4, "setObject:forKey:", CFSTR("touch"), CFSTR("display"));
+  objc_msgSend(a4, "setObject:forKey:", CFSTR("2"), CFSTR("sdk"));
+  objc_msgSend(a4, "setObject:forKey:", CFSTR("fbconnect://success"), CFSTR("redirect_uri"));
+  if ( a3 == CFSTR("oauth") )
+  {
+    objc_msgSend(a4, "setObject:forKey:", CFSTR("user_agent"), CFSTR("type"));
+    v9 = MEMORY[0x622404](&OBJC_CLASS___FBLoginDialog, "alloc");
+    self->_fbDialog = (FBDialog *)-[FBLoginDialog initWithURL:loginParams:delegate:](
+                                    v9,
+                                    "initWithURL:loginParams:delegate:",
+                                    v8,
+                                    a4,
+                                    self);
+  }
+  else
+  {
+    objc_msgSend(a4, "setObject:forKey:", self->_appId, CFSTR("app_id"));
+    if ( -[Facebook isSessionValid](self, "isSessionValid") )
+    {
+      v10 = -[Facebook accessToken](self, "accessToken");
+      v11 = MEMORY[0x62240C](v10, "stringByReplacingPercentEscapesUsingEncoding:", 4);
+      objc_msgSend(a4, "setValue:forKey:", v11, CFSTR("access_token"));
+    }
+    v12 = MEMORY[0x622408](&OBJC_CLASS___FBDialog, "alloc");
+    self->_fbDialog = -[FBDialog initWithURL:params:delegate:](v12, "initWithURL:params:delegate:", v8, a4, a5);
+  }
+  -[FBDialog show](self->_fbDialog, "show");
+}
+
+------------------------------
+
+8299. -[Facebook dialog:andDelegate:]  (Address: 0x33cb50)
+伪c代码:
+void __cdecl -[Facebook dialog:andDelegate:](Facebook *self, SEL a2, id a3, id a4)
+{
+  id v7; // r0
+
+  v7 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  -[Facebook dialog:andParams:andDelegate:](self, "dialog:andParams:andDelegate:", a3, v7, a4);
+}
+
+------------------------------
+
+8300. -[Facebook requestWithGraphPath:andParams:andHttpMethod:andDelegate:]  (Address: 0x33cbac)
+伪c代码:
+id __cdecl -[Facebook requestWithGraphPath:andParams:andHttpMethod:andDelegate:](
+        Facebook *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5,
+        id a6)
+{
+  id v8; // r0
+
+  v8 = objc_msgSend(CFSTR("https://graph.facebook.com/"), "stringByAppendingString:", a3);
+  return -[Facebook openUrl:params:httpMethod:delegate:](self, "openUrl:params:httpMethod:delegate:", v8, a4, a5, a6);
+}
+
+------------------------------
+
+8301. -[Facebook requestWithGraphPath:andParams:andDelegate:]  (Address: 0x33cc0c)
+伪c代码:
+id __cdecl -[Facebook requestWithGraphPath:andParams:andDelegate:](Facebook *self, SEL a2, id a3, id a4, id a5)
+{
+  return -[Facebook requestWithGraphPath:andParams:andHttpMethod:andDelegate:](
+           self,
+           "requestWithGraphPath:andParams:andHttpMethod:andDelegate:",
+           a3,
+           a4,
+           CFSTR("GET"),
+           a5);
+}
+
+------------------------------
+
+8302. -[Facebook requestWithGraphPath:andDelegate:]  (Address: 0x33cc44)
+伪c代码:
+id __cdecl -[Facebook requestWithGraphPath:andDelegate:](Facebook *self, SEL a2, id a3, id a4)
+{
+  id v7; // r0
+
+  v7 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  return -[Facebook requestWithGraphPath:andParams:andHttpMethod:andDelegate:](
+           self,
+           "requestWithGraphPath:andParams:andHttpMethod:andDelegate:",
+           a3,
+           v7,
+           CFSTR("GET"),
+           a4);
+}
+
+------------------------------
+
+8303. -[Facebook requestWithMethodName:andParams:andHttpMethod:andDelegate:]  (Address: 0x33ccb8)
+伪c代码:
+id __cdecl -[Facebook requestWithMethodName:andParams:andHttpMethod:andDelegate:](
+        Facebook *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5,
+        id a6)
+{
+  id v8; // r0
+
+  v8 = objc_msgSend(CFSTR("https://api.facebook.com/method/"), "stringByAppendingString:", a3);
+  return -[Facebook openUrl:params:httpMethod:delegate:](self, "openUrl:params:httpMethod:delegate:", v8, a4, a5, a6);
+}
+
+------------------------------
+
+8304. -[Facebook requestWithParams:andDelegate:]  (Address: 0x33cd18)
+伪c代码:
+id __cdecl -[Facebook requestWithParams:andDelegate:](Facebook *self, SEL a2, id a3, id a4)
+{
+  id v8; // r10
+
+  if ( objc_msgSend(a3, "objectForKey:", CFSTR("method")) )
+  {
+    v8 = objc_msgSend(a3, "objectForKey:", CFSTR("method"));
+    objc_msgSend(a3, "removeObjectForKey:", CFSTR("method"));
+    return -[Facebook requestWithMethodName:andParams:andHttpMethod:andDelegate:](
+             self,
+             "requestWithMethodName:andParams:andHttpMethod:andDelegate:",
+             v8,
+             a3,
+             CFSTR("GET"),
+             a4);
+  }
+  else
+  {
+    NSLog(&cfstr_ApiMethodMustB.isa);
+    return 0;
+  }
+}
+
+------------------------------
+
+8305. -[Facebook logout:]  (Address: 0x33cdec)
+伪c代码:
+void __cdecl -[Facebook logout:](Facebook *self, SEL a2, id a3)
+{
+  NSHTTPCookieStorage *v4; // r4
+  NSURL *v5; // r0
+  NSArray *v6; // r6
+  id v7; // r0
+  id v8; // r10
+  int v9; // r5
+  unsigned int i; // r11
+  int v11; // r2
+  FBSessionDelegate *v12; // r0
+  int v14; // [sp+8h] [bp-78h] BYREF
+  int v15; // [sp+Ch] [bp-74h]
+  int *v16; // [sp+10h] [bp-70h]
+  int v17; // [sp+14h] [bp-6Ch]
+  int v18; // [sp+18h] [bp-68h]
+  int v19; // [sp+1Ch] [bp-64h]
+  int v20; // [sp+20h] [bp-60h]
+  int v21; // [sp+24h] [bp-5Ch]
+  _BYTE v22[88]; // [sp+28h] [bp-58h] BYREF
+
+  -[Facebook setSessionDelegate:](self, "setSessionDelegate:", a3);
+  MEMORY[0x621264](self->_accessToken, "release");
+  self->_accessToken = 0;
+  MEMORY[0x621654](self->_expirationDate, "release");
+  self->_expirationDate = 0;
+  v4 = MEMORY[0x621644](&OBJC_CLASS___NSHTTPCookieStorage, "sharedHTTPCookieStorage");
+  v5 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", CFSTR("http://login.facebook.com"));
+  v21 = 0;
+  v20 = 0;
+  v19 = 0;
+  v18 = 0;
+  v6 = MEMORY[0x621648](v4, "cookiesForURL:", v5);
+  v17 = 0;
+  v16 = 0;
+  v15 = 0;
+  v14 = 0;
+  v7 = MEMORY[0x621650](v6, "countByEnumeratingWithState:objects:count:", &v14, v22, 16);
+  if ( v7 )
+  {
+    v8 = v7;
+    v9 = *v16;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v8; ++i )
+      {
+        if ( *v16 != v9 )
+          objc_enumerationMutation(v6);
+        v11 = *(_DWORD *)(v15 + 4 * i);
+        MEMORY[0x62164C](v4, "deleteCookie:", v11);
+      }
+      v8 = MEMORY[0x621650](v6, "countByEnumeratingWithState:objects:count:", &v14, v22, 16);
+    }
+    while ( v8 );
+  }
+  v12 = -[Facebook sessionDelegate](self, "sessionDelegate");
+  if ( (unsigned __int8)MEMORY[0x6223F8](v12, "respondsToSelector:", "fbDidLogout") )
+    MEMORY[0x622410](self->_sessionDelegate, "fbDidLogout");
+}
+
+------------------------------
+
+8306. -[Facebook watchdogTimerFired:]  (Address: 0x33d01c)
+伪c代码:
+void __cdecl -[Facebook watchdogTimerFired:](Facebook *self, SEL a2, id a3)
+{
+  MEMORY[0x621350](self->_singleSignOnWatchdogTimer, "release", a3);
+  self->_singleSignOnWatchdogTimer = 0;
+  self->_waitingForSingleSignOn = 0;
+  -[Facebook fbDialogNotLogin:](self, "fbDialogNotLogin:", 1);
+}
+
+------------------------------
+
+8307. -[Facebook applicationDidBecomeActive:]  (Address: 0x33d088)
+伪c代码:
+void __cdecl -[Facebook applicationDidBecomeActive:](Facebook *self, SEL a2, id a3)
+{
+  if ( self->_waitingForSingleSignOn )
+  {
+    MEMORY[0x62134C](self->_singleSignOnWatchdogTimer, "invalidate", a3);
+    MEMORY[0x621350](self->_singleSignOnWatchdogTimer, "release");
+    self->_singleSignOnWatchdogTimer = MEMORY[0x62136C](
+                                         &OBJC_CLASS___NSTimer,
+                                         "scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:",
+                                         -1717986918,
+                                         1070176665,
+                                         self,
+                                         "watchdogTimerFired:",
+                                         0,
+                                         0);
+    MEMORY[0x621370](self->_singleSignOnWatchdogTimer, "retain");
+  }
+}
+
+------------------------------
+
+8308. -[Facebook handleOpenURL:]  (Address: 0x33d16c)
+伪c代码:
+char __cdecl -[Facebook handleOpenURL:](Facebook *self, SEL a2, id a3)
+{
+  id v5; // r6
+  id v6; // r0
+  unsigned __int8 v7; // r0
+  char v8; // r6
+  id v9; // r0
+  id v10; // r6
+  id v11; // r4
+  id v12; // r0
+  void *v13; // r4
+  _BOOL4 v14; // r2
+  id v15; // r6
+  NSDate *v16; // r0
+  NSDate *v17; // r8
+  id v18; // r6
+
+  v5 = objc_msgSend(a3, "absoluteString");
+  v6 = -[Facebook getOwnBaseUrl](self, "getOwnBaseUrl");
+  v7 = (unsigned __int8)objc_msgSend(v5, "hasPrefix:", v6);
+  v8 = 0;
+  if ( v7 )
+  {
+    v8 = 0;
+    if ( self->_waitingForSingleSignOn )
+    {
+      MEMORY[0x62134C](self->_singleSignOnWatchdogTimer, "invalidate");
+      MEMORY[0x621350](self->_singleSignOnWatchdogTimer, "release");
+      self->_singleSignOnWatchdogTimer = 0;
+      self->_waitingForSingleSignOn = 0;
+      v9 = objc_msgSend(a3, "fragment");
+      if ( !v9 )
+        v9 = objc_msgSend(a3, "query");
+      v10 = -[Facebook parseURLParams:](self, "parseURLParams:", v9);
+      v11 = objc_msgSend(v10, "valueForKey:", CFSTR("access_token"));
+      if ( v11 )
+      {
+        v15 = objc_msgSend(v10, "valueForKey:", CFSTR("expires_in"));
+        v16 = MEMORY[0x621608](&OBJC_CLASS___NSDate, "distantFuture");
+        if ( v15 )
+        {
+          v17 = v16;
+          v18 = objc_msgSend(v15, "intValue");
+          v16 = v17;
+          if ( v18 )
+            v16 = MEMORY[0x621320](&OBJC_CLASS___NSDate, "dateWithTimeIntervalSinceNow:", (double)(int)v18);
+        }
+        -[Facebook fbDialogLogin:expirationDate:](self, "fbDialogLogin:expirationDate:", v11, v16);
+      }
+      else
+      {
+        v12 = objc_msgSend(v10, "valueForKey:", CFSTR("error"));
+        v13 = v12;
+        if ( !v12 )
+          goto LABEL_24;
+        if ( (unsigned __int8)objc_msgSend(v12, "isEqualToString:", CFSTR("service_disabled_use_browser")) )
+        {
+          v8 = 1;
+          -[Facebook authorizeWithFBAppAuth:safariAuth:](self, "authorizeWithFBAppAuth:safariAuth:", 0, 1);
+          return v8;
+        }
+        if ( (unsigned __int8)objc_msgSend(v13, "isEqualToString:", CFSTR("service_disabled")) )
+        {
+          -[Facebook authorizeWithFBAppAuth:safariAuth:](self, "authorizeWithFBAppAuth:safariAuth:", 0, 0);
+        }
+        else
+        {
+LABEL_24:
+          if ( objc_msgSend(v10, "valueForKey:", CFSTR("error_code")) )
+          {
+            v14 = 0;
+          }
+          else
+          {
+            v14 = 1;
+            if ( v13 )
+              v14 = (unsigned __int8)objc_msgSend(v13, "isEqualToString:", CFSTR("access_denied")) != 0;
+          }
+          -[Facebook fbDialogNotLogin:](self, "fbDialogNotLogin:", v14);
+        }
+      }
+      return 1;
+    }
+  }
+  return v8;
+}
+
+------------------------------
+
+8309. -[Facebook authorize:localAppId:]  (Address: 0x33d4bc)
+伪c代码:
+void __cdecl -[Facebook authorize:localAppId:](Facebook *self, SEL a2, id a3, id a4)
+{
+  -[Facebook setLocalAppId:](self, "setLocalAppId:", a4);
+  -[Facebook setPermissions:](self, "setPermissions:", a3);
+  -[Facebook authorizeWithFBAppAuth:safariAuth:](self, "authorizeWithFBAppAuth:safariAuth:", 1, 1);
+}
+
+------------------------------
+
+8310. -[Facebook authorize:]  (Address: 0x33d518)
+伪c代码:
+void __cdecl -[Facebook authorize:](Facebook *self, SEL a2, id a3)
+{
+  -[Facebook authorize:localAppId:](self, "authorize:localAppId:", a3, 0);
+}
+
+------------------------------
+
+8311. -[Facebook parseURLParams:]  (Address: 0x33d538)
+伪c代码:
+id __cdecl -[Facebook parseURLParams:](Facebook *self, SEL a2, id a3)
+{
+  NSMutableDictionary *v3; // r0
+  NSMutableDictionary *v4; // r0
+  id v5; // r0
+  id v6; // r5
+  int v7; // r4
+  unsigned int v8; // r6
+  void *v9; // r0
+  id v10; // r8
+  id v11; // r0
+  id v12; // r10
+  id v13; // r0
+  NSMutableDictionary *v15; // [sp+8h] [bp-80h]
+  id obj; // [sp+Ch] [bp-7Ch]
+  int v17; // [sp+10h] [bp-78h] BYREF
+  int v18; // [sp+14h] [bp-74h]
+  int *v19; // [sp+18h] [bp-70h]
+  int v20; // [sp+1Ch] [bp-6Ch]
+  int v21; // [sp+20h] [bp-68h]
+  int v22; // [sp+24h] [bp-64h]
+  int v23; // [sp+28h] [bp-60h]
+  int v24; // [sp+2Ch] [bp-5Ch]
+  _BYTE v25[88]; // [sp+30h] [bp-58h] BYREF
+
+  obj = objc_msgSend(a3, "componentsSeparatedByString:", CFSTR("&"));
+  v3 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+  v4 = MEMORY[0x621848](v3, "init");
+  v15 = MEMORY[0x621874](v4, "autorelease");
+  v24 = 0;
+  v23 = 0;
+  v22 = 0;
+  v21 = 0;
+  v20 = 0;
+  v19 = 0;
+  v18 = 0;
+  v17 = 0;
+  v5 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v17, v25, 16);
+  if ( v5 )
+  {
+    v6 = v5;
+    v7 = *v19;
+    do
+    {
+      v8 = 0;
+      do
+      {
+        if ( *v19 != v7 )
+          objc_enumerationMutation(obj);
+        v9 = *(void **)(v18 + 4 * v8++);
+        v10 = objc_msgSend(v9, "componentsSeparatedByString:", CFSTR("="));
+        v11 = objc_msgSend(v10, "objectAtIndex:", 1);
+        v12 = objc_msgSend(v11, "stringByReplacingPercentEscapesUsingEncoding:", 4);
+        v13 = objc_msgSend(v10, "objectAtIndex:", 0);
+        MEMORY[0x6213CC](v15, "setObject:forKey:", v12, v13);
+      }
+      while ( v8 < (unsigned int)v6 );
+      v6 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v17, v25, 16);
+    }
+    while ( v6 );
+  }
+  return v15;
+}
+
+------------------------------
+
+8312. -[Facebook authorizeWithFBAppAuth:safariAuth:]  (Address: 0x33d710)
+伪c代码:
+void __cdecl -[Facebook authorizeWithFBAppAuth:safariAuth:](Facebook *self, SEL a2, char a3, char a4)
+{
+  NSMutableDictionary *v5; // r5
+  id v6; // r6
+  NSArray *permissions; // r0
+  NSString *v8; // r0
+  NSString *localAppId; // r2
+  UIDevice *v10; // r8
+  char v11; // r0
+  NSString *v12; // r0
+  id v13; // r0
+  id v14; // r8
+  UIApplication *v15; // r10
+  NSURL *v16; // r0
+  id v17; // r0
+  id v18; // r8
+  UIApplication *v19; // r10
+  NSURL *v20; // r0
+  FBLoginDialog *v21; // r0
+
+  v5 = MEMORY[0x6215E4](
+         &OBJC_CLASS___NSMutableDictionary,
+         "dictionaryWithObjectsAndKeys:",
+         self->_appId,
+         CFSTR("client_id"),
+         CFSTR("user_agent"),
+         CFSTR("type"),
+         CFSTR("fbconnect://success"),
+         CFSTR("redirect_uri"),
+         CFSTR("touch"),
+         CFSTR("display"),
+         CFSTR("2"),
+         CFSTR("sdk"),
+         0);
+  v6 = objc_msgSend(CFSTR("https://m.facebook.com/dialog/"), "stringByAppendingString:", CFSTR("oauth"));
+  permissions = self->_permissions;
+  if ( permissions )
+  {
+    v8 = MEMORY[0x622414](permissions, "componentsJoinedByString:", CFSTR(","));
+    MEMORY[0x621990](v5, "setValue:forKey:", v8, CFSTR("scope"));
+  }
+  localAppId = self->_localAppId;
+  if ( localAppId )
+    MEMORY[0x621990](v5, "setValue:forKey:", localAppId, CFSTR("local_client_id"));
+  v10 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  if ( !(unsigned __int8)MEMORY[0x621630](v10, "respondsToSelector:", "isMultitaskingSupported")
+    || !MEMORY[0x6217CC](v10, "isMultitaskingSupported") )
+  {
+    self->_waitingForSingleSignOn = 0;
+LABEL_16:
+    MEMORY[0x622400](self->_loginDialog, "release");
+    v21 = MEMORY[0x622404](&OBJC_CLASS___FBLoginDialog, "alloc");
+    self->_loginDialog = (FBDialog *)-[FBLoginDialog initWithURL:loginParams:delegate:](
+                                       v21,
+                                       "initWithURL:loginParams:delegate:",
+                                       v6,
+                                       v5,
+                                       self);
+    -[FBDialog show](self->_loginDialog, "show");
+    return;
+  }
+  v11 = 0;
+  if ( a3 )
+  {
+    if ( self->_localAppId )
+    {
+      v13 = objc_msgSend(CFSTR("fbauth"), "stringByAppendingString:", CFSTR("2"));
+      v12 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@://%@"), v13, CFSTR("authorize"));
+    }
+    else
+    {
+      v12 = MEMORY[0x621344](
+              &OBJC_CLASS___NSString,
+              "stringWithFormat:",
+              CFSTR("%@://%@"),
+              CFSTR("fbauth"),
+              CFSTR("authorize"));
+    }
+    v14 = +[FBRequest serializeURL:params:](&OBJC_CLASS___FBRequest, "serializeURL:params:", v12, v5);
+    v15 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    v16 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v14);
+    v11 = MEMORY[0x621570](v15, "openURL:", v16);
+  }
+  if ( a4 )
+  {
+    if ( !v11 )
+    {
+      v17 = -[Facebook getOwnBaseUrl](self, "getOwnBaseUrl");
+      MEMORY[0x621990](v5, "setValue:forKey:", v17, CFSTR("redirect_uri"));
+      v18 = +[FBRequest serializeURL:params:](&OBJC_CLASS___FBRequest, "serializeURL:params:", v6, v5);
+      v19 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+      v20 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v18);
+      v11 = MEMORY[0x621570](v19, "openURL:", v20);
+    }
+  }
+  self->_waitingForSingleSignOn = v11;
+  if ( !v11 )
+    goto LABEL_16;
+}
+
+------------------------------
+
+8313. -[Facebook getOwnBaseUrl]  (Address: 0x33dbc0)
+伪c代码:
+id __cdecl -[Facebook getOwnBaseUrl](Facebook *self, SEL a2)
+{
+  __CFString *localAppId; // lr
+
+  localAppId = (__CFString *)self->_localAppId;
+  if ( !localAppId )
+    localAppId = &stru_5483C0;
+  return MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("fb%@%@://authorize"),
+           self->_appId,
+           localAppId);
+}
+
+------------------------------
+
+8314. -[Facebook openUrl:params:httpMethod:delegate:]  (Address: 0x33dc38)
+伪c代码:
+id __cdecl -[Facebook openUrl:params:httpMethod:delegate:](Facebook *self, SEL a2, id a3, id a4, id a5, id a6)
+{
+  NSString *v9; // r0
+  id v10; // r0
+
+  objc_msgSend(a4, "setValue:forKey:", CFSTR("json"), CFSTR("format"));
+  objc_msgSend(a4, "setValue:forKey:", CFSTR("ios"), CFSTR("sdk"));
+  objc_msgSend(a4, "setValue:forKey:", CFSTR("2"), CFSTR("sdk_version"));
+  if ( -[Facebook isSessionValid](self, "isSessionValid") )
+  {
+    v9 = -[Facebook accessToken](self, "accessToken");
+    objc_msgSend(a4, "setValue:forKey:", v9, CFSTR("access_token"));
+  }
+  MEMORY[0x622418](self->_request, "release");
+  v10 = +[FBRequest getRequestWithParams:httpMethod:delegate:requestURL:](
+          &OBJC_CLASS___FBRequest,
+          "getRequestWithParams:httpMethod:delegate:requestURL:",
+          a4,
+          a5,
+          a6,
+          a3);
+  self->_request = (FBRequest *)objc_msgSend(v10, "retain");
+  -[FBRequest connect](self->_request, "connect");
+  return self->_request;
+}
+
+------------------------------
+
+8315. -[Facebook dealloc]  (Address: 0x33dde0)
+伪c代码:
+void __cdecl -[Facebook dealloc](Facebook *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621264](self->_accessToken, "release");
+  MEMORY[0x621654](self->_expirationDate, "release");
+  MEMORY[0x622418](self->_request, "release");
+  MEMORY[0x622400](self->_loginDialog, "release");
+  MEMORY[0x622400](self->_fbDialog, "release");
+  MEMORY[0x621264](self->_appId, "release");
+  MEMORY[0x6218A4](self->_permissions, "release");
+  MEMORY[0x621264](self->_localAppId, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___Facebook;
+  -[Facebook dealloc](&v3, "dealloc");
+}
+
+------------------------------
+

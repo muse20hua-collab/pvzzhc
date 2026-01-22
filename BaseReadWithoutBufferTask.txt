@@ -1,0 +1,90 @@
+
+7152. __ZN25BaseReadWithoutBufferTask23CanExecuteOffMainThreadEv  (Address: 0x2cf614)
+伪c代码:
+int __fastcall BaseReadWithoutBufferTask::CanExecuteOffMainThread(BaseReadWithoutBufferTask *this)
+{
+  return 1;
+}
+
+
+7153. __ZN25BaseReadWithoutBufferTask10CanExecuteEv  (Address: 0x2cf61c)
+伪c代码:
+bool __fastcall BaseReadWithoutBufferTask::CanExecute(BaseReadWithoutBufferTask *this)
+{
+  return (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 8) + 12))(*((_DWORD *)this + 8)) == 0;
+}
+
+
+7154. __ZN25BaseReadWithoutBufferTask7ExecuteEv  (Address: 0x2cf644)
+伪c代码:
+int __fastcall BaseReadWithoutBufferTask::Execute(BaseReadWithoutBufferTask *this)
+{
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 8) + 16))(*((_DWORD *)this + 8));
+  *((_DWORD *)this + 6) = 0;
+  (*(void (__fastcall **)(_DWORD, _DWORD, _DWORD))(**((_DWORD **)this + 10) + 40))(
+    *((_DWORD *)this + 10),
+    *((_DWORD *)this + 9),
+    *((_DWORD *)this + 7));
+  return 1;
+}
+
+
+7155. __ZN25BaseReadWithoutBufferTask6UpdateEv  (Address: 0x2cf688)
+伪c代码:
+int __fastcall BaseReadWithoutBufferTask::Update(int this)
+{
+  int v1; // r4
+
+  if ( !*(_DWORD *)(this + 24) )
+  {
+    v1 = this;
+    this = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(this + 40) + 44))(*(_DWORD *)(this + 40));
+    if ( this )
+    {
+      if ( this != 2 )
+        return this;
+      this = -1;
+    }
+    else
+    {
+      this = 1;
+    }
+    *(_DWORD *)(v1 + 24) = this;
+  }
+  return this;
+}
+
+
+7156. __ZN25BaseReadWithoutBufferTask6FinishEv  (Address: 0x2cf6d4)
+伪c代码:
+int __fastcall BaseReadWithoutBufferTask::Finish(BaseReadWithoutBufferTask *this)
+{
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 8) + 20))(*((_DWORD *)this + 8));
+  return 1;
+}
+
+
+7157. __ZN25BaseReadWithoutBufferTask15GetNumBytesReadEv  (Address: 0x2cf6f4)
+伪c代码:
+int __fastcall BaseReadWithoutBufferTask::GetNumBytesRead(BaseReadWithoutBufferTask *this)
+{
+  return *((_DWORD *)this + 7);
+}
+
+
+7167. __ZN25BaseReadWithoutBufferTaskD1Ev  (Address: 0x2cf7d0)
+伪c代码:
+void __fastcall BaseReadWithoutBufferTask::~BaseReadWithoutBufferTask(BaseReadWithoutBufferTask *this)
+{
+  *(_DWORD *)this = off_532C18;
+}
+
+
+7168. __ZN25BaseReadWithoutBufferTaskD0Ev  (Address: 0x2cf7e8)
+伪c代码:
+void __fastcall BaseReadWithoutBufferTask::~BaseReadWithoutBufferTask(BaseReadWithoutBufferTask *this)
+{
+  *(_DWORD *)this = off_532C18;
+  Sexy::SimpleMemPool::ReturnMemory((Sexy::SimpleMemPool *)&BaseReadWithoutBufferTask::msPool, (unsigned __int8 *)this);
+}
+

@@ -1,0 +1,391 @@
+5052. -[GADTimingManager userDefaultsKey]  (Address: 0x242854)
+伪c代码:
+id __cdecl -[GADTimingManager userDefaultsKey](GADTimingManager *self, SEL a2)
+{
+  NSString *v2; // r0
+
+  v2 = -[GADTimingManager identifier](self, "identifier");
+  return MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("google_timing_%@"), v2);
+}
+
+------------------------------
+
+5053. -[GADTimingManager loadPersistentTimings]  (Address: 0x242894)
+伪c代码:
+void __cdecl -[GADTimingManager loadPersistentTimings](GADTimingManager *self, SEL a2)
+{
+  NSUserDefaults *userDefaults; // r4
+  id v4; // r0
+  id v5; // r6
+  unsigned int i; // r11
+  int v7; // r5
+  id v8; // r0
+  id v9; // r4
+  GADTiming *v10; // r0
+  GADTiming *v11; // r10
+  int v12; // [sp+8h] [bp-A4h]
+  id v13; // [sp+28h] [bp-84h]
+  id obj; // [sp+30h] [bp-7Ch]
+  _BYTE v15[64]; // [sp+34h] [bp-78h] BYREF
+  __int64 v16; // [sp+74h] [bp-38h] BYREF
+  __int64 v17; // [sp+7Ch] [bp-30h]
+  __int64 v18; // [sp+84h] [bp-28h]
+  __int64 v19; // [sp+8Ch] [bp-20h]
+
+  userDefaults = self->userDefaults_;
+  v4 = -[GADTimingManager userDefaultsKey](self, "userDefaultsKey");
+  v13 = MEMORY[0x621290](userDefaults, "objectForKey:", v4);
+  v18 = 0;
+  v19 = 0;
+  v16 = 0;
+  v17 = 0;
+  obj = objc_msgSend(v13, "allKeys");
+  v5 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v16, v15, 16);
+  if ( v5 )
+  {
+    v12 = *(_DWORD *)v17;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v5; ++i )
+      {
+        if ( *(_DWORD *)v17 != v12 )
+          objc_enumerationMutation(obj);
+        v7 = *(_DWORD *)(HIDWORD(v16) + 4 * i);
+        v8 = +[GADStatistics sessionTimingNames](&OBJC_CLASS___GADStatistics, "sessionTimingNames");
+        if ( (unsigned __int8)objc_msgSend(v8, "containsObject:", v7) )
+        {
+          MEMORY[0x621804](self->timings_, "removeObjectForKey:", v7);
+        }
+        else
+        {
+          v9 = objc_msgSend(v13, "objectForKey:", v7);
+          v10 = MEMORY[0x621A8C](&OBJC_CLASS___GADTiming, "alloc");
+          v11 = -[GADTiming initWithDictionaryRepresentation:](v10, "initWithDictionaryRepresentation:", v9);
+          MEMORY[0x6213CC](self->timings_, "setObject:forKey:", v11, v7);
+          MEMORY[0x621A80](v11, "release");
+        }
+      }
+      v5 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v16, v15, 16);
+    }
+    while ( v5 );
+  }
+}
+
+------------------------------
+
+5054. -[GADTimingManager savePersistentTimings]  (Address: 0x242a4c)
+伪c代码:
+void __cdecl -[GADTimingManager savePersistentTimings](GADTimingManager *self, SEL a2)
+{
+  id v3; // r4
+  int v4; // r8
+  unsigned int i; // r10
+  int v6; // r5
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  NSUserDefaults *userDefaults; // r4
+  id v11; // r0
+  id v12; // [sp+14h] [bp-84h]
+  id obj; // [sp+1Ch] [bp-7Ch]
+  _BYTE v15[64]; // [sp+20h] [bp-78h] BYREF
+  __int64 v16; // [sp+60h] [bp-38h] BYREF
+  __int64 v17; // [sp+68h] [bp-30h]
+  __int64 v18; // [sp+70h] [bp-28h]
+  __int64 v19; // [sp+78h] [bp-20h]
+
+  v12 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  v18 = 0;
+  v19 = 0;
+  v16 = 0;
+  v17 = 0;
+  obj = MEMORY[0x62180C](self->timings_, "allKeys");
+  v3 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v16, v15, 16);
+  if ( v3 )
+  {
+    v4 = *(_DWORD *)v17;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v3; ++i )
+      {
+        if ( *(_DWORD *)v17 != v4 )
+          objc_enumerationMutation(obj);
+        v6 = *(_DWORD *)(HIDWORD(v16) + 4 * i);
+        v7 = +[GADStatistics sessionTimingNames](&OBJC_CLASS___GADStatistics, "sessionTimingNames");
+        if ( !(unsigned __int8)objc_msgSend(v7, "containsObject:", v6) )
+        {
+          v8 = MEMORY[0x621384](self->timings_, "objectForKey:", v6);
+          v9 = objc_msgSend(v8, "dictionaryRepresentation");
+          objc_msgSend(v12, "setObject:forKey:", v9, v6);
+        }
+      }
+      v3 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v16, v15, 16);
+    }
+    while ( v3 );
+  }
+  userDefaults = self->userDefaults_;
+  v11 = -[GADTimingManager userDefaultsKey](self, "userDefaultsKey");
+  MEMORY[0x621474](userDefaults, "setObject:forKey:", v12, v11);
+  MEMORY[0x6215E0](self->userDefaults_, "synchronize");
+}
+
+------------------------------
+
+5055. -[GADTimingManager timings]  (Address: 0x242be8)
+伪c代码:
+NSArray *__cdecl -[GADTimingManager timings](GADTimingManager *self, SEL a2)
+{
+  id v3; // r6
+  id v4; // r4
+  int v5; // r10
+  unsigned int i; // r11
+  int v7; // r2
+  id v8; // r0
+  NSArray *v11; // [sp+Ch] [bp-7Ch]
+  _BYTE v12[64]; // [sp+10h] [bp-78h] BYREF
+  __int64 v13; // [sp+50h] [bp-38h] BYREF
+  __int64 v14; // [sp+58h] [bp-30h]
+  __int64 v15; // [sp+60h] [bp-28h]
+  __int64 v16; // [sp+68h] [bp-20h]
+
+  v11 = (NSArray *)MEMORY[0x6213D0](&OBJC_CLASS___NSMutableArray, "array");
+  v15 = 0;
+  v16 = 0;
+  v13 = 0;
+  v14 = 0;
+  v3 = MEMORY[0x62180C](self->timings_, "allKeys");
+  v4 = objc_msgSend(v3, "countByEnumeratingWithState:objects:count:", &v13, v12, 16);
+  if ( v4 )
+  {
+    v5 = *(_DWORD *)v14;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v4; ++i )
+      {
+        if ( *(_DWORD *)v14 != v5 )
+          objc_enumerationMutation(v3);
+        v7 = *(_DWORD *)(HIDWORD(v13) + 4 * i);
+        v8 = MEMORY[0x621384](self->timings_, "objectForKey:", v7);
+        MEMORY[0x621A94](v11, "addObject:", v8);
+      }
+      v4 = objc_msgSend(v3, "countByEnumeratingWithState:objects:count:", &v13, v12, 16);
+    }
+    while ( v4 );
+  }
+  return v11;
+}
+
+------------------------------
+
+5056. -[GADTimingManager categories]  (Address: 0x242ce8)
+伪c代码:
+NSArray *__cdecl -[GADTimingManager categories](GADTimingManager *self, SEL a2)
+{
+  return (NSArray *)MEMORY[0x62180C](self->timings_, "allKeys");
+}
+
+------------------------------
+
+5057. -[GADTimingManager initWithIdentifier:]  (Address: 0x242d0c)
+伪c代码:
+GADTimingManager *__cdecl -[GADTimingManager initWithIdentifier:](GADTimingManager *self, SEL a2, id a3)
+{
+  GADTimingManager *v4; // r4
+  NSMutableDictionary *v5; // r0
+  NSUserDefaults *v6; // r0
+  NSNotificationCenter *v7; // r0
+  objc_super v9; // [sp+8h] [bp-14h] BYREF
+
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___GADTimingManager;
+  v4 = MEMORY[0x621A98](&v9, "init");
+  if ( v4 )
+  {
+    v4->identifier_ = (NSString *)objc_msgSend(a3, "copy");
+    v5 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v4->timings_ = MEMORY[0x621848](v5, "init");
+    v6 = MEMORY[0x621A9C](&OBJC_CLASS___NSUserDefaults, "alloc");
+    v4->userDefaults_ = MEMORY[0x621AA0](v6, "init");
+    -[GADTimingManager loadPersistentTimings](v4, "loadPersistentTimings");
+    v7 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+    -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+      v7,
+      "addObserver:selector:name:object:",
+      v4,
+      "savePersistentTimings",
+      UIApplicationWillTerminateNotification,
+      0);
+  }
+  return v4;
+}
+
+------------------------------
+
+5058. -[GADTimingManager dealloc]  (Address: 0x242e1c)
+伪c代码:
+void __cdecl -[GADTimingManager dealloc](GADTimingManager *self, SEL a2)
+{
+  NSNotificationCenter *v3; // r0
+  objc_super v4; // [sp+0h] [bp-10h] BYREF
+
+  v3 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  MEMORY[0x621AA8](v3, "removeObserver:", self);
+  -[GADTimingManager savePersistentTimings](self, "savePersistentTimings");
+  MEMORY[0x621AA4](self->userDefaults_, "release");
+  MEMORY[0x621358](self->timings_, "release");
+  v4.receiver = self;
+  v4.super_class = (Class)&OBJC_CLASS___GADTimingManager;
+  -[GADTimingManager dealloc](&v4, "dealloc");
+}
+
+------------------------------
+
+5059. -[GADTimingManager synchronize]  (Address: 0x242ec0)
+伪c代码:
+void __cdecl -[GADTimingManager synchronize](GADTimingManager *self, SEL a2)
+{
+  -[GADTimingManager savePersistentTimings](self, "savePersistentTimings");
+}
+
+------------------------------
+
+5060. -[GADTimingManager addTiming:]  (Address: 0x242ed8)
+伪c代码:
+void __cdecl -[GADTimingManager addTiming:](GADTimingManager *self, SEL a2, id a3)
+{
+  NSMutableDictionary *timings; // r5
+  id v5; // r0
+
+  if ( a3 )
+  {
+    timings = self->timings_;
+    v5 = objc_msgSend(a3, "category");
+    MEMORY[0x6213CC](timings, "setObject:forKey:", a3, v5);
+  }
+}
+
+------------------------------
+
+5061. -[GADTimingManager addTimingWithCategory:]  (Address: 0x242f1c)
+伪c代码:
+id __cdecl -[GADTimingManager addTimingWithCategory:](GADTimingManager *self, SEL a2, id a3)
+{
+  GADTiming *v5; // r0
+  GADTiming *v6; // r5
+
+  v5 = MEMORY[0x621A8C](&OBJC_CLASS___GADTiming, "alloc");
+  v6 = -[GADTiming initWithCategory:](v5, "initWithCategory:", a3);
+  -[GADTimingManager addTiming:](self, "addTiming:", v6);
+  MEMORY[0x621A80](v6, "release");
+  return v6;
+}
+
+------------------------------
+
+5062. -[GADTimingManager timingForCategory:]  (Address: 0x242f80)
+伪c代码:
+id __cdecl -[GADTimingManager timingForCategory:](GADTimingManager *self, SEL a2, id a3)
+{
+  return MEMORY[0x621384](self->timings_, "objectForKey:", a3);
+}
+
+------------------------------
+
+5063. -[GADTimingManager removeTiming:]  (Address: 0x242fa4)
+伪c代码:
+void __cdecl -[GADTimingManager removeTiming:](GADTimingManager *self, SEL a2, id a3)
+{
+  NSMutableDictionary *timings; // r4
+  id v4; // r0
+
+  timings = self->timings_;
+  v4 = objc_msgSend(a3, "category");
+  MEMORY[0x621804](timings, "removeObjectForKey:", v4);
+}
+
+------------------------------
+
+5064. -[GADTimingManager removeTimingForCategory:]  (Address: 0x242fe0)
+伪c代码:
+void __cdecl -[GADTimingManager removeTimingForCategory:](GADTimingManager *self, SEL a2, id a3)
+{
+  MEMORY[0x621804](self->timings_, "removeObjectForKey:", a3);
+}
+
+------------------------------
+
+5065. -[GADTimingManager removeTimingsForCategories:]  (Address: 0x243004)
+伪c代码:
+void __cdecl -[GADTimingManager removeTimingsForCategories:](GADTimingManager *self, SEL a2, id a3)
+{
+  id v5; // r5
+  int v6; // r10
+  unsigned int i; // r8
+  int v8; // r2
+  _BYTE v9[64]; // [sp+8h] [bp-78h] BYREF
+  __int64 v10; // [sp+48h] [bp-38h] BYREF
+  __int64 v11; // [sp+50h] [bp-30h]
+  __int64 v12; // [sp+58h] [bp-28h]
+  __int64 v13; // [sp+60h] [bp-20h]
+
+  v12 = 0;
+  v13 = 0;
+  v10 = 0;
+  v11 = 0;
+  v5 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v10, v9, 16);
+  if ( v5 )
+  {
+    v6 = *(_DWORD *)v11;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v5; ++i )
+      {
+        if ( *(_DWORD *)v11 != v6 )
+          objc_enumerationMutation(a3);
+        v8 = *(_DWORD *)(HIDWORD(v10) + 4 * i);
+        -[GADTimingManager removeTimingForCategory:](self, "removeTimingForCategory:", v8);
+      }
+      v5 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v10, v9, 16);
+    }
+    while ( v5 );
+  }
+}
+
+------------------------------
+
+5066. -[GADTimingManager removeAllTimings]  (Address: 0x24309c)
+伪c代码:
+void __cdecl -[GADTimingManager removeAllTimings](GADTimingManager *self, SEL a2)
+{
+  MEMORY[0x6219A4](self->timings_, "removeAllObjects");
+}
+
+------------------------------
+
+5067. -[GADTimingManager userDefaults]  (Address: 0x2430c0)
+伪c代码:
+NSUserDefaults *__cdecl -[GADTimingManager userDefaults](GADTimingManager *self, SEL a2)
+{
+  return self->userDefaults_;
+}
+
+------------------------------
+
+5068. -[GADTimingManager setUserDefaults:]  (Address: 0x2430d0)
+伪c代码:
+void __cdecl -[GADTimingManager setUserDefaults:](GADTimingManager *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 12, a3, 0, 0);
+}
+
+------------------------------
+
+5069. -[GADTimingManager identifier]  (Address: 0x2430f4)
+伪c代码:
+NSString *__cdecl -[GADTimingManager identifier](GADTimingManager *self, SEL a2)
+{
+  return self->identifier_;
+}
+
+------------------------------
+

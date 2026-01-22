@@ -1,0 +1,17 @@
+
+10023. __ZN4Sexy13RenderSurfaceD1Ev  (Address: 0x3f268c)
+伪c代码:
+void __fastcall Sexy::RenderSurface::~RenderSurface(Sexy::RenderSurface *this)
+{
+  *(_DWORD *)this = off_535B68;
+}
+
+
+10024. __ZN4Sexy13RenderSurfaceD0Ev  (Address: 0x3f26a4)
+伪c代码:
+void __fastcall Sexy::RenderSurface::~RenderSurface(Sexy::RenderSurface *this)
+{
+  *(_DWORD *)this = off_535B68;
+  operator delete(this);
+}
+

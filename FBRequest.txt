@@ -1,0 +1,732 @@
+8521. -[FBRequest loading]  (Address: 0x34f09c)
+伪c代码:
+char __cdecl -[FBRequest loading](FBRequest *self, SEL a2)
+{
+  return self->_connection != 0;
+}
+
+------------------------------
+
+8522. -[FBRequest connection:willCacheResponse:]  (Address: 0x34f0bc)
+伪c代码:
+id __cdecl -[FBRequest connection:willCacheResponse:](FBRequest *self, SEL a2, id a3, id a4)
+{
+  return 0;
+}
+
+------------------------------
+
+8523. -[FBRequest responseText]  (Address: 0x34f0c4)
+伪c代码:
+NSMutableData *__cdecl -[FBRequest responseText](FBRequest *self, SEL a2)
+{
+  return self->_responseText;
+}
+
+------------------------------
+
+8524. -[FBRequest setResponseText:]  (Address: 0x34f0d8)
+伪c代码:
+void __cdecl -[FBRequest setResponseText:](FBRequest *self, SEL a2, id a3)
+{
+  self->_responseText = (NSMutableData *)a3;
+}
+
+------------------------------
+
+8525. -[FBRequest connection]  (Address: 0x34f0ec)
+伪c代码:
+NSURLConnection *__cdecl -[FBRequest connection](FBRequest *self, SEL a2)
+{
+  return self->_connection;
+}
+
+------------------------------
+
+8526. -[FBRequest setConnection:]  (Address: 0x34f100)
+伪c代码:
+void __cdecl -[FBRequest setConnection:](FBRequest *self, SEL a2, id a3)
+{
+  self->_connection = (NSURLConnection *)a3;
+}
+
+------------------------------
+
+8527. -[FBRequest params]  (Address: 0x34f114)
+伪c代码:
+NSMutableDictionary *__cdecl -[FBRequest params](FBRequest *self, SEL a2)
+{
+  return self->_params;
+}
+
+------------------------------
+
+8528. -[FBRequest httpMethod]  (Address: 0x34f128)
+伪c代码:
+NSString *__cdecl -[FBRequest httpMethod](FBRequest *self, SEL a2)
+{
+  return self->_httpMethod;
+}
+
+------------------------------
+
+8529. -[FBRequest url]  (Address: 0x34f13c)
+伪c代码:
+NSString *__cdecl -[FBRequest url](FBRequest *self, SEL a2)
+{
+  return self->_url;
+}
+
+------------------------------
+
+8530. -[FBRequest delegate]  (Address: 0x34f150)
+伪c代码:
+FBRequestDelegate *__cdecl -[FBRequest delegate](FBRequest *self, SEL a2)
+{
+  return self->_delegate;
+}
+
+------------------------------
+
+8531. -[FBRequest setDelegate:]  (Address: 0x34f164)
+伪c代码:
+void __cdecl -[FBRequest setDelegate:](FBRequest *self, SEL a2, id a3)
+{
+  self->_delegate = (FBRequestDelegate *)a3;
+}
+
+------------------------------
+
+8532. -[FBRequest utfAppendBody:data:]  (Address: 0x34f178)
+伪c代码:
+void __cdecl -[FBRequest utfAppendBody:data:](FBRequest *self, SEL a2, id a3, id a4)
+{
+  id v5; // r0
+
+  v5 = objc_msgSend(a4, "dataUsingEncoding:", 4);
+  objc_msgSend(a3, "appendData:", v5);
+}
+
+------------------------------
+
+8533. -[FBRequest formError:userInfo:]  (Address: 0x34f1bc)
+伪c代码:
+id __cdecl -[FBRequest formError:userInfo:](FBRequest *self, SEL a2, int a3, id a4)
+{
+  return MEMORY[0x621600](&OBJC_CLASS___NSError, "errorWithDomain:code:userInfo:", CFSTR("facebookErrDomain"), a3, a4);
+}
+
+------------------------------
+
+8534. -[FBRequest parseJsonResponse:error:]  (Address: 0x34f204)
+伪c代码:
+id __cdecl -[FBRequest parseJsonResponse:error:](FBRequest *self, SEL a2, id a3, id *a4)
+{
+  NSString *v7; // r0
+  NSString *v8; // r0
+  NSString *v9; // r5
+  SBJSON *v10; // r0
+  SBJSON *v11; // r8
+  id result; // r0
+  NSDictionary *v13; // r0
+  id v14; // r0
+  id v15; // r5
+  id v16; // r0
+  id v17; // r0
+  id v18; // r2
+  id v19; // r0
+  bool v20; // zf
+  id v21; // r0
+  bool v22; // zf
+
+  v7 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v8 = MEMORY[0x621798](v7, "initWithData:encoding:", a3, 4);
+  v9 = MEMORY[0x621AFC](v8, "autorelease");
+  v10 = MEMORY[0x6224C8](&OBJC_CLASS___SBJSON, "new");
+  v11 = MEMORY[0x6224CC](v10, "autorelease");
+  if ( MEMORY[0x62175C](v9, "isEqualToString:", CFSTR("true")) )
+    return MEMORY[0x621ABC](&OBJC_CLASS___NSDictionary, "dictionaryWithObject:forKey:", CFSTR("true"), CFSTR("result"));
+  if ( MEMORY[0x62175C](v9, "isEqualToString:", CFSTR("false")) )
+  {
+    result = 0;
+    if ( !a4 )
+      return result;
+    v13 = MEMORY[0x621ABC](
+            &OBJC_CLASS___NSDictionary,
+            "dictionaryWithObject:forKey:",
+            CFSTR("This operation can not be completed"),
+            CFSTR("error_msg"));
+    v14 = -[FBRequest formError:userInfo:](self, "formError:userInfo:", 10000, v13);
+    goto LABEL_10;
+  }
+  v15 = -[SBJSON objectWithString:](v11, "objectWithString:", v9);
+  v16 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class");
+  if ( (unsigned __int8)objc_msgSend(v15, "isKindOfClass:", v16) )
+    return v15;
+  if ( objc_msgSend(v15, "objectForKey:", CFSTR("error")) )
+  {
+    result = 0;
+    if ( !a4 )
+      return result;
+    v14 = -[FBRequest formError:userInfo:](self, "formError:userInfo:", 10000, v15);
+    goto LABEL_10;
+  }
+  if ( !objc_msgSend(v15, "objectForKey:", CFSTR("error_code")) )
+  {
+    v19 = objc_msgSend(v15, "objectForKey:", CFSTR("error_msg"));
+    v20 = v19 == 0;
+    if ( v19 )
+      v20 = a4 == 0;
+    if ( !v20 )
+      *a4 = -[FBRequest formError:userInfo:](self, "formError:userInfo:", 10000, v15);
+    v21 = objc_msgSend(v15, "objectForKey:", CFSTR("error_reason"));
+    v22 = v21 == 0;
+    if ( v21 )
+      v22 = a4 == 0;
+    if ( !v22 )
+      *a4 = -[FBRequest formError:userInfo:](self, "formError:userInfo:", 10000, v15);
+    return v15;
+  }
+  result = 0;
+  if ( a4 )
+  {
+    v17 = objc_msgSend(v15, "objectForKey:", CFSTR("error_code"));
+    v18 = objc_msgSend(v17, "intValue");
+    v14 = -[FBRequest formError:userInfo:](self, "formError:userInfo:", v18, v15);
+LABEL_10:
+    *a4 = v14;
+    return 0;
+  }
+  return result;
+}
+
+------------------------------
+
+8535. -[FBRequest failWithError:]  (Address: 0x34f560)
+伪c代码:
+void __cdecl -[FBRequest failWithError:](FBRequest *self, SEL a2, id a3)
+{
+  if ( (unsigned __int8)MEMORY[0x6224D4](self->_delegate, "respondsToSelector:", "request:didFailWithError:") )
+    MEMORY[0x6224D0](self->_delegate, "request:didFailWithError:", self, a3);
+}
+
+------------------------------
+
+8536. -[FBRequest handleResponseData:]  (Address: 0x34f5d0)
+伪c代码:
+void __cdecl -[FBRequest handleResponseData:](FBRequest *self, SEL a2, id a3)
+{
+  id v5; // r6
+  id v6; // r3
+  _DWORD v7[4]; // [sp+0h] [bp-10h] BYREF
+
+  if ( (unsigned __int8)MEMORY[0x6224D4](self->_delegate, "respondsToSelector:", "request:didLoadRawResponse:") )
+    MEMORY[0x6224D8](self->_delegate, "request:didLoadRawResponse:", self, a3);
+  if ( (unsigned __int8)MEMORY[0x6224D4](self->_delegate, "respondsToSelector:", "request:didLoad:")
+    || (unsigned __int8)MEMORY[0x6224D4](self->_delegate, "respondsToSelector:", "request:didFailWithError:") )
+  {
+    v7[0] = 0;
+    v5 = -[FBRequest parseJsonResponse:error:](self, "parseJsonResponse:error:", a3, v7);
+    if ( v7[0] )
+    {
+      -[FBRequest failWithError:](self, "failWithError:");
+    }
+    else if ( (unsigned __int8)MEMORY[0x6224D4](self->_delegate, "respondsToSelector:", "request:didLoad:") )
+    {
+      v6 = v5;
+      if ( !v5 )
+        v6 = a3;
+      MEMORY[0x6224DC](self->_delegate, "request:didLoad:", self, v6);
+    }
+  }
+}
+
+------------------------------
+
+8537. -[FBRequest connect]  (Address: 0x34f764)
+伪c代码:
+void __cdecl -[FBRequest connect](FBRequest *self, SEL a2)
+{
+  id v3; // r0
+  id v4; // r0
+  NSURL *v5; // r0
+  NSMutableURLRequest *v6; // r5
+  NSString *v7; // r0
+  NSString *v8; // r0
+  NSString *v9; // r0
+  id v10; // r0
+  NSURLConnection *v11; // r0
+
+  if ( (unsigned __int8)MEMORY[0x6224D4](self->_delegate, "respondsToSelector:", "requestLoading:") )
+    MEMORY[0x6224E0](self->_delegate, "requestLoading:", self);
+  v3 = MEMORY[0x6224E4](self, "class");
+  v4 = objc_msgSend(v3, "serializeURL:params:httpMethod:", self->_url, self->_params, self->_httpMethod);
+  v5 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v4);
+  v6 = MEMORY[0x621748](
+         &OBJC_CLASS___NSMutableURLRequest,
+         "requestWithURL:cachePolicy:timeoutInterval:",
+         v5,
+         1,
+         0,
+         1080459264);
+  MEMORY[0x621758](v6, "setValue:forHTTPHeaderField:", CFSTR("FacebookConnect"), CFSTR("User-Agent"));
+  v7 = -[FBRequest httpMethod](self, "httpMethod");
+  MEMORY[0x621750](v6, "setHTTPMethod:", v7);
+  v8 = -[FBRequest httpMethod](self, "httpMethod");
+  if ( MEMORY[0x62175C](v8, "isEqualToString:", CFSTR("POST")) )
+  {
+    v9 = MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("multipart/form-data; boundary=%@"),
+           CFSTR("3i2ndDfv2rTHiSisAbouNdArYfORhtTPEefj3q2f"));
+    MEMORY[0x621758](v6, "setValue:forHTTPHeaderField:", v9, CFSTR("Content-Type"));
+    v10 = -[FBRequest generatePostBody](self, "generatePostBody");
+    MEMORY[0x621754](v6, "setHTTPBody:", v10);
+  }
+  v11 = MEMORY[0x62174C](&OBJC_CLASS___NSURLConnection, "alloc");
+  self->_connection = MEMORY[0x62228C](v11, "initWithRequest:delegate:", v6, self);
+}
+
+------------------------------
+
+8538. -[FBRequest connection:didReceiveResponse:]  (Address: 0x34f9f4)
+伪c代码:
+void __cdecl -[FBRequest connection:didReceiveResponse:](FBRequest *self, SEL a2, id a3, id a4)
+{
+  NSMutableData *v6; // r0
+
+  v6 = MEMORY[0x621788](&OBJC_CLASS___NSMutableData, "alloc", a3);
+  self->_responseText = MEMORY[0x621790](v6, "init");
+  if ( (unsigned __int8)MEMORY[0x6224D4](self->_delegate, "respondsToSelector:", "request:didReceiveResponse:") )
+    MEMORY[0x6224E8](self->_delegate, "request:didReceiveResponse:", self, a4);
+}
+
+------------------------------
+
+8539. -[FBRequest connection:didReceiveData:]  (Address: 0x34faa0)
+伪c代码:
+void __cdecl -[FBRequest connection:didReceiveData:](FBRequest *self, SEL a2, id a3, id a4)
+{
+  MEMORY[0x621784](self->_responseText, "appendData:", a4);
+}
+
+------------------------------
+
+8540. -[FBRequest connectionDidFinishLoading:]  (Address: 0x34fad0)
+伪c代码:
+void __cdecl -[FBRequest connectionDidFinishLoading:](FBRequest *self, SEL a2, id a3)
+{
+  -[FBRequest handleResponseData:](self, "handleResponseData:", self->_responseText);
+  MEMORY[0x621764](self->_responseText, "release");
+  self->_responseText = 0;
+  MEMORY[0x62159C](self->_connection, "release");
+  self->_connection = 0;
+}
+
+------------------------------
+
+8541. -[FBRequest connection:didFailWithError:]  (Address: 0x34fb64)
+伪c代码:
+void __cdecl -[FBRequest connection:didFailWithError:](FBRequest *self, SEL a2, id a3, id a4)
+{
+  -[FBRequest failWithError:](self, "failWithError:", a4);
+  MEMORY[0x621764](self->_responseText, "release");
+  self->_responseText = 0;
+  MEMORY[0x62159C](self->_connection, "release");
+  self->_connection = 0;
+}
+
+------------------------------
+
+8542. +[FBRequest getRequestWithParams:httpMethod:delegate:requestURL:]  (Address: 0x34fbec)
+伪c代码:
+id __cdecl +[FBRequest getRequestWithParams:httpMethod:delegate:requestURL:](id a1, SEL a2, id a3, id a4, id a5, id a6)
+{
+  FBRequest *v8; // r0
+  FBRequest *v9; // r0
+  FBRequest *v10; // r6
+
+  v8 = MEMORY[0x6224EC](&OBJC_CLASS___FBRequest, "alloc");
+  v9 = MEMORY[0x6224F0](v8, "init");
+  v10 = MEMORY[0x6224F4](v9, "autorelease");
+  -[FBRequest setDelegate:](v10, "setDelegate:", a5);
+  -[FBRequest setUrl:](v10, "setUrl:", a6);
+  -[FBRequest setHttpMethod:](v10, "setHttpMethod:", a4);
+  -[FBRequest setParams:](v10, "setParams:", a3);
+  -[FBRequest setConnection:](v10, "setConnection:", 0);
+  -[FBRequest setResponseText:](v10, "setResponseText:", 0);
+  return v10;
+}
+
+------------------------------
+
+8543. +[FBRequest serializeURL:params:httpMethod:]  (Address: 0x34fcd0)
+伪c代码:
+id __cdecl +[FBRequest serializeURL:params:httpMethod:](id a1, SEL a2, id a3, id a4, id a5)
+{
+  NSURL *v6; // r0
+  NSString *v7; // r5
+  id v8; // r0
+  __CFString *v9; // r3
+  id v10; // r0
+  id v11; // r5
+  unsigned int v12; // r6
+  id v13; // r0
+  int v14; // r8
+  id v15; // r10
+  id v16; // r0
+  id v17; // r10
+  id v18; // r0
+  const __CFString *v19; // r0
+  __CFString *v20; // r10
+  NSString *v21; // r0
+  id v22; // r0
+  __CFString *v24; // [sp+Ch] [bp-8Ch]
+  id v26; // [sp+14h] [bp-84h]
+  int v27; // [sp+18h] [bp-80h]
+  id v28; // [sp+1Ch] [bp-7Ch]
+  int v29; // [sp+20h] [bp-78h] BYREF
+  int v30; // [sp+24h] [bp-74h]
+  int *v31; // [sp+28h] [bp-70h]
+  int v32; // [sp+2Ch] [bp-6Ch]
+  int v33; // [sp+30h] [bp-68h]
+  int v34; // [sp+34h] [bp-64h]
+  int v35; // [sp+38h] [bp-60h]
+  int v36; // [sp+3Ch] [bp-5Ch]
+  _BYTE v37[88]; // [sp+40h] [bp-58h] BYREF
+
+  v6 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:");
+  v7 = MEMORY[0x62177C](v6, "query");
+  v28 = MEMORY[0x6213D0](&OBJC_CLASS___NSMutableArray, "array");
+  v36 = 0;
+  v35 = 0;
+  v34 = 0;
+  v33 = 0;
+  v32 = 0;
+  v31 = 0;
+  v30 = 0;
+  v29 = 0;
+  v8 = objc_msgSend(a4, "keyEnumerator");
+  v26 = v8;
+  v9 = CFSTR("&");
+  if ( !v7 )
+    v9 = CFSTR("?");
+  v24 = v9;
+  v10 = objc_msgSend(v8, "countByEnumeratingWithState:objects:count:", &v29, v37, 16);
+  if ( v10 )
+  {
+    v11 = v10;
+    v27 = *v31;
+    do
+    {
+      v12 = 0;
+      do
+      {
+        if ( *v31 != v27 )
+        {
+          v13 = objc_msgSend(a4, "keyEnumerator");
+          objc_enumerationMutation(v13);
+        }
+        v14 = *(_DWORD *)(v30 + 4 * v12++);
+        v15 = objc_msgSend(a4, "valueForKey:", v14);
+        v16 = MEMORY[0x621774](&OBJC_CLASS___UIImage, "class");
+        if ( (unsigned __int8)objc_msgSend(v15, "isKindOfClass:", v16)
+          || (v17 = objc_msgSend(a4, "valueForKey:", v14),
+              v18 = MEMORY[0x621778](&OBJC_CLASS___NSData, "class"),
+              (unsigned __int8)objc_msgSend(v17, "isKindOfClass:", v18)) )
+        {
+          if ( (unsigned __int8)objc_msgSend(a5, "isEqualToString:", CFSTR("GET")) )
+            NSLog(&cfstr_CanNotUseGetTo.isa);
+        }
+        else
+        {
+          v19 = (const __CFString *)objc_msgSend(a4, "objectForKey:", v14);
+          v20 = (__CFString *)CFURLCreateStringByAddingPercentEscapes(
+                                0,
+                                v19,
+                                0,
+                                CFSTR("!*'();:@&=+$,/?%#[]"),
+                                0x8000100u);
+          v21 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@=%@"), v14, v20);
+          objc_msgSend(v28, "addObject:", v21);
+          MEMORY[0x621780](v20, "release");
+        }
+      }
+      while ( v12 < (unsigned int)v11 );
+      v11 = objc_msgSend(v26, "countByEnumeratingWithState:objects:count:", &v29, v37, 16);
+    }
+    while ( v11 );
+  }
+  v22 = objc_msgSend(v28, "componentsJoinedByString:", CFSTR("&"));
+  return MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@%@%@"), a3, v24, v22);
+}
+
+------------------------------
+
+8544. +[FBRequest serializeURL:params:]  (Address: 0x350050)
+伪c代码:
+id __cdecl +[FBRequest serializeURL:params:](id a1, SEL a2, id a3, id a4)
+{
+  return objc_msgSend(a1, "serializeURL:params:httpMethod:", a3, a4, CFSTR("GET"));
+}
+
+------------------------------
+
+8545. -[FBRequest setUrl:]  (Address: 0x350084)
+伪c代码:
+void __cdecl -[FBRequest setUrl:](FBRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 1);
+}
+
+------------------------------
+
+8546. -[FBRequest setHttpMethod:]  (Address: 0x3500b8)
+伪c代码:
+void __cdecl -[FBRequest setHttpMethod:](FBRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 12, a3, 0, 1);
+}
+
+------------------------------
+
+8547. -[FBRequest setParams:]  (Address: 0x3500ec)
+伪c代码:
+void __cdecl -[FBRequest setParams:](FBRequest *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 16, a3, 0, 0);
+}
+
+------------------------------
+
+8548. -[FBRequest dealloc]  (Address: 0x350120)
+伪c代码:
+void __cdecl -[FBRequest dealloc](FBRequest *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x6215B0](self->_connection, "cancel");
+  MEMORY[0x62159C](self->_connection, "release");
+  MEMORY[0x621764](self->_responseText, "release");
+  MEMORY[0x621264](self->_url, "release");
+  MEMORY[0x621264](self->_httpMethod, "release");
+  MEMORY[0x621358](self->_params, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___FBRequest;
+  -[FBRequest dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+8549. -[FBRequest generatePostBody]  (Address: 0x350224)
+伪c代码:
+id __cdecl -[FBRequest generatePostBody](FBRequest *self, SEL a2)
+{
+  NSString *v3; // r0
+  id v4; // r0
+  unsigned int v5; // r5
+  id v6; // r0
+  int v7; // r6
+  id v8; // r8
+  id v9; // r0
+  id v10; // r8
+  id v11; // r0
+  id v12; // r0
+  NSString *v13; // r0
+  id v14; // r0
+  id v15; // r0
+  unsigned int v16; // r5
+  int v17; // r6
+  UIImage *v18; // r8
+  id v19; // r0
+  NSData *v20; // r8
+  NSString *v21; // r0
+  NSString *v22; // r0
+  id v23; // r0
+  NSAssertionHandler *v24; // r10
+  NSString *v25; // r0
+  NSString *v26; // r0
+  NSString *v27; // r0
+  id v29; // [sp+10h] [bp-F8h]
+  int v30; // [sp+14h] [bp-F4h]
+  NSMutableDictionary *params; // [sp+18h] [bp-F0h]
+  id v32; // [sp+18h] [bp-F0h]
+  id v34; // [sp+20h] [bp-E8h]
+  id v35; // [sp+20h] [bp-E8h]
+  NSString *v36; // [sp+24h] [bp-E4h]
+  id obj; // [sp+28h] [bp-E0h]
+  id v38; // [sp+2Ch] [bp-DCh]
+  int v39; // [sp+30h] [bp-D8h] BYREF
+  int v40; // [sp+34h] [bp-D4h]
+  int *v41; // [sp+38h] [bp-D0h]
+  int v42; // [sp+3Ch] [bp-CCh]
+  int v43; // [sp+40h] [bp-C8h]
+  int v44; // [sp+44h] [bp-C4h]
+  int v45; // [sp+48h] [bp-C0h]
+  int v46; // [sp+4Ch] [bp-BCh]
+  _BYTE v47[64]; // [sp+50h] [bp-B8h] BYREF
+  int v48; // [sp+90h] [bp-78h] BYREF
+  int v49; // [sp+94h] [bp-74h]
+  id *v50; // [sp+98h] [bp-70h]
+  int v51; // [sp+9Ch] [bp-6Ch]
+  int v52; // [sp+A0h] [bp-68h]
+  int v53; // [sp+A4h] [bp-64h]
+  int v54; // [sp+A8h] [bp-60h]
+  int v55; // [sp+ACh] [bp-5Ch]
+  _BYTE v56[88]; // [sp+B0h] [bp-58h] BYREF
+
+  v38 = MEMORY[0x6217A0](&OBJC_CLASS___NSMutableData, "data");
+  v36 = MEMORY[0x621344](
+          &OBJC_CLASS___NSString,
+          "stringWithFormat:",
+          CFSTR("\r\n--%@\r\n"),
+          CFSTR("3i2ndDfv2rTHiSisAbouNdArYfORhtTPEefj3q2f"));
+  obj = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  v3 = MEMORY[0x621344](
+         &OBJC_CLASS___NSString,
+         "stringWithFormat:",
+         CFSTR("--%@\r\n"),
+         CFSTR("3i2ndDfv2rTHiSisAbouNdArYfORhtTPEefj3q2f"));
+  -[FBRequest utfAppendBody:data:](self, "utfAppendBody:data:", v38, v3);
+  v46 = 0;
+  v45 = 0;
+  v44 = 0;
+  v43 = 0;
+  v42 = 0;
+  v41 = 0;
+  v40 = 0;
+  v39 = 0;
+  params = self->_params;
+  v29 = MEMORY[0x622384](params, "keyEnumerator");
+  v4 = objc_msgSend(v29, "countByEnumeratingWithState:objects:count:", &v39, v47, 16);
+  if ( v4 )
+  {
+    v34 = v4;
+    v30 = *v41;
+    do
+    {
+      v5 = 0;
+      do
+      {
+        if ( *v41 != v30 )
+        {
+          v6 = MEMORY[0x622384](params, "keyEnumerator");
+          objc_enumerationMutation(v6);
+        }
+        v7 = *(_DWORD *)(v40 + 4 * v5++);
+        v8 = MEMORY[0x621B40](self->_params, "valueForKey:", v7);
+        v9 = MEMORY[0x621774](&OBJC_CLASS___UIImage, "class");
+        if ( (unsigned __int8)objc_msgSend(v8, "isKindOfClass:", v9)
+          || (v10 = MEMORY[0x621B40](self->_params, "valueForKey:", v7),
+              v11 = MEMORY[0x621778](&OBJC_CLASS___NSData, "class"),
+              (unsigned __int8)objc_msgSend(v10, "isKindOfClass:", v11)) )
+        {
+          v12 = MEMORY[0x621B40](self->_params, "valueForKey:", v7);
+          objc_msgSend(obj, "setObject:forKey:", v12, v7);
+        }
+        else
+        {
+          v13 = MEMORY[0x621344](
+                  &OBJC_CLASS___NSString,
+                  "stringWithFormat:",
+                  CFSTR("Content-Disposition: form-data; name=\"%@\"\r\n\r\n"),
+                  v7);
+          -[FBRequest utfAppendBody:data:](self, "utfAppendBody:data:", v38, v13);
+          v14 = MEMORY[0x621B40](self->_params, "valueForKey:", v7);
+          -[FBRequest utfAppendBody:data:](self, "utfAppendBody:data:", v38, v14);
+          -[FBRequest utfAppendBody:data:](self, "utfAppendBody:data:", v38, v36);
+        }
+      }
+      while ( v5 < (unsigned int)v34 );
+      v34 = objc_msgSend(v29, "countByEnumeratingWithState:objects:count:", &v39, v47, 16);
+    }
+    while ( v34 );
+  }
+  if ( objc_msgSend(obj, "count") )
+  {
+    v55 = 0;
+    v54 = 0;
+    v53 = 0;
+    v52 = 0;
+    v51 = 0;
+    v50 = 0;
+    v49 = 0;
+    v48 = 0;
+    v15 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v48, v56, 16);
+    if ( v15 )
+    {
+      v35 = v15;
+      v32 = *v50;
+      do
+      {
+        v16 = 0;
+        do
+        {
+          if ( *v50 != v32 )
+            objc_enumerationMutation(obj);
+          v17 = *(_DWORD *)(v49 + 4 * v16++);
+          v18 = (UIImage *)objc_msgSend(obj, "valueForKey:", v17);
+          v19 = MEMORY[0x621774](&OBJC_CLASS___UIImage, "class");
+          if ( (unsigned __int8)MEMORY[0x6217AC](v18, "isKindOfClass:", v19) )
+          {
+            v20 = UIImagePNGRepresentation(v18);
+            v21 = MEMORY[0x621344](
+                    &OBJC_CLASS___NSString,
+                    "stringWithFormat:",
+                    CFSTR("Content-Disposition: form-data; filename=\"%@\"\r\n"),
+                    v17);
+            -[FBRequest utfAppendBody:data:](self, "utfAppendBody:data:", v38, v21);
+            v22 = MEMORY[0x6217A8](
+                    &OBJC_CLASS___NSString,
+                    "stringWithString:",
+                    CFSTR("Content-Type: image/png\r\n\r\n"));
+            -[FBRequest utfAppendBody:data:](self, "utfAppendBody:data:", v38, v22);
+            objc_msgSend(v38, "appendData:", v20);
+          }
+          else
+          {
+            v23 = MEMORY[0x621778](&OBJC_CLASS___NSData, "class");
+            if ( !(unsigned __int8)MEMORY[0x6217AC](v18, "isKindOfClass:", v23) )
+            {
+              v24 = MEMORY[0x6215C0](&OBJC_CLASS___NSAssertionHandler, "currentHandler");
+              v25 = MEMORY[0x6212C4](
+                      &OBJC_CLASS___NSString,
+                      "stringWithUTF8String:",
+                      "/Users/popcap/liusw_dev/games/IOSGames/PVZ_GreatWall/SexyAppFramework/projects/iphoneos/../../driv"
+                      "ers/facebook/ios/sdk/src/FBRequest.m");
+              MEMORY[0x6215D4](
+                v24,
+                "handleFailureInMethod:object:file:lineNumber:description:",
+                a2,
+                self,
+                v25,
+                151,
+                CFSTR("dataParam must be a UIImage or NSData"));
+            }
+            v26 = MEMORY[0x621344](
+                    &OBJC_CLASS___NSString,
+                    "stringWithFormat:",
+                    CFSTR("Content-Disposition: form-data; filename=\"%@\"\r\n"),
+                    v17);
+            -[FBRequest utfAppendBody:data:](self, "utfAppendBody:data:", v38, v26);
+            v27 = MEMORY[0x6217A8](
+                    &OBJC_CLASS___NSString,
+                    "stringWithString:",
+                    CFSTR("Content-Type: content/unknown\r\n\r\n"));
+            -[FBRequest utfAppendBody:data:](self, "utfAppendBody:data:", v38, v27);
+            objc_msgSend(v38, "appendData:", v18);
+          }
+          -[FBRequest utfAppendBody:data:](self, "utfAppendBody:data:", v38, v36);
+        }
+        while ( v16 < (unsigned int)v35 );
+        v35 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v48, v56, 16);
+      }
+      while ( v35 );
+    }
+  }
+  return v38;
+}
+
+------------------------------
+

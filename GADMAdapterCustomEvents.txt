@@ -1,0 +1,471 @@
+6100. -[GADMAdapterCustomEvents initWithGADMAdNetworkConnector:]  (Address: 0x2630bc)
+伪c代码:
+GADMAdapterCustomEvents *__cdecl -[GADMAdapterCustomEvents initWithGADMAdNetworkConnector:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3)
+{
+  GADMAdapterCustomEvents *result; // r0
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADMAdapterCustomEvents;
+  result = MEMORY[0x622210](&v5, "init");
+  if ( result )
+    result->connector_ = (GADMAdNetworkConnector *)a3;
+  return result;
+}
+
+------------------------------
+
+6101. +[GADMAdapterCustomEvents adapterVersion]  (Address: 0x2630fc)
+伪c代码:
+id __cdecl +[GADMAdapterCustomEvents adapterVersion](id a1, SEL a2)
+{
+  return +[GADRequest sdkVersion](&OBJC_CLASS___GADRequest, "sdkVersion");
+}
+
+------------------------------
+
+6102. -[GADMAdapterCustomEvents customEventWithCredentials:isInterstitial:]  (Address: 0x263120)
+伪c代码:
+id __cdecl -[GADMAdapterCustomEvents customEventWithCredentials:isInterstitial:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3,
+        char a4)
+{
+  int v5; // r8
+  id v6; // r0
+  NSString *v7; // r0
+  NSString *v8; // r4
+  Class v10; // r0
+  NSString *v11; // r4
+  NSString *v12; // r0
+  objc_class *v13; // r0
+  objc_class *v14; // r0
+
+  v5 = a4;
+  v6 = MEMORY[0x622044](self->connector_, "credentials", a3);
+  v7 = (NSString *)objc_msgSend(v6, "objectForKey:", CFSTR("class_name"));
+  v8 = v7;
+  if ( v7 )
+  {
+    v10 = NSClassFromString(v7);
+    if ( v10 )
+    {
+      v13 = -[GADMAdNetworkConnector userLatitude](v10, "alloc");
+      v14 = MEMORY[0x6221A4](v13, "init");
+      return MEMORY[0x622214](v14, "autorelease");
+    }
+    else
+    {
+      v11 = MEMORY[0x621344](
+              &OBJC_CLASS___NSString,
+              "stringWithFormat:",
+              CFSTR("Cannot find Custom Event class named %@."),
+              v8);
+      -[GADMAdapterCustomEvents callBackToConnectorWithError:isInterstitial:](
+        self,
+        "callBackToConnectorWithError:isInterstitial:",
+        v11,
+        v5);
+      v12 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@"), v11);
+      +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v12);
+      return 0;
+    }
+  }
+  else
+  {
+    -[GADMAdapterCustomEvents callBackToConnectorWithError:isInterstitial:](
+      self,
+      "callBackToConnectorWithError:isInterstitial:",
+      CFSTR("No class name for the Custom Event."),
+      v5);
+    return 0;
+  }
+}
+
+------------------------------
+
+6103. -[GADMAdapterCustomEvents getBannerWithSize:]  (Address: 0x263248)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[GADMAdapterCustomEvents getBannerWithSize:](GADMAdapterCustomEvents *self, SEL a2, GADAdSize a3)
+{
+  id v4; // r0
+  id v5; // r5
+  GADCustomEventRequest *v6; // r0
+  GADCustomEventRequest *v7; // r0
+  objc_class *v8; // r0
+  NSString *v9; // r4
+  NSString *v10; // r0
+  NSString *v11; // r6
+  NSString *v12; // r0
+  id v13; // r0
+  id v14; // r8
+  id v15; // r0
+  id v16; // r6
+  GADCustomEventRequest *v17; // [sp+10h] [bp-24h]
+  CGFloat width; // [sp+14h] [bp-20h]
+  CGFloat height; // [sp+18h] [bp-1Ch]
+
+  height = a3.size.height;
+  width = a3.size.width;
+  v4 = MEMORY[0x622044](self->connector_, "credentials");
+  v5 = -[GADMAdapterCustomEvents customEventWithCredentials:isInterstitial:](
+         self,
+         "customEventWithCredentials:isInterstitial:",
+         v4,
+         0);
+  if ( v5 )
+  {
+    v6 = MEMORY[0x622218](&OBJC_CLASS___GADCustomEventRequest, "alloc");
+    v7 = -[GADCustomEventRequest initWithConnector:](v6, "initWithConnector:", self->connector_);
+    v17 = MEMORY[0x62221C](v7, "autorelease");
+    if ( (unsigned __int8)objc_msgSend(v5, "conformsToProtocol:", &OBJC_PROTOCOL___GADCustomEventBanner) )
+    {
+      v13 = MEMORY[0x622044](self->connector_, "credentials");
+      v14 = objc_msgSend(v13, "objectForKey:", CFSTR("parameter"));
+      v15 = MEMORY[0x622044](self->connector_, "credentials");
+      v16 = objc_msgSend(v15, "objectForKey:", CFSTR("label"));
+      objc_msgSend(v5, "setDelegate:", self);
+      objc_msgSend(v5, "requestBannerAd:parameter:label:request:", width, height, a3.flags, v14, v16, v17);
+      self->customEventBanner_ = (GADCustomEventBanner *)objc_msgSend(v5, "retain");
+    }
+    else
+    {
+      v8 = (objc_class *)objc_msgSend(v5, "class");
+      v9 = NSStringFromClass(v8);
+      v10 = NSStringFromProtocol((Protocol *)&OBJC_PROTOCOL___GADCustomEventBanner);
+      v11 = MEMORY[0x621344](
+              &OBJC_CLASS___NSString,
+              "stringWithFormat:",
+              CFSTR("Custom Event class %@ does not conform to the %@ protocol."),
+              v9,
+              v10);
+      -[GADMAdapterCustomEvents callBackToConnectorWithError:isInterstitial:](
+        self,
+        "callBackToConnectorWithError:isInterstitial:",
+        v11,
+        0);
+      v12 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@"), v11);
+      +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v12);
+    }
+  }
+}
+
+------------------------------
+
+6104. -[GADMAdapterCustomEvents getInterstitial]  (Address: 0x26344c)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents getInterstitial](GADMAdapterCustomEvents *self, SEL a2)
+{
+  id v3; // r0
+  id v4; // r5
+  GADCustomEventRequest *v5; // r0
+  GADCustomEventRequest *v6; // r0
+  GADCustomEventRequest *v7; // r8
+  objc_class *v8; // r0
+  NSString *v9; // r4
+  NSString *v10; // r0
+  NSString *v11; // r6
+  NSString *v12; // r0
+  id v13; // r0
+  id v14; // r11
+  id v15; // r0
+  id v16; // r6
+
+  v3 = MEMORY[0x622044](self->connector_, "credentials");
+  v4 = -[GADMAdapterCustomEvents customEventWithCredentials:isInterstitial:](
+         self,
+         "customEventWithCredentials:isInterstitial:",
+         v3,
+         1);
+  if ( v4 )
+  {
+    v5 = MEMORY[0x622218](&OBJC_CLASS___GADCustomEventRequest, "alloc");
+    v6 = -[GADCustomEventRequest initWithConnector:](v5, "initWithConnector:", self->connector_);
+    v7 = MEMORY[0x62221C](v6, "autorelease");
+    if ( (unsigned __int8)objc_msgSend(v4, "conformsToProtocol:", &OBJC_PROTOCOL___GADCustomEventInterstitial) )
+    {
+      v13 = MEMORY[0x622044](self->connector_, "credentials");
+      v14 = objc_msgSend(v13, "objectForKey:", CFSTR("parameter"));
+      v15 = MEMORY[0x622044](self->connector_, "credentials");
+      v16 = objc_msgSend(v15, "objectForKey:", CFSTR("label"));
+      objc_msgSend(v4, "setDelegate:", self);
+      objc_msgSend(v4, "requestInterstitialAdWithParameter:label:request:", v14, v16, v7);
+      self->customEventInterstitial_ = (GADCustomEventInterstitial *)objc_msgSend(v4, "retain");
+    }
+    else
+    {
+      v8 = (objc_class *)objc_msgSend(v4, "class");
+      v9 = NSStringFromClass(v8);
+      v10 = NSStringFromProtocol((Protocol *)&OBJC_PROTOCOL___GADCustomEventInterstitial);
+      v11 = MEMORY[0x621344](
+              &OBJC_CLASS___NSString,
+              "stringWithFormat:",
+              CFSTR("Custom Event class %@ does not conform to the %@ protocol."),
+              v9,
+              v10);
+      -[GADMAdapterCustomEvents callBackToConnectorWithError:isInterstitial:](
+        self,
+        "callBackToConnectorWithError:isInterstitial:",
+        v11,
+        1);
+      v12 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@"), v11);
+      +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v12);
+    }
+  }
+}
+
+------------------------------
+
+6105. -[GADMAdapterCustomEvents stopBeingDelegate]  (Address: 0x263648)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents stopBeingDelegate](GADMAdapterCustomEvents *self, SEL a2)
+{
+  MEMORY[0x622220](self->customEventBanner_, "setDelegate:", 0);
+  MEMORY[0x622224](self->customEventInterstitial_, "setDelegate:", 0);
+}
+
+------------------------------
+
+6106. -[GADMAdapterCustomEvents isBannerAnimationOK:]  (Address: 0x263688)
+伪c代码:
+char __cdecl -[GADMAdapterCustomEvents isBannerAnimationOK:](GADMAdapterCustomEvents *self, SEL a2, int a3)
+{
+  return 1;
+}
+
+------------------------------
+
+6107. -[GADMAdapterCustomEvents presentInterstitialFromRootViewController:]  (Address: 0x26368c)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents presentInterstitialFromRootViewController:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3)
+{
+  MEMORY[0x622228](self->customEventInterstitial_, "presentFromRootViewController:", a3);
+}
+
+------------------------------
+
+6108. +[GADMAdapterCustomEvents networkExtrasClass]  (Address: 0x2636b0)
+伪c代码:
+Class __cdecl +[GADMAdapterCustomEvents networkExtrasClass](id a1, SEL a2)
+{
+  return (Class)MEMORY[0x62222C](&OBJC_CLASS___GADCustomEventExtras, "class");
+}
+
+------------------------------
+
+6109. -[GADMAdapterCustomEvents dealloc]  (Address: 0x2636d4)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents dealloc](GADMAdapterCustomEvents *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  -[GADMAdapterCustomEvents stopBeingDelegate](self, "stopBeingDelegate");
+  MEMORY[0x622230](self->customEventBanner_, "release");
+  MEMORY[0x622234](self->customEventInterstitial_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADMAdapterCustomEvents;
+  -[GADMAdapterCustomEvents dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+6110. -[GADMAdapterCustomEvents callBackToConnectorWithError:isInterstitial:]  (Address: 0x263748)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents callBackToConnectorWithError:isInterstitial:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3,
+        char a4)
+{
+  NSDictionary *v6; // r0
+  NSError *v7; // r3
+  char **v8; // r1
+
+  v6 = MEMORY[0x621390](&OBJC_CLASS___NSDictionary, "dictionaryWithObjectsAndKeys:", a3, NSLocalizedDescriptionKey, 0);
+  v7 = MEMORY[0x621600](&OBJC_CLASS___NSError, "errorWithDomain:code:userInfo:", CFSTR("ad_mediation"), 1, v6);
+  if ( a4 )
+    v8 = &selRef_adapter_didFailInterstitial_;
+  else
+    v8 = &selRef_adapter_didFailAd_;
+  objc_msgSend(self->connector_, *v8, self, v7);
+}
+
+------------------------------
+
+6111. -[GADMAdapterCustomEvents customEventBanner:didReceiveAd:]  (Address: 0x2637e4)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents customEventBanner:didReceiveAd:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  MEMORY[0x62205C](self->connector_, "adapter:didReceiveAdView:");
+}
+
+------------------------------
+
+6112. -[GADMAdapterCustomEvents customEventBanner:didFailAd:]  (Address: 0x26380c)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents customEventBanner:didFailAd:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  MEMORY[0x622060](self->connector_, "adapter:didFailAd:");
+}
+
+------------------------------
+
+6113. -[GADMAdapterCustomEvents customEventBanner:clickDidOccurInAd:]  (Address: 0x263834)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents customEventBanner:clickDidOccurInAd:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  MEMORY[0x622064](self->connector_, "adapter:clickDidOccurInBanner:");
+}
+
+------------------------------
+
+6114. -[GADMAdapterCustomEvents viewControllerForPresentingModalView]  (Address: 0x26385c)
+伪c代码:
+UIViewController *__cdecl -[GADMAdapterCustomEvents viewControllerForPresentingModalView](
+        GADMAdapterCustomEvents *self,
+        SEL a2)
+{
+  return (UIViewController *)MEMORY[0x622058](self->connector_, "viewControllerForPresentingModalView");
+}
+
+------------------------------
+
+6115. -[GADMAdapterCustomEvents customEventBannerWillPresentModal:]  (Address: 0x263880)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents customEventBannerWillPresentModal:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3)
+{
+  MEMORY[0x622068](self->connector_, "adapterWillPresentFullScreenModal:");
+}
+
+------------------------------
+
+6116. -[GADMAdapterCustomEvents customEventBannerWillDismissModal:]  (Address: 0x2638a8)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents customEventBannerWillDismissModal:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3)
+{
+  MEMORY[0x62206C](self->connector_, "adapterWillDismissFullScreenModal:");
+}
+
+------------------------------
+
+6117. -[GADMAdapterCustomEvents customEventBannerDidDismissModal:]  (Address: 0x2638d0)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents customEventBannerDidDismissModal:](GADMAdapterCustomEvents *self, SEL a2, id a3)
+{
+  MEMORY[0x622070](self->connector_, "adapterDidDismissFullScreenModal:");
+}
+
+------------------------------
+
+6118. -[GADMAdapterCustomEvents customEventBannerWillLeaveApplication:]  (Address: 0x2638f8)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents customEventBannerWillLeaveApplication:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3)
+{
+  MEMORY[0x622074](self->connector_, "adapterWillLeaveApplication:");
+}
+
+------------------------------
+
+6119. -[GADMAdapterCustomEvents customEventInterstitial:didReceiveAd:]  (Address: 0x263920)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents customEventInterstitial:didReceiveAd:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  MEMORY[0x622078](self->connector_, "adapter:didReceiveInterstitial:");
+}
+
+------------------------------
+
+6120. -[GADMAdapterCustomEvents customEventInterstitial:didFailAd:]  (Address: 0x263948)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents customEventInterstitial:didFailAd:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  MEMORY[0x62207C](self->connector_, "adapter:didFailInterstitial:");
+}
+
+------------------------------
+
+6121. -[GADMAdapterCustomEvents customEventInterstitialWillPresent:]  (Address: 0x263970)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents customEventInterstitialWillPresent:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3)
+{
+  MEMORY[0x622080](self->connector_, "adapterWillPresentInterstitial:");
+}
+
+------------------------------
+
+6122. -[GADMAdapterCustomEvents customEventInterstitialWillDismiss:]  (Address: 0x263998)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents customEventInterstitialWillDismiss:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3)
+{
+  MEMORY[0x622084](self->connector_, "adapterWillDismissInterstitial:");
+}
+
+------------------------------
+
+6123. -[GADMAdapterCustomEvents customEventInterstitialDidDismiss:]  (Address: 0x2639c0)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents customEventInterstitialDidDismiss:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3)
+{
+  MEMORY[0x622088](self->connector_, "adapterDidDismissInterstitial:");
+}
+
+------------------------------
+
+6124. -[GADMAdapterCustomEvents customEventInterstitialWillLeaveApplication:]  (Address: 0x2639e8)
+伪c代码:
+void __cdecl -[GADMAdapterCustomEvents customEventInterstitialWillLeaveApplication:](
+        GADMAdapterCustomEvents *self,
+        SEL a2,
+        id a3)
+{
+  MEMORY[0x622074](self->connector_, "adapterWillLeaveApplication:");
+}
+
+------------------------------
+

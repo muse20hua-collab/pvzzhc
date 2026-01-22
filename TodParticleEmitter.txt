@@ -1,0 +1,2037 @@
+
+457. __ZN18TodParticleEmitter14DeleteParticleEP11TodParticle  (Address: 0x2813c)
+伪c代码:
+int __fastcall TodParticleEmitter::DeleteParticle(_DWORD *a1, int a2)
+{
+  int v3; // r0
+  int v5; // r1
+  int v6; // r1
+  _DWORD *v7; // r1
+  _DWORD **i; // r2
+  _DWORD *v9; // r3
+  _DWORD *v10; // r2
+  __int64 v11; // r8
+  __int64 v12; // r0
+  _DWORD *v13; // r0
+  int v14; // r0
+  int v15; // r4
+  int v16; // r5
+  int v17; // r1
+  int result; // r0
+
+  v3 = *(_DWORD *)(a2 + 52);
+  if ( v3 )
+  {
+    v5 = *(_DWORD *)(a1[1] + 8);
+    if ( *(_DWORD *)(v5 + 64) > (unsigned int)(unsigned __int16)v3 )
+    {
+      v6 = *(_DWORD *)(v5 + 56);
+      if ( *(_DWORD *)(v6 + 8 * (unsigned __int16)v3 + 4) == v3 )
+      {
+        v7 = *(_DWORD **)(v6 + 8 * (unsigned __int16)v3);
+        if ( v7 )
+        {
+          TodParticleEmitter::DeleteParticle(*v7);
+          *(_DWORD *)(a2 + 52) = 0;
+        }
+      }
+    }
+  }
+  for ( i = (_DWORD **)(a1 + 2); ; i = (_DWORD **)(v10 + 1) )
+  {
+    v10 = *i;
+    v9 = 0;
+    if ( !v10 )
+      break;
+    if ( *v10 == *(_DWORD *)(*(_DWORD *)(a2 + 156) + 4) )
+    {
+      v9 = v10;
+      break;
+    }
+  }
+  v11 = *(_QWORD *)(v9 + 1);
+  if ( HIDWORD(v11) )
+    *(_DWORD *)(HIDWORD(v11) + 4) = v11;
+  else
+    a1[2] = v11;
+  v12 = *(_QWORD *)(v9 + 1);
+  if ( (_DWORD)v12 )
+    *(_DWORD *)(v12 + 8) = HIDWORD(v12);
+  else
+    a1[3] = HIDWORD(v12);
+  --a1[4];
+  v13 = (_DWORD *)a1[5];
+  --v13[3];
+  *v9 = *v13;
+  *v13 = v9;
+  v14 = a1[1];
+  v15 = *(_DWORD *)(a2 + 156);
+  v16 = *(_DWORD *)(v14 + 8);
+  free(*(void **)v15);
+  *(_DWORD *)v15 = 0;
+  v17 = *(_DWORD *)(v16 + 68);
+  *(_DWORD *)(v16 + 68) = (unsigned __int16)*(_DWORD *)(v15 + 4);
+  *(_DWORD *)(v15 + 4) = v17;
+  result = *(_DWORD *)(v16 + 72) - 1;
+  *(_DWORD *)(v16 + 72) = result;
+  return result;
+}
+
+
+463. __ZN18TodParticleEmitter15GetRenderParamsEP11TodParticleP20ParticleRenderParams  (Address: 0x289e4)
+伪c代码:
+int __fastcall TodParticleEmitter::GetRenderParams(int a1, int a2)
+{
+  int32x2_t v2; // d0
+  int32x2_t v3; // d1
+  float32x2_t v4; // d3
+  float32x2_t v5; // d8
+  float32x2_t v6; // d9
+  float32x2_t v7; // d10
+  float *v10; // r6
+  int *v11; // r8
+  _BOOL4 IsSet; // r11
+  bool v13; // r0
+  int32x2_t v14; // d0
+  _BOOL4 v15; // r11
+  bool v16; // r0
+  int32x2_t v17; // d0
+  _BOOL4 v18; // r11
+  bool v19; // r0
+  int32x2_t v20; // d0
+  _BOOL4 v21; // r11
+  bool v22; // r0
+  int32x2_t v23; // d0
+  bool v24; // r0
+  _BOOL4 v25; // r11
+  bool v26; // r0
+  char v27; // r0
+  float32x2_t v28; // d0
+  _BOOL4 v29; // r11
+  _BOOL4 v30; // r11
+  _BOOL4 v31; // r11
+  _BOOL4 v32; // r11
+  _BOOL4 v33; // r11
+  int v34; // r11
+  int v35; // r10
+  int v36; // r0
+  float32x2_t v37; // d2
+  float32x2_t v38; // d0
+  float32x2_t v39; // d1
+  float32x2_t v40; // d2
+  int32x2_t v41; // d1
+  float32x2_t v42; // d1
+  int32x2_t v43; // d1
+  float32x2_t v44; // d1
+  float32x2_t v45; // d2
+  int32x2_t v46; // d0
+  float32x2_t v47; // d0
+  float32x2_t v48; // d1
+  int32x2_t v49; // d0
+  int v50; // r0
+  int v51; // r1
+  int v52; // r1
+  int v53; // r6
+  char v54; // r0
+  float32x2_t v55; // d0
+  float32x2_t v56; // d1
+  unsigned __int8 v57; // r1
+  unsigned __int8 v58; // r2
+  unsigned __int8 v59; // r3
+  unsigned __int8 v60; // r12
+  unsigned __int8 v61; // lr
+  unsigned __int8 v62; // r5
+  unsigned __int8 v63; // r6
+  unsigned __int8 v64; // r8
+  int v66; // [sp+4h] [bp-8Ch]
+  int v67; // [sp+24h] [bp-6Ch]
+  int v68; // [sp+28h] [bp-68h]
+  int v69; // [sp+2Ch] [bp-64h]
+  char v70; // [sp+30h] [bp-60h] BYREF
+  unsigned __int8 v71; // [sp+31h] [bp-5Fh]
+  unsigned __int8 v72; // [sp+32h] [bp-5Eh]
+  unsigned __int8 v73; // [sp+33h] [bp-5Dh]
+  unsigned __int8 v74; // [sp+34h] [bp-5Ch]
+  unsigned __int8 v75; // [sp+35h] [bp-5Bh]
+  unsigned __int8 v76; // [sp+36h] [bp-5Ah]
+  unsigned __int8 v77; // [sp+37h] [bp-59h]
+  float32_t v78; // [sp+38h] [bp-58h]
+  float32_t v79; // [sp+3Ch] [bp-54h]
+  float32_t v80; // [sp+40h] [bp-50h]
+  float32_t v81; // [sp+44h] [bp-4Ch]
+  float32_t v82; // [sp+48h] [bp-48h]
+  float32_t v83; // [sp+4Ch] [bp-44h]
+  float32_t v84; // [sp+50h] [bp-40h]
+  float32_t v85; // [sp+54h] [bp-3Ch]
+  float32_t v86; // [sp+58h] [bp-38h]
+
+  v10 = *(float **)a1;
+  v11 = **(int ***)a1;
+  *(_BYTE *)a2 = 0;
+  IsSet = FloatTrackIsSet(v11 + 43);
+  *(_BYTE *)a2 = IsSet;
+  v13 = (IsSet | FloatTrackIsSet(v11 + 57)) != 0;
+  *(_BYTE *)a2 = v13;
+  v2.i32[0] = (__int32)v10[15];
+  v14 = (int32x2_t)vcvt_f32_s32(v2);
+  *(_BYTE *)a2 = v13 || *(float *)v14.i32 != 1.0;
+  *(_BYTE *)(a2 + 1) = 0;
+  v15 = FloatTrackIsSet(v11 + 45);
+  *(_BYTE *)(a2 + 1) = v15;
+  v16 = (v15 | FloatTrackIsSet(v11 + 59)) != 0;
+  *(_BYTE *)(a2 + 1) = v16;
+  v14.i32[0] = (__int32)v10[16];
+  v17 = (int32x2_t)vcvt_f32_s32(v14);
+  *(_BYTE *)(a2 + 1) = v16 || *(float *)v17.i32 != 1.0;
+  *(_BYTE *)(a2 + 2) = 0;
+  v18 = FloatTrackIsSet(v11 + 47);
+  *(_BYTE *)(a2 + 2) = v18;
+  v19 = (v18 | FloatTrackIsSet(v11 + 61)) != 0;
+  *(_BYTE *)(a2 + 2) = v19;
+  v17.i32[0] = (__int32)v10[17];
+  v20 = (int32x2_t)vcvt_f32_s32(v17);
+  *(_BYTE *)(a2 + 2) = v19 || *(float *)v20.i32 != 1.0;
+  *(_BYTE *)(a2 + 3) = 0;
+  v21 = FloatTrackIsSet(v11 + 49);
+  *(_BYTE *)(a2 + 3) = v21;
+  v22 = (v21 | FloatTrackIsSet(v11 + 63)) != 0;
+  *(_BYTE *)(a2 + 3) = v22;
+  v20.i32[0] = (__int32)v10[18];
+  v23 = (int32x2_t)vcvt_f32_s32(v20);
+  *(_BYTE *)(a2 + 3) = v22 || *(float *)v23.i32 != 1.0;
+  *(_BYTE *)(a2 + 4) = 0;
+  v24 = FloatTrackIsSet(v11 + 71);
+  *(_BYTE *)(a2 + 4) = v24;
+  *(_BYTE *)(a2 + 4) = v24 || v10[20] != 1.0;
+  *(_BYTE *)(a2 + 5) = FloatTrackIsSet(v11 + 73);
+  *(_BYTE *)(a2 + 6) = 0;
+  v25 = FloatTrackIsSet(v11 + 69);
+  *(_BYTE *)(a2 + 6) = v25;
+  v26 = (v25 | FloatTrackIsSet(v11 + 67)) != 0;
+  *(_BYTE *)(a2 + 6) = v26;
+  v27 = v26 | v11[5];
+  *(_BYTE *)(a2 + 6) = v27 & 1;
+  *(_BYTE *)(a2 + 6) = v27 & 1 | ((v11[5] & 2) != 0);
+  *(_BYTE *)(a2 + 7) = 0;
+  v23.i32[0] = v11[54];
+  v28 = vcvt_f32_s32(v23);
+  v29 = v28.f32[0] > 0.0;
+  *(_BYTE *)(a2 + 7) = v29;
+  v30 = (v29 | FloatTrackIsSet(v11 + 21)) != 0;
+  *(_BYTE *)(a2 + 7) = v30;
+  v31 = (v30 | FloatTrackIsSet(v11 + 23)) != 0;
+  *(_BYTE *)(a2 + 7) = v31;
+  v32 = (v31 | FloatTrackIsSet(v11 + 25)) != 0;
+  *(_BYTE *)(a2 + 7) = v32;
+  v33 = (v32 | FloatTrackIsSet(v11 + 27)) != 0;
+  *(_BYTE *)(a2 + 7) = v33;
+  *(_BYTE *)(a2 + 7) = (v33 | FloatTrackIsSet(v11 + 29)) != 0;
+  v5.i32[0] = FloatTrackEvaluate(v11 + 43, v10[12], v10[30]);
+  v66 = FloatTrackEvaluate(v11 + 45, v10[12], v10[31]);
+  v69 = FloatTrackEvaluate(v11 + 47, v10[12], v10[32]);
+  v67 = FloatTrackEvaluate(v11 + 49, v10[12], v10[33]);
+  v6.i32[0] = FloatTrackEvaluate(v11 + 51, v10[12], v10[34]);
+  v7.i32[0] = FloatTrackEvaluate(v11 + 57, *(float *)(a1 + 12), *(float *)(a1 + 60));
+  v34 = FloatTrackEvaluate(v11 + 59, *(float *)(a1 + 12), *(float *)(a1 + 64));
+  v35 = FloatTrackEvaluate(v11 + 61, *(float *)(a1 + 12), *(float *)(a1 + 68));
+  v68 = FloatTrackEvaluate(v11 + 63, *(float *)(a1 + 12), *(float *)(a1 + 72));
+  v36 = FloatTrackEvaluate(v11 + 65, *(float *)(a1 + 12), *(float *)(a1 + 76));
+  v3.i32[0] = (__int32)v10[15];
+  v37 = vmul_f32(v7, v5);
+  v28.i32[0] = v36;
+  v38 = vmul_f32(v28, v6);
+  v4.i32[0] = v34;
+  v39 = vmul_f32(v37, vcvt_f32_s32(v3));
+  v37.i32[0] = v66;
+  v40 = vmul_f32(v4, v37);
+  v41 = (int32x2_t)vmul_f32(v39, v38);
+  v4.i32[0] = v35;
+  *(_DWORD *)(a2 + 8) = v41.i32[0];
+  v41.i32[0] = (__int32)v10[16];
+  v42 = vmul_f32(v40, vcvt_f32_s32(v41));
+  v40.i32[0] = v69;
+  v45 = vmul_f32(v4, v40);
+  v43 = (int32x2_t)vmul_f32(v42, v38);
+  *(_DWORD *)(a2 + 12) = v43.i32[0];
+  v43.i32[0] = (__int32)v10[17];
+  v44 = vmul_f32(v45, vcvt_f32_s32(v43));
+  v45.i32[0] = v67;
+  v46 = (int32x2_t)vmul_f32(v44, v38);
+  v4.i32[0] = v68;
+  v48 = vmul_f32(v4, v45);
+  *(_DWORD *)(a2 + 16) = v46.i32[0];
+  v46.i32[0] = (__int32)v10[18];
+  v47 = vmul_f32(v48, vcvt_f32_s32(v46));
+  *(_DWORD *)(a2 + 20) = v47.i32[0];
+  *(_DWORD *)(a2 + 36) = *(_DWORD *)(a1 + 32);
+  *(_DWORD *)(a2 + 40) = *(_DWORD *)(a1 + 36);
+  *(_DWORD *)(a2 + 24) = FloatTrackEvaluate(v11 + 71, *(float *)(a1 + 12), *(float *)(a1 + 88));
+  *(_DWORD *)(a2 + 28) = FloatTrackEvaluate(v11 + 73, *(float *)(a1 + 12), *(float *)(a1 + 92));
+  v47.f32[0] = v10[20];
+  v48.i32[0] = *(_DWORD *)(a2 + 24);
+  v49 = (int32x2_t)vmul_f32(v48, v47);
+  *(_DWORD *)(a2 + 24) = v49.i32[0];
+  *(_DWORD *)(a2 + 32) = *(_DWORD *)(a1 + 44);
+  v50 = *(_DWORD *)(a1 + 52);
+  if ( v50 )
+  {
+    v51 = *(_DWORD *)(*((_DWORD *)v10 + 1) + 8);
+    if ( *(_DWORD *)(v51 + 64) > (unsigned int)(unsigned __int16)v50 )
+    {
+      v52 = *(_DWORD *)(v51 + 56);
+      if ( *(_DWORD *)(v52 + 8 * (unsigned __int16)v50 + 4) == v50 )
+      {
+        v53 = *(_DWORD *)(v52 + 8 * (unsigned __int16)v50);
+        if ( v53 )
+        {
+          TodParticleEmitter::GetRenderParams(v53, &v70);
+          v49.i32[0] = *(_DWORD *)(a1 + 8);
+          v55 = vcvt_f32_s32(v49);
+          v48.i32[0] = *(_DWORD *)(v53 + 56) - 1;
+          v54 = v70;
+          v56 = vcvt_f32_s32((int32x2_t)v48);
+          v55.f32[0] = v55.f32[0] / v56.f32[0];
+          v56.i32[0] = *(_DWORD *)(a2 + 8);
+          if ( v70 )
+          {
+            v45.f32[0] = v78;
+            if ( *(_BYTE *)a2 )
+              v56 = vadd_f32(vmul_f32(vsub_f32(v56, v45), v55), v45);
+            else
+              v56.f32[0] = v78;
+          }
+          *(_DWORD *)(a2 + 8) = v56.i32[0];
+          v57 = v71;
+          v56.i32[0] = *(_DWORD *)(a2 + 12);
+          if ( v71 )
+          {
+            v45.f32[0] = v79;
+            if ( *(_BYTE *)(a2 + 1) )
+              v56 = vadd_f32(vmul_f32(vsub_f32(v56, v45), v55), v45);
+            else
+              v56.f32[0] = v79;
+          }
+          *(_DWORD *)(a2 + 12) = v56.i32[0];
+          v58 = v72;
+          v56.i32[0] = *(_DWORD *)(a2 + 16);
+          if ( v72 )
+          {
+            v45.f32[0] = v80;
+            if ( *(_BYTE *)(a2 + 2) )
+              v56 = vadd_f32(vmul_f32(vsub_f32(v56, v45), v55), v45);
+            else
+              v56.f32[0] = v80;
+          }
+          *(_DWORD *)(a2 + 16) = v56.i32[0];
+          v59 = v73;
+          v56.i32[0] = *(_DWORD *)(a2 + 20);
+          if ( v73 )
+          {
+            v45.f32[0] = v81;
+            if ( *(_BYTE *)(a2 + 3) )
+              v56 = vadd_f32(vmul_f32(vsub_f32(v56, v45), v55), v45);
+            else
+              v56.f32[0] = v81;
+          }
+          *(_DWORD *)(a2 + 20) = v56.i32[0];
+          v60 = v74;
+          v56.i32[0] = *(_DWORD *)(a2 + 24);
+          if ( v74 )
+          {
+            v45.f32[0] = v82;
+            if ( *(_BYTE *)(a2 + 4) )
+              v56 = vadd_f32(vmul_f32(vsub_f32(v56, v45), v55), v45);
+            else
+              v56.f32[0] = v82;
+          }
+          *(_DWORD *)(a2 + 24) = v56.i32[0];
+          v61 = v75;
+          v56.i32[0] = *(_DWORD *)(a2 + 28);
+          if ( v75 )
+          {
+            v45.f32[0] = v83;
+            if ( *(_BYTE *)(a2 + 5) )
+              v56 = vadd_f32(vmul_f32(vsub_f32(v56, v45), v55), v45);
+            else
+              v56.f32[0] = v83;
+          }
+          *(_DWORD *)(a2 + 28) = v56.i32[0];
+          v62 = v76;
+          v56.i32[0] = *(_DWORD *)(a2 + 32);
+          if ( v76 )
+          {
+            v45.f32[0] = v84;
+            if ( *(_BYTE *)(a2 + 6) )
+              v56 = vadd_f32(vmul_f32(vsub_f32(v56, v45), v55), v45);
+            else
+              v56.f32[0] = v84;
+          }
+          *(_DWORD *)(a2 + 32) = v56.i32[0];
+          v63 = v77;
+          v56.i32[0] = *(_DWORD *)(a2 + 36);
+          if ( v77 )
+          {
+            v45.f32[0] = v85;
+            if ( *(_BYTE *)(a2 + 7) )
+            {
+              v56 = vmul_f32(vsub_f32(v56, v45), v55);
+              v45 = vadd_f32(v56, v45);
+            }
+            *(_DWORD *)(a2 + 36) = v45.i32[0];
+            v64 = 0;
+            v45.f32[0] = v86;
+            if ( *(_BYTE *)(a2 + 7) )
+            {
+              v56.i32[0] = *(_DWORD *)(a2 + 40);
+              v64 = *(_BYTE *)(a2 + 7);
+              v45.i32[0] = vadd_f32(vmul_f32(vsub_f32(v56, v45), v55), v45).u32[0];
+            }
+          }
+          else
+          {
+            *(_DWORD *)(a2 + 36) = v56.i32[0];
+            v64 = *(_BYTE *)(a2 + 7);
+            v45.i32[0] = *(_DWORD *)(a2 + 40);
+          }
+          *(_DWORD *)(a2 + 40) = v45.i32[0];
+          *(_BYTE *)a2 = (unsigned __int8)(v54 | *(_BYTE *)a2) != 0;
+          *(_BYTE *)(a2 + 1) = (v57 | *(_BYTE *)(a2 + 1)) != 0;
+          *(_BYTE *)(a2 + 2) = (v58 | *(_BYTE *)(a2 + 2)) != 0;
+          *(_BYTE *)(a2 + 3) = (v59 | *(_BYTE *)(a2 + 3)) != 0;
+          *(_BYTE *)(a2 + 4) = (v60 | *(_BYTE *)(a2 + 4)) != 0;
+          *(_BYTE *)(a2 + 5) = (v61 | *(_BYTE *)(a2 + 5)) != 0;
+          *(_BYTE *)(a2 + 6) = (v62 | *(_BYTE *)(a2 + 6)) != 0;
+          *(_BYTE *)(a2 + 7) = (v63 | v64) != 0;
+        }
+      }
+    }
+  }
+  return 1;
+}
+
+
+464. __ZN18TodParticleEmitter17UpdateSystemFieldEP13ParticleFieldfi  (Address: 0x291c8)
+伪c代码:
+int __fastcall TodParticleEmitter::UpdateSystemField(int a1, _DWORD *a2, float a3, int a4)
+{
+  float32x2_t v4; // d0
+  float32x2_t v5; // d1
+  float32x2_t v6; // d2
+  float32x2_t v7; // d8
+  float32x2_t v8; // d9
+  int v10; // r0
+  int *v12; // r10
+  float v14; // s16
+  float v15; // r8
+  int result; // r0
+  int v17; // r4
+  float v18; // s0
+  int v19; // r0
+  float32x2_t v20; // d0
+  float v21; // [sp+0h] [bp-30h]
+  int v22; // [sp+4h] [bp-2Ch]
+
+  v10 = a1 + 8 * a4;
+  v12 = a2 + 1;
+  v14 = *(float *)(v10 + 144);
+  v15 = *(float *)(v10 + 140);
+  v22 = FloatTrackEvaluate(a2 + 1, a3, v15);
+  v21 = v14;
+  result = FloatTrackEvaluate(a2 + 3, a3, v14);
+  v17 = result;
+  if ( *a2 == 7 )
+  {
+    v18 = *(float *)(a1 + 52);
+    v7.i32[0] = 0;
+    if ( v18 >= 0.0 )
+    {
+      v19 = FloatTrackEvaluate(v12, *(float *)(a1 + 52), v15);
+      v18 = *(float *)(a1 + 52);
+      v8.i32[0] = v19;
+    }
+    else
+    {
+      v8.i32[0] = 0;
+    }
+    if ( v18 >= 0.0 )
+      v7.i32[0] = FloatTrackEvaluate(a2 + 3, v18, v21);
+    result = v22;
+    v5.i32[0] = v17;
+    v6.i32[0] = *(_DWORD *)(a1 + 28);
+    v4.i32[0] = v22;
+    v20 = vadd_f32(v6, vsub_f32(v4, v8));
+    *(_DWORD *)(a1 + 28) = v20.i32[0];
+    v20.i32[0] = *(_DWORD *)(a1 + 32);
+    *(_DWORD *)(a1 + 32) = vadd_f32(v20, vsub_f32(v5, v7)).u32[0];
+  }
+  return result;
+}
+
+
+469. __ZN18TodParticleEmitter12DrawParticleEPN4Sexy8GraphicsEP11TodParticleb  (Address: 0x29524)
+伪c代码:
+int __fastcall TodParticleEmitter::DrawParticle(int result, Sexy::Graphics *a2, int a3, int a4)
+{
+  float32x2_t v4; // d0
+  float32x2_t v5; // d1
+  float32x2_t v6; // d2
+  float32x2_t v7; // d3
+  float32x2_t v8; // d4
+  float32x2_t v9; // d5
+  float32x2_t v10; // d10
+  float32x2_t v11; // d11
+  int v12; // r4
+  int v13; // r6
+  float v15; // r1
+  float v16; // r1
+  int v17; // r1
+  float32x2_t v18; // d0
+  int v19; // r0
+  int v20; // r1
+  float32x2_t v21; // d0
+  int v22; // r0
+  int v23; // r1
+  float32x2_t v24; // d0
+  int v25; // r0
+  float32x2_t v26; // d0
+  float32x2_t v27; // d0
+  float32x2_t v28; // d0
+  int v29; // r6
+  int *v30; // r4
+  __int32 CelWidth; // r8
+  __int32 CelHeight; // r5
+  int *v33; // r0
+  __int32 v34; // r1
+  char *v35; // r0
+  int v36; // r12
+  int v37; // r3
+  int v38; // r1
+  int v39; // r0
+  int v40; // r1
+  int v41; // r11
+  float32x2_t v42; // d8
+  float32x2_t v43; // d9
+  int v44; // r0
+  float32x2_t v45; // d12
+  float32x2_t v46; // d1
+  float32x2_t v47; // d0
+  float32x2_t v48; // d2
+  float32x2_t v49; // d5
+  __int32 v50; // r1
+  unsigned __int32 v51; // r1
+  float32x2_t v52; // d1
+  unsigned __int32 v53; // r1
+  float32x2_t v54; // d1
+  float32x2_t v55; // d1
+  int v56; // r0
+  float32x2_t v57; // d0
+  int v58; // r4
+  int *Color; // r0
+  int v60; // r1
+  int v61; // r2
+  int v62; // r3
+  int v63; // r6
+  int AdditiveImage; // r0
+  Image *v65; // r1
+  int v66; // r0
+  int (__fastcall *v67)(int, Image *, _DWORD, _DWORD, _BYTE *, _DWORD *); // r12
+  _DWORD *v68; // [sp+4h] [bp-ECh]
+  int **v69; // [sp+1Ch] [bp-D4h]
+  Image *v71; // [sp+24h] [bp-CCh]
+  _DWORD v72[3]; // [sp+28h] [bp-C8h] BYREF
+  int v73; // [sp+34h] [bp-BCh]
+  char v74[8]; // [sp+38h] [bp-B8h] BYREF
+  float32_t v75; // [sp+40h] [bp-B0h]
+  float32_t v76; // [sp+44h] [bp-ACh]
+  float32_t v77; // [sp+48h] [bp-A8h]
+  float32_t v78; // [sp+4Ch] [bp-A4h]
+  float32_t v79; // [sp+50h] [bp-A0h]
+  float32_t v80; // [sp+54h] [bp-9Ch]
+  float v81; // [sp+58h] [bp-98h]
+  Sexy *v82; // [sp+5Ch] [bp-94h]
+  Sexy *v83; // [sp+60h] [bp-90h]
+  _DWORD v84[4]; // [sp+68h] [bp-88h] BYREF
+  _BYTE v85[40]; // [sp+78h] [bp-78h] BYREF
+  int v86; // [sp+A0h] [bp-50h]
+  int v87; // [sp+A4h] [bp-4Ch]
+  __int32 v88; // [sp+A8h] [bp-48h]
+  __int32 v89; // [sp+ACh] [bp-44h]
+
+  v12 = result;
+  if ( *(int *)(a3 + 56) <= 0 )
+  {
+    v13 = a3;
+    TodParticleEmitter::GetRenderParams(a3, (int)v74);
+    if ( a4 )
+    {
+      v82 = (Sexy *)Sexy::Scale(v82, v15);
+      v83 = (Sexy *)Sexy::Scale(v83, v16);
+    }
+    Sexy::Color::Color((Sexy::Color *)v72);
+    v4.f32[0] = v75;
+    v17 = 0;
+    if ( v75 > 0.0 )
+      v5.i32[0] = 0.5;
+    else
+      v5.i32[0] = -0.5;
+    v18 = (float32x2_t)vcvt_s32_f32(vadd_f32(v4, v5));
+    v19 = v18.i32[0];
+    if ( v18.i32[0] >= 1 )
+    {
+      if ( v18.i32[0] >= 255 )
+        v19 = 255;
+      v17 = v19;
+    }
+    v18.f32[0] = v76;
+    v72[0] = v17;
+    v20 = 0;
+    if ( v76 > 0.0 )
+      v5.i32[0] = 0.5;
+    else
+      v5.i32[0] = -0.5;
+    v21 = (float32x2_t)vcvt_s32_f32(vadd_f32(v18, v5));
+    v22 = v21.i32[0];
+    if ( v21.i32[0] >= 1 )
+    {
+      if ( v21.i32[0] >= 255 )
+        v22 = 255;
+      v20 = v22;
+    }
+    v21.f32[0] = v77;
+    v72[1] = v20;
+    v23 = 0;
+    if ( v77 > 0.0 )
+      v5.i32[0] = 0.5;
+    else
+      v5.i32[0] = -0.5;
+    v24 = (float32x2_t)vcvt_s32_f32(vadd_f32(v21, v5));
+    v25 = v24.i32[0];
+    if ( v24.i32[0] >= 1 )
+    {
+      if ( v24.i32[0] >= 255 )
+        v25 = 255;
+      v23 = v25;
+    }
+    v24.f32[0] = v78;
+    v72[2] = v23;
+    if ( v78 > 0.0 )
+      v5.i32[0] = 0.5;
+    else
+      v5.i32[0] = -0.5;
+    v26 = (float32x2_t)vcvt_s32_f32(vadd_f32(v24, v5));
+    result = v26.i32[0];
+    if ( v26.i32[0] <= 0 )
+    {
+      result = 0;
+      v73 = 0;
+      return result;
+    }
+    if ( v26.i32[0] >= 255 )
+      result = 255;
+    v73 = result;
+    if ( result )
+    {
+      v26.i32[0] = (__int32)v82;
+      v5.i32[0] = *((_DWORD *)a2 + 2);
+      v27 = vadd_f32(v26, v5);
+      v82 = (Sexy *)v27.i32[0];
+      v27.i32[0] = *((_DWORD *)a2 + 3);
+      v5.i32[0] = (__int32)v83;
+      v28 = vadd_f32(v5, v27);
+      v83 = (Sexy *)v28.i32[0];
+      if ( *(_DWORD *)(v12 + 84)
+        || (result = **(_DWORD **)v12) != 0
+        || (v29 = *(_DWORD *)(v13 + 52)) != 0
+        && (result = *(_DWORD *)(*(_DWORD *)(v12 + 4) + 8),
+            *(_DWORD *)(result + 64) > (unsigned int)(unsigned __int16)v29)
+        && (result = *(_DWORD *)(result + 56), *(_DWORD *)(result + 8 * (unsigned __int16)v29 + 4) == v29)
+        && (v13 = *(_DWORD *)(result + 8 * (unsigned __int16)v29)) != 0 )
+      {
+        v69 = *(int ***)v13;
+        v30 = **(int ***)v13;
+        v71 = *(Image **)(*(_DWORD *)v13 + 84);
+        if ( v71 || (result = *v30, (v71 = (Image *)*v30) != 0) )
+        {
+          CelWidth = Sexy::Image::GetCelWidth((Sexy::Image *)v71);
+          CelHeight = Sexy::Image::GetCelHeight((Sexy::Image *)v71);
+          v33 = v69[24];
+          if ( v33 == (int *)-1 )
+          {
+            if ( FloatTrackIsSet(v30 + 87) )
+            {
+              v34 = v30[3];
+              v5.i32[0] = *(_DWORD *)(v13 + 20);
+LABEL_44:
+              v28.i32[0] = v34;
+              v33 = 0;
+              v28 = (float32x2_t)vcvt_s32_f32(vmul_f32(v5, vcvt_f32_s32((int32x2_t)v28)));
+              if ( v28.i32[0] >= 1 )
+              {
+                v33 = (int *)(v34 - 1);
+                if ( v28.i32[0] < v34 - 1 )
+                  v33 = (int *)v28.i32[0];
+              }
+              goto LABEL_51;
+            }
+            if ( v30[4] )
+            {
+              v34 = v30[3];
+              v5.i32[0] = *(_DWORD *)(v13 + 12);
+              goto LABEL_44;
+            }
+            v33 = *(int **)(v13 + 40);
+          }
+LABEL_51:
+          v35 = (char *)v33 + v30[1];
+          v36 = *((_DWORD *)v71 + 8);
+          v37 = *((_DWORD *)v71 + 7);
+          v38 = v36 - 1;
+          if ( v36 > (int)v35 )
+            v38 = (int)v35;
+          v39 = v37 - 1;
+          v40 = v38 * CelWidth;
+          if ( v37 > v30[2] )
+            v39 = v30[2];
+          v86 = v40;
+          v87 = v39 * CelHeight;
+          v88 = CelWidth;
+          v89 = CelHeight;
+          v11.i32[0] = FloatTrackEvaluate(v30 + 79, *(float *)(v13 + 12), *(float *)(v13 + 104));
+          v41 = FloatTrackEvaluate(v30 + 81, *(float *)(v13 + 12), *(float *)(v13 + 108));
+          v28.i32[0] = CelWidth;
+          v42 = vcvt_f32_s32((int32x2_t)v28);
+          v10.i32[0] = FloatTrackEvaluate(v30 + 83, *(float *)(v13 + 12), *(float *)(v13 + 112));
+          v5.i32[0] = CelHeight;
+          v43 = vcvt_f32_s32((int32x2_t)v5);
+          v44 = FloatTrackEvaluate(v30 + 85, *(float *)(v13 + 12), *(float *)(v13 + 116));
+          v45 = vmul_f32(v42, v10);
+          v28.i32[0] = (__int32)v82;
+          v8.i32[0] = v44;
+          v46 = vmul_f32(v43, v11);
+          v47 = vadd_f32(v28, v45);
+          v82 = (Sexy *)v47.i32[0];
+          v7.i32[0] = v41;
+          v6.i32[0] = (__int32)v83;
+          v48 = vadd_f32(v6, v46);
+          v83 = (Sexy *)v48.i32[0];
+          if ( v45.f32[0] > 0.0 )
+            v9.i32[0] = 0.5;
+          else
+            v9.i32[0] = -0.5;
+          v49 = (float32x2_t)vcvt_s32_f32(vadd_f32(v45, v9));
+          v50 = v49.i32[0];
+          if ( v46.f32[0] > 0.0 )
+            v49.i32[0] = 0.5;
+          else
+            v49.i32[0] = -0.5;
+          v86 += v50;
+          v51 = vcvt_s32_f32(vadd_f32(v46, v49)).u32[0];
+          v52 = vmul_f32(vadd_f32(v10, v8), v42);
+          v87 += v51;
+          if ( v52.f32[0] > 0.0 )
+            v8.i32[0] = 0.5;
+          else
+            v8.i32[0] = -0.5;
+          v53 = vcvt_s32_f32(vadd_f32(v52, v8)).u32[0];
+          v54 = vmul_f32(vadd_f32(v11, v7), v43);
+          v88 -= v53;
+          if ( v54.f32[0] > 0.0 )
+            v7.i32[0] = 0.5;
+          else
+            v7.i32[0] = -0.5;
+          v55 = (float32x2_t)vcvt_s32_f32(vadd_f32(v54, v7));
+          v89 -= v55.i32[0];
+          v56 = v30[5];
+          if ( (v56 & 4) != 0 )
+          {
+            if ( v47.f32[0] > 0.0 )
+              v55.i32[0] = 0.5;
+            else
+              v55.i32[0] = -0.5;
+            v57 = vcvt_f32_s32(vcvt_s32_f32(vadd_f32(v47, v55)));
+            v82 = (Sexy *)v57.i32[0];
+            if ( v48.f32[0] > 0.0 )
+              v57.i32[0] = 0.5;
+            else
+              v57.i32[0] = -0.5;
+            v47 = vcvt_f32_s32(vcvt_s32_f32(vadd_f32(v48, v57)));
+            v83 = (Sexy *)v47.i32[0];
+            v56 = v30[5];
+          }
+          v58 = *((_DWORD *)a2 + 24);
+          if ( (v56 & 0x100) != 0 )
+            v58 = 1;
+          if ( (v56 & 0x200) != 0 )
+          {
+            Color = (int *)Sexy::Graphics::GetColor(a2);
+            v60 = *Color;
+            v61 = Color[1];
+            v62 = Color[2];
+            v84[3] = Color[3];
+            v84[0] = v60;
+            v84[1] = v61;
+            v84[2] = v62;
+            v63 = *((_DWORD *)a2 + 24);
+            Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v72);
+            *((_DWORD *)a2 + 24) = v58;
+            v47.i32[0] = *((_DWORD *)a2 + 2);
+            v55.i32[0] = *((_DWORD *)a2 + 3);
+            Sexy::Graphics::FillRect(
+              a2,
+              vcvt_s32_f32(vneg_f32(v47)).i32[0],
+              vcvt_s32_f32(vneg_f32(v55)).i32[0],
+              *(_DWORD *)(Sexy::gSexyAppBase + 108),
+              *(_DWORD *)(Sexy::gSexyAppBase + 112));
+            result = Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v84);
+            *((_DWORD *)a2 + 24) = v63;
+          }
+          else
+          {
+            Sexy::SexyMatrix3::SexyMatrix3((Sexy::SexyMatrix3 *)v85);
+            v55.f32[0] = v80;
+            v47.f32[0] = v79;
+            TodScaleRotateTransformMatrix((int)v85, (int)v82, (int)v83, v81, v79, vmul_f32(v47, v55).f32[0]);
+            if ( *((_BYTE *)v69 + 76) && (AdditiveImage = GetAdditiveImage(v71)) != 0 )
+            {
+              v65 = (Image *)AdditiveImage;
+              v66 = *((_DWORD *)a2 + 27);
+              v67 = *(int (__fastcall **)(int, Image *, _DWORD, _DWORD, _BYTE *, _DWORD *))(*(_DWORD *)v66 + 68);
+              v68 = (_DWORD *)((char *)a2 + 32);
+            }
+            else
+            {
+              v66 = *((_DWORD *)a2 + 27);
+              v67 = *(int (__fastcall **)(int, Image *, _DWORD, _DWORD, _BYTE *, _DWORD *))(*(_DWORD *)v66 + 68);
+              v68 = (_DWORD *)((char *)a2 + 32);
+              v65 = v71;
+            }
+            return v67(v66, v65, 0, 0, v85, v68);
+          }
+        }
+      }
+    }
+  }
+  return result;
+}
+
+
+471. __ZN18TodParticleEmitter19UpdateParticleFieldEP11TodParticleP13ParticleFieldfi  (Address: 0x29bc8)
+伪c代码:
+float __fastcall TodParticleEmitter::UpdateParticleField(_DWORD *a1, int a2, _DWORD *a3, float a4, int a5)
+{
+  float32x2_t v5; // d0
+  float32x2_t v6; // d1
+  float32x2_t v7; // d2
+  float32x2_t v8; // d3
+  float32x2_t v9; // d4
+  float32x2_t v10; // d8
+  float32x2_t v11; // d9
+  float32x2_t v12; // d10
+  float32x2_t v13; // d11
+  float32x2_t v14; // d12
+  float32x2_t v15; // d13
+  float32x2_t v16; // d14
+  int *v20; // r11
+  int v22; // r0
+  float v23; // s16
+  float v24; // r10
+  float result; // r0
+  float32x2_t v26; // d9
+  float32x2_t v27; // d8
+  float32x2_t v28; // d8
+  float32x2_t v29; // d1
+  float32x2_t v30; // d8
+  float v31; // s2
+  float v32; // s0
+  float v33; // s16
+  float v34; // s0
+  float32x2_t v35; // d9
+  float32x2_t v36; // d8
+  float v37; // s0
+  float32x2_t v38; // d8
+  float v39; // r10
+  float32x2_t v40; // d8
+  float v41; // s0
+  int v42; // r0
+  int v43; // r8
+  float32x2_t v44; // d0
+  int32x2_t v45; // d0
+  float32x2_t v46; // d0
+  int32x2_t v47; // d0
+  float32x2_t v48; // d0
+  float32x2_t v49; // d0
+  float32x2_t v50; // d0
+  float32x2_t v51; // d0
+  float32x2_t v52; // d1
+  float32x2_t v53; // d4
+  float32x2_t v54; // d1
+  float32x2_t v55; // d5
+  float32x2_t v56; // d4
+  float32x2_t v57; // d8
+  float32x2_t v58; // d0
+  float32x2_t v59; // d1
+  float32x2_t v60; // d5
+  float32x2_t v61; // d4
+  float32x2_t v62; // d4
+  float v63; // [sp+0h] [bp-5Ch]
+  int *v64; // [sp+4h] [bp-58h]
+  float v65; // [sp+8h] [bp-54h]
+
+  v20 = a3 + 1;
+  v22 = a2 + 8 * a5;
+  v23 = *(float *)(v22 + 128);
+  v24 = *(float *)(v22 + 124);
+  v63 = COERCE_FLOAT(FloatTrackEvaluate(a3 + 1, a4, v24));
+  v64 = a3 + 3;
+  v65 = v23;
+  result = COERCE_FLOAT(FloatTrackEvaluate(a3 + 3, a4, v23));
+  v11.f32[0] = result;
+  v10.f32[0] = v63;
+  switch ( *a3 )
+  {
+    case 1:
+      v5.i32[0] = 1.0;
+      v6.i32[0] = *(_DWORD *)(a2 + 24);
+      v28 = vmul_f32(v6, vsub_f32(v5, v10));
+      *(_DWORD *)(a2 + 24) = v28.i32[0];
+      v28.i32[0] = *(_DWORD *)(a2 + 28);
+      *(_DWORD *)(a2 + 28) = vmul_f32(v28, vsub_f32(v5, v11)).u32[0];
+      return result;
+    case 2:
+      v5.i32[0] = 1008981770;
+      v6.i32[0] = *(_DWORD *)(a2 + 24);
+      v26 = vmul_f32(v11, v5);
+      v27 = vadd_f32(v6, vmul_f32(v10, v5));
+      goto LABEL_3;
+    case 3:
+      v6.i32[0] = *(_DWORD *)(a2 + 32);
+      v8.i32[0] = a1[7];
+      v29 = vsub_f32(v6, v8);
+      v7.i32[0] = *(_DWORD *)(a2 + 36);
+      v9.i32[0] = a1[8];
+      v5.i32[0] = *(_DWORD *)(a2 + 24);
+      v30 = vsub_f32(v10, v29);
+      v29.i32[0] = 1008981770;
+      v26 = vmul_f32(vsub_f32(v11, vsub_f32(v7, v9)), v29);
+      v27 = vadd_f32(v5, vmul_f32(v30, v29));
+LABEL_3:
+      *(_DWORD *)(a2 + 24) = v27.i32[0];
+      v27.i32[0] = *(_DWORD *)(a2 + 28);
+      *(_DWORD *)(a2 + 28) = vadd_f32(v27, v26).u32[0];
+      return result;
+    case 4:
+      v31 = *(float *)(a2 + 24);
+      v32 = vneg_f32(v10).f32[0];
+      if ( v31 > v32 )
+      {
+        if ( v31 < v63 )
+          v10.i32[0] = *(_DWORD *)(a2 + 24);
+        v32 = v10.f32[0];
+      }
+      *(float *)(a2 + 24) = v32;
+      v33 = vneg_f32(v11).f32[0];
+      v34 = *(float *)(a2 + 28);
+      if ( v34 > v33 )
+      {
+        if ( v34 < result )
+          v11.i32[0] = *(_DWORD *)(a2 + 28);
+        v33 = v11.f32[0];
+      }
+      *(float *)(a2 + 28) = v33;
+      return result;
+    case 5:
+      v5.i32[0] = 1008981770;
+      v6.i32[0] = *(_DWORD *)(a2 + 32);
+      v35 = vmul_f32(v11, v5);
+      v36 = vadd_f32(v6, vmul_f32(v10, v5));
+      goto LABEL_22;
+    case 6:
+      v37 = *(float *)(a2 + 16);
+      v12.i32[0] = 0;
+      if ( v37 >= 0.0 )
+      {
+        result = COERCE_FLOAT(FloatTrackEvaluate(v20, *(float *)(a2 + 16), v24));
+        v37 = *(float *)(a2 + 16);
+        v13.f32[0] = result;
+      }
+      else
+      {
+        v13.i32[0] = 0;
+      }
+      if ( v37 >= 0.0 )
+      {
+        result = COERCE_FLOAT(FloatTrackEvaluate(v64, v37, v65));
+        v12.f32[0] = result;
+      }
+      v5.i32[0] = *(_DWORD *)(a2 + 32);
+      v35 = vsub_f32(v11, v12);
+      v36 = vadd_f32(v5, vsub_f32(v10, v13));
+LABEL_22:
+      *(_DWORD *)(a2 + 32) = v36.i32[0];
+      v36.i32[0] = *(_DWORD *)(a2 + 36);
+      goto LABEL_23;
+    case 8:
+      v10.i32[0] = a1[8];
+      v38 = vadd_f32(v10, v11);
+      if ( *(float *)(a2 + 36) > v38.f32[0] )
+      {
+        *(_DWORD *)(a2 + 36) = v38.i32[0];
+        v39 = COERCE_FLOAT(FloatTrackEvaluate((int *)(*a1 + 300), a4, *(float *)(a2 + 96)));
+        result = COERCE_FLOAT(FloatTrackEvaluate((int *)(*a1 + 308), a4, *(float *)(a2 + 100)));
+        v11.f32[0] = v39;
+        v38.f32[0] = result / 1000.0;
+        v5.i32[0] = *(_DWORD *)(a2 + 28);
+        v40 = vmul_f32(v5, v38);
+        *(_DWORD *)(a2 + 48) = v40.i32[0];
+        v40.i32[0] = *(_DWORD *)(a2 + 24);
+        *(_DWORD *)(a2 + 24) = vmul_f32(v40, v11).u32[0];
+        *(float *)(a2 + 28) = -(float)(v5.f32[0] * v39);
+      }
+      return result;
+    case 9:
+      v41 = *(float *)(a2 + 16);
+      v12.i32[0] = 0;
+      if ( v41 >= 0.0 )
+      {
+        v42 = FloatTrackEvaluate(v20, *(float *)(a2 + 16), v24);
+        v41 = *(float *)(a2 + 16);
+        v13.i32[0] = v42;
+      }
+      else
+      {
+        v13.i32[0] = 0;
+      }
+      if ( v41 >= 0.0 )
+        v12.i32[0] = FloatTrackEvaluate(v64, v41, v65);
+      v43 = *(_DWORD *)(a2 + 8);
+      v16.i32[0] = -1.0;
+      v15.i32[0] = 0;
+      if ( !v43 )
+        v43 = *(_DWORD *)(a2 + 4);
+      srand((v43 - 1) * a2);
+      v14.i32[0] = *(_DWORD *)(a2 + 32);
+      v5.i32[0] = rand();
+      v44 = vmul_f32(vcvt_f32_s32((int32x2_t)v5), v15);
+      v45 = (int32x2_t)vsub_f32(v14, vmul_f32(vadd_f32(vadd_f32(v44, v44), v16), v13));
+      *(_DWORD *)(a2 + 32) = v45.i32[0];
+      v13.i32[0] = *(_DWORD *)(a2 + 36);
+      v45.i32[0] = rand();
+      v46 = vmul_f32(vcvt_f32_s32(v45), v15);
+      v47 = (int32x2_t)vsub_f32(v13, vmul_f32(vadd_f32(vadd_f32(v46, v46), v16), v12));
+      *(_DWORD *)(a2 + 36) = v47.i32[0];
+      srand(*(_DWORD *)(a2 + 8) * a2);
+      v12.i32[0] = *(_DWORD *)(a2 + 32);
+      v47.i32[0] = rand();
+      v48 = vmul_f32(vcvt_f32_s32(v47), v15);
+      v49 = vadd_f32(vadd_f32(v48, v48), v16);
+      v36 = vadd_f32(v12, vmul_f32(v49, v10));
+      *(_DWORD *)(a2 + 32) = v36.i32[0];
+      v36.i32[0] = *(_DWORD *)(a2 + 36);
+      result = COERCE_FLOAT(rand());
+      v49.f32[0] = result;
+      v50 = vmul_f32(vcvt_f32_s32((int32x2_t)v49), v15);
+      v35 = vmul_f32(vadd_f32(vadd_f32(v50, v50), v16), v11);
+LABEL_23:
+      *(_DWORD *)(a2 + 36) = vadd_f32(v36, v35).u32[0];
+      break;
+    case 0xA:
+      v5.i32[0] = a1[7];
+      v7.i32[0] = *(_DWORD *)(a2 + 32);
+      v6.i32[0] = a1[8];
+      v51 = vsub_f32(v7, v5);
+      v8.i32[0] = *(_DWORD *)(a2 + 36);
+      v52 = vsub_f32(v8, v6);
+      v55 = vmul_f32(v51, v51);
+      v53 = vmul_f32(v52, v52);
+      v54 = vneg_f32(v52);
+      v56 = vadd_f32(v55, v53);
+      v55.i32[0] = 1008981770;
+      v56.f32[0] = sqrtf(v56.f32[0]);
+      if ( v56.f32[0] != 0.0 )
+      {
+        v51.f32[0] = v51.f32[0] / v56.f32[0];
+        v54.f32[0] = v54.f32[0] / v56.f32[0];
+      }
+      v57 = vadd_f32(vmul_f32(v56, vmul_f32(v11, v55)), vmul_f32(v10, v55));
+      *(_DWORD *)(a2 + 32) = vadd_f32(v7, vmul_f32(v54, v57)).u32[0];
+      *(_DWORD *)(a2 + 36) = vadd_f32(v8, vmul_f32(v51, v57)).u32[0];
+      break;
+    case 0xB:
+      v5.i32[0] = a1[7];
+      v7.i32[0] = *(_DWORD *)(a2 + 32);
+      v6.i32[0] = a1[8];
+      v58 = vsub_f32(v7, v5);
+      v8.i32[0] = *(_DWORD *)(a2 + 36);
+      v59 = vsub_f32(v8, v6);
+      v60 = vmul_f32(v58, v58);
+      v61 = vadd_f32(v60, vmul_f32(v59, v59));
+      v60.i32[0] = 1008981770;
+      v61.f32[0] = sqrtf(v61.f32[0]);
+      if ( v61.f32[0] != 0.0 )
+      {
+        v59.f32[0] = v59.f32[0] / v61.f32[0];
+        v58.f32[0] = v58.f32[0] / v61.f32[0];
+      }
+      v62 = vadd_f32(vmul_f32(v61, vmul_f32(v11, v60)), vmul_f32(v10, v60));
+      *(_DWORD *)(a2 + 32) = vadd_f32(v7, vmul_f32(v58, v62)).u32[0];
+      *(_DWORD *)(a2 + 36) = vadd_f32(v8, vmul_f32(v59, v62)).u32[0];
+      break;
+    default:
+      return result;
+  }
+  return result;
+}
+
+
+472. __ZN18TodParticleEmitter13SpawnParticleEii  (Address: 0x2a0a4)
+伪c代码:
+_DWORD *__fastcall TodParticleEmitter::SpawnParticle(TodParticleEmitter *this, int a2, int a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  float32x2_t v5; // d2
+  float32x2_t v6; // d3
+  float32x2_t v7; // d5
+  float32x2_t v8; // d9
+  float32x2_t v9; // d10
+  float32x2_t v10; // d11
+  float32x2_t v11; // d12
+  float32x2_t v12; // d13
+  _DWORD *v15; // r6
+  _DWORD *v16; // r0
+  int v17; // r6
+  int v18; // r1
+  int v19; // r2
+  int v20; // r8
+  int v21; // r10
+  int v22; // r11
+  int v23; // r1
+  void *v24; // r0
+  float v25; // r1
+  _DWORD *v26; // r0
+  _DWORD *v27; // r8
+  int v28; // r10
+  float v29; // r1
+  float v30; // r1
+  float v31; // r1
+  float v32; // r1
+  float v33; // r1
+  float v34; // r1
+  float v35; // r1
+  float v36; // r1
+  float v37; // r1
+  float v38; // r1
+  float v39; // r1
+  float v40; // r1
+  float v41; // r1
+  float v42; // r1
+  float v43; // r1
+  float v44; // r1
+  float v45; // r8
+  float v46; // r1
+  float v47; // r10
+  float v48; // r1
+  float v49; // r1
+  int v50; // r0
+  int v51; // r1
+  float32x2_t v52; // d0
+  int v53; // r0
+  float v54; // r1
+  float v55; // r10
+  int v56; // r0
+  float32x2_t v57; // d8
+  int v58; // r1
+  float32x2_t v59; // d0
+  float v60; // r1
+  float v61; // r1
+  float v62; // r4
+  float v63; // r10
+  float v64; // r8
+  float v65; // r4
+  float v66; // r1
+  float v67; // r8
+  int v68; // r4
+  int v69; // r10
+  float32x2_t v70; // d4
+  float32x2_t v71; // d0
+  float32x2_t v72; // d10
+  float v73; // r4
+  float v74; // r10
+  float v75; // r8
+  float v76; // r1
+  float v77; // r11
+  int v78; // r4
+  int v79; // r0
+  float32x2_t v80; // d1
+  float32x2_t v81; // d0
+  float32x2_t v82; // d1
+  float32x2_t v83; // d0
+  int v84; // r0
+  float32x2_t v85; // d0
+  int v86; // r1
+  int v87; // r0
+  int v88; // r0
+  float v91; // [sp+4h] [bp-54h]
+  float v92; // [sp+8h] [bp-50h]
+  _DWORD v93[19]; // [sp+Ch] [bp-4Ch] BYREF
+
+  v15 = 0;
+  v16 = *(_DWORD **)(*((_DWORD *)this + 1) + 8);
+  if ( v16[18] != v16[16] )
+  {
+    v17 = v16[15];
+    v18 = v16[17];
+    if ( v18 == v17 )
+    {
+      v19 = v17 + 1;
+      v16[15] = v17 + 1;
+      v20 = v16[14];
+    }
+    else
+    {
+      v20 = v16[14];
+      v19 = *(_DWORD *)(v20 + 8 * v18 + 4);
+      v17 = v16[17];
+    }
+    v16[17] = v19;
+    v21 = v20 + 8 * v17;
+    v22 = 0;
+    *(_DWORD *)(v21 + 4) = v17 | (v16[19] << 16);
+    v23 = v16[19] + 1;
+    if ( v16[19] == 0xFFFF )
+      v23 = 1;
+    v16[19] = v23;
+    ++v16[18];
+    v24 = malloc(0xA0u);
+    *(_DWORD *)(v20 + 8 * v17) = v24;
+    memset(v24, 0, 0xA0u);
+    v26 = *(_DWORD **)(v20 + 8 * v17);
+    if ( v26 )
+    {
+      v26[6] = 0;
+      v26[7] = 0;
+      v26[8] = 0;
+      v26[9] = 0;
+      v22 = *(_DWORD *)(v20 + 8 * v17);
+    }
+    *(_DWORD *)(v22 + 156) = v21;
+    v15 = *(_DWORD **)(v20 + 8 * v17);
+    if ( *(int *)(*(_DWORD *)this + 216) >= 1 )
+    {
+      v27 = v15 + 32;
+      v28 = 0;
+      do
+      {
+        ++v28;
+        *(v27 - 1) = Sexy::Rand((Sexy *)0x3F800000, v25);
+        *v27 = Sexy::Rand((Sexy *)0x3F800000, COERCE_FLOAT(v27 - 1));
+        v27 += 2;
+      }
+      while ( *(_DWORD *)(*(_DWORD *)this + 216) > v28 );
+    }
+    v15[15] = Sexy::Rand((Sexy *)0x3F800000, v25);
+    v15[16] = Sexy::Rand((Sexy *)0x3F800000, v29);
+    v15[17] = Sexy::Rand((Sexy *)0x3F800000, v30);
+    v15[18] = Sexy::Rand((Sexy *)0x3F800000, v31);
+    v15[19] = Sexy::Rand((Sexy *)0x3F800000, v32);
+    v15[20] = Sexy::Rand((Sexy *)0x3F800000, v33);
+    v15[21] = Sexy::Rand((Sexy *)0x3F800000, v34);
+    v15[22] = Sexy::Rand((Sexy *)0x3F800000, v35);
+    v15[23] = Sexy::Rand((Sexy *)0x3F800000, v36);
+    v15[24] = Sexy::Rand((Sexy *)0x3F800000, v37);
+    v15[25] = Sexy::Rand((Sexy *)0x3F800000, v38);
+    v15[26] = Sexy::Rand((Sexy *)0x3F800000, v39);
+    v15[27] = Sexy::Rand((Sexy *)0x3F800000, v40);
+    v15[28] = Sexy::Rand((Sexy *)0x3F800000, v41);
+    v15[29] = Sexy::Rand((Sexy *)0x3F800000, v42);
+    v15[30] = Sexy::Rand((Sexy *)0x3F800000, v43);
+    v45 = COERCE_FLOAT(Sexy::Rand((Sexy *)0x3F800000, v44));
+    v47 = COERCE_FLOAT(Sexy::Rand((Sexy *)0x3F800000, v46));
+    v91 = COERCE_FLOAT(Sexy::Rand((Sexy *)0x3F800000, v48));
+    v92 = COERCE_FLOAT(Sexy::Rand((Sexy *)0x3F800000, v49));
+    v50 = FloatTrackEvaluate((int *)(*(_DWORD *)this + 148), *((float *)this + 12), v45);
+    *v15 = this;
+    v51 = 0;
+    v3.i32[0] = v50;
+    v52 = (float32x2_t)vcvt_s32_f32(v3);
+    v53 = v52.i32[0];
+    if ( v52.i32[0] <= 1 )
+      v53 = 1;
+    v15[1] = v53;
+    v15[2] = 0;
+    v15[3] = -1082130432;
+    v15[4] = -1082130432;
+    if ( (*(_BYTE *)(*(_DWORD *)this + 20) & 0x40) != 0 )
+      v51 = Sexy::Rand((Sexy *)v53, 0);
+    v15[2] = v51;
+    v52.i32[0] = 1008981770;
+    v4.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)this + 156), *((float *)this + 12), v47);
+    v55 = COERCE_FLOAT(Sexy::Rand((Sexy *)0x3F800000, v54));
+    v56 = *(_DWORD *)this;
+    v57 = vmul_f32(v4, v52);
+    v58 = *(_DWORD *)(*(_DWORD *)this + 24);
+    if ( v58 == 4 )
+    {
+      v8.i32[0] = a2;
+      v4.i32[0] = 1086918619;
+      v52.i32[0] = a3;
+      v59 = vcvt_f32_s32((int32x2_t)v52);
+      v8 = vmul_f32(vcvt_f32_s32((int32x2_t)v8), v4);
+      v8.f32[0] = v8.f32[0] / v59.f32[0];
+      v59.i32[0] = 1016003125;
+      v4.i32[0] = FloatTrackEvaluate((int *)(v56 + 164), *((float *)this + 12), v55);
+      v52 = vmul_f32(v4, v59);
+      v8.i32[0] = vadd_f32(v52, v8).u32[0];
+    }
+    else if ( v58 == 3 )
+    {
+      v4.i32[0] = 1086918619;
+      v52.i32[0] = FloatTrackEvaluate((int *)(v56 + 140), *((float *)this + 12), *((float *)this + 29));
+      v6.i32[0] = 1016003125;
+      v5.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)this + 164), *((float *)this + 12), v55);
+      v52 = vmul_f32(v52, v4);
+      v8.i32[0] = vadd_f32(vmul_f32(v5, v6), v52).u32[0];
+    }
+    else if ( FloatTrackIsConstantZero((_DWORD *)(v56 + 164)) )
+    {
+      v8.i32[0] = Sexy::Rand((Sexy *)0x40C90FDB, v60);
+    }
+    else
+    {
+      v8.i32[0] = 1016003125;
+      v52.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)this + 164), *((float *)this + 12), v55);
+      v8.i32[0] = vmul_f32(v52, v8).u32[0];
+    }
+    v61 = *(float *)(*(_DWORD *)this + 24);
+    switch ( LODWORD(v61) )
+    {
+      case 0:
+      case 3:
+      case 4:
+        v62 = COERCE_FLOAT(Sexy::Rand((Sexy *)0x3F800000, v61));
+        v63 = cosf(v8.f32[0]);
+        v64 = sinf(v8.f32[0]);
+        v52.f32[0] = v63;
+        v4.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)this + 84), *((float *)this + 12), v62);
+        v5.f32[0] = v64;
+        v9 = vmul_f32(v52, v4);
+        v10 = vmul_f32(v5, v4);
+        break;
+      case 1:
+        v65 = COERCE_FLOAT(Sexy::Rand((Sexy *)0x3F800000, v61));
+        v67 = COERCE_FLOAT(Sexy::Rand((Sexy *)0x3F800000, v66));
+        v10.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)this + 108), *((float *)this + 12), v65);
+        v9.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)this + 116), *((float *)this + 12), v67);
+        break;
+      case 2:
+        v68 = FloatTrackEvaluate((int *)(*(_DWORD *)this + 140), *((float *)this + 12), *((float *)this + 29));
+        v10.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)this + 108), *((float *)this + 12), 0.0);
+        v69 = FloatTrackEvaluate((int *)(*(_DWORD *)this + 108), *((float *)this + 12), 1.0);
+        v11.i32[0] = v69;
+        v12.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)this + 116), *((float *)this + 12), 0.0);
+        v52 = vsub_f32(v11, v10);
+        v9.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)this + 116), *((float *)this + 12), 1.0);
+        v4 = vsub_f32(v9, v12);
+        v7.i32[0] = v68;
+        v5 = vadd_f32(v4, v52);
+        v6 = vadd_f32(v5, v4);
+        v70 = vmul_f32(vadd_f32(v6, v52), v7);
+        if ( v70.f32[0] >= v4.f32[0] )
+        {
+          if ( v5.f32[0] <= v70.f32[0] )
+          {
+            if ( v6.f32[0] <= v70.f32[0] )
+            {
+              v72 = vsub_f32(vsub_f32(vsub_f32(v70, v4), v52), v4);
+              v72.f32[0] = v72.f32[0] / v52.f32[0];
+              v9 = vmul_f32(vsub_f32(v10, v11), v72);
+              v10 = vadd_f32(v9, v11);
+              v9.i32[0] = v12.i32[0];
+            }
+            else
+            {
+              v10.i32[0] = v69;
+              v71 = vsub_f32(vsub_f32(v70, v4), v52);
+              v71.f32[0] = v71.f32[0] / v4.f32[0];
+              v4 = vsub_f32(v12, v9);
+              v52 = vmul_f32(v4, v71);
+              v9 = vadd_f32(v52, v9);
+            }
+          }
+          else
+          {
+            v4 = vsub_f32(v70, v4);
+            v4.f32[0] = v4.f32[0] / v52.f32[0];
+            v52 = vmul_f32(v52, v4);
+            v10 = vadd_f32(v52, v10);
+          }
+        }
+        else
+        {
+          v52.f32[0] = v70.f32[0] / v4.f32[0];
+          v52 = vmul_f32(v4, v52);
+          v9 = vadd_f32(v52, v12);
+        }
+        break;
+      default:
+        break;
+    }
+    v73 = COERCE_FLOAT(Sexy::Rand((Sexy *)0x3F800000, v61));
+    v74 = cosf(v8.f32[0]);
+    v75 = sinf(v8.f32[0]);
+    v77 = COERCE_FLOAT(Sexy::Rand((Sexy *)0x3F800000, v76));
+    v78 = FloatTrackEvaluate((int *)(*(_DWORD *)this + 124), *((float *)this + 12), v73);
+    v79 = FloatTrackEvaluate((int *)(*(_DWORD *)this + 132), *((float *)this + 12), v77);
+    v52.i32[0] = v78;
+    v4.i32[0] = *((_DWORD *)this + 7);
+    v80 = vadd_f32(v4, v10);
+    v5.i32[0] = v79;
+    v6.f32[0] = v74;
+    v81 = vadd_f32(v80, vmul_f32(v9, v52));
+    v80.f32[0] = v75;
+    v82 = vmul_f32(v80, v57);
+    v15[8] = v81.i32[0];
+    v81.i32[0] = *((_DWORD *)this + 8);
+    v83 = vadd_f32(vadd_f32(v81, v9), vmul_f32(v10, v5));
+    v15[9] = v83.i32[0];
+    v15[6] = v82.i32[0];
+    v15[7] = vmul_f32(v6, v57).u32[0];
+    v57.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)this + 92), *((float *)this + 12), v91);
+    v84 = FloatTrackEvaluate((int *)(*(_DWORD *)this + 100), *((float *)this + 12), v92);
+    v83.i32[0] = v15[8];
+    v85 = vadd_f32(v83, v57);
+    v82.i32[0] = v84;
+    v15[8] = v85.i32[0];
+    v85.i32[0] = v15[9];
+    v15[9] = vadd_f32(v85, v82).u32[0];
+    v15[5] = 0;
+    v86 = *(_DWORD *)(*(_DWORD *)this + 16);
+    if ( v86 || FloatTrackIsSet((_DWORD *)(*(_DWORD *)this + 348)) )
+      v15[10] = 0;
+    else
+      v15[10] = Sexy::Rand(*(Sexy **)(*(_DWORD *)this + 12), v86);
+    v87 = *(_DWORD *)(*(_DWORD *)this + 20);
+    if ( (v87 & 1) != 0 )
+    {
+      v88 = Sexy::Rand((Sexy *)0x40C90FDB, *(float *)&v86);
+    }
+    else
+    {
+      if ( (v87 & 2) != 0 )
+      {
+        v15[11] = v8.i32[0];
+LABEL_43:
+        v15[12] = 0;
+        v15[13] = 0;
+        v15[14] = 0;
+        v93[0] = *(_DWORD *)(v15[39] + 4);
+        TodList<ParticleID>::AddHead((char *)this + 8, v93);
+        ++*((_DWORD *)this + 9);
+        TodParticleEmitter::UpdateParticle(this, v15);
+        return v15;
+      }
+      v88 = 0;
+    }
+    v15[11] = v88;
+    goto LABEL_43;
+  }
+  return v15;
+}
+
+
+473. __ZN18TodParticleEmitter14UpdateParticleEP11TodParticle  (Address: 0x2a818)
+伪c代码:
+int __fastcall TodParticleEmitter::UpdateParticle(_DWORD *a1, int a2)
+{
+  int32x2_t v2; // d0
+  int32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d3
+  float32x2_t v6; // d4
+  float32x2_t v7; // d8
+  float32x2_t v8; // d9
+  __int64 v9; // r2
+  char *v12; // r2
+  int result; // r0
+  bool v14; // zf
+  int v15; // r1
+  int v16; // r2
+  int v17; // r2
+  float32x2_t v18; // d1
+  float32x2_t v19; // d0
+  int v20; // r0
+  int v21; // r6
+  int v22; // r8
+  float v23; // r1
+  float32x2_t v24; // d0
+  float32x2_t v25; // d0
+  int v26; // r6
+  float32x2_t v27; // d1
+  float32x2_t v28; // d0
+  int v29; // r0
+  float32x2_t v30; // d1
+
+  v9 = *(_QWORD *)(a2 + 4);
+  if ( SHIDWORD(v9) >= (int)v9 )
+  {
+    if ( (*(_BYTE *)(*a1 + 20) & 0x10) != 0 )
+    {
+      *(_DWORD *)(a2 + 8) = 0;
+    }
+    else if ( *(int *)(a2 + 56) < 1 )
+    {
+      v12 = *(char **)(*a1 + 32);
+      result = 0;
+      if ( !*v12 )
+        return result;
+      v14 = TodParticleEmitter::CrossFadeParticleToName((int)a1, a2, v12) == 0;
+      result = 0;
+      if ( v14 )
+        return result;
+    }
+    else
+    {
+      *(_DWORD *)(a2 + 8) = v9 - 1;
+    }
+  }
+  v15 = *(_DWORD *)(a2 + 52);
+  if ( !v15
+    || (v16 = *(_DWORD *)(a1[1] + 8), result = 0, *(_DWORD *)(v16 + 64) > (unsigned int)(unsigned __int16)v15)
+    && (v17 = *(_DWORD *)(v16 + 56), result = 0, *(_DWORD *)(v17 + 8 * (unsigned __int16)v15 + 4) == v15)
+    && (result = 0, *(_DWORD *)(v17 + 8 * (unsigned __int16)v15)) )
+  {
+    v2.i32[0] = *(_DWORD *)(a2 + 8);
+    v19 = vcvt_f32_s32(v2);
+    v3.i32[0] = *(_DWORD *)(a2 + 4) - 1;
+    v18 = vcvt_f32_s32(v3);
+    v19.f32[0] = v19.f32[0] / v18.f32[0];
+    *(_DWORD *)(a2 + 12) = v19.i32[0];
+    v20 = *a1;
+    if ( *(int *)(*a1 + 216) >= 1 )
+    {
+      v21 = 0;
+      v22 = 0;
+      do
+      {
+        TodParticleEmitter::UpdateParticleField(a1, a2, (_DWORD *)(*(_DWORD *)(v20 + 212) + v21), v19.f32[0], v22);
+        v21 += 20;
+        v20 = *a1;
+        ++v22;
+        v19.i32[0] = *(_DWORD *)(a2 + 12);
+      }
+      while ( *(_DWORD *)(*a1 + 216) > v22 );
+    }
+    v23 = v19.f32[0];
+    v19.i32[0] = *(_DWORD *)(a2 + 24);
+    v18.i32[0] = *(_DWORD *)(a2 + 32);
+    v24 = vadd_f32(v18, v19);
+    v7.i32[0] = 1008981770;
+    *(_DWORD *)(a2 + 32) = v24.i32[0];
+    v24.i32[0] = *(_DWORD *)(a2 + 28);
+    v18.i32[0] = *(_DWORD *)(a2 + 36);
+    v25 = vadd_f32(v18, v24);
+    *(_DWORD *)(a2 + 36) = v25.i32[0];
+    v8.i32[0] = FloatTrackEvaluate((int *)(*a1 + 276), v23, *(float *)(a2 + 80));
+    v26 = FloatTrackEvaluate((int *)(*a1 + 268), *(float *)(a2 + 12), *(float *)(a2 + 84));
+    if ( *(float *)(a2 + 16) >= 0.0 )
+      v25.i32[0] = FloatTrackEvaluate((int *)(*a1 + 268), *(float *)(a2 + 16), *(float *)(a2 + 84));
+    else
+      v25.i32[0] = 0;
+    v5.i32[0] = 1016003125;
+    v4.i32[0] = v26;
+    v6.i32[0] = *(_DWORD *)(a2 + 48);
+    v27 = vadd_f32(vmul_f32(v8, v7), v4);
+    v4.i32[0] = *(_DWORD *)(a2 + 44);
+    v28 = vadd_f32(vadd_f32(v4, vmul_f32(vsub_f32(v27, v25), v5)), v6);
+    *(_DWORD *)(a2 + 44) = v28.i32[0];
+    if ( FloatTrackIsSet((_DWORD *)(*a1 + 348)) )
+    {
+      v29 = FloatTrackEvaluate((int *)(*a1 + 348), *(float *)(a2 + 12), *(float *)(a2 + 120));
+      v4.i32[0] = *(_DWORD *)(a2 + 20);
+      v27.i32[0] = v29;
+      v30 = vadd_f32(v4, vmul_f32(v27, v7));
+      *(_DWORD *)(a2 + 20) = v30.i32[0];
+      if ( v30.f32[0] >= 1.0 )
+      {
+        v4.i32[0] = -1.0;
+        do
+          v30 = vadd_f32(v30, v4);
+        while ( v30.f32[0] >= 1.0 );
+        *(_DWORD *)(a2 + 20) = v30.i32[0];
+      }
+      if ( v30.f32[0] < 0.0 )
+      {
+        v28.i32[0] = 0;
+        do
+          v30 = vadd_f32(v30, v28);
+        while ( v30.f32[0] < 0.0 );
+        *(_DWORD *)(a2 + 20) = v30.i32[0];
+      }
+    }
+    *(_DWORD *)(a2 + 16) = *(_DWORD *)(a2 + 12);
+    ++*(_DWORD *)(a2 + 8);
+    return 1;
+  }
+  return result;
+}
+
+
+474. __ZN18TodParticleEmitter17CrossFadeParticleEP11TodParticlePS_  (Address: 0x2aad4)
+伪c代码:
+int __fastcall TodParticleEmitter::CrossFadeParticle(int a1, int a2, TodParticleEmitter *a3)
+{
+  float32x2_t v3; // d0
+  int v6; // r6
+  float v8; // r1
+  _DWORD *v9; // r10
+  int v10; // r6
+  float v11; // r0
+
+  v6 = 0;
+  if ( *(int *)(a2 + 56) <= 0 )
+  {
+    v6 = 0;
+    if ( FloatTrackIsSet((_DWORD *)(*(_DWORD *)a3 + 44)) )
+    {
+      v6 = 0;
+      v9 = TodParticleEmitter::SpawnParticle(a3, 0, 1);
+      if ( v9 )
+      {
+        v10 = *(_DWORD *)(a1 + 92);
+        if ( v10 <= 0 )
+        {
+          v11 = COERCE_FLOAT(Sexy::Rand((Sexy *)0x3F800000, v8));
+          v3.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)a3 + 44), *(float *)(a1 + 48), v11);
+          v10 = vcvt_s32_f32(v3).u32[0];
+          if ( v10 <= 1 )
+            v10 = 1;
+        }
+        *(_DWORD *)(a2 + 56) = v10;
+        if ( !FloatTrackIsSet((_DWORD *)(*(_DWORD *)a3 + 148)) )
+          v9[1] = *(_DWORD *)(a2 + 56);
+        v9[13] = *(_DWORD *)(*(_DWORD *)(a2 + 156) + 4);
+        return 1;
+      }
+    }
+  }
+  return v6;
+}
+
+
+475. __ZN18TodParticleEmitter16CrossFadeEmitterEPS_  (Address: 0x2aba8)
+伪c代码:
+int __fastcall TodParticleEmitter::CrossFadeEmitter(TodParticleEmitter *this, TodParticleEmitter *a2)
+{
+  float32x2_t v2; // d0
+  int result; // r0
+  float v6; // r1
+  float v7; // r0
+  int v8; // r0
+  int *v9; // r6
+  int v10; // r1
+
+  result = *((_DWORD *)this + 23);
+  if ( result <= 0 )
+  {
+    result = FloatTrackIsSet((_DWORD *)(*(_DWORD *)a2 + 44));
+    if ( result )
+    {
+      v7 = COERCE_FLOAT(Sexy::Rand((Sexy *)0x3F800000, v6));
+      v2.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)a2 + 44), *((float *)this + 12), v7);
+      v8 = vcvt_s32_f32(v2).u32[0];
+      if ( v8 <= 1 )
+        v8 = 1;
+      *((_DWORD *)this + 23) = v8;
+      *((_DWORD *)this + 22) = *(_DWORD *)(*((_DWORD *)a2 + 43) + 4);
+      result = FloatTrackIsSet((_DWORD *)(*(_DWORD *)a2 + 36));
+      if ( !result )
+      {
+        result = *((_DWORD *)this + 23);
+        *((_DWORD *)a2 + 11) = result;
+      }
+      v9 = (int *)*((_DWORD *)this + 2);
+      while ( v9 )
+      {
+        v10 = *v9;
+        v9 = (int *)v9[1];
+        result = TodParticleEmitter::CrossFadeParticle(
+                   (int)this,
+                   *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 8) + 56) + 8 * (unsigned __int16)v10),
+                   a2);
+      }
+    }
+  }
+  return result;
+}
+
+
+476. __ZN18TodParticleEmitter14UpdateSpawningEv  (Address: 0x2ac68)
+伪c代码:
+_DWORD *__fastcall TodParticleEmitter::UpdateSpawning(TodParticleEmitter *this)
+{
+  float32x2_t v1; // d0
+  float32x2_t v2; // d1
+  float32x2_t v3; // d8
+  TodParticleEmitter *v5; // r5
+  int v6; // r0
+  int v7; // r1
+  int v8; // r1
+  float *v9; // r6
+  float32x2_t v10; // d0
+  int32x2_t v11; // d8
+  int v12; // r8
+  float32x2_t v13; // d0
+  float32x2_t v14; // d0
+  float32x2_t v15; // d0
+  _DWORD *result; // r0
+  int v17; // r0
+  int v18; // r1
+  int v19; // r6
+  int v20; // r1
+  int v21; // r1
+  _DWORD *v22; // r0
+
+  v5 = 0;
+  v6 = *((_DWORD *)this + 22);
+  if ( v6 )
+  {
+    v7 = *(_DWORD *)(*((_DWORD *)this + 1) + 8);
+    v5 = 0;
+    if ( *(_DWORD *)(v7 + 36) > (unsigned int)(unsigned __int16)v6 )
+    {
+      v8 = *(_DWORD *)(v7 + 28);
+      v5 = 0;
+      if ( *(_DWORD *)(v8 + 8 * (unsigned __int16)v6 + 4) == v6 )
+        v5 = *(TodParticleEmitter **)(v8 + 8 * (unsigned __int16)v6);
+    }
+  }
+  v9 = (float *)v5;
+  v3.i32[0] = *((_DWORD *)this + 6);
+  if ( !v5 )
+    v9 = (float *)this;
+  v1.i32[0] = 1008981770;
+  v2.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)v9 + 52), v9[12], v9[25]);
+  v10 = vadd_f32(v3, vmul_f32(v2, v1));
+  v11 = vcvt_s32_f32(v10);
+  v12 = v11.i32[0];
+  v13 = vsub_f32(v10, vcvt_f32_s32(v11));
+  *((_DWORD *)this + 6) = v13.i32[0];
+  v13.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)v9 + 60), v9[12], v9[26]);
+  v14 = (float32x2_t)vcvt_s32_f32(v13);
+  if ( v14.i32[0] >= 0 && v11.i32[0] < v14.i32[0] - *((_DWORD *)this + 4) )
+    v12 = v14.i32[0] - *((_DWORD *)this + 4);
+  v14.i32[0] = FloatTrackEvaluate((int *)(*(_DWORD *)v9 + 68), v9[12], v9[27]);
+  v15 = (float32x2_t)vcvt_s32_f32(v14);
+  if ( v15.i32[0] >= 0 && v12 > v15.i32[0] - *((_DWORD *)this + 4) )
+    v12 = v15.i32[0] - *((_DWORD *)this + 4);
+  result = (_DWORD *)FloatTrackIsSet((_DWORD *)(*(_DWORD *)v9 + 76));
+  if ( result )
+  {
+    v17 = FloatTrackEvaluate((int *)(*(_DWORD *)v9 + 76), v9[12], v9[28]);
+    v18 = *((_DWORD *)this + 9);
+    v15.i32[0] = v17;
+    v15.i32[0] = vcvt_s32_f32(v15).u32[0];
+    result = (_DWORD *)(v15.i32[0] - v18);
+    if ( v12 > v15.i32[0] - v18 )
+      v12 = v15.i32[0] - v18;
+  }
+  if ( v12 >= 1 )
+  {
+    v19 = 0;
+    if ( v5 )
+    {
+      do
+      {
+        v21 = v19++;
+        v22 = TodParticleEmitter::SpawnParticle(this, v21, v12);
+        result = (_DWORD *)TodParticleEmitter::CrossFadeParticle((int)this, (int)v22, v5);
+      }
+      while ( v12 != v19 );
+    }
+    else
+    {
+      do
+      {
+        v20 = v19++;
+        result = TodParticleEmitter::SpawnParticle(this, v20, v12);
+      }
+      while ( v12 != v19 );
+    }
+  }
+  return result;
+}
+
+
+477. __ZN18TodParticleEmitter6UpdateEv  (Address: 0x2ae30)
+伪c代码:
+int __fastcall TodParticleEmitter::Update(TodParticleEmitter *this)
+{
+  int32x2_t v1; // d0
+  int32x2_t v2; // d1
+  int result; // r0
+  int v5; // r5
+  int v6; // r0
+  int v7; // r1
+  int v8; // r2
+  int v9; // r2
+  int v10; // r2
+  int v11; // r3
+  int v12; // r3
+  int v13; // r2
+  int v14; // r0
+  int v15; // r6
+  int v16; // r8
+  int v17; // r3
+  int *v18; // r6
+  int v19; // r1
+  int v20; // r8
+  unsigned __int16 *v21; // r5
+  int v22; // r1
+  int v23; // r1
+
+  result = *((unsigned __int8 *)this + 56);
+  if ( !result )
+  {
+    v5 = 0;
+    v6 = *((_DWORD *)this + 10) + 1;
+    *((_DWORD *)this + 10) = v6;
+    v7 = *((_DWORD *)this + 11);
+    if ( v6 >= v7 )
+    {
+      if ( (*(_BYTE *)(*(_DWORD *)this + 20) & 8) != 0 )
+      {
+        v6 = 0;
+        *((_DWORD *)this + 10) = 0;
+        v5 = 0;
+      }
+      else
+      {
+        v6 = v7 - 1;
+        v5 = 1;
+        *((_DWORD *)this + 10) = v7 - 1;
+      }
+    }
+    v8 = *((_DWORD *)this + 23);
+    if ( v8 >= 1 )
+    {
+      v9 = v8 - 1;
+      *((_DWORD *)this + 23) = v9;
+      if ( !v9 )
+        v5 = 1;
+    }
+    v10 = *((_DWORD *)this + 22);
+    if ( v10 )
+    {
+      v11 = *(_DWORD *)(*((_DWORD *)this + 1) + 8);
+      if ( *(_DWORD *)(v11 + 36) > (unsigned int)(unsigned __int16)v10
+        && (v12 = *(_DWORD *)(v11 + 28), *(_DWORD *)(v12 + 8 * (unsigned __int16)v10 + 4) == v10)
+        && (v13 = *(_DWORD *)(v12 + 8 * (unsigned __int16)v10)) != 0 )
+      {
+        if ( *(_BYTE *)(v13 + 56) )
+          v5 = 1;
+      }
+      else
+      {
+        v5 = 1;
+      }
+    }
+    v1.i32[0] = v6;
+    v2.i32[0] = v7 - 1;
+    *(float *)v1.i32 = vcvt_f32_s32(v1).f32[0] / vcvt_f32_s32(v2).f32[0];
+    *((_DWORD *)this + 12) = v1.i32[0];
+    v14 = *(_DWORD *)this;
+    if ( *(int *)(*(_DWORD *)this + 224) >= 1 )
+    {
+      v15 = 0;
+      v16 = 0;
+      while ( 1 )
+      {
+        v17 = v16++;
+        TodParticleEmitter::UpdateSystemField(
+          (int)this,
+          (_DWORD *)(*(_DWORD *)(v14 + 220) + v15),
+          *(float *)v1.i32,
+          v17);
+        v14 = *(_DWORD *)this;
+        if ( *(_DWORD *)(*(_DWORD *)this + 224) <= v16 )
+          break;
+        v1.i32[0] = *((_DWORD *)this + 12);
+        v15 += 20;
+      }
+    }
+    v18 = (int *)*((_DWORD *)this + 2);
+    while ( v18 )
+    {
+      v19 = *v18;
+      v18 = (int *)v18[1];
+      v20 = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 8) + 56) + 8 * (unsigned __int16)v19);
+      if ( !TodParticleEmitter::UpdateParticle(this, v20) )
+        TodParticleEmitter::DeleteParticle(this, v20);
+    }
+    TodParticleEmitter::UpdateSpawning(this);
+    if ( !v5 )
+      goto LABEL_32;
+    v21 = (unsigned __int16 *)*((_DWORD *)this + 2);
+    while ( v21 )
+    {
+      v22 = *v21;
+      v21 = (unsigned __int16 *)*((_DWORD *)v21 + 1);
+      v23 = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 8) + 56) + 8 * v22);
+      if ( *(int *)(v23 + 56) < 1 )
+        TodParticleEmitter::DeleteParticle(this, v23);
+    }
+    if ( *((_DWORD *)this + 4) )
+    {
+LABEL_32:
+      result = *((_DWORD *)this + 12);
+      *((_DWORD *)this + 13) = result;
+    }
+    else
+    {
+      result = 1;
+      *((_BYTE *)this + 56) = 1;
+    }
+  }
+  return result;
+}
+
+
+479. __ZN18TodParticleEmitter20TodEmitterInitializeEffP17TodParticleSystemP20TodEmitterDefinition  (Address: 0x2b0fc)
+伪c代码:
+int __fastcall TodParticleEmitter::TodEmitterInitialize(TodParticleEmitter *a1, int a2, int a3, int a4, int a5)
+{
+  float32x2_t v5; // d0
+  int v7; // r5
+  int v8; // r6
+  int v9; // r8
+  float v10; // r1
+  float v11; // r2
+  int *v12; // r0
+  float v13; // r1
+  int v14; // r0
+  _DWORD *v15; // r5
+  int v16; // r6
+  float v17; // r1
+  float v18; // r1
+  float v19; // r1
+  float v20; // r1
+  float v21; // r1
+  float v22; // r1
+  float v23; // r1
+  float v24; // r1
+  float v25; // r1
+
+  *((_DWORD *)a1 + 6) = 0;
+  *((_DWORD *)a1 + 9) = 0;
+  *((_DWORD *)a1 + 10) = -1;
+  *((_BYTE *)a1 + 56) = 0;
+  *((_DWORD *)a1 + 12) = -1082130432;
+  *((_DWORD *)a1 + 13) = -1082130432;
+  v7 = Sexy::Color::White;
+  v8 = unk_53D4C4;
+  v9 = unk_53D4C8;
+  *((_DWORD *)a1 + 18) = dword_53D4CC;
+  *((_DWORD *)a1 + 17) = v9;
+  *((_DWORD *)a1 + 16) = v8;
+  *((_DWORD *)a1 + 15) = v7;
+  *((_BYTE *)a1 + 76) = 0;
+  *((_DWORD *)a1 + 21) = 0;
+  *((_DWORD *)a1 + 24) = -1;
+  *((_DWORD *)a1 + 11) = 0;
+  *(_DWORD *)a1 = a5;
+  *((_DWORD *)a1 + 1) = a4;
+  *((_DWORD *)a1 + 7) = a2;
+  *((_DWORD *)a1 + 8) = a3;
+  *((_DWORD *)a1 + 20) = 1065353216;
+  *((_DWORD *)a1 + 5) = *(_DWORD *)(a4 + 8) + 84;
+  if ( FloatTrackIsSet((_DWORD *)(a5 + 36)) )
+  {
+    v11 = COERCE_FLOAT(Sexy::Rand((Sexy *)0x3F800000, v10));
+    v12 = (int *)(*(_DWORD *)a1 + 36);
+  }
+  else
+  {
+    v11 = 1.0;
+    v12 = (int *)(*(_DWORD *)a1 + 148);
+  }
+  v5.i32[0] = FloatTrackEvaluate(v12, 0.0, v11);
+  v14 = vcvt_s32_f32(v5).u32[0];
+  if ( v14 <= 1 )
+    v14 = 1;
+  *((_DWORD *)a1 + 11) = v14;
+  if ( *(int *)(*(_DWORD *)a1 + 224) >= 1 )
+  {
+    v15 = (_DWORD *)((char *)a1 + 144);
+    v16 = 0;
+    do
+    {
+      ++v16;
+      *(v15 - 1) = Sexy::Rand((Sexy *)0x3F800000, v13);
+      *v15 = Sexy::Rand((Sexy *)0x3F800000, COERCE_FLOAT(v15 - 1));
+      v15 += 2;
+    }
+    while ( *(_DWORD *)(*(_DWORD *)a1 + 224) > v16 );
+  }
+  *((_DWORD *)a1 + 25) = Sexy::Rand((Sexy *)0x3F800000, v13);
+  *((_DWORD *)a1 + 26) = Sexy::Rand((Sexy *)0x3F800000, v17);
+  *((_DWORD *)a1 + 27) = Sexy::Rand((Sexy *)0x3F800000, v18);
+  *((_DWORD *)a1 + 28) = Sexy::Rand((Sexy *)0x3F800000, v19);
+  *((_DWORD *)a1 + 29) = Sexy::Rand((Sexy *)0x3F800000, v20);
+  *((_DWORD *)a1 + 30) = Sexy::Rand((Sexy *)0x3F800000, v21);
+  *((_DWORD *)a1 + 31) = Sexy::Rand((Sexy *)0x3F800000, v22);
+  *((_DWORD *)a1 + 32) = Sexy::Rand((Sexy *)0x3F800000, v23);
+  *((_DWORD *)a1 + 33) = Sexy::Rand((Sexy *)0x3F800000, v24);
+  *((_DWORD *)a1 + 34) = Sexy::Rand((Sexy *)0x3F800000, v25);
+  return TodParticleEmitter::Update(a1);
+}
+
+
+481. __ZN18TodParticleEmitter23CrossFadeParticleToNameEP11TodParticlePKc  (Address: 0x2b3f8)
+伪c代码:
+bool __fastcall TodParticleEmitter::CrossFadeParticleToName(int *a1, int a2, char *a3)
+{
+  int v3; // r12
+  int v4; // r5
+  _DWORD *v6; // r4
+  int v7; // r8
+  int v8; // r10
+  int v9; // r11
+  int v10; // r0
+  _BOOL4 result; // r0
+  int v12; // r1
+  TodParticleEmitter *v13; // r4
+  int v15; // [sp+8h] [bp-24h]
+  _DWORD v17[7]; // [sp+10h] [bp-1Ch] BYREF
+
+  v3 = 0;
+  v15 = a1[1];
+  v4 = -1;
+  v6 = *(_DWORD **)(v15 + 4);
+  v7 = v6[1];
+  do
+  {
+    if ( v7 <= ++v4 )
+      return 0;
+    v8 = v3 + 356;
+    v9 = *v6 + v3;
+    v10 = strcasecmp(*(const char **)(v9 + 28), a3);
+    v3 = v8;
+  }
+  while ( v10 );
+  result = 0;
+  if ( v9 )
+  {
+    v12 = *(_DWORD *)(v15 + 8);
+    result = 0;
+    if ( *(_DWORD *)(v12 + 44) != *(_DWORD *)(v12 + 36) )
+    {
+      v13 = (TodParticleEmitter *)TodLib::DataArray<TodParticleEmitter>::DataArrayAlloc(v12 + 28, v12);
+      TodParticleEmitter::TodEmitterInitialize(v13, a1[7], a1[8], a1[1], v9);
+      v17[0] = *(_DWORD *)(*((_DWORD *)v13 + 43) + 4);
+      TodList<ParticleEmitterID>::AddTail(a1[1] + 12, v17);
+      return TodParticleEmitter::CrossFadeParticle((int)a1, a2, v13) != 0;
+    }
+  }
+  return result;
+}
+

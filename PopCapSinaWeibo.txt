@@ -1,0 +1,121 @@
+
+4558. __ZN15PopCapSinaWeibo4InitEPKcS1_S1_  (Address: 0x22f824)
+伪c代码:
+id __fastcall PopCapSinaWeibo::Init(PopCapSinaWeibo *this, const char *a2, const char *a3, const char *a4)
+{
+  id v6; // r6
+  NSString *v7; // r5
+  NSString *v8; // r4
+  NSString *v9; // r0
+
+  v6 = +[SinaWeiboController shareWeiboController](&OBJC_CLASS___SinaWeiboController, "shareWeiboController");
+  v7 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", this);
+  v8 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", a2);
+  v9 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", a3);
+  return objc_msgSend(v6, "InitData:AppSecret:AppRedirectURI:", v7, v8, v9);
+}
+
+
+4559. __ZN15PopCapSinaWeibo12CallbackTypeEv  (Address: 0x22f8b8)
+伪c代码:
+id __fastcall PopCapSinaWeibo::CallbackType(PopCapSinaWeibo *this)
+{
+  id v1; // r0
+
+  v1 = +[SinaWeiboController shareWeiboController](&OBJC_CLASS___SinaWeiboController, "shareWeiboController");
+  return objc_msgSend(v1, "getCallbackType");
+}
+
+
+4560. __ZN15PopCapSinaWeibo19ResetCallbackStatusEv  (Address: 0x22f8ec)
+伪c代码:
+id __fastcall PopCapSinaWeibo::ResetCallbackStatus(PopCapSinaWeibo *this)
+{
+  id v1; // r0
+
+  v1 = +[SinaWeiboController shareWeiboController](&OBJC_CLASS___SinaWeiboController, "shareWeiboController");
+  return objc_msgSend(v1, "setWeiboStatus:", 0);
+}
+
+
+4561. __ZN15PopCapSinaWeibo16CallbackCompleteEv  (Address: 0x22f920)
+伪c代码:
+id __fastcall PopCapSinaWeibo::CallbackComplete(PopCapSinaWeibo *this)
+{
+  id v1; // r0
+
+  v1 = +[SinaWeiboController shareWeiboController](&OBJC_CLASS___SinaWeiboController, "shareWeiboController");
+  return objc_msgSend(v1, "getWeiboStatus");
+}
+
+
+4562. __ZN15PopCapSinaWeibo12SendURLWeiboEPKcS1_  (Address: 0x22f954)
+伪c代码:
+id __fastcall PopCapSinaWeibo::SendURLWeibo(PopCapSinaWeibo *this, const char *a2, const char *a3)
+{
+  id v5; // r6
+  NSString *v6; // r5
+  NSString *v7; // r0
+
+  v5 = +[SinaWeiboController shareWeiboController](&OBJC_CLASS___SinaWeiboController, "shareWeiboController");
+  v6 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", this);
+  v7 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", a2);
+  return objc_msgSend(v5, "uploadURLImageWeibo:URL:", v6, v7);
+}
+
+
+4563. __ZN15PopCapSinaWeibo16CreateFriendshipEPKc  (Address: 0x22f9d0)
+伪c代码:
+id __fastcall PopCapSinaWeibo::CreateFriendship(PopCapSinaWeibo *this, const char *a2)
+{
+  id v3; // r5
+  NSString *v4; // r0
+
+  v3 = +[SinaWeiboController shareWeiboController](&OBJC_CLASS___SinaWeiboController, "shareWeiboController");
+  v4 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", this);
+  return objc_msgSend(v3, "createFriendship:", v4);
+}
+
+
+4564. __ZN15PopCapSinaWeibo5LogInEv  (Address: 0x22fa2c)
+伪c代码:
+id __fastcall PopCapSinaWeibo::LogIn(PopCapSinaWeibo *this)
+{
+  id v1; // r0
+
+  v1 = +[SinaWeiboController shareWeiboController](&OBJC_CLASS___SinaWeiboController, "shareWeiboController");
+  return objc_msgSend(v1, "logInSinaWeibo");
+}
+
+
+4565. __ZN15PopCapSinaWeibo11IsAuthValidEv  (Address: 0x22fa60)
+伪c代码:
+bool __fastcall PopCapSinaWeibo::IsAuthValid(PopCapSinaWeibo *this)
+{
+  id v1; // r0
+
+  v1 = +[SinaWeiboController shareWeiboController](&OBJC_CLASS___SinaWeiboController, "shareWeiboController");
+  return (unsigned __int8)objc_msgSend(v1, "isAuthValid") != 0;
+}
+
+
+4566. __ZN15PopCapSinaWeibo9SendWeiboEPKcS1_  (Address: 0x22faa0)
+伪c代码:
+id __fastcall PopCapSinaWeibo::SendWeibo(PopCapSinaWeibo *this, const char *a2, const char *a3)
+{
+  NSString *v4; // r0
+  NSString *v5; // r0
+  NSString *v6; // r0
+  UIImage *v7; // r5
+  id v8; // r6
+  NSString *v9; // r0
+
+  v4 = NSHomeDirectory();
+  v5 = MEMORY[0x621378](v4, "stringByAppendingPathComponent:", CFSTR("Documents"));
+  v6 = MEMORY[0x621378](v5, "stringByAppendingPathComponent:", CFSTR("screenshot.png"));
+  v7 = MEMORY[0x6217BC](&OBJC_CLASS___UIImage, "imageWithContentsOfFile:", v6);
+  v8 = +[SinaWeiboController shareWeiboController](&OBJC_CLASS___SinaWeiboController, "shareWeiboController");
+  v9 = MEMORY[0x6212C4](&OBJC_CLASS___NSString, "stringWithUTF8String:", this);
+  return objc_msgSend(v8, "uploadImageWeibo:Image:", v9, v7);
+}
+

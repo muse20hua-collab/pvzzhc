@@ -1,0 +1,91 @@
+
+7558. __ZN9__gnu_cxx13new_allocatorIN4Sexy16PAParticleEffectEE9constructEPS2_RKS2_  (Address: 0x303664)
+伪c代码:
+void __fastcall __gnu_cxx::new_allocator<Sexy::PAParticleEffect>::construct(int a1, int a2, int a3)
+{
+  if ( a2 )
+  {
+    Sexy::ResourceRef::ResourceRef((Sexy::ResourceRef *)a2, (const Sexy::ResourceRef *)a3);
+    *(_DWORD *)(a2 + 4) = *(_DWORD *)(a3 + 4);
+    std::string::string((std::string *)(a2 + 8), (const std::string *)(a3 + 8));
+    *(_DWORD *)(a2 + 12) = *(_DWORD *)(a3 + 12);
+    *(_BYTE *)(a2 + 16) = *(_BYTE *)(a3 + 16);
+    *(_BYTE *)(a2 + 17) = *(_BYTE *)(a3 + 17);
+    *(_BYTE *)(a2 + 18) = *(_BYTE *)(a3 + 18);
+    *(_QWORD *)(a2 + 20) = *(_QWORD *)(a3 + 20);
+    *(_QWORD *)(a2 + 28) = *(_QWORD *)(a3 + 28);
+  }
+}
+
+
+7559. __ZSt10_ConstructIN4Sexy16PAParticleEffectES1_EvPT_RKT0_  (Address: 0x3037f0)
+伪c代码:
+void __fastcall std::_Construct<Sexy::PAParticleEffect,Sexy::PAParticleEffect>(int a1, int a2)
+{
+  if ( a1 )
+  {
+    Sexy::ResourceRef::ResourceRef((Sexy::ResourceRef *)a1, (const Sexy::ResourceRef *)a2);
+    *(_DWORD *)(a1 + 4) = *(_DWORD *)(a2 + 4);
+    std::string::string((std::string *)(a1 + 8), (const std::string *)(a2 + 8));
+    *(_DWORD *)(a1 + 12) = *(_DWORD *)(a2 + 12);
+    *(_BYTE *)(a1 + 16) = *(_BYTE *)(a2 + 16);
+    *(_BYTE *)(a1 + 17) = *(_BYTE *)(a2 + 17);
+    *(_BYTE *)(a1 + 18) = *(_BYTE *)(a2 + 18);
+    *(_QWORD *)(a1 + 20) = *(_QWORD *)(a2 + 20);
+    *(_QWORD *)(a1 + 28) = *(_QWORD *)(a2 + 28);
+  }
+}
+
+
+9313. __ZN4Sexy11ResourceRefC1Ev  (Address: 0x379f50)
+伪c代码:
+_DWORD *__fastcall Sexy::ResourceRef::ResourceRef(_DWORD *this)
+{
+  *this = 0;
+  return this;
+}
+
+
+9314. __ZN4Sexy11ResourceRefC1ERKS0_  (Address: 0x379f5c)
+伪c代码:
+_DWORD *__fastcall Sexy::ResourceRef::ResourceRef(_DWORD *this, const Sexy::ResourceRef *a2)
+{
+  int v2; // r1
+
+  v2 = *(_DWORD *)a2;
+  *this = v2;
+  if ( v2 )
+  {
+    this = (_DWORD *)(*(_DWORD *)(v2 + 16) + 1);
+    *(_DWORD *)(v2 + 16) = this;
+  }
+  return this;
+}
+
+
+9315. __ZN4Sexy11ResourceRef11HasResourceEv  (Address: 0x379f78)
+伪c代码:
+bool __fastcall Sexy::ResourceRef::HasResource(Sexy::ResourceRef *this)
+{
+  return *(_DWORD *)this != 0;
+}
+
+
+9323. __ZN4Sexy11ResourceRefD1Ev  (Address: 0x37a23c)
+伪c代码:
+void __fastcall Sexy::ResourceRef::~ResourceRef(Sexy::ResourceRef *this)
+{
+  _DWORD *v2; // r0
+  int v3; // r1
+
+  v2 = *(_DWORD **)this;
+  if ( v2 )
+  {
+    v3 = v2[4] - 1;
+    v2[4] = v3;
+    if ( !v3 )
+      (*(void (__fastcall **)(_DWORD *))(*v2 + 8))(v2);
+    *(_DWORD *)this = 0;
+  }
+}
+

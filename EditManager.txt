@@ -1,0 +1,485 @@
+
+7583. __ZN4Sexy11EditManager11SetDelegateEPNS_19EditManagerDelegateE  (Address: 0x3077e0)
+伪c代码:
+_DWORD *__fastcall Sexy::EditManager::SetDelegate(_DWORD *result, int a2)
+{
+  *result = a2;
+  return result;
+}
+
+
+7584. __ZN4Sexy11EditManager12EditingEndedEv  (Address: 0x3077e8)
+伪c代码:
+int (__fastcall ***__fastcall Sexy::EditManager::EditingEnded(Sexy::EditManager *this))(_DWORD)
+{
+  int (__fastcall ***result)(_DWORD); // r0
+
+  result = *(int (__fastcall ****)(_DWORD))this;
+  if ( result )
+    return (int (__fastcall ***)(_DWORD))(**result)(result);
+  return result;
+}
+
+
+7585. __ZN4Sexy11EditManager22ShouldChangeCharactersEiiPKw  (Address: 0x30780c)
+伪c代码:
+bool __fastcall Sexy::EditManager::ShouldChangeCharacters(int *a1)
+{
+  int v1; // r0
+
+  v1 = *a1;
+  return v1 && (*(int (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1) != 0;
+}
+
+
+7586. __ZN4Sexy11EditManager11ShouldClearEv  (Address: 0x30784c)
+伪c代码:
+bool __fastcall Sexy::EditManager::ShouldClear(Sexy::EditManager *this)
+{
+  int v1; // r0
+
+  v1 = *(_DWORD *)this;
+  return v1 && (*(int (__fastcall **)(int))(*(_DWORD *)v1 + 8))(v1) != 0;
+}
+
+
+7587. __ZN4Sexy11EditManager12HideTextViewEv  (Address: 0x30788c)
+伪c代码:
+id __fastcall Sexy::EditManager::HideTextView(Sexy::EditManager *this)
+{
+  id v1; // r0
+  id v2; // r0
+  id v3; // r0
+
+  v1 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v2 = objc_msgSend(v1, "sharedUITextView");
+  objc_msgSend(
+    v2,
+    "setTransform:",
+    CGAffineTransformIdentity.a,
+    CGAffineTransformIdentity.b,
+    CGAffineTransformIdentity.c,
+    CGAffineTransformIdentity.d,
+    CGAffineTransformIdentity.tx,
+    CGAffineTransformIdentity.ty);
+  v3 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  return objc_msgSend(v3, "hideTextView");
+}
+
+
+7588. __ZN4Sexy11EditManager12ShowTextViewERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x30792c)
+伪c代码:
+id __fastcall Sexy::EditManager::ShowTextView(int a1, int a2)
+{
+  id v3; // r0
+  id v4; // r5
+  NSString *v5; // r6
+  int v6; // r10
+  int v7; // r0
+  NSString *v8; // r0
+  NSString *v9; // r0
+  id v10; // r0
+
+  v3 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v4 = objc_msgSend(v3, "sharedUITextView");
+  v5 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v6 = std::wstring::c_str(a2);
+  v7 = std::wstring::length(a2);
+  v8 = MEMORY[0x6212C0](v5, "initWithBytes:length:encoding:", v6, 4 * v7, -1677721344);
+  v9 = MEMORY[0x621AFC](v8, "autorelease");
+  objc_msgSend(v4, "setText:", v9);
+  v10 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  return objc_msgSend(v10, "showTextView");
+}
+
+
+7589. __ZN4Sexy11EditManager13GetTextLengthEv  (Address: 0x307a30)
+伪c代码:
+id __fastcall Sexy::EditManager::GetTextLength(Sexy::EditManager *this)
+{
+  id v1; // r0
+  id v2; // r0
+  id v3; // r0
+
+  v1 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v2 = objc_msgSend(v1, "sharedUITextField");
+  v3 = objc_msgSend(v2, "text");
+  return objc_msgSend(v3, "length");
+}
+
+
+7590. __ZN4Sexy11EditManager16SetReturnKeyTypeENS_15RETURN_KEY_TYPEE  (Address: 0x307a88)
+伪c代码:
+id __fastcall Sexy::EditManager::SetReturnKeyType(int a1, int a2)
+{
+  id v3; // r0
+  id v4; // r0
+
+  v3 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v4 = objc_msgSend(v3, "sharedUITextField");
+  return objc_msgSend(v4, "setReturnKeyType:", a2);
+}
+
+
+7591. __ZN4Sexy11EditManager14SetBorderStyleENS_17EDIT_BORDER_STYLEE  (Address: 0x307ad8)
+伪c代码:
+id __fastcall Sexy::EditManager::SetBorderStyle(int a1, int a2)
+{
+  id v3; // r0
+  id v4; // r0
+
+  v3 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v4 = objc_msgSend(v3, "sharedUITextField");
+  return objc_msgSend(v4, "setBorderStyle:", a2);
+}
+
+
+7592. __ZN4Sexy11EditManager25SetAutoCapitalizationTypeENS_24AUTO_CAPITALIZATION_TYPEE  (Address: 0x307b28)
+伪c代码:
+id __fastcall Sexy::EditManager::SetAutoCapitalizationType(int a1, int a2)
+{
+  id v3; // r0
+  id v4; // r0
+
+  v3 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v4 = objc_msgSend(v3, "sharedUITextField");
+  return objc_msgSend(v4, "setAutocapitalizationType:", a2);
+}
+
+
+7593. __ZN4Sexy11EditManager15SetKeyboardTypeENS_13KEYBOARD_TYPEE  (Address: 0x307b78)
+伪c代码:
+id __fastcall Sexy::EditManager::SetKeyboardType(int a1, int a2)
+{
+  id v3; // r0
+  id v4; // r0
+
+  v3 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v4 = objc_msgSend(v3, "sharedUITextField");
+  return objc_msgSend(v4, "setKeyboardType:", a2);
+}
+
+
+7594. __ZN4Sexy11EditManager32SetEnablesReturnKeyAutomaticallyEb  (Address: 0x307bc8)
+伪c代码:
+id __fastcall Sexy::EditManager::SetEnablesReturnKeyAutomatically(Sexy::EditManager *this, int a2)
+{
+  id v3; // r0
+  id v4; // r0
+
+  v3 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v4 = objc_msgSend(v3, "sharedUITextField");
+  return objc_msgSend(v4, "setEnablesReturnKeyAutomatically:", a2 != 0);
+}
+
+
+7595. __ZN4Sexy11EditManager7GetTextEv  (Address: 0x307c20)
+伪c代码:
+void *__fastcall Sexy::EditManager::GetText(Sexy::EditManager *this)
+{
+  id v1; // r0
+  id v2; // r0
+  id v3; // r0
+
+  v1 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v2 = objc_msgSend(v1, "sharedUITextField");
+  v3 = objc_msgSend(v2, "text");
+  objc_msgSend(v3, "getCString:maxLength:encoding:", &unk_5E8F50, 1024, -1677721344);
+  return &unk_5E8F50;
+}
+
+
+7596. __ZN4Sexy11EditManager18SetBackgroundColorENS_5ColorE  (Address: 0x307ca8)
+伪c代码:
+id __fastcall Sexy::EditManager::SetBackgroundColor(int a1, int a2, int a3, int a4, float a5)
+{
+  int32x2_t v5; // d0
+  int32x2_t v6; // d1
+  int32x2_t v7; // d2
+  int32x2_t v8; // d3
+  UIColor *v9; // r4
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+
+  v5.i32[0] = a2;
+  *(float *)v8.i32 = a5;
+  v6.i32[0] = a3;
+  v7.i32[0] = a4;
+  v9 = MEMORY[0x6212E8](
+         &OBJC_CLASS___UIColor,
+         "colorWithRed:green:blue:alpha:",
+         (float)(vcvt_f32_s32(v5).f32[0] / 255.0),
+         (float)(vcvt_f32_s32(v6).f32[0] / 255.0),
+         (float)(vcvt_f32_s32(v7).f32[0] / 255.0),
+         (float)(vcvt_f32_s32(v8).f32[0] / 255.0));
+  v10 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v11 = objc_msgSend(v10, "sharedUITextField");
+  objc_msgSend(v11, "setBackgroundColor:", v9);
+  v12 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v13 = objc_msgSend(v12, "sharedUITextView");
+  return objc_msgSend(v13, "setBackgroundColor:", v9);
+}
+
+
+7597. __ZN4Sexy11EditManager12SetTextColorENS_5ColorE  (Address: 0x307da4)
+伪c代码:
+id __fastcall Sexy::EditManager::SetTextColor(int a1, int a2, int a3, int a4, float a5)
+{
+  int32x2_t v5; // d0
+  int32x2_t v6; // d1
+  int32x2_t v7; // d2
+  int32x2_t v8; // d3
+  UIColor *v9; // r4
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+
+  v5.i32[0] = a2;
+  *(float *)v8.i32 = a5;
+  v6.i32[0] = a3;
+  v7.i32[0] = a4;
+  v9 = MEMORY[0x6212E8](
+         &OBJC_CLASS___UIColor,
+         "colorWithRed:green:blue:alpha:",
+         (float)(vcvt_f32_s32(v5).f32[0] / 255.0),
+         (float)(vcvt_f32_s32(v6).f32[0] / 255.0),
+         (float)(vcvt_f32_s32(v7).f32[0] / 255.0),
+         (float)(vcvt_f32_s32(v8).f32[0] / 255.0));
+  v10 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v11 = objc_msgSend(v10, "sharedUITextField");
+  objc_msgSend(v11, "setTextColor:", v9);
+  v12 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v13 = objc_msgSend(v12, "sharedUITextView");
+  return objc_msgSend(v13, "setTextColor:", v9);
+}
+
+
+7598. __ZN4Sexy11EditManager10EndEditingEv  (Address: 0x307ea0)
+伪c代码:
+id __fastcall Sexy::EditManager::EndEditing(Sexy::EditManager *this)
+{
+  id v2; // r0
+  id v3; // r0
+  id v4; // r0
+  id result; // r0
+
+  *(_DWORD *)this = 0;
+  v2 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v3 = objc_msgSend(v2, "sharedUITextField");
+  objc_msgSend(
+    v3,
+    "setTransform:",
+    CGAffineTransformIdentity.a,
+    CGAffineTransformIdentity.b,
+    CGAffineTransformIdentity.c,
+    CGAffineTransformIdentity.d,
+    CGAffineTransformIdentity.tx,
+    CGAffineTransformIdentity.ty);
+  v4 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  result = objc_msgSend(v4, "hideTextField");
+  *((_BYTE *)this + 4) = 0;
+  return result;
+}
+
+
+7599. __ZN4Sexy11EditManager12BeginEditingEv  (Address: 0x307f50)
+伪c代码:
+id __fastcall Sexy::EditManager::BeginEditing(Sexy::EditManager *this)
+{
+  id v1; // r0
+
+  *((_BYTE *)this + 4) = 1;
+  v1 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  return objc_msgSend(v1, "showTextField");
+}
+
+
+7600. __ZN4Sexy11EditManager7SetTextERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x307f90)
+伪c代码:
+id __fastcall Sexy::EditManager::SetText(int a1, int a2)
+{
+  id v3; // r0
+  id v4; // r5
+  NSString *v5; // r6
+  int v6; // r10
+  int v7; // r0
+  NSString *v8; // r0
+  NSString *v9; // r0
+
+  v3 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v4 = objc_msgSend(v3, "sharedUITextField");
+  v5 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v6 = std::wstring::c_str(a2);
+  v7 = std::wstring::length(a2);
+  v8 = MEMORY[0x6212C0](v5, "initWithBytes:length:encoding:", v6, 4 * v7, -1677721344);
+  v9 = MEMORY[0x621AFC](v8, "autorelease");
+  return objc_msgSend(v4, "setText:", v9);
+}
+
+
+7601. __ZN4Sexy11EditManager10GetManagerEv  (Address: 0x308068)
+伪c代码:
+int *__fastcall Sexy::EditManager::GetManager(Sexy::EditManager *this)
+{
+  if ( !_MergedGlobals_99 && __cxa_guard_acquire((__guard *)&_MergedGlobals_99) )
+  {
+    dword_5E8EB8 = 0;
+    byte_5E8EBC = 0;
+    __cxa_guard_release((__guard *)&_MergedGlobals_99);
+  }
+  return &dword_5E8EB8;
+}
+
+
+7602. __ZN4Sexy11EditManager9SetBoundsEiiiib  (Address: 0x3080c0)
+伪c代码:
+id __fastcall Sexy::EditManager::SetBounds(Sexy::EditManager *this, int a2, int a3, int a4, int a5, int a6)
+{
+  int32x2_t v6; // d0
+  int32x2_t v7; // d1
+  float32x2_t v8; // d2
+  float32x2_t v9; // d8
+  float32x2_t v10; // d9
+  id v14; // r0
+  id v15; // r8
+  id v16; // r0
+  id v17; // r10
+  float *v18; // r12
+  __int32 v19; // r3
+  int32x2_t v20; // d1
+  float v21; // s16
+  int32x2_t v22; // d1
+  int32x2_t v23; // d0
+  float32x2_t v24; // d0
+  float32x2_t v25; // d1
+  int v26; // r0
+  CGFloat v27; // s16
+  unsigned __int32 v28; // r3
+  unsigned __int32 v29; // s2
+  int v30; // r6
+  UIFont *v31; // r0
+  UIFont *v32; // r0
+  CGAffineTransform v34; // [sp+10h] [bp-68h] BYREF
+  CGAffineTransform v35; // [sp+28h] [bp-50h] BYREF
+  float v36; // [sp+40h] [bp-38h] BYREF
+  float v37[13]; // [sp+44h] [bp-34h] BYREF
+
+  v14 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v15 = objc_msgSend(v14, "sharedUITextField");
+  v16 = +[SexyApplicationDelegate sharedAppDelegate](&OBJC_CLASS___SexyApplicationDelegate, "sharedAppDelegate");
+  v17 = objc_msgSend(v16, "sharedUITextView");
+  v8.i32[0] = 1064514355;
+  v18 = &flt_3084BC;
+  v19 = *(_DWORD *)(Sexy::gSexyAppBase + 108);
+  if ( a6 )
+    v18 = &flt_3084B8;
+  if ( *(_DWORD *)(Sexy::gSexyAppBase + 112) < v19 )
+    v19 = *(_DWORD *)(Sexy::gSexyAppBase + 112);
+  v7.i32[0] = v19;
+  v20 = (int32x2_t)vcvt_f32_s32(v7);
+  v21 = *(float *)v20.i32 / *v18;
+  v6.i32[0] = a4;
+  v20.i32[0] = a5;
+  v22 = (int32x2_t)vcvt_f32_s32(v20);
+  v23 = (int32x2_t)vmul_f32(vcvt_f32_s32(v6), v8);
+  objc_msgSend(v15, "setFrame:", 0, 0, (float)(*(float *)v23.i32 / v21), (float)(*(float *)v22.i32 / v21));
+  objc_msgSend(v17, "setFrame:", 0, 0, (float)(*(float *)v23.i32 / v21), (float)(*(float *)v22.i32 / v21));
+  v22.i32[0] = a3 + a5 / 2;
+  v23.i32[0] = a2 + a4 / 2;
+  v24 = vcvt_f32_s32(v23);
+  v25 = vcvt_f32_s32(v22);
+  Sexy::iPhoneOSAppDriver::MapLogicalPointToScreenPoint(
+    *(Sexy::iPhoneOSAppDriver **)(Sexy::gSexyAppBase + 8),
+    v24.f32[0],
+    v25.f32[0],
+    v37,
+    &v36);
+  v10.f32[0] = v37[0] / v21;
+  v9.f32[0] = v36 / v21;
+  objc_msgSend(v15, "setCenter:", v10.i32[0], v9.i32[0]);
+  v26 = (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(Sexy::gSexyAppBase + 8) + 168))(*(_DWORD *)(Sexy::gSexyAppBase + 8));
+  switch ( v26 )
+  {
+    case 4:
+      v24.i32[0] = -8.0;
+      v25.i32[0] = 8.0;
+      v29 = vadd_f32(v9, v25).u32[0];
+      v27 = -1.5708;
+      objc_msgSend(v17, "setCenter:", vadd_f32(v10, v24).u32[0], v29);
+      break;
+    case 3:
+      v24.i32[0] = 8.0;
+      v25.i32[0] = -8.0;
+      v28 = vadd_f32(v9, v25).u32[0];
+      v27 = 1.5708;
+      objc_msgSend(v17, "setCenter:", vadd_f32(v10, v24).u32[0], v28);
+      break;
+    case 2:
+      v27 = 3.1416;
+      break;
+    default:
+      v27 = 0.0;
+      break;
+  }
+  CGAffineTransformMakeScale(&v35, 1.0, 1.0);
+  CGAffineTransformRotate(&v34, v35, v27);
+  v35 = v34;
+  objc_msgSend(v15, "setTransform:", v34.a, v34.b, v34.c, v34.d, v34.tx, v34.ty);
+  objc_msgSend(v17, "setTransform:", v35.a, v35.b, v35.c, v35.d, v35.tx, v35.ty);
+  if ( a6 )
+    v30 = 1102053376;
+  else
+    v30 = 1103101952;
+  v31 = MEMORY[0x62227C](&OBJC_CLASS___UIFont, "fontWithName:size:", CFSTR("Arial"), v30);
+  objc_msgSend(v15, "setFont:", v31);
+  v32 = MEMORY[0x62227C](&OBJC_CLASS___UIFont, "fontWithName:size:", CFSTR("Arial"), v30);
+  return objc_msgSend(v17, "setFont:", v32);
+}
+
+
+7603. __GLOBAL__I__ZN4Sexy11EditManagerC2Ev  (Address: 0x3084d4)
+伪c代码:
+int `global constructor keyed to'Sexy::EditManager::EditManager()
+{
+  Sexy::EaseFunction::EaseFunction((int)&unk_5E8EC0, 1.0, 1.0, 0.5, 0.5);
+  Sexy::EaseFunction::EaseFunction((int)&unk_5E8EE4, 0.0, 1.0, 1.0, 1.0);
+  Sexy::EaseFunction::EaseFunction((int)&unk_5E8F08, 1.0, 0.0, 0.0, 0.0);
+  return Sexy::EaseFunction::EaseFunction((int)&unk_5E8F2C, 1.0, 1.0, 0.5, 0.5);
+}
+
+
+8368. _SexyAppBridge_EditShouldClear  (Address: 0x34385c)
+伪c代码:
+bool __fastcall SexyAppBridge_EditShouldClear(Sexy::EditManager *a1)
+{
+  int *Manager; // r0
+
+  Manager = Sexy::EditManager::GetManager(a1);
+  return Sexy::EditManager::ShouldClear((Sexy::EditManager *)Manager);
+}
+
+
+8369. _SexyAppBridge_ShouldChangeCharacters  (Address: 0x343870)
+伪c代码:
+bool __fastcall SexyAppBridge_ShouldChangeCharacters(Sexy::EditManager *a1)
+{
+  int *Manager; // r0
+
+  Manager = Sexy::EditManager::GetManager(a1);
+  return Sexy::EditManager::ShouldChangeCharacters(Manager);
+}
+
+
+8370. _SexyAppBridge_EditingEnded  (Address: 0x34389c)
+伪c代码:
+int (__fastcall ***__fastcall SexyAppBridge_EditingEnded(Sexy::EditManager *a1))(_DWORD)
+{
+  int *Manager; // r0
+
+  Manager = Sexy::EditManager::GetManager(a1);
+  return Sexy::EditManager::EditingEnded((Sexy::EditManager *)Manager);
+}
+

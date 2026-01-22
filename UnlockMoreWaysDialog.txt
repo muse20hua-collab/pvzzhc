@@ -1,0 +1,63 @@
+
+4423. __ZN4Sexy20UnlockMoreWaysDialog25OnProductPurchaseCompleteEv  (Address: 0x228ab4)
+伪c代码:
+void __fastcall Sexy::UnlockMoreWaysDialog::OnProductPurchaseComplete(Sexy::UnlockMoreWaysDialog *this)
+{
+  LawnApp *v1; // r0
+
+  v1 = (LawnApp *)*((_DWORD *)this + 71);
+  if ( *((_DWORD *)v1 + 484) )
+    LawnApp::UnlockMoreWaysByItem(v1);
+}
+
+
+4424. __ZN4Sexy20UnlockMoreWaysDialog20StartProductPurchaseEv  (Address: 0x228ad4)
+伪c代码:
+bool __fastcall Sexy::UnlockMoreWaysDialog::StartProductPurchase(Sexy::UnlockMoreWaysDialog *this, int a2)
+{
+  const std::string *v2; // r1
+  _BOOL4 v3; // r4
+  _BYTE v5[8]; // [sp+0h] [bp-A0h] BYREF
+  _BYTE v6[8]; // [sp+8h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v6, a2);
+  std::string::string(v5, "pvz.adventuremode.unlock", v6);
+  v3 = Sexy::Store_PurchaseSingleItem((Sexy *)v5, v2);
+  std::string::~string((std::string *)v5);
+  std::allocator<char>::~allocator(v6);
+  return v3;
+}
+
+
+4425. __ZN4Sexy20UnlockMoreWaysDialog30OnProductDetailRequestCompleteEv  (Address: 0x228c30)
+伪c代码:
+void __fastcall Sexy::UnlockMoreWaysDialog::OnProductDetailRequestComplete(LawnApp **this)
+{
+  LawnApp::DoReachabilityDialog(this[71], 4);
+}
+
+
+4426. __ZN4Sexy20UnlockMoreWaysDialog25StartProductDetailRequestEv  (Address: 0x228c48)
+伪c代码:
+int __fastcall Sexy::UnlockMoreWaysDialog::StartProductDetailRequest(Sexy::UnlockMoreWaysDialog *this, int a2)
+{
+  const std::string *v2; // r1
+  _BYTE v4[8]; // [sp+0h] [bp-A0h] BYREF
+  _BYTE v5[8]; // [sp+8h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v5, a2);
+  std::string::string(v4, "pvz.adventuremode.unlock", v5);
+  Sexy::Store_RequestProductDetails((Sexy *)v4, v2);
+  std::string::~string((std::string *)v4);
+  std::allocator<char>::~allocator(v5);
+  return 1;
+}
+
+
+4427. __GLOBAL__I__ZN4Sexy20UnlockMoreWaysDialogC2EP7LawnApp  (Address: 0x228da0)
+伪c代码:
+int __fastcall `global constructor keyed to'Sexy::UnlockMoreWaysDialog::UnlockMoreWaysDialog(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

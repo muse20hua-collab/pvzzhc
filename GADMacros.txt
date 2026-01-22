@@ -1,0 +1,142 @@
+5221. +[GADMacros jsonifyDictionary:]  (Address: 0x248a34)
+伪c代码:
+id __cdecl +[GADMacros jsonifyDictionary:](id a1, SEL a2, id a3)
+{
+  id result; // r0
+  GAD_SBJSON *v5; // r0
+  GAD_SBJSON *v6; // r5
+  id v7; // r4
+  int v8; // r6
+  _DWORD v9[4]; // [sp+0h] [bp-10h] BYREF
+
+  result = 0;
+  if ( a3 )
+  {
+    v9[0] = 0;
+    v5 = MEMORY[0x621B8C](&OBJC_CLASS___GAD_SBJSON, "alloc");
+    v6 = -[GAD_SBJSON init](v5, "init");
+    v7 = -[GAD_SBJSON stringWithObject:error:](v6, "stringWithObject:error:", a3, v9);
+    v8 = v9[0];
+    MEMORY[0x621B90](v6, "release");
+    result = &stru_5483C0;
+    if ( !v8 )
+      return v7;
+  }
+  return result;
+}
+
+------------------------------
+
+5222. +[GADMacros jsonifyArray:]  (Address: 0x248ab0)
+伪c代码:
+id __cdecl +[GADMacros jsonifyArray:](id a1, SEL a2, id a3)
+{
+  id result; // r0
+  GAD_SBJSON *v5; // r0
+  GAD_SBJSON *v6; // r5
+  id v7; // r4
+  int v8; // r6
+  _DWORD v9[4]; // [sp+0h] [bp-10h] BYREF
+
+  result = 0;
+  if ( a3 )
+  {
+    v9[0] = 0;
+    v5 = MEMORY[0x621B8C](&OBJC_CLASS___GAD_SBJSON, "alloc");
+    v6 = -[GAD_SBJSON init](v5, "init");
+    v7 = -[GAD_SBJSON stringWithObject:error:](v6, "stringWithObject:error:", a3, v9);
+    v8 = v9[0];
+    MEMORY[0x621B90](v6, "release");
+    result = &stru_5483C0;
+    if ( !v8 )
+      return v7;
+  }
+  return result;
+}
+
+------------------------------
+
+5223. +[GADMacros readJsonIntoDictionary:]  (Address: 0x248b2c)
+伪c代码:
+id __cdecl +[GADMacros readJsonIntoDictionary:](id a1, SEL a2, id a3)
+{
+  void *v4; // r4
+  GAD_SBJSON *v5; // r0
+  GAD_SBJSON *v6; // r5
+  id v7; // r6
+  id v8; // r0
+  _DWORD v10[4]; // [sp+0h] [bp-10h] BYREF
+
+  v4 = 0;
+  if ( a3 )
+  {
+    v10[0] = 0;
+    v5 = MEMORY[0x621B8C](&OBJC_CLASS___GAD_SBJSON, "alloc");
+    v6 = -[GAD_SBJSON init](v5, "init");
+    v7 = -[GAD_SBJSON objectWithString:error:](v6, "objectWithString:error:", a3, v10);
+    if ( !v10[0] )
+    {
+      v4 = 0;
+      v8 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+      if ( (unsigned __int8)objc_msgSend(v7, "isKindOfClass:", v8) )
+        v4 = v7;
+    }
+    MEMORY[0x621B90](v6, "release");
+  }
+  return v4;
+}
+
+------------------------------
+
+5224. +[GADMacros readJsonIntoArray:]  (Address: 0x248bd8)
+伪c代码:
+id __cdecl +[GADMacros readJsonIntoArray:](id a1, SEL a2, id a3)
+{
+  void *v4; // r4
+  GAD_SBJSON *v5; // r0
+  GAD_SBJSON *v6; // r5
+  id v7; // r6
+  id v8; // r0
+  _DWORD v10[4]; // [sp+0h] [bp-10h] BYREF
+
+  v4 = 0;
+  if ( a3 )
+  {
+    v10[0] = 0;
+    v5 = MEMORY[0x621B8C](&OBJC_CLASS___GAD_SBJSON, "alloc");
+    v6 = -[GAD_SBJSON init](v5, "init");
+    v7 = -[GAD_SBJSON objectWithString:error:](v6, "objectWithString:error:", a3, v10);
+    if ( !v10[0] )
+    {
+      v4 = 0;
+      v8 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class");
+      if ( (unsigned __int8)objc_msgSend(v7, "isKindOfClass:", v8) )
+        v4 = v7;
+    }
+    MEMORY[0x621B90](v6, "release");
+  }
+  return v4;
+}
+
+------------------------------
+
+5225. +[GADMacros pubLog:]  (Address: 0x248c84)
+伪c代码:
+void __cdecl +[GADMacros pubLog:](id a1, SEL a2, id a3)
+{
+  if ( logChecker_ )
+    objc_msgSend((id)logChecker_, "message:", a3);
+  NSLog(&cfstr_Google.isa, a3);
+}
+
+------------------------------
+
+5226. +[GADMacros setLogChecker:]  (Address: 0x248cbc)
+伪c代码:
+void __cdecl +[GADMacros setLogChecker:](id a1, SEL a2, id a3)
+{
+  logChecker_ = (int)a3;
+}
+
+------------------------------
+

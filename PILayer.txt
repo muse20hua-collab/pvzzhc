@@ -1,0 +1,33 @@
+
+9842. __ZN4Sexy7PILayerC2Ev  (Address: 0x3e0fa4)
+伪c代码:
+void __fastcall Sexy::PILayer::PILayer(Sexy::PILayer *this)
+{
+  int v1; // r3
+  int v2; // r12
+  int v3; // r0
+  int *v4; // [sp+0h] [bp-A0h]
+
+  v4 = (int *)((char *)this + 4);
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = 0;
+  Sexy::Color::Color((Sexy::PILayer *)((char *)this + 32));
+  *((_DWORD *)this + 13) = 0;
+  *((_DWORD *)this + 14) = 0;
+  Sexy::SexyMatrix3::SexyMatrix3((Sexy::PILayer *)((char *)this + 60));
+  *((_BYTE *)this + 28) = 1;
+  v1 = unk_53D4C4;
+  v2 = unk_53D4C8;
+  v3 = dword_53D4CC;
+  *((_DWORD *)this + 8) = Sexy::Color::White;
+  *((_DWORD *)this + 9) = v1;
+  *((_DWORD *)this + 10) = v2;
+  *((_DWORD *)this + 11) = v3;
+  *((_DWORD *)this + 12) = 0;
+  Sexy::SexyMatrix3::LoadIdentity((_DWORD *)this + 15);
+  std::vector<Sexy::PIEmitterInstance>::reserve(v4, 0xAu);
+}
+

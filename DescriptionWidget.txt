@@ -1,0 +1,68 @@
+
+1166. __ZN17DescriptionWidget7SetTextERSbIwSt11char_traitsIwESaIwEE  (Address: 0x5f1f8)
+伪c代码:
+void __fastcall DescriptionWidget::SetText(int a1, int a2)
+{
+  int v2; // r1
+  int v3; // r5
+  int v4; // [sp+18h] [bp-148h]
+  _BYTE v6[144]; // [sp+20h] [bp-140h] BYREF
+  int v7[4]; // [sp+B0h] [bp-B0h] BYREF
+  int v8[4]; // [sp+C0h] [bp-A0h] BYREF
+
+  v4 = a1 + 152;
+  std::wstring::operator=(a1 + 152, a2);
+  Sexy::Graphics::Graphics((Sexy::Graphics *)v6, 0);
+  Sexy::Graphics::SetFont((Sexy::Graphics *)v6, (Sexy::Font *)Sexy::FONT_BRIANNETOD12);
+  v2 = *(_DWORD *)(a1 + 48);
+  v7[0] = 0;
+  v7[1] = 0;
+  v7[2] = v2 - Sexy::DescriptionWidget_ScrollBar_Padding;
+  v7[3] = 0;
+  v3 = Sexy::FONT_BRIANNETOD12;
+  Sexy::Color::Color((Sexy::Color *)v8, 40, 50, 90);
+  *(_DWORD *)(a1 + 52) = TodDrawStringWrapped((int)v6, v4, v7, v3, v8, 0, 0, 1);
+  Sexy::Graphics::~Graphics((Sexy::Graphics *)v6);
+}
+
+
+1167. __ZN17DescriptionWidget4DrawEPN4Sexy8GraphicsE  (Address: 0x5f3bc)
+伪c代码:
+int __fastcall DescriptionWidget::Draw(DescriptionWidget *this, Sexy::Graphics *a2)
+{
+  __int64 v4; // r2
+  int v5; // r8
+  int v7[4]; // [sp+10h] [bp-38h] BYREF
+  int v8[10]; // [sp+20h] [bp-28h] BYREF
+
+  v4 = *((_QWORD *)this + 6);
+  v7[0] = 0;
+  v7[1] = 0;
+  v7[2] = v4 - Sexy::DescriptionWidget_ScrollBar_Padding;
+  v7[3] = HIDWORD(v4);
+  v5 = Sexy::FONT_BRIANNETOD12;
+  Sexy::Color::Color((Sexy::Color *)v8, 40, 50, 90);
+  return TodDrawStringWrapped((int)a2, (int)this + 152, v7, v5, v8, 0, 0, 1);
+}
+
+
+1178. __ZN17DescriptionWidgetD1Ev  (Address: 0x5fed8)
+伪c代码:
+void __fastcall DescriptionWidget::~DescriptionWidget(DescriptionWidget *this)
+{
+  *(_DWORD *)this = off_526B08;
+  std::wstring::~wstring((char *)this + 152);
+  Sexy::Widget::~Widget(this);
+}
+
+
+1179. __ZN17DescriptionWidgetD0Ev  (Address: 0x5fffc)
+伪c代码:
+void __fastcall DescriptionWidget::~DescriptionWidget(DescriptionWidget *this)
+{
+  *(_DWORD *)this = off_526B08;
+  std::wstring::~wstring((char *)this + 152);
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+

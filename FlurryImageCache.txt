@@ -1,0 +1,316 @@
+4672. +[FlurryImageCache createInstanceWithFileCache:]  (Address: 0x234190)
+伪c代码:
+id __cdecl +[FlurryImageCache createInstanceWithFileCache:](id a1, SEL a2, id a3)
+{
+  id v3; // r0
+  id v4; // r0
+  id v5; // r0
+
+  objc_sync_enter(a1);
+  if ( !gInstance_1 )
+  {
+    v3 = +[FlurryFileCache instance](&OBJC_CLASS___FlurryFileCache, "instance");
+    v4 = objc_msgSend(v3, "get:forCurentAgentVersion:", CFSTR("imageCache"), 0);
+    gInstance_1 = (int)v4;
+    if ( v4 )
+    {
+      objc_msgSend(v4, "retain");
+      objc_msgSend((id)gInstance_1, "setFileCache:", a3);
+    }
+    else
+    {
+      v5 = objc_msgSend(a1, "alloc");
+      gInstance_1 = (int)objc_msgSend(v5, "initWithFileCache:", a3);
+    }
+  }
+  objc_sync_exit(a1);
+  return (id)gInstance_1;
+}
+
+------------------------------
+
+4673. +[FlurryImageCache recreateInstanceWithFileCache:]  (Address: 0x234310)
+伪c代码:
+id __cdecl +[FlurryImageCache recreateInstanceWithFileCache:](id a1, SEL a2, id a3)
+{
+  objc_msgSend((id)gInstance_1, "release");
+  gInstance_1 = 0;
+  return objc_msgSend(a1, "createInstanceWithFileCache:", a3);
+}
+
+------------------------------
+
+4674. +[FlurryImageCache instance]  (Address: 0x234350)
+伪c代码:
+id __cdecl +[FlurryImageCache instance](id a1, SEL a2)
+{
+  return (id)gInstance_1;
+}
+
+------------------------------
+
+4675. -[FlurryImageCache initWithFileCache:]  (Address: 0x234360)
+伪c代码:
+FlurryImageCache *__cdecl -[FlurryImageCache initWithFileCache:](FlurryImageCache *self, SEL a2, id a3)
+{
+  FlurryImageCache *v4; // r0
+  FlurryImageCache *v5; // r4
+  NSMutableDictionary *v6; // r0
+  NSMutableArray *v7; // r0
+  objc_super v9; // [sp+0h] [bp-18h] BYREF
+
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___FlurryImageCache;
+  v4 = MEMORY[0x6217F8](&v9, "init");
+  v5 = v4;
+  if ( v4 )
+  {
+    v4->_fileCache = (FlurryFileCache *)a3;
+    v6 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v5->_index = MEMORY[0x621470](v6, "initWithCapacity:", MAX_IMAGES_CACHED);
+    v5->_maxImageCached = MAX_IMAGES_CACHED;
+    v7 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+    v5->_lru = MEMORY[0x6212CC](v7, "initWithCapacity:", MAX_IMAGES_CACHED);
+    LODWORD(v5->_cacheUpdateTimestamp) = 0;
+    HIDWORD(v5->_cacheUpdateTimestamp) = 0;
+  }
+  return v5;
+}
+
+------------------------------
+
+4676. -[FlurryImageCache save:imageId:]  (Address: 0x234448)
+伪c代码:
+void __cdecl -[FlurryImageCache save:imageId:](FlurryImageCache *self, SEL a2, id a3, id a4)
+{
+  bool v7; // zf
+  unsigned int maxImageCached; // r6
+  id v9; // r6
+  id v10; // r6
+  id v11; // [sp+4h] [bp-1Ch]
+
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurryimagecac.isa, a4);
+  v7 = a3 == 0;
+  v11 = a3;
+  if ( a3 )
+    v7 = a4 == 0;
+  if ( !v7 )
+  {
+    if ( !MEMORY[0x621384](self->_index, "objectForKey:", a4) )
+    {
+      maxImageCached = self->_maxImageCached;
+      if ( maxImageCached <= (unsigned int)MEMORY[0x621800](self->_index, "count") )
+      {
+        v9 = MEMORY[0x6217FC](self->_lru, "objectAtIndex:", 0);
+        if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+          NSLog(&cfstr_Flurryimagecac_0.isa, v9);
+        -[FlurryImageCache remove:](self, "remove:", v9);
+      }
+    }
+    v10 = -[FlurryImageCache imageIdToFileName:](self, "imageIdToFileName:", a4);
+    if ( -[FlurryFileCache save:prefix:forCurentAgentVersion:](
+           self->_fileCache,
+           "save:prefix:forCurentAgentVersion:",
+           v11,
+           v10,
+           0) )
+    {
+      MEMORY[0x6213CC](self->_index, "setObject:forKey:", v10, a4);
+      -[FlurryImageCache setAsMostRecentlyUsed:](self, "setAsMostRecentlyUsed:", a4);
+    }
+  }
+}
+
+------------------------------
+
+4677. -[FlurryImageCache get:]  (Address: 0x2345b4)
+伪c代码:
+id __cdecl -[FlurryImageCache get:](FlurryImageCache *self, SEL a2, id a3)
+{
+  id result; // r0
+  id v6; // r1
+  id v7; // r0
+
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurryimagecac_1.isa, a3);
+  result = 0;
+  if ( a3 )
+  {
+    v6 = MEMORY[0x621384](self->_index, "objectForKey:", a3);
+    result = 0;
+    if ( v6 )
+    {
+      -[FlurryImageCache setAsMostRecentlyUsed:](self, "setAsMostRecentlyUsed:", a3);
+      v7 = MEMORY[0x621384](self->_index, "objectForKey:", a3);
+      result = -[FlurryFileCache get:forCurentAgentVersion:](self->_fileCache, "get:forCurentAgentVersion:", v7, 0);
+      if ( !result )
+      {
+        MEMORY[0x621804](self->_index, "removeObjectForKey:", a3);
+        MEMORY[0x621808](self->_lru, "removeObject:", a3);
+        return 0;
+      }
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+4678. -[FlurryImageCache remove:]  (Address: 0x2346a8)
+伪c代码:
+char __cdecl -[FlurryImageCache remove:](FlurryImageCache *self, SEL a2, id a3)
+{
+  char v5; // r6
+  id v6; // r0
+
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurryimagecac_2.isa, a3);
+  v5 = 0;
+  if ( a3 )
+  {
+    v5 = 0;
+    if ( MEMORY[0x621384](self->_index, "objectForKey:", a3) )
+    {
+      v6 = MEMORY[0x621384](self->_index, "objectForKey:", a3);
+      v5 = -[FlurryFileCache remove:forCurentAgentVersion:](self->_fileCache, "remove:forCurentAgentVersion:", v6, 0);
+      MEMORY[0x621804](self->_index, "removeObjectForKey:", a3);
+    }
+    MEMORY[0x621808](self->_lru, "removeObject:", a3);
+  }
+  return v5;
+}
+
+------------------------------
+
+4679. -[FlurryImageCache setAsMostRecentlyUsed:]  (Address: 0x234788)
+伪c代码:
+void __cdecl -[FlurryImageCache setAsMostRecentlyUsed:](FlurryImageCache *self, SEL a2, id a3)
+{
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurryimagecac_3.isa, a3);
+  if ( a3 )
+  {
+    MEMORY[0x621808](self->_lru, "removeObject:", a3);
+    MEMORY[0x6212D0](self->_lru, "addObject:", a3);
+  }
+}
+
+------------------------------
+
+4680. -[FlurryImageCache storedIds]  (Address: 0x234800)
+伪c代码:
+id __cdecl -[FlurryImageCache storedIds](FlurryImageCache *self, SEL a2)
+{
+  return MEMORY[0x62180C](self->_index, "allKeys");
+}
+
+------------------------------
+
+4681. -[FlurryImageCache imageIdToFileName:]  (Address: 0x234824)
+伪c代码:
+id __cdecl -[FlurryImageCache imageIdToFileName:](FlurryImageCache *self, SEL a2, id a3)
+{
+  return MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("flurryImage%@"), a3);
+}
+
+------------------------------
+
+4682. -[FlurryImageCache encodeWithCoder:]  (Address: 0x234854)
+伪c代码:
+void __cdecl -[FlurryImageCache encodeWithCoder:](FlurryImageCache *self, SEL a2, id a3)
+{
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_Flurryimagecac_4.isa);
+  objc_msgSend(a3, "encodeObject:forKey:", self->_index, CFSTR("index"));
+  objc_msgSend(a3, "encodeInt:forKey:", self->_maxImageCached, CFSTR("maxImageCached"));
+  objc_msgSend(a3, "encodeObject:forKey:", self->_lru, CFSTR("lru"));
+  objc_msgSend(
+    a3,
+    "encodeInt64:forKey:",
+    LODWORD(self->_cacheUpdateTimestamp),
+    HIDWORD(self->_cacheUpdateTimestamp),
+    CFSTR("cacheUpdateTimestamp"));
+}
+
+------------------------------
+
+4683. -[FlurryImageCache initWithCoder:]  (Address: 0x234938)
+伪c代码:
+FlurryImageCache *__cdecl -[FlurryImageCache initWithCoder:](FlurryImageCache *self, SEL a2, id a3)
+{
+  FlurryImageCache *v4; // r5
+  id v5; // r0
+  id v6; // r0
+  int v7; // r1
+  objc_super v9; // [sp+0h] [bp-18h] BYREF
+
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___FlurryImageCache;
+  v4 = MEMORY[0x6217F8](&v9, "init");
+  if ( v4 )
+  {
+    v5 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("index"));
+    v4->_index = (NSMutableDictionary *)objc_msgSend(v5, "retain");
+    v4->_maxImageCached = (int)objc_msgSend(a3, "decodeIntForKey:", CFSTR("maxImageCached"));
+    v6 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("lru"));
+    v4->_lru = (NSMutableArray *)objc_msgSend(v6, "retain");
+    LODWORD(v4->_cacheUpdateTimestamp) = objc_msgSend(a3, "decodeInt64ForKey:", CFSTR("cacheUpdateTimestamp"));
+    HIDWORD(v4->_cacheUpdateTimestamp) = v7;
+  }
+  return v4;
+}
+
+------------------------------
+
+4684. -[FlurryImageCache dealloc]  (Address: 0x234a34)
+伪c代码:
+void __cdecl -[FlurryImageCache dealloc](FlurryImageCache *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621358](self->_index, "release");
+  MEMORY[0x6212D4](self->_lru, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___FlurryImageCache;
+  -[FlurryImageCache dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+4685. -[FlurryImageCache fileCache]  (Address: 0x234a98)
+伪c代码:
+FlurryFileCache *__cdecl -[FlurryImageCache fileCache](FlurryImageCache *self, SEL a2)
+{
+  return self->_fileCache;
+}
+
+------------------------------
+
+4686. -[FlurryImageCache setFileCache:]  (Address: 0x234aa8)
+伪c代码:
+void __cdecl -[FlurryImageCache setFileCache:](FlurryImageCache *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 0);
+}
+
+------------------------------
+
+4687. -[FlurryImageCache cacheUpdateTimestamp]  (Address: 0x234acc)
+伪c代码:
+signed __int64 __cdecl -[FlurryImageCache cacheUpdateTimestamp](FlurryImageCache *self, SEL a2)
+{
+  return self->_cacheUpdateTimestamp;
+}
+
+------------------------------
+
+4688. -[FlurryImageCache setCacheUpdateTimestamp:]  (Address: 0x234ae4)
+伪c代码:
+void __cdecl -[FlurryImageCache setCacheUpdateTimestamp:](FlurryImageCache *self, SEL a2, signed __int64 a3)
+{
+  self->_cacheUpdateTimestamp = a3;
+}
+
+------------------------------
+

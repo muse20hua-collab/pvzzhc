@@ -1,0 +1,32 @@
+
+10025. __ZN4Sexy14RenderDevice3D13ReloadEffectsEv  (Address: 0x3f26c8)
+伪c代码:
+int __fastcall Sexy::RenderDevice3D::ReloadEffects(Sexy::RenderDevice3D *this)
+{
+  return 0;
+}
+
+
+10026. __ZN4Sexy14RenderDevice3D13ReloadEffectsEb  (Address: 0x3f26d0)
+伪c代码:
+int __fastcall Sexy::RenderDevice3D::ReloadEffects(Sexy::RenderDevice3D *this, bool a2)
+{
+  return (*(int (__fastcall **)(Sexy::RenderDevice3D *))(*(_DWORD *)this + 284))(this);
+}
+
+
+10027. __ZN4Sexy14RenderDevice3D12SetBltFilterEPFbPvimPKNS_12SexyVertex2DEiPPKNS_5TRectIiEEES1_  (Address: 0x3f26e8)
+伪c代码:
+void Sexy::RenderDevice3D::SetBltFilter()
+{
+  ;
+}
+
+
+10028. __ZN4Sexy14RenderDevice3D17SetDrawPrimFilterEPFbPvimPKNS_12SexyVertex2DEiES1_  (Address: 0x3f26ec)
+伪c代码:
+void Sexy::RenderDevice3D::SetDrawPrimFilter()
+{
+  ;
+}
+

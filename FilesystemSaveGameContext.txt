@@ -1,0 +1,179 @@
+
+10212. __ZN4Sexy25FilesystemSaveGameContext7DestroyEv  (Address: 0x403fcc)
+伪c代码:
+int __fastcall Sexy::FilesystemSaveGameContext::Destroy(int this)
+{
+  if ( this )
+    return (*(int (__fastcall **)(int))(*(_DWORD *)this + 4))(this);
+  return this;
+}
+
+
+10215. __ZN4Sexy25FilesystemSaveGameContextC2EPNS_11UserProfileERKSs  (Address: 0x404024)
+伪c代码:
+void __fastcall Sexy::FilesystemSaveGameContext::FilesystemSaveGameContext(int a1, int a2, int a3)
+{
+  std::string *v6; // [sp+14h] [bp-9Ch]
+
+  *(_DWORD *)a1 = off_546C88;
+  v6 = (std::string *)(a1 + 12);
+  std::string::string((std::string *)(a1 + 12));
+  std::string::string((std::string *)(a1 + 16));
+  Sexy::Buffer::Buffer((_DWORD *)(a1 + 20));
+  *(_DWORD *)(a1 + 8) = a2;
+  std::string::operator=(v6, a3);
+  *(_BYTE *)(a1 + 4) = 0;
+  *(_BYTE *)(a1 + 5) = 0;
+}
+
+
+10216. __ZN4Sexy25FilesystemSaveGameContext9GetPlayerEv  (Address: 0x404228)
+伪c代码:
+int __fastcall Sexy::FilesystemSaveGameContext::GetPlayer(Sexy::FilesystemSaveGameContext *this)
+{
+  return *((_DWORD *)this + 2);
+}
+
+
+10217. __ZN4Sexy25FilesystemSaveGameContext11GetSaveNameEv  (Address: 0x404230)
+伪c代码:
+char *__fastcall Sexy::FilesystemSaveGameContext::GetSaveName(Sexy::FilesystemSaveGameContext *this)
+{
+  return (char *)this + 12;
+}
+
+
+10218. __ZN4Sexy25FilesystemSaveGameContext14GetSegmentNameEv  (Address: 0x404238)
+伪c代码:
+char *__fastcall Sexy::FilesystemSaveGameContext::GetSegmentName(Sexy::FilesystemSaveGameContext *this)
+{
+  return (char *)this + 16;
+}
+
+
+10219. __ZN4Sexy25FilesystemSaveGameContext6UpdateEv  (Address: 0x404240)
+伪c代码:
+void __fastcall Sexy::FilesystemSaveGameContext::Update(Sexy::FilesystemSaveGameContext *this)
+{
+  ;
+}
+
+
+10220. __ZN4Sexy25FilesystemSaveGameContext9IsLoadingEv  (Address: 0x404244)
+伪c代码:
+int __fastcall Sexy::FilesystemSaveGameContext::IsLoading(Sexy::FilesystemSaveGameContext *this)
+{
+  return 0;
+}
+
+
+10221. __ZN4Sexy25FilesystemSaveGameContext8IsSavingEv  (Address: 0x40424c)
+伪c代码:
+int __fastcall Sexy::FilesystemSaveGameContext::IsSaving(Sexy::FilesystemSaveGameContext *this)
+{
+  return 0;
+}
+
+
+10222. __ZN4Sexy25FilesystemSaveGameContext10IsDeletingEv  (Address: 0x404254)
+伪c代码:
+int __fastcall Sexy::FilesystemSaveGameContext::IsDeleting(Sexy::FilesystemSaveGameContext *this)
+{
+  return 0;
+}
+
+
+10223. __ZN4Sexy25FilesystemSaveGameContext8HasErrorEv  (Address: 0x40425c)
+伪c代码:
+int __fastcall Sexy::FilesystemSaveGameContext::HasError(Sexy::FilesystemSaveGameContext *this)
+{
+  return *((unsigned __int8 *)this + 5);
+}
+
+
+10224. __ZN4Sexy25FilesystemSaveGameContext6IsDoneEv  (Address: 0x404264)
+伪c代码:
+bool __fastcall Sexy::FilesystemSaveGameContext::IsDone(Sexy::FilesystemSaveGameContext *this)
+{
+  return !*((_BYTE *)this + 5) && *((_BYTE *)this + 4) != 0;
+}
+
+
+10225. __ZN4Sexy25FilesystemSaveGameContext9GetBufferEv  (Address: 0x40428c)
+伪c代码:
+char *__fastcall Sexy::FilesystemSaveGameContext::GetBuffer(Sexy::FilesystemSaveGameContext *this)
+{
+  return (char *)this + 20;
+}
+
+
+10226. __ZN4Sexy25FilesystemSaveGameContext14SetDisplayNameERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x404294)
+伪c代码:
+void Sexy::FilesystemSaveGameContext::SetDisplayName()
+{
+  ;
+}
+
+
+10227. __ZN4Sexy25FilesystemSaveGameContext14GetDisplayNameEv  (Address: 0x404298)
+伪c代码:
+void *__fastcall Sexy::FilesystemSaveGameContext::GetDisplayName(Sexy::FilesystemSaveGameContext *this)
+{
+  return &Sexy::FilesystemSaveGameContext::mEmptySexyString;
+}
+
+
+10228. __ZN4Sexy25FilesystemSaveGameContext17SetDisplayDetailsERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x4042a8)
+伪c代码:
+void Sexy::FilesystemSaveGameContext::SetDisplayDetails()
+{
+  ;
+}
+
+
+10229. __ZN4Sexy25FilesystemSaveGameContext17GetDisplayDetailsEv  (Address: 0x4042ac)
+伪c代码:
+void *__fastcall Sexy::FilesystemSaveGameContext::GetDisplayDetails(Sexy::FilesystemSaveGameContext *this)
+{
+  return &Sexy::FilesystemSaveGameContext::mEmptySexyString;
+}
+
+
+10230. __ZN4Sexy25FilesystemSaveGameContext15SetIconFilenameERKSs  (Address: 0x4042bc)
+伪c代码:
+void Sexy::FilesystemSaveGameContext::SetIconFilename()
+{
+  ;
+}
+
+
+10231. __ZN4Sexy25FilesystemSaveGameContext15GetIconFilenameEv  (Address: 0x4042c0)
+伪c代码:
+void *__fastcall Sexy::FilesystemSaveGameContext::GetIconFilename(Sexy::FilesystemSaveGameContext *this)
+{
+  return &Sexy::FilesystemSaveGameContext::mEmptyString;
+}
+
+
+10236. __ZN4Sexy25FilesystemSaveGameContextD0Ev  (Address: 0x404348)
+伪c代码:
+void __fastcall Sexy::FilesystemSaveGameContext::~FilesystemSaveGameContext(Sexy::FilesystemSaveGameContext *this)
+{
+  *(_DWORD *)this = off_546C88;
+  Sexy::Buffer::~Buffer((Sexy::FilesystemSaveGameContext *)((char *)this + 20));
+  std::string::~string((Sexy::FilesystemSaveGameContext *)((char *)this + 16));
+  std::string::~string((Sexy::FilesystemSaveGameContext *)((char *)this + 12));
+  operator delete(this);
+}
+
+
+10237. __ZN4Sexy25FilesystemSaveGameContextD1Ev  (Address: 0x4044cc)
+伪c代码:
+void __fastcall Sexy::FilesystemSaveGameContext::~FilesystemSaveGameContext(Sexy::FilesystemSaveGameContext *this)
+{
+  *(_DWORD *)this = off_546C88;
+  Sexy::Buffer::~Buffer((Sexy::FilesystemSaveGameContext *)((char *)this + 20));
+  std::string::~string((Sexy::FilesystemSaveGameContext *)((char *)this + 16));
+  std::string::~string((Sexy::FilesystemSaveGameContext *)((char *)this + 12));
+}
+

@@ -1,0 +1,473 @@
+
+4154. __ZN11LegalWidgetC2EP7LawnAppN4Sexy5TRectIiEEi  (Address: 0x1d0400)
+伪c代码:
+void __fastcall LegalWidget::LegalWidget(int a1, int a2, int *a3, int a4)
+{
+  Sexy::SexyAppBase *v5; // r4
+  int Boolean; // r4
+  int v7; // r1
+  Sexy::SexyAppBase *v8; // r4
+  Sexy::Widget *NewCheckbox; // r1
+  int v10; // r4
+  int v11; // r1
+  int v12; // r4
+  int v13; // r0
+  int v14; // r4
+  int v15; // r0
+  int v16; // r4
+  int v17; // r1
+  int v18; // r6
+  int v19; // r1
+  __int64 v20; // r2
+  int v21; // r0
+  _DWORD *v22; // r5
+  __int64 v23; // r2
+  int v24; // lr
+  int v25; // r0
+  int v26; // [sp+1Ch] [bp-16Ch]
+  int v31[4]; // [sp+30h] [bp-158h] BYREF
+  int v32[2]; // [sp+40h] [bp-148h] BYREF
+  __int64 v33; // [sp+48h] [bp-140h]
+  char v34; // [sp+57h] [bp-131h] BYREF
+  _BYTE v35[8]; // [sp+58h] [bp-130h] BYREF
+  _BYTE v36[8]; // [sp+60h] [bp-128h] BYREF
+  _BYTE v37[8]; // [sp+68h] [bp-120h] BYREF
+  _BYTE v38[8]; // [sp+70h] [bp-118h] BYREF
+  _BYTE v39[8]; // [sp+78h] [bp-110h] BYREF
+  _BYTE v40[8]; // [sp+80h] [bp-108h] BYREF
+  _BYTE v41[8]; // [sp+88h] [bp-100h] BYREF
+  _BYTE v42[8]; // [sp+90h] [bp-F8h] BYREF
+  _BYTE v43[8]; // [sp+98h] [bp-F0h] BYREF
+  _BYTE v44[8]; // [sp+A0h] [bp-E8h] BYREF
+  _BYTE v45[8]; // [sp+A8h] [bp-E0h] BYREF
+  _BYTE v46[8]; // [sp+B0h] [bp-D8h] BYREF
+  _BYTE v47[8]; // [sp+B8h] [bp-D0h] BYREF
+  _BYTE v48[8]; // [sp+C0h] [bp-C8h] BYREF
+  _BYTE v49[8]; // [sp+C8h] [bp-C0h] BYREF
+  _BYTE v50[8]; // [sp+D0h] [bp-B8h] BYREF
+  _BYTE v51[8]; // [sp+D8h] [bp-B0h] BYREF
+  _BYTE v52[8]; // [sp+E0h] [bp-A8h] BYREF
+  Sexy::Widget *v53; // [sp+E8h] [bp-A0h]
+  int v54; // [sp+ECh] [bp-9Ch]
+  int v55; // [sp+F0h] [bp-98h]
+  int v56; // [sp+F4h] [bp-94h]
+
+  v53 = (Sexy::Widget *)a1;
+  Sexy::Widget::Widget((Sexy::Widget *)a1);
+  *(_DWORD *)a1 = off_541898;
+  *(_DWORD *)(a1 + 152) = &off_541A0C;
+  *(_DWORD *)(a1 + 156) = &off_541A18;
+  v26 = a1 + 152;
+  v54 = a1 + 164;
+  std::wstring::basic_string(a1 + 164);
+  v55 = a1 + 168;
+  std::wstring::basic_string(a1 + 168);
+  v56 = a1 + 180;
+  std::wstring::basic_string(a1 + 180);
+  *(_DWORD *)(a1 + 160) = a2;
+  *(_DWORD *)(a1 + 172) = 0;
+  *(_DWORD *)(a1 + 176) = 0;
+  a3[1] = 0;
+  if ( a4 == 4 )
+  {
+    std::wstring::operator=(v54, &unk_4E70D4);
+    std::wstring::operator=(v55, &unk_4E72DC);
+  }
+  else if ( a4 == 3 )
+  {
+    v34 = 1;
+    v5 = *(Sexy::SexyAppBase **)(a1 + 160);
+    std::allocator<char>::allocator(v36, a1);
+    std::string::string(v35, "UsageSharing", v36);
+    Boolean = Sexy::SexyAppBase::RegistryReadBoolean(v5, (const std::string *)v35, (bool *)&v34);
+    std::string::~string((std::string *)v35);
+    std::allocator<char>::~allocator(v36);
+    if ( !Boolean )
+    {
+      v8 = *(Sexy::SexyAppBase **)(a1 + 160);
+      std::allocator<char>::allocator(v38, v7);
+      std::string::string(v37, "UsageSharing", v38);
+      Sexy::SexyAppBase::RegistryWriteBoolean(v8, (const std::string *)v37, v34);
+      std::string::~string((std::string *)v37);
+      std::allocator<char>::~allocator(v38);
+    }
+    NewCheckbox = (Sexy::Widget *)MakeNewCheckbox(3, v26, v34);
+    *(_DWORD *)(a1 + 172) = NewCheckbox;
+    Sexy::WidgetContainer::AddWidget((Sexy::WidgetContainer *)a1, NewCheckbox);
+    std::wstring::operator=(v54, &unk_4E7284);
+    v10 = *(_DWORD *)(a1 + 160);
+    std::allocator<char>::allocator(v42, v11);
+    std::string::string(v41, "POPCAP", v42);
+    LawnApp::GetMD5Hash((std::string *)v40, v10, (std::string *)v41);
+    Sexy::StringToSexyString((Sexy *)v39, (const std::string *)v40);
+    std::wstring::operator=(v56, v39);
+    std::wstring::~wstring(v39);
+    std::string::~string((std::string *)v40);
+    std::string::~string((std::string *)v41);
+    std::allocator<char>::~allocator(v42);
+    if ( v34 )
+    {
+      TodStringTranslate((int)v44, unk_4E71E8);
+      v12 = std::wstring::c_str(v44);
+      v13 = std::wstring::c_str(v56);
+      Sexy::StrFormat(v43, v12, v13);
+      std::wstring::operator=(v55, v43);
+      std::wstring::~wstring(v43);
+      std::wstring::~wstring(v44);
+    }
+    else
+    {
+      TodStringTranslate((int)v46, unk_4E7234);
+      v14 = std::wstring::c_str(v46);
+      v15 = std::wstring::c_str(v56);
+      Sexy::StrFormat(v45, v14, v15);
+      std::wstring::operator=(v55, v45);
+      std::wstring::~wstring(v45);
+      std::wstring::~wstring(v46);
+    }
+  }
+  else
+  {
+    std::allocator<wchar_t>::allocator(v48);
+    std::wstring::basic_string(v47, &unk_4E7308, v48);
+    *(_DWORD *)(a1 + 176) = MakeButton(a4, (Sexy::ButtonListener *)(a1 + 156), (int)v47);
+    std::wstring::~wstring(v47);
+    std::allocator<wchar_t>::~allocator(v48);
+    Sexy::WidgetContainer::AddWidget((Sexy::WidgetContainer *)a1, *(Sexy::Widget **)(a1 + 176));
+    std::wstring::operator=(v54, &unk_4E7358);
+    switch ( a4 )
+    {
+      case 2:
+        std::wstring::operator=(v55, &unk_4E743C);
+        break;
+      case 1:
+        std::wstring::operator=(v55, &unk_4E73F0);
+        break;
+      case 0:
+        std::wstring::operator=(v55, &unk_4E73B0);
+        break;
+    }
+  }
+  v16 = Sexy::LegalDialog_Pad;
+  v17 = *(_DWORD *)(a1 + 176);
+  if ( v17 )
+  {
+    *(_DWORD *)(v17 + 52) = *(_DWORD *)(Sexy::IMAGE_BUTTON_LEFT + 24);
+    v18 = *(_DWORD *)(a1 + 176);
+    *(_DWORD *)(v18 + 48) = (*(int (__fastcall **)(int, int))(*(_DWORD *)Sexy::FONT_DWARVENTODCRAFT18 + 36))(
+                              Sexy::FONT_DWARVENTODCRAFT18,
+                              v18 + 156)
+                          + 2 * *(_DWORD *)(Sexy::IMAGE_BUTTON_LEFT + 20);
+    *(_DWORD *)(*(_DWORD *)(a1 + 176) + 40) = *(_DWORD *)(a1 + 40)
+                                            + (a3[2] - *(_DWORD *)(*(_DWORD *)(a1 + 176) + 48)) / 2;
+    v19 = a3[1];
+    v20 = *((_QWORD *)a3 + 1);
+    v32[0] = *a3;
+    v32[1] = v19;
+    v33 = v20;
+    TodDrawStringWrapped(0, v54, v32, Sexy::FONT_BRIANNETOD16, &Sexy::Color::Black, 2, 0, 0);
+    TodDrawStringWrapped(0, v55, a3, Sexy::FONT_BRIANNETOD12, &Sexy::Color::Black, 2, 0, 0);
+    *(_DWORD *)(*(_DWORD *)(a1 + 176) + 44) = dword_592404;
+  }
+  else if ( a4 == 4 )
+  {
+    a3[1] = (a3[3] - TodDrawStringWrapped(0, v55, a3, Sexy::FONT_BRIANNETOD12, &Sexy::Color::Black, 2, 0, 0) - 2 * v16)
+          / 2;
+  }
+  v21 = *(_DWORD *)(a1 + 172);
+  if ( v21 )
+  {
+    (*(void (__fastcall **)(int, int, int, _DWORD, _DWORD))(*(_DWORD *)v21 + 184))(
+      v21,
+      *(_DWORD *)(a1 + 40) + v16,
+      *(_DWORD *)(a1 + 44) + v16,
+      *(_DWORD *)(Sexy::IMAGE_OPTIONS_CHECKBOX0 + 20),
+      *(_DWORD *)(Sexy::IMAGE_OPTIONS_CHECKBOX0 + 24));
+    std::allocator<wchar_t>::allocator(v50);
+    std::wstring::basic_string(v49, unk_4E71E8, v50);
+    TodDrawStringWrapped(0, (int)v49, a3, Sexy::FONT_BRIANNETOD12, &Sexy::Color::Black, 2, 0, 0);
+    std::allocator<wchar_t>::allocator(v52);
+    std::wstring::basic_string(v51, unk_4E7234, v52);
+    TodDrawStringWrapped(0, (int)v51, a3, Sexy::FONT_BRIANNETOD12, &Sexy::Color::Black, 2, 0, 0);
+    std::wstring::~wstring(v51);
+    std::allocator<wchar_t>::~allocator(v52);
+    std::wstring::~wstring(v49);
+    std::allocator<wchar_t>::~allocator(v50);
+    v23 = *(_QWORD *)(Sexy::IMAGE_OPTIONS_CHECKBOX0 + 20);
+    v22 = a3 + 2;
+    v24 = a3[2];
+    v25 = a3[1] + (HIDWORD(v23) - *(_DWORD *)(Sexy::FONT_BRIANNETOD12 + 12)) / 2;
+    v31[0] = v23 + *(_DWORD *)(*(_DWORD *)(a1 + 172) + 40);
+    v31[1] = v25;
+    v31[2] = v24 - v31[0];
+    v31[3] = HIDWORD(v23);
+    TodDrawStringWrapped(0, v54, v31, Sexy::FONT_BRIANNETOD16, &Sexy::Color::Black, 5, 0, 0);
+  }
+  else
+  {
+    v22 = a3 + 2;
+  }
+  Sexy::Widget::Resize(v53, *a3, a3[1], *v22 - v16, a3[3]);
+}
+
+
+4155. __ZThn156_N11LegalWidget11ButtonPressEi  (Address: 0x1d114c)
+伪c代码:
+int __fastcall `non-virtual thunk to'LegalWidget::ButtonPress(LegalWidget *this, int a2)
+{
+  return (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 1) + 216))(*((_DWORD *)this + 1), Sexy::SOUND_TAP);
+}
+
+
+4156. __ZN11LegalWidget11ButtonPressEi  (Address: 0x1d1178)
+伪c代码:
+int __fastcall LegalWidget::ButtonPress(LegalWidget *this, int a2)
+{
+  return (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 40) + 216))(*((_DWORD *)this + 40), Sexy::SOUND_TAP);
+}
+
+
+4192. __ZThn156_N11LegalWidget13ButtonDepressEi  (Address: 0x1d1a8c)
+伪c代码:
+int __fastcall `non-virtual thunk to'LegalWidget::ButtonDepress(LegalWidget *this, int a2)
+{
+  return LegalWidget::ButtonDepress((LegalWidget *)((char *)this - 156), a2);
+}
+
+
+4193. __ZN11LegalWidget13ButtonDepressEi  (Address: 0x1d1aa0)
+伪c代码:
+void __fastcall LegalWidget::ButtonDepress(LegalWidget *this, int a2)
+{
+  int v2; // r4
+  void (__fastcall *v3)(int, _BYTE *, _DWORD); // r5
+  _BYTE *v4; // r0
+  int v5; // r4
+  void (__fastcall *v6)(int, _BYTE *, _DWORD); // r5
+  int v7; // r4
+  void (__fastcall *v8)(int, _BYTE *, _DWORD); // r5
+  _BYTE v9[8]; // [sp+8h] [bp-C0h] BYREF
+  _BYTE v10[8]; // [sp+10h] [bp-B8h] BYREF
+  _BYTE v11[8]; // [sp+18h] [bp-B0h] BYREF
+  _BYTE v12[8]; // [sp+20h] [bp-A8h] BYREF
+  _BYTE v13[8]; // [sp+28h] [bp-A0h] BYREF
+  _BYTE v14[8]; // [sp+30h] [bp-98h] BYREF
+
+  if ( a2 == 2 )
+  {
+    v7 = *((_DWORD *)this + 40);
+    v8 = *(void (__fastcall **)(int, _BYTE *, _DWORD))(*(_DWORD *)v7 + 168);
+    TodStringTranslate((int)v14, unk_4E71B0);
+    Sexy::WStringToString(v13, v14, 0);
+    v8(v7, v13, 0);
+    std::string::~string((std::string *)v13);
+    v4 = v14;
+  }
+  else if ( a2 == 1 )
+  {
+    v5 = *((_DWORD *)this + 40);
+    v6 = *(void (__fastcall **)(int, _BYTE *, _DWORD))(*(_DWORD *)v5 + 168);
+    TodStringTranslate((int)v12, unk_4E7168);
+    Sexy::WStringToString(v11, v12, 0);
+    v6(v5, v11, 0);
+    std::string::~string((std::string *)v11);
+    v4 = v12;
+  }
+  else
+  {
+    if ( a2 )
+      return;
+    v2 = *((_DWORD *)this + 40);
+    v3 = *(void (__fastcall **)(int, _BYTE *, _DWORD))(*(_DWORD *)v2 + 168);
+    TodStringTranslate((int)v10, unk_4E712C);
+    Sexy::WStringToString(v9, v10, 0);
+    v3(v2, v9, 0);
+    std::string::~string((std::string *)v9);
+    v4 = v10;
+  }
+  std::wstring::~wstring(v4);
+}
+
+
+4194. __ZThn152_N11LegalWidget15CheckboxCheckedEib  (Address: 0x1d1e04)
+伪c代码:
+int __fastcall `non-virtual thunk to'LegalWidget::CheckboxChecked(LegalWidget *this, int a2, bool a3)
+{
+  return LegalWidget::CheckboxChecked((LegalWidget *)((char *)this - 152), a2, a3);
+}
+
+
+4195. __ZN11LegalWidget15CheckboxCheckedEib  (Address: 0x1d1e18)
+伪c代码:
+void __fastcall LegalWidget::CheckboxChecked(LegalWidget *this, int a2, Sexy *a3)
+{
+  char *v3; // r4
+  int v4; // r5
+  int v5; // r0
+  _BYTE *v6; // r0
+  int v7; // r5
+  int v8; // r0
+  bool v9; // r1
+  char *v10; // [sp+4h] [bp-CCh]
+  _BYTE v13[8]; // [sp+10h] [bp-C0h] BYREF
+  _BYTE v14[8]; // [sp+18h] [bp-B8h] BYREF
+  _BYTE v15[8]; // [sp+20h] [bp-B0h] BYREF
+  _BYTE v16[8]; // [sp+28h] [bp-A8h] BYREF
+  _BYTE v17[8]; // [sp+30h] [bp-A0h] BYREF
+  _BYTE v18[8]; // [sp+38h] [bp-98h] BYREF
+
+  v10 = (char *)*((_DWORD *)this + 40);
+  std::allocator<char>::allocator(v14, a2);
+  std::string::string(v13, "UsageSharing", v14);
+  Sexy::SexyAppBase::RegistryWriteBoolean((Sexy::SexyAppBase *)v10, (const std::string *)v13, (bool)a3);
+  std::string::~string((std::string *)v13);
+  std::allocator<char>::~allocator(v14);
+  v3 = (char *)this + 168;
+  if ( a3 )
+  {
+    TodStringTranslate((int)v16, unk_4E71E8);
+    v4 = std::wstring::c_str(v16);
+    v5 = std::wstring::c_str((char *)this + 180);
+    Sexy::StrFormat(v15, v4, v5);
+    std::wstring::operator=(v3, v15);
+    std::wstring::~wstring(v15);
+    v6 = v16;
+  }
+  else
+  {
+    TodStringTranslate((int)v18, unk_4E7234);
+    v7 = std::wstring::c_str(v18);
+    v8 = std::wstring::c_str((char *)this + 180);
+    Sexy::StrFormat(v17, v7, v8);
+    std::wstring::operator=(v3, v17);
+    std::wstring::~wstring(v17);
+    v6 = v18;
+  }
+  std::wstring::~wstring(v6);
+  if ( !a3 )
+    Sexy::LogEvent((Sexy *)&loc_7548, 0, 0, 0, 0, v10);
+  Sexy::EnableMetrics(a3, v9);
+}
+
+
+4196. __ZN11LegalWidget4DrawEPN4Sexy8GraphicsE  (Address: 0x1d21b4)
+伪c代码:
+int __fastcall LegalWidget::Draw(LegalWidget *this, Sexy::Graphics *a2)
+{
+  int v3; // r0
+  int v4; // r6
+  int v5; // r12
+  int v6; // r1
+  int v7; // r1
+  int v8; // r10
+  int v9; // r0
+  int v10; // r5
+  int result; // r0
+  int v12; // r5
+  int v13; // r6
+  int v14; // r6
+  int v15; // r0
+  int v16; // [sp+14h] [bp-64h]
+  int v17; // [sp+18h] [bp-60h]
+  int v19[3]; // [sp+20h] [bp-58h] BYREF
+  int v20; // [sp+2Ch] [bp-4Ch]
+  int v21; // [sp+30h] [bp-48h] BYREF
+  int v22; // [sp+34h] [bp-44h]
+  int v23; // [sp+38h] [bp-40h]
+  int v24; // [sp+3Ch] [bp-3Ch]
+  char v25[16]; // [sp+40h] [bp-38h] BYREF
+  int v26[10]; // [sp+50h] [bp-28h] BYREF
+
+  Sexy::Widget::Draw(this, a2);
+  v16 = Sexy::FONT_BRIANNETOD12;
+  v17 = Sexy::FONT_BRIANNETOD16;
+  Sexy::Color::Color((Sexy::Color *)v26, 40, 50, 90);
+  Sexy::Color::Color((Sexy::Color *)v25, 204, 36, 29);
+  (*(void (__fastcall **)(int *, LegalWidget *))(*(_DWORD *)this + 8))(&v21, this);
+  if ( *((_DWORD *)this + 43) )
+  {
+    v3 = TodDrawStringWrapped(0, (int)this + 164, &v21, v17, &Sexy::Color::Black, 5, 0, 0);
+    v4 = Sexy::LegalDialog_Btn_Pad;
+    v5 = *(_DWORD *)(Sexy::IMAGE_OPTIONS_CHECKBOX0 + 24);
+    v6 = *(_DWORD *)(Sexy::IMAGE_OPTIONS_CHECKBOX0 + 20) + *(_DWORD *)(*((_DWORD *)this + 43) + 40);
+    v19[0] = v6 - Sexy::LegalDialog_Btn_Pad / 2;
+    v7 = v23 - v6;
+    v8 = v22 + (v5 - v3) / 2;
+    if ( v8 < v22 )
+      v8 = v22;
+    v19[1] = v8;
+    v19[2] = v7;
+    v20 = v3;
+    v22 = v8;
+    v9 = TodDrawStringWrapped((int)a2, (int)this + 164, v19, v17, v26, 2, 0, 1);
+    if ( v9 < v20 )
+      v9 = v20;
+    v10 = v9 + v8 + 2 * v4;
+    v22 = v10;
+    result = TodDrawStringWrapped((int)a2, (int)this + 168, &v21, v16, v26, 2, 0, 1);
+    v22 = v10 + result;
+  }
+  else
+  {
+    v12 = Sexy::LegalDialog_Pad;
+    v22 += Sexy::LegalDialog_Pad;
+    v13 = v22;
+    v14 = v13 + TodDrawStringWrapped((int)a2, (int)this + 164, &v21, v17, v26, 2, 0, 1);
+    v22 = v14;
+    v15 = *((_DWORD *)this + 44);
+    if ( v15 )
+      v24 = v12 - v14 + *(_DWORD *)(v15 + 44);
+    else
+      v24 = v12 - v14 + *((_DWORD *)this + 13);
+    return TodDrawStringWrapped((int)a2, (int)this + 168, &v21, v16, v26, 5, 0, 1) + v14;
+  }
+  return result;
+}
+
+
+4197. __ZN11LegalWidgetD0Ev  (Address: 0x1d2440)
+伪c代码:
+void __fastcall LegalWidget::~LegalWidget(LegalWidget *this)
+{
+  *(_DWORD *)this = off_541898;
+  *((_DWORD *)this + 38) = &off_541A0C;
+  *((_DWORD *)this + 39) = &off_541A18;
+  Sexy::WidgetContainer::RemoveAllWidgets(this, 1, 1);
+  std::wstring::~wstring((char *)this + 180);
+  std::wstring::~wstring((char *)this + 168);
+  std::wstring::~wstring((char *)this + 164);
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+
+
+4198. __ZN11LegalWidgetD1Ev  (Address: 0x1d2670)
+伪c代码:
+void __fastcall LegalWidget::~LegalWidget(LegalWidget *this)
+{
+  LegalWidget::~LegalWidget(this);
+}
+
+
+4199. __ZN11LegalWidgetD2Ev  (Address: 0x1d2680)
+伪c代码:
+void __fastcall LegalWidget::~LegalWidget(LegalWidget *this)
+{
+  *(_DWORD *)this = off_541898;
+  *((_DWORD *)this + 38) = &off_541A0C;
+  *((_DWORD *)this + 39) = &off_541A18;
+  Sexy::WidgetContainer::RemoveAllWidgets(this, 1, 1);
+  std::wstring::~wstring((char *)this + 180);
+  std::wstring::~wstring((char *)this + 168);
+  std::wstring::~wstring((char *)this + 164);
+  Sexy::Widget::~Widget(this);
+}
+
+
+4203. __GLOBAL__I__ZN11LegalWidgetC2EP7LawnAppN4Sexy5TRectIiEEi  (Address: 0x1d30a4)
+伪c代码:
+int __fastcall `global constructor keyed to'LegalWidget::LegalWidget(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

@@ -1,0 +1,1390 @@
+8392. -[FBDialog shouldRotateToOrientation:]  (Address: 0x343efc)
+伪c代码:
+char __cdecl -[FBDialog shouldRotateToOrientation:](FBDialog *self, SEL a2, int a3)
+{
+  char v3; // r3
+
+  v3 = 0;
+  if ( self->_orientation != a3 )
+    return (unsigned int)(a3 - 3) < 2 || a3 == 1 || a3 == 2;
+  return v3;
+}
+
+------------------------------
+
+8393. -[FBDialog dialogWillAppear]  (Address: 0x343f50)
+伪c代码:
+void __cdecl -[FBDialog dialogWillAppear](FBDialog *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+8394. -[FBDialog dialogWillDisappear]  (Address: 0x343f54)
+伪c代码:
+void __cdecl -[FBDialog dialogWillDisappear](FBDialog *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+8395. -[FBDialog params]  (Address: 0x343f58)
+伪c代码:
+NSMutableDictionary *__cdecl -[FBDialog params](FBDialog *self, SEL a2)
+{
+  return self->_params;
+}
+
+------------------------------
+
+8396. -[FBDialog delegate]  (Address: 0x343f6c)
+伪c代码:
+FBDialogDelegate *__cdecl -[FBDialog delegate](FBDialog *self, SEL a2)
+{
+  return self->_delegate;
+}
+
+------------------------------
+
+8397. -[FBDialog setDelegate:]  (Address: 0x343f80)
+伪c代码:
+void __cdecl -[FBDialog setDelegate:](FBDialog *self, SEL a2, id a3)
+{
+  self->_delegate = (FBDialogDelegate *)a3;
+}
+
+------------------------------
+
+8398. -[FBDialog addRoundedRectToPath:rect:radius:]  (Address: 0x343f94)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[FBDialog addRoundedRectToPath:rect:radius:](FBDialog *self, SEL a2, CGContext *a3, CGRect a4, float a5)
+{
+  float32x2_t v5; // d0
+  float32x2_t v6; // d8
+  float32x2_t v7; // d9
+  float32x2_t v8; // d10
+  CGRect v10; // r0 OVERLAPPED
+  CGFloat MinX; // r6
+  CGFloat MinY; // r0
+  CGFloat v13; // s2
+  float Width; // r6
+  CGFloat v15; // s22
+  CGFloat v16; // s0
+  CGFloat y2; // [sp+0h] [bp-68h]
+  CGRect v18; // [sp+10h] [bp-58h] BYREF
+  CGRect rect; // [sp+20h] [bp-48h] BYREF
+
+  rect = a4;
+  CGContextBeginPath(a3);
+  CGContextSaveGState(a3);
+  v10.origin.y = rect.origin.x;
+  v10.size = (CGSize)__PAIR64__(LODWORD(a4.size.height), LODWORD(a4.origin.y));
+  if ( a5 == 0.0 )
+  {
+    v10.origin = (CGPoint)__PAIR64__(LODWORD(a4.origin.y), LODWORD(rect.origin.x));
+    v10.size.width = rect.size.width;
+    MinX = CGRectGetMinX(v10);
+    MinY = CGRectGetMinY(rect);
+    CGContextTranslateCTM(a3, MinX, MinY);
+    CGContextAddRect(a3, rect);
+  }
+  else
+  {
+    y2 = rect.size.height;
+    v10.size.height = rect.size.width;
+    v7.i32[0] = -0.5;
+    CGRectInset(&v18, *(CGRect *)((char *)&v10 + 4), 0.5, 0.5);
+    CGRectOffset(&rect, v18, 0.5, 0.5);
+    v8.i32[0] = CGRectGetMinX(rect);
+    LODWORD(v13) = vadd_f32(v8, v7).u32[0];
+    v5.i32[0] = CGRectGetMinY(rect);
+    v8.i32[0] = 0.5;
+    CGContextTranslateCTM(a3, v13, vadd_f32(v5, v7).f32[0]);
+    CGContextScaleCTM(a3, a5, a5);
+    Width = CGRectGetWidth(rect);
+    v7.f32[0] = CGRectGetHeight(rect) / a5;
+    v6.f32[0] = Width / a5;
+    LODWORD(v15) = vmul_f32(v7, v8).u32[0];
+    CGContextMoveToPoint(a3, Width / a5, v15);
+    LODWORD(v16) = vmul_f32(v6, v8).u32[0];
+    CGContextAddArcToPoint(a3, Width / a5, v7.f32[0], v16, v7.f32[0], 1.0);
+    CGContextAddArcToPoint(a3, 0.0, v7.f32[0], 0.0, v15, 1.0);
+    CGContextAddArcToPoint(a3, 0.0, 0.0, v16, 0.0, 1.0);
+    CGContextAddArcToPoint(a3, v6.f32[0], 0.0, v6.f32[0], v15, 1.0);
+  }
+  CGContextClosePath(a3);
+  CGContextRestoreGState(a3);
+}
+
+------------------------------
+
+8399. -[FBDialog updateWebOrientation]  (Address: 0x3441d0)
+伪c代码:
+void __cdecl -[FBDialog updateWebOrientation](FBDialog *self, SEL a2)
+{
+  UIApplication *v3; // r0
+
+  v3 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  if ( (char *)MEMORY[0x621660](v3, "statusBarOrientation") - 3 > (char *)1 )
+    MEMORY[0x62165C](
+      self->_webView,
+      "stringByEvaluatingJavaScriptFromString:",
+      CFSTR("document.body.removeAttribute('orientation');"));
+  else
+    MEMORY[0x62165C](
+      self->_webView,
+      "stringByEvaluatingJavaScriptFromString:",
+      CFSTR("document.body.setAttribute('orientation', 90);"));
+}
+
+------------------------------
+
+8400. -[FBDialog addObservers]  (Address: 0x344258)
+伪c代码:
+void __cdecl -[FBDialog addObservers](FBDialog *self, SEL a2)
+{
+  NSNotificationCenter *v3; // r0
+  NSNotificationCenter *v4; // r0
+  NSNotificationCenter *v5; // r0
+
+  v3 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+    v3,
+    "addObserver:selector:name:object:",
+    self,
+    "deviceOrientationDidChange:",
+    CFSTR("UIDeviceOrientationDidChangeNotification"),
+    0);
+  v4 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+    v4,
+    "addObserver:selector:name:object:",
+    self,
+    "keyboardWillShow:",
+    CFSTR("UIKeyboardWillShowNotification"),
+    0);
+  v5 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+    v5,
+    "addObserver:selector:name:object:",
+    self,
+    "keyboardWillHide:",
+    CFSTR("UIKeyboardWillHideNotification"),
+    0);
+}
+
+------------------------------
+
+8401. -[FBDialog removeObservers]  (Address: 0x344358)
+伪c代码:
+void __cdecl -[FBDialog removeObservers](FBDialog *self, SEL a2)
+{
+  NSNotificationCenter *v3; // r0
+  NSNotificationCenter *v4; // r0
+  NSNotificationCenter *v5; // r0
+
+  v3 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userKeywords](
+    v3,
+    "removeObserver:name:object:",
+    self,
+    CFSTR("UIDeviceOrientationDidChangeNotification"),
+    0);
+  v4 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userKeywords](
+    v4,
+    "removeObserver:name:object:",
+    self,
+    CFSTR("UIKeyboardWillShowNotification"),
+    0);
+  v5 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  -[GADMAdNetworkConnector userKeywords](
+    v5,
+    "removeObserver:name:object:",
+    self,
+    CFSTR("UIKeyboardWillHideNotification"),
+    0);
+}
+
+------------------------------
+
+8402. -[FBDialog postDismissCleanup]  (Address: 0x344434)
+伪c代码:
+void __cdecl -[FBDialog postDismissCleanup](FBDialog *self, SEL a2)
+{
+  -[FBDialog removeObservers](self, "removeObservers");
+  MEMORY[0x622420](self, "removeFromSuperview");
+  MEMORY[0x621678](self->_modalBackgroundView, "removeFromSuperview");
+}
+
+------------------------------
+
+8403. -[FBDialog dismiss:]  (Address: 0x344488)
+伪c代码:
+void __cdecl -[FBDialog dismiss:](FBDialog *self, SEL a2, char a3)
+{
+  -[FBDialog dialogWillDisappear](self, "dialogWillDisappear");
+  MEMORY[0x621A50](self->_loadingURL, "release");
+  self->_loadingURL = 0;
+  if ( a3 )
+  {
+    MEMORY[0x621534](&OBJC_CLASS___UIView, "beginAnimations:context:", 0, 0);
+    MEMORY[0x621538](&OBJC_CLASS___UIView, "setAnimationDuration:", 0x40000000, 1070805811);
+    MEMORY[0x621540](&OBJC_CLASS___UIView, "setAnimationDelegate:", self);
+    MEMORY[0x621544](&OBJC_CLASS___UIView, "setAnimationDidStopSelector:", "postDismissCleanup");
+    MEMORY[0x622424](self, "setAlpha:", 0);
+    MEMORY[0x621550](&OBJC_CLASS___UIView, "commitAnimations");
+  }
+  else
+  {
+    -[FBDialog postDismissCleanup](self, "postDismissCleanup");
+  }
+}
+
+------------------------------
+
+8404. -[FBDialog cancel]  (Address: 0x3445cc)
+伪c代码:
+void __cdecl -[FBDialog cancel](FBDialog *self, SEL a2)
+{
+  -[FBDialog dialogDidCancel:](self, "dialogDidCancel:", 0);
+}
+
+------------------------------
+
+8405. -[FBDialog webView:shouldStartLoadWithRequest:navigationType:]  (Address: 0x3445ec)
+伪c代码:
+char __cdecl -[FBDialog webView:shouldStartLoadWithRequest:navigationType:](
+        FBDialog *self,
+        SEL a2,
+        id a3,
+        id a4,
+        int a5)
+{
+  id v7; // r6
+  id v8; // r0
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  id v12; // r4
+  id v13; // r0
+  id v14; // r0
+  NSDictionary *v15; // r6
+  id v16; // r0
+  NSError *v17; // r0
+  const char *v18; // r1
+  unsigned __int8 v19; // r0
+  bool v20; // zf
+  char v21; // r1
+  unsigned __int8 v22; // r0
+  UIApplication *v23; // r5
+  id v24; // r0
+
+  v7 = objc_msgSend(a4, "URL", a3);
+  v8 = objc_msgSend(v7, "scheme");
+  if ( (unsigned __int8)objc_msgSend(v8, "isEqualToString:", CFSTR("fbconnect")) )
+  {
+    v9 = objc_msgSend(v7, "resourceSpecifier");
+    v10 = objc_msgSend(v9, "substringToIndex:", 8);
+    if ( (unsigned __int8)objc_msgSend(v10, "isEqualToString:", CFSTR("//cancel")) )
+    {
+      v11 = objc_msgSend(v7, "absoluteString");
+      v12 = -[FBDialog getStringFromUrl:needle:](self, "getStringFromUrl:needle:", v11, CFSTR("error_code="));
+      v13 = objc_msgSend(v7, "absoluteString");
+      v14 = -[FBDialog getStringFromUrl:needle:](self, "getStringFromUrl:needle:", v13, CFSTR("error_msg="));
+      if ( v12 )
+      {
+        v15 = MEMORY[0x621ABC](&OBJC_CLASS___NSDictionary, "dictionaryWithObject:forKey:", v14, CFSTR("error_msg"));
+        v16 = objc_msgSend(v12, "intValue");
+        v17 = MEMORY[0x621600](
+                &OBJC_CLASS___NSError,
+                "errorWithDomain:code:userInfo:",
+                CFSTR("facebookErrDomain"),
+                v16,
+                v15);
+        -[FBDialog dismissWithError:animated:](self, "dismissWithError:animated:", v17, 1);
+        return 0;
+      }
+      v18 = "dialogDidCancel:";
+    }
+    else
+    {
+      v18 = "dialogDidSucceed:";
+    }
+    objc_msgSend(self, v18, v7);
+    return 0;
+  }
+  v19 = (unsigned __int8)MEMORY[0x622428](self->_loadingURL, "isEqual:", v7);
+  v20 = v19 == 0;
+  v21 = 1;
+  if ( !v19 )
+    v20 = a5 == 0;
+  if ( v20 )
+  {
+    if ( !(unsigned __int8)MEMORY[0x62242C](
+                             self->_delegate,
+                             "respondsToSelector:",
+                             "dialog:shouldOpenURLInExternalBrowser:")
+      || (v22 = (unsigned __int8)MEMORY[0x622430](self->_delegate, "dialog:shouldOpenURLInExternalBrowser:", self, v7),
+          v21 = 0,
+          v22) )
+    {
+      v23 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+      v24 = objc_msgSend(a4, "URL");
+      MEMORY[0x621570](v23, "openURL:", v24);
+      return 0;
+    }
+  }
+  return v21;
+}
+
+------------------------------
+
+8406. -[FBDialog webViewDidFinishLoad:]  (Address: 0x3448e8)
+伪c代码:
+void __cdecl -[FBDialog webViewDidFinishLoad:](FBDialog *self, SEL a2, id a3)
+{
+  NSString *v4; // r0
+
+  MEMORY[0x62166C](self->_spinner, "stopAnimating", a3);
+  MEMORY[0x622434](self->_spinner, "setHidden:", 1);
+  v4 = MEMORY[0x62165C](self->_webView, "stringByEvaluatingJavaScriptFromString:", CFSTR("document.title"));
+  -[FBDialog setTitle:](self, "setTitle:", v4);
+  -[FBDialog updateWebOrientation](self, "updateWebOrientation");
+}
+
+------------------------------
+
+8407. -[FBDialog webView:didFailLoadWithError:]  (Address: 0x344994)
+伪c代码:
+void __cdecl -[FBDialog webView:didFailLoadWithError:](FBDialog *self, SEL a2, id a3, id a4)
+{
+  id v6; // r0
+
+  v6 = objc_msgSend(a4, "domain", a3);
+  if ( !(unsigned __int8)objc_msgSend(v6, "isEqualToString:", CFSTR("WebKitErrorDomain"))
+    || objc_msgSend(a4, "code") != (id)102 )
+  {
+    -[FBDialog dismissWithError:animated:](self, "dismissWithError:animated:", a4, 1);
+  }
+}
+
+------------------------------
+
+8408. -[FBDialog deviceOrientationDidChange:]  (Address: 0x344a18)
+伪c代码:
+void __cdecl -[FBDialog deviceOrientationDidChange:](FBDialog *self, SEL a2, void *a3)
+{
+  UIApplication *v4; // r0
+  id v5; // r0
+  UIApplication *v6; // r0
+  id v7; // r5
+  unsigned int v8; // r1
+  unsigned int v9; // r6
+  float v10; // s0
+
+  v4 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication", a3);
+  v5 = MEMORY[0x621660](v4, "statusBarOrientation");
+  if ( !self->_showingKeyboard )
+  {
+    if ( -[FBDialog shouldRotateToOrientation:](self, "shouldRotateToOrientation:", v5) )
+    {
+      -[FBDialog updateWebOrientation](self, "updateWebOrientation");
+      v6 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+      v7 = MEMORY[0x621668](v6, "statusBarOrientationAnimationDuration");
+      v9 = v8;
+      MEMORY[0x621534](&OBJC_CLASS___UIView, "beginAnimations:context:", 0, 0);
+      v10 = COERCE_DOUBLE(__PAIR64__(v9, (unsigned int)v7));
+      MEMORY[0x621538](&OBJC_CLASS___UIView, "setAnimationDuration:", v10);
+      -[FBDialog sizeToFitOrientation:](self, "sizeToFitOrientation:", 1);
+      MEMORY[0x621550](&OBJC_CLASS___UIView, "commitAnimations");
+    }
+  }
+}
+
+------------------------------
+
+8409. -[FBDialog initWithURL:params:delegate:]  (Address: 0x344b58)
+伪c代码:
+FBDialog *__cdecl -[FBDialog initWithURL:params:delegate:](FBDialog *self, SEL a2, id a3, id a4, id a5)
+{
+  FBDialog *v7; // r6
+
+  v7 = -[FBDialog init](self, "init");
+  v7->_serverURL = (NSString *)objc_msgSend(a3, "retain");
+  v7->_params = (NSMutableDictionary *)objc_msgSend(a4, "retain");
+  v7->_delegate = (FBDialogDelegate *)a5;
+  return v7;
+}
+
+------------------------------
+
+8410. -[FBDialog title]  (Address: 0x344be8)
+伪c代码:
+NSString *__cdecl -[FBDialog title](FBDialog *self, SEL a2)
+{
+  return MEMORY[0x622438](self->_titleLabel, "text");
+}
+
+------------------------------
+
+8411. -[FBDialog setTitle:]  (Address: 0x344c14)
+伪c代码:
+void __cdecl -[FBDialog setTitle:](FBDialog *self, SEL a2, id a3)
+{
+  MEMORY[0x6223D8](self->_titleLabel, "setText:", a3);
+}
+
+------------------------------
+
+8412. -[FBDialog load]  (Address: 0x344c40)
+伪c代码:
+void __cdecl -[FBDialog load](FBDialog *self, SEL a2)
+{
+  -[FBDialog loadURL:get:](self, "loadURL:get:", self->_serverURL, self->_params);
+}
+
+------------------------------
+
+8413. -[FBDialog loadURL:get:]  (Address: 0x344c7c)
+伪c代码:
+void __cdecl -[FBDialog loadURL:get:](FBDialog *self, SEL a2, id a3, id a4)
+{
+  id v7; // r0
+  NSMutableURLRequest *v8; // r0
+
+  MEMORY[0x621A50](self->_loadingURL, "release");
+  v7 = -[FBDialog generateURL:params:](self, "generateURL:params:", a3, a4);
+  self->_loadingURL = (NSURL *)objc_msgSend(v7, "retain");
+  v8 = MEMORY[0x621A30](&OBJC_CLASS___NSMutableURLRequest, "requestWithURL:", self->_loadingURL);
+  MEMORY[0x621670](self->_webView, "loadRequest:", v8);
+}
+
+------------------------------
+
+8414. -[FBDialog dismissWithSuccess:animated:]  (Address: 0x344d48)
+伪c代码:
+void __cdecl -[FBDialog dismissWithSuccess:animated:](FBDialog *self, SEL a2, char a3, char a4)
+{
+  int v5; // r4
+  FBDialogDelegate *delegate; // r0
+
+  v5 = a4;
+  delegate = self->_delegate;
+  if ( a3 )
+  {
+    if ( (unsigned __int8)MEMORY[0x62242C](delegate, "respondsToSelector:", "dialogDidComplete:") )
+      MEMORY[0x62243C](self->_delegate, "dialogDidComplete:", self);
+  }
+  else if ( (unsigned __int8)MEMORY[0x62242C](delegate, "respondsToSelector:", "dialogDidNotComplete:") )
+  {
+    MEMORY[0x622440](self->_delegate, "dialogDidNotComplete:", self);
+  }
+  -[FBDialog dismiss:](self, "dismiss:", v5);
+}
+
+------------------------------
+
+8415. -[FBDialog dismissWithError:animated:]  (Address: 0x344e08)
+伪c代码:
+void __cdecl -[FBDialog dismissWithError:animated:](FBDialog *self, SEL a2, id a3, char a4)
+{
+  int v6; // r4
+
+  v6 = a4;
+  if ( (unsigned __int8)MEMORY[0x62242C](self->_delegate, "respondsToSelector:", "dialog:didFailWithError:") )
+    MEMORY[0x622444](self->_delegate, "dialog:didFailWithError:", self, a3);
+  -[FBDialog dismiss:](self, "dismiss:", v6);
+}
+
+------------------------------
+
+8416. -[FBDialog dialogDidSucceed:]  (Address: 0x344e94)
+伪c代码:
+void __cdecl -[FBDialog dialogDidSucceed:](FBDialog *self, SEL a2, id a3)
+{
+  if ( (unsigned __int8)MEMORY[0x62242C](self->_delegate, "respondsToSelector:", "dialogCompleteWithUrl:") )
+    MEMORY[0x622448](self->_delegate, "dialogCompleteWithUrl:", a3);
+  -[FBDialog dismissWithSuccess:animated:](self, "dismissWithSuccess:animated:", 1, 1);
+}
+
+------------------------------
+
+8417. -[FBDialog dialogDidCancel:]  (Address: 0x344f1c)
+伪c代码:
+void __cdecl -[FBDialog dialogDidCancel:](FBDialog *self, SEL a2, id a3)
+{
+  if ( (unsigned __int8)MEMORY[0x62242C](self->_delegate, "respondsToSelector:", "dialogDidNotCompleteWithUrl:") )
+    MEMORY[0x62244C](self->_delegate, "dialogDidNotCompleteWithUrl:", a3);
+  -[FBDialog dismissWithSuccess:animated:](self, "dismissWithSuccess:animated:", 0, 1);
+}
+
+------------------------------
+
+8418. -[FBDialog drawRect:fill:radius:]  (Address: 0x344fa4)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[FBDialog drawRect:fill:radius:](FBDialog *self, SEL a2, CGRect a3, const float *a4, float a5)
+{
+  CGFloat y; // r4
+  CGFloat x; // r5
+  CGContext *CurrentContext; // r8
+  CGColorSpace *space; // [sp+10h] [bp-24h]
+  CGRect v10; // 0:r1.12,12:^0.4
+
+  y = a3.origin.y;
+  x = a3.origin.x;
+  CurrentContext = UIGraphicsGetCurrentContext();
+  space = CGColorSpaceCreateDeviceRGB();
+  if ( a4 )
+  {
+    CGContextSaveGState(CurrentContext);
+    CGContextSetFillColor(CurrentContext, a4);
+    if ( a5 == 0.0 )
+    {
+      v10.origin.x = x;
+      *(_QWORD *)&v10.origin.y = __PAIR64__(LODWORD(a3.size.width), LODWORD(y));
+      v10.size.height = a3.size.height;
+      CGContextFillRect(CurrentContext, v10);
+    }
+    else
+    {
+      -[FBDialog addRoundedRectToPath:rect:radius:](
+        self,
+        "addRoundedRectToPath:rect:radius:",
+        CurrentContext,
+        x,
+        y,
+        a3.size.width,
+        a3.size.height,
+        a5,
+        space);
+      CGContextFillPath(CurrentContext);
+    }
+    CGContextRestoreGState(CurrentContext);
+  }
+  CGColorSpaceRelease(space);
+}
+
+------------------------------
+
+8419. -[FBDialog strokeLines:stroke:]  (Address: 0x345078)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[FBDialog strokeLines:stroke:](FBDialog *self, SEL a2, CGRect a3, const float *components)
+{
+  float32x2_t v4; // d0
+  float32x2_t v5; // d1
+  float32x2_t v6; // d2
+  float32x2_t v7; // d8
+  float32x2_t v8; // d9
+  float32x2_t v9; // d10
+  CGFloat y; // r4
+  CGFloat x; // r5
+  CGContext *CurrentContext; // r6
+  float32x2_t v13; // d8
+  CGColorSpace *DeviceRGB; // r8
+  float32x2_t v15; // d11
+  CGFloat v16; // s0
+  CGFloat v17; // s24
+  CGFloat v18; // s20
+  CGPoint v19; // [sp+0h] [bp-78h] BYREF
+  CGFloat v20; // [sp+8h] [bp-70h]
+  float32_t v21; // [sp+Ch] [bp-6Ch]
+  CGPoint v22; // [sp+10h] [bp-68h] BYREF
+  CGFloat v23; // [sp+18h] [bp-60h]
+  float32_t v24; // [sp+1Ch] [bp-5Ch]
+  CGPoint v25; // [sp+20h] [bp-58h] BYREF
+  CGFloat v26; // [sp+28h] [bp-50h]
+  CGFloat v27; // [sp+2Ch] [bp-4Ch]
+  CGPoint points; // [sp+30h] [bp-48h] BYREF
+  float32_t v29; // [sp+38h] [bp-40h]
+  CGFloat v30; // [sp+3Ch] [bp-3Ch]
+
+  y = a3.origin.y;
+  x = a3.origin.x;
+  v8.i32[0] = -0.5;
+  v9.i32[0] = LODWORD(a3.origin.y);
+  v7.i32[0] = LODWORD(a3.size.height);
+  CurrentContext = UIGraphicsGetCurrentContext();
+  v13 = vadd_f32(v9, v7);
+  DeviceRGB = CGColorSpaceCreateDeviceRGB();
+  CGContextSaveGState(CurrentContext);
+  CGContextSetStrokeColorSpace(CurrentContext, DeviceRGB);
+  CGContextSetStrokeColor(CurrentContext, components);
+  CGContextSetLineWidth(CurrentContext, 1.0);
+  v6.i32[0] = 0.5;
+  v4.i32[0] = LODWORD(a3.size.width);
+  v5.f32[0] = x;
+  v15 = vadd_f32(v5, v4);
+  LODWORD(v16) = vadd_f32(v9, v8).u32[0];
+  LODWORD(v17) = vadd_f32(v5, v6).u32[0];
+  points.x = v17;
+  LODWORD(v18) = vadd_f32(v15, v8).u32[0];
+  points.y = v16;
+  v29 = v15.f32[0];
+  v30 = v16;
+  CGContextStrokeLineSegments(CurrentContext, &points, 2u);
+  v25.x = v17;
+  LODWORD(v25.y) = vadd_f32(v13, v8).u32[0];
+  v26 = v18;
+  v27 = v25.y;
+  CGContextStrokeLineSegments(CurrentContext, &v25, 2u);
+  v22.x = v18;
+  v22.y = y;
+  v23 = v18;
+  v24 = v13.f32[0];
+  CGContextStrokeLineSegments(CurrentContext, &v22, 2u);
+  v19.x = v17;
+  v19.y = y;
+  v20 = v17;
+  v21 = v13.f32[0];
+  CGContextStrokeLineSegments(CurrentContext, &v19, 2u);
+  CGContextRestoreGState(CurrentContext);
+  CGColorSpaceRelease(DeviceRGB);
+}
+
+------------------------------
+
+8420. -[FBDialog transformForOrientation]  (Address: 0x3451b4)
+伪c代码:
+CGAffineTransform *__cdecl -[FBDialog transformForOrientation](
+        CGAffineTransform *__return_ptr retstr,
+        FBDialog *self,
+        SEL a3)
+{
+  UIApplication *v4; // r0
+  id v5; // r0
+  CGFloat v6; // r1
+  CGAffineTransform *result; // r0
+  CGFloat b; // r2
+  CGFloat c; // r3
+  CGFloat d; // r12
+  CGFloat tx; // lr
+
+  v4 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication", a3);
+  v5 = MEMORY[0x621660](v4, "statusBarOrientation");
+  if ( v5 == (id)2 )
+  {
+    v6 = -3.1416;
+    return CGAffineTransformMakeRotation(retstr, v6);
+  }
+  if ( v5 == (id)3 )
+  {
+    v6 = 1.5708;
+    return CGAffineTransformMakeRotation(retstr, v6);
+  }
+  if ( v5 == (id)4 )
+  {
+    v6 = 4.7124;
+    return CGAffineTransformMakeRotation(retstr, v6);
+  }
+  b = CGAffineTransformIdentity.b;
+  c = CGAffineTransformIdentity.c;
+  d = CGAffineTransformIdentity.d;
+  tx = CGAffineTransformIdentity.tx;
+  result = (CGAffineTransform *)LODWORD(CGAffineTransformIdentity.ty);
+  retstr->a = CGAffineTransformIdentity.a;
+  retstr->b = b;
+  retstr->c = c;
+  retstr->d = d;
+  retstr->tx = tx;
+  LODWORD(retstr->ty) = result;
+  return result;
+}
+
+------------------------------
+
+8421. -[FBDialog bounce2AnimationStopped]  (Address: 0x345250)
+伪c代码:
+void __cdecl -[FBDialog bounce2AnimationStopped](FBDialog *self, SEL a2)
+{
+  _DWORD v3[8]; // [sp+10h] [bp-20h] BYREF
+
+  MEMORY[0x621534](&OBJC_CLASS___UIView, "beginAnimations:context:", 0, 0);
+  MEMORY[0x621538](&OBJC_CLASS___UIView, "setAnimationDuration:", 0x40000000, 1069757235);
+  objc_msgSend_stret(v3, (SEL)self, "transformForOrientation");
+  MEMORY[0x622450](self, "setTransform:", v3[0], v3[1], v3[2], v3[3], v3[4], v3[5]);
+  MEMORY[0x621550](&OBJC_CLASS___UIView, "commitAnimations");
+}
+
+------------------------------
+
+8422. -[FBDialog keyboardWillShow:]  (Address: 0x345320)
+伪c代码:
+void __cdecl -[FBDialog keyboardWillShow:](FBDialog *self, SEL a2, id a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  UIDevice *v6; // r0
+  UIDevice *v7; // r0
+  UIApplication *v8; // r0
+  CGRect v9; // [sp+10h] [bp-40h] BYREF
+  _BYTE v10[12]; // [sp+20h] [bp-30h] BYREF
+  float32_t v11; // [sp+2Ch] [bp-24h]
+  CGRect v12; // [sp+30h] [bp-20h] BYREF
+
+  self->_showingKeyboard = 1;
+  v6 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice", a3);
+  if ( !(unsigned __int8)MEMORY[0x621630](v6, "respondsToSelector:", "userInterfaceIdiom")
+    || (v7 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice"),
+        MEMORY[0x621634](v7, "userInterfaceIdiom") != UIUserInterfaceIdiomPad) )
+  {
+    v8 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    if ( (char *)MEMORY[0x621660](v8, "statusBarOrientation") - 3 <= (char *)1 )
+    {
+      objc_msgSend_stret(&v9, (SEL)self->_webView, "frame");
+      objc_msgSend_stret(v10, (SEL)self->_titleLabel, "frame");
+      v3.i32[0] = -20.0;
+      v4.f32[0] = v11;
+      CGRectInset(&v12, v9, -20.0, vsub_f32(v3, v4).f32[0]);
+      MEMORY[0x621704](self->_webView, "setFrame:", v12.origin.x, v12.origin.y, v12.size.width, v12.size.height);
+    }
+  }
+}
+
+------------------------------
+
+8423. -[FBDialog keyboardWillHide:]  (Address: 0x3454ac)
+伪c代码:
+void __cdecl -[FBDialog keyboardWillHide:](FBDialog *self, SEL a2, id a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  UIDevice *v6; // r0
+  UIDevice *v7; // r0
+  UIApplication *v8; // r0
+  CGRect v9; // [sp+10h] [bp-40h] BYREF
+  _BYTE v10[12]; // [sp+20h] [bp-30h] BYREF
+  float32_t v11; // [sp+2Ch] [bp-24h]
+  CGRect v12; // [sp+30h] [bp-20h] BYREF
+
+  self->_showingKeyboard = 0;
+  v6 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice", a3);
+  if ( !(unsigned __int8)MEMORY[0x621630](v6, "respondsToSelector:", "userInterfaceIdiom")
+    || (v7 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice"),
+        MEMORY[0x621634](v7, "userInterfaceIdiom") != UIUserInterfaceIdiomPad) )
+  {
+    v8 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    if ( (char *)MEMORY[0x621660](v8, "statusBarOrientation") - 3 <= (char *)1 )
+    {
+      objc_msgSend_stret(&v9, (SEL)self->_webView, "frame");
+      objc_msgSend_stret(v10, (SEL)self->_titleLabel, "frame");
+      v3.i32[0] = 20.0;
+      v4.f32[0] = v11;
+      CGRectInset(&v12, v9, 20.0, vadd_f32(v4, v3).f32[0]);
+      MEMORY[0x621704](self->_webView, "setFrame:", v12.origin.x, v12.origin.y, v12.size.width, v12.size.height);
+    }
+  }
+}
+
+------------------------------
+
+8424. -[FBDialog getStringFromUrl:needle:]  (Address: 0x345638)
+伪c代码:
+id __cdecl -[FBDialog getStringFromUrl:needle:](FBDialog *self, SEL a2, id a3, id a4)
+{
+  id result; // r0
+  const char *v6; // r0
+  int v7; // r2
+  id v8; // r0
+  int v9; // [sp+0h] [bp-18h] BYREF
+  int v10; // [sp+8h] [bp-10h] BYREF
+  int v11; // [sp+Ch] [bp-Ch]
+
+  objc_msgSend_stret(&v10, (SEL)a3, "rangeOfString:", a4);
+  result = 0;
+  if ( v10 != 0x7FFFFFFF )
+  {
+    v6 = (const char *)objc_msgSend(a3, "substringFromIndex:", v11 + v10);
+    objc_msgSend_stret(&v9, v6, "rangeOfString:", CFSTR("&"));
+    v7 = v11 + v10;
+    if ( v9 == 0x7FFFFFFF )
+      v8 = objc_msgSend(a3, "substringFromIndex:", v7);
+    else
+      v8 = objc_msgSend(a3, "substringWithRange:", v7);
+    return objc_msgSend(v8, "stringByReplacingPercentEscapesUsingEncoding:", 4);
+  }
+  return result;
+}
+
+------------------------------
+
+8425. -[FBDialog drawRect:]  (Address: 0x345714)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[FBDialog drawRect:](FBDialog *self, SEL a2, CGRect a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  float32x2_t v5; // d8
+  float32x2_t v6; // d9
+  CGFloat y; // r4
+  CGFloat x; // r5
+  float32x2_t v10; // d0
+  float v11; // r0
+  float32x2_t v12; // d0
+  float v13; // r5
+  float v14; // r4
+  unsigned __int32 v15; // s16
+  float32x2_t v16; // d0
+  __int32 v17; // r3
+  CGRect v18; // [sp+10h] [bp-58h] BYREF
+  _BYTE v19[12]; // [sp+20h] [bp-48h] BYREF
+  __int32 v20; // [sp+2Ch] [bp-3Ch]
+  _BYTE v21[12]; // [sp+30h] [bp-38h] BYREF
+  float32_t v22; // [sp+3Ch] [bp-2Ch]
+
+  y = a3.origin.y;
+  x = a3.origin.x;
+  v5.i32[0] = 10.0;
+  CGRectOffset(&v18, a3, -0.5, -0.5);
+  -[FBDialog drawRect:fill:radius:](
+    self,
+    "drawRect:fill:radius:",
+    v18.origin.x,
+    v18.origin.y,
+    v18.size.width,
+    v18.size.height,
+    &_MergedGlobals_7,
+    1092616192);
+  v3.f32[0] = x;
+  v10 = vadd_f32(v3, v5);
+  v11 = ceilf(v10.f32[0]);
+  v10.f32[0] = y;
+  v12 = vadd_f32(v10, v5);
+  v13 = v11;
+  v14 = ceilf(v12.f32[0]);
+  objc_msgSend_stret(v19, (SEL)self->_titleLabel, "frame");
+  v12.i32[0] = -20.0;
+  v4.i32[0] = LODWORD(a3.size.width);
+  v6.i32[0] = v20;
+  v15 = vadd_f32(v4, v12).u32[0];
+  -[FBDialog drawRect:fill:radius:](self, "drawRect:fill:radius:", v13, v14, v15, v20, &unk_535520, 0);
+  -[FBDialog strokeLines:stroke:](self, "strokeLines:stroke:", v13, v14, v15, v6.i32[0], &unk_535530);
+  objc_msgSend_stret(v21, (SEL)self->_webView, "frame");
+  v12.f32[0] = v14;
+  v16 = vadd_f32(v12, v6);
+  v4.f32[0] = v22;
+  v17 = v16.i32[0];
+  v16.i32[0] = 1.0;
+  -[FBDialog strokeLines:stroke:](self, "strokeLines:stroke:", v13, v17, v15, vadd_f32(v4, v16).u32[0], &unk_535540);
+}
+
+------------------------------
+
+8426. -[FBDialog sizeToFitOrientation:]  (Address: 0x3458e0)
+伪c代码:
+void __cdecl -[FBDialog sizeToFitOrientation:](FBDialog *self, SEL a2, char a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  float32x2_t v5; // d2
+  float32x2_t v6; // d8
+  float32x2_t v7; // d9
+  float32x2_t v8; // d10
+  UIScreen *v11; // r0
+  float32x2_t v12; // d0
+  float v13; // r0
+  float v14; // r8
+  UIDevice *v15; // r0
+  float32x2_t v16; // d0
+  unsigned __int32 v17; // s18
+  UIDevice *v18; // r0
+  float32x2_t v19; // d0
+  float v20; // r0
+  float32x2_t v21; // d0
+  float v22; // r6
+  float v23; // r8
+  UIApplication *v24; // r0
+  unsigned __int32 v25; // s0
+  unsigned __int32 v26; // [sp+0h] [bp-68h]
+  unsigned __int32 v27; // [sp+4h] [bp-64h]
+  float v28[2]; // [sp+10h] [bp-58h] BYREF
+  float32_t v29; // [sp+18h] [bp-50h]
+  float32_t v30; // [sp+1Ch] [bp-4Ch]
+  _DWORD v31[18]; // [sp+20h] [bp-48h] BYREF
+
+  if ( a3 )
+    MEMORY[0x622450](
+      self,
+      "setTransform:",
+      CGAffineTransformIdentity.a,
+      CGAffineTransformIdentity.b,
+      CGAffineTransformIdentity.c,
+      CGAffineTransformIdentity.d,
+      CGAffineTransformIdentity.tx,
+      CGAffineTransformIdentity.ty);
+  v7.i32[0] = 0.5;
+  v11 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+  objc_msgSend_stret(v28, (SEL)v11, "applicationFrame");
+  v6.f32[0] = v28[0];
+  v3.f32[0] = v29;
+  v12 = vmul_f32(v3, v7);
+  v13 = ceilf(v12.f32[0]);
+  v8.f32[0] = v28[1];
+  v12.f32[0] = v30;
+  v16 = vmul_f32(v12, v7);
+  v7.f32[0] = v13;
+  v6.i32[0] = vadd_f32(v6, v7).u32[0];
+  v14 = ceilf(v16.f32[0]);
+  v15 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  v16.f32[0] = v14;
+  v17 = vadd_f32(v8, v16).u32[0];
+  if ( (unsigned __int8)MEMORY[0x621630](v15, "respondsToSelector:", "userInterfaceIdiom")
+    && (v18 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice"),
+        MEMORY[0x621634](v18, "userInterfaceIdiom") == UIUserInterfaceIdiomPad) )
+  {
+    v8.i32[0] = 1058642330;
+  }
+  else
+  {
+    v8.i32[0] = 1.0;
+  }
+  v16.f32[0] = v29;
+  v19 = vmul_f32(v16, v8);
+  v20 = floorf(v19.f32[0]);
+  v19.f32[0] = v30;
+  v21 = vmul_f32(v19, v8);
+  v22 = v20;
+  v23 = floorf(v21.f32[0]);
+  v24 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  self->_orientation = MEMORY[0x621660](v24, "statusBarOrientation");
+  v21.i32[0] = -20.0;
+  v4.f32[0] = v22;
+  v5.f32[0] = v23;
+  v4.i32[0] = vadd_f32(v4, v21).u32[0];
+  v25 = vadd_f32(v5, v21).u32[0];
+  if ( (unsigned int)(self->_orientation - 3) > 1 )
+  {
+    v26 = v4.i32[0];
+    v27 = v25;
+  }
+  else
+  {
+    v26 = v25;
+    v27 = v4.i32[0];
+  }
+  MEMORY[0x622454](self, "setFrame:", 1092616192, 1092616192, v26, v27);
+  MEMORY[0x622458](self, "setCenter:", v6.i32[0], v17);
+  if ( a3 )
+  {
+    objc_msgSend_stret(v31, (SEL)self, "transformForOrientation");
+    MEMORY[0x622450](self, "setTransform:", v31[0], v31[1], v31[2], v31[3], v31[4], v31[5]);
+  }
+}
+
+------------------------------
+
+8427. -[FBDialog bounce1AnimationStopped]  (Address: 0x345b88)
+伪c代码:
+void __cdecl -[FBDialog bounce1AnimationStopped](FBDialog *self, SEL a2)
+{
+  CGAffineTransform v3; // [sp+18h] [bp-40h] BYREF
+  CGAffineTransform v4; // [sp+30h] [bp-28h] BYREF
+
+  MEMORY[0x621534](&OBJC_CLASS___UIView, "beginAnimations:context:", 0, 0);
+  MEMORY[0x621538](&OBJC_CLASS___UIView, "setAnimationDuration:", 0x40000000, 1069757235);
+  MEMORY[0x621540](&OBJC_CLASS___UIView, "setAnimationDelegate:", self);
+  MEMORY[0x621544](&OBJC_CLASS___UIView, "setAnimationDidStopSelector:", "bounce2AnimationStopped");
+  objc_msgSend_stret(&v3, (SEL)self, "transformForOrientation");
+  CGAffineTransformScale(&v4, v3, 0.9, 0.9);
+  MEMORY[0x622450](self, "setTransform:", v4.a, v4.b, v4.c, v4.d, v4.tx, v4.ty);
+  MEMORY[0x621550](&OBJC_CLASS___UIView, "commitAnimations");
+}
+
+------------------------------
+
+8428. -[FBDialog show]  (Address: 0x345ccc)
+伪c代码:
+void __cdecl -[FBDialog show](FBDialog *self, SEL a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d8
+  float32x2_t v6; // d9
+  float32x2_t v7; // d10
+  float32x2_t v8; // d11
+  float32x2_t v10; // d8
+  float32x2_t v11; // d0
+  float32x2_t v12; // d1
+  __int32 v13; // r2
+  float32x2_t v14; // d0
+  float32x2_t v15; // d0
+  float32x2_t v16; // d1
+  float32x2_t v17; // d0
+  float v18; // r6
+  int v19; // r8
+  int v20; // r8
+  float32x2_t v21; // d0
+  __int32 v22; // r3
+  UIApplication *v23; // r0
+  const char *v24; // r0
+  UIApplication *v25; // r0
+  NSArray *v26; // r0
+  char *v27; // r5
+  _BYTE v28[8]; // [sp+18h] [bp-1B0h] BYREF
+  float32_t v29; // [sp+20h] [bp-1A8h]
+  _BYTE v30[8]; // [sp+28h] [bp-1A0h] BYREF
+  float32_t v31; // [sp+30h] [bp-198h]
+  _BYTE v32[12]; // [sp+38h] [bp-190h] BYREF
+  float32_t v33; // [sp+44h] [bp-184h]
+  _BYTE v34[8]; // [sp+48h] [bp-180h] BYREF
+  float32_t v35; // [sp+50h] [bp-178h]
+  _BYTE v36[12]; // [sp+58h] [bp-170h] BYREF
+  float32_t v37; // [sp+64h] [bp-164h]
+  _BYTE v38[12]; // [sp+68h] [bp-160h] BYREF
+  float32_t v39; // [sp+74h] [bp-154h]
+  _BYTE v40[12]; // [sp+78h] [bp-150h] BYREF
+  float32_t v41; // [sp+84h] [bp-144h]
+  _BYTE v42[8]; // [sp+88h] [bp-140h] BYREF
+  int v43; // [sp+90h] [bp-138h]
+  _BYTE v44[12]; // [sp+98h] [bp-130h] BYREF
+  int v45; // [sp+A4h] [bp-124h]
+  _BYTE v46[8]; // [sp+A8h] [bp-120h] BYREF
+  float32_t v47; // [sp+B0h] [bp-118h]
+  _BYTE v48[12]; // [sp+B8h] [bp-110h] BYREF
+  float32_t v49; // [sp+C4h] [bp-104h]
+  _BYTE v50[12]; // [sp+C8h] [bp-100h] BYREF
+  int v51; // [sp+D4h] [bp-F4h]
+  _BYTE v52[12]; // [sp+D8h] [bp-F0h] BYREF
+  int v53; // [sp+E4h] [bp-E4h]
+  _BYTE v54[12]; // [sp+E8h] [bp-E0h] BYREF
+  float32_t v55; // [sp+F4h] [bp-D4h]
+  _BYTE v56[12]; // [sp+F8h] [bp-D0h] BYREF
+  float32_t v57; // [sp+104h] [bp-C4h]
+  _BYTE v58[12]; // [sp+108h] [bp-C0h] BYREF
+  float32_t v59; // [sp+114h] [bp-B4h]
+  CGAffineTransform v60; // [sp+118h] [bp-B0h] BYREF
+  CGAffineTransform v61; // [sp+130h] [bp-98h] BYREF
+  _DWORD v62[2]; // [sp+148h] [bp-80h] BYREF
+  _DWORD v63[4]; // [sp+150h] [bp-78h] BYREF
+  CGAffineTransform v64; // [sp+160h] [bp-68h] BYREF
+  CGAffineTransform v65; // [sp+178h] [bp-50h] BYREF
+
+  -[FBDialog load](self, "load");
+  -[FBDialog sizeToFitOrientation:](self, "sizeToFitOrientation:", 0);
+  objc_msgSend_stret(v28, (SEL)self, "frame");
+  v5.f32[0] = v29;
+  MEMORY[0x62245C](self->_iconView, "sizeToFit");
+  MEMORY[0x622460](self->_titleLabel, "sizeToFit");
+  MEMORY[0x6216FC](self->_closeButton, "sizeToFit");
+  objc_msgSend_stret(v30, (SEL)self->_iconView, "frame");
+  v6.f32[0] = v31;
+  objc_msgSend_stret(v32, (SEL)self->_titleLabel, "frame");
+  v7.f32[0] = v33;
+  objc_msgSend_stret(v34, (SEL)self->_iconView, "frame");
+  v8.f32[0] = v35;
+  objc_msgSend_stret(v36, (SEL)self->_titleLabel, "frame");
+  v2.i32[0] = 18.0;
+  v3.i32[0] = 8.0;
+  v4.i32[0] = -22.0;
+  v10 = vadd_f32(v5, v4);
+  v4.f32[0] = v37;
+  v11 = vadd_f32(vadd_f32(v6, v2), v3);
+  v12 = vadd_f32(v4, v3);
+  v13 = v11.i32[0];
+  v11.i32[0] = 16.0;
+  v14 = vsub_f32(v10, vadd_f32(vadd_f32(v7, v8), v11));
+  MEMORY[0x6223EC](self->_titleLabel, "setFrame:", v13, 1092616192, v14.i32[0], v12.i32[0]);
+  objc_msgSend_stret(v38, (SEL)self->_titleLabel, "frame");
+  v6.f32[0] = v39;
+  objc_msgSend_stret(v40, (SEL)self->_iconView, "frame");
+  v14.i32[0] = 0.5;
+  v4.f32[0] = v41;
+  v12.i32[0] = -0.5;
+  v15 = vmul_f32(v6, v14);
+  v16 = vmul_f32(v4, v12);
+  v6.i32[0] = 10.0;
+  v17 = vadd_f32(v15, v16);
+  v18 = floorf(v17.f32[0]);
+  objc_msgSend_stret(v42, (SEL)self->_iconView, "frame");
+  v19 = v43;
+  objc_msgSend_stret(v44, (SEL)self->_iconView, "frame");
+  v17.f32[0] = v18;
+  MEMORY[0x622464](self->_iconView, "setFrame:", 1099956224, vadd_f32(v17, v6).u32[0], v19, v45);
+  objc_msgSend_stret(v46, (SEL)self, "frame");
+  v7.f32[0] = v47;
+  objc_msgSend_stret(v48, (SEL)self->_titleLabel, "frame");
+  v8.f32[0] = v49;
+  objc_msgSend_stret(v50, (SEL)self->_titleLabel, "frame");
+  v20 = v51;
+  objc_msgSend_stret(v52, (SEL)self->_titleLabel, "frame");
+  MEMORY[0x621700](self->_closeButton, "setFrame:", vsub_f32(v7, vadd_f32(v8, v6)).u32[0], 1092616192, v20, v53);
+  objc_msgSend_stret(v54, (SEL)self->_titleLabel, "frame");
+  v7.f32[0] = v55;
+  objc_msgSend_stret(v56, (SEL)self, "frame");
+  v8.f32[0] = v57;
+  objc_msgSend_stret(v58, (SEL)self->_titleLabel, "frame");
+  v21 = vadd_f32(v7, v6);
+  v4.f32[0] = v59;
+  v16.i32[0] = 20.0;
+  v22 = v21.i32[0];
+  v21.i32[0] = 1.0;
+  MEMORY[0x621704](
+    self->_webView,
+    "setFrame:",
+    1093664768,
+    v22,
+    v10.i32[0],
+    vsub_f32(v8, vadd_f32(vadd_f32(v4, v21), v16)).u32[0]);
+  MEMORY[0x621718](self->_spinner, "sizeToFit");
+  MEMORY[0x62171C](self->_spinner, "startAnimating");
+  objc_msgSend_stret(v62, (SEL)self->_webView, "center");
+  MEMORY[0x621720](self->_spinner, "setCenter:", v62[0], v62[1]);
+  v23 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  v24 = MEMORY[0x62155C](v23, "keyWindow");
+  if ( !v24 )
+  {
+    v25 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    v26 = MEMORY[0x621714](v25, "windows");
+    v24 = MEMORY[0x621294](v26, "objectAtIndex:", 0);
+  }
+  v27 = (char *)v24;
+  objc_msgSend_stret(v63, v24, "frame");
+  MEMORY[0x621708](self->_modalBackgroundView, "setFrame:", v63[0], v63[1], v63[2], v63[3]);
+  MEMORY[0x62170C](self->_modalBackgroundView, "addSubview:", self);
+  objc_msgSend(v27, "addSubview:", self->_modalBackgroundView);
+  objc_msgSend(v27, "addSubview:", self);
+  -[FBDialog dialogWillAppear](self, "dialogWillAppear");
+  objc_msgSend_stret(&v60, (SEL)self, "transformForOrientation");
+  CGAffineTransformScale(&v64, v60, 0.001, 0.001);
+  MEMORY[0x622450](self, "setTransform:", v64.a, v64.b, v64.c, v64.d, v64.tx, v64.ty);
+  MEMORY[0x621534](&OBJC_CLASS___UIView, "beginAnimations:context:", 0, 0);
+  MEMORY[0x621538](&OBJC_CLASS___UIView, "setAnimationDuration:", -1431655765, 1070176665);
+  MEMORY[0x621540](&OBJC_CLASS___UIView, "setAnimationDelegate:", self);
+  MEMORY[0x621544](&OBJC_CLASS___UIView, "setAnimationDidStopSelector:", "bounce1AnimationStopped");
+  objc_msgSend_stret(&v61, (SEL)self, "transformForOrientation");
+  CGAffineTransformScale(&v65, v61, 1.1, 1.1);
+  MEMORY[0x622450](self, "setTransform:", v65.a, v65.b, v65.c, v65.d, v65.tx, v65.ty);
+  MEMORY[0x621550](&OBJC_CLASS___UIView, "commitAnimations");
+  -[FBDialog addObservers](self, "addObservers");
+}
+
+------------------------------
+
+8429. -[FBDialog generateURL:params:]  (Address: 0x346490)
+伪c代码:
+id __cdecl -[FBDialog generateURL:params:](FBDialog *self, SEL a2, id a3, id a4)
+{
+  id v5; // r0
+  id v6; // r5
+  unsigned int v7; // r6
+  id v8; // r0
+  int v9; // r8
+  const __CFString *v10; // r0
+  __CFString *v11; // r10
+  NSString *v12; // r0
+  id v13; // r0
+  NSString *v14; // r2
+  id v17; // [sp+Ch] [bp-84h]
+  int v18; // [sp+10h] [bp-80h]
+  id v19; // [sp+14h] [bp-7Ch]
+  int v20; // [sp+18h] [bp-78h] BYREF
+  int v21; // [sp+1Ch] [bp-74h]
+  int *v22; // [sp+20h] [bp-70h]
+  int v23; // [sp+24h] [bp-6Ch]
+  int v24; // [sp+28h] [bp-68h]
+  int v25; // [sp+2Ch] [bp-64h]
+  int v26; // [sp+30h] [bp-60h]
+  int v27; // [sp+34h] [bp-5Ch]
+  _BYTE v28[88]; // [sp+38h] [bp-58h] BYREF
+
+  if ( !a4 )
+    return MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", a3);
+  v19 = MEMORY[0x6213D0](&OBJC_CLASS___NSMutableArray, "array");
+  v27 = 0;
+  v26 = 0;
+  v25 = 0;
+  v24 = 0;
+  v23 = 0;
+  v22 = 0;
+  v21 = 0;
+  v20 = 0;
+  v17 = objc_msgSend(a4, "keyEnumerator");
+  v5 = objc_msgSend(v17, "countByEnumeratingWithState:objects:count:", &v20, v28, 16);
+  if ( v5 )
+  {
+    v6 = v5;
+    v18 = *v22;
+    do
+    {
+      v7 = 0;
+      do
+      {
+        if ( *v22 != v18 )
+        {
+          v8 = objc_msgSend(a4, "keyEnumerator");
+          objc_enumerationMutation(v8);
+        }
+        v9 = *(_DWORD *)(v21 + 4 * v7++);
+        v10 = (const __CFString *)objc_msgSend(a4, "objectForKey:", v9);
+        v11 = (__CFString *)CFURLCreateStringByAddingPercentEscapes(0, v10, 0, CFSTR("!*'();:@&=+$,/?%#[]"), 0x8000100u);
+        v12 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@=%@"), v9, v11);
+        objc_msgSend(v19, "addObject:", v12);
+        MEMORY[0x621780](v11, "release");
+      }
+      while ( v7 < (unsigned int)v6 );
+      v6 = objc_msgSend(v17, "countByEnumeratingWithState:objects:count:", &v20, v28, 16);
+    }
+    while ( v6 );
+  }
+  v13 = objc_msgSend(v19, "componentsJoinedByString:", CFSTR("&"));
+  v14 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@?%@"), a3, v13);
+  return MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v14);
+}
+
+------------------------------
+
+8430. -[FBDialog init]  (Address: 0x3466fc)
+伪c代码:
+FBDialog *__cdecl -[FBDialog init](FBDialog *self, SEL a2)
+{
+  CGFloat y; // r12
+  CGFloat height; // r5
+  CGFloat width; // r4
+  FBDialog *v5; // r0
+  FBDialog *v6; // r6
+  UIColor *v7; // r0
+  UIImage *v8; // r8
+  UIImage *v9; // r10
+  UIImageView *v10; // r0
+  UIColor *v11; // r8
+  UIButton *v12; // r0
+  UIButton *closeButton; // r10
+  UIColor *v14; // r0
+  UIFont *v15; // r8
+  UILabel *v16; // r0
+  UIDevice *v17; // r0
+  UIDevice *v18; // r0
+  float v19; // s16
+  UILabel *v20; // r0
+  UIColor *v21; // r0
+  UIColor *v22; // r0
+  UIFont *v23; // r0
+  UIWebView *v24; // r0
+  UIActivityIndicatorView *v25; // r0
+  UIView *v26; // r0
+  CGFloat v28; // [sp+8h] [bp-30h]
+  objc_super v29; // [sp+10h] [bp-28h] BYREF
+
+  v29.receiver = self;
+  y = CGRectZero.origin.y;
+  v29.super_class = (Class)&OBJC_CLASS___FBDialog;
+  height = CGRectZero.size.height;
+  width = CGRectZero.size.width;
+  v28 = y;
+  v5 = MEMORY[0x622468](&v29, "initWithFrame:", CGRectZero.origin.x, y, width, height);
+  v6 = v5;
+  if ( v5 )
+  {
+    v5->_delegate = 0;
+    v5->_loadingURL = 0;
+    v5->_orientation = 0;
+    v5->_showingKeyboard = 0;
+    v7 = MEMORY[0x621688](&OBJC_CLASS___UIColor, "clearColor");
+    MEMORY[0x62246C](v6, "setBackgroundColor:", v7);
+    MEMORY[0x622470](v6, "setAutoresizesSubviews:", 1);
+    MEMORY[0x622474](v6, "setAutoresizingMask:", 18);
+    MEMORY[0x622478](v6, "setContentMode:", 3);
+    v8 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("FBDialog.bundle/images/fbicon.png"));
+    v9 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("FBDialog.bundle/images/close.png"));
+    v10 = MEMORY[0x621C90](&OBJC_CLASS___UIImageView, "alloc");
+    v6->_iconView = MEMORY[0x621EAC](v10, "initWithImage:", v8);
+    MEMORY[0x62247C](v6, "addSubview:", v6->_iconView);
+    v11 = MEMORY[0x6212E8](
+            &OBJC_CLASS___UIColor,
+            "colorWithRed:green:blue:alpha:",
+            1059563432,
+            1060681913,
+            1062787289,
+            1065353216);
+    v12 = MEMORY[0x621694](&OBJC_CLASS___UIButton, "buttonWithType:", 0);
+    v6->_closeButton = MEMORY[0x622480](v12, "retain");
+    MEMORY[0x6216CC](v6->_closeButton, "setImage:forState:", v9, 0);
+    MEMORY[0x6216D0](v6->_closeButton, "setTitleColor:forState:", v11, 0);
+    closeButton = v6->_closeButton;
+    v14 = MEMORY[0x621698](&OBJC_CLASS___UIColor, "whiteColor");
+    MEMORY[0x6216D0](closeButton, "setTitleColor:forState:", v14, 1);
+    MEMORY[0x6216D4](v6->_closeButton, "addTarget:action:forControlEvents:", v6, "cancel", 64);
+    v15 = MEMORY[0x62169C](&OBJC_CLASS___UIFont, "boldSystemFontOfSize:", 1094713344);
+    v16 = MEMORY[0x6216D8](v6->_closeButton, "titleLabel");
+    MEMORY[0x6216F0](v16, "setFont:", v15);
+    MEMORY[0x6216DC](v6->_closeButton, "setShowsTouchWhenHighlighted:", 1);
+    MEMORY[0x6216E0](v6->_closeButton, "setAutoresizingMask:", 33);
+    MEMORY[0x62247C](v6, "addSubview:", v6->_closeButton);
+    v17 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+    if ( (unsigned __int8)MEMORY[0x621630](v17, "respondsToSelector:", "userInterfaceIdiom")
+      && (v18 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice"),
+          MEMORY[0x621634](v18, "userInterfaceIdiom") == UIUserInterfaceIdiomPad) )
+    {
+      v19 = 18.0;
+    }
+    else
+    {
+      v19 = 14.0;
+    }
+    v20 = MEMORY[0x62238C](&OBJC_CLASS___UILabel, "alloc");
+    v6->_titleLabel = MEMORY[0x6223C8](v20, "initWithFrame:", CGRectZero.origin.x, v28, width, height);
+    MEMORY[0x6223D8](v6->_titleLabel, "setText:", CFSTR("Connect to Facebook"));
+    v21 = MEMORY[0x621688](&OBJC_CLASS___UIColor, "clearColor");
+    MEMORY[0x6223DC](v6->_titleLabel, "setBackgroundColor:", v21);
+    v22 = MEMORY[0x621698](&OBJC_CLASS___UIColor, "whiteColor");
+    MEMORY[0x6223E0](v6->_titleLabel, "setTextColor:", v22);
+    v23 = MEMORY[0x62169C](&OBJC_CLASS___UIFont, "boldSystemFontOfSize:", v19);
+    MEMORY[0x6216F0](v6->_titleLabel, "setFont:", v23);
+    MEMORY[0x622484](v6->_titleLabel, "setAutoresizingMask:", 36);
+    MEMORY[0x62247C](v6, "addSubview:", v6->_titleLabel);
+    v24 = MEMORY[0x62168C](&OBJC_CLASS___UIWebView, "alloc");
+    v6->_webView = MEMORY[0x621954](v24, "initWithFrame:", 1092616192, 1092616192, 1139802112, 1139802112);
+    MEMORY[0x6216BC](v6->_webView, "setDelegate:", v6);
+    MEMORY[0x6216C0](v6->_webView, "setAutoresizingMask:", 18);
+    MEMORY[0x62247C](v6, "addSubview:", v6->_webView);
+    v25 = MEMORY[0x6216A0](&OBJC_CLASS___UIActivityIndicatorView, "alloc");
+    v6->_spinner = MEMORY[0x6216E4](v25, "initWithActivityIndicatorStyle:", 0);
+    MEMORY[0x6216E8](v6->_spinner, "setAutoresizingMask:", 45);
+    MEMORY[0x62247C](v6, "addSubview:", v6->_spinner);
+    v26 = MEMORY[0x6216A4](&OBJC_CLASS___UIView, "alloc");
+    v6->_modalBackgroundView = MEMORY[0x6216EC](v26, "init");
+  }
+  return v6;
+}
+
+------------------------------
+
+8431. -[FBDialog setParams:]  (Address: 0x346eb0)
+伪c代码:
+void __cdecl -[FBDialog setParams:](FBDialog *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 52, a3, 0, 0);
+}
+
+------------------------------
+
+8432. -[FBDialog dealloc]  (Address: 0x346ee4)
+伪c代码:
+void __cdecl -[FBDialog dealloc](FBDialog *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x6216BC](self->_webView, "setDelegate:", 0);
+  MEMORY[0x6216C8](self->_webView, "release");
+  MEMORY[0x621358](self->_params, "release");
+  MEMORY[0x621264](self->_serverURL, "release");
+  MEMORY[0x622488](self->_spinner, "release");
+  MEMORY[0x6223E8](self->_titleLabel, "release");
+  MEMORY[0x621EBC](self->_iconView, "release");
+  MEMORY[0x6223D4](self->_closeButton, "release");
+  MEMORY[0x621A50](self->_loadingURL, "release");
+  MEMORY[0x62172C](self->_modalBackgroundView, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___FBDialog;
+  -[FBDialog dealloc](&v3, "dealloc");
+}
+
+------------------------------
+

@@ -1,0 +1,113 @@
+
+9152. __ZN4Sexy20CoreAudioSoundBuffer21GetInterleavedDataPtrEv  (Address: 0x36e1a8)
+伪c代码:
+int __fastcall Sexy::CoreAudioSoundBuffer::GetInterleavedDataPtr(Sexy::CoreAudioSoundBuffer *this)
+{
+  return *(_DWORD *)(*((_DWORD *)this + 11) + 12);
+}
+
+
+9153. __ZN4Sexy20CoreAudioSoundBuffer22GetInterleavedDataSizeEv  (Address: 0x36e1b4)
+伪c代码:
+int __fastcall Sexy::CoreAudioSoundBuffer::GetInterleavedDataSize(Sexy::CoreAudioSoundBuffer *this)
+{
+  return *(_DWORD *)(*((_DWORD *)this + 11) + 8);
+}
+
+
+9154. __ZN4Sexy20CoreAudioSoundBuffer14GetPacketCountEv  (Address: 0x36e1c0)
+伪c代码:
+int __fastcall Sexy::CoreAudioSoundBuffer::GetPacketCount(Sexy::CoreAudioSoundBuffer *this)
+{
+  return *(_DWORD *)(*((_DWORD *)this + 11) + 8) / *((_DWORD *)this + 5);
+}
+
+
+9157. __ZN4Sexy20CoreAudioSoundBufferC1Ev  (Address: 0x36e238)
+伪c代码:
+int __fastcall Sexy::CoreAudioSoundBuffer::CoreAudioSoundBuffer(Sexy::CoreAudioSoundBuffer *this)
+{
+  int result; // r0
+
+  std::string::string(this);
+  result = 0;
+  *((_DWORD *)this + 11) = 0;
+  *((_DWORD *)this + 12) = 0;
+  *((_DWORD *)this + 13) = 1072693248;
+  *((_DWORD *)this + 14) = 0;
+  *((_BYTE *)this + 60) = 1;
+  return result;
+}
+
+
+9160. __ZN4Sexy20CoreAudioSoundBuffer23AllocateWithPacketCountEm  (Address: 0x36e320)
+伪c代码:
+int *__fastcall Sexy::CoreAudioSoundBuffer::AllocateWithPacketCount(Sexy::CoreAudioSoundBuffer *this, unsigned int a2)
+{
+  int v4; // r11
+  int v5; // r6
+  int v6; // r8
+  int v7; // r10
+  int *result; // r0
+  bool v9; // zf
+  int *v10; // r8
+  unsigned int v11; // r4
+  unsigned int *v12; // r11
+
+  v4 = *((_DWORD *)this + 5);
+  v5 = *((_DWORD *)this + 8);
+  v6 = *((_DWORD *)this + 4) & 0x20;
+  v7 = v5;
+  if ( !v6 )
+    v7 = 1;
+  result = (int *)operator new[](12 * v7 + 4);
+  v9 = v6 == 0;
+  v10 = result;
+  *result = v7;
+  if ( !v9 )
+    v5 = 1;
+  if ( v7 )
+  {
+    v11 = v4 * a2;
+    v12 = (unsigned int *)(result + 2);
+    do
+    {
+      *(v12 - 1) = v5;
+      *v12 = v11;
+      result = (int *)operator new[](v11);
+      v12[1] = (unsigned int)result;
+      --v7;
+      v12 += 3;
+    }
+    while ( v7 );
+  }
+  *((_DWORD *)this + 11) = v10;
+  return result;
+}
+
+
+9166. __ZN4Sexy20CoreAudioSoundBuffer17SetResidentBufferEPhj  (Address: 0x36e528)
+伪c代码:
+int __fastcall Sexy::CoreAudioSoundBuffer::SetResidentBuffer(
+        Sexy::CoreAudioSoundBuffer *this,
+        unsigned __int8 *a2,
+        unsigned int a3)
+{
+  int v4; // r6
+  _DWORD *v7; // r0
+  int result; // r0
+
+  *((_BYTE *)this + 60) = 0;
+  v4 = 1;
+  if ( (*((_BYTE *)this + 16) & 0x20) == 0 )
+    v4 = *((_DWORD *)this + 8);
+  v7 = (_DWORD *)operator new(0x10u);
+  *((_DWORD *)this + 11) = v7;
+  *v7 = 1;
+  *(_DWORD *)(*((_DWORD *)this + 11) + 4) = v4;
+  *(_DWORD *)(*((_DWORD *)this + 11) + 8) = a3;
+  result = *((_DWORD *)this + 11);
+  *(_DWORD *)(result + 12) = a2;
+  return result;
+}
+

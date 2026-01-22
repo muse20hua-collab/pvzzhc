@@ -1,0 +1,522 @@
+5679. -[GADMView setDelegate:]  (Address: 0x256aa0)
+伪c代码:
+void __cdecl -[GADMView setDelegate:](GADMView *self, SEL a2, id a3)
+{
+  MEMORY[0x621EC0](self, "willChangeValueForKey:", CFSTR("delegate"));
+  self->delegate_ = (GADMDelegate *)a3;
+  -[GADMAdManager setDelegate:](self->adManager_, "setDelegate:", a3);
+  MEMORY[0x621EC4](self, "didChangeValueForKey:", CFSTR("delegate"));
+}
+
+------------------------------
+
+5680. -[GADMView initWithFrame:]  (Address: 0x256b0c)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+GADMView *__cdecl -[GADMView initWithFrame:](GADMView *self, SEL a2, CGRect a3)
+{
+  GADMView *v3; // r4
+  UIColor *v4; // r0
+  NSNotificationCenter *v5; // r5
+  objc_super v7; // [sp+8h] [bp-1Ch] BYREF
+
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___GADMView;
+  v3 = -[GADMView initWithFrame:](&v7, "initWithFrame:", a3.origin.x, a3.origin.y, a3.size.width, a3.size.height);
+  if ( v3 )
+  {
+    v4 = MEMORY[0x621688](&OBJC_CLASS___UIColor, "clearColor");
+    MEMORY[0x621EC8](v3, "setBackgroundColor:", v4);
+    MEMORY[0x621ECC](v3, "setClipsToBounds:", 1);
+    v3->showingModalView_ = 0;
+    v3->appInactive_ = 0;
+    v3->numAdapterAdsLoaded_ = 0;
+    v5 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+    -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+      v5,
+      "addObserver:selector:name:object:",
+      v3,
+      "resignActive:",
+      UIApplicationWillResignActiveNotification,
+      0);
+    -[GADMAdNetworkConnector userLocationAccuracyInMeters](
+      v5,
+      "addObserver:selector:name:object:",
+      v3,
+      "becomeActive:",
+      UIApplicationDidBecomeActiveNotification,
+      0);
+  }
+  return v3;
+}
+
+------------------------------
+
+5681. -[GADMView changeAdSizeTo:]  (Address: 0x256c48)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+char __cdecl -[GADMView changeAdSizeTo:](GADMView *self, SEL a2, GADAdSize a3)
+{
+  CGFloat height; // r4
+  CGFloat width; // r11
+  GADMAdNetworkConnectorImpl *v6; // r0
+  GADMAdNetworkAdapter *v7; // r0
+  unsigned __int8 v8; // r1
+  char result; // r0
+  GADMAdNetworkConnectorImpl *v10; // r0
+  GADMAdNetworkAdapter *v11; // r0
+  __int64 v12; // [sp+Ch] [bp-30h] BYREF
+  __int64 v13; // [sp+14h] [bp-28h] BYREF
+  __int64 v14; // [sp+1Ch] [bp-20h]
+
+  height = a3.size.height;
+  width = a3.size.width;
+  if ( self )
+  {
+    objc_msgSend_stret(&v13, (SEL)self, "frame");
+  }
+  else
+  {
+    v13 = 0;
+    v14 = 0;
+  }
+  CGSizeFromGADAdSize(&v12, LODWORD(width), LODWORD(height), a3.flags);
+  v14 = v12;
+  MEMORY[0x621ED0](self, "setFrame:", v13, v12);
+  v6 = -[GADMAdManager currConnector](self->adManager_, "currConnector");
+  v7 = -[GADMAdNetworkConnectorImpl adapter](v6, "adapter");
+  v8 = (unsigned __int8)MEMORY[0x621ED4](v7, "respondsToSelector:", "changeAdSizeTo:");
+  result = 0;
+  if ( v8 )
+  {
+    v10 = -[GADMAdManager currConnector](self->adManager_, "currConnector");
+    v11 = -[GADMAdNetworkConnectorImpl adapter](v10, "adapter");
+    MEMORY[0x621ED8](v11, "changeAdSizeTo:", width, height, a3.flags);
+    return 1;
+  }
+  return result;
+}
+
+------------------------------
+
+5682. -[GADMView requestAdWithType:config:delegate:]  (Address: 0x256d38)
+伪c代码:
+void __cdecl -[GADMView requestAdWithType:config:delegate:](GADMView *self, SEL a2, id a3, id a4, id a5)
+{
+  GADMAdManager *adManager; // r0
+  GADMAdManager *v9; // r0
+
+  if ( !(unsigned __int8)objc_msgSend(a5, "respondsToSelector:", "viewControllerForPresentingModalView") )
+    MEMORY[0x621EDC](
+      &OBJC_CLASS___NSException,
+      "raise:format:",
+      CFSTR("GADMIncompleteDelegateException"),
+      CFSTR("GADMDelegate must implement viewControllerForPresentingModalView"));
+  if ( !(unsigned __int8)objc_msgSend(a3, "isInterstitial") )
+  {
+    self->delegate_ = (GADMDelegate *)a5;
+    adManager = self->adManager_;
+    if ( adManager )
+    {
+      -[GADMAdManager setDelegate:](adManager, "setDelegate:", a5);
+      -[GADMAdManager setConfig:](self->adManager_, "setConfig:", a4);
+      -[GADMAdManager setAdType:](self->adManager_, "setAdType:", a3);
+    }
+    else
+    {
+      v9 = MEMORY[0x621EE0](&OBJC_CLASS___GADMAdManager, "alloc");
+      self->adManager_ = -[GADMAdManager initWithDelegate:config:adUnit:adType:](
+                           v9,
+                           "initWithDelegate:config:adUnit:adType:",
+                           self->delegate_,
+                           a4,
+                           self,
+                           a3);
+    }
+    self->numAdapterAdsLoaded_ = 0;
+    -[GADMAdManager buildPrioritizedAdNetCfgsAndMakeRequest](
+      self->adManager_,
+      "buildPrioritizedAdNetCfgsAndMakeRequest");
+  }
+}
+
+------------------------------
+
+5683. -[GADMView dealloc]  (Address: 0x256e88)
+伪c代码:
+void __cdecl -[GADMView dealloc](GADMView *self, SEL a2)
+{
+  NSNotificationCenter *v3; // r0
+  objc_super v4; // [sp+0h] [bp-14h] BYREF
+
+  -[GADMAdManager setDelegate:](self->adManager_, "setDelegate:", 0);
+  -[GADMAdManager setAdUnit:](self->adManager_, "setAdUnit:", 0);
+  -[GADMAdManager cancelPendingActions](self->adManager_, "cancelPendingActions");
+  MEMORY[0x621EE4](self->adManager_, "release");
+  self->adManager_ = 0;
+  v3 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  MEMORY[0x621AA8](v3, "removeObserver:", self);
+  self->delegate_ = 0;
+  v4.receiver = self;
+  v4.super_class = (Class)&OBJC_CLASS___GADMView;
+  -[GADMView dealloc](&v4, "dealloc");
+}
+
+------------------------------
+
+5684. -[GADMView transitionToView:]  (Address: 0x256f58)
+伪c代码:
+void __cdecl -[GADMView transitionToView:](GADMView *self, SEL a2, id a3)
+{
+  float32x2_t v3; // d0
+  GADMView *v6; // r8
+  GADMConfig *v7; // r0
+  id v8; // r6
+  GADMConfig *v9; // r0
+  GADMAdNetworkConnectorImpl *v10; // r0
+  unsigned __int8 v11; // r0
+  id v12; // r4
+  unsigned int v13; // s0
+  __int64 v14; // [sp+8h] [bp-58h] BYREF
+  __int64 v15; // [sp+10h] [bp-50h]
+  __int64 v16; // [sp+18h] [bp-48h] BYREF
+  __int64 v17; // [sp+20h] [bp-40h]
+  __int64 v18; // [sp+28h] [bp-38h] BYREF
+  __int64 v19; // [sp+30h] [bp-30h]
+  __int64 v20; // [sp+38h] [bp-28h] BYREF
+  __int64 v21; // [sp+40h] [bp-20h]
+
+  v6 = MEMORY[0x621EE8](self, "viewWithTag:", 1000);
+  if ( v6 != a3 )
+  {
+    objc_msgSend(a3, "setTag:", 1000);
+    if ( v6 )
+    {
+      MEMORY[0x621EFC](v6, "setTag:", 0);
+      v7 = -[GADMAdManager config](self->adManager_, "config");
+      if ( -[GADMConfig bannerAnimationType](v7, "bannerAnimationType") == 8 )
+      {
+        +[GADStatistics seedRandomIfNecessary](&OBJC_CLASS___GADStatistics, "seedRandomIfNecessary");
+        v8 = (id)(random() % 7 + 1);
+      }
+      else
+      {
+        v9 = -[GADMAdManager config](self->adManager_, "config");
+        v8 = -[GADMConfig bannerAnimationType](v9, "bannerAnimationType");
+      }
+      v10 = -[GADMAdManager currConnector](self->adManager_, "currConnector");
+      v11 = -[GADMAdNetworkConnectorImpl askAdapterIsBannerAnimationOK:](v10, "askAdapterIsBannerAnimationOK:", v8);
+      v12 = (id)v11;
+      if ( v11 )
+        v12 = v8;
+      switch ( (unsigned int)v12 )
+      {
+        case 0u:
+          MEMORY[0x621F00](v6, "removeFromSuperview");
+          MEMORY[0x621EEC](self, "addSubview:", a3);
+          if ( (unsigned __int8)MEMORY[0x621EF0](self->delegate_, "respondsToSelector:", "gadmDidAnimateToNewAdIn:") )
+            goto LABEL_38;
+          return;
+        case 5u:
+          if ( a3 )
+          {
+            objc_msgSend_stret(&v20, (SEL)a3, "frame");
+            v3.i32[0] = v21;
+          }
+          else
+          {
+            v3.i32[0] = 0;
+            v20 = 0;
+            v21 = 0;
+          }
+          LODWORD(v20) = vneg_f32(v3).u32[0];
+          objc_msgSend(a3, "setFrame:", v20, v21);
+          goto LABEL_23;
+        case 6u:
+          if ( a3 )
+          {
+            objc_msgSend_stret(&v18, (SEL)a3, "frame");
+          }
+          else
+          {
+            v18 = 0;
+            v19 = 0;
+          }
+          if ( self )
+          {
+            objc_msgSend_stret(&v16, (SEL)self, "frame");
+            v13 = v17;
+          }
+          else
+          {
+            v13 = 0;
+            v16 = 0;
+            v17 = 0;
+          }
+          LODWORD(v18) = v13;
+          objc_msgSend(a3, "setFrame:", __PAIR64__(HIDWORD(v18), v13), v19);
+          goto LABEL_23;
+        case 7u:
+          objc_msgSend(a3, "setAlpha:", 0);
+LABEL_23:
+          MEMORY[0x621EEC](self, "addSubview:", a3);
+          break;
+        default:
+          break;
+      }
+      MEMORY[0x621F04](v6, "retain");
+      MEMORY[0x621534](&OBJC_CLASS___UIView, "beginAnimations:context:", CFSTR("GADMAdTransition"), v6);
+      MEMORY[0x621540](&OBJC_CLASS___UIView, "setAnimationDelegate:", self);
+      MEMORY[0x621544](
+        &OBJC_CLASS___UIView,
+        "setAnimationDidStopSelector:",
+        "newAdAnimationDidStopWithAnimationID:finished:context:");
+      MEMORY[0x621EF4](&OBJC_CLASS___UIView, "setAnimationBeginsFromCurrentState:", 1);
+      MEMORY[0x621538](&OBJC_CLASS___UIView, "setAnimationDuration:", -1717986918, 1071225241);
+      switch ( (unsigned int)v12 )
+      {
+        case 1u:
+          MEMORY[0x621EEC](self, "addSubview:", a3);
+          MEMORY[0x621F00](v6, "removeFromSuperview");
+          MEMORY[0x62154C](&OBJC_CLASS___UIView, "setAnimationTransition:forView:cache:", 1, self, 0);
+          break;
+        case 2u:
+          MEMORY[0x621EEC](self, "addSubview:", a3);
+          MEMORY[0x621F00](v6, "removeFromSuperview");
+          MEMORY[0x62154C](&OBJC_CLASS___UIView, "setAnimationTransition:forView:cache:", 2, self, 0);
+          break;
+        case 3u:
+          MEMORY[0x621EEC](self, "addSubview:", a3);
+          MEMORY[0x621F00](v6, "removeFromSuperview");
+          MEMORY[0x62154C](&OBJC_CLASS___UIView, "setAnimationTransition:forView:cache:", 3, self, 0);
+          break;
+        case 4u:
+          MEMORY[0x621EEC](self, "addSubview:", a3);
+          MEMORY[0x621F00](v6, "removeFromSuperview");
+          MEMORY[0x62154C](&OBJC_CLASS___UIView, "setAnimationTransition:forView:cache:", 4, self, 0);
+          break;
+        case 5u:
+        case 6u:
+          if ( a3 )
+          {
+            objc_msgSend_stret(&v14, (SEL)a3, "frame");
+          }
+          else
+          {
+            v14 = 0;
+            v15 = 0;
+          }
+          objc_msgSend(a3, "setFrame:", 0, HIDWORD(v14), v15, 0);
+          break;
+        case 7u:
+          objc_msgSend(a3, "setAlpha:", 1065353216);
+          break;
+        default:
+          MEMORY[0x621EEC](self, "addSubview:", a3);
+          break;
+      }
+      MEMORY[0x621550](&OBJC_CLASS___UIView, "commitAnimations");
+    }
+    else
+    {
+      MEMORY[0x621EEC](self, "addSubview:", a3);
+      if ( (unsigned __int8)MEMORY[0x621EF0](self->delegate_, "respondsToSelector:", "gadmDidAnimateToNewAdIn:") )
+LABEL_38:
+        MEMORY[0x621EF8](
+          self->delegate_,
+          "performSelectorOnMainThread:withObject:waitUntilDone:",
+          "gadmDidAnimateToNewAdIn:",
+          self,
+          0);
+    }
+  }
+}
+
+------------------------------
+
+5685. -[GADMView newAdAnimationDidStopWithAnimationID:finished:context:]  (Address: 0x257488)
+伪c代码:
+void __cdecl -[GADMView newAdAnimationDidStopWithAnimationID:finished:context:](
+        GADMView *self,
+        SEL a2,
+        id a3,
+        char a4,
+        void *a5)
+{
+  objc_msgSend(a5, "removeFromSuperview", a3, a4);
+  objc_msgSend(a5, "release");
+  if ( (unsigned __int8)MEMORY[0x621EF0](self->delegate_, "respondsToSelector:", "gadmDidAnimateToNewAdIn:") )
+    MEMORY[0x621F08](self->delegate_, "gadmDidAnimateToNewAdIn:", self);
+}
+
+------------------------------
+
+5686. -[GADMView adNetworkConnector:didReceiveAdView:]  (Address: 0x2574f8)
+伪c代码:
+void __cdecl -[GADMView adNetworkConnector:didReceiveAdView:](GADMView *self, SEL a2, id a3, id a4)
+{
+  id v7; // r5
+  GADMAdManager *adManager; // r8
+  id v9; // r11
+  id v10; // r3
+
+  -[GADMAdManager adRequestReturnsFromConnector:](self->adManager_, "adRequestReturnsFromConnector:", a3);
+  if ( -[GADMAdManager currConnector](self->adManager_, "currConnector") == a3 )
+  {
+    ++self->numAdapterAdsLoaded_;
+    self->lastReceivedAdView_ = (UIView *)a4;
+    MEMORY[0x621F0C](self, "performSelectorOnMainThread:withObject:waitUntilDone:", "transitionToView:", a4, 0);
+    v7 = objc_msgSend(a3, "networkConfig");
+    adManager = self->adManager_;
+    v9 = objc_msgSend(v7, "nid");
+    v10 = objc_msgSend(v7, "allocationId");
+    -[GADMAdManager reportImpression:allocationId:isRefresh:](
+      adManager,
+      "reportImpression:allocationId:isRefresh:",
+      v9,
+      v10,
+      self->numAdapterAdsLoaded_ > 1);
+    if ( (unsigned __int8)MEMORY[0x621EF0](self->delegate_, "respondsToSelector:", "gadmDidReceiveAd:") )
+      MEMORY[0x621F10](self->delegate_, "gadmDidReceiveAd:", self);
+  }
+}
+
+------------------------------
+
+5687. -[GADMView adNetworkConnector:didFailAd:]  (Address: 0x257638)
+伪c代码:
+void __cdecl -[GADMView adNetworkConnector:didFailAd:](GADMView *self, SEL a2, id a3, id a4)
+{
+  -[GADMAdManager adRequestReturnsFromConnector:](self->adManager_, "adRequestReturnsFromConnector:", a3, a4);
+  if ( -[GADMAdManager currConnector](self->adManager_, "currConnector") == a3 && !self->numAdapterAdsLoaded_ )
+    -[GADMAdManager requestNextAdNetwork](self->adManager_, "requestNextAdNetwork");
+}
+
+------------------------------
+
+5688. -[GADMView adNetworkConnectorReportClick:]  (Address: 0x2576a4)
+伪c代码:
+void __cdecl -[GADMView adNetworkConnectorReportClick:](GADMView *self, SEL a2, id a3)
+{
+  GADMAdNetworkConnectorImpl *v4; // r0
+  GADMAdNetworkConfig *v5; // r5
+  GADMAdManager *adManager; // r8
+  NSString *v7; // r6
+  NSString *v8; // r3
+
+  v4 = -[GADMAdManager currConnector](self->adManager_, "currConnector", a3);
+  v5 = -[GADMAdNetworkConnectorImpl networkConfig](v4, "networkConfig");
+  adManager = self->adManager_;
+  v7 = -[GADMAdNetworkConfig nid](v5, "nid");
+  v8 = -[GADMAdNetworkConfig allocationId](v5, "allocationId");
+  -[GADMAdManager reportClick:allocationId:isRefresh:](
+    adManager,
+    "reportClick:allocationId:isRefresh:",
+    v7,
+    v8,
+    self->numAdapterAdsLoaded_ > 1);
+}
+
+------------------------------
+
+5689. -[GADMView resignActive:]  (Address: 0x257744)
+伪c代码:
+void __cdecl -[GADMView resignActive:](GADMView *self, SEL a2, id a3)
+{
+  self->appInactive_ = 1;
+}
+
+------------------------------
+
+5690. -[GADMView becomeActive:]  (Address: 0x257758)
+伪c代码:
+void __cdecl -[GADMView becomeActive:](GADMView *self, SEL a2, id a3)
+{
+  self->appInactive_ = 0;
+}
+
+------------------------------
+
+5691. -[GADMView notifyDelegateOfFailureToReceiveWithError:]  (Address: 0x25776c)
+伪c代码:
+void __cdecl -[GADMView notifyDelegateOfFailureToReceiveWithError:](GADMView *self, SEL a2, id a3)
+{
+  id v5; // r0
+  GADMView *v6; // r0
+
+  v5 = objc_msgSend(a3, "retain");
+  objc_msgSend(v5, "autorelease");
+  if ( (unsigned __int8)MEMORY[0x621EF0](self->delegate_, "respondsToSelector:", "gadmDidFailToReceiveAd:error:") )
+  {
+    v6 = MEMORY[0x621F04](self, "retain");
+    MEMORY[0x621F18](v6, "autorelease");
+    MEMORY[0x621F14](self->delegate_, "gadmDidFailToReceiveAd:error:", self, a3);
+  }
+}
+
+------------------------------
+
+5692. -[GADMView canMakeAdRequest]  (Address: 0x2577f8)
+伪c代码:
+char __cdecl -[GADMView canMakeAdRequest](GADMView *self, SEL a2)
+{
+  return self->showingModalView_ == 0;
+}
+
+------------------------------
+
+5693. -[GADMView getAdWithType:withConnector:]  (Address: 0x257810)
+伪c代码:
+void __cdecl -[GADMView getAdWithType:withConnector:](GADMView *self, SEL a2, id a3, id a4)
+{
+  if ( !(unsigned __int8)objc_msgSend(a3, "isInterstitial") )
+    objc_msgSend(a4, "getAdFromAdapterWithType:", a3);
+}
+
+------------------------------
+
+5694. -[GADMView adManager]  (Address: 0x257848)
+伪c代码:
+GADMAdManager *__cdecl -[GADMView adManager](GADMView *self, SEL a2)
+{
+  return self->adManager_;
+}
+
+------------------------------
+
+5695. -[GADMView showingModalView]  (Address: 0x257858)
+伪c代码:
+char __cdecl -[GADMView showingModalView](GADMView *self, SEL a2)
+{
+  return self->showingModalView_;
+}
+
+------------------------------
+
+5696. -[GADMView setShowingModalView:]  (Address: 0x257868)
+伪c代码:
+void __cdecl -[GADMView setShowingModalView:](GADMView *self, SEL a2, char a3)
+{
+  self->showingModalView_ = a3;
+}
+
+------------------------------
+
+5697. -[GADMView delegate]  (Address: 0x257878)
+伪c代码:
+GADMDelegate *__cdecl -[GADMView delegate](GADMView *self, SEL a2)
+{
+  return self->delegate_;
+}
+
+------------------------------
+
+5698. -[GADMView lastReceivedAdView]  (Address: 0x257888)
+伪c代码:
+UIView *__cdecl -[GADMView lastReceivedAdView](GADMView *self, SEL a2)
+{
+  return self->lastReceivedAdView_;
+}
+
+------------------------------
+

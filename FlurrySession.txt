@@ -1,0 +1,3007 @@
+4717. +[FlurrySession getAgentVersion]  (Address: 0x235f68)
+伪c代码:
+id __cdecl +[FlurrySession getAgentVersion](id a1, SEL a2)
+{
+  return MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), 102);
+}
+
+------------------------------
+
+4718. +[FlurrySession createActiveFlurrySession:]  (Address: 0x235f98)
+伪c代码:
+id __cdecl +[FlurrySession createActiveFlurrySession:](id a1, SEL a2, id a3)
+{
+  id v3; // r0
+  id v4; // r0
+  id v5; // r4
+  NSFileManager *v6; // r4
+  id v7; // r0
+  id v8; // r0
+  NSBundle *v9; // r0
+  id v10; // r4
+  id v11; // r0
+  id v12; // r4
+
+  _MergedGlobals_88 = (int)objc_msgSend(a3, "retain");
+  v3 = objc_msgSend(a1, "currentSessionFilePath");
+  v4 = MEMORY[0x62137C](&OBJC_CLASS___NSKeyedUnarchiver, "unarchiveObjectWithFile:", v3);
+  v5 = v4;
+  if ( v4 )
+  {
+    objc_msgSend(v4, "setCrashed:", 1);
+    objc_msgSend(a1, "addToSavedSessions:", v5);
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+      NSLog(&cfstr_FlurrysessionA.isa);
+  }
+  else
+  {
+    v6 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+    v7 = objc_msgSend(a1, "class");
+    v8 = objc_msgSend(v7, "currentSessionFilePath");
+    MEMORY[0x621364](v6, "removeItemAtPath:error:", v8, 0);
+  }
+  v9 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v10 = MEMORY[0x621278](v9, "objectForInfoDictionaryKey:", CFSTR("CFBundleVersion"));
+  if ( +[Flurry appVersion](&OBJC_CLASS___Flurry, "appVersion") )
+    v10 = +[Flurry appVersion](&OBJC_CLASS___Flurry, "appVersion");
+  v11 = objc_msgSend(a1, "alloc");
+  v12 = objc_msgSend(v11, "initWithAPIKey:appVersion:", a3, v10);
+  +[FlurrySession setCurrentSession:](&OBJC_CLASS___FlurrySession, "setCurrentSession:", v12);
+  objc_msgSend(v12, "release");
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionC.isa, a3);
+  return v12;
+}
+
+------------------------------
+
+4719. +[FlurrySession currentSession]  (Address: 0x236264)
+伪c代码:
+id __cdecl +[FlurrySession currentSession](id a1, SEL a2)
+{
+  return (id)dword_5E8754;
+}
+
+------------------------------
+
+4720. +[FlurrySession setCurrentSession:]  (Address: 0x236274)
+伪c代码:
+void __cdecl +[FlurrySession setCurrentSession:](id a1, SEL a2, id a3)
+{
+  id obj; // [sp+8h] [bp-90h]
+
+  obj = MEMORY[0x621838](&OBJC_CLASS___FlurrySession, "class");
+  objc_sync_enter(obj);
+  objc_msgSend(a3, "retain");
+  objc_msgSend((id)dword_5E8754, "release");
+  dword_5E8754 = (int)a3;
+  objc_sync_exit(obj);
+}
+
+------------------------------
+
+4721. -[FlurrySession setSessionReportsOnCloseEnabled:]  (Address: 0x236378)
+伪c代码:
+void __cdecl -[FlurrySession setSessionReportsOnCloseEnabled:](FlurrySession *self, SEL a2, char a3)
+{
+  int v4; // r4
+
+  v4 = a3;
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionS.isa, v4);
+  self->_sessionReportsOnCloseEnabled = v4;
+}
+
+------------------------------
+
+4722. -[FlurrySession sessionReportsOnCloseEnabled]  (Address: 0x2363c4)
+伪c代码:
+char __cdecl -[FlurrySession sessionReportsOnCloseEnabled](FlurrySession *self, SEL a2)
+{
+  return self->_sessionReportsOnCloseEnabled;
+}
+
+------------------------------
+
+4723. -[FlurrySession setSessionReportsOnPauseEnabled:]  (Address: 0x2363d4)
+伪c代码:
+void __cdecl -[FlurrySession setSessionReportsOnPauseEnabled:](FlurrySession *self, SEL a2, char a3)
+{
+  int v4; // r4
+
+  v4 = a3;
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionS_0.isa, v4);
+  self->_sessionReportsOnPauseEnabled = v4;
+}
+
+------------------------------
+
+4724. -[FlurrySession sessionReportsOnPauseEnabled]  (Address: 0x236420)
+伪c代码:
+char __cdecl -[FlurrySession sessionReportsOnPauseEnabled](FlurrySession *self, SEL a2)
+{
+  return self->_sessionReportsOnPauseEnabled;
+}
+
+------------------------------
+
+4725. -[FlurrySession initWithAPIKey:appVersion:]  (Address: 0x236430)
+伪c代码:
+FlurrySession *__cdecl -[FlurrySession initWithAPIKey:appVersion:](FlurrySession *self, SEL a2, id a3, id a4)
+{
+  FlurrySession *v4; // r4
+  NSDate *v5; // r0
+  NSMutableDictionary *v6; // r0
+  NSMutableArray *v7; // r0
+  NSMutableArray *v8; // r0
+  NSLocale *v9; // r0
+  NSString *v10; // r0
+  NSTimeZone *v11; // r0
+  NSString *v12; // r0
+  objc_super v16; // [sp+8h] [bp-20h] BYREF
+
+  v16.receiver = self;
+  v16.super_class = (Class)&OBJC_CLASS___FlurrySession;
+  v4 = MEMORY[0x62183C](&v16, "init");
+  if ( v4 )
+  {
+    v5 = MEMORY[0x621328](&OBJC_CLASS___NSDate, "alloc");
+    v4->_startTime = MEMORY[0x6217C0](v5, "init");
+    v4->_endTime = 0;
+    v4->_pauseTime = 0;
+    LODWORD(v4->_totalPauseIntervalMillis) = 0;
+    HIDWORD(v4->_totalPauseIntervalMillis) = 0;
+    v6 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+    v4->_eventCounts = MEMORY[0x621848](v6, "init");
+    v7 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+    v4->_eventLog = MEMORY[0x62184C](v7, "init");
+    v4->_eventLogComplete = 1;
+    v8 = MEMORY[0x6212C8](&OBJC_CLASS___NSMutableArray, "alloc");
+    v4->_errors = MEMORY[0x62184C](v8, "init");
+    LODWORD(v4->_latitude) = 0;
+    HIDWORD(v4->_latitude) = 0;
+    LODWORD(v4->_longitude) = 0;
+    HIDWORD(v4->_longitude) = 0;
+    v4->_accuracy = 0.0;
+    v4->_crashed = 0;
+    v4->_gender = -1;
+    v4->_age = 0;
+    v4->_apiKey = (NSString *)objc_msgSend(a3, "retain");
+    v4->_appVersion = (NSString *)objc_msgSend(a4, "retain");
+    v4->_eventLoggingEnabled = 1;
+    v4->_sessionReportsOnCloseEnabled = 1;
+    v4->_sessionReportsOnPauseEnabled = 0;
+    v4->_pageViewCount = 0;
+    v9 = MEMORY[0x621840](&OBJC_CLASS___NSLocale, "currentLocale");
+    v10 = MEMORY[0x621850](v9, "localeIdentifier");
+    v4->_locale = MEMORY[0x621858](v10, "retain");
+    v11 = MEMORY[0x621844](&OBJC_CLASS___NSTimeZone, "localTimeZone");
+    v12 = MEMORY[0x621854](v11, "name");
+    v4->_timeZone = MEMORY[0x621858](v12, "retain");
+    v4->_internetAvailable = 1;
+    -[FlurrySession saveToDisk](v4, "saveToDisk");
+  }
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionI.isa, v4->_startTime);
+  return v4;
+}
+
+------------------------------
+
+4726. -[FlurrySession pauseSession]  (Address: 0x236728)
+伪c代码:
+void __cdecl -[FlurrySession pauseSession](FlurrySession *self, SEL a2)
+{
+  NSDate *pauseTime; // r0
+  NSDate *v4; // r0
+
+  pauseTime = self->_pauseTime;
+  if ( pauseTime )
+  {
+    MEMORY[0x621654](pauseTime, "release");
+    self->_pauseTime = 0;
+  }
+  v4 = MEMORY[0x621328](&OBJC_CLASS___NSDate, "alloc");
+  self->_pauseTime = MEMORY[0x6217C0](v4, "init");
+  -[FlurrySession saveToDisk](self, "saveToDisk");
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionP.isa, self->_pauseTime);
+}
+
+------------------------------
+
+4727. -[FlurrySession resumeSession]  (Address: 0x2367c8)
+伪c代码:
+void __cdecl -[FlurrySession resumeSession](FlurrySession *self, SEL a2)
+{
+  unsigned int totalPauseIntervalMillis; // r8
+  unsigned int totalPauseIntervalMillis_high; // r11
+  __int64 v5; // r0
+  NSDate *v6; // [sp+0h] [bp-1Ch]
+
+  if ( self->_pauseTime )
+  {
+    v6 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+    totalPauseIntervalMillis = self->_totalPauseIntervalMillis;
+    totalPauseIntervalMillis_high = HIDWORD(self->_totalPauseIntervalMillis);
+    LODWORD(v5) = +[FlurryProtocolData timeIntervalFrom:to:](
+                    &OBJC_CLASS___FlurryProtocolData,
+                    "timeIntervalFrom:to:",
+                    self->_pauseTime);
+    self->_totalPauseIntervalMillis = v5 + __PAIR64__(totalPauseIntervalMillis_high, totalPauseIntervalMillis);
+    MEMORY[0x621654](self->_pauseTime, "release");
+    self->_pauseTime = 0;
+    -[FlurrySession saveToDisk](self, "saveToDisk");
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+      NSLog(&cfstr_FlurrysessionR.isa, v6);
+  }
+}
+
+------------------------------
+
+4728. -[FlurrySession saveSession]  (Address: 0x2368b4)
+伪c代码:
+void __cdecl -[FlurrySession saveSession](FlurrySession *self, SEL a2)
+{
+  id v3; // r0
+  NSFileManager *v4; // r6
+  id v5; // r0
+  id v6; // r0
+
+  v3 = MEMORY[0x62185C](self, "class");
+  objc_msgSend(v3, "addToSavedSessions:", self);
+  v4 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  v5 = MEMORY[0x62185C](self, "class");
+  v6 = objc_msgSend(v5, "currentSessionFilePath");
+  MEMORY[0x621364](v4, "removeItemAtPath:error:", v6, 0);
+  +[FlurrySession setCurrentSession:](&OBJC_CLASS___FlurrySession, "setCurrentSession:", 0);
+}
+
+------------------------------
+
+4729. -[FlurrySession endSession]  (Address: 0x23694c)
+伪c代码:
+void __cdecl -[FlurrySession endSession](FlurrySession *self, SEL a2)
+{
+  -[FlurrySession endSessionAndSend:removeCurrentSession:](self, "endSessionAndSend:removeCurrentSession:", 1, 1);
+}
+
+------------------------------
+
+4730. -[FlurrySession endSessionAndSend:removeCurrentSession:]  (Address: 0x236968)
+伪c代码:
+void __cdecl -[FlurrySession endSessionAndSend:removeCurrentSession:](FlurrySession *self, SEL a2, char a3, char a4)
+{
+  NSDate *v7; // r0
+  bool v8; // zf
+  id v9; // r0
+
+  v7 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+  -[FlurrySession setEndTime:](self, "setEndTime:", v7);
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionE.isa, self->_endTime);
+  -[FlurrySession endTimedEvents](self, "endTimedEvents");
+  v8 = self->_sessionReportsOnCloseEnabled == 0;
+  if ( self->_sessionReportsOnCloseEnabled )
+    v8 = a3 == 0;
+  if ( !v8 )
+  {
+    v9 = MEMORY[0x62185C](self, "class");
+    objc_msgSend(v9, "sendSessionsToServerForEndOfSession");
+  }
+  if ( a4 )
+    -[FlurrySession saveSession](self, "saveSession");
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionE_0.isa, self->_endTime);
+}
+
+------------------------------
+
+4731. -[FlurrySession maybeIncrementPageView]  (Address: 0x236a80)
+伪c代码:
+void __cdecl -[FlurrySession maybeIncrementPageView](FlurrySession *self, SEL a2)
+{
+  NSDate *v3; // r0
+  NSDate *v4; // r0
+  NSDate *v5; // r4
+  double v6; // r0
+  char *v7; // r0
+  char *v8; // r0
+
+  v3 = MEMORY[0x621328](&OBJC_CLASS___NSDate, "alloc");
+  v4 = MEMORY[0x6217C0](v3, "init");
+  v5 = v4;
+  if ( dword_5E8758 )
+  {
+    LODWORD(v6) = MEMORY[0x621340](v4, "timeIntervalSinceDate:");
+    if ( v6 > 0.3 )
+    {
+      v8 = -[FlurrySession pageViewCount](self, "pageViewCount");
+      -[FlurrySession setPageViewCount:](self, "setPageViewCount:", v8 + 1);
+      objc_msgSend((id)dword_5E8758, "release");
+      dword_5E8758 = (int)v5;
+    }
+    else
+    {
+      MEMORY[0x621654](v5, "release");
+    }
+  }
+  else
+  {
+    v7 = -[FlurrySession pageViewCount](self, "pageViewCount");
+    -[FlurrySession setPageViewCount:](self, "setPageViewCount:", v7 + 1);
+    dword_5E8758 = (int)v5;
+  }
+}
+
+------------------------------
+
+4732. -[FlurrySession encodeWithCoder:]  (Address: 0x236b68)
+伪c代码:
+void __cdecl -[FlurrySession encodeWithCoder:](FlurrySession *self, SEL a2, id a3)
+{
+  NSDate *endTime; // r2
+  NSDate *pauseTime; // r2
+  NSDate *age; // r2
+
+  self->_serializationVersion = 1;
+  objc_msgSend(a3, "encodeInt:forKey:", self->_serializationVersion, CFSTR("serializationVersion"));
+  objc_msgSend(a3, "encodeObject:forKey:", self->_startTime, CFSTR("startTime"));
+  endTime = self->_endTime;
+  if ( endTime )
+    objc_msgSend(a3, "encodeObject:forKey:", endTime, CFSTR("endTime"));
+  pauseTime = self->_pauseTime;
+  if ( pauseTime )
+    objc_msgSend(a3, "encodeObject:forKey:", pauseTime, CFSTR("pauseTime"));
+  objc_msgSend(
+    a3,
+    "encodeInt64:forKey:",
+    LODWORD(self->_totalPauseIntervalMillis),
+    HIDWORD(self->_totalPauseIntervalMillis),
+    CFSTR("pauseIntervalMillis"));
+  objc_msgSend(a3, "encodeObject:forKey:", self->_eventCounts, CFSTR("eventCounts"));
+  objc_msgSend(a3, "encodeObject:forKey:", self->_eventLog, CFSTR("eventLog"));
+  objc_msgSend(a3, "encodeBool:forKey:", self->_eventLogComplete, CFSTR("eventLogComplete"));
+  objc_msgSend(a3, "encodeObject:forKey:", self->_errors, CFSTR("errors"));
+  objc_msgSend(a3, "encodeInt:forKey:", self->_totalErrorCount, CFSTR("totalErrorCount"));
+  objc_msgSend(a3, "encodeDouble:forKey:", LODWORD(self->_latitude), HIDWORD(self->_latitude), CFSTR("latitude"));
+  objc_msgSend(a3, "encodeDouble:forKey:", LODWORD(self->_longitude), HIDWORD(self->_longitude), CFSTR("longitude"));
+  objc_msgSend(a3, "encodeFloat:forKey:", self->_accuracy, CFSTR("accuracy"));
+  objc_msgSend(a3, "encodeBool:forKey:", self->_crashed, CFSTR("crashed"));
+  objc_msgSend(a3, "encodeObject:forKey:", self->_apiKey, CFSTR("apiKey"));
+  objc_msgSend(a3, "encodeObject:forKey:", self->_appVersion, CFSTR("appVersion"));
+  objc_msgSend(a3, "encodeObject:forKey:", self->_userID, CFSTR("userID"));
+  objc_msgSend(a3, "encodeInt:forKey:", self->_pageViewCount, CFSTR("pageViewCount"));
+  objc_msgSend(a3, "encodeObject:forKey:", self->_locale, CFSTR("locale"));
+  objc_msgSend(a3, "encodeObject:forKey:", self->_timeZone, CFSTR("timeZone"));
+  objc_msgSend(a3, "encodeBool:forKey:", self->_internetAvailable, CFSTR("internetAvailable"));
+  age = self->_age;
+  if ( age )
+    objc_msgSend(a3, "encodeObject:forKey:", age, CFSTR("age"));
+  objc_msgSend(a3, "encodeInt:forKey:", self->_gender, CFSTR("gender"));
+}
+
+------------------------------
+
+4733. -[FlurrySession initWithCoder:]  (Address: 0x236ecc)
+伪c代码:
+FlurrySession *__cdecl -[FlurrySession initWithCoder:](FlurrySession *self, SEL a2, id a3)
+{
+  FlurrySession *v4; // r4
+  FlurrySession *result; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  int v9; // r1
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  int v13; // r1
+  int v14; // r1
+  id v15; // r0
+  id v16; // r0
+  id v17; // r0
+  id v18; // r0
+  id v19; // r0
+  id v20; // r0
+  objc_super v21; // [sp+4h] [bp-20h] BYREF
+
+  v21.receiver = self;
+  v21.super_class = (Class)&OBJC_CLASS___FlurrySession;
+  v4 = MEMORY[0x62183C](&v21, "init");
+  result = 0;
+  if ( v4 )
+  {
+    v4->_serializationVersion = (int)objc_msgSend(a3, "decodeIntForKey:", CFSTR("serializationVersion"));
+    result = 0;
+    if ( v4->_serializationVersion <= 1 )
+    {
+      v6 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("startTime"));
+      v4->_startTime = (NSDate *)objc_msgSend(v6, "retain");
+      v7 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("endTime"));
+      v4->_endTime = (NSDate *)objc_msgSend(v7, "retain");
+      v8 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("pauseTime"));
+      v4->_pauseTime = (NSDate *)objc_msgSend(v8, "retain");
+      LODWORD(v4->_totalPauseIntervalMillis) = objc_msgSend(a3, "decodeInt64ForKey:", CFSTR("pauseIntervalMillis"));
+      HIDWORD(v4->_totalPauseIntervalMillis) = v9;
+      v10 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("eventCounts"));
+      v4->_eventCounts = (NSMutableDictionary *)objc_msgSend(v10, "retain");
+      v11 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("eventLog"));
+      v4->_eventLog = (NSMutableArray *)objc_msgSend(v11, "retain");
+      v4->_eventLogComplete = (unsigned __int8)objc_msgSend(a3, "decodeBoolForKey:", CFSTR("eventLogComplete"));
+      v12 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("errors"));
+      v4->_errors = (NSMutableArray *)objc_msgSend(v12, "retain");
+      v4->_totalErrorCount = (int)objc_msgSend(a3, "decodeIntForKey:", CFSTR("totalErrorCount"));
+      LODWORD(v4->_latitude) = objc_msgSend(a3, "decodeDoubleForKey:", CFSTR("latitude"));
+      HIDWORD(v4->_latitude) = v13;
+      LODWORD(v4->_longitude) = objc_msgSend(a3, "decodeDoubleForKey:", CFSTR("longitude"));
+      HIDWORD(v4->_longitude) = v14;
+      LODWORD(v4->_accuracy) = objc_msgSend(a3, "decodeFloatForKey:", CFSTR("accuracy"));
+      v4->_crashed = (unsigned __int8)objc_msgSend(a3, "decodeBoolForKey:", CFSTR("crashed"));
+      v15 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("apiKey"));
+      v4->_apiKey = (NSString *)objc_msgSend(v15, "retain");
+      v16 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("appVersion"));
+      v4->_appVersion = (NSString *)objc_msgSend(v16, "retain");
+      v17 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("userID"));
+      v4->_userID = (NSString *)objc_msgSend(v17, "retain");
+      v4->_pageViewCount = (int)objc_msgSend(a3, "decodeIntForKey:", CFSTR("pageViewCount"));
+      v18 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("locale"));
+      v4->_locale = (NSString *)objc_msgSend(v18, "retain");
+      v19 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("timeZone"));
+      v4->_timeZone = (NSString *)objc_msgSend(v19, "retain");
+      v4->_internetAvailable = (unsigned __int8)objc_msgSend(a3, "decodeBoolForKey:", CFSTR("internetAvailable"));
+      v4->_gender = (int)objc_msgSend(a3, "decodeIntForKey:", CFSTR("gender"));
+      v20 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("age"));
+      v4->_age = (NSDate *)objc_msgSend(v20, "retain");
+      return v4;
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+4734. -[FlurrySession setLatitude:longitude:horizontalAccuracy:verticalAccuracy:]  (Address: 0x2372ac)
+伪c代码:
+void __cdecl -[FlurrySession setLatitude:longitude:horizontalAccuracy:verticalAccuracy:](
+        FlurrySession *self,
+        SEL a2,
+        double a3,
+        double a4,
+        float a5,
+        float a6)
+{
+  int v7; // r1
+  int v8; // r1
+  double v9; // r0
+  float v10; // s0
+
+  LODWORD(self->_latitude) = +[FlurrySession reduceLocationPrecision:](
+                               &OBJC_CLASS___FlurrySession,
+                               "reduceLocationPrecision:",
+                               a3);
+  HIDWORD(self->_latitude) = v7;
+  LODWORD(self->_longitude) = +[FlurrySession reduceLocationPrecision:](
+                                &OBJC_CLASS___FlurrySession,
+                                "reduceLocationPrecision:",
+                                a4);
+  HIDWORD(self->_longitude) = v8;
+  LODWORD(v9) = +[FlurrySession reduceLocationPrecision:](
+                  &OBJC_CLASS___FlurrySession,
+                  "reduceLocationPrecision:",
+                  (fabs(a5) + fabs(a6)) * 0.5);
+  v10 = v9;
+  self->_accuracy = v10;
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(
+      &cfstr_FlurrysessionN.isa,
+      LODWORD(self->_latitude),
+      HIDWORD(self->_latitude),
+      LODWORD(self->_longitude),
+      HIDWORD(self->_longitude),
+      self->_accuracy);
+  -[FlurrySession saveToDisk](self, "saveToDisk");
+}
+
+------------------------------
+
+4735. -[FlurrySession userID]  (Address: 0x2373c4)
+伪c代码:
+id __cdecl -[FlurrySession userID](FlurrySession *self, SEL a2)
+{
+  id result; // r0
+  NSString *userID; // r1
+
+  result = &stru_5483C0;
+  userID = self->_userID;
+  if ( userID )
+    return userID;
+  return result;
+}
+
+------------------------------
+
+4736. -[FlurrySession setUserID:]  (Address: 0x2373e8)
+伪c代码:
+void __cdecl -[FlurrySession setUserID:](FlurrySession *self, SEL a2, id a3)
+{
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionS_1.isa, a3);
+  MEMORY[0x621264](self->_userID, "release");
+  self->_userID = (NSString *)objc_msgSend(a3, "copy");
+}
+
+------------------------------
+
+4737. +[FlurrySession devicePlatform]  (Address: 0x237458)
+伪c代码:
+id __cdecl +[FlurrySession devicePlatform](id a1, SEL a2)
+{
+  void *v2; // r4
+  NSString *v3; // r5
+  size_t __size[5]; // [sp+4h] [bp-14h] BYREF
+
+  sysctlbyname("hw.machine", 0, __size, 0, 0);
+  v2 = malloc(__size[0]);
+  sysctlbyname("hw.machine", v2, __size, 0, 0);
+  v3 = MEMORY[0x621298](&OBJC_CLASS___NSString, "stringWithCString:encoding:", v2, 4);
+  free(v2);
+  return v3;
+}
+
+------------------------------
+
+4738. +[FlurrySession deviceMemory]  (Address: 0x2374c8)
+伪c代码:
+int __cdecl +[FlurrySession deviceMemory](id a1, SEL a2)
+{
+  size_t v3; // [sp+4h] [bp-10h] BYREF
+  int v4; // [sp+8h] [bp-Ch] BYREF
+
+  v3 = 4;
+  sysctlbyname("hw.physmem", &v4, &v3, 0, 0);
+  return v4 / 0x100000;
+}
+
+------------------------------
+
+4739. +[FlurrySession deviceCPUFrequency]  (Address: 0x2374f8)
+伪c代码:
+int __cdecl +[FlurrySession deviceCPUFrequency](id a1, SEL a2)
+{
+  size_t v3; // [sp+4h] [bp-10h] BYREF
+  int v4; // [sp+8h] [bp-Ch] BYREF
+
+  v3 = 4;
+  sysctlbyname("hw.cpufrequency", &v4, &v3, 0, 0);
+  return v4;
+}
+
+------------------------------
+
+4740. +[FlurrySession deviceIsJailbroken]  (Address: 0x237520)
+伪c代码:
+char __cdecl +[FlurrySession deviceIsJailbroken](id a1, SEL a2)
+{
+  return -1;
+}
+
+------------------------------
+
+4741. +[FlurrySession appIsCracked]  (Address: 0x237528)
+伪c代码:
+char __cdecl +[FlurrySession appIsCracked](id a1, SEL a2)
+{
+  NSMutableString *v2; // r0
+  NSMutableString *v3; // r4
+  int i; // r6
+  NSBundle *v5; // r0
+  NSDictionary *v6; // r0
+  id v7; // r5
+
+  v2 = MEMORY[0x6212A0](&OBJC_CLASS___NSMutableString, "alloc");
+  v3 = MEMORY[0x621860](v2, "initWithCapacity:", 14);
+  for ( i = 0; i != 14; ++i )
+    MEMORY[0x621864](v3, "appendFormat:", CFSTR("%C"), +[FlurrySession appIsCracked].letters[i] - 124508482);
+  v5 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v6 = MEMORY[0x62127C](v5, "infoDictionary");
+  v7 = MEMORY[0x621280](v6, "objectForKey:", v3);
+  MEMORY[0x621868](v3, "release");
+  return v7 != 0;
+}
+
+------------------------------
+
+4742. +[FlurrySession iTunesMetadataPlist]  (Address: 0x237604)
+伪c代码:
+id __cdecl +[FlurrySession iTunesMetadataPlist](id a1, SEL a2)
+{
+  NSBundle *v2; // r0
+  NSString *v3; // r0
+  NSString *v4; // r0
+  NSString *v5; // r4
+  NSMutableDictionary *v6; // r0
+  NSMutableDictionary *v7; // r4
+  NSMutableDictionary *v8; // r0
+  NSMutableDictionary *v9; // r10
+  id v10; // r0
+  __CFString *v11; // r1
+  id v12; // r0
+  __CFString *v13; // r11
+  id v14; // r5
+  __CFString *v15; // r5
+  id v16; // r0
+  __CFString *v17; // r8
+  __CFString *v19; // [sp+0h] [bp-1Ch]
+
+  v2 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v3 = MEMORY[0x62186C](v2, "bundlePath");
+  v4 = MEMORY[0x621870](v3, "stringByDeletingLastPathComponent");
+  v5 = MEMORY[0x621378](v4, "stringByAppendingPathComponent:", CFSTR("iTunesMetadata.plist"));
+  v6 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+  v7 = MEMORY[0x6213F8](v6, "initWithContentsOfFile:", v5);
+  v8 = MEMORY[0x6213EC](&OBJC_CLASS___NSMutableDictionary, "alloc");
+  v9 = MEMORY[0x621470](v8, "initWithCapacity:", 4);
+  if ( v7 )
+  {
+    v10 = MEMORY[0x621384](v7, "objectForKey:", CFSTR("itemId"));
+    v11 = &stru_5483C0;
+    if ( v10 )
+    {
+      v12 = MEMORY[0x621384](v7, "objectForKey:", CFSTR("itemId"));
+      v11 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@"), v12);
+    }
+    v19 = v11;
+    v13 = &stru_5483C0;
+    if ( MEMORY[0x621384](v7, "objectForKey:", CFSTR("com.apple.iTunesStore.downloadInfo")) )
+    {
+      v14 = MEMORY[0x621384](v7, "objectForKey:", CFSTR("com.apple.iTunesStore.downloadInfo"));
+      v13 = &stru_5483C0;
+      if ( objc_msgSend(v14, "objectForKey:", CFSTR("purchaseDate")) )
+        v13 = (__CFString *)objc_msgSend(v14, "objectForKey:", CFSTR("purchaseDate"));
+    }
+    v15 = &stru_5483C0;
+    if ( MEMORY[0x621384](v7, "objectForKey:", CFSTR("price")) )
+    {
+      v16 = MEMORY[0x621384](v7, "objectForKey:", CFSTR("price"));
+      v15 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@"), v16);
+    }
+    v17 = &stru_5483C0;
+    if ( MEMORY[0x621384](v7, "objectForKey:", CFSTR("releaseDate")) )
+      v17 = (__CFString *)MEMORY[0x621384](v7, "objectForKey:", CFSTR("releaseDate"));
+    MEMORY[0x6213CC](v9, "setObject:forKey:", v19, CFSTR("store.id"));
+    MEMORY[0x6213CC](v9, "setObject:forKey:", v13, CFSTR("pur.date"));
+    MEMORY[0x6213CC](v9, "setObject:forKey:", v15, CFSTR("pur.price"));
+    MEMORY[0x6213CC](v9, "setObject:forKey:", v17, CFSTR("rel.date"));
+    MEMORY[0x621358](v7, "release");
+  }
+  return MEMORY[0x621874](v9, "autorelease");
+}
+
+------------------------------
+
+4743. -[FlurrySession setGender:]  (Address: 0x2378a8)
+伪c代码:
+void __cdecl -[FlurrySession setGender:](FlurrySession *self, SEL a2, id a3)
+{
+  int v5; // r0
+
+  if ( (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("m")) )
+  {
+    self->_gender = 1;
+  }
+  else
+  {
+    if ( (unsigned __int8)objc_msgSend(a3, "isEqualToString:", CFSTR("f")) )
+      v5 = 0;
+    else
+      v5 = -1;
+    self->_gender = v5;
+  }
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionG.isa, a3, self->_gender);
+}
+
+------------------------------
+
+4744. -[FlurrySession setAge:]  (Address: 0x237958)
+伪c代码:
+void __cdecl -[FlurrySession setAge:](FlurrySession *self, SEL a2, int a3)
+{
+  NSDate *v4; // r0
+  NSDateFormatter *v5; // r0
+  NSDateFormatter *v6; // r4
+  NSString *v7; // r0
+  char *v8; // r8
+  NSString *v9; // r0
+  NSString *v10; // r6
+  NSDate *v12; // [sp+4h] [bp-20h]
+  NSDate *age; // [sp+8h] [bp-1Ch]
+
+  if ( (unsigned int)(a3 - 1) <= 0x95 )
+  {
+    age = self->_age;
+    v4 = MEMORY[0x621328](&OBJC_CLASS___NSDate, "alloc");
+    v12 = MEMORY[0x6217C0](v4, "init");
+    v5 = MEMORY[0x621400](&OBJC_CLASS___NSDateFormatter, "alloc");
+    v6 = MEMORY[0x62140C](v5, "init");
+    MEMORY[0x621420](v6, "setDateFormat:", CFSTR("yyyy"));
+    v7 = MEMORY[0x621880](v6, "stringFromDate:", v12);
+    v8 = MEMORY[0x62188C](v7, "intValue");
+    v9 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+    v10 = MEMORY[0x62187C](v9, "initWithFormat:", CFSTR("%d"), &v8[-a3]);
+    self->_age = MEMORY[0x621884](v6, "dateFromString:", v10);
+    MEMORY[0x621878](self->_age, "retain");
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+      NSLog(&cfstr_FlurrysessionS_2.isa, self->_age);
+    MEMORY[0x621654](v12, "release");
+    MEMORY[0x621888](v6, "release");
+    MEMORY[0x621264](v10, "release");
+    MEMORY[0x621654](age, "release");
+  }
+}
+
+------------------------------
+
+4745. -[FlurrySession setEventLoggingEnabled:]  (Address: 0x237adc)
+伪c代码:
+void __cdecl -[FlurrySession setEventLoggingEnabled:](FlurrySession *self, SEL a2, char a3)
+{
+  int v4; // r4
+
+  v4 = a3;
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionE_1.isa, v4);
+  self->_eventLoggingEnabled = v4;
+}
+
+------------------------------
+
+4746. -[FlurrySession recordEvent:withParameters:]  (Address: 0x237b28)
+伪c代码:
+void __cdecl -[FlurrySession recordEvent:withParameters:](FlurrySession *self, SEL a2, id a3, id a4)
+{
+  -[FlurrySession recordEvent:withParameters:timed:](self, "recordEvent:withParameters:timed:", a3, a4, 0);
+}
+
+------------------------------
+
+4747. -[FlurrySession recordEvent:withParameters:timed:]  (Address: 0x237b4c)
+伪c代码:
+void __cdecl -[FlurrySession recordEvent:withParameters:timed:](FlurrySession *self, SEL a2, id a3, id a4, char a5)
+{
+  _BOOL4 v8; // r4
+  id v9; // r0
+  char *v10; // r0
+  NSMutableDictionary *eventCounts; // r8
+  NSNumber *v12; // r0
+  id v13; // r0
+  id v14; // r0
+  FlurryEvent *v15; // r0
+  FlurryEvent *v16; // r4
+  id v17; // [sp+4h] [bp-20h]
+
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionR_0.isa, a3, a4);
+  v8 = 0;
+  if ( a4 )
+    v8 = (unsigned int)objc_msgSend(a4, "count") > MAX_EVENT_PARAMETERS;
+  if ( a3 && objc_msgSend(a3, "length") && !v8 )
+  {
+    if ( !MEMORY[0x621384](self->_eventCounts, "objectForKey:", a3)
+      && (unsigned int)MEMORY[0x621800](self->_eventCounts, "count") >= MAX_EVENT_COUNTS )
+    {
+      goto LABEL_18;
+    }
+    v17 = a4;
+    v9 = MEMORY[0x621384](self->_eventCounts, "objectForKey:", a3);
+    v10 = (char *)objc_msgSend(v9, "intValue");
+    eventCounts = self->_eventCounts;
+    v12 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", v10 + 1);
+    MEMORY[0x6213CC](eventCounts, "setObject:forKey:", v12, a3);
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    {
+      v13 = MEMORY[0x621384](self->_eventCounts, "objectForKey:", a3);
+      v14 = objc_msgSend(v13, "intValue");
+      NSLog(&cfstr_FlurrysessionE_3.isa, a3, v14);
+    }
+    a4 = v17;
+    if ( (unsigned int)MEMORY[0x6214F0](self->_eventLog, "count") < MAX_EVENT_LOG_COUNT && self->_eventLoggingEnabled )
+    {
+      v15 = MEMORY[0x621894](&OBJC_CLASS___FlurryEvent, "alloc");
+      v16 = -[FlurryEvent initWithName:timed:parameters:](v15, "initWithName:timed:parameters:", a3, a5, v17);
+      MEMORY[0x6212D0](self->_eventLog, "addObject:", v16);
+      MEMORY[0x621898](v16, "release");
+      if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+        NSLog(&cfstr_FlurrysessionE_4.isa, a3);
+    }
+    else
+    {
+LABEL_18:
+      self->_eventLogComplete = 0;
+    }
+  }
+  else
+  {
+    self->_eventLogComplete = 0;
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+      NSLog(&cfstr_FlurrysessionE_2.isa, a3, a4);
+  }
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionR_1.isa, a3, a4);
+}
+
+------------------------------
+
+4748. -[FlurrySession endTimedEvent:withParameters:]  (Address: 0x237e0c)
+伪c代码:
+void __cdecl -[FlurrySession endTimedEvent:withParameters:](FlurrySession *self, SEL a2, id a3, id a4)
+{
+  NSDate *v7; // r0
+  NSDate *v8; // r6
+  id v9; // r4
+  unsigned int i; // r10
+  void *v11; // r8
+  id v12; // r0
+  int v13; // [sp+Ch] [bp-9Ch]
+  NSMutableArray *obj; // [sp+28h] [bp-80h]
+  _BYTE v15[64]; // [sp+2Ch] [bp-7Ch] BYREF
+  __int64 v16; // [sp+6Ch] [bp-3Ch] BYREF
+  __int64 v17; // [sp+74h] [bp-34h]
+  __int64 v18; // [sp+7Ch] [bp-2Ch]
+  __int64 v19; // [sp+84h] [bp-24h]
+
+  v7 = MEMORY[0x621328](&OBJC_CLASS___NSDate, "alloc");
+  v8 = MEMORY[0x6217C0](v7, "init");
+  v18 = 0;
+  v19 = 0;
+  v16 = 0;
+  v17 = 0;
+  obj = self->_eventLog;
+  v9 = MEMORY[0x6214F4](obj, "countByEnumeratingWithState:objects:count:", &v16, v15, 16);
+  if ( v9 )
+  {
+    v13 = *(_DWORD *)v17;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v9; ++i )
+      {
+        if ( *(_DWORD *)v17 != v13 )
+          objc_enumerationMutation(obj);
+        v11 = *(void **)(HIDWORD(v16) + 4 * i);
+        if ( (unsigned __int8)objc_msgSend(v11, "isUnterminated") )
+        {
+          v12 = objc_msgSend(v11, "name");
+          if ( (unsigned __int8)objc_msgSend(v12, "isEqualToString:", a3) )
+          {
+            objc_msgSend(v11, "setEnded:", v8);
+            if ( a4 )
+              objc_msgSend(v11, "setParameters:", a4);
+            if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+              NSLog(&cfstr_FlurrysessionE_5.isa, a3, v8);
+          }
+        }
+      }
+      v9 = MEMORY[0x6214F4](obj, "countByEnumeratingWithState:objects:count:", &v16, v15, 16);
+    }
+    while ( v9 );
+  }
+  MEMORY[0x621654](v8, "release");
+}
+
+------------------------------
+
+4749. -[FlurrySession endTimedEvents]  (Address: 0x237fc4)
+伪c代码:
+void __cdecl -[FlurrySession endTimedEvents](FlurrySession *self, SEL a2)
+{
+  id v3; // r5
+  int v4; // r8
+  unsigned int i; // r10
+  void *v6; // r4
+  id v7; // r0
+  FlurrySession *v8; // [sp+1Ch] [bp-88h]
+  NSMutableArray *obj; // [sp+24h] [bp-80h]
+  _BYTE v10[64]; // [sp+28h] [bp-7Ch] BYREF
+  __int64 v11; // [sp+68h] [bp-3Ch] BYREF
+  __int64 v12; // [sp+70h] [bp-34h]
+  __int64 v13; // [sp+78h] [bp-2Ch]
+  __int64 v14; // [sp+80h] [bp-24h]
+
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionE_6.isa, self->_endTime);
+  v8 = self;
+  v13 = 0;
+  v14 = 0;
+  v11 = 0;
+  v12 = 0;
+  obj = self->_eventLog;
+  v3 = MEMORY[0x6214F4](obj, "countByEnumeratingWithState:objects:count:", &v11, v10, 16);
+  if ( v3 )
+  {
+    v4 = *(_DWORD *)v12;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v3; ++i )
+      {
+        if ( *(_DWORD *)v12 != v4 )
+          objc_enumerationMutation(obj);
+        v6 = *(void **)(HIDWORD(v11) + 4 * i);
+        if ( (unsigned __int8)objc_msgSend(v6, "isUnterminated")
+          || (unsigned __int8)objc_msgSend(v6, "automaticallyEnded") )
+        {
+          objc_msgSend(v6, "setEnded:", v8->_endTime);
+          objc_msgSend(v6, "setAutomaticallyEnded:", 1);
+          if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+          {
+            v7 = objc_msgSend(v6, "name");
+            NSLog(&cfstr_FlurrysessionF.isa, v7);
+          }
+        }
+      }
+      v3 = MEMORY[0x6214F4](obj, "countByEnumeratingWithState:objects:count:", &v11, v10, 16);
+    }
+    while ( v3 );
+  }
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionF_0.isa);
+}
+
+------------------------------
+
+4750. -[FlurrySession recordError:message:exception:]  (Address: 0x238194)
+伪c代码:
+void __cdecl -[FlurrySession recordError:message:exception:](FlurrySession *self, SEL a2, id a3, id a4, id a5)
+{
+  __CFString *v7; // r0
+  id v8; // r10
+  id v9; // r0
+
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionR_2.isa, a3, a4, a5);
+  v7 = CFSTR("nil");
+  if ( a5 )
+  {
+    v8 = objc_msgSend(a5, "name");
+    v9 = objc_msgSend(a5, "reason");
+    v7 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@: %@"), v8, v9);
+  }
+  -[FlurrySession recordError:message:exceptionString:](self, "recordError:message:exceptionString:", a3, a4, v7);
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionR_3.isa, a3, a4, a5);
+}
+
+------------------------------
+
+4751. -[FlurrySession recordError:message:error:]  (Address: 0x238290)
+伪c代码:
+void __cdecl -[FlurrySession recordError:message:error:](FlurrySession *self, SEL a2, id a3, id a4, id a5)
+{
+  __CFString *v7; // r0
+  id v8; // r10
+  id v9; // r0
+
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionR_4.isa, a3, a4, a5);
+  v7 = CFSTR("nil");
+  if ( a5 )
+  {
+    v8 = objc_msgSend(a5, "localizedDescription");
+    v9 = objc_msgSend(a5, "localizedFailureReason");
+    v7 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@: %@"), v8, v9);
+  }
+  -[FlurrySession recordError:message:exceptionString:](self, "recordError:message:exceptionString:", a3, a4, v7);
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionR_5.isa, a3, a4, a5);
+}
+
+------------------------------
+
+4752. -[FlurrySession recordError:message:exceptionString:]  (Address: 0x23838c)
+伪c代码:
+void __cdecl -[FlurrySession recordError:message:exceptionString:](FlurrySession *self, SEL a2, id a3, id a4, id a5)
+{
+  FlurrySession *v5; // r6
+  __CFString *v8; // r8
+  FlurrySession *v9; // r10
+  NSNumber *v10; // r6
+  id v11; // r0
+  id v12; // r2
+  NSNumber *v13; // r0
+  NSNumber *v14; // r10
+  NSArray *v15; // r4
+  NSDate *v16; // r3
+  NSArray *v17; // r4
+
+  v5 = self;
+  ++self->_totalErrorCount;
+  if ( (unsigned int)MEMORY[0x6214F0](self->_errors, "count") >= MAX_ERRORS )
+  {
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+      NSLog(&cfstr_FlurrysessionE_8.isa, a3);
+  }
+  else
+  {
+    v8 = (__CFString *)a5;
+    v9 = v5;
+    v10 = MEMORY[0x6217D8](&OBJC_CLASS___NSNumber, "alloc");
+    v11 = +[FlurryAutoIncrement instance](&OBJC_CLASS___FlurryAutoIncrement, "instance");
+    v12 = objc_msgSend(v11, "nextCountFor:", 1);
+    v13 = v10;
+    v5 = v9;
+    v14 = MEMORY[0x6217DC](v13, "initWithInt:", v12);
+    v15 = MEMORY[0x62189C](&OBJC_CLASS___NSArray, "alloc");
+    v16 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+    if ( !a5 )
+      v8 = &stru_5483C0;
+    if ( !a4 )
+      a4 = &stru_5483C0;
+    if ( !a3 )
+      a3 = &stru_5483C0;
+    v17 = MEMORY[0x6218A0](v15, "initWithObjects:", v14, v16, a3, a4, v8, 0);
+    MEMORY[0x6217E0](v14, "release");
+    MEMORY[0x6212D0](v5->_errors, "addObject:", v17);
+    MEMORY[0x6218A4](v17, "release");
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+      NSLog(&cfstr_FlurrysessionE_7.isa, v14);
+  }
+  -[FlurrySession saveToDisk](v5, "saveToDisk");
+}
+
+------------------------------
+
+4753. +[FlurrySession savedSessions]  (Address: 0x238570)
+伪c代码:
+id __cdecl +[FlurrySession savedSessions](id a1, SEL a2)
+{
+  id v2; // r0
+  id result; // r0
+
+  v2 = objc_msgSend(a1, "sessionsFilePath");
+  result = MEMORY[0x62137C](&OBJC_CLASS___NSKeyedUnarchiver, "unarchiveObjectWithFile:", v2);
+  if ( !result )
+    return MEMORY[0x6213D0](&OBJC_CLASS___NSMutableArray, "array");
+  return result;
+}
+
+------------------------------
+
+4754. -[FlurrySession saveToDisk]  (Address: 0x2385c8)
+伪c代码:
+void __cdecl -[FlurrySession saveToDisk](FlurrySession *self, SEL a2)
+{
+  id v3; // r0
+  id v4; // r0
+  id v5; // r0
+  id v6; // r0
+  NSURL *v7; // r0
+
+  v3 = MEMORY[0x62185C](self, "class");
+  v4 = objc_msgSend(v3, "currentSessionFilePath");
+  MEMORY[0x6213C8](&OBJC_CLASS___NSKeyedArchiver, "archiveRootObject:toFile:", self, v4);
+  v5 = MEMORY[0x62185C](self, "class");
+  v6 = objc_msgSend(v5, "currentSessionFilePath");
+  v7 = MEMORY[0x6212E4](&OBJC_CLASS___NSURL, "fileURLWithPath:", v6);
+  +[FlurryUtil addSkipBackupAttributeToItemAtURL:](&OBJC_CLASS___FlurryUtil, "addSkipBackupAttributeToItemAtURL:", v7);
+}
+
+------------------------------
+
+4755. +[FlurrySession sentSession]  (Address: 0x238670)
+伪c代码:
+char __cdecl +[FlurrySession sentSession](id a1, SEL a2)
+{
+  NSFileManager *v3; // r5
+  id v4; // r0
+  id v5; // r4
+
+  v3 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  v4 = objc_msgSend(a1, "sessionSentFilePath");
+  v5 = (id)MEMORY[0x621310](v3, "fileExistsAtPath:", v4);
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionA_0.isa, v5);
+  return (char)v5;
+}
+
+------------------------------
+
+4756. +[FlurrySession setSentSession]  (Address: 0x2386f4)
+伪c代码:
+void __cdecl +[FlurrySession setSentSession](id a1, SEL a2)
+{
+  NSFileManager *v3; // r6
+  id v4; // r0
+  id v5; // r0
+  NSURL *v6; // r0
+
+  if ( !(unsigned __int8)objc_msgSend(a1, "sentSession") )
+  {
+    v3 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+    v4 = objc_msgSend(a1, "sessionSentFilePath");
+    MEMORY[0x6218A8](v3, "createFileAtPath:contents:attributes:", v4, 0, 0);
+    v5 = objc_msgSend(a1, "sessionSentFilePath");
+    v6 = MEMORY[0x6212E4](&OBJC_CLASS___NSURL, "fileURLWithPath:", v5);
+    +[FlurryUtil addSkipBackupAttributeToItemAtURL:](&OBJC_CLASS___FlurryUtil, "addSkipBackupAttributeToItemAtURL:", v6);
+  }
+}
+
+------------------------------
+
+4757. +[FlurrySession setSavedSessions:]  (Address: 0x2387ac)
+伪c代码:
+void __cdecl +[FlurrySession setSavedSessions:](id a1, SEL a2, id a3)
+{
+  id v5; // r0
+  id v6; // r0
+  NSURL *v7; // r0
+
+  v5 = objc_msgSend(a1, "sessionsFilePath");
+  MEMORY[0x6213C8](&OBJC_CLASS___NSKeyedArchiver, "archiveRootObject:toFile:", a3, v5);
+  v6 = objc_msgSend(a1, "sessionsFilePath");
+  v7 = MEMORY[0x6212E4](&OBJC_CLASS___NSURL, "fileURLWithPath:", v6);
+  +[FlurryUtil addSkipBackupAttributeToItemAtURL:](&OBJC_CLASS___FlurryUtil, "addSkipBackupAttributeToItemAtURL:", v7);
+}
+
+------------------------------
+
+4758. +[FlurrySession addToSavedSessions:]  (Address: 0x23883c)
+伪c代码:
+void __cdecl +[FlurrySession addToSavedSessions:](id a1, SEL a2, id a3)
+{
+  id v5; // r0
+  id v6; // r6
+  id v7; // r0
+  id v8; // r0
+
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+  {
+    v5 = objc_msgSend(a3, "startTime");
+    NSLog(&cfstr_FlurrysessionA_1.isa, v5);
+  }
+  v6 = objc_msgSend(a1, "savedSessions");
+  v7 = objc_msgSend(a3, "data");
+  objc_msgSend(v6, "addObject:", v7);
+  v8 = +[FlurrySession removeOldSessionsIfNecessary:](&OBJC_CLASS___FlurrySession, "removeOldSessionsIfNecessary:", v6);
+  objc_msgSend(a1, "setSavedSessions:", v8);
+}
+
+------------------------------
+
+4759. +[FlurrySession removeOldSessionsIfNecessary:]  (Address: 0x2388f8)
+伪c代码:
+id __cdecl +[FlurrySession removeOldSessionsIfNecessary:](id a1, SEL a2, id a3)
+{
+  char *v4; // r5
+
+  if ( (unsigned int)objc_msgSend(a3, "count") > MAX_SESSIONS )
+  {
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+      NSLog(&cfstr_FlurrysessionM.isa, MAX_SESSIONS);
+    v4 = (char *)objc_msgSend(a3, "count") - MAX_SESSIONS;
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+      NSLog(&cfstr_FlurrysessionR_6.isa, v4);
+    objc_msgSend(a3, "removeObjectsInRange:", 0, v4);
+  }
+  return a3;
+}
+
+------------------------------
+
+4760. +[FlurrySession setMaxSessions:]  (Address: 0x2389b0)
+伪c代码:
+void __cdecl +[FlurrySession setMaxSessions:](id a1, SEL a2, int a3)
+{
+  MAX_SESSIONS = a3;
+}
+
+------------------------------
+
+4761. +[FlurrySession filePathDirectory]  (Address: 0x2389c0)
+伪c代码:
+id __cdecl +[FlurrySession filePathDirectory](id a1, SEL a2)
+{
+  NSArray *v2; // r0
+  NSString *v3; // r4
+  NSArray *v4; // r0
+  id v5; // r0
+  NSFileManager *v6; // r0
+  NSFileManager *v7; // r0
+
+  if ( +[FlurryUtil getSystemVersionAsAnInteger](&OBJC_CLASS___FlurryUtil, "getSystemVersionAsAnInteger") > 50000 )
+  {
+    v4 = NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, 1u, 1);
+    v5 = MEMORY[0x621294](v4, "objectAtIndex:", 0);
+    v3 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@/FlurryFiles"), v5);
+    v6 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+    if ( !MEMORY[0x621310](v6, "fileExistsAtPath:", v3) )
+    {
+      v7 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+      MEMORY[0x6213E8](v7, "createDirectoryAtPath:withIntermediateDirectories:attributes:error:", v3, 1, 0, 0);
+    }
+  }
+  else
+  {
+    v2 = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, 1u, 1);
+    return MEMORY[0x621294](v2, "objectAtIndex:", 0);
+  }
+  return v3;
+}
+
+------------------------------
+
+4762. +[FlurrySession sessionsFilePath]  (Address: 0x238ac0)
+伪c代码:
+id __cdecl +[FlurrySession sessionsFilePath](id a1, SEL a2)
+{
+  id v2; // r4
+  NSFileManager *v3; // r0
+  id v4; // r4
+  id v5; // r6
+  id v6; // r0
+
+  v2 = objc_msgSend(a1, "oldSessionsFilePath");
+  v3 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  if ( !MEMORY[0x621310](v3, "fileExistsAtPath:", v2) )
+  {
+    v4 = +[FlurrySession filePathDirectory](&OBJC_CLASS___FlurrySession, "filePathDirectory");
+    v5 = objc_msgSend((id)_MergedGlobals_88, "hash");
+    v6 = +[FlurrySession getAgentVersion](&OBJC_CLASS___FlurrySession, "getAgentVersion");
+    return MEMORY[0x621344](
+             &OBJC_CLASS___NSString,
+             "stringWithFormat:",
+             CFSTR("%@/.flurryStored%d_%@.archive"),
+             v4,
+             v5,
+             v6);
+  }
+  return v2;
+}
+
+------------------------------
+
+4763. +[FlurrySession oldSessionsFilePath]  (Address: 0x238ba0)
+伪c代码:
+id __cdecl +[FlurrySession oldSessionsFilePath](id a1, SEL a2)
+{
+  id v2; // r4
+  id v3; // r6
+  id v4; // r0
+
+  v2 = +[FlurrySession filePathDirectory](&OBJC_CLASS___FlurrySession, "filePathDirectory");
+  v3 = objc_msgSend((id)_MergedGlobals_88, "hash");
+  v4 = +[FlurrySession getAgentVersion](&OBJC_CLASS___FlurrySession, "getAgentVersion");
+  return MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("%@/flurryStored%d_%@.archive"),
+           v2,
+           v3,
+           v4);
+}
+
+------------------------------
+
+4764. +[FlurrySession currentSessionFilePath]  (Address: 0x238c34)
+伪c代码:
+id __cdecl +[FlurrySession currentSessionFilePath](id a1, SEL a2)
+{
+  id v2; // r4
+  NSFileManager *v3; // r0
+  id v4; // r4
+  id v5; // r6
+  id v6; // r0
+
+  v2 = objc_msgSend(a1, "oldCurrentSessionFilePath");
+  v3 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  if ( !MEMORY[0x621310](v3, "fileExistsAtPath:", v2) )
+  {
+    v4 = +[FlurrySession filePathDirectory](&OBJC_CLASS___FlurrySession, "filePathDirectory");
+    v5 = objc_msgSend((id)_MergedGlobals_88, "hash");
+    v6 = +[FlurrySession getAgentVersion](&OBJC_CLASS___FlurrySession, "getAgentVersion");
+    return MEMORY[0x621344](
+             &OBJC_CLASS___NSString,
+             "stringWithFormat:",
+             CFSTR("%@/.flurryCurrent%d_%@.archive"),
+             v4,
+             v5,
+             v6);
+  }
+  return v2;
+}
+
+------------------------------
+
+4765. +[FlurrySession oldCurrentSessionFilePath]  (Address: 0x238d14)
+伪c代码:
+id __cdecl +[FlurrySession oldCurrentSessionFilePath](id a1, SEL a2)
+{
+  id v2; // r4
+  id v3; // r6
+  id v4; // r0
+
+  v2 = +[FlurrySession filePathDirectory](&OBJC_CLASS___FlurrySession, "filePathDirectory");
+  v3 = objc_msgSend((id)_MergedGlobals_88, "hash");
+  v4 = +[FlurrySession getAgentVersion](&OBJC_CLASS___FlurrySession, "getAgentVersion");
+  return MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("%@/flurryCurrent%d_%@.archive"),
+           v2,
+           v3,
+           v4);
+}
+
+------------------------------
+
+4766. +[FlurrySession sessionSentFilePath]  (Address: 0x238da8)
+伪c代码:
+id __cdecl +[FlurrySession sessionSentFilePath](id a1, SEL a2)
+{
+  id v2; // r4
+  NSFileManager *v3; // r0
+  id v4; // r4
+  id v5; // r6
+  id v6; // r0
+
+  v2 = objc_msgSend(a1, "oldSessionSentFilePath");
+  v3 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  if ( !MEMORY[0x621310](v3, "fileExistsAtPath:", v2) )
+  {
+    v4 = +[FlurrySession filePathDirectory](&OBJC_CLASS___FlurrySession, "filePathDirectory");
+    v5 = objc_msgSend((id)_MergedGlobals_88, "hash");
+    v6 = +[FlurrySession getAgentVersion](&OBJC_CLASS___FlurrySession, "getAgentVersion");
+    return MEMORY[0x621344](
+             &OBJC_CLASS___NSString,
+             "stringWithFormat:",
+             CFSTR("%@/.flurrySent%d_%@.archive"),
+             v4,
+             v5,
+             v6);
+  }
+  return v2;
+}
+
+------------------------------
+
+4767. +[FlurrySession oldSessionSentFilePath]  (Address: 0x238e88)
+伪c代码:
+id __cdecl +[FlurrySession oldSessionSentFilePath](id a1, SEL a2)
+{
+  id v2; // r4
+  id v3; // r6
+  id v4; // r0
+
+  v2 = +[FlurrySession filePathDirectory](&OBJC_CLASS___FlurrySession, "filePathDirectory");
+  v3 = objc_msgSend((id)_MergedGlobals_88, "hash");
+  v4 = +[FlurrySession getAgentVersion](&OBJC_CLASS___FlurrySession, "getAgentVersion");
+  return MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@/flurrySent%d_%@.archive"), v2, v3, v4);
+}
+
+------------------------------
+
+4768. +[FlurrySession initialTimestampFilePath]  (Address: 0x238f1c)
+伪c代码:
+id __cdecl +[FlurrySession initialTimestampFilePath](id a1, SEL a2)
+{
+  id v2; // r4
+  NSFileManager *v3; // r0
+  id v4; // r4
+  id v5; // r0
+
+  v2 = objc_msgSend(a1, "oldInitialTimestampFilePath");
+  v3 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  if ( !MEMORY[0x621310](v3, "fileExistsAtPath:", v2) )
+  {
+    v4 = +[FlurrySession filePathDirectory](&OBJC_CLASS___FlurrySession, "filePathDirectory");
+    v5 = objc_msgSend((id)_MergedGlobals_88, "hash");
+    return MEMORY[0x621344](
+             &OBJC_CLASS___NSString,
+             "stringWithFormat:",
+             CFSTR("%@/.initialTimestamp%d.archive"),
+             v4,
+             v5);
+  }
+  return v2;
+}
+
+------------------------------
+
+4769. +[FlurrySession oldInitialTimestampFilePath]  (Address: 0x238fd8)
+伪c代码:
+id __cdecl +[FlurrySession oldInitialTimestampFilePath](id a1, SEL a2)
+{
+  id v2; // r4
+  id v3; // r0
+
+  v2 = +[FlurrySession filePathDirectory](&OBJC_CLASS___FlurrySession, "filePathDirectory");
+  v3 = objc_msgSend((id)_MergedGlobals_88, "hash");
+  return MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@/initialTimestamp%d.archive"), v2, v3);
+}
+
+------------------------------
+
+4770. +[FlurrySession getNetworkLock]  (Address: 0x239048)
+伪c代码:
+id __cdecl +[FlurrySession getNetworkLock](id a1, SEL a2)
+{
+  NSLock *v2; // r0
+  NSLock *obj; // [sp+8h] [bp-90h]
+
+  obj = MEMORY[0x6218AC](&OBJC_CLASS___NSLock, "self");
+  objc_sync_enter(obj);
+  if ( !dword_5E875C )
+  {
+    v2 = MEMORY[0x6218B0](&OBJC_CLASS___NSLock, "alloc");
+    dword_5E875C = MEMORY[0x6218B4](v2, "init");
+  }
+  objc_sync_exit(obj);
+  return (id)dword_5E875C;
+}
+
+------------------------------
+
+4771. +[FlurrySession sendSessionsToServerForAdditionalInfo]  (Address: 0x239148)
+伪c代码:
+void __cdecl +[FlurrySession sendSessionsToServerForAdditionalInfo](id a1, SEL a2)
+{
+  +[FlurrySession sendSessionsToServerWithTimeout:useWebView:sendCurrentSession:](
+    &OBJC_CLASS___FlurrySession,
+    "sendSessionsToServerWithTimeout:useWebView:sendCurrentSession:",
+    1,
+    1,
+    0);
+}
+
+------------------------------
+
+4772. +[FlurrySession sendSessionsToServerForSessionPause]  (Address: 0x239178)
+伪c代码:
+void __cdecl +[FlurrySession sendSessionsToServerForSessionPause](id a1, SEL a2)
+{
+  NSAutoreleasePool *v2; // r0
+  NSAutoreleasePool *v3; // r4
+
+  v2 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+  v3 = MEMORY[0x6213D8](v2, "init");
+  +[FlurrySession sendSessionsToServerWithTimeout:useWebView:sendCurrentSession:](
+    &OBJC_CLASS___FlurrySession,
+    "sendSessionsToServerWithTimeout:useWebView:sendCurrentSession:",
+    1,
+    0,
+    1);
+  MEMORY[0x6215D0](v3, "release");
+}
+
+------------------------------
+
+4773. +[FlurrySession sendSessionsToServerForEndOfSession]  (Address: 0x2391e8)
+伪c代码:
+void __cdecl +[FlurrySession sendSessionsToServerForEndOfSession](id a1, SEL a2)
+{
+  +[FlurrySession sendSessionsToServerWithTimeout:useWebView:sendCurrentSession:](
+    &OBJC_CLASS___FlurrySession,
+    "sendSessionsToServerWithTimeout:useWebView:sendCurrentSession:",
+    1,
+    0,
+    1);
+}
+
+------------------------------
+
+4774. +[FlurrySession sendSessionsToServerForCreateSession]  (Address: 0x239218)
+伪c代码:
+void __cdecl +[FlurrySession sendSessionsToServerForCreateSession](id a1, SEL a2)
+{
+  NSAutoreleasePool *v2; // r0
+  NSAutoreleasePool *v3; // r4
+
+  v2 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+  v3 = MEMORY[0x6213D8](v2, "init");
+  +[FlurrySession sendSessionsToServerWithTimeout:useWebView:sendCurrentSession:](
+    &OBJC_CLASS___FlurrySession,
+    "sendSessionsToServerWithTimeout:useWebView:sendCurrentSession:",
+    0,
+    0,
+    0);
+  MEMORY[0x6215D0](v3, "release");
+}
+
+------------------------------
+
+4775. +[FlurrySession sendSessionsToServerWithTimeout:useWebView:sendCurrentSession:]  (Address: 0x239288)
+伪c代码:
+void __cdecl +[FlurrySession sendSessionsToServerWithTimeout:useWebView:sendCurrentSession:](
+        id a1,
+        SEL a2,
+        char a3,
+        char a4,
+        char a5)
+{
+  NSAutoreleasePool *v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  int v9; // r2
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  NSNumber *v14; // r0
+  id v15; // r0
+  id v16; // [sp+1Ch] [bp-BCh]
+  NSURL *v17; // [sp+20h] [bp-B8h]
+  int v18; // [sp+28h] [bp-B0h]
+  int v19; // [sp+2Ch] [bp-ACh]
+  NSAutoreleasePool *v20; // [sp+30h] [bp-A8h]
+  NSMutableArray *v21; // [sp+34h] [bp-A4h]
+  NSDictionary *v22; // [sp+34h] [bp-A4h]
+  id v23; // [sp+34h] [bp-A4h]
+  SEL v24; // [sp+38h] [bp-A0h]
+  id v26; // [sp+40h] [bp-98h]
+  id v27; // [sp+44h] [bp-94h]
+
+  v19 = a4;
+  v24 = (SEL)a3;
+  v27 = +[FlurrySession getNetworkLock](&OBJC_CLASS___FlurrySession, "getNetworkLock");
+  if ( (unsigned __int8)objc_msgSend(v27, "tryLock") )
+  {
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+      NSLog(&cfstr_FlurrysessionS_3.isa, v24);
+    v5 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+    v20 = MEMORY[0x6213D8](v5, "init");
+    v26 = objc_msgSend(a1, "savedSessions");
+    if ( a5 )
+    {
+      v6 = objc_msgSend(v26, "count");
+      v21 = MEMORY[0x621500](&OBJC_CLASS___NSMutableArray, "arrayWithCapacity:", v6);
+      MEMORY[0x6214F8](v21, "addObjectsFromArray:", v26);
+      v7 = objc_msgSend(a1, "currentSession");
+      v8 = objc_msgSend(v7, "data");
+      MEMORY[0x6212D0](v21, "addObject:", v8);
+      v26 = v21;
+    }
+    v22 = MEMORY[0x621390](
+            &OBJC_CLASS___NSDictionary,
+            "dictionaryWithObjectsAndKeys:",
+            CFSTR("application/octet-stream"),
+            CFSTR("content-type"),
+            0);
+    v9 = 5;
+    if ( !(_BYTE)v24 )
+      v9 = 20;
+    v18 = v9;
+    if ( +[Flurry savedResponseURL](&OBJC_CLASS___Flurry, "savedResponseURL") )
+    {
+      v10 = +[Flurry savedResponseURL](&OBJC_CLASS___Flurry, "savedResponseURL");
+      +[FlurryHTTPResponse readFromURL:](&OBJC_CLASS___FlurryHTTPResponse, "readFromURL:", v10);
+    }
+    else
+    {
+      v11 = +[FlurryNetworkUtil serverURL](&OBJC_CLASS___FlurryNetworkUtil, "serverURL");
+      v17 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v11);
+      v16 = objc_msgSend(a1, "dataForSessions:", v26);
+      v12 = objc_msgSend(a1, "currentSession");
+      v13 = +[FlurryHttpAsyncTask sendMethod:to:body:headerFields:timeoutInterval:useWebView:delegate:](
+              &OBJC_CLASS___FlurryHttpAsyncTask,
+              "sendMethod:to:body:headerFields:timeoutInterval:useWebView:delegate:",
+              CFSTR("POST"),
+              v17,
+              v16,
+              v22,
+              v18,
+              v19,
+              v12);
+      dword_5E8760 = (int)objc_msgSend(v13, "retain");
+      objc_msgSend((id)dword_5E8760, "setTag:", CFSTR("sendSessions"));
+      v23 = objc_msgSend((id)dword_5E8760, "taskParams");
+      v14 = MEMORY[0x621554](&OBJC_CLASS___NSNumber, "numberWithBool:", v24);
+      objc_msgSend(v23, "setObject:forKey:", v14, CFSTR("withTimeout"));
+      v15 = objc_msgSend((id)dword_5E8760, "taskParams");
+      objc_msgSend(v15, "setObject:forKey:", v26, CFSTR("sessions"));
+    }
+    MEMORY[0x6215D0](v20, "release");
+    objc_msgSend(v27, "unlock");
+  }
+  else if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+  {
+    NSLog(&cfstr_FlurrysessionC_0.isa);
+  }
+}
+
+------------------------------
+
+4776. +[FlurrySession cancelTask]  (Address: 0x2397c4)
+伪c代码:
+void __cdecl +[FlurrySession cancelTask](id a1, SEL a2)
+{
+  if ( dword_5E8760 )
+    objc_msgSend((id)dword_5E8760, "cancelTask");
+}
+
+------------------------------
+
+4777. -[FlurrySession requestDidFail:withResponse:]  (Address: 0x2397ec)
+伪c代码:
+void __cdecl -[FlurrySession requestDidFail:withResponse:](FlurrySession *self, SEL a2, id a3, id a4)
+{
+  id v4; // r0
+
+  objc_msgSend(a3, "autorelease");
+  v4 = +[FlurrySession currentSession](&OBJC_CLASS___FlurrySession, "currentSession");
+  objc_msgSend(v4, "setInternetAvailable:", 0);
+  dword_5E8760 = 0;
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionC_1.isa);
+  +[Flurry stopBackgroundTask](&OBJC_CLASS___Flurry, "stopBackgroundTask");
+}
+
+------------------------------
+
+4778. -[FlurrySession requestDidCancel:withResponse:]  (Address: 0x23988c)
+伪c代码:
+void __cdecl -[FlurrySession requestDidCancel:withResponse:](FlurrySession *self, SEL a2, id a3, id a4)
+{
+  objc_msgSend(a3, "autorelease");
+  dword_5E8760 = 0;
+  +[Flurry stopBackgroundTask](&OBJC_CLASS___Flurry, "stopBackgroundTask");
+}
+
+------------------------------
+
+4779. -[FlurrySession requestSuccessful:withResponse:]  (Address: 0x2398d0)
+伪c代码:
+void __cdecl -[FlurrySession requestSuccessful:withResponse:](FlurrySession *self, SEL a2, id a3, id a4)
+{
+  id v6; // r0
+  id v7; // r0
+  id v8; // r5
+  id v9; // r0
+  id v10; // r6
+  unsigned __int8 v11; // r4
+  id v12; // r0
+  id v13; // r0
+  id v14; // r0
+
+  objc_msgSend(a3, "autorelease");
+  dword_5E8760 = 0;
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    objc_msgSend(a4, "saveToDisk");
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+  {
+    v6 = objc_msgSend(a4, "statusCode");
+    NSLog(&cfstr_FlurrysessionA_2.isa, v6);
+  }
+  v7 = objc_msgSend(a3, "taskParams");
+  v8 = objc_msgSend(v7, "objectForKey:", CFSTR("withTimeout"));
+  v9 = objc_msgSend(a3, "taskParams");
+  v10 = objc_msgSend(v9, "objectForKey:", CFSTR("sessions"));
+  if ( !(unsigned __int8)objc_msgSend(v8, "boolValue") )
+  {
+    v11 = (unsigned __int8)objc_msgSend(a4, "isSuccess");
+    v12 = +[FlurrySession currentSession](&OBJC_CLASS___FlurrySession, "currentSession");
+    if ( v11 )
+    {
+      objc_msgSend(v12, "setInternetAvailable:", 1);
+      v13 = MEMORY[0x6213D0](&OBJC_CLASS___NSMutableArray, "array");
+      +[FlurrySession setSavedSessions:](&OBJC_CLASS___FlurrySession, "setSavedSessions:", v13);
+      +[FlurrySession setSentSession](&OBJC_CLASS___FlurrySession, "setSentSession");
+      if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+      {
+        v14 = objc_msgSend(v10, "count");
+        NSLog(&cfstr_FlurrysessionS_4.isa, v14);
+      }
+    }
+    else
+    {
+      objc_msgSend(v12, "setInternetAvailable:", 0);
+      if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+        NSLog(&cfstr_FlurrysessionC_1.isa);
+    }
+  }
+  +[Flurry stopBackgroundTask](&OBJC_CLASS___Flurry, "stopBackgroundTask");
+}
+
+------------------------------
+
+4780. -[FlurrySession data]  (Address: 0x239ae0)
+伪c代码:
+id __cdecl -[FlurrySession data](FlurrySession *self, SEL a2)
+{
+  __int64 v2; // d8
+  __int64 v3; // d9
+  id v5; // r6
+  id v6; // r0
+  int v7; // r1
+  signed __int8 v8; // r0
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  int v14; // r2
+  void *v15; // r5
+  id v16; // r8
+  int v17; // r11
+  void *v18; // r10
+  id v19; // r0
+  unsigned __int8 v20; // r1
+  id result; // r0
+  id v22; // r0
+  id v23; // r2
+  unsigned __int16 v24; // r0
+  id v25; // r6
+  int v26; // r11
+  void *v27; // r8
+  id v28; // r0
+  unsigned __int8 v29; // r1
+  id v30; // r0
+  unsigned __int16 v31; // r0
+  void *v32; // r10
+  int v33; // r5
+  void *v34; // r11
+  id v35; // r0
+  unsigned __int8 v36; // r1
+  id v37; // r0
+  id v38; // r0
+  id v39; // r0
+  id v40; // r2
+  id v41; // r0
+  id v42; // r0
+  int v43; // [sp+18h] [bp-180h]
+  SEL v44; // [sp+20h] [bp-178h]
+  SEL v45; // [sp+24h] [bp-174h]
+  SEL v46; // [sp+38h] [bp-160h]
+  NSMutableDictionary *obj; // [sp+3Ch] [bp-15Ch]
+  NSMutableArray *obja; // [sp+3Ch] [bp-15Ch]
+  NSMutableArray *objb; // [sp+3Ch] [bp-15Ch]
+  FlurrySession *v50; // [sp+44h] [bp-154h]
+  _BYTE v51[64]; // [sp+4Ch] [bp-14Ch] BYREF
+  __int64 v52; // [sp+8Ch] [bp-10Ch] BYREF
+  __int64 v53; // [sp+94h] [bp-104h]
+  __int64 v54; // [sp+9Ch] [bp-FCh]
+  __int64 v55; // [sp+A4h] [bp-F4h]
+  _BYTE v56[64]; // [sp+ACh] [bp-ECh] BYREF
+  __int64 v57; // [sp+ECh] [bp-ACh] BYREF
+  __int64 v58; // [sp+F4h] [bp-A4h]
+  __int64 v59; // [sp+FCh] [bp-9Ch]
+  __int64 v60; // [sp+104h] [bp-94h]
+  _BYTE v61[64]; // [sp+10Ch] [bp-8Ch] BYREF
+  __int64 v62; // [sp+14Ch] [bp-4Ch] BYREF
+  __int64 v63; // [sp+154h] [bp-44h]
+  __int64 v64; // [sp+15Ch] [bp-3Ch]
+  __int64 v65; // [sp+164h] [bp-34h]
+  __int64 v66; // [sp+170h] [bp-28h]
+  __int64 v67; // [sp+178h] [bp-20h]
+
+  v66 = v2;
+  v67 = v3;
+  v5 = MEMORY[0x6217A0](&OBJC_CLASS___NSMutableData, "data");
+  +[FlurryProtocolData appendUshort:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendUshort:toData:",
+    LOWORD(self->_serializationVersion),
+    v5);
+  +[FlurryProtocolData appendString:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendString:toData:",
+    self->_appVersion,
+    v5);
+  +[FlurryProtocolData appendTimestamp:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendTimestamp:toData:",
+    self->_startTime,
+    v5);
+  v6 = -[FlurrySession sessionLength](self, "sessionLength");
+  +[FlurryProtocolData appendLong:toData:](&OBJC_CLASS___FlurryProtocolData, "appendLong:toData:", v6, v7, v5);
+  +[FlurryProtocolData appendLong:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendLong:toData:",
+    LODWORD(self->_totalPauseIntervalMillis),
+    HIDWORD(self->_totalPauseIntervalMillis),
+    v5);
+  +[FlurryProtocolData appendString:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendString:toData:",
+    self->_locale,
+    v5);
+  +[FlurryProtocolData appendString:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendString:toData:",
+    self->_timeZone,
+    v5);
+  v8 = (unsigned __int8)+[FlurryNetworkUtil networkStatus](&OBJC_CLASS___FlurryNetworkUtil, "networkStatus");
+  +[FlurryProtocolData appendByte:toData:](&OBJC_CLASS___FlurryProtocolData, "appendByte:toData:", v8, v5);
+  v9 = -[FlurrySession userID](self, "userID");
+  +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", v9, v5);
+  +[FlurryProtocolData appendBoolean:toData:](&OBJC_CLASS___FlurryProtocolData, "appendBoolean:toData:", 1, v5);
+  +[FlurryProtocolData appendDouble:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendDouble:toData:",
+    LODWORD(self->_latitude),
+    HIDWORD(self->_latitude),
+    v5);
+  +[FlurryProtocolData appendDouble:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendDouble:toData:",
+    LODWORD(self->_longitude),
+    HIDWORD(self->_longitude),
+    v5);
+  +[FlurryProtocolData appendFloat:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendFloat:toData:",
+    self->_accuracy,
+    v5);
+  +[FlurryProtocolData appendInt:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendInt:toData:",
+    self->_pageViewCount,
+    v5);
+  v10 = MEMORY[0x62185C](self, "class");
+  v11 = objc_msgSend(v10, "deviceIsJailbroken");
+  +[FlurryProtocolData appendByte:toData:](&OBJC_CLASS___FlurryProtocolData, "appendByte:toData:", v11, v5);
+  v12 = MEMORY[0x62185C](self, "class");
+  v13 = objc_msgSend(v12, "appIsCracked");
+  +[FlurryProtocolData appendByte:toData:](&OBJC_CLASS___FlurryProtocolData, "appendByte:toData:", v13, v5);
+  +[FlurryProtocolData appendByte:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendByte:toData:",
+    SLOBYTE(self->_gender),
+    v5);
+  if ( self->_age )
+  {
+    +[FlurryProtocolData appendBoolean:toData:](&OBJC_CLASS___FlurryProtocolData, "appendBoolean:toData:", 1, v5);
+    +[FlurryProtocolData appendTimestamp:toData:](
+      &OBJC_CLASS___FlurryProtocolData,
+      "appendTimestamp:toData:",
+      self->_age,
+      v5);
+  }
+  else
+  {
+    +[FlurryProtocolData appendBoolean:toData:](&OBJC_CLASS___FlurryProtocolData, "appendBoolean:toData:", 0, v5);
+  }
+  v14 = (unsigned __int16)MEMORY[0x621800](self->_eventCounts, "count");
+  v15 = v5;
+  +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", v14, v5);
+  v64 = 0;
+  v65 = 0;
+  v62 = 0;
+  v63 = 0;
+  obj = self->_eventCounts;
+  v50 = self;
+  v16 = MEMORY[0x6218C0](obj, "countByEnumeratingWithState:objects:count:", &v62, v61, 16);
+  if ( v16 )
+  {
+    v43 = *(_DWORD *)v63;
+LABEL_6:
+    v17 = 0;
+    while ( 1 )
+    {
+      if ( *(_DWORD *)v63 != v43 )
+        objc_enumerationMutation(obj);
+      v18 = *(void **)(HIDWORD(v62) + 4 * v17);
+      v19 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+      v20 = (unsigned __int8)objc_msgSend(v18, "isKindOfClass:", v19);
+      result = 0;
+      if ( !v20 )
+        break;
+      +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", v18, v5);
+      v22 = MEMORY[0x621384](v50->_eventCounts, "objectForKey:", v18);
+      v23 = objc_msgSend(v22, "intValue");
+      +[FlurryProtocolData appendInt:toData:](&OBJC_CLASS___FlurryProtocolData, "appendInt:toData:", v23, v5);
+      if ( ++v17 >= (unsigned int)v16 )
+      {
+        v16 = MEMORY[0x6218C0](obj, "countByEnumeratingWithState:objects:count:", &v62, v61, 16);
+        if ( v16 )
+          goto LABEL_6;
+        goto LABEL_12;
+      }
+    }
+  }
+  else
+  {
+LABEL_12:
+    v24 = (unsigned __int16)MEMORY[0x6214F0](v50->_eventLog, "count");
+    +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", v24, v5);
+    v59 = 0;
+    v60 = 0;
+    v57 = 0;
+    v58 = 0;
+    obja = v50->_eventLog;
+    v25 = MEMORY[0x6214F4](obja, "countByEnumeratingWithState:objects:count:", &v57, v56, 16);
+    if ( v25 )
+    {
+      v44 = *(SEL *)v58;
+LABEL_14:
+      v26 = 0;
+      while ( 1 )
+      {
+        if ( *(SEL *)v58 != v44 )
+          objc_enumerationMutation(obja);
+        v27 = *(void **)(HIDWORD(v57) + 4 * v26);
+        v28 = MEMORY[0x6218B8](&OBJC_CLASS___FlurryEvent, "class");
+        v29 = (unsigned __int8)objc_msgSend(v27, "isKindOfClass:", v28);
+        result = 0;
+        if ( !v29 )
+          break;
+        v30 = objc_msgSend(v27, "dataRelativeToSessionStart:", v50->_startTime);
+        objc_msgSend(v15, "appendData:", v30);
+        if ( ++v26 >= (unsigned int)v25 )
+        {
+          v25 = MEMORY[0x6214F4](obja, "countByEnumeratingWithState:objects:count:", &v57, v56, 16);
+          if ( v25 )
+            goto LABEL_14;
+          goto LABEL_20;
+        }
+      }
+    }
+    else
+    {
+LABEL_20:
+      +[FlurryProtocolData appendBoolean:toData:](
+        &OBJC_CLASS___FlurryProtocolData,
+        "appendBoolean:toData:",
+        v50->_eventLogComplete,
+        v15);
+      +[FlurryProtocolData appendInt:toData:](
+        &OBJC_CLASS___FlurryProtocolData,
+        "appendInt:toData:",
+        v50->_totalErrorCount,
+        v15);
+      v31 = (unsigned __int16)MEMORY[0x6214F0](v50->_errors, "count");
+      v32 = v15;
+      +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", v31, v15);
+      v54 = 0;
+      v55 = 0;
+      v52 = 0;
+      v53 = 0;
+      objb = v50->_errors;
+      v46 = (SEL)MEMORY[0x6214F4](objb, "countByEnumeratingWithState:objects:count:", &v52, v51, 16);
+      if ( v46 )
+      {
+        v45 = *(SEL *)v53;
+LABEL_22:
+        v33 = 0;
+        while ( 1 )
+        {
+          if ( *(SEL *)v53 != v45 )
+            objc_enumerationMutation(objb);
+          v34 = *(void **)(HIDWORD(v52) + 4 * v33);
+          v35 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class");
+          v36 = (unsigned __int8)objc_msgSend(v34, "isKindOfClass:", v35);
+          result = 0;
+          if ( !v36 )
+            break;
+          v37 = objc_msgSend(v34, "objectAtIndex:", 0);
+          v38 = objc_msgSend(v37, "unsignedShortValue");
+          +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", v38, v32);
+          v39 = objc_msgSend(v34, "objectAtIndex:", 1);
+          +[FlurryProtocolData appendTimestamp:toData:](
+            &OBJC_CLASS___FlurryProtocolData,
+            "appendTimestamp:toData:",
+            v39,
+            v32);
+          v40 = objc_msgSend(v34, "objectAtIndex:", 2);
+          +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", v40, v32);
+          v41 = objc_msgSend(v34, "objectAtIndex:", 3);
+          +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", v41, v32);
+          v42 = objc_msgSend(v34, "objectAtIndex:", 4);
+          +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", v42, v32);
+          if ( ++v33 >= (unsigned int)v46 )
+          {
+            v46 = (SEL)MEMORY[0x6214F4](objb, "countByEnumeratingWithState:objects:count:", &v52, v51, 16);
+            if ( v46 )
+              goto LABEL_22;
+            goto LABEL_28;
+          }
+        }
+      }
+      else
+      {
+LABEL_28:
+        +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", 0, v32);
+        +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", 0, v32);
+        return v32;
+      }
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+4781. +[FlurrySession dataForSessions:]  (Address: 0x23a200)
+伪c代码:
+id __cdecl +[FlurrySession dataForSessions:](id a1, SEL a2, id a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  __int64 v5; // d8
+  __int64 v6; // d9
+  __int64 v7; // d10
+  __int64 v8; // d11
+  __int64 v9; // d12
+  __int64 v10; // d13
+  __int64 v11; // d14
+  __int64 v12; // d15
+  id v13; // r0
+  id v14; // r0
+  int v15; // r1
+  id v16; // r0
+  id v17; // r0
+  unsigned __int16 v18; // r0
+  id v19; // r0
+  id v20; // r6
+  unsigned int i; // r11
+  void *v22; // r10
+  id v23; // r0
+  int v24; // r1
+  unsigned __int8 v25; // r0
+  int v26; // r2
+  NSDate *v27; // r0
+  id v28; // r0
+  id v29; // r0
+  id v30; // r0
+  id v31; // r0
+  id v32; // r10
+  id v33; // r5
+  id v34; // r4
+  __int16 v35; // r2
+  __int16 v36; // r1
+  __int16 v37; // r2
+  __int16 v38; // r1
+  __int16 v39; // r2
+  id v40; // r8
+  id v41; // r0
+  id v42; // r5
+  id v43; // r0
+  UIDevice *v44; // r0
+  NSString *v45; // r0
+  UIScreen *v46; // r1
+  unsigned __int32 v47; // r2
+  unsigned __int32 v48; // r5
+  NSNumber *v49; // r10
+  NSNumber *v50; // r5
+  NSString *v51; // r0
+  NSString *v52; // r0
+  unsigned __int16 v53; // r0
+  unsigned int j; // r4
+  int v55; // r8
+  id v56; // r0
+  id v57; // r0
+  int v58; // r4
+  int v59; // r0
+  id v60; // r0
+  unsigned __int8 v61; // r0
+  id v62; // r2
+  id v63; // r4
+  id v64; // r0
+  id v68; // [sp+24h] [bp-214h]
+  id v69; // [sp+24h] [bp-214h]
+  id v70; // [sp+24h] [bp-214h]
+  SEL v71; // [sp+2Ch] [bp-20Ch]
+  id obj; // [sp+34h] [bp-204h]
+  id obja; // [sp+34h] [bp-204h]
+  id objb; // [sp+34h] [bp-204h]
+  _BYTE v75[64]; // [sp+38h] [bp-200h] BYREF
+  __int64 v76; // [sp+78h] [bp-1C0h] BYREF
+  _DWORD v77[6]; // [sp+80h] [bp-1B8h] BYREF
+  _BYTE v78[64]; // [sp+98h] [bp-1A0h] BYREF
+  __int64 v79; // [sp+D8h] [bp-160h] BYREF
+  __int64 v80; // [sp+E0h] [bp-158h]
+  __int64 v81; // [sp+E8h] [bp-150h]
+  __int64 v82; // [sp+F0h] [bp-148h]
+  __int64 v83; // [sp+F8h] [bp-140h] BYREF
+  __int64 v84; // [sp+100h] [bp-138h]
+  _BYTE v85[64]; // [sp+108h] [bp-130h] BYREF
+  __int64 v86; // [sp+148h] [bp-F0h] BYREF
+  __int64 v87; // [sp+150h] [bp-E8h]
+  __int64 v88; // [sp+158h] [bp-E0h]
+  __int64 v89; // [sp+160h] [bp-D8h]
+  id v90; // [sp+168h] [bp-D0h]
+  id v91; // [sp+16Ch] [bp-CCh]
+  id v92; // [sp+170h] [bp-C8h]
+  id v93; // [sp+174h] [bp-C4h]
+  _DWORD **v94; // [sp+178h] [bp-C0h]
+  int v95; // [sp+17Ch] [bp-BCh]
+  _DWORD *v96; // [sp+180h] [bp-B8h]
+  SEL v97; // [sp+184h] [bp-B4h]
+  SEL v98; // [sp+188h] [bp-B0h]
+  SEL v99; // [sp+18Ch] [bp-ACh]
+  SEL v100; // [sp+190h] [bp-A8h]
+  SEL v101; // [sp+194h] [bp-A4h]
+  SEL v102; // [sp+198h] [bp-A0h]
+  unsigned int v103; // [sp+19Ch] [bp-9Ch]
+  int v104; // [sp+1A0h] [bp-98h]
+  int v105; // [sp+1A4h] [bp-94h]
+  __int64 v106; // [sp+1E0h] [bp-58h]
+  __int64 v107; // [sp+1E8h] [bp-50h]
+  __int64 v108; // [sp+1F0h] [bp-48h]
+  __int64 v109; // [sp+1F8h] [bp-40h]
+  __int64 v110; // [sp+200h] [bp-38h]
+  __int64 v111; // [sp+208h] [bp-30h]
+  __int64 v112; // [sp+210h] [bp-28h]
+  __int64 v113; // [sp+218h] [bp-20h]
+
+  v106 = v5;
+  v107 = v6;
+  v108 = v7;
+  v109 = v8;
+  v110 = v9;
+  v111 = v10;
+  v112 = v11;
+  v113 = v12;
+  v90 = MEMORY[0x6217A0](&OBJC_CLASS___NSMutableData, "data");
+  v91 = v90;
+  +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", 22, v90);
+  +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", 0, v90);
+  v13 = +[FlurryImageCache instance](&OBJC_CLASS___FlurryImageCache, "instance");
+  v14 = objc_msgSend(v13, "cacheUpdateTimestamp");
+  +[FlurryProtocolData appendLong:toData:](&OBJC_CLASS___FlurryProtocolData, "appendLong:toData:", v14, v15, v90);
+  v16 = +[FlurryImageCache instance](&OBJC_CLASS___FlurryImageCache, "instance");
+  v17 = objc_msgSend(v16, "storedIds");
+  v18 = (unsigned __int16)objc_msgSend(v17, "count");
+  +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", v18, v90);
+  v88 = 0;
+  v89 = 0;
+  v86 = 0;
+  v87 = 0;
+  v19 = +[FlurryImageCache instance](&OBJC_CLASS___FlurryImageCache, "instance");
+  obj = objc_msgSend(v19, "storedIds");
+  v20 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v86, v85, 16);
+  if ( v20 )
+  {
+    v68 = *(id *)v87;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v20; ++i )
+      {
+        if ( *(id *)v87 != v68 )
+          objc_enumerationMutation(obj);
+        v22 = *(void **)(HIDWORD(v86) + 4 * i);
+        +[FlurryProtocolData appendByte:toData:](&OBJC_CLASS___FlurryProtocolData, "appendByte:toData:", 1, v91);
+        v23 = objc_msgSend(v22, "longLongValue");
+        +[FlurryProtocolData appendLong:toData:](&OBJC_CLASS___FlurryProtocolData, "appendLong:toData:", v23, v24, v91);
+      }
+      v20 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v86, v85, 16);
+    }
+    while ( v20 );
+  }
+  v25 = +[FlurryUtil isIPad](&OBJC_CLASS___FlurryUtil, "isIPad");
+  v26 = 8;
+  if ( !v25 )
+    v26 = 2;
+  +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", v26, v91);
+  +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", 102, v91);
+  v27 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+  +[FlurryProtocolData appendTimestamp:toData:](&OBJC_CLASS___FlurryProtocolData, "appendTimestamp:toData:", v27, v91);
+  v28 = objc_msgSend(a1, "currentSession");
+  v29 = objc_msgSend(v28, "apiKey");
+  +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", v29, v91);
+  v30 = objc_msgSend(a1, "currentSession");
+  v31 = objc_msgSend(v30, "appVersion");
+  +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", v31, v91);
+  v69 = +[FlurrySession getMACBasedUID](&OBJC_CLASS___FlurrySession, "getMACBasedUID");
+  v32 = +[FlurrySession getMACUID](&OBJC_CLASS___FlurrySession, "getMACUID");
+  v33 = +[FlurrySession getIdentifierForAdvertiser](&OBJC_CLASS___FlurrySession, "getIdentifierForAdvertiser");
+  v34 = +[FlurrySession getIdentifierForVendor](&OBJC_CLASS___FlurrySession, "getIdentifierForVendor");
+  v35 = 1;
+  v36 = (__int16)v69;
+  if ( v69 )
+  {
+    v35 = 2;
+    v36 = 1;
+  }
+  if ( v32 )
+    v36 = v35;
+  v37 = (__int16)v33;
+  if ( v33 )
+    v37 = 1;
+  v38 = v36 + v37;
+  v39 = (__int16)v34;
+  if ( v34 )
+    v39 = 1;
+  +[FlurryProtocolData appendUshort:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendUshort:toData:",
+    (unsigned __int16)(v38 + v39),
+    v91);
+  if ( v33 )
+  {
+    +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", 7, v91);
+    +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", v33, v91);
+  }
+  if ( v34 )
+  {
+    +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", 6, v91);
+    +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", v34, v91);
+  }
+  if ( v69 )
+  {
+    +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", 2, v91);
+    +[FlurryProtocolData appendShortData:toData:](&OBJC_CLASS___FlurryProtocolData, "appendShortData:toData:", v69, v91);
+    objc_msgSend(v69, "release");
+  }
+  if ( v32 )
+  {
+    +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", 4, v91);
+    +[FlurryProtocolData appendShortData:toData:](&OBJC_CLASS___FlurryProtocolData, "appendShortData:toData:", v32, v91);
+    objc_msgSend(v32, "release");
+  }
+  +[FlurryProtocolData appendByte:toData:](&OBJC_CLASS___FlurryProtocolData, "appendByte:toData:", 0, v91);
+  v40 = objc_msgSend(a1, "initialTimestamp");
+  v41 = objc_msgSend(a1, "currentSession");
+  v42 = objc_msgSend(v41, "startTime");
+  +[FlurryProtocolData appendTimestamp:toData:](&OBJC_CLASS___FlurryProtocolData, "appendTimestamp:toData:", v40, v91);
+  +[FlurryProtocolData appendTimestamp:toData:](&OBJC_CLASS___FlurryProtocolData, "appendTimestamp:toData:", v42, v91);
+  v70 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  v43 = +[FlurrySession devicePlatform](&OBJC_CLASS___FlurrySession, "devicePlatform");
+  objc_msgSend(v70, "setObject:forKey:", v43, CFSTR("device.model.1"));
+  v44 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  v45 = -[GADMAdNetworkConnector credentials](v44, "systemVersion");
+  objc_msgSend(v70, "setObject:forKey:", v45, CFSTR("device.os.version"));
+  v46 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+  if ( v46 )
+  {
+    objc_msgSend_stret(&v83, (SEL)v46, "bounds");
+    v4.i32[0] = HIDWORD(v84);
+    v3.i32[0] = v84;
+    v47 = vcvt_s32_f32(v3).u32[0];
+    v48 = vcvt_s32_f32(v4).u32[0];
+  }
+  else
+  {
+    v48 = 0;
+    v47 = 0;
+    v83 = 0;
+    v84 = 0;
+  }
+  v49 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", v47);
+  v50 = MEMORY[0x621890](&OBJC_CLASS___NSNumber, "numberWithInt:", v48);
+  v51 = MEMORY[0x6218C4](v49, "stringValue");
+  objc_msgSend(v70, "setObject:forKey:", v51, CFSTR("scr.width"));
+  v52 = MEMORY[0x6218C4](v50, "stringValue");
+  objc_msgSend(v70, "setObject:forKey:", v52, CFSTR("scr.height"));
+  v53 = (unsigned __int16)objc_msgSend(v70, "count");
+  +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", v53, v91);
+  v81 = 0;
+  v82 = 0;
+  v79 = 0;
+  v80 = 0;
+  obja = objc_msgSend(v70, "countByEnumeratingWithState:objects:count:", &v79, v78, 16);
+  if ( obja )
+  {
+    v71 = *(SEL *)v80;
+    do
+    {
+      for ( j = 0; j < (unsigned int)obja; ++j )
+      {
+        if ( *(SEL *)v80 != v71 )
+          objc_enumerationMutation(v70);
+        v55 = *(_DWORD *)(HIDWORD(v79) + 4 * j);
+        +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", v55, v91);
+        v56 = objc_msgSend(v70, "objectForKey:", v55);
+        +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", v56, v91);
+      }
+      obja = objc_msgSend(v70, "countByEnumeratingWithState:objects:count:", &v79, v78, 16);
+    }
+    while ( obja );
+  }
+  v92 = MEMORY[0x6217A0](&OBJC_CLASS___NSMutableData, "data");
+  v76 = 0;
+  memset(v77, 0, sizeof(v77));
+  v93 = a3;
+  v57 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v76, v75, 16);
+  LOWORD(v58) = 0;
+  if ( v57 )
+  {
+    v94 = (_DWORD **)v77;
+    v58 = 0;
+    v95 = *(_DWORD *)v77[0];
+    v96 = (_DWORD *)&v76 + 1;
+    v97 = "class";
+    v98 = "isKindOfClass:";
+    v99 = "appendData:";
+    v100 = "data";
+    v101 = "handleException:";
+    v102 = "countByEnumeratingWithState:objects:count:";
+    do
+    {
+      v103 = (unsigned int)v57;
+      v59 = 0;
+      do
+      {
+        v105 = v59;
+        v104 = v58;
+        if ( **v94 != v95 )
+          objc_enumerationMutation(v93);
+        objb = *(id *)(*v96 + 4 * v105);
+        v60 = objc_msgSend(&OBJC_CLASS___FlurrySession, v97);
+        v61 = (unsigned __int8)objc_msgSend(objb, v98, v60);
+        v62 = objb;
+        if ( v61 )
+          v62 = objc_msgSend(objb, v100);
+        v58 = v104;
+        if ( v62 )
+        {
+          objc_msgSend(v92, v99, v62);
+          v58 = v104 + 1;
+        }
+        v59 = v105 + 1;
+      }
+      while ( v105 + 1 < v103 );
+      v57 = objc_msgSend(v93, v102, &v76, v75, 16);
+    }
+    while ( v57 );
+  }
+  +[FlurryProtocolData appendUshort:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendUshort:toData:",
+    (unsigned __int16)v58,
+    v91);
+  objc_msgSend(v90, "appendData:", v92);
+  v63 = v90;
+  v64 = +[FlurryUtil dataChecksum:](&OBJC_CLASS___FlurryUtil, "dataChecksum:", v90);
+  +[FlurryProtocolData appendInt:toData:](&OBJC_CLASS___FlurryProtocolData, "appendInt:toData:", v64, v91);
+  return v63;
+}
+
+------------------------------
+
+4782. +[FlurrySession initialTimestamp]  (Address: 0x23ac18)
+伪c代码:
+id __cdecl +[FlurrySession initialTimestamp](id a1, SEL a2)
+{
+  NSFileManager *v2; // r0
+  id v3; // r0
+  NSDate *v4; // r6
+  id v5; // r0
+  NSURL *v6; // r0
+  NSDate *v8; // [sp+4h] [bp-94h]
+  id v9; // [sp+8h] [bp-90h]
+
+  v9 = objc_msgSend(a1, "initialTimestampFilePath");
+  v2 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+  if ( MEMORY[0x621310](v2, "fileExistsAtPath:", v9)
+    && (v8 = MEMORY[0x62137C](&OBJC_CLASS___NSKeyedUnarchiver, "unarchiveObjectWithFile:", v9),
+        v3 = MEMORY[0x6218C8](&OBJC_CLASS___NSDate, "class"),
+        (unsigned __int8)MEMORY[0x6218CC](v8, "isKindOfClass:", v3)) )
+  {
+    v4 = v8;
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    {
+      NSLog(&cfstr_FlurrysessionI_0.isa, v8);
+      return v8;
+    }
+  }
+  else
+  {
+    v5 = +[FlurrySession currentSession](&OBJC_CLASS___FlurrySession, "currentSession");
+    v4 = (NSDate *)objc_msgSend(v5, "startTime");
+    if ( !v4 )
+      v4 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+    MEMORY[0x6213C8](&OBJC_CLASS___NSKeyedArchiver, "archiveRootObject:toFile:", v4, v9);
+    v6 = MEMORY[0x6212E4](&OBJC_CLASS___NSURL, "fileURLWithPath:", v9);
+    +[FlurryUtil addSkipBackupAttributeToItemAtURL:](&OBJC_CLASS___FlurryUtil, "addSkipBackupAttributeToItemAtURL:", v6);
+    if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+      NSLog(&cfstr_FlurrysessionI_1.isa, v4);
+  }
+  return v4;
+}
+
+------------------------------
+
+4783. -[FlurrySession timeIntervalSinceSessionStart:]  (Address: 0x23ae90)
+伪c代码:
+signed __int64 __cdecl -[FlurrySession timeIntervalSinceSessionStart:](FlurrySession *self, SEL a2, id a3)
+{
+  signed __int64 result; // r0
+
+  LODWORD(result) = +[FlurryProtocolData timeIntervalFrom:to:](
+                      &OBJC_CLASS___FlurryProtocolData,
+                      "timeIntervalFrom:to:",
+                      self->_startTime,
+                      a3);
+  return result;
+}
+
+------------------------------
+
+4784. -[FlurrySession sessionLength]  (Address: 0x23aec8)
+伪c代码:
+signed __int64 __cdecl -[FlurrySession sessionLength](FlurrySession *self, SEL a2)
+{
+  signed __int64 result; // r0
+
+  if ( !self->_endTime )
+    return -1;
+  LODWORD(result) = -[FlurrySession timeIntervalSinceSessionStart:](self, "timeIntervalSinceSessionStart:");
+  return result;
+}
+
+------------------------------
+
+4785. -[FlurrySession dealloc]  (Address: 0x23aef8)
+伪c代码:
+void __cdecl -[FlurrySession dealloc](FlurrySession *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-18h] BYREF
+
+  if ( +[FlurryUtil isDebugLogEnabled](&OBJC_CLASS___FlurryUtil, "isDebugLogEnabled") )
+    NSLog(&cfstr_FlurrysessionD.isa);
+  MEMORY[0x621264](self->_apiKey, "release");
+  self->_apiKey = 0;
+  MEMORY[0x621264](self->_appVersion, "release");
+  self->_appVersion = 0;
+  MEMORY[0x621654](self->_startTime, "release");
+  self->_startTime = 0;
+  MEMORY[0x621654](self->_endTime, "release");
+  self->_endTime = 0;
+  MEMORY[0x621654](self->_pauseTime, "release");
+  self->_pauseTime = 0;
+  MEMORY[0x621358](self->_eventCounts, "release");
+  self->_eventCounts = 0;
+  MEMORY[0x6212D4](self->_eventLog, "release");
+  self->_eventLog = 0;
+  MEMORY[0x6212D4](self->_errors, "release");
+  self->_errors = 0;
+  MEMORY[0x621264](self->_userID, "release");
+  self->_userID = 0;
+  MEMORY[0x621264](self->_locale, "release");
+  self->_locale = 0;
+  MEMORY[0x621264](self->_timeZone, "release");
+  self->_timeZone = 0;
+  MEMORY[0x621654](self->_age, "release");
+  self->_age = 0;
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___FlurrySession;
+  -[FlurrySession dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+4786. +[FlurrySession reduceLocationPrecision:]  (Address: 0x23b090)
+伪c代码:
+double __cdecl +[FlurrySession reduceLocationPrecision:](id a1, SEL a2, double a3)
+{
+  return (double)(int)(a3 * 1000.0) / 1000.0;
+}
+
+------------------------------
+
+4787. +[FlurrySession hashData:]  (Address: 0x23b0b8)
+伪c代码:
+id __cdecl +[FlurrySession hashData:](id a1, SEL a2, id a3)
+{
+  id v4; // r5
+  id v5; // r0
+  NSData *v6; // r0
+  unsigned __int8 v8[20]; // [sp+0h] [bp-24h] BYREF
+
+  v4 = objc_msgSend(a3, "bytes");
+  v5 = objc_msgSend(a3, "length");
+  CC_SHA1(v4, (CC_LONG)v5, v8);
+  v6 = MEMORY[0x6218D0](&OBJC_CLASS___NSData, "alloc");
+  return MEMORY[0x6218D4](v6, "initWithBytes:length:", v8, 20);
+}
+
+------------------------------
+
+4788. +[FlurrySession hashDataToHexString:length:]  (Address: 0x23b144)
+伪c代码:
+id __cdecl +[FlurrySession hashDataToHexString:length:](id a1, SEL a2, char *a3, int a4)
+{
+  int v4; // r4
+  NSMutableString *v6; // r8
+  int v7; // t1
+  id v8; // r0
+
+  v4 = a4;
+  v6 = MEMORY[0x6218D8](&OBJC_CLASS___NSMutableString, "stringWithCapacity:", a4);
+  if ( v4 >= 1 )
+  {
+    do
+    {
+      v7 = (unsigned __int8)*a3++;
+      MEMORY[0x621864](v6, "appendFormat:", CFSTR("%02x"), v7);
+      --v4;
+    }
+    while ( v4 );
+  }
+  v8 = MEMORY[0x6218DC](v6, "copy");
+  return objc_msgSend(v8, "autorelease");
+}
+
+------------------------------
+
+4790. +[FlurrySession getMACBasedUID]  (Address: 0x23b280)
+伪c代码:
+id __cdecl +[FlurrySession getMACBasedUID](id a1, SEL a2)
+{
+  _BYTE *v3; // r5
+  NSString *v4; // r6
+  _BYTE *MacAddress; // r0
+  NSString *v6; // r6
+  id v8; // r0
+  id v9; // r4
+  NSString *v10; // r8
+  NSData *v11; // r0
+
+  v3 = malloc(0x12u);
+  v4 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  MacAddress = flurryGetMacAddress(v3, "en0");
+  v6 = MEMORY[0x6218E0](v4, "initWithCString:encoding:", MacAddress, 4);
+  free(v3);
+  if ( MEMORY[0x6218E8](v6, "length") )
+  {
+    v8 = objc_msgSend(a1, "devicePlatform");
+    v9 = objc_msgSend(v8, "retain");
+    v10 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@%@%@"), CFSTR("IPHONE"), v6, v9);
+    objc_msgSend(v9, "release");
+    MEMORY[0x621264](v6, "release");
+    v11 = MEMORY[0x6218E4](v10, "dataUsingEncoding:", 4);
+    return +[FlurrySession hashData:](&OBJC_CLASS___FlurrySession, "hashData:", v11);
+  }
+  else
+  {
+    MEMORY[0x621264](v6, "release");
+    return 0;
+  }
+}
+
+------------------------------
+
+4791. +[FlurrySession getMACUID]  (Address: 0x23b3b4)
+伪c代码:
+id __cdecl +[FlurrySession getMACUID](id a1, SEL a2)
+{
+  _BYTE *v2; // r5
+  NSString *v3; // r4
+  _BYTE *MacAddress; // r0
+  NSString *v5; // r4
+  NSString *v7; // r5
+  NSData *v8; // r0
+
+  v2 = malloc(0x12u);
+  v3 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  MacAddress = flurryGetMacAddress(v2, "en0");
+  v5 = MEMORY[0x6218E0](v3, "initWithCString:encoding:", MacAddress, 4);
+  free(v2);
+  if ( MEMORY[0x6218E8](v5, "length") )
+  {
+    v7 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@"), v5);
+    MEMORY[0x621264](v5, "release");
+    v8 = MEMORY[0x6218E4](v7, "dataUsingEncoding:", 4);
+    return +[FlurrySession hashData:](&OBJC_CLASS___FlurrySession, "hashData:", v8);
+  }
+  else
+  {
+    MEMORY[0x621264](v5, "release");
+    return 0;
+  }
+}
+
+------------------------------
+
+4792. +[FlurrySession getIdentifierForAdvertiser]  (Address: 0x23b49c)
+伪c代码:
+id __cdecl +[FlurrySession getIdentifierForAdvertiser](id a1, SEL a2)
+{
+  Class v2; // r0
+  void *v3; // r1
+  id v4; // r0
+  id v5; // r0
+
+  v2 = NSClassFromString(&cfstr_Asidentifierma.isa);
+  v3 = 0;
+  if ( v2 )
+  {
+    v4 = MEMORY[0x6218EC](v2, "performSelector:", "sharedManager");
+    v5 = objc_msgSend(v4, "performSelector:", "advertisingIdentifier");
+    return objc_msgSend(v5, "performSelector:", "UUIDString");
+  }
+  return v3;
+}
+
+------------------------------
+
+4793. +[FlurrySession getIdentifierForVendor]  (Address: 0x23b4fc)
+伪c代码:
+id __cdecl +[FlurrySession getIdentifierForVendor](id a1, SEL a2)
+{
+  UIDevice *v2; // r0
+  unsigned __int8 v3; // r1
+  id result; // r0
+  UIDevice *v5; // r0
+  id v6; // r0
+
+  v2 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  v3 = (unsigned __int8)MEMORY[0x621630](v2, "respondsToSelector:", "identifierForVendor");
+  result = 0;
+  if ( v3 )
+  {
+    v5 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+    v6 = MEMORY[0x6218F0](v5, "performSelector:", "identifierForVendor");
+    return objc_msgSend(v6, "performSelector:", "UUIDString");
+  }
+  return result;
+}
+
+------------------------------
+
+4794. +[FlurrySession generateCFUUIDBasedUIDChecksum:]  (Address: 0x23b578)
+伪c代码:
+unsigned int __cdecl +[FlurrySession generateCFUUIDBasedUIDChecksum:](id a1, SEL a2, id a3)
+{
+  id v4; // r5
+  id v5; // r4
+  const UInt8 *v6; // r0
+  unsigned int v7; // r6
+  const __CFBitVector *MutableCopy; // r8
+  int v9; // r2
+  CFIndex v10; // r5
+  CFIndex v11; // r6
+  int v12; // r10
+  CFIndex v13; // r4
+  unsigned int v14; // r11
+  int v15; // r5
+  CFBit BitAtIndex; // r0
+  int v17; // r0
+  int v18; // r1
+  int v19; // r2
+  int v20; // r10
+  CFIndex v21; // r5
+  int v22; // r11
+  CFIndex v23; // r4
+  unsigned int v24; // r1
+  const __CFBitVector *cf; // [sp+0h] [bp-28h]
+  int v27; // [sp+4h] [bp-24h]
+  CFIndex idx; // [sp+Ch] [bp-1Ch]
+
+  objc_msgSend(a3, "retain");
+  v4 = objc_msgSend(a3, "dataUsingEncoding:", 4);
+  objc_msgSend(a3, "release");
+  v5 = objc_msgSend(v4, "length");
+  v6 = (const UInt8 *)objc_msgSend(v4, "bytes");
+  v7 = 0;
+  cf = CFBitVectorCreate(0, v6, 8 * (_DWORD)v5);
+  MutableCopy = CFBitVectorCreateMutableCopy(0, 8 * (_DWORD)v5, cf);
+  if ( 8 * (int)v5 - 31 >= 1 )
+  {
+    v27 = 8 * (_DWORD)v5 - 31;
+    v9 = 0;
+    v10 = 0;
+    do
+    {
+      v11 = v10 + 32;
+      v12 = v9;
+      idx = v10;
+      v13 = v10;
+      v14 = 0;
+      v15 = 0;
+      do
+      {
+        BitAtIndex = CFBitVectorGetBitAtIndex(MutableCopy, v13);
+        v15 += __CFADD__(v14, v14) + v15;
+        ++v13;
+        v14 = (BitAtIndex != 0) | (2 * v14);
+      }
+      while ( v13 < v11 );
+      v17 = v15 | 1;
+      LOWORD(v18) = -13721;
+      v19 = v12;
+      if ( (v12 & 1) == 0 )
+        v17 = v15;
+      HIWORD(v18) = 19852;
+      v7 = v14 + v18;
+      v20 = v17 - !__CFADD__(v14, v18);
+      if ( v20 > -1 )
+      {
+        v21 = idx;
+        if ( (v19 & 1) != 0 )
+          CFBitVectorSetBitAtIndex(MutableCopy, idx - 1, 0);
+        v22 = 31;
+        v23 = idx;
+        do
+        {
+          v24 = (unsigned int)v20 >> (v22 - 32);
+          if ( v22 - 32 < 0 )
+            v24 = (v7 >> v22) | (v20 << (32 - v22));
+          CFBitVectorSetBitAtIndex(MutableCopy, v23, v24 & 1);
+          --v22;
+          ++v23;
+        }
+        while ( v22 != -1 );
+        v9 = v7 & 0x80000000;
+        if ( (v7 & 0x80000000) != 0 )
+          v9 = 1;
+      }
+      else
+      {
+        v9 = v19 | (v14 >> 31);
+        v21 = idx;
+      }
+      v10 = v21 + 1;
+    }
+    while ( v10 != v27 );
+  }
+  CFRelease(cf);
+  CFRelease(MutableCopy);
+  return v7;
+}
+
+------------------------------
+
+4795. +[FlurrySession generateCFUUID]  (Address: 0x23b6f0)
+伪c代码:
+id __cdecl +[FlurrySession generateCFUUID](id a1, SEL a2)
+{
+  const __CFUUID *v2; // r5
+  CFStringRef v3; // r4
+  NSString *v4; // r5
+  NSString *v5; // r0
+  NSString *v6; // r5
+
+  v2 = CFUUIDCreate(0);
+  v3 = CFUUIDCreateString(0, v2);
+  CFRelease(v2);
+  v4 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v5 = MEMORY[0x6217A8](&OBJC_CLASS___NSString, "stringWithString:", v3);
+  v6 = MEMORY[0x6213AC](v4, "initWithString:", v5);
+  CFRelease(v3);
+  return v6;
+}
+
+------------------------------
+
+4796. +[FlurrySession getCFUUIDBasedUIDAndStatus:]  (Address: 0x23b760)
+伪c代码:
+id __cdecl +[FlurrySession getCFUUIDBasedUIDAndStatus:](id a1, SEL a2, int *a3)
+{
+  id v5; // r5
+  NSString *v6; // r0
+  NSString *v7; // r5
+  NSString *v8; // r4
+  NSString *v9; // r0
+  NSString *v10; // r4
+  NSString *v11; // r6
+  id v12; // r5
+  NSScanner *v13; // r0
+  id v14; // r5
+  id v15; // r0
+  UIPasteboard *v17; // [sp+0h] [bp-20h]
+  id v18[7]; // [sp+4h] [bp-1Ch] BYREF
+
+  v17 = MEMORY[0x6218F4](&OBJC_CLASS___UIPasteboard, "pasteboardWithName:create:", CFSTR("com.flurry.pasteboard"), 1);
+  MEMORY[0x6218F8](v17, "setPersistent:", 1);
+  v5 = MEMORY[0x6218FC](v17, "valueForPasteboardType:", CFSTR("com.flurry.UID"));
+  if ( !v5 )
+  {
+    *a3 = 1;
+    goto LABEL_9;
+  }
+  v6 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v7 = MEMORY[0x621798](v6, "initWithData:encoding:", v5, 4);
+  if ( MEMORY[0x6218E8](v7, "length") != 46 )
+  {
+    *a3 = 4;
+    goto LABEL_9;
+  }
+  v8 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v9 = MEMORY[0x621908](v7, "substringWithRange:", 0, 38);
+  v10 = MEMORY[0x6213AC](v8, "initWithString:", v9);
+  v11 = MEMORY[0x621908](v7, "substringWithRange:", 38, 8);
+  v12 = objc_msgSend(a1, "generateCFUUIDBasedUIDChecksum:", v10);
+  v13 = MEMORY[0x62132C](&OBJC_CLASS___NSScanner, "scannerWithString:", v11);
+  if ( !MEMORY[0x621904](v13, "scanHexInt:", v18) || v12 != v18[0] )
+  {
+    *a3 = 3;
+LABEL_9:
+    v10 = (NSString *)objc_msgSend(a1, "generateCFUUIDBasedUID");
+    v14 = objc_msgSend(a1, "getCFUUIDBasedUIDWithChecksum:", v10);
+    v15 = objc_msgSend(v14, "dataUsingEncoding:", 4);
+    MEMORY[0x621900](v17, "setData:forPasteboardType:", v15, CFSTR("com.flurry.UID"));
+    objc_msgSend(v14, "release");
+    return v10;
+  }
+  *a3 = 2;
+  return v10;
+}
+
+------------------------------
+
+4797. +[FlurrySession generateCFUUIDBasedUID]  (Address: 0x23b94c)
+伪c代码:
+id __cdecl +[FlurrySession generateCFUUIDBasedUID](id a1, SEL a2)
+{
+  id v2; // r4
+  NSString *v3; // r5
+  NSString *v4; // r0
+  NSString *v5; // r5
+
+  v2 = objc_msgSend(a1, "generateCFUUID");
+  v3 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v4 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@%@"), CFSTR("ID"), v2);
+  v5 = MEMORY[0x6213AC](v3, "initWithString:", v4);
+  objc_msgSend(v2, "release");
+  return v5;
+}
+
+------------------------------
+
+4798. +[FlurrySession getCFUUIDBasedUIDWithChecksum:]  (Address: 0x23b9d8)
+伪c代码:
+id __cdecl +[FlurrySession getCFUUIDBasedUIDWithChecksum:](id a1, SEL a2, id a3)
+{
+  id v4; // r6
+  NSString *v5; // r5
+  NSString *v6; // r0
+
+  v4 = objc_msgSend(a1, "generateCFUUIDBasedUIDChecksum:");
+  v5 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+  v6 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@%04X"), a3, v4);
+  return MEMORY[0x6213AC](v5, "initWithString:", v6);
+}
+
+------------------------------
+
+4799. -[FlurrySession crashed]  (Address: 0x23ba54)
+伪c代码:
+char __cdecl -[FlurrySession crashed](FlurrySession *self, SEL a2)
+{
+  char result; // r0
+
+  result = self->_crashed;
+  __dmb(0xBu);
+  return result;
+}
+
+------------------------------
+
+4800. -[FlurrySession setCrashed:]  (Address: 0x23ba6c)
+伪c代码:
+void __cdecl -[FlurrySession setCrashed:](FlurrySession *self, SEL a2, char a3)
+{
+  __dmb(0xBu);
+  self->_crashed = a3;
+  __dmb(0xBu);
+}
+
+------------------------------
+
+4801. -[FlurrySession startTime]  (Address: 0x23ba84)
+伪c代码:
+NSDate *__cdecl -[FlurrySession startTime](FlurrySession *self, SEL a2)
+{
+  return self->_startTime;
+}
+
+------------------------------
+
+4802. -[FlurrySession apiKey]  (Address: 0x23ba94)
+伪c代码:
+NSString *__cdecl -[FlurrySession apiKey](FlurrySession *self, SEL a2)
+{
+  return self->_apiKey;
+}
+
+------------------------------
+
+4803. -[FlurrySession latitude]  (Address: 0x23baa4)
+伪c代码:
+double __cdecl -[FlurrySession latitude](FlurrySession *self, SEL a2)
+{
+  return self->_latitude;
+}
+
+------------------------------
+
+4804. -[FlurrySession longitude]  (Address: 0x23babc)
+伪c代码:
+double __cdecl -[FlurrySession longitude](FlurrySession *self, SEL a2)
+{
+  return self->_longitude;
+}
+
+------------------------------
+
+4805. -[FlurrySession age]  (Address: 0x23bad4)
+伪c代码:
+NSDate *__cdecl -[FlurrySession age](FlurrySession *self, SEL a2)
+{
+  return self->_age;
+}
+
+------------------------------
+
+4806. -[FlurrySession gender]  (Address: 0x23bae4)
+伪c代码:
+int __cdecl -[FlurrySession gender](FlurrySession *self, SEL a2)
+{
+  return self->_gender;
+}
+
+------------------------------
+
+4807. -[FlurrySession accuracy]  (Address: 0x23baf4)
+伪c代码:
+float __cdecl -[FlurrySession accuracy](FlurrySession *self, SEL a2)
+{
+  return self->_accuracy;
+}
+
+------------------------------
+
+4808. -[FlurrySession appVersion]  (Address: 0x23bb04)
+伪c代码:
+NSString *__cdecl -[FlurrySession appVersion](FlurrySession *self, SEL a2)
+{
+  return (NSString *)objc_getProperty(self, a2, 56, 0);
+}
+
+------------------------------
+
+4809. -[FlurrySession setAppVersion:]  (Address: 0x23bb1c)
+伪c代码:
+void __cdecl -[FlurrySession setAppVersion:](FlurrySession *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 56, a3, 0, 1);
+}
+
+------------------------------
+
+4810. -[FlurrySession pageViewCount]  (Address: 0x23bb40)
+伪c代码:
+int __cdecl -[FlurrySession pageViewCount](FlurrySession *self, SEL a2)
+{
+  return self->_pageViewCount;
+}
+
+------------------------------
+
+4811. -[FlurrySession setPageViewCount:]  (Address: 0x23bb50)
+伪c代码:
+void __cdecl -[FlurrySession setPageViewCount:](FlurrySession *self, SEL a2, int a3)
+{
+  self->_pageViewCount = a3;
+}
+
+------------------------------
+
+4812. -[FlurrySession internetAvailable]  (Address: 0x23bb60)
+伪c代码:
+char __cdecl -[FlurrySession internetAvailable](FlurrySession *self, SEL a2)
+{
+  return self->_internetAvailable;
+}
+
+------------------------------
+
+4813. -[FlurrySession setInternetAvailable:]  (Address: 0x23bb70)
+伪c代码:
+void __cdecl -[FlurrySession setInternetAvailable:](FlurrySession *self, SEL a2, char a3)
+{
+  self->_internetAvailable = a3;
+}
+
+------------------------------
+
+4814. -[FlurrySession endTime]  (Address: 0x23bb80)
+伪c代码:
+NSDate *__cdecl -[FlurrySession endTime](FlurrySession *self, SEL a2)
+{
+  return self->_endTime;
+}
+
+------------------------------
+
+4815. -[FlurrySession setEndTime:]  (Address: 0x23bb90)
+伪c代码:
+void __cdecl -[FlurrySession setEndTime:](FlurrySession *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 12, a3, 0, 0);
+}
+
+------------------------------
+

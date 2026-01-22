@@ -1,0 +1,12 @@
+9549. __GLOBAL__I_OBJC_IVAR_$_SexyApplicationDelegate.mFacebook  (Address: 0x396abc)
+伪c代码:
+int `global constructor keyed to'_OBJC_IVAR_$_SexyApplicationDelegate.mFacebook()
+{
+  Sexy::EaseFunction::EaseFunction((int)&unk_61E514, 1.0, 1.0, 0.5, 0.5);
+  Sexy::EaseFunction::EaseFunction((int)&unk_61E538, 0.0, 1.0, 1.0, 1.0);
+  Sexy::EaseFunction::EaseFunction((int)&unk_61E55C, 1.0, 0.0, 0.0, 0.0);
+  return Sexy::EaseFunction::EaseFunction((int)&unk_61E580, 1.0, 1.0, 0.5, 0.5);
+}
+
+------------------------------
+

@@ -1,0 +1,1587 @@
+8487. -[DMGViewController didRotateFromInterfaceOrientation:]  (Address: 0x34c6e4)
+伪c代码:
+void __cdecl -[DMGViewController didRotateFromInterfaceOrientation:](DMGViewController *self, SEL a2, int a3)
+{
+  ;
+}
+
+------------------------------
+
+8488. -[DMGViewController viewDidUnload]  (Address: 0x34c6e8)
+伪c代码:
+void __cdecl -[DMGViewController viewDidUnload](DMGViewController *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+8489. -[DMGViewController touchesBegan:withEvent:]  (Address: 0x34c6ec)
+伪c代码:
+void __cdecl -[DMGViewController touchesBegan:withEvent:](DMGViewController *self, SEL a2, id a3, id a4)
+{
+  ;
+}
+
+------------------------------
+
+8490. -[DMGViewController touchesEnded:withEvent:]  (Address: 0x34c6f0)
+伪c代码:
+void __cdecl -[DMGViewController touchesEnded:withEvent:](DMGViewController *self, SEL a2, id a3, id a4)
+{
+  ;
+}
+
+------------------------------
+
+8491. -[DMGViewController touchesMoved:withEvent:]  (Address: 0x34c6f4)
+伪c代码:
+void __cdecl -[DMGViewController touchesMoved:withEvent:](DMGViewController *self, SEL a2, id a3, id a4)
+{
+  ;
+}
+
+------------------------------
+
+8492. -[DMGViewController showAlert::]  (Address: 0x34c6f8)
+伪c代码:
+void __cdecl -[DMGViewController showAlert::](DMGViewController *self, SEL a2, id a3, id a4)
+{
+  UIApplication *v6; // r0
+  UIAlertView *v7; // r8
+  id v8; // r0
+  UIAlertView *v9; // r4
+
+  if ( objc_msgSend(
+         *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+         "mClientType",
+         a3) != (id)1 )
+  {
+    v6 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    MEMORY[0x62239C](v6, "setStatusBarOrientation:", 1);
+  }
+  v7 = MEMORY[0x621480](&OBJC_CLASS___UIAlertView, "alloc");
+  v8 = objc_msgSend(
+         *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+         "getString:",
+         CFSTR("AlertButStr"));
+  v9 = MEMORY[0x62148C](
+         v7,
+         "initWithTitle:message:delegate:cancelButtonTitle:otherButtonTitles:",
+         &stru_5483C0,
+         a4,
+         self,
+         v8,
+         0);
+  MEMORY[0x621494](v9, "show");
+  MEMORY[0x621498](v9, "release");
+}
+
+------------------------------
+
+8493. -[DMGViewController alertView:didDismissWithButtonIndex:]  (Address: 0x34c7d8)
+伪c代码:
+void __cdecl -[DMGViewController alertView:didDismissWithButtonIndex:](DMGViewController *self, SEL a2, id a3, int a4)
+{
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+    "setAlertPresent:",
+    0);
+  if ( *((_BYTE *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mustGoBack) )
+    -[DMGViewController backAction:](self, "backAction:", 0);
+}
+
+------------------------------
+
+8494. -[DMGViewController didPresentAlertView:]  (Address: 0x34c81c)
+伪c代码:
+void __cdecl -[DMGViewController didPresentAlertView:](DMGViewController *self, SEL a2, id a3)
+{
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+    "setAlertPresent:",
+    1);
+}
+
+------------------------------
+
+8495. -[DMGViewController openTargetURL]  (Address: 0x34c840)
+伪c代码:
+void __cdecl -[DMGViewController openTargetURL](DMGViewController *self, SEL a2)
+{
+  void *v3; // r0
+  void *v4; // r0
+  unsigned __int8 v5; // r0
+  int v6; // r6
+  UIApplication *v7; // r11
+  id v8; // r0
+  id v9; // r0
+
+  v3 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_indicator);
+  if ( v3 )
+    objc_msgSend(v3, "stopAnimating");
+  v4 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController);
+  if ( v4 )
+  {
+    v5 = (unsigned __int8)objc_msgSend(v4, "exitedDMG");
+    v6 = v5;
+    if ( !v5 )
+    {
+      if ( objc_msgSend(
+             *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+             "mTargetURL") )
+      {
+        objc_msgSend(
+          *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+          "setOpeningBrowser:",
+          v6);
+        v7 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+        v8 = objc_msgSend(
+               *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+               "mTargetURL");
+        MEMORY[0x621570](v7, "openURL:", v8);
+        v9 = objc_msgSend(
+               *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+               "mTargetURL");
+        objc_msgSend(v9, "release");
+        objc_msgSend(
+          *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+          "setMTargetURL:",
+          v6);
+      }
+    }
+  }
+}
+
+------------------------------
+
+8496. -[DMGViewController willRotateToInterfaceOrientation:duration:]  (Address: 0x34c924)
+伪c代码:
+void __cdecl -[DMGViewController willRotateToInterfaceOrientation:duration:](
+        DMGViewController *self,
+        SEL a2,
+        int a3,
+        double a4)
+{
+  void *v6; // r0
+
+  -[DMGViewController calcViewFrames:](self, "calcViewFrames:");
+  v6 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView);
+  if ( v6 )
+  {
+    switch ( a3 )
+    {
+      case 1:
+        objc_msgSend(
+          v6,
+          "stringByEvaluatingJavaScriptFromString:",
+          CFSTR("window.__defineGetter__('orientation',function(){return 0;});window.onorientationchange();"));
+        break;
+      case 2:
+        objc_msgSend(
+          v6,
+          "stringByEvaluatingJavaScriptFromString:",
+          CFSTR("window.__defineGetter__('orientation',function(){return 180;});window.onorientationchange();"));
+        break;
+      case 3:
+        objc_msgSend(
+          v6,
+          "stringByEvaluatingJavaScriptFromString:",
+          CFSTR("window.__defineGetter__('orientation',function(){return 90;});window.onorientationchange();"));
+        break;
+      case 4:
+        objc_msgSend(
+          v6,
+          "stringByEvaluatingJavaScriptFromString:",
+          CFSTR("window.__defineGetter__('orientation',function(){return -90;});window.onorientationchange();"));
+        break;
+      default:
+        return;
+    }
+  }
+}
+
+------------------------------
+
+8497. -[DMGViewController shouldAutorotateToInterfaceOrientation:]  (Address: 0x34c9b0)
+伪c代码:
+char __cdecl -[DMGViewController shouldAutorotateToInterfaceOrientation:](DMGViewController *self, SEL a2, int a3)
+{
+  id v4; // r0
+
+  v4 = objc_msgSend(
+         *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+         "mClientType");
+  if ( v4 != (id)1 )
+    LOBYTE(v4) = (unsigned int)(a3 - 1) <= 1;
+  return (char)v4;
+}
+
+------------------------------
+
+8498. -[DMGViewController downloadPage]  (Address: 0x34c9e0)
+伪c代码:
+void __cdecl -[DMGViewController downloadPage](DMGViewController *self, SEL a2)
+{
+  char *v3; // r10
+  id v4; // r8
+  id v5; // r0
+  unsigned int v6; // r8
+  id i; // r0
+  char *v8; // r4
+  id v9; // r5
+  id v10; // r4
+  NSString *v11; // r0
+  id v12; // r0
+  unsigned int v13; // r8
+  id v14; // r11
+  id j; // r0
+  id v16; // r0
+  void *v17; // r4
+  id v18; // r5
+  id v19; // r4
+  NSString *v20; // r0
+  id v21; // [sp+28h] [bp-24h]
+  int v22; // [sp+2Ch] [bp-20h] BYREF
+  int v23; // [sp+30h] [bp-1Ch]
+
+  if ( *(__CFString **)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_connectionType) != CFSTR("N")
+    && !*((_BYTE *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_showingLocalData) )
+  {
+    v3 = (char *)objc_msgSend(
+                   *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView),
+                   "stringByEvaluatingJavaScriptFromString:",
+                   CFSTR("document.documentElement.outerHTML"));
+    objc_msgSend_stret(&v22, v3, "rangeOfString:", CFSTR("HTTP ERROR"));
+    if ( v22 == 0x7FFFFFFF )
+    {
+      v6 = 1;
+      v21 = objc_msgSend(v3, "componentsSeparatedByString:", CFSTR("background-image:url("), v23);
+      for ( i = objc_msgSend(v21, "count"); (unsigned int)i > v6; i = objc_msgSend(v21, "count") )
+      {
+        v8 = (char *)objc_msgSend(v21, "objectAtIndex:", v6);
+        objc_msgSend_stret(&v22, v8, "rangeOfString:", CFSTR(")"));
+        if ( v22 != 0x7FFFFFFF )
+          v8 = (char *)objc_msgSend(v8, "substringToIndex:", v22, v23);
+        objc_msgSend_stret(&v22, v8, "rangeOfString:", CFSTR("http"));
+        if ( v22 != 0x7FFFFFFF )
+        {
+          v9 = -[DMGViewController md5:](self, "md5:", v8, v23);
+          -[DMGViewController SaveImage::](self, "SaveImage::", v8, v9);
+          v10 = objc_msgSend(v8, "stringByReplacingOccurrencesOfString:withString:", CFSTR("&"), CFSTR("&amp;"));
+          v11 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("'images/%@'"), v9);
+          v3 = (char *)objc_msgSend(v3, "stringByReplacingOccurrencesOfString:withString:", v10, v11);
+        }
+        ++v6;
+      }
+      v12 = objc_msgSend(
+              *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView),
+              "stringByEvaluatingJavaScriptFromString:",
+              script);
+      if ( v12 )
+      {
+        v13 = 0;
+        v14 = objc_msgSend(v12, "componentsSeparatedByString:", CFSTR(","));
+        for ( j = objc_msgSend(v14, "count"); (unsigned int)j > v13; j = objc_msgSend(v14, "count") )
+        {
+          v16 = objc_msgSend(v14, "objectAtIndex:", v13++);
+          v17 = v16;
+          v18 = -[DMGViewController md5:](self, "md5:", v16);
+          -[DMGViewController SaveImage::](self, "SaveImage::", v17, v18);
+          v19 = objc_msgSend(v17, "stringByReplacingOccurrencesOfString:withString:", CFSTR("&"), CFSTR("&amp;"));
+          v20 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("images/%@"), v18);
+          v3 = (char *)objc_msgSend(v3, "stringByReplacingOccurrencesOfString:withString:", v19, v20);
+        }
+      }
+      if ( mCachedHTMLData )
+      {
+        objc_msgSend((id)mCachedHTMLData, "release");
+        mCachedHTMLData = 0;
+      }
+      mCachedHTMLData = (int)v3;
+      objc_msgSend(v3, "retain");
+      objc_msgSend((id)gpImgLoader, "setImgLoadingFinished:", 1);
+    }
+    else
+    {
+      v4 = objc_msgSend(
+             *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+             "getString:",
+             CFSTR("AlertTitleStr"));
+      v5 = objc_msgSend(
+             *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+             "getString:",
+             CFSTR("ServerErrMsg"));
+      -[DMGViewController showAlert::](self, "showAlert::", v4, v5);
+      -[DMGViewController loadLocalPage](self, "loadLocalPage");
+      objc_msgSend(
+        *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+        "refreshView");
+    }
+  }
+}
+
+------------------------------
+
+8499. -[DMGViewController loadView]  (Address: 0x34cd14)
+伪c代码:
+void __cdecl -[DMGViewController loadView](DMGViewController *self, SEL a2)
+{
+  UIView *v3; // r6
+  UIScreen *v4; // r0
+  UIView *v5; // r4
+  id v6; // r0
+  _DWORD v7[8]; // [sp+8h] [bp-20h] BYREF
+
+  v3 = MEMORY[0x6216A4](&OBJC_CLASS___UIView, "alloc");
+  v4 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+  objc_msgSend_stret(v7, (SEL)v4, "bounds");
+  v5 = MEMORY[0x621EA0](v3, "initWithFrame:", v7[0], v7[1], v7[2], v7[3]);
+  MEMORY[0x622494](v5, "setUserInteractionEnabled:", 1);
+  MEMORY[0x62248C](self, "setView:", v5);
+  v6 = MEMORY[0x622490](self, "view");
+  objc_msgSend(v6, "setAutoresizingMask:", 1);
+  MEMORY[0x62172C](v5, "release");
+}
+
+------------------------------
+
+8500. -[DMGViewController webViewDidFinishLoad:]  (Address: 0x34cde4)
+伪c代码:
+void __cdecl -[DMGViewController webViewDidFinishLoad:](DMGViewController *self, SEL a2, id a3)
+{
+  NSDate *v4; // r0
+  NSString *v5; // r0
+  NSDate *v6; // r0
+  NSString *v7; // r0
+
+  v4 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date", a3);
+  v5 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: DMG Load Finished111: %@"), v4);
+  PrintLog(v5);
+  if ( !(unsigned __int8)objc_msgSend(
+                           *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+                           "exitedDMG") )
+  {
+    objc_msgSend(
+      *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_indicator),
+      "stopAnimating");
+    -[DMGViewController downloadPage](self, "downloadPage");
+  }
+  v6 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date");
+  v7 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: DMG Load Finished222: %@"), v6);
+  PrintLog(v7);
+}
+
+------------------------------
+
+8501. -[DMGViewController webViewDidStartLoad:]  (Address: 0x34ceac)
+伪c代码:
+void __cdecl -[DMGViewController webViewDidStartLoad:](DMGViewController *self, SEL a2, id a3)
+{
+  NSDate *v4; // r0
+  NSString *v5; // r0
+
+  v4 = MEMORY[0x621324](&OBJC_CLASS___NSDate, "date", a3);
+  v5 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: DMG Load Started: %@"), v4);
+  PrintLog(v5);
+  *((_BYTE *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_webLoadingStarted) = 1;
+}
+
+------------------------------
+
+8502. -[DMGViewController webView:didFailLoadWithError:]  (Address: 0x34cf10)
+伪c代码:
+void __cdecl -[DMGViewController webView:didFailLoadWithError:](DMGViewController *self, SEL a2, id a3, id a4)
+{
+  NSString *v5; // r0
+  id v6; // r8
+  id v7; // r0
+
+  v5 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: Webview Load: Error: %@"), a4);
+  PrintLog(v5);
+  v6 = objc_msgSend(
+         *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+         "getString:",
+         CFSTR("AlertTitleStr"));
+  v7 = objc_msgSend(
+         *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+         "getString:",
+         CFSTR("ServerErrMsg"));
+  -[DMGViewController showAlert::](self, "showAlert::", v6, v7);
+  -[DMGViewController loadLocalPage](self, "loadLocalPage");
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+    "refreshView");
+}
+
+------------------------------
+
+8503. -[DMGViewController saveImageWithData:]  (Address: 0x34cfb8)
+伪c代码:
+void __cdecl -[DMGViewController saveImageWithData:](DMGViewController *self, SEL a2, id a3)
+{
+  NSAutoreleasePool *v4; // r0
+  id v5; // r8
+  id v6; // r10
+  NSURL *v7; // r0
+  NSArray *v8; // r0
+  id v9; // r0
+  NSString *v10; // r4
+  NSString *v11; // r11
+  NSFileManager *v12; // r10
+  NSString *v13; // r0
+  NSString *v14; // r0
+  NSAutoreleasePool *v15; // [sp+8h] [bp-20h]
+  NSData *v16; // [sp+Ch] [bp-1Ch]
+
+  v4 = MEMORY[0x6213D4](&OBJC_CLASS___NSAutoreleasePool, "alloc");
+  v15 = MEMORY[0x6213D8](v4, "init");
+  v5 = objc_msgSend(a3, "objectAtIndex:", 0);
+  v6 = objc_msgSend(a3, "objectAtIndex:", 1);
+  v7 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", v5);
+  v16 = MEMORY[0x622200](&OBJC_CLASS___NSData, "dataWithContentsOfURL:", v7);
+  if ( v16 )
+  {
+    v8 = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, 1u, 1);
+    v9 = MEMORY[0x621294](v8, "objectAtIndex:", 0);
+    v10 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@/images"), v9);
+    v11 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@/%@"), v10, v6);
+    v12 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+    if ( MEMORY[0x6213E8](v12, "createDirectoryAtPath:withIntermediateDirectories:attributes:error:", v10, 1, 0, 0) )
+    {
+      v13 = MEMORY[0x621344](
+              &OBJC_CLASS___NSString,
+              "stringWithFormat:",
+              CFSTR("!!! [DMG - DMGViewController::saveImageWithData] Images Directory created: %@"),
+              v10);
+      PrintLog(v13);
+    }
+    if ( MEMORY[0x6218A8](v12, "createFileAtPath:contents:attributes:", v11, v16, 0) )
+    {
+      v14 = MEMORY[0x621344](
+              &OBJC_CLASS___NSString,
+              "stringWithFormat:",
+              CFSTR("!!! [DMG - DMGViewController::saveImageWithData] File saved: %@"),
+              v11);
+      PrintLog(v14);
+    }
+  }
+  MEMORY[0x6215D0](v15, "release");
+}
+
+------------------------------
+
+8504. -[DMGViewController SaveImage::]  (Address: 0x34d13c)
+伪c代码:
+void __cdecl -[DMGViewController SaveImage::](DMGViewController *self, SEL a2, id a3, id a4)
+{
+  id v4; // r5
+  NSArray *v7; // r0
+  id v8; // r0
+  NSString *v9; // r4
+  NSFileManager *v10; // r0
+  unsigned __int8 v11; // r0
+  int v12; // r4
+  char *v13; // r0
+  char *v14; // r0
+  char *v15; // r0
+  NSArray *v16; // r0
+  NSArray *v17; // r0
+  NSArray *v18; // r0
+  char v19[4]; // [sp+4h] [bp-1Ch] BYREF
+  int v20; // [sp+8h] [bp-18h]
+
+  v4 = a3;
+  objc_msgSend_stret(v19, (SEL)a3, "rangeOfString:", CFSTR("http"));
+  if ( v20 )
+  {
+    v7 = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, 1u, 1);
+    v8 = MEMORY[0x621294](v7, "objectAtIndex:", 0);
+    v9 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@/images/%@"), v8, a4);
+    v10 = MEMORY[0x62130C](&OBJC_CLASS___NSFileManager, "defaultManager");
+    v11 = MEMORY[0x621310](v10, "fileExistsAtPath:", v9);
+    v12 = v11;
+    if ( !v11 )
+    {
+      if ( v4 )
+      {
+        if ( objc_msgSend(v4, "characterAtIndex:", v11) == (id)39
+          || objc_msgSend(v4, "characterAtIndex:", v12) == (id)34 )
+        {
+          v4 = objc_msgSend(v4, "substringFromIndex:", 1);
+        }
+        v13 = (char *)objc_msgSend(v4, "length");
+        if ( objc_msgSend(v4, "characterAtIndex:", v13 - 1) == (id)39
+          || (v14 = (char *)objc_msgSend(v4, "length"), objc_msgSend(v4, "characterAtIndex:", v14 - 1) == (id)34) )
+        {
+          v15 = (char *)objc_msgSend(v4, "length");
+          v4 = objc_msgSend(v4, "substringToIndex:", v15 - 1);
+        }
+      }
+      v16 = MEMORY[0x62189C](&OBJC_CLASS___NSArray, "alloc");
+      v17 = MEMORY[0x6218A0](v16, "initWithObjects:", v4, a4, 0);
+      v18 = MEMORY[0x62249C](v17, "autorelease");
+      MEMORY[0x622498](self, "performSelectorInBackground:withObject:", "saveImageWithData:", v18);
+    }
+  }
+}
+
+------------------------------
+
+8505. -[DMGViewController loadLocalPage]  (Address: 0x34d2d4)
+伪c代码:
+void __cdecl -[DMGViewController loadLocalPage](DMGViewController *self, SEL a2)
+{
+  float32x2_t v2; // d6
+  float32x2_t v3; // d7
+  NSBundle *v5; // r0
+  NSString *v6; // r5
+  id v7; // r0
+  NSString *v8; // r10
+  NSString *v9; // r4
+  NSBundle *v10; // r0
+  NSString *v11; // r0
+  NSString *v12; // r0
+  NSArray *v13; // r0
+  id v14; // r0
+  NSString *v15; // r4
+  NSString *v16; // r0
+
+  *((_BYTE *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_showingLocalData) = 1;
+  if ( objc_msgSend(
+         *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+         "mClientType") != (id)1 )
+  {
+    v3.i32[0] = 1112014848;
+    v2.f32[0] = DMG_WEBVIEW_HEIGHT;
+    LODWORD(DMG_WEBVIEW_HEIGHT) = vadd_f32(v2, v3).u32[0];
+  }
+  if ( mCachedHTMLData && objc_msgSend((id)mCachedHTMLData, "length") )
+  {
+    v13 = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, 1u, 1);
+    v14 = MEMORY[0x621294](v13, "objectAtIndex:", 0);
+    v15 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@"), v14);
+    v16 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: Local Temp Dir: %@"), v15);
+    PrintLog(v16);
+    -[DMGViewController displayWebViewFromData::](self, "displayWebViewFromData::", mCachedHTMLData, v15);
+  }
+  else
+  {
+    v5 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+    v6 = MEMORY[0x62186C](v5, "bundlePath");
+    v7 = objc_msgSend(
+           *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+           "getString:",
+           CFSTR("StaticPage"));
+    v8 = MEMORY[0x621378](v6, "stringByAppendingPathComponent:", v7);
+    v9 = MEMORY[0x621A3C](&OBJC_CLASS___NSString, "stringWithContentsOfFile:encoding:error:", v8, 4, 0);
+    if ( MEMORY[0x62156C](v9, "compare:", &stru_5483C0) )
+    {
+      v10 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+      v11 = MEMORY[0x62186C](v10, "bundlePath");
+      -[DMGViewController displayWebViewFromData::](self, "displayWebViewFromData::", v9, v11);
+    }
+    else
+    {
+      *((_BYTE *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mustGoBack) = 1;
+    }
+    v12 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: URL: %@"), v8);
+    PrintLog(v12);
+  }
+}
+
+------------------------------
+
+8506. -[DMGViewController backAction:]  (Address: 0x34d4c8)
+伪c代码:
+void __cdecl -[DMGViewController backAction:](DMGViewController *self, SEL a2, id a3)
+{
+  id v4; // r0
+  id v5; // r0
+  _DWORD *v6; // r3
+  id v7; // r5
+  int v8; // r8
+  unsigned int v9; // r4
+  id v10; // r0
+  id v11; // r0
+  void *v12; // r0
+  void *v13; // r0
+  id v14; // [sp+8h] [bp-80h]
+  _BYTE v15[64]; // [sp+10h] [bp-78h] BYREF
+  int v16; // [sp+50h] [bp-38h] BYREF
+  int v17; // [sp+54h] [bp-34h]
+  _DWORD *v18; // [sp+58h] [bp-30h]
+  int v19; // [sp+5Ch] [bp-2Ch]
+  int v20; // [sp+60h] [bp-28h]
+  int v21; // [sp+64h] [bp-24h]
+  int v22; // [sp+68h] [bp-20h]
+  int v23; // [sp+6Ch] [bp-1Ch]
+
+  if ( !(unsigned __int8)objc_msgSend(
+                           *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+                           "openingBrowser",
+                           a3)
+    && !(unsigned __int8)objc_msgSend(
+                           *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+                           "alertPresent") )
+  {
+    v13 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_indicator);
+    if ( v13 )
+      objc_msgSend(v13, "stopAnimating");
+    if ( *((_BYTE *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_webLoadingStarted) )
+      objc_msgSend(
+        *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView),
+        "stopLoading");
+    v16 = 0;
+    v17 = 0;
+    v18 = 0;
+    v19 = 0;
+    v20 = 0;
+    v21 = 0;
+    v22 = 0;
+    v23 = 0;
+    v4 = MEMORY[0x622490](self, "view");
+    v14 = objc_msgSend(v4, "subviews");
+    v5 = objc_msgSend(v14, "countByEnumeratingWithState:objects:count:", &v16, v15, 16);
+    if ( v5 )
+    {
+      v6 = v18;
+      v7 = v5;
+      v8 = *v18;
+      while ( 1 )
+      {
+        v9 = 0;
+        while ( 1 )
+        {
+          if ( *v6 != v8 )
+          {
+            v10 = MEMORY[0x622490](self, "view");
+            v11 = objc_msgSend(v10, "subviews");
+            objc_enumerationMutation(v11);
+          }
+          v12 = *(void **)(v17 + 4 * v9++);
+          objc_msgSend(v12, "removeFromSuperview");
+          if ( (unsigned int)v7 <= v9 )
+            break;
+          v6 = v18;
+        }
+        v7 = objc_msgSend(v14, "countByEnumeratingWithState:objects:count:", &v16, v15, 16);
+        if ( !v7 )
+          break;
+        v6 = v18;
+      }
+    }
+    MTXDMG_ExitMoreGames();
+  }
+}
+
+------------------------------
+
+8507. -[DMGViewController webView:shouldStartLoadWithRequest:navigationType:]  (Address: 0x34d620)
+伪c代码:
+char __cdecl -[DMGViewController webView:shouldStartLoadWithRequest:navigationType:](
+        DMGViewController *self,
+        SEL a2,
+        id a3,
+        id a4,
+        unsigned int a5)
+{
+  id v5; // r0
+  id v6; // r0
+  NSString *v7; // r0
+  id v8; // r0
+  const char *v9; // r0
+  id v10; // r0
+  id v11; // r4
+  NSString *v12; // r0
+  id v13; // r0
+  id v14; // r0
+  _DWORD *v15; // r3
+  id v16; // r8
+  int v17; // r5
+  id v18; // r0
+  void *v19; // r4
+  id v20; // r6
+  __CFString *v21; // r4
+  NSString *v22; // r0
+  NSString *v23; // r0
+  NSString *v24; // r0
+  NSString *v25; // r0
+  void *v26; // r0
+  int v27; // r2
+  void *v28; // r6
+  NSString *v29; // r0
+  id v30; // r6
+  id v31; // r0
+  id v32; // r0
+  id v33; // r0
+  id v34; // r0
+  void *v35; // r0
+  __CFString *v36; // r5
+  id v37; // r0
+  id v38; // r4
+  __CFString *v40; // [sp+0h] [bp-D4h]
+  __CFString *v41; // [sp+8h] [bp-CCh]
+  __CFString *v44; // [sp+3Ch] [bp-98h]
+  __CFString *v45; // [sp+40h] [bp-94h]
+  _BOOL4 v46; // [sp+44h] [bp-90h]
+  id v47; // [sp+48h] [bp-8Ch]
+  id obj; // [sp+4Ch] [bp-88h]
+  int v49; // [sp+50h] [bp-84h]
+  _DWORD v50[2]; // [sp+54h] [bp-80h] BYREF
+  _BYTE v51[64]; // [sp+5Ch] [bp-78h] BYREF
+  int v52; // [sp+9Ch] [bp-38h] BYREF
+  int v53; // [sp+A0h] [bp-34h]
+  _DWORD *v54; // [sp+A4h] [bp-30h]
+  int v55; // [sp+A8h] [bp-2Ch]
+  int v56; // [sp+ACh] [bp-28h]
+  int v57; // [sp+B0h] [bp-24h]
+  int v58; // [sp+B4h] [bp-20h]
+  int v59; // [sp+B8h] [bp-1Ch]
+
+  v5 = objc_msgSend(a4, "URL", a3);
+  v6 = objc_msgSend(v5, "absoluteURL");
+  v7 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: Load URL: %@"), v6);
+  PrintLog(v7);
+  if ( a5 )
+  {
+    if ( a5 == 5 )
+    {
+      v36 = objc_msgSend(
+              *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+              "mClientType") == (id)1
+          ? &stru_5483C0
+          : (__CFString *)objc_msgSend(
+                            *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_catBar),
+                            "m_CurrCat");
+      v37 = objc_msgSend(a4, "URL");
+      v38 = objc_msgSend(v37, "fragment");
+      if ( (int)objc_msgSend(v38, "intValue") > 0 )
+        objc_msgSend(
+          *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+          "logServer:::::",
+          30004,
+          12,
+          v38,
+          13,
+          v36);
+    }
+    LOBYTE(v32) = 1;
+    return (char)v32;
+  }
+  v8 = objc_msgSend(a4, "URL");
+  v9 = (const char *)objc_msgSend(v8, "absoluteString");
+  objc_msgSend_stret(v50, v9, "rangeOfString:", CFSTR("back()"));
+  if ( v50[0] != 0x7FFFFFFF )
+  {
+    MTXDMG_ExitMoreGames();
+LABEL_40:
+    LOBYTE(v32) = 0;
+    return (char)v32;
+  }
+  v10 = objc_msgSend(a4, "URL", 0x7FFFFFFF, v50[1]);
+  v11 = objc_msgSend(v10, "query");
+  v12 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: Query  : %@"), v11);
+  PrintLog(v12);
+  v44 = &stru_5483C0;
+  if ( !v11 )
+    goto LABEL_25;
+  v13 = objc_msgSend(v11, "componentsSeparatedByString:", CFSTR("&"));
+  v52 = 0;
+  v53 = 0;
+  v54 = 0;
+  v55 = 0;
+  v56 = 0;
+  v57 = 0;
+  v58 = 0;
+  v59 = 0;
+  obj = v13;
+  v14 = objc_msgSend(v13, "countByEnumeratingWithState:objects:count:", &v52, v51, 16);
+  if ( v14 )
+  {
+    v15 = v54;
+    v16 = v14;
+    v46 = 0;
+    v47 = 0;
+    v49 = *v54;
+    v45 = &stru_5483C0;
+    while ( 1 )
+    {
+      v17 = 0;
+      while ( 1 )
+      {
+        if ( *v15 != v49 )
+          objc_enumerationMutation(obj);
+        v18 = objc_msgSend(*(id *)(v53 + 4 * v17), "componentsSeparatedByString:", CFSTR("="));
+        v19 = v18;
+        if ( v18 && objc_msgSend(v18, "count") == (id)2 )
+        {
+          v20 = objc_msgSend(v19, "objectAtIndex:", 0);
+          v21 = (__CFString *)objc_msgSend(v19, "objectAtIndex:", 1);
+          if ( (unsigned __int8)objc_msgSend(v20, "isEqualToString:", CFSTR("p")) )
+          {
+            v44 = v21;
+          }
+          else if ( (unsigned __int8)objc_msgSend(v20, "isEqualToString:", CFSTR("ft")) )
+          {
+            v46 = (unsigned __int8)MEMORY[0x6224A0](v21, "boolValue") != 0;
+          }
+          else if ( (unsigned __int8)objc_msgSend(v20, "isEqualToString:", CFSTR("cat")) )
+          {
+            v45 = v21;
+          }
+          else if ( (unsigned __int8)objc_msgSend(v20, "isEqualToString:", CFSTR("sb")) )
+          {
+            v47 = MEMORY[0x6224A4](v21, "intValue");
+          }
+        }
+        if ( (unsigned int)v16 <= ++v17 )
+          break;
+        v15 = v54;
+      }
+      v16 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v52, v51, 16);
+      if ( !v16 )
+        break;
+      v15 = v54;
+    }
+  }
+  else
+  {
+LABEL_25:
+    v47 = 0;
+    v46 = 0;
+    v45 = &stru_5483C0;
+  }
+  v22 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: Product ID : %@"), v44);
+  PrintLog(v22);
+  v23 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: Featured   : %d"), v46);
+  PrintLog(v23);
+  v24 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: Category   : %@"), v45);
+  PrintLog(v24);
+  v25 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("DMG: Sidebar   : %d"), v47);
+  PrintLog(v25);
+  if ( objc_msgSend(
+         *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+         "mClientType") != (id)1 )
+    v45 = (__CFString *)objc_msgSend(
+                          *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_catBar),
+                          "m_CurrCat");
+  if ( v46 )
+  {
+    v26 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController);
+    v40 = v44;
+    v27 = 30017;
+    v41 = v45;
+  }
+  else
+  {
+    if ( (int)v47 > 0 )
+    {
+      v28 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController);
+      v29 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%d"), v47);
+      objc_msgSend(v28, "logServer:::::", 30018, 12, v44, 15, v29);
+      goto LABEL_34;
+    }
+    v26 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController);
+    v40 = v44;
+    v27 = 30002;
+    v41 = v45;
+  }
+  objc_msgSend(v26, "logServer:::::", v27, 12, v40, 13, v41);
+LABEL_34:
+  SBPostEventsData(3);
+  if ( *(__CFString **)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_connectionType) == CFSTR("N") )
+  {
+    v30 = objc_msgSend(
+            *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+            "getString:",
+            CFSTR("AlertTitleStr"));
+    v31 = objc_msgSend(
+            *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+            "getString:",
+            CFSTR("AlertMsgStr"));
+    -[DMGViewController showAlert::](self, "showAlert::", v30, v31);
+    LOBYTE(v32) = 0;
+  }
+  else
+  {
+    v33 = objc_msgSend(a4, "URL");
+    v34 = objc_msgSend(v33, "retain");
+    objc_msgSend(
+      *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+      "setMTargetURL:",
+      v34);
+    v35 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_indicator);
+    if ( v35 )
+      objc_msgSend(v35, "startAnimating");
+    v32 = objc_msgSend(
+            *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+            "mTargetURL");
+    if ( v32 )
+    {
+      objc_msgSend(
+        *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+        "setOpeningBrowser:",
+        1);
+      MEMORY[0x62136C](
+        &OBJC_CLASS___NSTimer,
+        "scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:",
+        0,
+        1074266112,
+        self,
+        "openTargetURL",
+        0,
+        0);
+      goto LABEL_40;
+    }
+  }
+  return (char)v32;
+}
+
+------------------------------
+
+8508. -[DMGViewController dealloc]  (Address: 0x34dbe0)
+伪c代码:
+void __cdecl -[DMGViewController dealloc](DMGViewController *self, SEL a2)
+{
+  void *v3; // r0
+  void *v4; // r0
+  void *v5; // r0
+  void *v6; // r0
+  void *v7; // r0
+  objc_super v8; // [sp+0h] [bp-10h] BYREF
+
+  v3 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_backBt);
+  if ( v3 )
+  {
+    objc_msgSend(v3, "release");
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_backBt) = 0;
+  }
+  v4 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_indicator);
+  if ( v4 )
+  {
+    objc_msgSend(v4, "release");
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_indicator) = 0;
+  }
+  v5 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView);
+  if ( v5 )
+  {
+    objc_msgSend(v5, "stopLoading");
+    objc_msgSend(
+      *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView),
+      "removeFromSuperview");
+    objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView), "release");
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView) = 0;
+  }
+  v6 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_navBar);
+  if ( v6 )
+  {
+    objc_msgSend(v6, "release");
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_navBar) = 0;
+  }
+  v7 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_catBar);
+  if ( v7 )
+  {
+    objc_msgSend(v7, "release");
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_catBar) = 0;
+  }
+  v8.receiver = self;
+  *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController) = 0;
+  v8.super_class = (Class)&OBJC_CLASS___DMGViewController;
+  -[DMGViewController dealloc](&v8, "dealloc");
+}
+
+------------------------------
+
+8509. -[DMGViewController didReceiveMemoryWarning]  (Address: 0x34dce8)
+伪c代码:
+void __cdecl -[DMGViewController didReceiveMemoryWarning](DMGViewController *self, SEL a2)
+{
+  objc_super v2; // [sp+0h] [bp-8h] BYREF
+
+  v2.receiver = self;
+  v2.super_class = (Class)&OBJC_CLASS___DMGViewController;
+  -[DMGViewController didReceiveMemoryWarning](&v2, "didReceiveMemoryWarning");
+}
+
+------------------------------
+
+8510. -[DMGViewController md5:]  (Address: 0x34dd14)
+伪c代码:
+id __cdecl -[DMGViewController md5:](DMGViewController *self, SEL a2, id a3)
+{
+  const char *v3; // r4
+  size_t v4; // r0
+  unsigned __int8 md[20]; // [sp+3Ch] [bp-14h] BYREF
+
+  v3 = (const char *)objc_msgSend(a3, "UTF8String");
+  v4 = strlen(v3);
+  CC_MD5(v3, v4, md);
+  return MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X"),
+           md[0],
+           md[1],
+           md[2],
+           md[3],
+           md[4],
+           md[5],
+           md[6],
+           md[7],
+           md[8],
+           md[9],
+           md[10],
+           md[11],
+           md[12],
+           md[13],
+           md[14],
+           md[15]);
+}
+
+------------------------------
+
+8511. -[DMGViewController saveCachedPage]  (Address: 0x34dddc)
+伪c代码:
+void __cdecl -[DMGViewController saveCachedPage](DMGViewController *self, SEL a2)
+{
+  MTXDMG_Save(0);
+}
+
+------------------------------
+
+8512. -[DMGViewController calcViewFrames:]  (Address: 0x34dde8)
+伪c代码:
+void __cdecl -[DMGViewController calcViewFrames:](DMGViewController *self, SEL a2, int a3)
+{
+  float32x2_t v3; // d6
+  float32x2_t v4; // d7
+  UIScreen *v7; // r0
+  int v8; // r8
+  float v9; // r6
+  float **v10; // r3
+  float32x2_t v11; // d7
+  float32x2_t v12; // d7
+  void *v13; // r0
+  int v14; // r6
+  DMGNavBar *v15; // r0
+  id v16; // r0
+  void *v17; // r0
+  int v18; // r8
+  DMGCatBar *v19; // r0
+  id v20; // r0
+  void *v21; // r4
+  _BYTE v22[8]; // [sp+3Ch] [bp-28h] BYREF
+  float v23; // [sp+44h] [bp-20h]
+  int v24; // [sp+48h] [bp-1Ch]
+
+  v7 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+  objc_msgSend_stret(v22, (SEL)v7, "bounds");
+  v8 = v24;
+  v9 = v23;
+  *((_BYTE *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_landscapeMode) = (unsigned int)(a3 - 3) <= 1;
+  if ( *((_BYTE *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_landscapeMode)
+    && objc_msgSend(
+         *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+         "mClientType") == (id)1 )
+  {
+    DMG_MAIN_SCREEN_HEIGHT = v9;
+    v10 = &DMG_MAIN_SCREEN_WIDTH_ptr;
+  }
+  else
+  {
+    *((_BYTE *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_landscapeMode) = 0;
+    DMG_MAIN_SCREEN_WIDTH = v9;
+    v10 = &DMG_MAIN_SCREEN_HEIGHT_ptr;
+  }
+  *(_DWORD *)*v10 = v8;
+  if ( objc_msgSend(
+         *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+         "mClientType") == (id)1 )
+  {
+    DMG_WEBVIEW_XPOS = 0;
+    DMG_WEBVIEW_YPOS = 0;
+    DMG_WEBVIEW_WIDTH = LODWORD(DMG_MAIN_SCREEN_WIDTH);
+    DMG_WEBVIEW_HEIGHT = DMG_MAIN_SCREEN_HEIGHT;
+  }
+  else
+  {
+    v4.i32[0] = 1110441984;
+    DMG_WEBVIEW_XPOS = 0;
+    DMG_WEBVIEW_YPOS = 1110704128;
+    DMG_WEBVIEW_WIDTH = LODWORD(DMG_MAIN_SCREEN_WIDTH);
+    v3.f32[0] = DMG_MAIN_SCREEN_HEIGHT;
+    v11 = vsub_f32(v3, v4);
+    v3.i32[0] = 1112014848;
+    v12 = vsub_f32(v11, v3);
+    v3.i32[0] = 2.0;
+    v4 = vsub_f32(v12, v3);
+    DMG_WEBVIEW_HEIGHT = v4.f32[0];
+  }
+  if ( *(__CFString **)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_connectionType) == CFSTR("N")
+    && objc_msgSend(
+         *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+         "mClientType") != (id)1 )
+  {
+    v4.i32[0] = 1112014848;
+    v3.f32[0] = DMG_WEBVIEW_HEIGHT;
+    v4 = vadd_f32(v3, v4);
+    DMG_WEBVIEW_HEIGHT = v4.f32[0];
+  }
+  v13 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_navBar);
+  if ( v13 )
+  {
+    objc_msgSend(v13, "removeFromSuperview");
+    objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_navBar), "release");
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_navBar) = 0;
+    v14 = OBJC_IVAR___DMGViewController_navBar;
+    v15 = MEMORY[0x6224A8](&OBJC_CLASS___DMGNavBar, "alloc");
+    *(Class *)((char *)&self->super.super.super.isa + v14) = (Class)-[DMGNavBar initNavBar:](
+                                                                      v15,
+                                                                      "initNavBar:",
+                                                                      *(Class *)((char *)&self->super.super.super.isa
+                                                                               + OBJC_IVAR___DMGViewController_dmgController));
+    v16 = MEMORY[0x622490](self, "view");
+    objc_msgSend(
+      v16,
+      "addSubview:",
+      *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_navBar));
+  }
+  v17 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_catBar);
+  if ( v17 )
+  {
+    objc_msgSend(v17, "removeFromSuperview");
+    objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_catBar), "release");
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_catBar) = 0;
+    v18 = OBJC_IVAR___DMGViewController_catBar;
+    v19 = MEMORY[0x6224AC](&OBJC_CLASS___DMGCatBar, "alloc");
+    v3.i32[0] = 1112014848;
+    v4.f32[0] = DMG_MAIN_SCREEN_HEIGHT;
+    *(Class *)((char *)&self->super.super.super.isa + v18) = (Class)-[DMGCatBar initCatBar::](
+                                                                      v19,
+                                                                      "initCatBar::",
+                                                                      0,
+                                                                      vsub_f32(v4, v3).u32[0],
+                                                                      DMG_MAIN_SCREEN_WIDTH,
+                                                                      1112014848,
+                                                                      *(Class *)((char *)&self->super.super.super.isa
+                                                                               + OBJC_IVAR___DMGViewController_dmgController));
+    v20 = MEMORY[0x622490](self, "view");
+    objc_msgSend(
+      v20,
+      "addSubview:",
+      *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_catBar));
+    objc_msgSend(
+      *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_catBar),
+      "renderAtPoint:",
+      0,
+      0);
+  }
+  v21 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView);
+  if ( v21 )
+    objc_msgSend(v21, "setFrame:", DMG_WEBVIEW_XPOS, DMG_WEBVIEW_YPOS, DMG_WEBVIEW_WIDTH, DMG_WEBVIEW_HEIGHT);
+}
+
+------------------------------
+
+8513. -[DMGViewController displayWebView:]  (Address: 0x34e1d0)
+伪c代码:
+void __cdecl -[DMGViewController displayWebView:](DMGViewController *self, SEL a2, id a3)
+{
+  float32x2_t v3; // d3
+  float32x2_t v4; // d5
+  float32x2_t v5; // d7
+  NSURLRequest *v8; // r6
+  NSURL *v9; // r0
+  NSURLRequest *v10; // r8
+  void *v11; // r0
+  int v12; // r6
+  UIWebView *v13; // r0
+  UIColor *v14; // r0
+  id v15; // r0
+  void *v16; // r0
+  int v17; // r6
+  UIActivityIndicatorView *v18; // r0
+  float32x2_t v19; // d6
+  unsigned __int32 v20; // s8
+  float32x2_t v21; // d7
+  float32x2_t v22; // d7
+  float32x2_t v23; // d6
+  float32x2_t v24; // d6
+  id v25; // r0
+
+  v8 = MEMORY[0x6224B0](&OBJC_CLASS___NSURLRequest, "alloc");
+  v9 = MEMORY[0x621348](&OBJC_CLASS___NSURL, "URLWithString:", a3);
+  v10 = MEMORY[0x6224B4](v8, "initWithURL:", v9);
+  v11 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView);
+  if ( v11 )
+  {
+    objc_msgSend(v11, "removeFromSuperview");
+    objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView), "release");
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView) = 0;
+  }
+  v12 = OBJC_IVAR___DMGViewController_mWebView;
+  v13 = MEMORY[0x62168C](&OBJC_CLASS___UIWebView, "alloc");
+  *(Class *)((char *)&self->super.super.super.isa + v12) = (Class)MEMORY[0x621954](
+                                                                    v13,
+                                                                    "initWithFrame:",
+                                                                    DMG_WEBVIEW_XPOS,
+                                                                    DMG_WEBVIEW_YPOS,
+                                                                    DMG_WEBVIEW_WIDTH,
+                                                                    DMG_WEBVIEW_HEIGHT);
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView),
+    "setDelegate:",
+    self);
+  v14 = MEMORY[0x621BBC](&OBJC_CLASS___UIColor, "blackColor");
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView),
+    "setBackgroundColor:",
+    v14);
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView),
+    "loadRequest:",
+    v10);
+  v15 = MEMORY[0x622490](self, "view");
+  objc_msgSend(
+    v15,
+    "addSubview:",
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView));
+  MEMORY[0x6224B8](v10, "release");
+  v16 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_indicator);
+  if ( v16 )
+  {
+    objc_msgSend(v16, "stopAnimating");
+    objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_indicator), "release");
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_indicator) = 0;
+  }
+  v17 = OBJC_IVAR___DMGViewController_indicator;
+  v18 = MEMORY[0x6216A0](&OBJC_CLASS___UIActivityIndicatorView, "alloc");
+  *(Class *)((char *)&self->super.super.super.isa + v17) = (Class)MEMORY[0x6216E4](
+                                                                    v18,
+                                                                    "initWithActivityIndicatorStyle:",
+                                                                    0);
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_indicator),
+    "setAutoresizingMask:",
+    45);
+  v3.i32[0] = 0.5;
+  v4.i32[0] = 1114636288;
+  if ( *((_BYTE *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_landscapeMode) )
+  {
+    v5.i32[0] = DMG_WEBVIEW_WIDTH;
+    v21 = vsub_f32(v5, v4);
+    v19 = vmul_f32(v21, v3);
+    v21.i32[0] = DMG_WEBVIEW_YPOS;
+    v20 = vadd_f32(v19, v21).u32[0];
+    v21.f32[0] = DMG_WEBVIEW_HEIGHT;
+  }
+  else
+  {
+    v5.f32[0] = DMG_WEBVIEW_HEIGHT;
+    v21 = vsub_f32(v5, v4);
+    v24 = vmul_f32(v21, v3);
+    v21.i32[0] = DMG_WEBVIEW_YPOS;
+    v20 = vadd_f32(v24, v21).u32[0];
+    v21.i32[0] = DMG_WEBVIEW_WIDTH;
+  }
+  v22 = vsub_f32(v21, v4);
+  v23 = vmul_f32(v22, v3);
+  v22.i32[0] = DMG_WEBVIEW_XPOS;
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_indicator),
+    "setFrame:",
+    vadd_f32(v23, v22).u32[0],
+    v20,
+    1114636288,
+    1114636288);
+  v25 = MEMORY[0x622490](self, "view");
+  objc_msgSend(
+    v25,
+    "addSubview:",
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_indicator));
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_indicator),
+    "startAnimating");
+  -[DMGViewController showBackButton](self, "showBackButton");
+}
+
+------------------------------
+
+8514. -[DMGViewController displayWebViewFromData::]  (Address: 0x34e510)
+伪c代码:
+void __cdecl -[DMGViewController displayWebViewFromData::](DMGViewController *self, SEL a2, id a3, id a4)
+{
+  void *v7; // r0
+  int v8; // r4
+  UIWebView *v9; // r0
+  UIColor *v10; // r0
+  void *v11; // r6
+  NSURL *v12; // r0
+  id v13; // r0
+
+  v7 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView);
+  if ( v7 )
+  {
+    objc_msgSend(v7, "removeFromSuperview");
+    objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView), "release");
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView) = 0;
+  }
+  v8 = OBJC_IVAR___DMGViewController_mWebView;
+  v9 = MEMORY[0x62168C](&OBJC_CLASS___UIWebView, "alloc");
+  *(Class *)((char *)&self->super.super.super.isa + v8) = (Class)MEMORY[0x621954](
+                                                                   v9,
+                                                                   "initWithFrame:",
+                                                                   DMG_WEBVIEW_XPOS,
+                                                                   DMG_WEBVIEW_YPOS,
+                                                                   DMG_WEBVIEW_WIDTH,
+                                                                   DMG_WEBVIEW_HEIGHT,
+                                                                   DMG_WEBVIEW_XPOS,
+                                                                   DMG_WEBVIEW_YPOS,
+                                                                   DMG_WEBVIEW_WIDTH,
+                                                                   DMG_WEBVIEW_HEIGHT);
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView),
+    "setDelegate:",
+    self);
+  v10 = MEMORY[0x621BBC](&OBJC_CLASS___UIColor, "blackColor");
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView),
+    "setBackgroundColor:",
+    v10);
+  v11 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView);
+  v12 = MEMORY[0x6212E4](&OBJC_CLASS___NSURL, "fileURLWithPath:", a4);
+  objc_msgSend(v11, "loadHTMLString:baseURL:", a3, v12);
+  v13 = MEMORY[0x622490](self, "view");
+  objc_msgSend(
+    v13,
+    "addSubview:",
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mWebView));
+  -[DMGViewController showBackButton](self, "showBackButton");
+}
+
+------------------------------
+
+8515. -[DMGViewController showBackButton]  (Address: 0x34e690)
+伪c代码:
+void __cdecl -[DMGViewController showBackButton](DMGViewController *self, SEL a2)
+{
+  void *v3; // r0
+  UIImage *v4; // r6
+  int v5; // r8
+  void *v6; // r4
+  UIImage *v7; // r0
+  id v8; // r0
+  int v9; // [sp+8h] [bp-44h]
+  UIButton *v10; // [sp+18h] [bp-34h]
+  int v11; // [sp+1Ch] [bp-30h] BYREF
+  int v12; // [sp+20h] [bp-2Ch]
+  int v13; // [sp+24h] [bp-28h]
+  int v14; // [sp+28h] [bp-24h]
+  int v15; // [sp+2Ch] [bp-20h]
+  int v16; // [sp+30h] [bp-1Ch]
+
+  if ( objc_msgSend(
+         *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+         "mClientType") == (id)1 )
+  {
+    v3 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_backBt);
+    if ( v3 )
+    {
+      objc_msgSend(v3, "removeFromSuperview");
+      objc_msgSend(*(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_backBt), "release");
+    }
+    v4 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("back_lo_ipad.png"));
+    if ( v4 )
+    {
+      v9 = OBJC_IVAR___DMGViewController_backBt;
+      v10 = MEMORY[0x6223BC](&OBJC_CLASS___UIButton, "alloc");
+      objc_msgSend_stret(&v11, (SEL)v4, "size");
+      v5 = v11;
+      objc_msgSend_stret(&v11, (SEL)v4, "size");
+      v15 = v5;
+      v13 = 1084227584;
+      v14 = 1106247680;
+      v16 = v12;
+      *(Class *)((char *)&self->super.super.super.isa + v9) = (Class)MEMORY[0x6223C4](
+                                                                       v10,
+                                                                       "initWithFrame:",
+                                                                       1084227584,
+                                                                       1106247680,
+                                                                       v5,
+                                                                       v12);
+      objc_msgSend(
+        *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_backBt),
+        "setBackgroundImage:forState:",
+        v4,
+        0);
+      v6 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_backBt);
+      v7 = MEMORY[0x621690](&OBJC_CLASS___UIImage, "imageNamed:", CFSTR("back_hi_ipad.png"));
+      objc_msgSend(v6, "setBackgroundImage:forState:", v7, 1);
+      objc_msgSend(
+        *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_backBt),
+        "addTarget:action:forControlEvents:",
+        self,
+        "backAction:",
+        64);
+      v8 = MEMORY[0x622490](self, "view");
+      objc_msgSend(
+        v8,
+        "addSubview:",
+        *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_backBt));
+    }
+  }
+}
+
+------------------------------
+
+8516. -[DMGViewController initDMGView:]  (Address: 0x34e830)
+伪c代码:
+void __cdecl -[DMGViewController initDMGView:](DMGViewController *self, SEL a2, id a3)
+{
+  UIScreen *v4; // r0
+  UIDevice *v5; // r0
+  id v6; // r0
+  id v7; // r11
+  double v8; // d6
+  double v9; // d7
+  NSString *v10; // r0
+  int v11; // r4
+  DMGNavBar *v12; // r0
+  NSBundle *v13; // r0
+  NSDictionary *v14; // r0
+  id v15; // r0
+  int v16; // r4
+  id v17; // r8
+  id v18; // r0
+  int v19; // r10
+  DMGCatBar *v20; // r0
+  void *v21; // r6
+  id v22; // r0
+  _BYTE v23[8]; // [sp+20h] [bp-28h] BYREF
+  float v24; // [sp+28h] [bp-20h]
+  float v25; // [sp+2Ch] [bp-1Ch]
+
+  *((_BYTE *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_mustGoBack) = 0;
+  *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_navBar) = 0;
+  *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_catBar) = 0;
+  *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController) = (Class)a3;
+  v4 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+  objc_msgSend_stret(v23, (SEL)v4, "bounds");
+  v5 = +[NSMutableDictionary dictionaryWithDictionary:](&OBJC_CLASS___UIDevice, "currentDevice");
+  v6 = MEMORY[0x621914](v5, "orientation");
+  -[DMGViewController calcViewFrames:](self, "calcViewFrames:", v6);
+  v7 = MEMORY[0x622490](self, "view");
+  objc_msgSend(v7, "setMultipleTouchEnabled:", 0);
+  v8 = v24;
+  v9 = v25;
+  v10 = MEMORY[0x621344](
+          &OBJC_CLASS___NSString,
+          "stringWithFormat:",
+          CFSTR("DMG: Frame Width: %f :: Frame Height: %f"),
+          v24,
+          v25);
+  PrintLog(v10);
+  if ( objc_msgSend(
+         *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+         "mClientType") != (id)1 )
+  {
+    v11 = OBJC_IVAR___DMGViewController_navBar;
+    v12 = MEMORY[0x6224A8](&OBJC_CLASS___DMGNavBar, "alloc");
+    *(Class *)((char *)&self->super.super.super.isa + v11) = (Class)-[DMGNavBar initNavBar:](
+                                                                      v12,
+                                                                      "initNavBar:",
+                                                                      *(Class *)((char *)&self->super.super.super.isa
+                                                                               + OBJC_IVAR___DMGViewController_dmgController));
+    objc_msgSend(
+      v7,
+      "addSubview:",
+      *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_navBar));
+  }
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+    "setMTargetURL:",
+    0);
+  v13 = MEMORY[0x621274](&OBJC_CLASS___NSBundle, "mainBundle");
+  v14 = MEMORY[0x62127C](v13, "infoDictionary");
+  v15 = MEMORY[0x6217A4](v14, "valueForKey:", CFSTR("WiFiOffHack"));
+  if ( (unsigned __int8)objc_msgSend(v15, "boolValue") )
+  {
+    *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_connectionType) = (Class)CFSTR("N");
+  }
+  else
+  {
+    v16 = OBJC_IVAR___DMGViewController_connectionType;
+    *(Class *)((char *)&self->super.super.super.isa + v16) = (Class)objc_msgSend(
+                                                                      *(id *)((char *)&self->super.super.super.isa
+                                                                            + OBJC_IVAR___DMGViewController_dmgController),
+                                                                      "getNetworkConnectionType");
+  }
+  if ( *(__CFString **)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_connectionType) == CFSTR("N") )
+  {
+    v17 = objc_msgSend(
+            *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+            "getString:",
+            CFSTR("AlertTitleStr"));
+    v18 = objc_msgSend(
+            *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+            "getString:",
+            CFSTR("AlertMsgStr"));
+    -[DMGViewController showAlert::](self, "showAlert::", v17, v18);
+    -[DMGViewController loadLocalPage](self, "loadLocalPage");
+  }
+  else
+  {
+    *((_BYTE *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_showingLocalData) = 0;
+    if ( objc_msgSend(
+           *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+           "mClientType") == (id)1 )
+    {
+      objc_msgSend(
+        *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+        "loadWeb:",
+        &stru_5483C0);
+    }
+    else
+    {
+      v19 = OBJC_IVAR___DMGViewController_catBar;
+      v20 = MEMORY[0x6224AC](&OBJC_CLASS___DMGCatBar, "alloc");
+      LODWORD(v8) = 1112014848;
+      *(float *)&v9 = DMG_MAIN_SCREEN_HEIGHT;
+      *(Class *)((char *)&self->super.super.super.isa + v19) = (Class)-[DMGCatBar initCatBar::](
+                                                                        v20,
+                                                                        "initCatBar::",
+                                                                        0,
+                                                                        vsub_f32(
+                                                                          *(float32x2_t *)&v9,
+                                                                          *(float32x2_t *)&v8).u32[0],
+                                                                        DMG_MAIN_SCREEN_WIDTH,
+                                                                        1112014848,
+                                                                        *(Class *)((char *)&self->super.super.super.isa
+                                                                                 + OBJC_IVAR___DMGViewController_dmgController));
+      objc_msgSend(
+        v7,
+        "addSubview:",
+        *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_catBar));
+      objc_msgSend(
+        *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_catBar),
+        "renderAtPoint:",
+        0,
+        0);
+      v21 = *(Class *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController);
+      v22 = objc_msgSend(
+              *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_catBar),
+              "m_CurrCat");
+      objc_msgSend(v21, "loadWeb:", v22);
+    }
+  }
+  -[DMGViewController showBackButton](self, "showBackButton");
+  objc_msgSend(
+    *(id *)((char *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_dmgController),
+    "setExitedDMG:",
+    0);
+  *((_BYTE *)&self->super.super.super.isa + OBJC_IVAR___DMGViewController_webLoadingStarted) = 0;
+}
+
+------------------------------
+

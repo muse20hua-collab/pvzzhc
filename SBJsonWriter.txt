@@ -1,0 +1,507 @@
+8661. -[SBJsonWriter humanReadable]  (Address: 0x3566a8)
+伪c代码:
+char __cdecl -[SBJsonWriter humanReadable](SBJsonWriter *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.super.isa + OBJC_IVAR___SBJsonWriter_humanReadable);
+}
+
+------------------------------
+
+8662. -[SBJsonWriter setHumanReadable:]  (Address: 0x3566b8)
+伪c代码:
+void __cdecl -[SBJsonWriter setHumanReadable:](SBJsonWriter *self, SEL a2, char a3)
+{
+  *((_BYTE *)&self->super.super.isa + OBJC_IVAR___SBJsonWriter_humanReadable) = a3;
+}
+
+------------------------------
+
+8663. -[SBJsonWriter sortKeys]  (Address: 0x3566c8)
+伪c代码:
+char __cdecl -[SBJsonWriter sortKeys](SBJsonWriter *self, SEL a2)
+{
+  return *((_BYTE *)&self->super.super.isa + OBJC_IVAR___SBJsonWriter_sortKeys);
+}
+
+------------------------------
+
+8664. -[SBJsonWriter setSortKeys:]  (Address: 0x3566d8)
+伪c代码:
+void __cdecl -[SBJsonWriter setSortKeys:](SBJsonWriter *self, SEL a2, char a3)
+{
+  *((_BYTE *)&self->super.super.isa + OBJC_IVAR___SBJsonWriter_sortKeys) = a3;
+}
+
+------------------------------
+
+8665. -[SBJsonWriter appendValue:into:]  (Address: 0x3566e8)
+伪c代码:
+char __cdecl -[SBJsonWriter appendValue:into:](SBJsonWriter *self, SEL a2, id a3, id a4)
+{
+  id v7; // r0
+  char **v8; // r1
+  id v9; // r0
+  id v10; // r0
+  id v12; // r0
+  __CFString *v13; // r2
+  id v14; // r0
+  id v15; // r0
+  id v16; // r0
+  NSString *v17; // r0
+
+  v7 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v7) )
+  {
+    v8 = &selRef_appendDictionary_into_;
+    return (unsigned __int8)objc_msgSend(self, *v8, a3, a4) != 0;
+  }
+  v9 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v9) )
+  {
+    v8 = &selRef_appendArray_into_;
+    return (unsigned __int8)objc_msgSend(self, *v8, a3, a4) != 0;
+  }
+  v10 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v10) )
+  {
+    v8 = &selRef_appendString_into_;
+    return (unsigned __int8)objc_msgSend(self, *v8, a3, a4) != 0;
+  }
+  v12 = MEMORY[0x621ADC](&OBJC_CLASS___NSNumber, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v12) )
+  {
+    if ( *(_BYTE *)objc_msgSend(a3, "objCType") == 99 )
+    {
+      if ( (unsigned __int8)objc_msgSend(a3, "boolValue") )
+        v13 = CFSTR("true");
+      else
+        v13 = CFSTR("false");
+    }
+    else
+    {
+      v13 = (__CFString *)objc_msgSend(a3, "stringValue");
+    }
+    objc_msgSend(a4, "appendString:", v13);
+    return 1;
+  }
+  v14 = MEMORY[0x621AE0](&OBJC_CLASS___NSNull, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v14) )
+  {
+    objc_msgSend(a4, "appendString:", CFSTR("null"));
+    return 1;
+  }
+  if ( (unsigned __int8)objc_msgSend(a3, "respondsToSelector:", "proxyForJson") )
+  {
+    v15 = objc_msgSend(a3, "proxyForJson");
+    -[SBJsonWriter appendValue:into:](self, "appendValue:into:", v15, a4);
+    return 1;
+  }
+  v16 = objc_msgSend(a3, "class");
+  v17 = MEMORY[0x621344](
+          &OBJC_CLASS___NSString,
+          "stringWithFormat:",
+          CFSTR("JSON serialisation not supported for %@"),
+          v16);
+  -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 1, v17);
+  return 0;
+}
+
+------------------------------
+
+8666. -[SBJsonWriter indent]  (Address: 0x3568fc)
+伪c代码:
+id __cdecl -[SBJsonWriter indent](SBJsonWriter *self, SEL a2)
+{
+  return objc_msgSend(
+           CFSTR("\n"),
+           "stringByPaddingToLength:withString:startingAtIndex:",
+           2 * *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth) + 1,
+           CFSTR(" "),
+           0);
+}
+
+------------------------------
+
+8667. -[SBJsonWriter stringWithObject:]  (Address: 0x356944)
+伪c代码:
+id __cdecl -[SBJsonWriter stringWithObject:](SBJsonWriter *self, SEL a2, id a3)
+{
+  id v5; // r0
+  id v6; // r0
+  id result; // r0
+  id v8; // r0
+
+  v5 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v5) )
+    return -[SBJsonWriter stringWithFragment:](self, "stringWithFragment:", a3);
+  v6 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v6) )
+    return -[SBJsonWriter stringWithFragment:](self, "stringWithFragment:", a3);
+  if ( !(unsigned __int8)objc_msgSend(a3, "respondsToSelector:", "proxyForJson")
+    || (v8 = objc_msgSend(a3, "proxyForJson"),
+        (result = -[SBJsonWriter stringWithObject:](self, "stringWithObject:", v8)) == 0) )
+  {
+    -[SBJsonBase clearErrorTrace](self, "clearErrorTrace");
+    -[SBJsonBase addErrorWithCode:description:](
+      self,
+      "addErrorWithCode:description:",
+      4,
+      CFSTR("Not valid type for JSON"));
+    return 0;
+  }
+  return result;
+}
+
+------------------------------
+
+8668. -[SBJsonWriter stringWithFragment:]  (Address: 0x356a30)
+伪c代码:
+id __cdecl -[SBJsonWriter stringWithFragment:](SBJsonWriter *self, SEL a2, id a3)
+{
+  NSMutableString *v5; // r5
+
+  -[SBJsonBase clearErrorTrace](self, "clearErrorTrace");
+  *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth) = 0;
+  v5 = MEMORY[0x6218D8](&OBJC_CLASS___NSMutableString, "stringWithCapacity:", 128);
+  if ( -[SBJsonWriter appendValue:into:](self, "appendValue:into:", a3, v5) )
+    return v5;
+  else
+    return 0;
+}
+
+------------------------------
+
+8669. +[SBJsonWriter initialize]  (Address: 0x356a94)
+伪c代码:
+void __cdecl +[SBJsonWriter initialize](id a1, SEL a2)
+{
+  NSMutableCharacterSet *v2; // r0
+
+  v2 = MEMORY[0x621AE4](&OBJC_CLASS___NSMutableCharacterSet, "characterSetWithRange:", 0, 32);
+  kEscapeChars = MEMORY[0x621AE8](v2, "retain");
+  objc_msgSend((id)kEscapeChars, "addCharactersInString:", CFSTR("\"\\"));
+}
+
+------------------------------
+
+8670. -[SBJsonWriter appendDictionary:into:]  (Address: 0x356ae4)
+伪c代码:
+char __cdecl -[SBJsonWriter appendDictionary:into:](SBJsonWriter *self, SEL a2, id a3, id a4)
+{
+  objc_class *v6; // r2
+  char result; // r0
+  id v8; // r0
+  _DWORD *v9; // r3
+  int v10; // r8
+  void *v11; // r5
+  id v12; // r0
+  id v13; // r0
+  char v14; // r4
+  id v15; // r0
+  NSString *v16; // r0
+  id v17; // r0
+  __CFString *v19; // [sp+8h] [bp-B0h]
+  int v20; // [sp+30h] [bp-88h]
+  id obj; // [sp+34h] [bp-84h]
+  id v22; // [sp+38h] [bp-80h]
+  int v23; // [sp+3Ch] [bp-7Ch]
+  _BYTE v24[64]; // [sp+40h] [bp-78h] BYREF
+  int v25; // [sp+80h] [bp-38h] BYREF
+  int v26; // [sp+84h] [bp-34h]
+  _DWORD *v27; // [sp+88h] [bp-30h]
+  int v28; // [sp+8Ch] [bp-2Ch]
+  int v29; // [sp+90h] [bp-28h]
+  int v30; // [sp+94h] [bp-24h]
+  int v31; // [sp+98h] [bp-20h]
+  int v32; // [sp+9Ch] [bp-1Ch]
+
+  if ( *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_maxDepth)
+    && (v6 = (objc_class *)((char *)&(*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth))->isa + 1),
+        *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth) = v6,
+        v6 > *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_maxDepth)) )
+  {
+    -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 7, CFSTR("Nested too deep"));
+    return 0;
+  }
+  else
+  {
+    objc_msgSend(a4, "appendString:", CFSTR("{"));
+    if ( -[SBJsonWriter humanReadable](self, "humanReadable") )
+      v19 = CFSTR(" : ");
+    else
+      v19 = CFSTR(":");
+    obj = objc_msgSend(a3, "allKeys");
+    if ( -[SBJsonWriter sortKeys](self, "sortKeys") )
+      obj = objc_msgSend(obj, "sortedArrayUsingSelector:", "compare:");
+    v25 = 0;
+    v26 = 0;
+    v27 = 0;
+    v28 = 0;
+    v29 = 0;
+    v30 = 0;
+    v31 = 0;
+    v32 = 0;
+    v8 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v25, v24, 16);
+    if ( v8 )
+    {
+      v9 = v27;
+      v22 = v8;
+      v23 = *v27;
+      v20 = 0;
+      while ( 2 )
+      {
+        v10 = 0;
+        while ( 1 )
+        {
+          if ( *v9 != v23 )
+            objc_enumerationMutation(obj);
+          v11 = *(void **)(v26 + 4 * v10);
+          if ( v20 )
+            objc_msgSend(a4, "appendString:", CFSTR(","));
+          else
+            v20 = 1;
+          if ( -[SBJsonWriter humanReadable](self, "humanReadable") )
+          {
+            v12 = -[SBJsonWriter indent](self, "indent");
+            objc_msgSend(a4, "appendString:", v12);
+          }
+          v13 = MEMORY[0x6214FC](&OBJC_CLASS___NSString, "class");
+          v14 = (unsigned __int8)objc_msgSend(v11, "isKindOfClass:", v13);
+          if ( !v14 )
+          {
+            -[SBJsonBase addErrorWithCode:description:](
+              self,
+              "addErrorWithCode:description:",
+              1,
+              CFSTR("JSON object key must be string"));
+            return v14;
+          }
+          result = -[SBJsonWriter appendString:into:](self, "appendString:into:", v11, a4);
+          if ( !result )
+            return result;
+          objc_msgSend(a4, "appendString:", v19);
+          v15 = objc_msgSend(a3, "objectForKey:", v11);
+          v14 = -[SBJsonWriter appendValue:into:](self, "appendValue:into:", v15, a4);
+          if ( !v14 )
+          {
+            v16 = MEMORY[0x621344](
+                    &OBJC_CLASS___NSString,
+                    "stringWithFormat:",
+                    CFSTR("Unsupported value for key %@ in object"),
+                    v11);
+            -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 1, v16);
+            return v14;
+          }
+          if ( (unsigned int)v22 <= ++v10 )
+            break;
+          v9 = v27;
+        }
+        v22 = objc_msgSend(obj, "countByEnumeratingWithState:objects:count:", &v25, v24, 16);
+        if ( v22 )
+        {
+          v9 = v27;
+          continue;
+        }
+        break;
+      }
+    }
+    --*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth);
+    if ( -[SBJsonWriter humanReadable](self, "humanReadable") )
+    {
+      if ( objc_msgSend(a3, "count") )
+      {
+        v17 = -[SBJsonWriter indent](self, "indent");
+        objc_msgSend(a4, "appendString:", v17);
+      }
+    }
+    objc_msgSend(a4, "appendString:", CFSTR("}"));
+    return 1;
+  }
+}
+
+------------------------------
+
+8671. -[SBJsonWriter appendArray:into:]  (Address: 0x356de4)
+伪c代码:
+char __cdecl -[SBJsonWriter appendArray:into:](SBJsonWriter *self, SEL a2, id a3, id a4)
+{
+  objc_class *v6; // r2
+  char result; // r0
+  _DWORD *v8; // r3
+  id v9; // r10
+  int v10; // r4
+  int v11; // r5
+  id v12; // r0
+  id v13; // r0
+  id v14; // r0
+  int v16; // [sp+18h] [bp-80h]
+  int v17; // [sp+1Ch] [bp-7Ch]
+  _BYTE v18[64]; // [sp+20h] [bp-78h] BYREF
+  int v19; // [sp+60h] [bp-38h] BYREF
+  int v20; // [sp+64h] [bp-34h]
+  _DWORD *v21; // [sp+68h] [bp-30h]
+  int v22; // [sp+6Ch] [bp-2Ch]
+  int v23; // [sp+70h] [bp-28h]
+  int v24; // [sp+74h] [bp-24h]
+  int v25; // [sp+78h] [bp-20h]
+  int v26; // [sp+7Ch] [bp-1Ch]
+
+  if ( *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_maxDepth)
+    && (v6 = (objc_class *)((char *)&(*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth))->isa + 1),
+        *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth) = v6,
+        v6 > *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_maxDepth)) )
+  {
+    -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 7, CFSTR("Nested too deep"));
+    return 0;
+  }
+  else
+  {
+    objc_msgSend(a4, "appendString:", CFSTR("["));
+    v19 = 0;
+    v20 = 0;
+    v21 = 0;
+    v22 = 0;
+    v23 = 0;
+    v24 = 0;
+    v25 = 0;
+    v26 = 0;
+    v14 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v19, v18, 16);
+    if ( v14 )
+    {
+      v8 = v21;
+      v9 = v14;
+      v16 = 0;
+      v17 = *v21;
+LABEL_6:
+      v10 = 0;
+      while ( 1 )
+      {
+        if ( *v8 != v17 )
+          objc_enumerationMutation(a3);
+        v11 = *(_DWORD *)(v20 + 4 * v10);
+        if ( v16 )
+          objc_msgSend(a4, "appendString:", CFSTR(","));
+        else
+          v16 = 1;
+        if ( -[SBJsonWriter humanReadable](self, "humanReadable") )
+        {
+          v12 = -[SBJsonWriter indent](self, "indent");
+          objc_msgSend(a4, "appendString:", v12);
+        }
+        result = -[SBJsonWriter appendValue:into:](self, "appendValue:into:", v11, a4);
+        if ( !result )
+          break;
+        if ( (unsigned int)v9 <= ++v10 )
+        {
+          v9 = objc_msgSend(a3, "countByEnumeratingWithState:objects:count:", &v19, v18, 16);
+          if ( v9 )
+          {
+            v8 = v21;
+            goto LABEL_6;
+          }
+          goto LABEL_18;
+        }
+        v8 = v21;
+      }
+    }
+    else
+    {
+LABEL_18:
+      --*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth);
+      if ( -[SBJsonWriter humanReadable](self, "humanReadable") )
+      {
+        if ( objc_msgSend(a3, "count") )
+        {
+          v13 = -[SBJsonWriter indent](self, "indent");
+          objc_msgSend(a4, "appendString:", v13);
+        }
+      }
+      objc_msgSend(a4, "appendString:", CFSTR("]"));
+      return 1;
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+8672. -[SBJsonWriter appendString:into:]  (Address: 0x356fb8)
+伪c代码:
+char __cdecl -[SBJsonWriter appendString:into:](SBJsonWriter *self, SEL a2, id a3, id a4)
+{
+  char *v6; // r4
+  char *v7; // r10
+  id v8; // r0
+  char v10[4]; // [sp+8h] [bp-24h] BYREF
+  int v11; // [sp+Ch] [bp-20h]
+  UniChar chars[13]; // [sp+12h] [bp-1Ah] BYREF
+
+  objc_msgSend(a4, "appendString:", CFSTR("\""));
+  objc_msgSend_stret(v10, (SEL)a3, "rangeOfCharacterFromSet:", kEscapeChars);
+  if ( v11 )
+  {
+    v6 = 0;
+    v7 = (char *)objc_msgSend(a3, "length");
+    while ( 1 )
+    {
+      if ( v6 == v7 )
+        goto LABEL_25;
+      v8 = objc_msgSend(a3, "characterAtIndex:", v6);
+      chars[0] = (unsigned __int16)v8;
+      if ( v8 == (id)12 )
+      {
+        objc_msgSend(a4, "appendString:", CFSTR("\\f"), 12);
+        goto LABEL_23;
+      }
+      if ( (unsigned int)v8 > 0xC )
+      {
+        if ( v8 == (id)34 )
+        {
+          objc_msgSend(a4, "appendString:", CFSTR("\\\""), 34);
+          goto LABEL_23;
+        }
+        if ( v8 == (id)92 )
+        {
+          objc_msgSend(a4, "appendString:", CFSTR("\\\\"), 92);
+          goto LABEL_23;
+        }
+        if ( v8 == (id)13 )
+        {
+          objc_msgSend(a4, "appendString:", CFSTR("\\r"), 13);
+          goto LABEL_23;
+        }
+      }
+      else
+      {
+        if ( v8 == (id)9 )
+        {
+          objc_msgSend(a4, "appendString:", CFSTR("\\t"), 9);
+          goto LABEL_23;
+        }
+        if ( v8 == (id)10 )
+        {
+          objc_msgSend(a4, "appendString:", CFSTR("\\n"), 10);
+          goto LABEL_23;
+        }
+        if ( v8 == (id)8 )
+        {
+          objc_msgSend(a4, "appendString:", CFSTR("\\b"), 8);
+          goto LABEL_23;
+        }
+      }
+      if ( (unsigned int)v8 > 0x1F )
+        CFStringAppendCharacters((CFMutableStringRef)a4, chars, 1);
+      else
+        objc_msgSend(a4, "appendFormat:", CFSTR("\\u%04x"), v8);
+LABEL_23:
+      ++v6;
+    }
+  }
+  objc_msgSend(a4, "appendString:", a3);
+LABEL_25:
+  objc_msgSend(a4, "appendString:", CFSTR("\""));
+  return 1;
+}
+
+------------------------------
+

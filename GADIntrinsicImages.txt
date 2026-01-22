@@ -1,0 +1,253 @@
+5337. +[GADIntrinsicImages sharedInstance]  (Address: 0x24b7fc)
+伪c代码:
+id __cdecl +[GADIntrinsicImages sharedInstance](id a1, SEL a2)
+{
+  id result; // r0
+  GADIntrinsicImages *v3; // r0
+
+  result = (id)_MergedGlobals_91;
+  if ( !_MergedGlobals_91 )
+  {
+    v3 = MEMORY[0x621C64](&OBJC_CLASS___GADIntrinsicImages, "alloc");
+    result = -[GADIntrinsicImages init](v3, "init");
+    _MergedGlobals_91 = (int)result;
+  }
+  return result;
+}
+
+------------------------------
+
+5338. -[GADIntrinsicImages init]  (Address: 0x24b844)
+伪c代码:
+GADIntrinsicImages *__cdecl -[GADIntrinsicImages init](GADIntrinsicImages *self, SEL a2)
+{
+  GADIntrinsicImages *v2; // r4
+  GADIdentifierUtilities *v3; // r0
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADIntrinsicImages;
+  v2 = -[GADIntrinsicImages init](&v5, "init");
+  if ( v2 )
+  {
+    v3 = +[GADIdentifierUtilities sharedInstance](&OBJC_CLASS___GADIdentifierUtilities, "sharedInstance");
+    -[GADIntrinsicImages setDeviceSpecs:](v2, "setDeviceSpecs:", v3);
+  }
+  return v2;
+}
+
+------------------------------
+
+5339. -[GADIntrinsicImages createImageFromEncoding:]  (Address: 0x24b8a8)
+伪c代码:
+id __cdecl -[GADIntrinsicImages createImageFromEncoding:](GADIntrinsicImages *self, SEL a2, id a3)
+{
+  float32x2_t v3; // d0
+  float32x2_t v4; // d1
+  id v7; // r0
+  id v8; // r0
+  UIImage *v9; // r4
+  unsigned __int8 v10; // r6
+  CGImage *v11; // r0
+  CGImage *v12; // r4
+  id v13; // r0
+  UIImage *ImageFromCurrentImageContext; // r4
+  float v15; // r0
+  float v16; // r6
+  float v17; // r5
+  float32_t v19; // [sp+8h] [bp-20h] BYREF
+  __int32 v20; // [sp+Ch] [bp-1Ch]
+
+  v7 = +[GAD_GTMStringEncoding rfc4648Base64StringEncoding](
+         &OBJC_CLASS___GAD_GTMStringEncoding,
+         "rfc4648Base64StringEncoding");
+  v8 = objc_msgSend(v7, "decode:", a3);
+  v9 = MEMORY[0x621A40](&OBJC_CLASS___UIImage, "imageWithData:", v8);
+  if ( (unsigned __int8)MEMORY[0x621C78](v9, "respondsToSelector:", "initWithCGImage:scale:orientation:") )
+  {
+    v10 = (unsigned __int8)MEMORY[0x621C68](self->deviceSpecs_, "respondsToSelector:", "screenDensity");
+    v11 = MEMORY[0x621A4C](v9, "CGImage");
+    v12 = v11;
+    if ( v10 )
+    {
+      v13 = MEMORY[0x621C6C](self->deviceSpecs_, "screenDensity");
+      return MEMORY[0x621A44](&OBJC_CLASS___UIImage, "imageWithCGImage:scale:orientation:", v12, v13, 0);
+    }
+    else
+    {
+      return MEMORY[0x621C70](&OBJC_CLASS___UIImage, "imageWithCGImage:", v11);
+    }
+  }
+  else
+  {
+    if ( v9 )
+    {
+      objc_msgSend_stret(&v19, (SEL)v9, "size");
+      v3.i32[0] = 0.5;
+      v4.f32[0] = v19;
+      v3 = vmul_f32(v4, v3);
+    }
+    else
+    {
+      v3.i32[0] = 0;
+      v20 = 0;
+      v19 = 0.0;
+    }
+    v15 = roundf(v3.f32[0]);
+    v3.i32[0] = 0.5;
+    v4.i32[0] = v20;
+    v16 = v15;
+    v17 = roundf(vmul_f32(v4, v3).f32[0]);
+    UIGraphicsBeginImageContext((CGSize)__PAIR64__(LODWORD(v17), LODWORD(v16)));
+    MEMORY[0x621C74](v9, "drawInRect:", 0, 0, v16, v17);
+    ImageFromCurrentImageContext = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+  }
+  return ImageFromCurrentImageContext;
+}
+
+------------------------------
+
+5340. -[GADIntrinsicImages chooseImage:orDoubleDensityImage:]  (Address: 0x24ba40)
+伪c代码:
+id __cdecl -[GADIntrinsicImages chooseImage:orDoubleDensityImage:](GADIntrinsicImages *self, SEL a2, id a3, id a4)
+{
+  unsigned __int8 v7; // r1
+  id result; // r0
+
+  v7 = (unsigned __int8)MEMORY[0x621C68](self->deviceSpecs_, "respondsToSelector:", "screenDensity");
+  result = 0;
+  if ( v7 )
+  {
+    if ( COERCE_FLOAT(MEMORY[0x621C6C](self->deviceSpecs_, "screenDensity")) == 1.0 )
+      return a3;
+    return a4;
+  }
+  return result;
+}
+
+------------------------------
+
+5341. -[GADIntrinsicImages browserBackButton]  (Address: 0x24bab0)
+伪c代码:
+id __cdecl -[GADIntrinsicImages browserBackButton](GADIntrinsicImages *self, SEL a2)
+{
+  id result; // r0
+  id v4; // r0
+
+  result = (id)dword_5E8BF0;
+  if ( !dword_5E8BF0 )
+  {
+    v4 = -[GADIntrinsicImages chooseImage:orDoubleDensityImage:](
+           self,
+           "chooseImage:orDoubleDensityImage:",
+           CFSTR("iVBORw0KGgoAAAANSUhEUgAAABsAAAAbCAYAAACN1PRVAAABjklEQVRIx9WWMUvDQBTHa5JBP0QFEZWSpVvXggE3v0XGgoKLk/0GGbtEB9FJCXQtEfIJFJyEDv0GxZYWa5Pe8/80V44QHZJrsQ/+yd1B3i/vf3fJVYiosi5VNhaGMKCtlcIYAFlK31wJLAOxoQfbtnflS2iBpZYZ3G42m9toXzmOMw+fQur1egc83m63jVKwHMtOoTff92k2m2GIpt1u96g0TJ0LxD702Gq1aDAYMGTOl09EKVhqmZkmsNC+bDQakyiKOP+ChRDcSZKkGCzHshPotdPp0Hg85twx/ZD4Vg6mQKrQveu61O/3JUSkEBmlK+NVdlav10dhGErLEoYIISgTxWByf9RqNd/zPBoOh1nL8qJwZd8wzMu1zARInFONPhuhHUDOAXlXEiargklVoVslcSyT64SxnZbSP4aeM1DtlfFDptK+gEYZa7XBpJRfxwd/2e+WZQkR64blWetALxIK2FQn7C9rJwwMguBQNyzHWtrDVrlJV+9yv+o+g2StNdZxujJ+A232Ue5fwb4AWkJre3r4X5oAAAAASUVORK5CYII="),
+           CFSTR("iVBORw0KGgoAAAANSUhEUgAAADYAAAA2CAYAAACMRWrdAAAB4ElEQVRo3u3ZP2vCUByF4RcEwamSySng5BoolDq5OvkZCoVAJydXV3EWCoWsTq5OfoNCIJOTk2tLiyAILp4uBqS0WGuMN5d74LeGPHBI7h8kYeNYiXIwB3MwB3OwzGBpzn6B42kAM8C3BVYBBsAWkC2wDrAE1Gg0NJvNNBwO74sMqwNTQJVKRYPBQNvtVpIKCysDfWADqNPpaLlc6jBFhLWBBaB6va7pdKqfUhgY4AMTQOVyWf1+X5vNRr/FeNi+dj1gDajdbmuxWOhYjIYBLWAOyPd9TSYT/TVGwoAaME5r1+v1tF6vdUqMggEloAusALVaLc3nc/0nxsCAJpAAqtVqGo/HOidXhwEeEAEqlUrqdrtarVY6N1eFAWFau2azqSRJlFWuAgMCIAbkeZ6iKFLWyRt2A4z2q2+FYZhJ7a4NewDeAAVBoDiOdcnkCqtWq5+j0Uh5JDeYpIfdbveunJIrTNKHdbD9F/FG0rN1sIP/WCDp1UZYOo+XqqcJa8WL1NOk1X2m9TRxP5ZJPU3dQXuSXmyEpXMrKbYRlk54aj2LdK54Uj0Ld2D613oW9uz+WD0LfSmxr2dkHezgmXeSEutgB89+kpSeNVhzo/m9nvnATB8HczAHczAHczAHM3C+ADF7yq5qJ9TZAAAAAElFTkSuQmCC"));
+    dword_5E8BF0 = -[GADIntrinsicImages createImageFromEncoding:](self, "createImageFromEncoding:", v4);
+    objc_msgSend((id)dword_5E8BF0, "retain");
+    return (id)dword_5E8BF0;
+  }
+  return result;
+}
+
+------------------------------
+
+5342. -[GADIntrinsicImages browserForwardButton]  (Address: 0x24bb18)
+伪c代码:
+id __cdecl -[GADIntrinsicImages browserForwardButton](GADIntrinsicImages *self, SEL a2)
+{
+  id result; // r0
+  id v4; // r0
+
+  result = (id)dword_5E8BF4;
+  if ( !dword_5E8BF4 )
+  {
+    v4 = -[GADIntrinsicImages chooseImage:orDoubleDensityImage:](
+           self,
+           "chooseImage:orDoubleDensityImage:",
+           CFSTR("iVBORw0KGgoAAAANSUhEUgAAABsAAAAbCAYAAACN1PRVAAABkUlEQVRIx93WsWrCQBgHcKsZ7EMolNIWyeKWNdBAt76FY6CFLp3qGzi6pB1KO7UIrpJCnqCFToUMvoFUUWo15vN/aQ4+itbEXBx68Ofu0OSX++4iFoiosKvsDPoTQ9tDirljaCU21gSsHJM31XW9ivETonNUKdZsNqOy9Xq9I/fFJcuyZkBuTNMsx2AxS2lXYt1u9wT9ZDqdkuM4QvlAzrOWdi32jUY/bdbv98m2baE8I4er9jYTFgRBhC0Wi1B0Ip7nkWEYYyDX+K4mwaSl3YihhQDjIc1HoxG1222hvCNnaUqbCJNSjIr53Pd9ajQaQnlEKspWRqyFYSjRQPiu61K9Xh8CvEDKSrFfq4xKOxgMqNVqUa1Wc/j7qgxjq5zLOfbzNr6XciyQnwH9BHqJ4b7qMkYHhM3vkVwOCEdekVN2vbaufGmxgKFD5AqRL3KJjbOtDPvBV/NA9FVl1yj7uZow5A2x0pQsMdbpdI5jZLxtyTZi7GkrOMp36A+2LVkSTIY//VYlS4NJMP8/PHnl/2JLfTVrez6f4koAAAAASUVORK5CYII="),
+           CFSTR("iVBORw0KGgoAAAANSUhEUgAAADYAAAA2CAYAAACMRWrdAAABxUlEQVRo3u3ZMWuDUBQF4IAgODU4OQlOroFCqZOrk7+hUBA6OWV1DZmFQsHVydXJf1AQnJycXFtahIDgktv7ihcCLbRJFt/lHTiYKbwPDkbiCgBWHMsSpWAKpmAKpmBXwTA2tsK6qz9y9cGu/J5LYOLDhN1hDRaw/X5/X1UVuK4LM7DHhixgeIVpmmC324FhGAQssY70MErf9xCGIeFGbILVpYdRyrIEx3EI2GEDFjCRcRwhSRLQdZ2AhbjZSA+jdF0HQRAQ7oDdinlKD6MURQG2bROwxfosYCKHwwG22+3pPHOsJT2M0rYt+L5PuAEbYzXpYZQ8z8GyLAI2WI8FTGQYBojjGDRNI2CGNaWHUZqmAc/zTucZsYBRsiwD0zQJWGM3LGA0zyiKCCeaYm+kh1HquobNZkO4N+wDCxglTVNYr9ef7GAix+PxHS/8YJgPjrBnLJ+bB+YVy+d2P8/uETj9QNPsgMsj1ensgMND8G+z4wB7wZr/OpgksBp7e9bBFg4Ts4suOtiCYf+enSyws2e3dNj37Fj8d3+STMyOzUsJTIO9k/41EtaeQQP2ic0bzRn2Y3YcYNJUwRRMwRRMwRRMwRbYL2Mwyq7vtDnQAAAAAElFTkSuQmCC"));
+    dword_5E8BF4 = -[GADIntrinsicImages createImageFromEncoding:](self, "createImageFromEncoding:", v4);
+    objc_msgSend((id)dword_5E8BF4, "retain");
+    return (id)dword_5E8BF4;
+  }
+  return result;
+}
+
+------------------------------
+
+5343. -[GADIntrinsicImages closeButton]  (Address: 0x24bb80)
+伪c代码:
+id __cdecl -[GADIntrinsicImages closeButton](GADIntrinsicImages *self, SEL a2)
+{
+  id result; // r0
+  id v4; // r0
+
+  result = (id)dword_5E8BF8;
+  if ( !dword_5E8BF8 )
+  {
+    v4 = -[GADIntrinsicImages chooseImage:orDoubleDensityImage:](
+           self,
+           "chooseImage:orDoubleDensityImage:",
+           CFSTR("iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAADf0lEQVRIx7VWTUgbQRiNUWiiiSJKo8GDtNeCBw/W2rQSQbABUfHn4qn24j33UkHwIL0qASEhxdBLQRDSo4LanowH/0igN9tDg8UoKrub+fq9cWZZFkOopAuP+WZ2Zt58P/N2PUTkuQdeRr1rLMBoVgi43tWpNfft5blv0Ln5M8YiY/v29vY3owTc3NwUeWyXsXxyctLvOlxVkga0l5eXj7ldM03TODw8pJWVFRobG6OhoSEJ2Kurq3R0dERMKJj4y8LCQo/Dq4okDap9wfhZKBRoYmKCZ3hMhsUQLpTxDnMwlw/0Z2Nj4y2P1buJ3CECgZFOp7G5gc26urqos7OTgsHgHQJ3LcbwThGa6+vrJISgZDIZ577fSWTHUYXolyIww+EwAWxTU1MT+f1+aQOwMQYbczo6OmBbICqVSgZ7N8f9R04S7cUa3IYHWNjW1iY36e7ulq3X6yWfzycB2/muvb3dJjo9PSUuhjzbL7UDdhUhySoHQnsQiUTo7OyMcEL0Q6GQBGyM4R3maI/QTk5Olq+vrykejye4H3KSLKKKECYVZ3lKbKKfVCplhwu2fjBHe6TWlg8ODmhvb+8H22/gjSbZRpnCXSRUxxundT6JRELC+WgvsQZrYWMvDhkK58PIyEizvMm4aOPj4zJUqBwkVsfdeWr3o73DXKzBWvT5HolisUixWOwz95+ApBm3eHDwtSQJBAJyIhKs469PjxIFtFc6T5gLW6+NRqOCqxVkW9zvdZAM1pxkdHT0O/efy3BBi/5HuIaHh20SYBdahMqoReJ5LwFdY3urr6+vV5Ms17CEaX9/n7LZLLQtMzMz81SSQK6hpjW6jOLq6opmZ2cvuP9+amqqxZZmyHU+n7d164GyQsfHx2JnZwd2jg8Q49ZrC+TS0lKPZVkX6U9SIK0HCCRlMhlxfn5OnIcSe/xxYGAg7JQVSbS5uTlXLpdJKbGl41xF6m0CwzBofn4e35+vr/iBF+6PVh0PNjBBnGNqQk0hdurjJPRmbiAHCBE8UATfeP9pbhsrfX5B5OeF73hhgYuBcrmc/vwKXDIANsoUVYQkIwcIkfJgurW1taXajwSIfIwI5BpqCrHD5cItBmDjHqBMVRXlkAMVokai6n8rdp7wPYBcQ00hdtAiSIW6ydClDMoUVYQk6xz8C4lNJuUaagqxg0wwcJNx0eQ9qLC5xl/JL2N6nHl7YAAAAABJRU5ErkJggg=="),
+           CFSTR("iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAFWklEQVRo3t1a3UtbZxz2AxHBYvCmzO5C6kVX2IXFCb0ozF5sgoGipQ2VbCDYP8AOvSh0ww68GX5cFC9qNxxIwFbBusEG3iQtsgsZpiCTxQn9cFmiNBVEbdVo9nvC88rp8ZzknJMYk77wYDDve/J78v7e38fzpiiRSBR9CCj64Ig0NDQ4Asbe3t6FeDz+zf7+/rTgZcJkyJyV7e3t31dXV7+dn5//XNZXCsoFpYJipzYk7XBKRNa4xOi7BwcHLxIOx87Ozn/hcPheX1/fJ/LMKpIqyQkRRUD+rmuNWl9fT0xNTSV6e3sTTU1NhsB7mIO52iE7urm0tPRjT0/PBfmMaieEbBERAm16AqOjo0kjxcNsobW1NblWO3Z3d7dmZmZuy2edFbgEZVZdzjIRIfGznkBtba1tAnrgGXpCCwsLv8lnfib4SFBhZXfSEoEryTl4pj4kGAwm6uvrMyagB56JZ6sRi8X+9Xq9bdydSgYEZ0T0JPDNZZuAFi6X673dWVtbi3g8nq/ElvMMBqWOiGhJdHV1HSsJLRAU1IhGo2tiS7vg01RkTIloz0QuSRiR8fv9z0jmPN2sxBIRRqecuFMqaN1saGjoF7FNnZkKfTQ7QgTnQoVYHL6TIqHOjAoAW1tbe263+wex8QtGs7KURJjsksNqdOro6LBtpNU1sEGNycnJv8XGWwzNLq2LvUdEuxtWXUptvx0XtLtGzZddiTc3N4+JrTfoYuWGRLS7YSXZ6ROZFcOcrIEtaoyPj78QW78TXGI5U3KEiCoAnRhkxTAna/RrpXLeFVuxK15BndqVQyIoxdWD09VO8O9Uw8gwMxJqpDszqM3U6Ozs/FOMvyO4yNxSfEgE/YSqYu2GxnRk7MxNBVU1Dw8PR8X4+4IrghokyUMiaIowCWW2kzhvZmC2SACwDWN2dvatGP9YcFNwDu6lJZLs7JBRnSYtu8NuslXZPhKJ7IvxTwUo+RuR7bV9r6XzkS0yTioG2KaGGB8U9AsuI3plhYhdMk7LHh2RkOCBwC04fYRIJs2SFTKZ1G46Is8FPtZfZ44QyaRpyjGRV4KHgmuCjwvZtVYEjwTXs0bkhA67MRGIZ4USfsPhsLlrQQEslIQYCAQOTA87ZMxCKVEGBgbipuEXWmyhFI1er/etaUJEmocWm+9lPM/HG9MSBYUXBOV8b6xGRkZwPsKmRSNKYajiEJTztdXd2NiA278TWxdNy3jKK1VQxfNVfOBuxAQB08aKTXw5pH2o4vkmB2l245+UrS6JoJGvhrSfbwJdd3c3epDXgidpxQe1K5BalpeXA/kimfp8PkSqTcFfgp/SykGaXYH41Qhp/6RF7FAoBBJwqZeCaUsCnQaQI2sk8VyVjB89qWsFkJBzAfknIvALvrcsmRLFFIrrPB7P15D2c33RoyGBa4U/BEO2RGydi52ilN8+Nze3mKurN56Jd9wJkLjn6FpBg1LGaVyytA8ODv4KVfy4LkMRYhmdNnkm/NwJ5xc9BmTwbVxtaWnpn5iYCEFQztb1NAgg2TFPvGZ0muaZaMv46k1H5hQT0JeIHFDFIShDi3XaWKEA1BCIMdk9YYi9xYOd+WWowZmpYG3TyFiOxDQGLRYyJhRAiGepDEdThH6CpfgbFoCLLDvG+MwbWb+eNohmZYzhZ5ldvax77rMifcpeIcQu7hX76xW+fs73gpz7mGvv8FmXjvUHAwa7U84SoY7F2xWW1bfZ8DxgK/qQIsEjvvbxvX7Ovcm1F/ms4/8JRwpCVXS5c3S7y2xB2ygOXCeu8X9uzmnkmpqc/6gmhcuV0pBKfqunIQpA4dDhDN+rzubPnP4H5dpOJkhYi4AAAAAASUVORK5CYII="));
+    dword_5E8BF8 = -[GADIntrinsicImages createImageFromEncoding:](self, "createImageFromEncoding:", v4);
+    objc_msgSend((id)dword_5E8BF8, "retain");
+    return (id)dword_5E8BF8;
+  }
+  return result;
+}
+
+------------------------------
+
+5344. +[GADIntrinsicImages screenshotOfView:]  (Address: 0x24bbe8)
+伪c代码:
+id __cdecl +[GADIntrinsicImages screenshotOfView:](id a1, SEL a2, id a3)
+{
+  CGSize v4; // r0
+  id v5; // r4
+  CGContextRef CurrentContext; // r0
+  UIImage *ImageFromCurrentImageContext; // r4
+  __int64 v9; // [sp+0h] [bp-14h] BYREF
+  CGSize v10; // [sp+8h] [bp-Ch]
+
+  if ( a3 )
+  {
+    objc_msgSend_stret(&v9, (SEL)a3, "bounds");
+    v4 = v10;
+  }
+  else
+  {
+    v9 = 0;
+    v10 = 0;
+    v4 = 0;
+  }
+  UIGraphicsBeginImageContext(v4);
+  v5 = objc_msgSend(a3, "layer");
+  CurrentContext = UIGraphicsGetCurrentContext();
+  objc_msgSend(v5, "renderInContext:", CurrentContext);
+  ImageFromCurrentImageContext = UIGraphicsGetImageFromCurrentImageContext();
+  UIGraphicsEndImageContext();
+  return ImageFromCurrentImageContext;
+}
+
+------------------------------
+
+5345. -[GADIntrinsicImages deviceSpecs]  (Address: 0x24bc5c)
+伪c代码:
+GADDeviceSpecsProtocol *__cdecl -[GADIntrinsicImages deviceSpecs](GADIntrinsicImages *self, SEL a2)
+{
+  return self->deviceSpecs_;
+}
+
+------------------------------
+
+5346. -[GADIntrinsicImages setDeviceSpecs:]  (Address: 0x24bc6c)
+伪c代码:
+void __cdecl -[GADIntrinsicImages setDeviceSpecs:](GADIntrinsicImages *self, SEL a2, id a3)
+{
+  self->deviceSpecs_ = (GADDeviceSpecsProtocol *)a3;
+}
+
+------------------------------
+

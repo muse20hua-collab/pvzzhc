@@ -1,0 +1,594 @@
+
+1038. __ZN4Sexy18ReachabilityDialogC2EP7LawnAppidb  (Address: 0x512a8)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __fastcall Sexy::ReachabilityDialog::ReachabilityDialog(
+        Sexy::ReachabilityDialog *this,
+        LawnApp *a2,
+        int a3,
+        double a4,
+        int a5)
+{
+  unsigned int v8; // [sp+24h] [bp-C4h]
+  _BYTE v9[8]; // [sp+28h] [bp-C0h] BYREF
+  _BYTE v10[8]; // [sp+30h] [bp-B8h] BYREF
+  _BYTE v11[8]; // [sp+38h] [bp-B0h] BYREF
+  _BYTE v12[8]; // [sp+40h] [bp-A8h] BYREF
+  _BYTE v13[8]; // [sp+48h] [bp-A0h] BYREF
+  _BYTE v14[4]; // [sp+50h] [bp-98h] BYREF
+  LawnDialog *v15; // [sp+54h] [bp-94h]
+
+  v8 = LODWORD(a4);
+  v15 = this;
+  std::allocator<wchar_t>::allocator(v10);
+  std::wstring::basic_string(v9, "[", v10);
+  std::allocator<wchar_t>::allocator(v12);
+  std::wstring::basic_string(v11, "[", v12);
+  std::allocator<wchar_t>::allocator(v14);
+  std::wstring::basic_string(v13, "[", v14);
+  LawnDialog::LawnDialog(v15, a2, 0, 55, 1, v9, v11, v13, 3);
+  std::wstring::~wstring(v13);
+  std::allocator<wchar_t>::~allocator(v14);
+  std::wstring::~wstring(v11);
+  std::allocator<wchar_t>::~allocator(v12);
+  std::wstring::~wstring(v9);
+  std::allocator<wchar_t>::~allocator(v10);
+  *(_DWORD *)this = off_53DDA8;
+  *((_DWORD *)this + 38) = &off_53DF48;
+  *((_DWORD *)this + 78) = a3;
+  *((_DWORD *)this + 79) = 0;
+  *((_BYTE *)this + 320) = 0;
+  *((_BYTE *)this + 321) = 0;
+  *((_DWORD *)this + 82) = 0;
+  *((_DWORD *)this + 81) = 0;
+  *(_QWORD *)((char *)this + 332) = __PAIR64__(HIDWORD(a4), v8);
+  *((_BYTE *)this + 348) = 0;
+  *((_DWORD *)this + 88) = 0;
+  *((_DWORD *)this + 89) = 0;
+  *((_BYTE *)this + 360) = 0;
+  *((_BYTE *)this + 361) = 0;
+  *((_DWORD *)this + 62) += Sexy::ReachabilityDialog_SpaceAfterHeader;
+  if ( a5 )
+    Sexy::ReachabilityDialog::StartCheck(this);
+}
+
+
+1064. __ZN4Sexy18ReachabilityDialog4DrawEPNS_8GraphicsE  (Address: 0x5196c)
+伪c代码:
+void __fastcall Sexy::ReachabilityDialog::Draw(Sexy::ReachabilityDialog *this, Sexy::Graphics *a2)
+{
+  uint64_t v2; // kr00_8
+  int v3; // r0
+  int v4; // r4
+  int LoadingDots; // r5
+  _BYTE v8[8]; // [sp+10h] [bp-B8h] BYREF
+  _BYTE v9[8]; // [sp+18h] [bp-B0h] BYREF
+  _BYTE v10[8]; // [sp+20h] [bp-A8h] BYREF
+  _BYTE v11[8]; // [sp+28h] [bp-A0h] BYREF
+  _BYTE v12[8]; // [sp+30h] [bp-98h] BYREF
+
+  if ( *(double *)((char *)this + 324) != 0.0 )
+  {
+    v2 = mach_absolute_time();
+    v3 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v3 = dword_5331B4;
+    }
+    if ( (double)(v2
+                / ((unsigned int)v3
+                 * (unsigned __int64)(unsigned int)&loc_F4240
+                 / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo))
+       - *(double *)((char *)this + 324) > 0.0 )
+    {
+      v4 = -1;
+      LoadingDots = GetLoadingDots(5, (int *)this + 79, 0);
+      std::allocator<wchar_t>::allocator(v9);
+      std::wstring::basic_string(v8, &unk_4D5E3C, v9);
+      std::allocator<wchar_t>::~allocator(v9);
+      while ( ++v4 < LoadingDots )
+        std::wstring::append(v8, ".");
+      std::allocator<wchar_t>::allocator(v12);
+      std::wstring::basic_string(v11, "[", v12);
+      TodReplaceString((int)v10, (int)v11, (const __int32 *)"{");
+      std::wstring::operator=((char *)this + 188, v10);
+      std::wstring::~wstring(v10);
+      std::wstring::~wstring(v11);
+      std::allocator<wchar_t>::~allocator(v12);
+      std::wstring::~wstring(v8);
+    }
+  }
+  LawnDialog::Draw(this, a2);
+}
+
+
+1065. __ZN4Sexy18ReachabilityDialog6UpdateEv  (Address: 0x51cc8)
+伪c代码:
+int __fastcall Sexy::ReachabilityDialog::Update(Sexy::ReachabilityDialog *this)
+{
+  double v2; // r0
+  uint64_t v3; // kr00_8
+  int v4; // r0
+  uint64_t v5; // kr08_8
+  unsigned __int64 v6; // r0
+  int v7; // r2
+  double v8; // d16
+  int v9; // r0
+  uint64_t v10; // kr10_8
+  int v11; // r0
+  int v12; // r0
+  uint64_t v13; // r0
+  unsigned int v14; // r5
+  int v15; // r0
+  unsigned int v16; // r6
+  Sexy *v17; // r0
+  int v18; // r1
+  GetMoreCoinsScreen *v19; // r0
+  int v20; // r1
+  GetMoreCoinsScreen *v21; // r0
+  int v22; // r1
+  Sexy::UnlockMoreWaysDialog *v23; // r0
+  int v24; // r1
+  Sexy::UnlockMoreWaysDialog *v25; // r0
+  Sexy *v26; // r0
+  double v27; // r0
+  GetMoreCoinsScreen *v28; // r0
+  GetMoreCoinsScreen *v29; // r0
+  int v30; // r0
+  GetMoreCoinsScreen *v31; // r0
+  IconListWidget **v32; // r0
+  Sexy::UnlockMoreWaysDialog *v33; // r0
+  GetMoreCoinsScreen *v34; // r0
+  Sexy::UnlockMoreWaysDialog *v35; // r0
+  int v36; // r0
+  bool v37; // zf
+  double v38; // d8
+  uint64_t v39; // r0
+  unsigned int v40; // r5
+  int v41; // r0
+  unsigned int v42; // r6
+
+  LawnDialog::Update(this);
+  LODWORD(v2) = *((unsigned __int8 *)this + 361);
+  if ( *((_BYTE *)this + 361) )
+  {
+    if ( *(double *)((char *)this + 324) == 0.0 )
+      return LODWORD(v2);
+    v3 = mach_absolute_time();
+    v4 = dword_5331B4;
+    v5 = v3;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v4 = dword_5331B4;
+    }
+    v6 = (unsigned int)v4 * (unsigned __int64)(unsigned int)&loc_F4240;
+    v7 = Sexy::get_mach_frequency(void)::sTimebaseInfo;
+    goto LABEL_6;
+  }
+  LODWORD(v2) = *((unsigned __int8 *)this + 321);
+  v8 = *(double *)((char *)this + 324);
+  if ( *((_BYTE *)this + 321) )
+  {
+    if ( v8 == 0.0 )
+      return LODWORD(v2);
+    v5 = mach_absolute_time();
+    v9 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v9 = dword_5331B4;
+    }
+    v6 = (unsigned int)v9 * (unsigned __int64)(unsigned int)&loc_F4240;
+    v7 = Sexy::get_mach_frequency(void)::sTimebaseInfo;
+LABEL_6:
+    v2 = (double)(v5 / (v6 / (unsigned int)v7));
+    if ( v2 - *(double *)((char *)this + 324) > 0.0 )
+    {
+      *((_DWORD *)this + 88) = 0;
+      *((_DWORD *)this + 89) = 0;
+      LODWORD(v2) = LawnApp::FinishReachabilityDialog(*((LawnApp **)this + 71), 0);
+      if ( *(double *)((char *)this + 324) != 0.0 )
+      {
+        LODWORD(v2) = 0;
+        *((_DWORD *)this + 81) = 0;
+        *((_DWORD *)this + 82) = 0;
+      }
+    }
+    return LODWORD(v2);
+  }
+  if ( v8 != 0.0 )
+  {
+    v10 = mach_absolute_time();
+    v11 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v11 = dword_5331B4;
+    }
+    v2 = (double)(v10
+                / ((unsigned int)v11
+                 * (unsigned __int64)(unsigned int)&loc_F4240
+                 / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo));
+    if ( v2 - *(double *)((char *)this + 324) > 0.0 )
+    {
+      if ( !*((_BYTE *)this + 320) )
+      {
+        v12 = (int)Sexy::Store_RechabilityStatus((Sexy *)*((unsigned __int8 *)this + 320));
+        if ( v12 )
+        {
+          if ( v12 >= 1 )
+          {
+            *((_BYTE *)this + 320) = 1;
+            v17 = (Sexy *)*((_DWORD *)this + 78);
+            switch ( (unsigned int)v17 )
+            {
+              case 0u:
+              case 5u:
+                LawnApp::CreateGetMoreCoinsScreen(*((LawnApp **)this + 71));
+                break;
+              case 1u:
+                *((_DWORD *)this + 88) = Sexy::Store_LastTransactionTimestamp(v17);
+                *((_DWORD *)this + 89) = v18;
+                v19 = *(GetMoreCoinsScreen **)(*((_DWORD *)this + 71) + 2112);
+                if ( v19 )
+                  GetMoreCoinsScreen::PurchaseCurrentProduct(v19);
+                break;
+              case 2u:
+                *((_DWORD *)this + 88) = Sexy::Store_LastTransactionTimestamp(v17);
+                *((_DWORD *)this + 89) = v20;
+                v21 = *(GetMoreCoinsScreen **)(*((_DWORD *)this + 71) + 2112);
+                if ( v21 )
+                  GetMoreCoinsScreen::RestoreProducts(v21);
+                break;
+              case 3u:
+                *((_DWORD *)this + 88) = Sexy::Store_LastTransactionTimestamp(v17);
+                *((_DWORD *)this + 89) = v22;
+                v23 = (Sexy::UnlockMoreWaysDialog *)(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 296))(
+                                                      *((_DWORD *)this + 71),
+                                                      60);
+                if ( v23 )
+                  Sexy::UnlockMoreWaysDialog::StartProductDetailRequest(v23);
+                break;
+              case 4u:
+                *((_DWORD *)this + 88) = Sexy::Store_LastTransactionTimestamp(v17);
+                *((_DWORD *)this + 89) = v24;
+                v25 = (Sexy::UnlockMoreWaysDialog *)(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 296))(
+                                                      *((_DWORD *)this + 71),
+                                                      60);
+                if ( v25 )
+                  Sexy::UnlockMoreWaysDialog::StartProductPurchase(v25);
+                break;
+              default:
+                goto LABEL_66;
+            }
+          }
+        }
+        else
+        {
+          *((_BYTE *)this + 321) = 1;
+          if ( *(double *)((char *)this + 324) != 0.0 )
+          {
+            v13 = mach_absolute_time();
+            v14 = v13;
+            v15 = dword_5331B4;
+            v16 = HIDWORD(v13);
+            if ( !dword_5331B4 )
+            {
+              mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+              v15 = dword_5331B4;
+            }
+            if ( (double)(__PAIR64__(v16, v14)
+                        / ((unsigned int)v15
+                         * (unsigned __int64)(unsigned int)&loc_F4240
+                         / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo))
+               - *(double *)((char *)this + 324) > 0.0 )
+            {
+              *((_DWORD *)this + 88) = 0;
+              *((_DWORD *)this + 89) = 0;
+              LawnApp::FinishReachabilityDialog(*((LawnApp **)this + 71), 0);
+              if ( *(double *)((char *)this + 324) != 0.0 )
+              {
+                *((_DWORD *)this + 81) = 0;
+                *((_DWORD *)this + 82) = 0;
+              }
+            }
+          }
+          LawnApp::FinishReachabilityDialog(*((LawnApp **)this + 71), 1);
+        }
+        goto LABEL_66;
+      }
+      if ( !*((_BYTE *)this + 360) )
+      {
+        v26 = (Sexy *)*((_DWORD *)this + 78);
+        if ( (unsigned int)v26 > 5 || ((1 << (char)v26) & 0x29) == 0 )
+        {
+          LODWORD(v27) = Sexy::Store_LastTransactionTimestamp(v26);
+          if ( *((double *)this + 44) != v27 )
+          {
+            *((_BYTE *)this + 360) = 1;
+            *((_BYTE *)this + 321) = Sexy::Store_DidFail((Sexy *)1);
+            LawnApp::FinishReachabilityDialog(*((LawnApp **)this + 71), 0);
+            v30 = *((_DWORD *)this + 78);
+            switch ( v30 )
+            {
+              case 4:
+                v33 = (Sexy::UnlockMoreWaysDialog *)(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 296))(
+                                                      *((_DWORD *)this + 71),
+                                                      60);
+                if ( v33 )
+                  Sexy::UnlockMoreWaysDialog::OnProductPurchaseComplete(v33);
+                break;
+              case 2:
+                v32 = *(IconListWidget ***)(*((_DWORD *)this + 71) + 2112);
+                if ( v32 )
+                  GetMoreCoinsScreen::OnProductRestoreTransactionComplete(v32, 1);
+                break;
+              case 1:
+                v31 = *(GetMoreCoinsScreen **)(*((_DWORD *)this + 71) + 2112);
+                if ( v31 )
+                  GetMoreCoinsScreen::OnProductBuyTransactionComplete(v31, (char *)(*((_BYTE *)this + 321) == 0));
+                break;
+            }
+            goto LABEL_66;
+          }
+          v26 = (Sexy *)*((_DWORD *)this + 78);
+        }
+        if ( !v26 )
+        {
+          v34 = *(GetMoreCoinsScreen **)(*((_DWORD *)this + 71) + 2112);
+          if ( !v34 )
+            goto LABEL_66;
+          if ( GetMoreCoinsScreen::AreProductDetailsPending(v34) )
+            goto LABEL_66;
+          *((_BYTE *)this + 360) = 1;
+          LawnApp::ShowGetMoreCoinsScreen(*((LawnApp **)this + 71));
+          v29 = *(GetMoreCoinsScreen **)(*((_DWORD *)this + 71) + 2112);
+          if ( !v29 )
+            goto LABEL_66;
+          goto LABEL_50;
+        }
+        if ( v26 == (Sexy *)3 )
+        {
+          v35 = (Sexy::UnlockMoreWaysDialog *)(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 296))(
+                                                *((_DWORD *)this + 71),
+                                                60);
+          if ( v35 )
+          {
+            *((_BYTE *)this + 360) = 1;
+            Sexy::UnlockMoreWaysDialog::OnProductDetailRequestComplete(v35);
+          }
+          goto LABEL_66;
+        }
+        if ( v26 == (Sexy *)5 )
+        {
+          v28 = *(GetMoreCoinsScreen **)(*((_DWORD *)this + 71) + 2112);
+          if ( v28 )
+          {
+            if ( !GetMoreCoinsScreen::AreProductDetailsPending(v28) )
+            {
+              *((_BYTE *)this + 360) = 1;
+              LawnApp::ShowGetMoreCoinsScreen(*((LawnApp **)this + 71));
+              v29 = *(GetMoreCoinsScreen **)(*((_DWORD *)this + 71) + 2112);
+              if ( v29 )
+LABEL_50:
+                GetMoreCoinsScreen::OnProductDetailsRequestComplete(v29);
+            }
+          }
+        }
+      }
+LABEL_66:
+      v36 = *((_DWORD *)this + 79) + 1;
+      *((_DWORD *)this + 79) = v36;
+      if ( !*((_BYTE *)this + 348) && v36 >= 31 )
+      {
+        *((_BYTE *)this + 348) = 1;
+        (*(void (__fastcall **)(Sexy::ReachabilityDialog *, int))(*(_DWORD *)this + 152))(this, 1);
+        (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 75) + 152))(*((_DWORD *)this + 75), 1);
+      }
+      LODWORD(v2) = *((unsigned __int8 *)this + 320);
+      v37 = LODWORD(v2) == 0;
+      if ( *((_BYTE *)this + 320) )
+      {
+        LODWORD(v2) = *((unsigned __int8 *)this + 360);
+        v37 = LODWORD(v2) == 0;
+      }
+      if ( v37 && *(double *)((char *)this + 324) != 0.0 )
+      {
+        v38 = *(double *)((char *)this + 332);
+        if ( v38 > 0.0 )
+        {
+          v39 = mach_absolute_time();
+          v40 = v39;
+          v41 = dword_5331B4;
+          v42 = HIDWORD(v39);
+          if ( !dword_5331B4 )
+          {
+            mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+            v41 = dword_5331B4;
+          }
+          v2 = (double)(__PAIR64__(v42, v40)
+                      / ((unsigned int)v41
+                       * (unsigned __int64)(unsigned int)&loc_F4240
+                       / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo));
+          if ( v38 < v2 - *(double *)((char *)this + 324) )
+          {
+            *((_BYTE *)this + 321) = 1;
+            LODWORD(v2) = LawnApp::FinishReachabilityDialog(*((LawnApp **)this + 71), 1);
+          }
+        }
+      }
+    }
+  }
+  return LODWORD(v2);
+}
+
+
+1066. __ZN4Sexy18ReachabilityDialog18GetPreferredHeightEi  (Address: 0x52350)
+伪c代码:
+int __fastcall Sexy::ReachabilityDialog::GetPreferredHeight(Sexy::ReachabilityDialog *this, int a2)
+{
+  return Sexy::Dialog::GetPreferredHeight(this, a2);
+}
+
+
+1067. __ZN4Sexy18ReachabilityDialog10StartCheckEv  (Address: 0x52360)
+伪c代码:
+int __fastcall Sexy::ReachabilityDialog::StartCheck(Sexy::ReachabilityDialog *this)
+{
+  uint64_t v2; // kr00_8
+  int v3; // r0
+  double v4; // r0
+  uint64_t v5; // kr08_8
+  int v6; // r0
+  double v7; // r0
+
+  if ( *(double *)((char *)this + 324) == 0.0 )
+    goto LABEL_5;
+  v2 = mach_absolute_time();
+  v3 = dword_5331B4;
+  if ( !dword_5331B4 )
+  {
+    mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+    v3 = dword_5331B4;
+  }
+  v4 = (double)(v2
+              / ((unsigned int)v3
+               * (unsigned __int64)(unsigned int)&loc_F4240
+               / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo));
+  if ( v4 - *(double *)((char *)this + 324) <= 0.0 )
+  {
+LABEL_5:
+    *((_BYTE *)this + 321) = 0;
+    *((_BYTE *)this + 320) = 0;
+    *((_BYTE *)this + 360) = 0;
+    v5 = mach_absolute_time();
+    v6 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v6 = dword_5331B4;
+    }
+    v7 = (double)(v5
+                / ((unsigned int)v6
+                 * (unsigned __int64)(unsigned int)&loc_F4240
+                 / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo));
+    *(double *)((char *)this + 324) = v7;
+    LODWORD(v4) = Sexy::Store_StartReachabilityCheck((Sexy *)LODWORD(v7));
+  }
+  return LODWORD(v4);
+}
+
+
+1068. __ZN4Sexy18ReachabilityDialogC1EP7LawnAppidb  (Address: 0x5248c)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __fastcall Sexy::ReachabilityDialog::ReachabilityDialog(
+        Sexy::ReachabilityDialog *this,
+        LawnApp *a2,
+        int a3,
+        double a4,
+        int a5)
+{
+  int v5; // [sp+0h] [bp-10h]
+
+  v5 = HIDWORD(a4);
+  Sexy::ReachabilityDialog::ReachabilityDialog(this, a2, a3, a4, a5);
+}
+
+
+1070. __ZN4Sexy18ReachabilityDialogD0Ev  (Address: 0x524c0)
+伪c代码:
+void __fastcall Sexy::ReachabilityDialog::~ReachabilityDialog(Sexy::ReachabilityDialog *this)
+{
+  uint64_t v1; // r4
+  int v2; // r0
+
+  *(_DWORD *)this = off_53DDA8;
+  *((_DWORD *)this + 38) = &off_53DF48;
+  if ( *(double *)((char *)this + 324) != 0.0 )
+  {
+    v1 = mach_absolute_time();
+    v2 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v2 = dword_5331B4;
+    }
+    if ( (double)(v1
+                / ((unsigned int)v2
+                 * (unsigned __int64)(unsigned int)&loc_F4240
+                 / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo))
+       - *(double *)((char *)this + 324) > 0.0 )
+    {
+      *((_DWORD *)this + 88) = 0;
+      *((_DWORD *)this + 89) = 0;
+      LawnApp::FinishReachabilityDialog(*((LawnApp **)this + 71), 0);
+      if ( *(double *)((char *)this + 324) != 0.0 )
+      {
+        *((_DWORD *)this + 81) = 0;
+        *((_DWORD *)this + 82) = 0;
+      }
+    }
+  }
+  Sexy::WidgetContainer::RemoveAllWidgets(this, 1, 1);
+  LawnDialog::~LawnDialog(this);
+  operator delete(this);
+}
+
+
+1071. __ZN4Sexy18ReachabilityDialogD1Ev  (Address: 0x52724)
+伪c代码:
+void __fastcall Sexy::ReachabilityDialog::~ReachabilityDialog(Sexy::ReachabilityDialog *this)
+{
+  Sexy::ReachabilityDialog::~ReachabilityDialog(this);
+}
+
+
+1072. __ZN4Sexy18ReachabilityDialogD2Ev  (Address: 0x52734)
+伪c代码:
+void __fastcall Sexy::ReachabilityDialog::~ReachabilityDialog(Sexy::ReachabilityDialog *this)
+{
+  uint64_t v1; // r4
+  int v2; // r0
+
+  *(_DWORD *)this = off_53DDA8;
+  *((_DWORD *)this + 38) = &off_53DF48;
+  if ( *(double *)((char *)this + 324) != 0.0 )
+  {
+    v1 = mach_absolute_time();
+    v2 = dword_5331B4;
+    if ( !dword_5331B4 )
+    {
+      mach_timebase_info((mach_timebase_info_t)&Sexy::get_mach_frequency(void)::sTimebaseInfo);
+      v2 = dword_5331B4;
+    }
+    if ( (double)(v1
+                / ((unsigned int)v2
+                 * (unsigned __int64)(unsigned int)&loc_F4240
+                 / (unsigned int)Sexy::get_mach_frequency(void)::sTimebaseInfo))
+       - *(double *)((char *)this + 324) > 0.0 )
+    {
+      *((_DWORD *)this + 88) = 0;
+      *((_DWORD *)this + 89) = 0;
+      LawnApp::FinishReachabilityDialog(*((LawnApp **)this + 71), 0);
+      if ( *(double *)((char *)this + 324) != 0.0 )
+      {
+        *((_DWORD *)this + 81) = 0;
+        *((_DWORD *)this + 82) = 0;
+      }
+    }
+  }
+  Sexy::WidgetContainer::RemoveAllWidgets(this, 1, 1);
+  LawnDialog::~LawnDialog(this);
+}
+
+
+1073. __GLOBAL__I__ZN4Sexy18ReachabilityDialogC2EP7LawnAppidb  (Address: 0x52990)
+伪c代码:
+int __fastcall `global constructor keyed to'Sexy::ReachabilityDialog::ReachabilityDialog(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

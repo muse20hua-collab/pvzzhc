@@ -1,0 +1,684 @@
+
+3140. __ZN18PurchaseItemDialogC2EP7LawnAppP13StoreItemPack9StoreItemSbIwSt11char_traitsIwESaIwEEbb  (Address: 0x154974)
+伪c代码:
+void __fastcall PurchaseItemDialog::PurchaseItemDialog(int a1, int a2, int a3, int a4, int a5, char a6, int a7)
+{
+  int v7; // r4
+  int v8; // r0
+  int v9; // r4
+  int RequirementsLevel; // r8
+  int v11; // r10
+  int v12; // r4
+  int v13; // r4
+  Sexy::Widget *v14; // r5
+  Sexy::ScrollWidget *v15; // r4
+  int v16; // r4
+  Sexy::Widget *v17; // r5
+  Sexy::ScrollWidget *v18; // r4
+  int ItemCost; // [sp+18h] [bp-198h]
+  int v22; // [sp+1Ch] [bp-194h]
+  int v25; // [sp+28h] [bp-188h] BYREF
+  int v26; // [sp+2Ch] [bp-184h]
+  int v27; // [sp+30h] [bp-180h]
+  int v28; // [sp+34h] [bp-17Ch]
+  _BYTE v29[8]; // [sp+38h] [bp-178h] BYREF
+  _BYTE v30[8]; // [sp+40h] [bp-170h] BYREF
+  int v31; // [sp+48h] [bp-168h] BYREF
+  int v32; // [sp+4Ch] [bp-164h]
+  int v33; // [sp+50h] [bp-160h]
+  int v34; // [sp+54h] [bp-15Ch]
+  _BYTE v35[8]; // [sp+58h] [bp-158h] BYREF
+  _BYTE v36[8]; // [sp+60h] [bp-150h] BYREF
+  _BYTE v37[8]; // [sp+68h] [bp-148h] BYREF
+  _BYTE v38[8]; // [sp+70h] [bp-140h] BYREF
+  _BYTE v39[8]; // [sp+78h] [bp-138h] BYREF
+  _BYTE v40[8]; // [sp+80h] [bp-130h] BYREF
+  _BYTE v41[8]; // [sp+88h] [bp-128h] BYREF
+  _BYTE v42[8]; // [sp+90h] [bp-120h] BYREF
+  _BYTE v43[8]; // [sp+98h] [bp-118h] BYREF
+  _BYTE v44[8]; // [sp+A0h] [bp-110h] BYREF
+  _BYTE v45[8]; // [sp+A8h] [bp-108h] BYREF
+  _BYTE v46[8]; // [sp+B0h] [bp-100h] BYREF
+  _BYTE v47[8]; // [sp+B8h] [bp-F8h] BYREF
+  _BYTE v48[8]; // [sp+C0h] [bp-F0h] BYREF
+  _BYTE v49[8]; // [sp+C8h] [bp-E8h] BYREF
+  _BYTE v50[8]; // [sp+D0h] [bp-E0h] BYREF
+  _BYTE v51[8]; // [sp+D8h] [bp-D8h] BYREF
+  int v52[4]; // [sp+E0h] [bp-D0h] BYREF
+  int v53[5]; // [sp+F0h] [bp-C0h] BYREF
+  LawnDialog *v54; // [sp+104h] [bp-ACh]
+  int v55; // [sp+108h] [bp-A8h]
+  int v56; // [sp+10Ch] [bp-A4h]
+  Sexy::Widget *v57; // [sp+110h] [bp-A0h]
+  Sexy::ScrollWidget *v58; // [sp+114h] [bp-9Ch]
+  Sexy::Widget *v59; // [sp+118h] [bp-98h]
+  Sexy::ScrollWidget *v60; // [sp+11Ch] [bp-94h]
+
+  v54 = (LawnDialog *)a1;
+  std::allocator<wchar_t>::allocator(v36);
+  std::wstring::basic_string(v35, "[", v36);
+  std::allocator<wchar_t>::allocator(v38);
+  std::wstring::basic_string(v37, &unk_4E0DAC, v38);
+  std::allocator<wchar_t>::allocator(v40);
+  std::wstring::basic_string(v39, &unk_4E0DAC, v40);
+  LawnDialog::LawnDialog((int)v54, a2, 0, 64, 1, (int)v35, (int)v37, (int)v39, 1);
+  std::wstring::~wstring(v39);
+  std::allocator<wchar_t>::~allocator(v40);
+  std::wstring::~wstring(v37);
+  std::allocator<wchar_t>::~allocator(v38);
+  std::wstring::~wstring(v35);
+  std::allocator<wchar_t>::~allocator(v36);
+  *(_DWORD *)a1 = off_540318;
+  *(_DWORD *)(a1 + 152) = &off_5404B8;
+  v55 = a1 + 320;
+  std::wstring::basic_string(a1 + 320);
+  v56 = a1 + 336;
+  std::wstring::basic_string(a1 + 336);
+  *(_DWORD *)(a1 + 312) = a3;
+  *(_DWORD *)(a1 + 316) = a4;
+  std::wstring::operator=(v55, a5);
+  *(_BYTE *)(a1 + 324) = a6;
+  *(_DWORD *)(a1 + 328) = 0;
+  *(_DWORD *)(a1 + 332) = 0;
+  std::wstring::operator=(v56, &unk_4E0DAC);
+  v7 = Sexy::FONT_BRIANNETOD16;
+  *(_DWORD *)(a1 + 340) = Sexy::FONT_BRIANNETOD16;
+  if ( a3 )
+  {
+    ItemCost = StoreScreen::GetItemCost(*(_DWORD *)(*(_DWORD *)(a1 + 312) + 36));
+    v31 = Sexy::PURCHASE_DIALOG_SCROLL_RECT_X;
+    v32 = Sexy::PURCHASE_DIALOG_SCROLL_RECT_Y;
+    v33 = Sexy::PURCHASE_DIALOG_RECT_WIDTH - Sexy::PURCHASE_DIALOG_SCROLL_RECT_WIDTH_OFFSET;
+    v34 = Sexy::PURCHASE_DIALOG_RECT_HEIGHT - Sexy::PURCHASE_DIALOG_SCROLL_RECT_HEIGHT_OFFSET;
+    std::wstring::basic_string(v30);
+    v8 = 1;
+    v9 = 0;
+    if ( !a7 )
+      v8 = 9;
+    v22 = v8;
+    while ( v9 < v22 )
+    {
+      if ( *(_DWORD *)a3 )
+      {
+        TodStringTranslate((int)v43, *(const __int32 **)(a3 + 96));
+        std::operator+<wchar_t>((int)v42, (__int32 *)"{", (int)v43);
+        std::wstring::basic_string(v41, v42);
+        std::wstring::append(v41, 1, 10);
+        std::wstring::operator+=(v30, v41);
+        std::wstring::~wstring(v41);
+        std::wstring::~wstring(v42);
+        std::wstring::~wstring(v43);
+        RequirementsLevel = GetRequirementsLevel(*(_DWORD *)a3);
+        if ( RequirementsLevel != -1
+          && PlayerInfo::GetLevel(*(PlayerInfo **)(*(_DWORD *)(a1 + 284) + 1936), 1) <= RequirementsLevel
+          && !LawnApp::HasFinishedAdventure(*(LawnApp **)(a1 + 284)) )
+        {
+          v11 = 1;
+          if ( RequirementsLevel - 1 >= 10 )
+          {
+            v11 = (RequirementsLevel - 1) / 10 + 1;
+            if ( v11 >= 6 )
+              v11 = 6;
+          }
+          std::allocator<wchar_t>::allocator(v45);
+          std::wstring::basic_string(v44, "[", v45);
+          TodReplaceNumberString((int)v29, (int)v44, (const __int32 *)"{", v11);
+          std::wstring::~wstring(v44);
+          std::allocator<wchar_t>::~allocator(v45);
+          TodReplaceNumberString((int)v47, (int)v29, (const __int32 *)"{", RequirementsLevel - 10 * v11 + 10);
+          std::wstring::basic_string(v46, v47);
+          std::wstring::append(v46, 1, 10);
+          std::wstring::operator+=(v30, v46);
+          std::wstring::~wstring(v46);
+          std::wstring::~wstring(v47);
+          std::wstring::~wstring(v29);
+        }
+        TodStringTranslate((int)v49, *(const __int32 **)(a3 + 60));
+        std::wstring::basic_string(v48, v49);
+        std::wstring::append(v48, 1, 10);
+        std::wstring::operator+=(v30, v48);
+        std::wstring::~wstring(v48);
+        std::wstring::~wstring(v49);
+        if ( v9 != 8 )
+        {
+          if ( *(_DWORD *)(a3 + 4) )
+            std::wstring::operator+=(v30, 10);
+        }
+      }
+      ++v9;
+      a3 += 4;
+    }
+    LawnApp::GetMoneyString((LawnApp *)v51, ItemCost);
+    TodReplaceString((int)v50, (int)v30, (const __int32 *)"{");
+    std::wstring::operator=(v30, v50);
+    std::wstring::~wstring(v50);
+    std::wstring::~wstring(v51);
+    v12 = *(_DWORD *)(a1 + 340);
+    Sexy::Color::Color((Sexy::Color *)v52, 40, 50, 90);
+    v13 = TodDrawStringWrapped(0, (int)v30, &v31, v12, v52, 2, 0, 0);
+    if ( Sexy::PURCHASE_DIALOG_RECT_HEIGHT - Sexy::PURCHASE_DIALOG_SCROLL_RECT_HEIGHT_OFFSET >= v13 )
+    {
+      std::wstring::operator=(v55, v30);
+    }
+    else
+    {
+      std::wstring::operator=(v56, v30);
+      v57 = (Sexy::Widget *)operator new(0x98u);
+      v14 = v57;
+      Sexy::Widget::Widget(v57);
+      *(_DWORD *)(a1 + 328) = v14;
+      (*(void (__fastcall **)(Sexy::Widget *, int, int, int, int))(*(_DWORD *)v57 + 184))(v14, v31, v32, v33, v13);
+      v58 = (Sexy::ScrollWidget *)operator new(0x15Cu);
+      v15 = v58;
+      Sexy::ScrollWidget::ScrollWidget(v58);
+      *(_DWORD *)(a1 + 332) = v15;
+      (*(void (__fastcall **)(Sexy::ScrollWidget *, _DWORD))(*(_DWORD *)v58 + 16))(v15, *(_DWORD *)(a1 + 328));
+      Sexy::ScrollWidget::EnableIndicators(
+        *(Sexy::ScrollWidget **)(a1 + 332),
+        (Sexy::Image *)Sexy::IMAGE_SCROLL_INDICATOR);
+      (*(void (__fastcall **)(_DWORD, int, int, int, int))(**(_DWORD **)(a1 + 332) + 184))(
+        *(_DWORD *)(a1 + 332),
+        v31,
+        v32,
+        Sexy::PurchaseItemDialog_ScrollWidget_Offset_Width + v33,
+        v34);
+      Sexy::WidgetContainer::AddWidget((Sexy::WidgetContainer *)a1, *(Sexy::Widget **)(a1 + 332));
+    }
+    std::wstring::~wstring(v30);
+  }
+  else
+  {
+    v25 = Sexy::PURCHASE_DIALOG_SCROLL_RECT_X;
+    v26 = Sexy::PURCHASE_DIALOG_SCROLL_RECT_Y;
+    v27 = Sexy::PURCHASE_DIALOG_RECT_WIDTH - Sexy::PURCHASE_DIALOG_SCROLL_RECT_WIDTH_OFFSET;
+    v28 = Sexy::PURCHASE_DIALOG_RECT_HEIGHT - Sexy::PURCHASE_DIALOG_SCROLL_RECT_HEIGHT_OFFSET;
+    Sexy::Color::Color((Sexy::Color *)v53, 40, 50, 90);
+    v16 = TodDrawStringWrapped(0, v55, &v25, v7, v53, 2, 0, 0);
+    if ( Sexy::PURCHASE_DIALOG_RECT_HEIGHT - Sexy::PURCHASE_DIALOG_SCROLL_RECT_HEIGHT_OFFSET < v16 )
+    {
+      std::wstring::operator=(v56, v55);
+      v59 = (Sexy::Widget *)operator new(0x98u);
+      v17 = v59;
+      Sexy::Widget::Widget(v59);
+      *(_DWORD *)(a1 + 328) = v17;
+      (*(void (__fastcall **)(Sexy::Widget *, int, int, int, int))(*(_DWORD *)v59 + 184))(v17, v25, v26, v27, v16);
+      v60 = (Sexy::ScrollWidget *)operator new(0x15Cu);
+      v18 = v60;
+      Sexy::ScrollWidget::ScrollWidget(v60);
+      *(_DWORD *)(a1 + 332) = v18;
+      (*(void (__fastcall **)(Sexy::ScrollWidget *, _DWORD))(*(_DWORD *)v60 + 16))(v18, *(_DWORD *)(a1 + 328));
+      Sexy::ScrollWidget::EnableIndicators(
+        *(Sexy::ScrollWidget **)(a1 + 332),
+        (Sexy::Image *)Sexy::IMAGE_SCROLL_INDICATOR);
+      (*(void (__fastcall **)(_DWORD, int, int, int, int))(**(_DWORD **)(a1 + 332) + 184))(
+        *(_DWORD *)(a1 + 332),
+        v25,
+        v26,
+        Sexy::PurchaseItemDialog_ScrollWidget_Offset_Width + v27,
+        v28);
+      Sexy::WidgetContainer::AddWidget((Sexy::WidgetContainer *)a1, *(Sexy::Widget **)(a1 + 332));
+    }
+  }
+}
+
+
+3141. __ZN18PurchaseItemDialog18GetPreferredHeightEi  (Address: 0x155934)
+伪c代码:
+int __fastcall PurchaseItemDialog::GetPreferredHeight(PurchaseItemDialog *this, int a2)
+{
+  return Sexy::PurchaseItemDialog_PreferredHeight;
+}
+
+
+3168. __ZN18PurchaseItemDialog19PurchasePendingItemEv  (Address: 0x155cf4)
+伪c代码:
+void __fastcall PurchaseItemDialog::PurchasePendingItem(PurchaseItemDialog *this)
+{
+  int v2; // r0
+  int *v3; // r3
+  int ItemCost; // r0
+  int v5; // r1
+  int v6; // r1
+  int v7; // r5
+  void (__fastcall *v8)(int, int, int, _BYTE *, _BYTE *); // r6
+  int v9; // r0
+  int v10; // r0
+  int v11; // r0
+  int v12; // r0
+  int *v13; // r2
+  int v14; // r1
+  int v15; // r1
+  SeedChooserScreen *v16; // r0
+  int v17; // r4
+  int v18; // r1
+  int v19; // r0
+  int v20; // r0
+  _BOOL4 v21; // r1
+  LawnApp *v22; // r0
+  bool v23; // zf
+  int v24; // r4
+  int Coins; // r0
+  int v26; // r0
+  const char *v27; // [sp+4h] [bp-144h]
+  StoreScreen *v28; // [sp+14h] [bp-134h]
+  int v29; // [sp+18h] [bp-130h]
+  _DWORD v31[18]; // [sp+20h] [bp-128h] BYREF
+  _BYTE v32[8]; // [sp+68h] [bp-E0h] BYREF
+  _BYTE v33[8]; // [sp+70h] [bp-D8h] BYREF
+  _BYTE v34[8]; // [sp+78h] [bp-D0h] BYREF
+  _BYTE v35[8]; // [sp+80h] [bp-C8h] BYREF
+  _BYTE v36[8]; // [sp+88h] [bp-C0h] BYREF
+  _BYTE v37[8]; // [sp+90h] [bp-B8h] BYREF
+  _BYTE v38[8]; // [sp+98h] [bp-B0h] BYREF
+  _BYTE v39[8]; // [sp+A0h] [bp-A8h] BYREF
+  _BYTE v40[8]; // [sp+A8h] [bp-A0h] BYREF
+  _BYTE v41[8]; // [sp+B0h] [bp-98h] BYREF
+
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 316))(*((_DWORD *)this + 71), 64);
+  v28 = (StoreScreen *)(*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 296))(*((_DWORD *)this + 71), 4);
+  v2 = *((_DWORD *)this + 78);
+  v3 = (int *)(v2 + 36);
+  if ( !v2 )
+    v3 = (int *)((char *)this + 316);
+  v29 = *v3;
+  if ( *v3 == 42 )
+    return;
+  ItemCost = StoreScreen::GetItemCost(v29);
+  PlayerInfo::AddCoins(*(PlayerInfo **)(*((_DWORD *)this + 71) + 1936), -ItemCost, 0);
+  if ( v29 > 34 )
+  {
+    v5 = 25;
+    if ( v29 != 35 )
+      goto LABEL_17;
+LABEL_22:
+    v10 = ZenGarden::PickRandomSeedType(*(ZenGarden **)(*((_DWORD *)this + 71) + 1920), v5);
+    PottedPlant::InitializePottedPlant(v31, v10);
+    ZenGarden::AddPottedPlant(*(_DWORD *)(*((_DWORD *)this + 71) + 1920), v31);
+    v11 = *(_DWORD *)(*((_DWORD *)this + 71) + 1936);
+    goto LABEL_25;
+  }
+  if ( v29 > 29 )
+  {
+    if ( v29 != 30 )
+      goto LABEL_17;
+    v5 = 0;
+    goto LABEL_22;
+  }
+  switch ( v29 )
+  {
+    case 9:
+      ++*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 71) + 1936) + 892);
+      goto LABEL_33;
+    case 13:
+      ++*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 71) + 1936) + 908);
+      TodStringTranslate((int)v34, (const __int32 *)"[");
+      v6 = std::wstring::c_str(v34);
+      Sexy::StrFormat(v32, v6, *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 71) + 1936) + 908) + 6);
+      std::wstring::~wstring(v34);
+      v7 = *((_DWORD *)this + 71);
+      v8 = *(void (__fastcall **)(int, int, int, _BYTE *, _BYTE *))(*(_DWORD *)v7 + 292);
+      std::allocator<wchar_t>::allocator(v36);
+      std::wstring::basic_string(v35, "[", v36);
+      std::allocator<wchar_t>::allocator(v38);
+      std::wstring::basic_string(v37, "[", v38);
+      v27 = v37;
+      v8(v7, 26, 1, v35, v32);
+      std::wstring::~wstring(v37);
+      std::allocator<wchar_t>::~allocator(v38);
+      std::wstring::~wstring(v35);
+      std::allocator<wchar_t>::~allocator(v36);
+      v9 = *(_DWORD *)(*((_DWORD *)this + 71) + 1828);
+      if ( v9 )
+        SeedBank::UpdateWidth(*(SeedBank **)(v9 + 340));
+      std::wstring::~wstring(v32);
+      goto LABEL_31;
+    case 16:
+      *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 71) + 1936) + 920) = 3;
+      goto LABEL_33;
+  }
+LABEL_17:
+  if ( (unsigned int)(v29 - 36) <= 1 )
+  {
+    if ( v29 == 36 )
+    {
+      v5 = 50;
+    }
+    else
+    {
+      v5 = 0;
+      if ( v29 == 37 )
+        v5 = 100;
+    }
+    goto LABEL_22;
+  }
+  if ( !StoreScreen::IsPottedPlant(v29) )
+  {
+    v12 = *(_DWORD *)(*((_DWORD *)this + 71) + 1936);
+    v13 = (int *)(v12 + 4 * v29 + 856);
+    if ( (unsigned int)(v29 - 21) > 1 )
+    {
+      *v13 = 1;
+    }
+    else
+    {
+      v14 = *v13;
+      if ( *v13 < 1000 )
+      {
+        *v13 = 1000;
+        v12 = *(_DWORD *)(*((_DWORD *)this + 71) + 1936);
+        v14 = *(_DWORD *)(v12 + 4 * v29 + 856);
+      }
+      *(_DWORD *)(v12 + 4 * v29 + 856) = v14 + 5;
+    }
+    goto LABEL_31;
+  }
+  ZenGarden::AddPottedPlant(*(_DWORD *)(*((_DWORD *)this + 71) + 1920), (char *)v28 + 364);
+  *((_DWORD *)v28 + 97) = RandRangeInt(2, 12);
+  v11 = *(_DWORD *)(*((_DWORD *)this + 71) + 1936);
+LABEL_25:
+  *(_DWORD *)(v11 + 4 * v29 + 856) = GetCurrentDaysSince2000();
+LABEL_31:
+  if ( v29 == 17 )
+    StoreScreen::SetBubbleText(v28, 3400, 800, 0);
+LABEL_33:
+  v15 = *((_DWORD *)this + 71);
+  v16 = *(SeedChooserScreen **)(v15 + 1840);
+  if ( v16 )
+  {
+    SeedChooserScreen::UpdateAfterPurchase(v16);
+    v15 = *((_DWORD *)this + 71);
+  }
+  v17 = 0;
+  if ( (unsigned int)(*(_DWORD *)(*(_DWORD *)(v15 + 1936) + 15172) - 1) <= 1 && v29 == 31 )
+  {
+    StoreScreen::SetTutorialState(v28, 1);
+    v17 = 0;
+    LawnApp::LawnMessageBox(
+      *((_DWORD **)this + 71),
+      50,
+      (int)&unk_4E0DAC,
+      (int)"[",
+      (const __int32 *)"[",
+      &unk_4E0DAC,
+      3,
+      0,
+      Sexy::PurchaseItemDialog_SpaceAfterHeader);
+  }
+  while ( v17 < 49 )
+  {
+    if ( !LawnApp::HasSeedType(*((_DWORD *)this + 71), v17) )
+      goto LABEL_46;
+    ++v17;
+  }
+  if ( v17 == 49 )
+  {
+    v18 = *((_DWORD *)this + 71);
+    v19 = *(_DWORD *)(v18 + 1936);
+    if ( !*(_BYTE *)(v19 + 14867) )
+    {
+      if ( !*(_BYTE *)(v19 + 14967) )
+      {
+        LawnApp::GetAchievementGameCenterID((LawnApp *)v39, v18);
+        v20 = std::string::c_str((std::string *)v39);
+        Sexy::LogEvent((Sexy *)((char *)&loc_11174 + 3), 15, v20, 0, 0, v27);
+        std::string::~string((std::string *)v39);
+        v19 = *(_DWORD *)(*((_DWORD *)this + 71) + 1936);
+      }
+      *(_BYTE *)(v19 + 14967) = 1;
+      *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 71) + 1936) + 14867) = 1;
+      StoreScreen::SetBubbleText(v28, 4000, 150, 0);
+      *((_BYTE *)v28 + 321) = 1;
+      StoreScreen::EnableButtons(v28, 0, 0);
+    }
+  }
+LABEL_46:
+  if ( (unsigned int)(v29 - 18) <= 1 )
+  {
+    StoreScreen::SetBubbleText(v28, 2041, 150, 1);
+    *((_BYTE *)v28 + 321) = 0;
+    StoreScreen::EnableButtons(v28, 0, 0);
+  }
+  if ( v28 )
+    v21 = *((_DWORD *)v28 + 116) == 2;
+  else
+    v21 = 0;
+  v22 = (LawnApp *)*((_DWORD *)this + 71);
+  v23 = *(_BYTE *)(*((_DWORD *)v22 + 480) + 177) == 0;
+  if ( !*(_BYTE *)(*((_DWORD *)v22 + 480) + 177) )
+    v23 = !v21;
+  if ( v23 )
+    LawnApp::WriteCurrentUserConfig(v22);
+  std::string::string((std::string *)v33);
+  if ( (unsigned int)v29 < 0x2D )
+    std::string::operator=(v33, (char *)&_MergedGlobals_68 + 4 * v29 + 180);
+  else
+    std::string::operator=(v33, &unk_5E3BA4);
+  v24 = std::string::c_str((std::string *)v33);
+  Coins = PlayerInfo::GetCoins(*(PlayerInfo **)(*((_DWORD *)this + 71) + 1936), 0, 0);
+  LawnApp::GetMoneyString((LawnApp *)v41, Coins);
+  Sexy::WStringToString(v40, v41, 0);
+  v26 = std::string::c_str((std::string *)v40);
+  Sexy::LogEvent((Sexy *)0x69F, 15, v24, (const char *)0xE, v26, v27);
+  std::string::~string((std::string *)v40);
+  std::wstring::~wstring(v41);
+  std::string::~string((std::string *)v33);
+}
+
+
+3169. __ZN18PurchaseItemDialog18RemovedFromManagerEPN4Sexy13WidgetManagerE  (Address: 0x156708)
+伪c代码:
+int __fastcall PurchaseItemDialog::RemovedFromManager(PurchaseItemDialog *this, WidgetManager *a2)
+{
+  LawnDialog::RemovedFromManager(this, a2);
+  (*(void (__fastcall **)(PurchaseItemDialog *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 83));
+  return (*(int (__fastcall **)(PurchaseItemDialog *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 82));
+}
+
+
+3170. __ZN18PurchaseItemDialog14AddedToManagerEPN4Sexy13WidgetManagerE  (Address: 0x156744)
+伪c代码:
+int __fastcall PurchaseItemDialog::AddedToManager(PurchaseItemDialog *this, WidgetManager *a2)
+{
+  return LawnDialog::AddedToManager(this, a2);
+}
+
+
+3171. __ZN18PurchaseItemDialog6ResizeEiiii  (Address: 0x156754)
+伪c代码:
+_DWORD *__fastcall PurchaseItemDialog::Resize(PurchaseItemDialog *this, int a2, int a3, int a4, int a5)
+{
+  return LawnDialog::Resize(this, a2, a3, a4, a5);
+}
+
+
+3172. __ZN18PurchaseItemDialog4DrawEPN4Sexy8GraphicsE  (Address: 0x156774)
+伪c代码:
+void __fastcall PurchaseItemDialog::Draw(PurchaseItemDialog *this, Sexy::Graphics *a2)
+{
+  __int64 v4; // r2
+  char *v5; // r4
+  int v6; // r5
+  int v7; // r0
+  int v8; // r6
+  int v9; // r8
+  int v10; // r10
+  int v11; // r6
+  int ItemCost; // r8
+  int v13; // r4
+  int v14; // r5
+  int v15; // r0
+  int v16; // r1
+  int v17; // [sp+18h] [bp-138h]
+  int v18; // [sp+1Ch] [bp-134h]
+  _DWORD v21[4]; // [sp+28h] [bp-128h] BYREF
+  _BYTE v22[8]; // [sp+38h] [bp-118h] BYREF
+  int v23; // [sp+40h] [bp-110h] BYREF
+  int v24; // [sp+44h] [bp-10Ch]
+  int v25; // [sp+48h] [bp-108h]
+  int v26; // [sp+4Ch] [bp-104h]
+  _BYTE v27[16]; // [sp+50h] [bp-100h] BYREF
+  _BYTE v28[8]; // [sp+60h] [bp-F0h] BYREF
+  _BYTE v29[8]; // [sp+68h] [bp-E8h] BYREF
+  int v30[4]; // [sp+70h] [bp-E0h] BYREF
+  _BYTE v31[8]; // [sp+80h] [bp-D0h] BYREF
+  _BYTE v32[8]; // [sp+88h] [bp-C8h] BYREF
+  int v33[4]; // [sp+90h] [bp-C0h] BYREF
+  int v34[4]; // [sp+A0h] [bp-B0h] BYREF
+  _BYTE v35[16]; // [sp+B0h] [bp-A0h] BYREF
+
+  LawnDialog::Draw(this, a2);
+  v4 = *((_QWORD *)this + 6);
+  v23 = Sexy::PurchaseItemDialog_AlmanacPaper_Rect;
+  v24 = dword_5926CC;
+  v25 = v4 - dword_5926D0;
+  v26 = HIDWORD(v4) - dword_5926D4;
+  Sexy::Color::Color((Sexy::Color *)v27, 171, 159, 207);
+  Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v27);
+  Sexy::Graphics::SetColorizeImages(a2, 1);
+  DrawImageBox((int)a2, &v23, (Sexy::Image *)Sexy::IMAGE_ALMANAC_PAPER, 1);
+  Sexy::Graphics::SetColorizeImages(a2, 0);
+  v18 = Sexy::PurchaseItemDialog_Item_Begin_Y;
+  v17 = *((_DWORD *)this + 78);
+  if ( v17 )
+  {
+    v6 = *(_DWORD *)(v17 + 36);
+    v5 = (char *)this + 336;
+    if ( std::wstring::empty((char *)this + 336) )
+    {
+      v7 = *((_DWORD *)this + 78);
+      if ( !*(_BYTE *)(v7 + 136) )
+      {
+        v8 = *(_DWORD *)(v7 + 96);
+        std::allocator<wchar_t>::allocator(v29);
+        std::wstring::basic_string(v28, v8, v29);
+        v9 = Sexy::FONT_BRIANNETOD12;
+        v10 = Sexy::PurchaseItemDialog_ItemTitleText_Height;
+        v11 = *((_DWORD *)this + 12);
+        Sexy::Color::Color((Sexy::Color *)v30, 40, 50, 90);
+        TodDrawString((int)a2, (int)v28, v11 / 2, v10, v9, v30[0], v30[1], v30[2], v30[3], 2);
+        std::wstring::~wstring(v28);
+        std::allocator<wchar_t>::~allocator(v29);
+      }
+    }
+    v18 += Sexy::PurchaseItemDialog_Item_Offset_Y;
+  }
+  else
+  {
+    v5 = (char *)this + 336;
+    v6 = *((_DWORD *)this + 79);
+  }
+  ItemCost = StoreScreen::GetItemCost(v6);
+  DrawStoreItem(
+    a2,
+    Sexy::PurchaseItemDialog_ItemIcon_Position,
+    dword_5926DC,
+    v6,
+    0,
+    0,
+    *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 71) + 1936) + 908) + 7,
+    ItemCost,
+    0);
+  v23 = Sexy::PurchaseItemDialog_ItemIconText_Rect;
+  v24 = v18;
+  v25 = Sexy::PURCHASE_DIALOG_RECT_WIDTH - dword_5926E8;
+  v26 = Sexy::PURCHASE_DIALOG_RECT_HEIGHT - dword_5926EC;
+  std::wstring::basic_string(v22, (char *)this + 320);
+  if ( std::wstring::empty(v5) )
+  {
+    LawnApp::GetMoneyString((LawnApp *)v32, ItemCost);
+    TodReplaceString((int)v31, (int)v22, (const __int32 *)"{");
+    std::wstring::operator=(v22, v31);
+    std::wstring::~wstring(v31);
+    std::wstring::~wstring(v32);
+    v13 = *((_DWORD *)this + 85);
+    Sexy::Color::Color((Sexy::Color *)v33, 40, 50, 90);
+    TodDrawStringWrapped((int)a2, (int)v22, &v23, v13, v33, 5, 0, 1);
+  }
+  else
+  {
+    v23 = Sexy::PURCHASE_DIALOG_SCROLL_RECT_X;
+    v24 = Sexy::PURCHASE_DIALOG_SCROLL_RECT_Y;
+    v25 = Sexy::PURCHASE_DIALOG_RECT_WIDTH - Sexy::PURCHASE_DIALOG_SCROLL_RECT_WIDTH_OFFSET;
+    v26 = Sexy::PURCHASE_DIALOG_RECT_HEIGHT - Sexy::PURCHASE_DIALOG_SCROLL_RECT_HEIGHT_OFFSET;
+    v21[0] = *((_DWORD *)a2 + 8);
+    v21[1] = *((_DWORD *)a2 + 9);
+    v21[2] = *((_DWORD *)a2 + 10);
+    v21[3] = *((_DWORD *)a2 + 11);
+    Sexy::Graphics::SetClipRect(a2, &v23);
+    v24 += *(_DWORD *)(*((_DWORD *)this + 82) + 44);
+    v14 = *((_DWORD *)this + 85);
+    Sexy::Color::Color((Sexy::Color *)v34, 40, 50, 90);
+    TodDrawStringWrapped((int)a2, (int)v5, &v23, v14, v34, 2, 0, 1);
+    Sexy::Graphics::SetClipRect(a2, v21);
+    v24 -= *(_DWORD *)(*((_DWORD *)this + 82) + 44);
+    Sexy::Color::Color((Sexy::Color *)v35, 171, 159, 207);
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v35);
+    Sexy::Graphics::SetColorizeImages(a2, 1);
+    v15 = *((_DWORD *)this + 82);
+    v16 = *(_DWORD *)(v15 + 44);
+    if ( v16 < 0 )
+    {
+      Sexy::Graphics::DrawImage(
+        a2,
+        (Image *)Sexy::IMAGE_ALMANAC_PLANTS_TOPGRADIENT,
+        v23,
+        v24,
+        v25,
+        Sexy::PurchaseItemDialog_AlmanacPlantsGradient_Height);
+      v15 = *((_DWORD *)this + 82);
+      v16 = *(_DWORD *)(v15 + 44);
+    }
+    if ( *(_DWORD *)(v15 + 52) + v16 > *(_DWORD *)(*((_DWORD *)this + 83) + 52) )
+      Sexy::Graphics::DrawImage(
+        a2,
+        (Image *)Sexy::IMAGE_ALMANAC_PLANTS_BOTTOMGRADIENT,
+        v23,
+        v26 + v24 + Sexy::PurchaseItemDialog_AlmanacPlantsBottomGradient_Offset_Y,
+        v25,
+        Sexy::PurchaseItemDialog_AlmanacPlantsGradient_Height);
+    Sexy::Graphics::SetColorizeImages(a2, 0);
+  }
+  std::wstring::~wstring(v22);
+}
+
+
+3173. __ZN18PurchaseItemDialogD0Ev  (Address: 0x156f34)
+伪c代码:
+void __fastcall PurchaseItemDialog::~PurchaseItemDialog(PurchaseItemDialog *this)
+{
+  *(_DWORD *)this = off_540318;
+  *((_DWORD *)this + 38) = &off_5404B8;
+  std::wstring::~wstring((char *)this + 336);
+  std::wstring::~wstring((char *)this + 320);
+  LawnDialog::~LawnDialog(this);
+  operator delete(this);
+}
+
+
+3174. __ZN18PurchaseItemDialogD1Ev  (Address: 0x1570bc)
+伪c代码:
+void __fastcall PurchaseItemDialog::~PurchaseItemDialog(PurchaseItemDialog *this)
+{
+  *(_DWORD *)this = off_540318;
+  *((_DWORD *)this + 38) = &off_5404B8;
+  std::wstring::~wstring((char *)this + 336);
+  std::wstring::~wstring((char *)this + 320);
+  LawnDialog::~LawnDialog(this);
+}
+
+
+3175. __ZN18PurchaseItemDialogC1EP7LawnAppP13StoreItemPack9StoreItemSbIwSt11char_traitsIwESaIwEEbb  (Address: 0x15723c)
+伪c代码:
+void __fastcall PurchaseItemDialog::PurchaseItemDialog(int a1, int a2, int a3, int a4, int a5, char a6, int a7)
+{
+  PurchaseItemDialog::PurchaseItemDialog(a1, a2, a3, a4, a5, a6, a7);
+}
+
+
+3176. __GLOBAL__I__ZN18PurchaseItemDialogC2EP7LawnAppP13StoreItemPack9StoreItemSbIwSt11char_traitsIwESaIwEEbb  (Address: 0x157268)
+伪c代码:
+int __fastcall `global constructor keyed to'PurchaseItemDialog::PurchaseItemDialog(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

@@ -1,0 +1,115 @@
+6234. +[GADGestureUtil reachability:]  (Address: 0x267b58)
+伪c代码:
+void __cdecl +[GADGestureUtil reachability:](id a1, SEL a2, unsigned int *a3)
+{
+  const __SCNetworkReachability *v4; // r0
+  const __SCNetworkReachability *v5; // r4
+  sockaddr v6; // [sp+0h] [bp-18h] BYREF
+
+  bzero(&v6, 0x10u);
+  v6.sa_len = 16;
+  v6.sa_family = 2;
+  v4 = SCNetworkReachabilityCreateWithAddress(0, &v6);
+  v5 = v4;
+  if ( v4 )
+  {
+    SCNetworkReachabilityGetFlags(v4, a3);
+    CFRelease(v5);
+  }
+}
+
+------------------------------
+
+6237. +[GADGestureUtil accelerometer:didAccelerate:]  (Address: 0x267c84)
+伪c代码:
+void __cdecl +[GADGestureUtil accelerometer:didAccelerate:](id a1, SEL a2, id a3, id a4)
+{
+  double v6; // r0
+  double v7; // r0
+  double v8; // r0
+  double v9; // r0
+
+  LODWORD(v6) = objc_msgSend(a4, "x");
+  LODWORD(flt_5E8CD0) = (int)(v6 * 100.0);
+  LODWORD(v7) = objc_msgSend(a4, "y");
+  LODWORD(flt_5E8CD4) = (int)(v7 * 100.0);
+  LODWORD(v8) = objc_msgSend(a4, "z");
+  LODWORD(flt_5E8CD8) = (int)(v8 * 100.0);
+  LODWORD(v9) = objc_msgSend(a4, "timestamp");
+  LODWORD(flt_5E8CDC) = (int)v9;
+  objc_msgSend((id)dword_5E8CE0, "accelerometer:didAccelerate:", a3, a4);
+}
+
+------------------------------
+
+6239. +[GADGestureUtil initGestures]  (Address: 0x267d98)
+伪c代码:
+void __cdecl +[GADGestureUtil initGestures](id a1, SEL a2)
+{
+  +[GADGestureUtil chainAccDelegatesIfNeeded](&OBJC_CLASS___GADGestureUtil, "chainAccDelegatesIfNeeded");
+}
+
+------------------------------
+
+6240. +[GADGestureUtil chainAccDelegatesIfNeeded]  (Address: 0x267dc0)
+伪c代码:
+void __cdecl +[GADGestureUtil chainAccDelegatesIfNeeded](id a1, SEL a2)
+{
+  UIAccelerometer *v3; // r4
+  id v4; // r0
+
+  v3 = MEMORY[0x622250](&OBJC_CLASS___UIAccelerometer, "sharedAccelerometer");
+  v4 = MEMORY[0x622254](v3, "delegate");
+  if ( v4 != a1 )
+    dword_5E8CE0 = (int)v4;
+  MEMORY[0x622258](v3, "setDelegate:", a1);
+}
+
+------------------------------
+
+6243. +[GADGestureUtil viewInheritenceHierarchy:maxSize:]  (Address: 0x267e90)
+伪c代码:
+id __cdecl +[GADGestureUtil viewInheritenceHierarchy:maxSize:](id a1, SEL a2, id a3, unsigned int a4)
+{
+  NSMutableString *v5; // r4
+  objc_class *v6; // r5
+  NSString *v7; // r0
+  NSMutableString *v8; // r10
+  NSString *v9; // r0
+
+  if ( !a3 )
+    return &stru_5483C0;
+  v6 = (objc_class *)objc_msgSend(a3, "class");
+  v7 = NSStringFromClass(v6);
+  v8 = MEMORY[0x6212A4](&OBJC_CLASS___NSMutableString, "stringWithString:", v7);
+  while ( MEMORY[0x62225C](v6, "superclass") )
+  {
+    v6 = (objc_class *)MEMORY[0x62225C](v6, "superclass");
+    v9 = NSStringFromClass(v6);
+    MEMORY[0x621864](v8, "appendFormat:", CFSTR(":%@"), v9);
+  }
+  v5 = v8;
+  if ( (unsigned int)MEMORY[0x621E3C](v8, "length") > a4 )
+    return MEMORY[0x621AC4](v8, "substringToIndex:", a4);
+  return v5;
+}
+
+------------------------------
+
+6245. +[GADGestureUtil walkViews:]  (Address: 0x2682c8)
+伪c代码:
+id __cdecl +[GADGestureUtil walkViews:](id a1, SEL a2, id a3)
+{
+  id v4; // r4
+  UIApplication *v5; // r0
+  UIWindow *v6; // r0
+
+  v4 = MEMORY[0x6213D0](&OBJC_CLASS___NSMutableArray, "array");
+  v5 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+  v6 = MEMORY[0x62155C](v5, "keyWindow");
+  DumpViews(v6, v4, (int)a3);
+  return v4;
+}
+
+------------------------------
+

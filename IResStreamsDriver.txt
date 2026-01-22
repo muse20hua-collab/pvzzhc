@@ -1,0 +1,44 @@
+
+7162. __ZN4Sexy17IResStreamsDriverD1Ev  (Address: 0x2cf758)
+伪c代码:
+void __fastcall Sexy::IResStreamsDriver::~IResStreamsDriver(Sexy::IResStreamsDriver *this)
+{
+  *(_DWORD *)this = off_532C78;
+}
+
+
+7163. __ZN4Sexy17IResStreamsDriverD0Ev  (Address: 0x2cf770)
+伪c代码:
+void __fastcall Sexy::IResStreamsDriver::~IResStreamsDriver(Sexy::IResStreamsDriver *this)
+{
+  *(_DWORD *)this = off_532C78;
+  operator delete(this);
+}
+
+
+10964. __ZN4Sexy17IResStreamsDriver22CreateResStreamsDriverEv  (Address: 0x44aba0)
+伪c代码:
+Sexy::BaseResStreamsDriver *__fastcall Sexy::IResStreamsDriver::CreateResStreamsDriver(Sexy::IResStreamsDriver *this)
+{
+  Sexy::BaseResStreamsDriver *v2; // [sp+4h] [bp-94h]
+
+  v2 = (Sexy::BaseResStreamsDriver *)operator new(0x12Cu);
+  Sexy::BaseResStreamsDriver::BaseResStreamsDriver(v2);
+  *(_DWORD *)v2 = off_5477D8;
+  *((_BYTE *)v2 + 292) = 0;
+  return v2;
+}
+
+
+11002. __GLOBAL__I__ZN4Sexy17IResStreamsDriver22CreateResStreamsDriverEv  (Address: 0x44baa0)
+伪c代码:
+int `global constructor keyed to'Sexy::IResStreamsDriver::CreateResStreamsDriver()
+{
+  Sexy::EaseFunction::EaseFunction((int)&_MergedGlobals_120, 1.0, 1.0, 0.5, 0.5);
+  Sexy::EaseFunction::EaseFunction((int)&unk_620494, 0.0, 1.0, 1.0, 1.0);
+  Sexy::EaseFunction::EaseFunction((int)&unk_6204B8, 1.0, 0.0, 0.0, 0.0);
+  Sexy::EaseFunction::EaseFunction((int)&unk_6204DC, 1.0, 1.0, 0.5, 0.5);
+  Sexy::SimpleMemPool::SimpleMemPool(iPhoneOSDecodeTask::msPool, 0x103Cu, 0x20u);
+  return __cxa_atexit((void (__fastcall *)(void *))__tcf_0_94, 0, (void *)&_mh_execute_header);
+}
+

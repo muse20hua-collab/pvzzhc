@@ -1,0 +1,17 @@
+
+8714. __ZN4Sexy5IFileD1Ev  (Address: 0x359b08)
+伪c代码:
+void __fastcall Sexy::IFile::~IFile(Sexy::IFile *this)
+{
+  *(_DWORD *)this = off_5355B8;
+}
+
+
+8715. __ZN4Sexy5IFileD0Ev  (Address: 0x359b20)
+伪c代码:
+void __fastcall Sexy::IFile::~IFile(Sexy::IFile *this)
+{
+  *(_DWORD *)this = off_5355B8;
+  operator delete(this);
+}
+

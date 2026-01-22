@@ -1,0 +1,523 @@
+
+7114. __ZN4Sexy20BaseResStreamsDriver20CreateHoldoverBufferERj  (Address: 0x2cdc54)
+伪c代码:
+Sexy::BaseBufferResource *__fastcall Sexy::BaseResStreamsDriver::CreateHoldoverBuffer(
+        Sexy::BaseResStreamsDriver *this,
+        unsigned int *a2)
+{
+  Sexy::BaseBufferResource *v4; // [sp+Ch] [bp-94h]
+
+  *a2 = (*(int (__fastcall **)(Sexy::BaseResStreamsDriver *, _DWORD))(*(_DWORD *)this + 60))(this, 0);
+  v4 = (Sexy::BaseBufferResource *)operator new(0x18u);
+  Sexy::BaseBufferResource::BaseBufferResource(v4, *a2);
+  return v4;
+}
+
+
+7115. __ZN4Sexy20BaseResStreamsDriver21GetFreeHoldoverBufferEv  (Address: 0x2cdd60)
+伪c代码:
+int __fastcall Sexy::BaseResStreamsDriver::GetFreeHoldoverBuffer(Sexy::BaseResStreamsDriver *this)
+{
+  char *v2; // r4
+  _DWORD *i; // r5
+  int v4; // r8
+  int v5; // r0
+  int *v6; // r1
+  int v7; // r4
+  int v8; // r4
+  _DWORD v10[6]; // [sp+0h] [bp-18h] BYREF
+
+  v2 = (char *)this + 268;
+  for ( i = (_DWORD *)*((_DWORD *)this + 67); i != *((_DWORD **)this + 68); ++i )
+  {
+    v4 = *i;
+    if ( !(*(int (__fastcall **)(_DWORD))(*(_DWORD *)*i + 12))(*i) )
+      return v4;
+  }
+  v5 = (*(int (__fastcall **)(Sexy::BaseResStreamsDriver *, _DWORD *))(*(_DWORD *)this + 92))(this, v10);
+  v10[1] = v5;
+  v6 = (int *)*((_DWORD *)this + 68);
+  if ( v6 == *((int **)this + 69) )
+  {
+    std::vector<Sexy::IResStreamsDriver::TaskResource *>::_M_insert_aux((int)v2, v6);
+    v8 = *((_DWORD *)this + 68);
+  }
+  else
+  {
+    v7 = 0;
+    if ( v6 )
+    {
+      *v6 = v5;
+      v7 = *((_DWORD *)this + 68);
+    }
+    v8 = v7 + 4;
+    *((_DWORD *)this + 68) = v8;
+  }
+  return *(_DWORD *)(v8 - 4);
+}
+
+
+7116. __ZN4Sexy20BaseResStreamsDriver11InitWithAppEPNS_11SexyAppBaseE  (Address: 0x2cde18)
+伪c代码:
+int __fastcall Sexy::BaseResStreamsDriver::InitWithApp(Sexy::BaseResStreamsDriver *this, Sexy::SexyAppBase *a2)
+{
+  int v3; // r2
+  int v4; // r4
+  int v5; // r10
+  unsigned int v6; // r11
+  Sexy::BaseBufferResource **v7; // r1
+  int v8; // r2
+  int v9; // r10
+  unsigned int v10; // r11
+  Sexy::BaseBufferResource **v11; // r1
+  int v12; // r2
+  int v14; // [sp+4h] [bp-CCh]
+  int v15; // [sp+8h] [bp-C8h]
+  char *v16; // [sp+Ch] [bp-C4h]
+  int v17; // [sp+10h] [bp-C0h]
+  int v18; // [sp+10h] [bp-C0h]
+  Sexy::BaseBufferResource *v20; // [sp+20h] [bp-B0h]
+  Sexy::BaseBufferResource *v21; // [sp+24h] [bp-ACh]
+  _DWORD *v22; // [sp+2Ch] [bp-A4h]
+  _DWORD *v23; // [sp+34h] [bp-9Ch]
+  _DWORD *v24; // [sp+3Ch] [bp-94h]
+
+  v15 = (*(int (__fastcall **)(Sexy::BaseResStreamsDriver *))(*(_DWORD *)this + 80))(this);
+  v17 = (*(int (__fastcall **)(Sexy::BaseResStreamsDriver *))(*(_DWORD *)this + 84))(this);
+  v16 = (char *)this + 244;
+  v14 = (*(int (__fastcall **)(Sexy::BaseResStreamsDriver *))(*(_DWORD *)this + 88))(this);
+  v3 = v17;
+  v4 = v15 + v17;
+  if ( v14 )
+    v3 = 0;
+  v18 = v3;
+  if ( !v14 )
+    v4 = v15;
+  v5 = -1;
+  while ( ++v5 < v4 )
+  {
+    v6 = (*(int (__fastcall **)(Sexy::BaseResStreamsDriver *))(*(_DWORD *)this + 68))(this);
+    v20 = (Sexy::BaseBufferResource *)operator new(0x18u);
+    Sexy::BaseBufferResource::BaseBufferResource(v20, v6);
+    v7 = (Sexy::BaseBufferResource **)*((_DWORD *)this + 62);
+    if ( v7 == *((Sexy::BaseBufferResource ***)this + 63) )
+    {
+      std::vector<Sexy::IResStreamsDriver::TaskResource *>::_M_insert_aux((int)v16, v7);
+    }
+    else
+    {
+      v8 = 0;
+      if ( v7 )
+      {
+        *v7 = v20;
+        v8 = *((_DWORD *)this + 62);
+      }
+      *((_DWORD *)this + 62) = v8 + 4;
+    }
+  }
+  v9 = -1;
+  while ( ++v9 < v18 )
+  {
+    v10 = (*(int (__fastcall **)(Sexy::BaseResStreamsDriver *))(*(_DWORD *)this + 72))(this);
+    v21 = (Sexy::BaseBufferResource *)operator new(0x18u);
+    Sexy::BaseBufferResource::BaseBufferResource(v21, v10);
+    v11 = (Sexy::BaseBufferResource **)*((_DWORD *)this + 65);
+    if ( v11 == *((Sexy::BaseBufferResource ***)this + 66) )
+    {
+      std::vector<Sexy::IResStreamsDriver::TaskResource *>::_M_insert_aux((int)this + 256, v11);
+    }
+    else
+    {
+      v12 = 0;
+      if ( v11 )
+      {
+        *v11 = v21;
+        v12 = *((_DWORD *)this + 65);
+      }
+      *((_DWORD *)this + 65) = v12 + 4;
+    }
+  }
+  v22 = (_DWORD *)operator new(0x10u);
+  *v22 = off_532D38;
+  v22[1] = 0;
+  v22[2] = 1;
+  std::string::string((std::string *)(v22 + 3));
+  *v22 = off_532D78;
+  *((_DWORD *)this + 72) = v22;
+  v23 = (_DWORD *)operator new(0x10u);
+  *v23 = off_532D38;
+  v23[1] = 0;
+  v23[2] = 0;
+  std::string::string((std::string *)(v23 + 3));
+  *v23 = off_532DB8;
+  *((_DWORD *)this + 71) = v23;
+  v24 = (_DWORD *)operator new(0x10u);
+  *v24 = off_532D38;
+  v24[1] = 0;
+  v24[2] = 3;
+  std::string::string((std::string *)(v24 + 3));
+  *v24 = off_532DF8;
+  *((_DWORD *)this + 70) = v24;
+  return 1;
+}
+
+
+7117. __ZN4Sexy20BaseResStreamsDriver20CreateDecompressTaskEPNS_17IResStreamsDriver12TaskResourceEjb  (Address: 0x2ce2fc)
+伪c代码:
+unsigned __int8 *__fastcall Sexy::BaseResStreamsDriver::CreateDecompressTask(
+        Sexy::BaseResStreamsDriver *this,
+        Sexy::IResStreamsDriver::TaskResource *a2,
+        unsigned int a3,
+        unsigned __int8 a4)
+{
+  unsigned __int8 *Memory; // [sp+8h] [bp-98h]
+
+  Memory = (unsigned __int8 *)Sexy::SimpleMemPool::GetMemory(
+                                (Sexy::SimpleMemPool *)&BaseDecompressionTask::msPool,
+                                0x34u);
+  *((_DWORD *)Memory + 1) = -1;
+  *((_DWORD *)Memory + 2) = 0;
+  *((_DWORD *)Memory + 3) = this;
+  *((_DWORD *)Memory + 4) = 1;
+  Memory[20] = 0;
+  *((_DWORD *)Memory + 6) = 0;
+  *(_DWORD *)Memory = off_532E38;
+  *((_DWORD *)Memory + 7) = a3;
+  *((_DWORD *)Memory + 8) = *((_DWORD *)this + 72);
+  *((_DWORD *)Memory + 9) = a2;
+  *((_DWORD *)Memory + 10) = 0;
+  Memory[48] = 1;
+  Memory[49] = a4;
+  (*(void (__fastcall **)(Sexy::IResStreamsDriver::TaskResource *))(*(_DWORD *)a2 + 16))(a2);
+  return Memory;
+}
+
+
+7118. __ZN4Sexy20BaseResStreamsDriver20CreateDecompressTaskEPNS_17IResStreamsDriver12TaskResourceEPNS1_4TaskE  (Address: 0x2ce4f8)
+伪c代码:
+unsigned __int8 *__fastcall Sexy::BaseResStreamsDriver::CreateDecompressTask(
+        Sexy::BaseResStreamsDriver *this,
+        Sexy::IResStreamsDriver::TaskResource *a2,
+        Sexy::IResStreamsDriver::Task *a3)
+{
+  int v5; // r6
+  unsigned __int8 *Memory; // [sp+10h] [bp-98h]
+
+  v5 = (*(int (__fastcall **)(Sexy::IResStreamsDriver::Task *))(*(_DWORD *)a3 + 52))(a3);
+  Memory = (unsigned __int8 *)Sexy::SimpleMemPool::GetMemory(
+                                (Sexy::SimpleMemPool *)&BaseDecompressionTask::msPool,
+                                0x34u);
+  *((_DWORD *)Memory + 1) = -1;
+  *((_DWORD *)Memory + 2) = 0;
+  *((_DWORD *)Memory + 3) = this;
+  *((_DWORD *)Memory + 4) = 1;
+  Memory[20] = 0;
+  *((_DWORD *)Memory + 6) = 0;
+  *(_DWORD *)Memory = off_532E38;
+  *((_DWORD *)Memory + 7) = v5;
+  *((_DWORD *)Memory + 8) = *((_DWORD *)this + 72);
+  *((_DWORD *)Memory + 9) = a2;
+  *((_DWORD *)Memory + 10) = 0;
+  Memory[48] = 1;
+  Memory[49] = 0;
+  (*(void (__fastcall **)(Sexy::IResStreamsDriver::TaskResource *))(*(_DWORD *)a2 + 16))(a2);
+  Memory[48] = 0;
+  (*(void (__fastcall **)(_DWORD))(**((_DWORD **)Memory + 8) + 16))(*((_DWORD *)Memory + 8));
+  return Memory;
+}
+
+
+7119. __ZN4Sexy20BaseResStreamsDriver27CreateReadTaskWithoutBufferEPNS_5IFileEPhj  (Address: 0x2ce730)
+伪c代码:
+int __fastcall Sexy::BaseResStreamsDriver::CreateReadTaskWithoutBuffer(
+        Sexy::BaseResStreamsDriver *this,
+        Sexy::IFile *a2,
+        unsigned __int8 *a3,
+        unsigned int a4)
+{
+  int result; // r0
+
+  result = Sexy::SimpleMemPool::GetMemory((Sexy::SimpleMemPool *)&BaseReadWithoutBufferTask::msPool, 0x2Cu);
+  *(_DWORD *)(result + 4) = -1;
+  *(_DWORD *)(result + 8) = 0;
+  *(_DWORD *)(result + 12) = this;
+  *(_DWORD *)(result + 16) = 0;
+  *(_BYTE *)(result + 20) = 0;
+  *(_DWORD *)(result + 24) = 0;
+  *(_DWORD *)result = off_532CD8;
+  *(_DWORD *)(result + 28) = a4;
+  *(_DWORD *)(result + 32) = *((_DWORD *)this + 71);
+  *(_DWORD *)(result + 36) = a3;
+  *(_DWORD *)(result + 40) = a2;
+  return result;
+}
+
+
+7120. __ZN4Sexy20BaseResStreamsDriver14CreateReadTaskEPNS_5IFileEj  (Address: 0x2ce7ac)
+伪c代码:
+unsigned __int8 *__fastcall Sexy::BaseResStreamsDriver::CreateReadTask(
+        Sexy::BaseResStreamsDriver *this,
+        Sexy::IFile *a2,
+        unsigned int a3)
+{
+  unsigned int v4; // r0
+  unsigned __int8 *Memory; // [sp+10h] [bp-98h]
+
+  Memory = (unsigned __int8 *)Sexy::SimpleMemPool::GetMemory(
+                                (Sexy::SimpleMemPool *)&BaseReadIntoBufferTask::msPool,
+                                0x2Cu);
+  *((_DWORD *)Memory + 1) = -1;
+  *((_DWORD *)Memory + 2) = 0;
+  *((_DWORD *)Memory + 3) = this;
+  *((_DWORD *)Memory + 4) = 0;
+  Memory[20] = 0;
+  *((_DWORD *)Memory + 6) = 0;
+  *(_DWORD *)Memory = off_532E98;
+  v4 = (*(int (__fastcall **)(Sexy::BaseResStreamsDriver *))(*(_DWORD *)this + 68))(this);
+  if ( v4 > a3 )
+    v4 = a3;
+  *((_DWORD *)Memory + 7) = v4;
+  *((_DWORD *)Memory + 8) = *((_DWORD *)this + 71);
+  *((_DWORD *)Memory + 9) = 0;
+  *((_DWORD *)Memory + 10) = a2;
+  return Memory;
+}
+
+
+7121. __ZN4Sexy20BaseResStreamsDriver20RunDecompressProcessEv  (Address: 0x2ce9a4)
+伪c代码:
+int __fastcall Sexy::BaseResStreamsDriver::RunDecompressProcess(Sexy::BaseResStreamsDriver *this)
+{
+  int result; // r0
+  int v3; // r0
+  bool v4; // r1
+
+  if ( *((_BYTE *)this + 185) )
+  {
+    inflateReset((z_streamp)((char *)this + 188));
+    *((_DWORD *)this + 47) = 0;
+    *((_DWORD *)this + 48) = 0;
+    *((_BYTE *)this + 185) = 0;
+  }
+  if ( *((_BYTE *)this + 186) )
+  {
+    *((_DWORD *)this + 47) = 0;
+    *((_DWORD *)this + 48) = 0;
+    *((_BYTE *)this + 186) = 0;
+  }
+  result = *((unsigned __int8 *)this + 8);
+  if ( *((_BYTE *)this + 8) )
+  {
+    if ( !*((_DWORD *)this + 47) )
+    {
+      *((_DWORD *)this + 47) = *((_DWORD *)this + 4);
+      *((_DWORD *)this + 48) = *((_DWORD *)this + 6);
+    }
+    *((_DWORD *)this + 50) = *((_DWORD *)this + 5);
+    *((_DWORD *)this + 51) = *((_DWORD *)this + 7);
+    v3 = inflate((z_streamp)((char *)this + 188), 2);
+    *((_DWORD *)this + 3) = *((_DWORD *)this + 7) - *((_DWORD *)this + 51);
+    v4 = 1;
+    if ( v3 != 1 )
+    {
+      if ( v3 )
+        v4 = 0;
+      else
+        v4 = *((_DWORD *)this + 48) == 0;
+    }
+    result = 0;
+    *((_BYTE *)this + 9) = v4;
+    *((_BYTE *)this + 8) = 0;
+  }
+  return result;
+}
+
+
+7122. __ZN4Sexy20BaseResStreamsDriverD0Ev  (Address: 0x2cea78)
+伪c代码:
+void __fastcall Sexy::BaseResStreamsDriver::~BaseResStreamsDriver(Sexy::BaseResStreamsDriver *this)
+{
+  _DWORD *i; // r5
+  _DWORD *j; // r8
+  int v3; // r0
+  int v4; // r0
+  int v5; // r0
+  void *v6; // r0
+  void *v7; // r0
+  void *v8; // r0
+  pthread_mutex_t *v10; // [sp+8h] [bp-98h]
+
+  *(_DWORD *)this = off_545118;
+  *((_BYTE *)this + 8) = 0;
+  *((_BYTE *)this + 187) = 0;
+  *((_BYTE *)this + 184) = 1;
+  v10 = (pthread_mutex_t *)((char *)this + 32);
+  pthread_mutex_lock((pthread_mutex_t *)((char *)this + 32));
+  *((_DWORD *)this + 26) = 1;
+  pthread_cond_signal((pthread_cond_t *)((char *)this + 76));
+  pthread_mutex_unlock(v10);
+  for ( i = (_DWORD *)*((_DWORD *)this + 61); i != *((_DWORD **)this + 62); ++i )
+  {
+    if ( *i )
+      (*(void (__fastcall **)(_DWORD))(*(_DWORD *)*i + 4))(*i);
+  }
+  *((_DWORD *)this + 62) = *((_DWORD *)this + 61);
+  for ( j = (_DWORD *)*((_DWORD *)this + 64); j != *((_DWORD **)this + 65); ++j )
+  {
+    if ( *j )
+      (*(void (__fastcall **)(_DWORD))(*(_DWORD *)*j + 4))(*j);
+  }
+  *((_DWORD *)this + 62) = *((_DWORD *)this + 61);
+  v3 = *((_DWORD *)this + 72);
+  if ( v3 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v3 + 4))(v3);
+  v4 = *((_DWORD *)this + 71);
+  if ( v4 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v4 + 4))(v4);
+  v5 = *((_DWORD *)this + 70);
+  if ( v5 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v5 + 4))(v5);
+  v6 = (void *)*((_DWORD *)this + 67);
+  if ( v6 )
+    operator delete(v6);
+  v7 = (void *)*((_DWORD *)this + 64);
+  if ( v7 )
+    operator delete(v7);
+  v8 = (void *)*((_DWORD *)this + 61);
+  if ( v8 )
+    operator delete(v8);
+  pthread_cond_destroy((pthread_cond_t *)((char *)this + 152));
+  pthread_mutex_destroy((pthread_mutex_t *)((char *)this + 108));
+  pthread_cond_destroy((pthread_cond_t *)((char *)this + 76));
+  pthread_mutex_destroy(v10);
+  operator delete(this);
+}
+
+
+7123. __ZN4Sexy20BaseResStreamsDriverD1Ev  (Address: 0x2cee34)
+伪c代码:
+void __fastcall Sexy::BaseResStreamsDriver::~BaseResStreamsDriver(Sexy::BaseResStreamsDriver *this)
+{
+  Sexy::BaseResStreamsDriver::~BaseResStreamsDriver(this);
+}
+
+
+7124. __ZN4Sexy20BaseResStreamsDriverD2Ev  (Address: 0x2cee44)
+伪c代码:
+void __fastcall Sexy::BaseResStreamsDriver::~BaseResStreamsDriver(Sexy::BaseResStreamsDriver *this)
+{
+  _DWORD *i; // r5
+  _DWORD *j; // r8
+  int v3; // r0
+  int v4; // r0
+  int v5; // r0
+  void *v6; // r0
+  void *v7; // r0
+  void *v8; // r0
+  pthread_mutex_t *v10; // [sp+8h] [bp-98h]
+
+  *(_DWORD *)this = off_545118;
+  *((_BYTE *)this + 8) = 0;
+  *((_BYTE *)this + 187) = 0;
+  *((_BYTE *)this + 184) = 1;
+  v10 = (pthread_mutex_t *)((char *)this + 32);
+  pthread_mutex_lock((pthread_mutex_t *)((char *)this + 32));
+  *((_DWORD *)this + 26) = 1;
+  pthread_cond_signal((pthread_cond_t *)((char *)this + 76));
+  pthread_mutex_unlock(v10);
+  for ( i = (_DWORD *)*((_DWORD *)this + 61); i != *((_DWORD **)this + 62); ++i )
+  {
+    if ( *i )
+      (*(void (__fastcall **)(_DWORD))(*(_DWORD *)*i + 4))(*i);
+  }
+  *((_DWORD *)this + 62) = *((_DWORD *)this + 61);
+  for ( j = (_DWORD *)*((_DWORD *)this + 64); j != *((_DWORD **)this + 65); ++j )
+  {
+    if ( *j )
+      (*(void (__fastcall **)(_DWORD))(*(_DWORD *)*j + 4))(*j);
+  }
+  *((_DWORD *)this + 62) = *((_DWORD *)this + 61);
+  v3 = *((_DWORD *)this + 72);
+  if ( v3 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v3 + 4))(v3);
+  v4 = *((_DWORD *)this + 71);
+  if ( v4 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v4 + 4))(v4);
+  v5 = *((_DWORD *)this + 70);
+  if ( v5 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v5 + 4))(v5);
+  v6 = (void *)*((_DWORD *)this + 67);
+  if ( v6 )
+    operator delete(v6);
+  v7 = (void *)*((_DWORD *)this + 64);
+  if ( v7 )
+    operator delete(v7);
+  v8 = (void *)*((_DWORD *)this + 61);
+  if ( v8 )
+    operator delete(v8);
+  pthread_cond_destroy((pthread_cond_t *)((char *)this + 152));
+  pthread_mutex_destroy((pthread_mutex_t *)((char *)this + 108));
+  pthread_cond_destroy((pthread_cond_t *)((char *)this + 76));
+  pthread_mutex_destroy(v10);
+}
+
+
+7125. __ZN4Sexy20BaseResStreamsDriverC2Ev  (Address: 0x2cf1f8)
+伪c代码:
+void __fastcall Sexy::BaseResStreamsDriver::BaseResStreamsDriver(Sexy::BaseResStreamsDriver *this)
+{
+  *(_DWORD *)this = off_545118;
+  *((_BYTE *)this + 8) = 0;
+  *((_DWORD *)this + 26) = 0;
+  pthread_mutex_init((pthread_mutex_t *)((char *)this + 32), 0);
+  pthread_cond_init((pthread_cond_t *)((char *)this + 76), 0);
+  *((_DWORD *)this + 45) = 0;
+  pthread_mutex_init((pthread_mutex_t *)((char *)this + 108), 0);
+  pthread_cond_init((pthread_cond_t *)((char *)this + 152), 0);
+  *((_BYTE *)this + 184) = 0;
+  *((_BYTE *)this + 185) = 1;
+  *((_BYTE *)this + 186) = 1;
+  *((_BYTE *)this + 187) = 0;
+  memset((char *)this + 244, 0, 0x24u);
+}
+
+
+7128. __ZN4Sexy20BaseResStreamsDriver17GetReadBufferSizeEv  (Address: 0x2cf434)
+伪c代码:
+int __fastcall Sexy::BaseResStreamsDriver::GetReadBufferSize(Sexy::BaseResStreamsDriver *this)
+{
+  return 0x4000;
+}
+
+
+7129. __ZN4Sexy20BaseResStreamsDriver23GetDecompressBufferSizeEv  (Address: 0x2cf43c)
+伪c代码:
+int __fastcall Sexy::BaseResStreamsDriver::GetDecompressBufferSize(Sexy::BaseResStreamsDriver *this)
+{
+  return 0x10000;
+}
+
+
+7130. __ZN4Sexy20BaseResStreamsDriver18GetReadBufferCountEv  (Address: 0x2cf444)
+伪c代码:
+int __fastcall Sexy::BaseResStreamsDriver::GetReadBufferCount(Sexy::BaseResStreamsDriver *this)
+{
+  return 2;
+}
+
+
+7131. __ZN4Sexy20BaseResStreamsDriver24GetDecompressBufferCountEv  (Address: 0x2cf44c)
+伪c代码:
+int __fastcall Sexy::BaseResStreamsDriver::GetDecompressBufferCount(Sexy::BaseResStreamsDriver *this)
+{
+  return 2;
+}
+
+
+10987. __ZN4Sexy20BaseResStreamsDriver34AreReadAndDecompressBuffersUnifiedEv  (Address: 0x44b570)
+伪c代码:
+int __fastcall Sexy::BaseResStreamsDriver::AreReadAndDecompressBuffersUnified(Sexy::BaseResStreamsDriver *this)
+{
+  return 0;
+}
+

@@ -1,0 +1,401 @@
+5532. -[GADInterstitial private]  (Address: 0x2520b8)
+伪c代码:
+id __cdecl -[GADInterstitial private](GADInterstitial *self, SEL a2)
+{
+  return +[GADPrivateUtilities privateObjectForKey:](&OBJC_CLASS___GADPrivateUtilities, "privateObjectForKey:", self);
+}
+
+------------------------------
+
+5533. -[GADInterstitial webAction:]  (Address: 0x2520dc)
+伪c代码:
+void __cdecl -[GADInterstitial webAction:](GADInterstitial *self, SEL a2, id a3)
+{
+  id v4; // r0
+  id v5; // r0
+  id v6; // r0
+
+  v4 = objc_msgSend(a3, "userInfo");
+  v5 = objc_msgSend(v4, "objectForKey:", CFSTR("a"));
+  if ( !v5 || (unsigned __int8)objc_msgSend(v5, "isEqualToString:", CFSTR("open")) )
+  {
+    v6 = -[GADInterstitial private](self, "private");
+    objc_msgSend(v6, "cancelPendingActions");
+  }
+}
+
+------------------------------
+
+5534. -[GADInterstitial privateRequest]  (Address: 0x252158)
+伪c代码:
+id __cdecl -[GADInterstitial privateRequest](GADInterstitial *self, SEL a2)
+{
+  return self->request_;
+}
+
+------------------------------
+
+5535. -[GADInterstitial init]  (Address: 0x252168)
+伪c代码:
+GADInterstitial *__cdecl -[GADInterstitial init](GADInterstitial *self, SEL a2)
+{
+  GADInterstitial *v2; // r4
+  UIScreen *v3; // r1
+  GADObjectPrivate *v4; // r0
+  GADObjectPrivate *v5; // r5
+  id v6; // r8
+  __CFString *v7; // r5
+  id v8; // r0
+  id v9; // r0
+  __int64 v11; // [sp+8h] [bp-28h] BYREF
+  __int64 v12; // [sp+10h] [bp-20h]
+  objc_super v13; // [sp+18h] [bp-18h] BYREF
+
+  v13.receiver = self;
+  v13.super_class = (Class)&OBJC_CLASS___GADInterstitial;
+  v2 = -[GADInterstitial init](&v13, "init");
+  if ( v2 )
+  {
+    v3 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+    if ( v3 )
+    {
+      objc_msgSend_stret(&v11, (SEL)v3, "bounds");
+    }
+    else
+    {
+      v11 = 0;
+      v12 = 0;
+    }
+    v4 = MEMORY[0x621D94](&OBJC_CLASS___GADObjectPrivate, "alloc");
+    v5 = -[GADObjectPrivate initWithFrame:](v4, "initWithFrame:", (_DWORD)v11, HIDWORD(v11), (_DWORD)v12, HIDWORD(v12));
+    +[GADPrivateUtilities setPrivateObject:forKey:](
+      &OBJC_CLASS___GADPrivateUtilities,
+      "setPrivateObject:forKey:",
+      v5,
+      v2);
+    MEMORY[0x621D98](v5, "release");
+    v6 = MEMORY[0x621CC8](&OBJC_CLASS___GADNotificationCenter, "defaultCenter");
+    v7 = GADWebViewDelegateDidReceiveWebAction[0];
+    v8 = -[GADInterstitial private](v2, "private");
+    v9 = objc_msgSend(v8, "webView");
+    objc_msgSend(v6, "addObserver:selector:name:object:", v2, "webAction:", v7, v9);
+  }
+  return v2;
+}
+
+------------------------------
+
+5536. -[GADInterstitial dealloc]  (Address: 0x2522c4)
+伪c代码:
+void __cdecl -[GADInterstitial dealloc](GADInterstitial *self, SEL a2)
+{
+  id v3; // r0
+  NSNotificationCenter *v4; // r0
+  id v5; // r0
+  objc_super v6; // [sp+0h] [bp-14h] BYREF
+
+  MEMORY[0x621D9C](self->request_, "release");
+  self->request_ = 0;
+  v3 = -[GADInterstitial private](self, "private");
+  objc_msgSend(v3, "cancelPendingAndFutureActions");
+  v4 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  MEMORY[0x621AA8](v4, "removeObserver:", self);
+  +[GADPrivateUtilities removePrivateObjectForKey:](
+    &OBJC_CLASS___GADPrivateUtilities,
+    "removePrivateObjectForKey:",
+    self);
+  v5 = MEMORY[0x621CC8](&OBJC_CLASS___GADNotificationCenter, "defaultCenter");
+  objc_msgSend(v5, "removeObserver:", self);
+  v6.receiver = self;
+  v6.super_class = (Class)&OBJC_CLASS___GADInterstitial;
+  -[GADInterstitial dealloc](&v6, "dealloc");
+}
+
+------------------------------
+
+5537. -[GADInterstitial setAdUnitID:]  (Address: 0x2523a4)
+伪c代码:
+void __cdecl -[GADInterstitial setAdUnitID:](GADInterstitial *self, SEL a2, id a3)
+{
+  id v4; // r0
+
+  v4 = -[GADInterstitial private](self, "private");
+  objc_msgSend(v4, "setAdUnitID:", a3);
+}
+
+------------------------------
+
+5538. -[GADInterstitial adUnitID]  (Address: 0x2523d0)
+伪c代码:
+NSString *__cdecl -[GADInterstitial adUnitID](GADInterstitial *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADInterstitial private](self, "private");
+  return (NSString *)objc_msgSend(v2, "adUnitID");
+}
+
+------------------------------
+
+5539. -[GADInterstitial setDelegate:]  (Address: 0x2523f8)
+伪c代码:
+void __cdecl -[GADInterstitial setDelegate:](GADInterstitial *self, SEL a2, id a3)
+{
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+
+  v5 = -[GADInterstitial private](self, "private");
+  v6 = objc_msgSend(v5, "delegateManager");
+  objc_msgSend(v6, "setInterstitialDelegate:", a3);
+  v7 = -[GADInterstitial private](self, "private");
+  v8 = objc_msgSend(v7, "delegateManager");
+  objc_msgSend(v8, "setInterstitial:", self);
+}
+
+------------------------------
+
+5540. -[GADInterstitial delegate]  (Address: 0x252464)
+伪c代码:
+GADInterstitialDelegate *__cdecl -[GADInterstitial delegate](GADInterstitial *self, SEL a2)
+{
+  id v2; // r0
+  id v3; // r0
+
+  v2 = -[GADInterstitial private](self, "private");
+  v3 = objc_msgSend(v2, "delegateManager");
+  return (GADInterstitialDelegate *)objc_msgSend(v3, "interstitialDelegate");
+}
+
+------------------------------
+
+5541. -[GADInterstitial sendInterstitialError:]  (Address: 0x25249c)
+伪c代码:
+void __cdecl -[GADInterstitial sendInterstitialError:](GADInterstitial *self, SEL a2, id a3)
+{
+  id v5; // r0
+  NSString *v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  id v10; // r0
+
+  v5 = objc_msgSend(a3, "localizedDescription");
+  v6 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("%@"), v5);
+  +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v6);
+  v7 = -[GADInterstitial private](self, "private");
+  objc_msgSend(v7, "cancelPendingActions");
+  v8 = -[GADInterstitial private](self, "private");
+  objc_msgSend(v8, "changeState:", 7);
+  v9 = -[GADInterstitial private](self, "private");
+  v10 = objc_msgSend(v9, "delegateManager");
+  objc_msgSend(v10, "didFailToReceiveAdWithError:", a3);
+}
+
+------------------------------
+
+5542. -[GADInterstitial sendInterstitialUsageError]  (Address: 0x252574)
+伪c代码:
+void __cdecl -[GADInterstitial sendInterstitialUsageError](GADInterstitial *self, SEL a2)
+{
+  id v3; // r0
+  GADRequestError *v4; // r0
+
+  v3 = -[GADInterstitial privateRequest](self, "privateRequest");
+  v4 = +[GADRequestError errorWithCode:request:](&OBJC_CLASS___GADRequestError, "errorWithCode:request:", 6, v3);
+  -[GADInterstitial sendInterstitialError:](self, "sendInterstitialError:", v4);
+}
+
+------------------------------
+
+5543. -[GADInterstitial loadRequest:]  (Address: 0x2525c4)
+伪c代码:
+void __cdecl -[GADInterstitial loadRequest:](GADInterstitial *self, SEL a2, id a3)
+{
+  id v5; // r0
+
+  -[GADInterstitial setRequest:](self, "setRequest:", a3);
+  if ( -[GADInterstitial hasBeenUsed](self, "hasBeenUsed") )
+  {
+    -[GADInterstitial sendInterstitialUsageError](self, "sendInterstitialUsageError");
+  }
+  else
+  {
+    v5 = -[GADInterstitial private](self, "private");
+    objc_msgSend(v5, "loadRequest:", a3);
+  }
+}
+
+------------------------------
+
+5544. -[GADInterstitial isReady]  (Address: 0x252634)
+伪c代码:
+char __cdecl -[GADInterstitial isReady](GADInterstitial *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADInterstitial private](self, "private");
+  return objc_msgSend(v2, "state") == (id)6;
+}
+
+------------------------------
+
+5545. -[GADInterstitial presentFromRootViewController:]  (Address: 0x252664)
+伪c代码:
+void __cdecl -[GADInterstitial presentFromRootViewController:](GADInterstitial *self, SEL a2, id a3)
+{
+  id v5; // r6
+  id v6; // r0
+  id v7; // r5
+  id v8; // r0
+  id v9; // r0
+  GADWebAppViewController *v10; // r4
+  id v11; // r0
+  GADWebAppViewController *v12; // r5
+  id v13; // r0
+  id v14; // r0
+  id v15; // r6
+  GADClickTrackerCollection *v16; // r0
+  NSString *v17; // r0
+
+  if ( -[GADInterstitial hasBeenUsed](self, "hasBeenUsed") )
+  {
+    -[GADInterstitial sendInterstitialUsageError](self, "sendInterstitialUsageError");
+  }
+  else
+  {
+    v5 = -[GADInterstitial private](self, "private");
+    if ( (unsigned __int8)objc_msgSend(v5, "isMediating") )
+    {
+      v6 = objc_msgSend(v5, "adMediationGlue");
+      v7 = objc_msgSend(v6, "gadmAdUnit");
+      v8 = MEMORY[0x621DA0](&OBJC_CLASS___GADMInterstitial, "class");
+      if ( (unsigned __int8)objc_msgSend(v7, "isKindOfClass:", v8) )
+      {
+        objc_msgSend(v7, "presentFromRootViewController:", a3);
+        self->hasBeenUsed_ = 1;
+      }
+    }
+    else if ( -[GADInterstitial isReady](self, "isReady") )
+    {
+      v9 = objc_msgSend(v5, "webView");
+      objc_msgSend(v9, "setDelegate:", 0);
+      v10 = MEMORY[0x621CEC](&OBJC_CLASS___GADWebAppViewController, "alloc");
+      v11 = objc_msgSend(v5, "webView");
+      v12 = -[GADWebAppViewController initWithWebView:](v10, "initWithWebView:", v11);
+      v13 = objc_msgSend(v5, "delegateManager");
+      -[GADViewController setDelegateManager:](v12, "setDelegateManager:", v13);
+      v14 = objc_msgSend(v5, "supportedOrientations");
+      -[GADViewController setSupportedOrientations:](v12, "setSupportedOrientations:", v14);
+      -[GADWebAppViewController setAdController:](v12, "setAdController:", v5);
+      objc_msgSend(v5, "setWebView:", 0);
+      v15 = objc_msgSend(v5, "pendingTrackingURLs");
+      v16 = +[GADClickTrackerCollection sharedInstance](&OBJC_CLASS___GADClickTrackerCollection, "sharedInstance");
+      -[GADClickTrackerCollection trackURLs:](v16, "trackURLs:", v15);
+      -[GADViewController presentFromViewController:](v12, "presentFromViewController:", a3);
+      self->hasBeenUsed_ = 1;
+      MEMORY[0x621DA4](v12, "release");
+    }
+    else
+    {
+      v17 = MEMORY[0x621344](
+              &OBJC_CLASS___NSString,
+              "stringWithFormat:",
+              CFSTR("Cannot present interstitial.  It is not ready."));
+      +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v17);
+    }
+  }
+}
+
+------------------------------
+
+5546. -[GADInterstitial loadAndDisplayRequest:usingWindow:initialImage:]  (Address: 0x252904)
+伪c代码:
+void __cdecl -[GADInterstitial loadAndDisplayRequest:usingWindow:initialImage:](
+        GADInterstitial *self,
+        SEL a2,
+        id a3,
+        id a4,
+        id a5)
+{
+  NSUserDefaults *v8; // r4
+  double v9; // d8
+  float v10; // r0
+  GADInterstitialAppController *v11; // r0
+  GADInterstitialAppController *v12; // r0
+  GADInterstitialAppController *v13; // r4
+  id v14; // r0
+  id v15; // r0
+  id v16; // r0
+  NSString *v17; // r2
+
+  -[GADInterstitial setRequest:](self, "setRequest:", a3);
+  if ( -[GADInterstitial hasBeenUsed](self, "hasBeenUsed") )
+  {
+    -[GADInterstitial sendInterstitialUsageError](self, "sendInterstitialUsageError");
+    return;
+  }
+  v8 = MEMORY[0x621288](&OBJC_CLASS___NSUserDefaults, "standardUserDefaults");
+  if ( !MEMORY[0x621290](v8, "objectForKey:", CFSTR("applicationTimeout")) )
+  {
+    v9 = 5.0;
+LABEL_7:
+    v11 = MEMORY[0x621DA8](&OBJC_CLASS___GADInterstitialAppController, "alloc");
+    v12 = -[GADInterstitialAppController initWithWindow:image:timeout:interstitial:](
+            v11,
+            "initWithWindow:image:timeout:interstitial:",
+            a4,
+            a5,
+            (int)v9,
+            self);
+    v13 = MEMORY[0x621DB0](v12, "autorelease");
+    v14 = -[GADInterstitial private](self, "private");
+    v15 = objc_msgSend(v14, "delegateManager");
+    objc_msgSend(v15, "setSdkInterstitialDelegate:", v13);
+    v16 = -[GADInterstitial private](self, "private");
+    objc_msgSend(v16, "loadRequest:", a3);
+    return;
+  }
+  v10 = COERCE_FLOAT(MEMORY[0x621DAC](v8, "floatForKey:", CFSTR("applicationTimeout")));
+  if ( v10 > 0.0 )
+  {
+    v9 = v10;
+    goto LABEL_7;
+  }
+  v17 = MEMORY[0x621344](
+          &OBJC_CLASS___NSString,
+          "stringWithFormat:",
+          CFSTR("Interstitial has zero timeout.  Not displaying."));
+  +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v17);
+}
+
+------------------------------
+
+5547. -[GADInterstitial hasBeenUsed]  (Address: 0x252abc)
+伪c代码:
+char __cdecl -[GADInterstitial hasBeenUsed](GADInterstitial *self, SEL a2)
+{
+  return self->hasBeenUsed_;
+}
+
+------------------------------
+
+5548. -[GADInterstitial request]  (Address: 0x252acc)
+伪c代码:
+GADRequest *__cdecl -[GADInterstitial request](GADInterstitial *self, SEL a2)
+{
+  return self->request_;
+}
+
+------------------------------
+
+5549. -[GADInterstitial setRequest:]  (Address: 0x252adc)
+伪c代码:
+void __cdecl -[GADInterstitial setRequest:](GADInterstitial *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 0);
+}
+
+------------------------------
+

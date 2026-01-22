@@ -1,0 +1,21 @@
+
+6762. __ZN9PFindDataD1Ev  (Address: 0x2b2e8c)
+伪c代码:
+void __fastcall PFindData::~PFindData(PFindData *this)
+{
+  *(_DWORD *)this = off_532B28;
+  std::string::~string((PFindData *)((char *)this + 16));
+  std::string::~string((PFindData *)((char *)this + 12));
+}
+
+
+6763. __ZN9PFindDataD0Ev  (Address: 0x2b2fb8)
+伪c代码:
+void __fastcall PFindData::~PFindData(PFindData *this)
+{
+  *(_DWORD *)this = off_532B28;
+  std::string::~string((PFindData *)((char *)this + 16));
+  std::string::~string((PFindData *)((char *)this + 12));
+  operator delete(this);
+}
+

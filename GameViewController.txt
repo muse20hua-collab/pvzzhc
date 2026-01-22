@@ -1,0 +1,139 @@
+7190. -[GameViewController supportedInterfaceOrientations]  (Address: 0x2d00f0)
+伪c代码:
+unsigned int __cdecl -[GameViewController supportedInterfaceOrientations](GameViewController *self, SEL a2)
+{
+  return 24;
+}
+
+------------------------------
+
+7191. -[GameViewController willRotateToInterfaceOrientation:duration:]  (Address: 0x2d00f8)
+伪c代码:
+void __cdecl -[GameViewController willRotateToInterfaceOrientation:duration:](
+        GameViewController *self,
+        SEL a2,
+        int a3,
+        double a4)
+{
+  if ( !self->_lockViewOrientation )
+    self->mToOrientation = a3;
+}
+
+------------------------------
+
+7192. -[GameViewController willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:]  (Address: 0x2d0124)
+伪c代码:
+void __cdecl -[GameViewController willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:](
+        GameViewController *self,
+        SEL a2,
+        int a3,
+        double a4)
+{
+  ;
+}
+
+------------------------------
+
+7193. -[GameViewController willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:]  (Address: 0x2d0128)
+伪c代码:
+void __cdecl -[GameViewController willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:](
+        GameViewController *self,
+        SEL a2,
+        int a3,
+        double a4)
+{
+  ;
+}
+
+------------------------------
+
+7194. -[GameViewController lockViewOrientation]  (Address: 0x2d012c)
+伪c代码:
+char __cdecl -[GameViewController lockViewOrientation](GameViewController *self, SEL a2)
+{
+  return self->_lockViewOrientation;
+}
+
+------------------------------
+
+7195. -[GameViewController setLockViewOrientation:]  (Address: 0x2d0144)
+伪c代码:
+void __cdecl -[GameViewController setLockViewOrientation:](GameViewController *self, SEL a2, char a3)
+{
+  self->_lockViewOrientation = a3;
+}
+
+------------------------------
+
+7196. -[GameViewController loadView]  (Address: 0x2d0158)
+伪c代码:
+void __cdecl -[GameViewController loadView](GameViewController *self, SEL a2)
+{
+  UIScreen *v3; // r0
+  GameView *v4; // r0
+  GameView *v5; // r5
+  _DWORD v6[6]; // [sp+10h] [bp-18h] BYREF
+
+  v3 = MEMORY[0x6212D8](&OBJC_CLASS___UIScreen, "mainScreen");
+  objc_msgSend_stret(v6, (SEL)v3, "bounds");
+  v4 = MEMORY[0x62226C](&OBJC_CLASS___GameView, "alloc");
+  v5 = -[GameView initWithFrame:pixelFormat:](
+         v4,
+         "initWithFrame:pixelFormat:",
+         v6[0],
+         v6[1],
+         v6[2],
+         v6[3],
+         kEAGLColorFormatRGB565);
+  MEMORY[0x622270](self, "setView:", v5);
+  -[GameView setLockBounds:](v5, "setLockBounds:", 1);
+  MEMORY[0x622274](v5, "setMultipleTouchEnabled:", 1);
+  MEMORY[0x622278](v5, "release");
+}
+
+------------------------------
+
+7197. -[GameViewController shouldAutorotate]  (Address: 0x2d0258)
+伪c代码:
+char __cdecl -[GameViewController shouldAutorotate](GameViewController *self, SEL a2)
+{
+  char v2; // r1
+  UIApplication *v3; // r0
+  Sexy *v4; // r0
+  int v5; // r1
+
+  v2 = 0;
+  if ( !self->_lockViewOrientation )
+  {
+    v3 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    v4 = MEMORY[0x621660](v3, "statusBarOrientation");
+    return Sexy::Bridge_IsUIOrientationAllowed(v4, v5) != 0;
+  }
+  return v2;
+}
+
+------------------------------
+
+7198. -[GameViewController shouldAutorotateToInterfaceOrientation:]  (Address: 0x2d02c0)
+伪c代码:
+char __cdecl -[GameViewController shouldAutorotateToInterfaceOrientation:](GameViewController *self, SEL a2, int a3)
+{
+  char v3; // r3
+
+  v3 = 0;
+  if ( !self->_lockViewOrientation )
+    return Sexy::Bridge_IsUIOrientationAllowed((Sexy *)a3, 160) != 0;
+  return v3;
+}
+
+------------------------------
+
+7199. -[GameViewController didRotateFromInterfaceOrientation:]  (Address: 0x2d0300)
+伪c代码:
+void __cdecl -[GameViewController didRotateFromInterfaceOrientation:](GameViewController *self, SEL a2, int a3)
+{
+  Sexy::Bridge_RotateUI((Sexy *)a3, self->mToOrientation, a3);
+}
+
+------------------------------
+

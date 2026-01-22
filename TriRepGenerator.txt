@@ -1,0 +1,254 @@
+
+11143. __ZN15TriRepGenerator13GenerateLevelEPN4Sexy11MemoryImage6TriRep5LevelEPS1_iib  (Address: 0x463e14)
+伪c代码:
+bool __fastcall TriRepGenerator::GenerateLevel(int a1, int *a2, _DWORD *a3, int a4, int a5, int a6)
+{
+  float32x2_t v6; // d0
+  float32x2_t v7; // d1
+  float32x2_t v8; // d2
+  float32x2_t v9; // d3
+  float32x2_t v10; // d4
+  float32x2_t v11; // d5
+  float32x2_t v12; // d6
+  int32x2_t v13; // d7
+  int32x2_t v14; // d8
+  int32x2_t v15; // d9
+  float32x2_t v16; // d10
+  float32x2_t v17; // d11
+  int v18; // r0
+  int v19; // r3
+  int v20; // r4
+  _DWORD *v21; // r1
+  int v22; // r0
+  int v23; // r8
+  __int32 v24; // r0
+  __int32 v25; // r1
+  int v26; // r2
+  __int32 *v27; // r2
+  __int32 *v28; // r10
+  int v29; // r1
+  int v30; // r0
+  int v31; // r0
+  __int32 *v32; // r1
+  int v33; // r0
+  int v34; // r2
+  float32x2_t v35; // d7
+  float32x2_t v36; // d6
+  float32x2_t v37; // d7
+  float32x2_t v38; // d6
+  float32x2_t v39; // d7
+  void **v40; // r8
+  void **v41; // r10
+  int v42; // r6
+  int v43; // r1
+  int v45; // [sp+10h] [bp-110h]
+  int v46; // [sp+14h] [bp-10Ch]
+  int i; // [sp+20h] [bp-100h]
+  int v50; // [sp+24h] [bp-FCh]
+  int v51; // [sp+28h] [bp-F8h]
+  int v52; // [sp+28h] [bp-F8h]
+  int *v54; // [sp+30h] [bp-F0h] BYREF
+  _DWORD v55[3]; // [sp+34h] [bp-ECh] BYREF
+  int v56[4]; // [sp+40h] [bp-E0h] BYREF
+  __int32 v57; // [sp+50h] [bp-D0h] BYREF
+  __int32 v58; // [sp+54h] [bp-CCh]
+  int v59; // [sp+58h] [bp-C8h]
+  int v60; // [sp+5Ch] [bp-C4h]
+  int v61[4]; // [sp+60h] [bp-C0h] BYREF
+  _DWORD v62[4]; // [sp+70h] [bp-B0h] BYREF
+  void **v63; // [sp+80h] [bp-A0h]
+  void **v64; // [sp+84h] [bp-9Ch]
+  int **v65; // [sp+88h] [bp-98h]
+  void ***v66; // [sp+8Ch] [bp-94h]
+
+  v51 = 0;
+  if ( a2 )
+  {
+    *a2 = a4;
+    a2[1] = a5;
+    v18 = a3[8];
+    a2[2] = v18;
+    v19 = a3[7];
+    a2[3] = v19;
+    std::vector<Sexy::MemoryImage::TriRep::Level::Region>::reserve(a2 + 4, v18 * v19);
+    v20 = a3[10];
+    if ( v20 )
+    {
+      v52 = a3[11];
+      v46 = a3[14] - a3[12];
+      v50 = a3[12];
+      v45 = a3[13] - v52;
+    }
+    else
+    {
+      v20 = (int)a3;
+      v45 = a3[5];
+      v46 = a3[6];
+      v52 = 0;
+      v50 = 0;
+    }
+    v63 = (void **)v62;
+    v64 = (void **)v56;
+    v65 = &v54;
+    v66 = (void ***)v55;
+    for ( i = 0; ; ++i )
+    {
+      v42 = 0;
+      if ( a2[3] <= i )
+        break;
+      while ( 1 )
+      {
+        v43 = a2[2];
+        if ( v43 <= v42 )
+          break;
+        v59 = v45 / v43;
+        v60 = v46 / a2[3];
+        memset(v61, 0, sizeof(v61));
+        v57 = v52 + v45 / v43 * v42;
+        v58 = v50 + v60 * i;
+        *v63 = 0;
+        v62[1] = 0;
+        v62[2] = 0;
+        v21 = (_DWORD *)a2[5];
+        if ( v21 == (_DWORD *)a2[6] )
+        {
+          std::vector<Sexy::MemoryImage::TriRep::Level::Region>::_M_insert_aux(a2 + 4, v21, v61);
+          if ( *v63 )
+            operator delete(*v63);
+        }
+        else
+        {
+          v22 = 0;
+          if ( v21 )
+          {
+            *v21 = 0;
+            v21[1] = 0;
+            v21[2] = 0;
+            v21[3] = 0;
+            v21[4] = 0;
+            v21[5] = 0;
+            v21[6] = 0;
+            v22 = a2[5];
+          }
+          a2[5] = v22 + 28;
+        }
+        v23 = a2[5];
+        v24 = v57;
+        v25 = v58;
+        v26 = v59;
+        *(_DWORD *)(v23 - 16) = v60;
+        *(_DWORD *)(v23 - 20) = v26;
+        v27 = (__int32 *)(v23 - 24);
+        v28 = (__int32 *)(v23 - 28);
+        *v27 = v25;
+        *v28 = v24;
+        *v28 = *(_DWORD *)(v23 - 28) - v52;
+        *v27 = *(_DWORD *)(v23 - 24) - v50;
+        *v64 = 0;
+        v56[1] = 0;
+        v56[2] = 0;
+        TriRepGenerator::CoverageGrid::InitFromImage(v56, v20, &v57, a4, a5, a6, 85.0);
+        if ( *v64 )
+        {
+          *v65 = 0;
+          *v66 = 0;
+          v55[1] = 0;
+          v55[2] = 0;
+          TriRepGenerator::SpanSet::InitFromCoverageGrid((int *)&v54, v56);
+          TriRepGenerator::SpanSet::GroupMonotoneSpans(&v54);
+          TriRepGenerator::SpanSet::ConvertToTris((int *)&v54, (_DWORD *)(v23 - 12));
+          v29 = *(_DWORD *)(v23 - 12);
+          v30 = *(_DWORD *)(v23 - 8);
+          if ( v29 != v30 )
+          {
+            v31 = v30 - v29;
+            v13.i32[0] = v57;
+            v6.i32[0] = v60;
+            v9.i32[0] = v59;
+            v12.i32[0] = v58;
+            if ( v31 >= 1 )
+            {
+              v6 = vcvt_f32_s32((int32x2_t)v6);
+              v11.i32[0] = *(_DWORD *)(v20 + 24);
+              v11 = vcvt_f32_s32((int32x2_t)v11);
+              v8.i32[0] = a3[6];
+              v8 = vcvt_f32_s32((int32x2_t)v8);
+              v16.f32[0] = v6.f32[0] / v8.f32[0];
+              v32 = (__int32 *)(v29 + 24);
+              v33 = v31 / 48;
+              v34 = 0;
+              v6.f32[0] = v6.f32[0] / v11.f32[0];
+              v11.f32[0] = vcvt_f32_s32((int32x2_t)v12).f32[0] / v11.f32[0];
+              v9 = vcvt_f32_s32((int32x2_t)v9);
+              v10.i32[0] = *(_DWORD *)(v20 + 20);
+              v10 = vcvt_f32_s32((int32x2_t)v10);
+              v7.i32[0] = a3[5];
+              v7 = vcvt_f32_s32((int32x2_t)v7);
+              v17.f32[0] = v9.f32[0] / v7.f32[0];
+              v9.f32[0] = v9.f32[0] / v10.f32[0];
+              v15.i32[0] = v58 - v50;
+              v10.f32[0] = vcvt_f32_s32(v13).f32[0] / v10.f32[0];
+              v14.i32[0] = v57 - v52;
+              v12 = vcvt_f32_s32(v14);
+              v8.f32[0] = vcvt_f32_s32(v15).f32[0] / v8.f32[0];
+              v7.f32[0] = v12.f32[0] / v7.f32[0];
+              do
+              {
+                ++v34;
+                v12.i32[0] = *(v32 - 4);
+                v35 = vadd_f32(vmul_f32(v12, v17), v7);
+                *(v32 - 6) = v35.i32[0];
+                v35.i32[0] = *(v32 - 3);
+                *(v32 - 5) = vadd_f32(vmul_f32(v35, v16), v8).u32[0];
+                *(v32 - 4) = vadd_f32(vmul_f32(v12, v9), v10).u32[0];
+                v36 = vadd_f32(vmul_f32(v35, v6), v11);
+                *(v32 - 3) = v36.i32[0];
+                v36.i32[0] = *v32;
+                v37 = vadd_f32(vmul_f32(v36, v17), v7);
+                *(v32 - 2) = v37.i32[0];
+                v37.i32[0] = v32[1];
+                *(v32 - 1) = vadd_f32(vmul_f32(v37, v16), v8).u32[0];
+                *v32 = vadd_f32(vmul_f32(v36, v9), v10).u32[0];
+                v38 = vadd_f32(vmul_f32(v37, v6), v11);
+                v32[1] = v38.i32[0];
+                v38.i32[0] = v32[4];
+                v39 = vadd_f32(vmul_f32(v38, v17), v7);
+                v12 = vadd_f32(vmul_f32(v38, v9), v10);
+                v32[2] = v39.i32[0];
+                v39.i32[0] = v32[5];
+                v14 = (int32x2_t)vadd_f32(vmul_f32(v39, v16), v8);
+                v13 = (int32x2_t)vadd_f32(vmul_f32(v39, v6), v11);
+                v32[3] = v14.i32[0];
+                v32[4] = v12.i32[0];
+                v32[5] = v13.i32[0];
+                v32 += 12;
+              }
+              while ( v34 < v33 );
+            }
+          }
+          v40 = (void **)*v65;
+          v41 = *v66;
+          if ( *v65 != (int *)*v66 )
+          {
+            do
+            {
+              if ( *v40 )
+                operator delete(*v40);
+              v40 += 3;
+            }
+            while ( v41 != v40 );
+            v40 = (void **)*v65;
+          }
+          if ( v40 )
+            operator delete(v40);
+          if ( *v64 )
+            operator delete[](*v64);
+        }
+        ++v42;
+      }
+    }
+    return a2[4] != a2[5];
+  }
+  return v51;
+}
+

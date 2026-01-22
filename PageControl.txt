@@ -1,0 +1,9 @@
+
+10370. __ZN4Sexy11PageControl14SetCurrentPageEi  (Address: 0x40dee4)
+伪c代码:
+int __fastcall Sexy::PageControl::SetCurrentPage(Sexy::PageControl *this, int a2)
+{
+  *((_DWORD *)this + 40) = a2;
+  return (*(int (__fastcall **)(Sexy::PageControl *))(*(_DWORD *)this + 72))(this);
+}
+

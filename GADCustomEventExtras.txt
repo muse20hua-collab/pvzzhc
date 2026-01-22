@@ -1,0 +1,100 @@
+6143. -[GADCustomEventExtras init]  (Address: 0x263df8)
+伪c代码:
+GADCustomEventExtras *__cdecl -[GADCustomEventExtras init](GADCustomEventExtras *self, SEL a2)
+{
+  GADCustomEventExtras *v2; // r4
+  id v3; // r0
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADCustomEventExtras;
+  v2 = -[GADCustomEventExtras init](&v5, "init");
+  if ( v2 )
+  {
+    v3 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+    v2->extras_ = (NSMutableDictionary *)objc_msgSend(v3, "retain");
+  }
+  return v2;
+}
+
+------------------------------
+
+6144. -[GADCustomEventExtras dealloc]  (Address: 0x263e64)
+伪c代码:
+void __cdecl -[GADCustomEventExtras dealloc](GADCustomEventExtras *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  MEMORY[0x621358](self->extras_, "release");
+  self->extras_ = 0;
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADCustomEventExtras;
+  -[GADCustomEventExtras dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+6145. -[GADCustomEventExtras setExtras:forLabel:]  (Address: 0x263eb8)
+伪c代码:
+void __cdecl -[GADCustomEventExtras setExtras:forLabel:](GADCustomEventExtras *self, SEL a2, id a3, id a4)
+{
+  NSString *v4; // r0
+
+  if ( a4 )
+  {
+    MEMORY[0x621990](self->extras_, "setValue:forKey:", a3);
+  }
+  else
+  {
+    v4 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Must specify a label for extras."));
+    +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v4);
+  }
+}
+
+------------------------------
+
+6146. -[GADCustomEventExtras extrasForLabel:]  (Address: 0x263f28)
+伪c代码:
+id __cdecl -[GADCustomEventExtras extrasForLabel:](GADCustomEventExtras *self, SEL a2, id a3)
+{
+  return MEMORY[0x621B40](self->extras_, "valueForKey:", a3);
+}
+
+------------------------------
+
+6147. -[GADCustomEventExtras removeAllExtras]  (Address: 0x263f4c)
+伪c代码:
+void __cdecl -[GADCustomEventExtras removeAllExtras](GADCustomEventExtras *self, SEL a2)
+{
+  MEMORY[0x6219A4](self->extras_, "removeAllObjects");
+}
+
+------------------------------
+
+6148. -[GADCustomEventExtras allExtras]  (Address: 0x263f70)
+伪c代码:
+id __cdecl -[GADCustomEventExtras allExtras](GADCustomEventExtras *self, SEL a2)
+{
+  return self->extras_;
+}
+
+------------------------------
+
+6149. -[GADCustomEventExtras extras]  (Address: 0x263f80)
+伪c代码:
+NSMutableDictionary *__cdecl -[GADCustomEventExtras extras](GADCustomEventExtras *self, SEL a2)
+{
+  return self->extras_;
+}
+
+------------------------------
+
+6150. -[GADCustomEventExtras setExtras:]  (Address: 0x263f90)
+伪c代码:
+void __cdecl -[GADCustomEventExtras setExtras:](GADCustomEventExtras *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 0);
+}
+
+------------------------------
+

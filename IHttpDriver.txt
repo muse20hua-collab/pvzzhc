@@ -1,0 +1,40 @@
+
+7947. __ZN4Sexy11IHttpDriver16CreateHttpDriverEPNS_11SexyAppBaseE  (Address: 0x3289f8)
+伪c代码:
+Sexy::CoreFoundationHttpDriver *__fastcall Sexy::IHttpDriver::CreateHttpDriver(
+        Sexy::IHttpDriver *this,
+        Sexy::SexyAppBase *a2)
+{
+  Sexy::CoreFoundationHttpDriver *v3; // [sp+8h] [bp-98h]
+
+  v3 = (Sexy::CoreFoundationHttpDriver *)operator new(0x24u);
+  *(_DWORD *)v3 = off_5459E8;
+  *((_DWORD *)v3 + 1) = 3;
+  *((_DWORD *)v3 + 4) = 0;
+  *((_DWORD *)v3 + 5) = 0;
+  *((_DWORD *)v3 + 6) = 0;
+  *((_DWORD *)v3 + 7) = 0;
+  *((_DWORD *)v3 + 3) = 0;
+  *((_DWORD *)v3 + 5) = (char *)v3 + 12;
+  *((_DWORD *)v3 + 6) = (char *)v3 + 12;
+  Sexy::CoreFoundationHttpDriver::StartReachabilityMonitoring(v3);
+  return v3;
+}
+
+
+7958. __ZN4Sexy11IHttpDriverD1Ev  (Address: 0x329548)
+伪c代码:
+void __fastcall Sexy::IHttpDriver::~IHttpDriver(Sexy::IHttpDriver *this)
+{
+  *(_DWORD *)this = off_535298;
+}
+
+
+7959. __ZN4Sexy11IHttpDriverD0Ev  (Address: 0x329560)
+伪c代码:
+void __fastcall Sexy::IHttpDriver::~IHttpDriver(Sexy::IHttpDriver *this)
+{
+  *(_DWORD *)this = off_535298;
+  operator delete(this);
+}
+

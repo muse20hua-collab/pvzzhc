@@ -1,0 +1,904 @@
+8646. +[SBJsonParser initialize]  (Address: 0x35559c)
+伪c代码:
+void __cdecl +[SBJsonParser initialize](id a1, SEL a2)
+{
+  int i; // r2
+
+  ctrl[0] = 34;
+  byte_61DFB5 = 92;
+  byte_61DFB6 = 1;
+  for ( i = 2; i != 32; ++i )
+    ctrl[i + 1] = i;
+  byte_61DFD5 = 0;
+}
+
+------------------------------
+
+8647. -[SBJsonParser scanHexQuad:]  (Address: 0x3555d8)
+伪c代码:
+char __cdecl -[SBJsonParser scanHexQuad:](SBJsonParser *self, SEL a2, unsigned __int16 *a3)
+{
+  int v3; // r9
+  char *v4; // r3
+  int v5; // lr
+  int v6; // r1
+
+  v3 = 0;
+  *a3 = 0;
+  do
+  {
+    v4 = *(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+    v5 = (unsigned __int16)*v4;
+    v6 = v5 - 48;
+    *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v4 + 1);
+    if ( (unsigned __int16)(v5 - 48) > 9u )
+    {
+      if ( (unsigned __int16)(v5 - 97) > 5u )
+      {
+        if ( (unsigned __int16)(v5 - 65) > 5u )
+          goto LABEL_8;
+        v6 = v5 - 55;
+      }
+      else
+      {
+        v6 = v5 - 87;
+      }
+    }
+    if ( v6 == -1 )
+    {
+LABEL_8:
+      -[SBJsonBase addErrorWithCode:description:](
+        self,
+        "addErrorWithCode:description:",
+        6,
+        CFSTR("Missing hex digit in quad"));
+      return 0;
+    }
+    ++v3;
+    *a3 = 16 * *a3 + v6;
+  }
+  while ( v3 != 4 );
+  return 1;
+}
+
+------------------------------
+
+8648. -[SBJsonParser scanUnicodeChar:]  (Address: 0x355668)
+伪c代码:
+char __cdecl -[SBJsonParser scanUnicodeChar:](SBJsonParser *self, SEL a2, unsigned __int16 *a3)
+{
+  char result; // r0
+  int v6; // r2
+  int v7; // r2
+  __int16 v8; // [sp+0h] [bp-14h] BYREF
+  unsigned __int16 v9[9]; // [sp+2h] [bp-12h] BYREF
+
+  if ( !-[SBJsonParser scanHexQuad:](self, "scanHexQuad:", v9) )
+  {
+    -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 6, CFSTR("Missing hex quad"));
+    return 0;
+  }
+  if ( v9[0] >= 0xD800u )
+  {
+    if ( v9[0] >= 0xDC00u )
+    {
+      if ( v9[0] < 0xE000u )
+      {
+        -[SBJsonBase addErrorWithCode:description:](
+          self,
+          "addErrorWithCode:description:",
+          6,
+          CFSTR("Invalid high character in surrogate pair"));
+        return 0;
+      }
+    }
+    else
+    {
+      v6 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      if ( *(_BYTE *)v6 != 92
+        || (*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v6 + 1), v6 == -1)
+        || (v7 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c), *(_BYTE *)v7 != 117)
+        || (*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v7 + 1), v7 == -1)
+        || !-[SBJsonParser scanHexQuad:](self, "scanHexQuad:", &v8) )
+      {
+        -[SBJsonBase addErrorWithCode:description:](
+          self,
+          "addErrorWithCode:description:",
+          6,
+          CFSTR("Missing low character in surrogate pair"));
+        return 0;
+      }
+      if ( (unsigned __int16)(v8 + 9216) > 0x3FEu )
+      {
+        -[SBJsonBase addErrorWithCode:description:](
+          self,
+          "addErrorWithCode:description:",
+          6,
+          CFSTR("Invalid low surrogate char"));
+        return 0;
+      }
+      v9[0] = (v9[0] << 10) + v8 + 9216;
+    }
+  }
+  result = 1;
+  *a3 = v9[0];
+  return result;
+}
+
+------------------------------
+
+8649. -[SBJsonParser objectWithString:]  (Address: 0x35577c)
+伪c代码:
+id __cdecl -[SBJsonParser objectWithString:](SBJsonParser *self, SEL a2, id a3)
+{
+  id v4; // r4
+  id v5; // r0
+  id v6; // r0
+  unsigned __int8 v7; // r0
+  void *v8; // r5
+
+  v4 = -[SBJsonParser fragmentWithString:](self, "fragmentWithString:", a3);
+  if ( v4 )
+  {
+    v5 = MEMORY[0x621738](&OBJC_CLASS___NSDictionary, "class");
+    if ( !(unsigned __int8)objc_msgSend(v4, "isKindOfClass:", v5) )
+    {
+      v6 = MEMORY[0x6218BC](&OBJC_CLASS___NSArray, "class");
+      v7 = (unsigned __int8)objc_msgSend(v4, "isKindOfClass:", v6);
+      v8 = (void *)v7;
+      if ( !v7 )
+      {
+        -[SBJsonBase addErrorWithCode:description:](
+          self,
+          "addErrorWithCode:description:",
+          4,
+          CFSTR("Valid fragment, but not JSON"));
+        return v8;
+      }
+    }
+  }
+  return v4;
+}
+
+------------------------------
+
+8650. -[SBJsonParser fragmentWithString:]  (Address: 0x355810)
+伪c代码:
+id __cdecl -[SBJsonParser fragmentWithString:](SBJsonParser *self, SEL a2, id a3)
+{
+  id result; // r0
+  int v7; // r4
+  unsigned __int8 v8; // r0
+  void *v9; // r4
+  NSAssertionHandler *v10; // r11
+  NSString *v11; // r0
+  void *v12; // [sp+20h] [bp-1Ch] BYREF
+
+  -[SBJsonBase clearErrorTrace](self, "clearErrorTrace");
+  if ( a3 )
+  {
+    *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth) = 0;
+    v7 = OBJC_IVAR___SBJsonParser_c;
+    *(Class *)((char *)&self->super.super.isa + v7) = (Class)objc_msgSend(a3, "UTF8String");
+    result = (id)(unsigned __int8)-[SBJsonParser scanValue:](self, "scanValue:", &v12);
+    if ( (_BYTE)result )
+    {
+      v8 = -[SBJsonParser scanIsAtEnd](self, "scanIsAtEnd");
+      v9 = (void *)v8;
+      if ( v8 )
+      {
+        v9 = v12;
+        if ( !v12 )
+        {
+          v10 = MEMORY[0x6215C0](&OBJC_CLASS___NSAssertionHandler, "currentHandler");
+          v11 = MEMORY[0x6212C4](
+                  &OBJC_CLASS___NSString,
+                  "stringWithUTF8String:",
+                  "/Users/smodug-7512153/Development/Perforce/eamtx_iphone/DL/main/Source/JSON/SBJsonParser.mm");
+          MEMORY[0x6215D4](
+            v10,
+            "handleFailureInMethod:object:file:lineNumber:description:",
+            a2,
+            self,
+            v11,
+            96,
+            CFSTR("Should have a valid object from %@"),
+            a3,
+            0,
+            0,
+            0,
+            0);
+          return v12;
+        }
+      }
+      else
+      {
+        -[SBJsonBase addErrorWithCode:description:](
+          self,
+          "addErrorWithCode:description:",
+          10,
+          CFSTR("Garbage after JSON"));
+      }
+      return v9;
+    }
+  }
+  else
+  {
+    -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 12, CFSTR("Input was 'nil'"));
+    return 0;
+  }
+  return result;
+}
+
+------------------------------
+
+8652. -[SBJsonParser scanValue:]  (Address: 0x355974)
+伪c代码:
+char __cdecl -[SBJsonParser scanValue:](SBJsonParser *self, SEL a2, id *a3)
+{
+  char *v5; // r3
+  int v6; // r4
+  char **v8; // r1
+
+  while ( __istype(**(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c), 0x4000u) )
+    ++*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+  v5 = *(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+  v6 = *v5;
+  *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v5 + 1);
+  if ( v6 == 91 )
+  {
+    v8 = &selRef_scanRestOfArray_;
+    return (unsigned __int8)objc_msgSend(self, *v8, a3);
+  }
+  if ( v6 > 91 )
+  {
+    if ( v6 == 110 )
+    {
+      v8 = &selRef_scanRestOfNull_;
+      return (unsigned __int8)objc_msgSend(self, *v8, a3);
+    }
+    if ( v6 > 110 )
+    {
+      if ( v6 == 116 )
+      {
+        v8 = &selRef_scanRestOfTrue_;
+        return (unsigned __int8)objc_msgSend(self, *v8, a3);
+      }
+      if ( v6 == 123 )
+      {
+        v8 = &selRef_scanRestOfDictionary_;
+        return (unsigned __int8)objc_msgSend(self, *v8, a3);
+      }
+    }
+    else if ( v6 == 102 )
+    {
+      v8 = &selRef_scanRestOfFalse_;
+      return (unsigned __int8)objc_msgSend(self, *v8, a3);
+    }
+    goto LABEL_29;
+  }
+  if ( v6 <= 57 )
+  {
+    if ( v6 < 48 )
+    {
+      if ( v6 == 43 )
+      {
+        -[SBJsonBase addErrorWithCode:description:](
+          self,
+          "addErrorWithCode:description:",
+          2,
+          CFSTR("Leading + disallowed in number"));
+        return 0;
+      }
+      if ( v6 <= 43 )
+      {
+        if ( !v6 )
+        {
+          -[SBJsonBase addErrorWithCode:description:](
+            self,
+            "addErrorWithCode:description:",
+            11,
+            CFSTR("Unexpected end of string"));
+          return 0;
+        }
+        if ( v6 == 34 )
+        {
+          v8 = &selRef_scanRestOfString_;
+          return (unsigned __int8)objc_msgSend(self, *v8, a3);
+        }
+        goto LABEL_29;
+      }
+      if ( v6 != 45 )
+        goto LABEL_29;
+    }
+    v8 = &selRef_scanNumber_;
+    --*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+    return (unsigned __int8)objc_msgSend(self, *v8, a3);
+  }
+LABEL_29:
+  -[SBJsonBase addErrorWithCode:description:](
+    self,
+    "addErrorWithCode:description:",
+    3,
+    CFSTR("Unrecognised leading character"));
+  return 0;
+}
+
+------------------------------
+
+8653. -[SBJsonParser scanRestOfNull:]  (Address: 0x355ab0)
+伪c代码:
+char __cdecl -[SBJsonParser scanRestOfNull:](SBJsonParser *self, SEL a2, id *a3)
+{
+  int v5; // r6
+  int v6; // r5
+
+  v5 = OBJC_IVAR___SBJsonParser_c;
+  v6 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+  if ( !strncmp((const char *)v6, "ull", 3u) )
+  {
+    *(Class *)((char *)&self->super.super.isa + v5) = (Class)(v6 + 3);
+    *a3 = MEMORY[0x621AEC](&OBJC_CLASS___NSNull, "null");
+    return 1;
+  }
+  else
+  {
+    -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 3, CFSTR("Expected 'null'"));
+    return 0;
+  }
+}
+
+------------------------------
+
+8654. -[SBJsonParser scanRestOfFalse:]  (Address: 0x355b20)
+伪c代码:
+char __cdecl -[SBJsonParser scanRestOfFalse:](SBJsonParser *self, SEL a2, id *a3)
+{
+  int v5; // r6
+  int v6; // r5
+
+  v5 = OBJC_IVAR___SBJsonParser_c;
+  v6 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+  if ( !strncmp((const char *)v6, "alse", 4u) )
+  {
+    *(Class *)((char *)&self->super.super.isa + v5) = (Class)(v6 + 4);
+    *a3 = MEMORY[0x621554](&OBJC_CLASS___NSNumber, "numberWithBool:");
+    return 1;
+  }
+  else
+  {
+    -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 3, CFSTR("Expected 'false'"));
+    return 0;
+  }
+}
+
+------------------------------
+
+8655. -[SBJsonParser scanRestOfTrue:]  (Address: 0x355b94)
+伪c代码:
+char __cdecl -[SBJsonParser scanRestOfTrue:](SBJsonParser *self, SEL a2, id *a3)
+{
+  int v5; // r6
+  int v6; // r5
+
+  v5 = OBJC_IVAR___SBJsonParser_c;
+  v6 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+  if ( !strncmp((const char *)v6, "rue", 3u) )
+  {
+    *(Class *)((char *)&self->super.super.isa + v5) = (Class)(v6 + 3);
+    *a3 = MEMORY[0x621554](&OBJC_CLASS___NSNumber, "numberWithBool:", 1);
+    return 1;
+  }
+  else
+  {
+    -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 3, CFSTR("Expected 'true'"));
+    return 0;
+  }
+}
+
+------------------------------
+
+8656. -[SBJsonParser scanRestOfString:]  (Address: 0x355c08)
+伪c代码:
+char __cdecl -[SBJsonParser scanRestOfString:](SBJsonParser *self, SEL a2, id *a3)
+{
+  size_t v5; // r5
+  NSString *v6; // r0
+  NSString *v7; // r0
+  NSString *v8; // r4
+  char *v9; // r2
+  int v10; // r3
+  char result; // r0
+  UniChar v12; // r3
+  UniChar v13; // r1
+  char v14; // r4
+  NSString *v15; // r0
+  NSString *v16; // r0
+  UniChar chars[13]; // [sp+2Ah] [bp-1Ah] BYREF
+
+  *a3 = MEMORY[0x6218D8](&OBJC_CLASS___NSMutableString, "stringWithCapacity:", 16);
+  do
+  {
+    v5 = strcspn(*(const char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c), ctrl);
+    if ( v5 )
+    {
+      v6 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc");
+      v7 = MEMORY[0x621AF4](
+             v6,
+             "initWithBytesNoCopy:length:encoding:freeWhenDone:",
+             *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c),
+             v5,
+             4,
+             0);
+      v8 = v7;
+      if ( v7 )
+      {
+        objc_msgSend(*a3, "appendString:", v7);
+        MEMORY[0x621264](v8, "release");
+        *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(*(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c)
+                                                                                        + v5);
+      }
+    }
+    v9 = *(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+    v10 = *v9;
+    if ( v10 == 34 )
+    {
+      result = 1;
+      *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v9 + 1);
+      return result;
+    }
+    if ( v10 == 92 )
+    {
+      *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v9 + 1);
+      chars[0] = v9[1];
+      switch ( chars[0] )
+      {
+        case '"':
+        case '/':
+        case '\\':
+          goto LABEL_20;
+        case 'b':
+          v12 = 8;
+          goto LABEL_15;
+        case 'f':
+          v12 = 12;
+          goto LABEL_15;
+        case 'n':
+          v13 = 10;
+          goto LABEL_13;
+        case 'r':
+          v12 = 13;
+LABEL_15:
+          chars[0] = v12;
+          goto LABEL_20;
+        case 't':
+          v13 = 9;
+LABEL_13:
+          chars[0] = v13;
+          goto LABEL_20;
+        case 'u':
+          ++*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+          v14 = -[SBJsonParser scanUnicodeChar:](self, "scanUnicodeChar:", chars);
+          if ( !v14 )
+          {
+            -[SBJsonBase addErrorWithCode:description:](
+              self,
+              "addErrorWithCode:description:",
+              6,
+              CFSTR("Broken unicode character"));
+            return v14;
+          }
+          --*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+LABEL_20:
+          CFStringAppendCharacters((CFMutableStringRef)*a3, chars, 1);
+          ++*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+          break;
+        default:
+          v15 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Illegal escape sequence '0x%x'"));
+          -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 8, v15);
+          return 0;
+      }
+    }
+    else
+    {
+      if ( v10 <= 31 )
+      {
+        v16 = MEMORY[0x621344](&OBJC_CLASS___NSString, "stringWithFormat:", CFSTR("Unescaped control character '0x%x'"));
+        -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 5, v16);
+        return 0;
+      }
+      NSLog(&cfstr_ShouldNotBeAbl.isa);
+    }
+    v14 = **(_BYTE **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+  }
+  while ( v14 );
+  -[SBJsonBase addErrorWithCode:description:](
+    self,
+    "addErrorWithCode:description:",
+    11,
+    CFSTR("Unexpected EOF while parsing string"));
+  return v14;
+}
+
+------------------------------
+
+8657. -[SBJsonParser scanNumber:]  (Address: 0x355ed4)
+伪c代码:
+char __cdecl -[SBJsonParser scanNumber:](SBJsonParser *self, SEL a2, id *a3)
+{
+  int v5; // r5
+  int v6; // r2
+  unsigned int v7; // r2
+  char *v8; // r0
+  unsigned int v9; // r2
+  int v10; // r2
+  _DWORD *v11; // r12
+  char *v12; // r0
+  unsigned int v13; // r2
+  unsigned int v14; // r2
+  char *v15; // r1
+  int v16; // r3
+  unsigned int v17; // r2
+  char *v19; // r1
+  int v20; // r3
+  _DWORD *v22; // r12
+  char *v23; // r0
+  unsigned int v24; // r2
+  NSString *v25; // r0
+  NSString *v26; // r5
+  NSDecimalNumber *v27; // r0
+  char *v29; // r1
+  unsigned int v30; // r2
+
+  v5 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+  if ( *(_BYTE *)v5 == 45 )
+    *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v5 + 1);
+  v6 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+  if ( *(_BYTE *)v6 == 48
+    && (*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v6 + 1), v6) )
+  {
+    v7 = **(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+    if ( v7 <= 0xFF && (_DefaultRuneLocale.__runetype[v7] & 0x400) != 0 )
+    {
+      -[SBJsonBase addErrorWithCode:description:](
+        self,
+        "addErrorWithCode:description:",
+        2,
+        CFSTR("Leading 0 disallowed in number"));
+      return 0;
+    }
+  }
+  else
+  {
+    v29 = *(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+    v30 = *v29;
+    if ( (v30 > 0xFF || (_DefaultRuneLocale.__runetype[v30] & 0x400) == 0) && (char *)v5 != v29 )
+    {
+      -[SBJsonBase addErrorWithCode:description:](
+        self,
+        "addErrorWithCode:description:",
+        2,
+        CFSTR("No digits after initial minus"));
+      return 0;
+    }
+    while ( 1 )
+    {
+      v8 = *(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      v9 = *v8;
+      if ( v9 > 0xFF || (_DefaultRuneLocale.__runetype[v9] & 0x400) == 0 )
+        break;
+      *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v8 + 1);
+    }
+  }
+  v10 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+  if ( *(_BYTE *)v10 == 46 )
+  {
+    *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v10 + 1);
+    if ( v10 )
+    {
+      v11 = (Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      v12 = *(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      v13 = *v12;
+      if ( v13 > 0xFF || (_DefaultRuneLocale.__runetype[v13] & 0x400) == 0 )
+      {
+        -[SBJsonBase addErrorWithCode:description:](
+          self,
+          "addErrorWithCode:description:",
+          2,
+          CFSTR("No digits after decimal point"));
+        return 0;
+      }
+      do
+      {
+        *v11 = v12 + 1;
+        v11 = (Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+        v12 = *(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+        v14 = *v12;
+      }
+      while ( v14 <= 0xFF && (_DefaultRuneLocale.__runetype[v14] & 0x400) != 0 );
+    }
+  }
+  v15 = *(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+  v16 = *v15;
+  v17 = v16 == 69;
+  if ( v16 == 101 || v16 == 69 )
+  {
+    *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v15 + 1);
+    v19 = *(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+    v20 = *v19;
+    if ( v20 == 45 || v20 == 43 )
+      *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v19 + 1);
+    v22 = (Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+    v23 = *(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+    v24 = *v23;
+    if ( v24 > 0xFF || (_DefaultRuneLocale.__runetype[v24] & 0x400) == 0 )
+    {
+      -[SBJsonBase addErrorWithCode:description:](
+        self,
+        "addErrorWithCode:description:",
+        2,
+        CFSTR("No digits after exponent"));
+      return 0;
+    }
+    do
+    {
+      *v22 = v23 + 1;
+      v22 = (Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      v23 = *(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      v17 = *v23;
+    }
+    while ( v17 <= 0xFF && (_DefaultRuneLocale.__runetype[v17] & 0x400) != 0 );
+  }
+  v25 = -[NSMutableDictionary setValue:forKey:](&OBJC_CLASS___NSString, "alloc", v17);
+  v26 = MEMORY[0x621AF4](
+          v25,
+          "initWithBytesNoCopy:length:encoding:freeWhenDone:",
+          v5,
+          *(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) - v5,
+          4,
+          0);
+  MEMORY[0x621AFC](v26, "autorelease");
+  if ( v26 )
+  {
+    v27 = MEMORY[0x621AF8](&OBJC_CLASS___NSDecimalNumber, "decimalNumberWithString:", v26);
+    *a3 = v27;
+    if ( v27 )
+      return 1;
+  }
+  -[SBJsonBase addErrorWithCode:description:](
+    self,
+    "addErrorWithCode:description:",
+    2,
+    CFSTR("Failed creating decimal instance"));
+  return 0;
+}
+
+------------------------------
+
+8658. -[SBJsonParser scanIsAtEnd]  (Address: 0x3561c8)
+伪c代码:
+char __cdecl -[SBJsonParser scanIsAtEnd](SBJsonParser *self, SEL a2)
+{
+  while ( __istype(**(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c), 0x4000u) )
+    ++*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+  return **(_BYTE **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) == 0;
+}
+
+------------------------------
+
+8659. -[SBJsonParser scanRestOfDictionary:]  (Address: 0x356208)
+伪c代码:
+char __cdecl -[SBJsonParser scanRestOfDictionary:](SBJsonParser *self, SEL a2, id *a3)
+{
+  objc_class *v4; // r2
+  int v5; // r2
+  char result; // r0
+  int v7; // r6
+  int v8; // r2
+  __CFString *v9; // r3
+  int v10; // r2
+  int v11; // r2
+  int v13; // [sp+Ch] [bp-20h] BYREF
+  _DWORD v14[7]; // [sp+10h] [bp-1Ch] BYREF
+
+  if ( *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_maxDepth)
+    && (v4 = (objc_class *)((char *)&(*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth))->isa + 1),
+        *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth) = v4,
+        v4 > *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_maxDepth)) )
+  {
+    -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 7, CFSTR("Nested too deep"));
+    return 0;
+  }
+  else
+  {
+    *a3 = MEMORY[0x621AF0](&OBJC_CLASS___NSMutableDictionary, "dictionaryWithCapacity:", 7);
+    while ( 1 )
+    {
+      LOBYTE(v7) = **(_BYTE **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      if ( !(_BYTE)v7 )
+        break;
+      while ( __istype(**(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c), 0x4000u) )
+        ++*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      v5 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      if ( *(_BYTE *)v5 == 125 )
+      {
+        *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v5 + 1);
+        if ( v5 )
+        {
+          result = 1;
+          --*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth);
+          return result;
+        }
+      }
+      v11 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      if ( *(_BYTE *)v11 != 34
+        || (*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v11 + 1), !v11)
+        || !-[SBJsonParser scanRestOfString:](self, "scanRestOfString:", v14) )
+      {
+        -[SBJsonBase addErrorWithCode:description:](
+          self,
+          "addErrorWithCode:description:",
+          3,
+          CFSTR("Object key string expected"),
+          &loc_1C8264);
+        return 0;
+      }
+      while ( 1 )
+      {
+        v7 = __istype(**(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c), 0x4000u);
+        if ( !v7 )
+          break;
+        ++*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      }
+      v8 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      if ( *(_BYTE *)v8 != 58 )
+      {
+        v9 = CFSTR("Expected ':' separating key and value");
+LABEL_19:
+        -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 3, v9, &loc_1C8264);
+        return v7;
+      }
+      *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v8 + 1);
+      LOBYTE(v7) = -[SBJsonParser scanValue:](self, "scanValue:", &v13);
+      if ( !(_BYTE)v7 )
+      {
+        v9 = MEMORY[0x621344](
+               &OBJC_CLASS___NSString,
+               "stringWithFormat:",
+               CFSTR("Object value expected for key: %@"),
+               v14[0]);
+        goto LABEL_19;
+      }
+      objc_msgSend(*a3, "setObject:forKey:", v13, v14[0]);
+      while ( __istype(**(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c), 0x4000u) )
+        ++*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      v10 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      if ( *(_BYTE *)v10 == 44 )
+      {
+        *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v10 + 1);
+        if ( v10 )
+        {
+          while ( 1 )
+          {
+            v7 = __istype(**(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c), 0x4000u);
+            if ( !v7 )
+              break;
+            ++*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+          }
+          if ( **(_BYTE **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) == 125 )
+          {
+            -[SBJsonBase addErrorWithCode:description:](
+              self,
+              "addErrorWithCode:description:",
+              9,
+              CFSTR("Trailing comma disallowed in object"),
+              &loc_1C8264);
+            return v7;
+          }
+        }
+      }
+    }
+    -[SBJsonBase addErrorWithCode:description:](
+      self,
+      "addErrorWithCode:description:",
+      11,
+      CFSTR("End of input while parsing object"),
+      &loc_1C8264);
+    return v7;
+  }
+}
+
+------------------------------
+
+8660. -[SBJsonParser scanRestOfArray:]  (Address: 0x3564b8)
+伪c代码:
+char __cdecl -[SBJsonParser scanRestOfArray:](SBJsonParser *self, SEL a2, id *a3)
+{
+  objc_class *v4; // r2
+  char result; // r0
+  int v6; // r2
+  int v7; // r2
+  int v8; // r6
+  _DWORD v10[7]; // [sp+8h] [bp-1Ch] BYREF
+
+  if ( *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_maxDepth)
+    && (v4 = (objc_class *)((char *)&(*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth))->isa + 1),
+        *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth) = v4,
+        v4 > *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_maxDepth)) )
+  {
+    -[SBJsonBase addErrorWithCode:description:](self, "addErrorWithCode:description:", 7, CFSTR("Nested too deep"));
+    return 0;
+  }
+  else
+  {
+    *a3 = MEMORY[0x621500](&OBJC_CLASS___NSMutableArray, "arrayWithCapacity:", 8);
+    while ( 1 )
+    {
+      LOBYTE(v8) = **(_BYTE **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      if ( !(_BYTE)v8 )
+      {
+        -[SBJsonBase addErrorWithCode:description:](
+          self,
+          "addErrorWithCode:description:",
+          11,
+          CFSTR("End of input while parsing array"),
+          (char *)&loc_1C8040 + 2);
+        return v8;
+      }
+      while ( __istype(**(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c), 0x4000u) )
+        ++*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      v6 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      if ( *(_BYTE *)v6 == 93 )
+      {
+        *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v6 + 1);
+        if ( v6 )
+        {
+          result = 1;
+          --*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonBase_depth);
+          return result;
+        }
+      }
+      LOBYTE(v8) = -[SBJsonParser scanValue:](self, "scanValue:", v10);
+      if ( !(_BYTE)v8 )
+        break;
+      objc_msgSend(*a3, "addObject:", v10[0]);
+      while ( __istype(**(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c), 0x4000u) )
+        ++*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      v7 = *(int *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+      if ( *(_BYTE *)v7 == 44 )
+      {
+        *(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) = (Class)(v7 + 1);
+        if ( v7 )
+        {
+          while ( 1 )
+          {
+            v8 = __istype(**(char **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c), 0x4000u);
+            if ( !v8 )
+              break;
+            ++*(Class *)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c);
+          }
+          if ( **(_BYTE **)((char *)&self->super.super.isa + OBJC_IVAR___SBJsonParser_c) == 93 )
+          {
+            -[SBJsonBase addErrorWithCode:description:](
+              self,
+              "addErrorWithCode:description:",
+              9,
+              CFSTR("Trailing comma disallowed in array"),
+              (char *)&loc_1C8040 + 2);
+            return v8;
+          }
+        }
+      }
+    }
+    -[SBJsonBase addErrorWithCode:description:](
+      self,
+      "addErrorWithCode:description:",
+      3,
+      CFSTR("Expected value while parsing array"),
+      (char *)&loc_1C8040 + 2);
+    return v8;
+  }
+}
+
+------------------------------
+

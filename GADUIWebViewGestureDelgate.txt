@@ -1,0 +1,41 @@
+6137. -[GADUIWebViewGestureDelgate gestureRecognizerShouldBegin:]  (Address: 0x263d24)
+伪c代码:
+char __cdecl -[GADUIWebViewGestureDelgate gestureRecognizerShouldBegin:](
+        GADUIWebViewGestureDelgate *self,
+        SEL a2,
+        id a3)
+{
+  return 1;
+}
+
+------------------------------
+
+6138. -[GADUIWebViewGestureDelgate gestureRecognizer:shouldRecognizeSimultaneouslyWithGestureRecognizer:]  (Address: 0x263d28)
+伪c代码:
+char __cdecl -[GADUIWebViewGestureDelgate gestureRecognizer:shouldRecognizeSimultaneouslyWithGestureRecognizer:](
+        GADUIWebViewGestureDelgate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  id v5; // r0
+
+  v5 = MEMORY[0x62223C](&OBJC_CLASS___GADImpressionTicketGestureRecognizer, "class", a3);
+  return (unsigned __int8)objc_msgSend(a4, "isKindOfClass:", v5) == 0;
+}
+
+------------------------------
+
+6139. -[GADUIWebViewGestureDelgate gestureRecognizer:shouldReceiveTouch:]  (Address: 0x263d6c)
+伪c代码:
+char __cdecl -[GADUIWebViewGestureDelgate gestureRecognizer:shouldReceiveTouch:](
+        GADUIWebViewGestureDelgate *self,
+        SEL a2,
+        id a3,
+        id a4)
+{
+  return 1;
+}
+
+------------------------------
+

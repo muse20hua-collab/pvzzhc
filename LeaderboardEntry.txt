@@ -1,0 +1,42 @@
+
+9622. __ZN4Sexy16LeaderboardEntry8SetFieldERKSsRKNS0_9FieldDataE  (Address: 0x39ebb4)
+伪c代码:
+void __fastcall Sexy::LeaderboardEntry::SetField(int a1, const std::string *a2, const void *a3)
+{
+  __int64 v3; // r8
+  int v4; // r0
+  std::string *i; // [sp+Ch] [bp-124h]
+  _BYTE v9[4]; // [sp+10h] [bp-120h] BYREF
+  _BYTE v10[136]; // [sp+14h] [bp-11Ch] BYREF
+  std::string *v11; // [sp+9Ch] [bp-94h]
+
+  for ( i = *(std::string **)a1; (unsigned int)i < *(_DWORD *)(a1 + 4); i = (std::string *)((char *)i + 140) )
+  {
+    if ( !std::string::compare(i, a2) )
+    {
+      memcpy((char *)i + 4, a3, 0x88u);
+      return;
+    }
+  }
+  v11 = (std::string *)v9;
+  std::string::string((std::string *)v9, a2);
+  memcpy(v10, a3, sizeof(v10));
+  v3 = *(_QWORD *)(a1 + 4);
+  if ( (_DWORD)v3 == HIDWORD(v3) )
+  {
+    std::vector<std::pair<std::string,Sexy::LeaderboardEntry::FieldData>>::_M_insert_aux(a1, v3, v9);
+  }
+  else
+  {
+    v4 = 0;
+    if ( (_DWORD)v3 )
+    {
+      std::string::string((std::string *)v3, v11);
+      memcpy((void *)(v3 + 4), v10, 0x88u);
+      v4 = *(_DWORD *)(a1 + 4);
+    }
+    *(_DWORD *)(a1 + 4) = v4 + 140;
+  }
+  std::string::~string(v11);
+}
+

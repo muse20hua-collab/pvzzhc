@@ -1,0 +1,2688 @@
+
+3514. __ZN11StoreScreen16GetStoreItemTypeEi  (Address: 0x181cd4)
+伪c代码:
+int __fastcall StoreScreen::GetStoreItemType(StoreScreen *this, int a2)
+{
+  int v2; // r2
+  int v3; // r3
+  int v4; // r12
+  _DWORD *v5; // r12
+  char *v6; // r5
+  char *v7; // r6
+  int v8; // r2
+  int v9; // r2
+  _DWORD *v10; // r0
+  char *v11; // lr
+  char *v12; // r4
+
+  v2 = *((_DWORD *)this + 83);
+  v3 = -1;
+  v5 = &unk_52C288;
+  v6 = (char *)&unk_52C288;
+  v7 = (char *)&unk_52C288;
+  switch ( v2 )
+  {
+    case 0:
+      v4 = 14;
+      switch ( a2 )
+      {
+        case 0:
+          v8 = *((_DWORD *)this + 71);
+          v4 = -1;
+          if ( *(_DWORD *)(v8 + 1888) != 122 )
+          {
+            v9 = *(_DWORD *)(v8 + 1936);
+            v4 = 13;
+            if ( *(_DWORD *)(v9 + 908) == 3 )
+            {
+              v4 = 19;
+              if ( !*(_DWORD *)(v9 + 928) )
+                v4 = 18;
+            }
+          }
+          break;
+        case 1:
+          return v4;
+        case 2:
+          v4 = 16;
+          break;
+        case 3:
+          v4 = 15;
+          break;
+        case 4:
+          v4 = 0;
+          break;
+        case 5:
+          v4 = 1;
+          break;
+        case 6:
+          v4 = 2;
+          break;
+        case 7:
+          v4 = 3;
+          break;
+        default:
+          v4 = -1;
+          break;
+      }
+      break;
+    case 1:
+      v4 = 6;
+      switch ( a2 )
+      {
+        case 0:
+          return v4;
+        case 1:
+          v4 = 5;
+          break;
+        case 2:
+          v4 = 4;
+          break;
+        case 3:
+          v4 = 7;
+          break;
+        case 4:
+          v4 = 8;
+          break;
+        case 5:
+          v4 = 17;
+          break;
+        default:
+          v4 = -1;
+          break;
+      }
+      break;
+    case 2:
+      v4 = 10;
+      switch ( a2 )
+      {
+        case 0:
+          return v4;
+        case 1:
+          v4 = 11;
+          break;
+        case 2:
+          v4 = 12;
+          break;
+        case 3:
+          v4 = 20;
+          break;
+        case 4:
+          v4 = 21;
+          break;
+        case 5:
+          v4 = 22;
+          break;
+        case 6:
+          v4 = 23;
+          break;
+        case 7:
+          v4 = 24;
+          break;
+        default:
+          v4 = -1;
+          break;
+      }
+      break;
+    case 3:
+      v4 = 25;
+      switch ( a2 )
+      {
+        case 0:
+          return v4;
+        case 1:
+          v4 = 28;
+          break;
+        case 2:
+          v4 = 26;
+          break;
+        case 3:
+          v4 = 27;
+          break;
+        case 4:
+          v4 = 30;
+          break;
+        default:
+          v4 = -1;
+          break;
+      }
+      break;
+    case 4:
+      while ( 1 )
+      {
+        v10 = v5;
+        ++v3;
+        v11 = v6;
+        v12 = v7;
+        v4 = -1;
+        if ( v3 >= 7 )
+          break;
+        v5 = v10 + 36;
+        v6 += 144;
+        v7 += 144;
+        if ( *(v10 - 3) == a2 && *v10 == v2 )
+        {
+          v4 = -1;
+          if ( v11 != (char *)56 )
+            return *((_DWORD *)v12 - 5);
+          return v4;
+        }
+      }
+      break;
+    default:
+      v4 = -1;
+      break;
+  }
+  return v4;
+}
+
+
+3515. __ZN11StoreScreen13IsPottedPlantE9StoreItem  (Address: 0x181f7c)
+伪c代码:
+bool __fastcall StoreScreen::IsPottedPlant(int a1)
+{
+  return (unsigned int)(a1 - 10) < 3 || a1 == 30 || (unsigned int)(a1 - 35) < 2 || a1 == 37;
+}
+
+
+3516. __ZN11StoreScreen15IsMysterySproutE9StoreItem  (Address: 0x181fc4)
+伪c代码:
+bool __fastcall StoreScreen::IsMysterySprout(int a1)
+{
+  int v1; // r1
+  bool v2; // zf
+
+  v1 = 1;
+  v2 = a1 == 30;
+  if ( a1 != 30 )
+    v2 = a1 == 35;
+  if ( !v2 )
+    return (unsigned int)(a1 - 36) < 2;
+  return v1;
+}
+
+
+3517. __ZN11StoreScreen7KeyDownEN4Sexy7KeyCodeE  (Address: 0x181fec)
+伪c代码:
+void StoreScreen::KeyDown()
+{
+  ;
+}
+
+
+3518. __ZThn152_N11StoreScreen11ButtonPressEi  (Address: 0x181ff0)
+伪c代码:
+int __fastcall `non-virtual thunk to'StoreScreen::ButtonPress(int this, int a2)
+{
+  if ( (unsigned int)(a2 - 101) >= 2 )
+    return (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(this + 132) + 216))(
+             *(_DWORD *)(this + 132),
+             Sexy::SOUND_BUTTONCLICK);
+  return this;
+}
+
+
+3519. __ZN11StoreScreen11ButtonPressEi  (Address: 0x182028)
+伪c代码:
+int __fastcall StoreScreen::ButtonPress(int this, int a2)
+{
+  if ( (unsigned int)(a2 - 101) >= 2 )
+    return (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(this + 284) + 216))(
+             *(_DWORD *)(this + 284),
+             Sexy::SOUND_BUTTONCLICK);
+  return this;
+}
+
+
+3520. __ZN11StoreScreen11GetItemCostE9StoreItem  (Address: 0x182060)
+伪c代码:
+int __fastcall StoreScreen::GetItemCost(int a1)
+{
+  char *v1; // r1
+  int result; // r0
+  int v3; // r1
+  int v4; // r1
+  int v5; // r0
+  int v6; // r1
+
+  if ( (unsigned int)(a1 - 31) > 0xC )
+  {
+    v3 = 5;
+    switch ( a1 )
+    {
+      case 0:
+      case 1:
+        result = 500;
+        break;
+      case 2:
+        result = 750;
+        break;
+      case 3:
+      case 4:
+        result = 1000;
+        break;
+      case 5:
+        result = 300;
+        break;
+      case 6:
+        result = 750;
+        break;
+      case 7:
+        result = 2000;
+        break;
+      case 8:
+        result = 3000;
+        break;
+      case 9:
+        v4 = 500;
+        if ( !*(_DWORD *)(*(_DWORD *)(Sexy::gSexyAppBase + 1936) + 892) )
+          v4 = 200;
+        result = v4;
+        break;
+      case 10:
+      case 11:
+      case 12:
+        result = 250;
+        break;
+      case 13:
+        v5 = *(_DWORD *)(*(_DWORD *)(Sexy::gSexyAppBase + 1936) + 908);
+        v3 = 75;
+        if ( !v5 )
+          goto LABEL_41;
+        v6 = 2000;
+        if ( v5 == 1 )
+          v6 = 500;
+        result = v6;
+        break;
+      case 14:
+        result = 100;
+        break;
+      case 15:
+        result = 300;
+        break;
+      case 16:
+        result = 20;
+        break;
+      case 17:
+        result = 200;
+        break;
+      case 18:
+        goto LABEL_41;
+      case 19:
+        result = 50;
+        break;
+      case 20:
+        result = 1000;
+        break;
+      case 21:
+        result = 75;
+        break;
+      case 22:
+      case 24:
+        result = 100;
+        break;
+      case 23:
+        result = 1500;
+        break;
+      case 25:
+      case 28:
+        result = 3000;
+        break;
+      case 26:
+        result = 20;
+        break;
+      case 27:
+        result = 300;
+        break;
+      case 30:
+        result = 750;
+        break;
+      case 35:
+        result = 1500;
+        break;
+      case 36:
+        result = 3000;
+        break;
+      case 37:
+        result = 5000;
+        break;
+      default:
+        v3 = -666;
+LABEL_41:
+        result = v3;
+        break;
+    }
+  }
+  else
+  {
+    if ( a1 > 37 )
+    {
+      v1 = (char *)&_MergedGlobals_0 + 144 * a1;
+      LOWORD(a1) = -5472;
+    }
+    else
+    {
+      if ( a1 < 35 )
+        return *((_DWORD *)&_MergedGlobals_0 + 36 * a1 - 924);
+      v1 = (char *)&_MergedGlobals_0 + 144 * a1;
+      LOWORD(a1) = -5040;
+    }
+    HIWORD(a1) = -1;
+    return *(_DWORD *)&v1[a1 + 48];
+  }
+  return result;
+}
+
+
+3521. __ZN11StoreScreen18IsWaitingForDialogEv  (Address: 0x182320)
+伪c代码:
+bool __fastcall StoreScreen::IsWaitingForDialog(StoreScreen *this)
+{
+  int v2; // r0
+  int v3; // r1
+  int v4; // r0
+  int v5; // r0
+  int v6; // r0
+
+  v2 = (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 296))(*((_DWORD *)this + 71), 47);
+  v3 = 1;
+  if ( !v2 )
+  {
+    v4 = (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 296))(*((_DWORD *)this + 71), 25);
+    v3 = 1;
+    if ( !v4 )
+    {
+      v5 = (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 296))(*((_DWORD *)this + 71), 48);
+      v3 = 1;
+      if ( !v5 )
+      {
+        v6 = (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 296))(*((_DWORD *)this + 71), 26);
+        v3 = 1;
+        if ( !v6 )
+          return (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 296))(*((_DWORD *)this + 71), 68) != 0;
+      }
+    }
+  }
+  return v3;
+}
+
+
+3522. __ZN11StoreScreen13EnableButtonsEbb  (Address: 0x1823d4)
+伪c代码:
+int __fastcall StoreScreen::EnableButtons(StoreScreen *this, int a2, bool a3)
+{
+  int result; // r0
+  _BOOL4 v6; // r6
+
+  if ( !a2 || (result = *((_DWORD *)this + 116)) != 0 )
+  {
+    *(_BYTE *)(*((_DWORD *)this + 74) + 77) = a2;
+    v6 = a2 == 0;
+    (*(void (__fastcall **)(_DWORD, _BOOL4))(**((_DWORD **)this + 74) + 176))(*((_DWORD *)this + 74), v6);
+    *(_BYTE *)(*((_DWORD *)this + 73) + 77) = a2;
+    result = (*(int (__fastcall **)(_DWORD, _BOOL4))(**((_DWORD **)this + 73) + 176))(*((_DWORD *)this + 73), v6);
+    if ( a2 )
+    {
+      if ( !*((_DWORD *)this + 116) )
+        return result;
+      v6 = a2 == 0;
+    }
+    *(_BYTE *)(*((_DWORD *)this + 72) + 76) = a2;
+    *(_BYTE *)(*((_DWORD *)this + 72) + 77) = a2;
+    return (*(int (__fastcall **)(_DWORD, _BOOL4))(**((_DWORD **)this + 72) + 176))(*((_DWORD *)this + 72), v6);
+  }
+  return result;
+}
+
+
+3523. __ZN11StoreScreen13SetupForIntroEib  (Address: 0x182484)
+伪c代码:
+int __fastcall StoreScreen::SetupForIntro(StoreScreen *this, int a2, int a3)
+{
+  int result; // r0
+
+  *((_DWORD *)this + 89) = a2;
+  *((_BYTE *)this + 344) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 72) + 168) = Sexy::IMAGE_STORE_CONTINUEBUTTON;
+  *(_DWORD *)(*((_DWORD *)this + 72) + 180) = Sexy::IMAGE_STORE_CONTINUEBUTTONDOWN;
+  *(_BYTE *)(*((_DWORD *)this + 74) + 77) = 0;
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 176))(*((_DWORD *)this + 74), 1);
+  *(_BYTE *)(*((_DWORD *)this + 73) + 77) = 0;
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 73) + 176))(*((_DWORD *)this + 73), 1);
+  *(_BYTE *)(*((_DWORD *)this + 72) + 76) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 72) + 77) = 0;
+  result = (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 72) + 176))(*((_DWORD *)this + 72), 1);
+  if ( a3 )
+  {
+    *((_DWORD *)this + 85) = 150;
+    *((_BYTE *)this + 344) = 1;
+    return (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 216))(
+             *((_DWORD *)this + 71),
+             Sexy::SOUND_HATCHBACK_OPEN);
+  }
+  return result;
+}
+
+
+3524. __ZN11StoreScreen16SetTutorialStateEi  (Address: 0x182570)
+伪c代码:
+int __fastcall StoreScreen::SetTutorialState(StoreScreen *this, int a2)
+{
+  int v3; // r0
+  int v4; // r5
+  int result; // r0
+
+  *((_DWORD *)this + 116) = a2;
+  *(_BYTE *)(*((_DWORD *)this + 75) + 76) = 0;
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 75) + 176))(*((_DWORD *)this + 75), 1);
+  v3 = *((_DWORD *)this + 116);
+  if ( v3 == 1 )
+  {
+    *(_BYTE *)(*((_DWORD *)this + 74) + 77) = 0;
+    (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 176))(*((_DWORD *)this + 74), 1);
+    *(_BYTE *)(*((_DWORD *)this + 73) + 77) = 0;
+    (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 73) + 176))(*((_DWORD *)this + 73), 1);
+    *(_BYTE *)(*((_DWORD *)this + 72) + 76) = 0;
+    *(_BYTE *)(*((_DWORD *)this + 72) + 77) = 0;
+    (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 72) + 176))(*((_DWORD *)this + 72), 1);
+    *(_BYTE *)(*((_DWORD *)this + 72) + 76) = 1;
+    *(_BYTE *)(*((_DWORD *)this + 72) + 77) = 1;
+    (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 72) + 176))(*((_DWORD *)this + 72), 0);
+    result = -1;
+    *((_DWORD *)this + 117) = -1;
+  }
+  else if ( v3 )
+  {
+    *(_BYTE *)(*((_DWORD *)this + 74) + 77) = 1;
+    (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 74) + 176))(*((_DWORD *)this + 74), 0);
+    *(_BYTE *)(*((_DWORD *)this + 73) + 77) = 1;
+    (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 73) + 176))(*((_DWORD *)this + 73), 0);
+    if ( *((_DWORD *)this + 116) )
+    {
+      *(_BYTE *)(*((_DWORD *)this + 72) + 76) = 1;
+      *(_BYTE *)(*((_DWORD *)this + 72) + 77) = 1;
+      (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 72) + 176))(*((_DWORD *)this + 72), 0);
+    }
+    *(_BYTE *)(*((_DWORD *)this + 75) + 76) = 1;
+    return (*(int (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 75) + 176))(*((_DWORD *)this + 75), 0);
+  }
+  else
+  {
+    v4 = *(_DWORD *)(*((_DWORD *)this + 71) + 1936);
+    if ( v4 )
+      *(_DWORD *)(v4 + 980) = 0;
+    *((_DWORD *)this + 83) = 4;
+    *(_BYTE *)(*((_DWORD *)this + 74) + 77) = 0;
+    (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 74) + 176))(*((_DWORD *)this + 74), 1);
+    *(_BYTE *)(*((_DWORD *)this + 73) + 77) = 0;
+    (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 73) + 176))(*((_DWORD *)this + 73), 1);
+    *(_BYTE *)(*((_DWORD *)this + 72) + 76) = 0;
+    *(_BYTE *)(*((_DWORD *)this + 72) + 77) = 0;
+    return (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 72) + 176))(*((_DWORD *)this + 72), 1);
+  }
+  return result;
+}
+
+
+3553. __ZN11StoreScreen24FinishTreeOfWisdomDialogEb  (Address: 0x183128)
+伪c代码:
+int (__fastcall ***__fastcall StoreScreen::FinishTreeOfWisdomDialog(StoreScreen *this, int a2))(_DWORD)
+{
+  LawnApp *v4; // r1
+  SeedChooserScreen *v5; // r0
+  int (__fastcall ***result)(_DWORD); // r0
+
+  (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 316))(*((_DWORD *)this + 71), 48);
+  v4 = (LawnApp *)*((_DWORD *)this + 71);
+  v5 = (SeedChooserScreen *)*((_DWORD *)v4 + 460);
+  if ( v5 )
+  {
+    SeedChooserScreen::UpdateAfterPurchase(v5);
+    v4 = (LawnApp *)*((_DWORD *)this + 71);
+  }
+  result = (int (__fastcall ***)(_DWORD))LawnApp::WriteCurrentUserConfig(v4);
+  if ( a2 )
+  {
+    *((_BYTE *)this + 461) = 1;
+    *((_DWORD *)this + 68) = 1000;
+    result = (int (__fastcall ***)(_DWORD))*((_DWORD *)this + 119);
+    if ( result )
+      return (int (__fastcall ***)(_DWORD))(**result)(result);
+  }
+  return result;
+}
+
+
+3554. __ZN11StoreScreen12PurchaseItemE9StoreItem  (Address: 0x1831a0)
+伪c代码:
+void __fastcall StoreScreen::PurchaseItem(int a1, int a2)
+{
+  int v3; // r2
+  char *v4; // r4
+  int v5; // r0
+  char *v6; // r4
+  int v7; // r5
+  void *v8; // r5
+  void *v9; // r4
+  int v10; // r0
+  bool v11; // zf
+  Sexy::Dialog *v12; // r4
+  Sexy::Dialog *v13; // r5
+  _BYTE v16[8]; // [sp+18h] [bp-B8h] BYREF
+  _BYTE v17[8]; // [sp+20h] [bp-B0h] BYREF
+  _BYTE v18[8]; // [sp+28h] [bp-A8h] BYREF
+  _BYTE v19[8]; // [sp+30h] [bp-A0h] BYREF
+  void *v20; // [sp+38h] [bp-98h]
+  Sexy::Dialog *v21; // [sp+3Ch] [bp-94h]
+
+  *(_DWORD *)(a1 + 316) = 0;
+  LawnApp::CrazyDaveStopTalking(*(LawnApp **)(a1 + 284));
+  *(_DWORD *)(a1 + 480) = a2;
+  if ( (unsigned int)(a2 - 31) <= 0xC )
+  {
+    if ( a2 > 37 )
+    {
+      v4 = (char *)&_MergedGlobals_0 + 144 * a2;
+      LOWORD(v5) = -5472;
+    }
+    else
+    {
+      if ( a2 < 35 )
+      {
+        v6 = (char *)&_MergedGlobals_0 + 144 * a2 - 3744;
+LABEL_8:
+        v7 = *((_DWORD *)v6 + 15);
+        std::allocator<wchar_t>::allocator(v18);
+        std::wstring::basic_string(v17, v7, v18);
+        v20 = (void *)operator new(0x158u);
+        v8 = v20;
+        PurchaseItemDialog::PurchaseItemDialog(
+          (int)v20,
+          *(_DWORD *)(a1 + 284),
+          (int)v6,
+          0,
+          (int)v17,
+          0,
+          (unsigned __int8)v6[136]);
+        std::wstring::~wstring(v17);
+        std::allocator<wchar_t>::~allocator(v18);
+        v9 = v20;
+        (*(void (__fastcall **)(void *, _DWORD, _DWORD, int, int))(*(_DWORD *)v20 + 184))(
+          v8,
+          0,
+          0,
+          Sexy::PURCHASE_DIALOG_RECT_WIDTH,
+          Sexy::PURCHASE_DIALOG_RECT_HEIGHT);
+        (*(void (__fastcall **)(void *, int, int))(*(_DWORD *)v9 + 184))(
+          v8,
+          (*(_DWORD *)(*(_DWORD *)(a1 + 284) + 108) - *((_DWORD *)v20 + 12)) / 2,
+          (*(_DWORD *)(*(_DWORD *)(a1 + 284) + 112) - *((_DWORD *)v20 + 13)) / 2);
+        (*(void (__fastcall **)(_DWORD, int, void *))(**(_DWORD **)(a1 + 284) + 304))(*(_DWORD *)(a1 + 284), 64, v20);
+        (*(void (__fastcall **)(_DWORD, void *))(**(_DWORD **)(*(_DWORD *)(a1 + 284) + 768) + 36))(
+          *(_DWORD *)(*(_DWORD *)(a1 + 284) + 768),
+          v20);
+        return;
+      }
+      v4 = (char *)&_MergedGlobals_0 + 144 * a2;
+      LOWORD(v5) = -5040;
+    }
+    HIWORD(v5) = -1;
+    v6 = &v4[v5];
+    goto LABEL_8;
+  }
+  switch ( a2 )
+  {
+    case 0:
+      v3 = 2000;
+      break;
+    case 1:
+      v3 = 2001;
+      break;
+    case 2:
+      v3 = 2002;
+      break;
+    case 3:
+      v3 = 2003;
+      break;
+    case 4:
+      v3 = 2004;
+      break;
+    case 5:
+      v3 = 2005;
+      break;
+    case 6:
+      v3 = 2006;
+      break;
+    case 7:
+      v3 = 2007;
+      break;
+    case 8:
+      v3 = 2008;
+      break;
+    case 9:
+      v3 = 2009;
+      break;
+    case 10:
+    case 11:
+    case 12:
+      v3 = 2010;
+      break;
+    case 13:
+      v3 = 2011;
+      v10 = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 284) + 1936) + 908);
+      v11 = v10 == 0;
+      if ( v10 )
+      {
+        v3 = 2012;
+        v11 = v10 == 1;
+      }
+      if ( !v11 )
+      {
+        v3 = 2014;
+        if ( v10 == 2 )
+          v3 = 2013;
+      }
+      break;
+    case 14:
+      v3 = 2026;
+      break;
+    case 15:
+      v3 = 2027;
+      break;
+    case 16:
+      v3 = 2028;
+      break;
+    case 17:
+      v3 = 2033;
+      break;
+    case 18:
+      v3 = 2040;
+      break;
+    case 19:
+      v3 = 2041;
+      break;
+    case 20:
+      v3 = 2019;
+      break;
+    case 21:
+      v3 = 2020;
+      break;
+    case 22:
+      v3 = 2022;
+      break;
+    case 23:
+      v3 = 2021;
+      break;
+    case 24:
+      v3 = 2023;
+      break;
+    case 25:
+      v3 = 2032;
+      break;
+    case 26:
+      v3 = 2024;
+      break;
+    case 27:
+      v3 = 2025;
+      break;
+    case 28:
+      v3 = 2029;
+      break;
+    case 30:
+      v3 = 2035;
+      break;
+    case 35:
+      v3 = 2036;
+      break;
+    case 36:
+      v3 = 2037;
+      break;
+    case 37:
+      v3 = 2038;
+      break;
+    default:
+      break;
+  }
+  LawnApp::GetCrazyDaveText((LawnApp *)v16, *(_DWORD *)(a1 + 284), v3);
+  std::wstring::basic_string(v19, v16);
+  v21 = (Sexy::Dialog *)operator new(0x158u);
+  v12 = v21;
+  PurchaseItemDialog::PurchaseItemDialog((int)v21, *(_DWORD *)(a1 + 284), 0, a2, (int)v19, 0, 0);
+  std::wstring::~wstring(v19);
+  v13 = v21;
+  Sexy::Dialog::Resize(v21, 0, 0, Sexy::PURCHASE_DIALOG_RECT_WIDTH, Sexy::PURCHASE_DIALOG_RECT_HEIGHT);
+  (*(void (__fastcall **)(Sexy::Dialog *, int, int))(*(_DWORD *)v21 + 184))(
+    v12,
+    (*(_DWORD *)(*(_DWORD *)(a1 + 284) + 108) - *((_DWORD *)v21 + 12)) / 2,
+    (*(_DWORD *)(*(_DWORD *)(a1 + 284) + 112) - *((_DWORD *)v21 + 13)) / 2);
+  (*(void (__fastcall **)(_DWORD, int, Sexy::Dialog *))(**(_DWORD **)(a1 + 284) + 304))(*(_DWORD *)(a1 + 284), 64, v13);
+  (*(void (__fastcall **)(_DWORD, Sexy::Dialog *))(**(_DWORD **)(*(_DWORD *)(a1 + 284) + 768) + 36))(
+    *(_DWORD *)(*(_DWORD *)(a1 + 284) + 768),
+    v21);
+  std::wstring::~wstring(v16);
+}
+
+
+3555. __ZN11StoreScreen13CanAffordItemE9StoreItem  (Address: 0x183884)
+伪c代码:
+bool __fastcall StoreScreen::CanAffordItem(int a1)
+{
+  PlayerInfo *v1; // r4
+  int ItemCost; // r5
+
+  v1 = *(PlayerInfo **)(Sexy::gSexyAppBase + 1936);
+  if ( !v1 )
+    return 0;
+  ItemCost = StoreScreen::GetItemCost(a1);
+  return PlayerInfo::GetCoins(v1, 0, 1) >= ItemCost;
+}
+
+
+3556. __ZN11StoreScreen11IsPageShownE9StorePage  (Address: 0x1838e0)
+伪c代码:
+bool __fastcall StoreScreen::IsPageShown(int a1, int a2)
+{
+  LawnApp *v5; // r0
+  int v6; // r0
+  int v7; // r6
+  int v8; // r0
+
+  if ( LawnApp::IsTrialStageLocked(*(LawnApp **)(a1 + 284)) )
+    return a2 == 0;
+  switch ( a2 )
+  {
+    case 2:
+      v6 = *(_DWORD *)(a1 + 284);
+      if ( !*(_BYTE *)(*(_DWORD *)(v6 + 1936) + 15159) )
+      {
+        v7 = 0;
+        if ( !*(_BYTE *)(*(_DWORD *)(v6 + 1920) + 177) )
+          return v7;
+      }
+      break;
+    case 4:
+      v8 = *(_DWORD *)(a1 + 284);
+      v7 = 0;
+      if ( *(_BYTE *)(*(_DWORD *)(v8 + 1920) + 177) )
+        return v7;
+      v7 = 1;
+      if ( *(_DWORD *)(*(_DWORD *)(v8 + 1936) + 15172) == 3 )
+        return v7;
+      v7 = 0;
+      if ( *(_DWORD *)(a1 + 464) == 2 )
+        return v7;
+      break;
+    case 3:
+      v5 = *(LawnApp **)(a1 + 284);
+      v7 = 0;
+      if ( !*(_BYTE *)(*((_DWORD *)v5 + 484) + 15159) )
+        return v7;
+      v7 = 0;
+      if ( !LawnApp::HasFinishedAdventure(v5) )
+        return v7;
+      break;
+  }
+  v7 = 1;
+  if ( !LawnApp::HasFinishedAdventure(*(LawnApp **)(a1 + 284)) )
+  {
+    if ( a2 )
+    {
+      if ( a2 == 1 )
+        return PlayerInfo::GetLevel(*(PlayerInfo **)(*(_DWORD *)(a1 + 284) + 1936), 0) > 41;
+      return 1;
+    }
+    v7 = 0;
+    if ( PlayerInfo::GetLevel(*(PlayerInfo **)(*(_DWORD *)(a1 + 284) + 1936), 0) >= 25 )
+      return 1;
+  }
+  return v7;
+}
+
+
+3557. __ZThn152_N11StoreScreen13ButtonDepressEi  (Address: 0x183a50)
+伪c代码:
+int __fastcall `non-virtual thunk to'StoreScreen::ButtonDepress(StoreScreen *this, int a2)
+{
+  return StoreScreen::ButtonDepress((StoreScreen *)((char *)this - 152), a2);
+}
+
+
+3558. __ZN11StoreScreen13ButtonDepressEi  (Address: 0x183a64)
+伪c代码:
+int __fastcall StoreScreen::ButtonDepress(int this, int a2)
+{
+  _DWORD *v2; // r4
+  _DWORD *v3; // r5
+  _DWORD *v4; // r6
+  _DWORD *v5; // r8
+  LawnApp **v6; // r10
+  LawnApp **v7; // r10
+  int v8; // r1
+  int v9; // r5
+  int v10; // r1
+  int v11; // r0
+  _DWORD *v12; // [sp+4h] [bp-20h]
+
+  v2 = (_DWORD *)this;
+  switch ( a2 )
+  {
+    case 'd':
+      *(_DWORD *)(this + 272) = 1000;
+      this = *(_DWORD *)(this + 476);
+      if ( this )
+        return (**(int (__fastcall ***)(int))this)(this);
+      break;
+    case 'e':
+      *(_DWORD *)(this + 340) = 50;
+      v7 = (LawnApp **)(this + 284);
+      (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)(this + 284) + 216))(
+        *(_DWORD *)(this + 284),
+        Sexy::SOUND_HATCHBACK_CLOSE);
+      v2[79] = 0;
+      LawnApp::CrazyDaveStopTalking(*v7);
+      *(_BYTE *)(v2[74] + 77) = 0;
+      (*(void (__fastcall **)(_DWORD, int))(*(_DWORD *)v2[74] + 176))(v2[74], 1);
+      *(_BYTE *)(v2[73] + 77) = 0;
+      (*(void (__fastcall **)(_DWORD, int))(*(_DWORD *)v2[73] + 176))(v2[73], 1);
+      *(_BYTE *)(v2[72] + 76) = 0;
+      *(_BYTE *)(v2[72] + 77) = 0;
+      (*(void (__fastcall **)(_DWORD, int))(*(_DWORD *)v2[72] + 176))(v2[72], 1);
+      do
+      {
+        v8 = v2[83] - 1;
+        if ( v8 < 0 )
+          v8 = 4;
+        v2[83] = v8;
+        this = StoreScreen::IsPageShown((int)v2, v8);
+      }
+      while ( !this );
+      break;
+    case 'f':
+      v12 = (_DWORD *)(this + 316);
+      v3 = (_DWORD *)(this + 288);
+      v4 = (_DWORD *)(this + 292);
+      v5 = (_DWORD *)(this + 296);
+      v6 = (LawnApp **)(this + 284);
+      *(_DWORD *)(this + 340) = 50;
+      (*(void (__fastcall **)(LawnApp *, int))(*(_DWORD *)*v6 + 216))(*v6, Sexy::SOUND_HATCHBACK_CLOSE);
+      *v12 = 0;
+      LawnApp::CrazyDaveStopTalking(*v6);
+      *(_BYTE *)(*v5 + 77) = 0;
+      (*(void (__fastcall **)(_DWORD, int))(*(_DWORD *)*v5 + 176))(*v5, 1);
+      *(_BYTE *)(*v4 + 77) = 0;
+      (*(void (__fastcall **)(_DWORD, int))(*(_DWORD *)*v4 + 176))(*v4, 1);
+      *(_BYTE *)(*v3 + 76) = 0;
+      *(_BYTE *)(*v3 + 77) = 0;
+      (*(void (__fastcall **)(_DWORD, int))(*(_DWORD *)*v3 + 176))(*v3, 1);
+      do
+      {
+        v9 = 0;
+        v10 = v2[83] + 1;
+        v11 = 0;
+        v2[83] = v10;
+        if ( v10 > 4 )
+        {
+          while ( v9 < 5 )
+          {
+            if ( StoreScreen::IsPageShown((int)v2, v9) )
+            {
+              v11 = v9;
+              break;
+            }
+            v11 = v9++;
+          }
+          v10 = v11;
+          v2[83] = v11;
+        }
+        this = StoreScreen::IsPageShown((int)v2, v10);
+      }
+      while ( !this );
+      break;
+  }
+  return this;
+}
+
+
+3559. __ZN11StoreScreen17IsItemUnavailableE9StoreItem  (Address: 0x183cd8)
+伪c代码:
+bool __fastcall StoreScreen::IsItemUnavailable(int a1, unsigned int a2)
+{
+  int v2; // r2
+  unsigned int v4; // r5
+  LawnApp **v6; // r10
+  int v7; // r0
+  int v8; // r0
+  int IsTrialStageLocked; // r0
+  int Level; // r0
+  int v11; // r0
+  int v12; // r0
+  int v13; // r0
+  _BOOL4 HasFinishedAdventure; // r0
+
+  v2 = 0;
+  if ( !*(_BYTE *)(a1 + 360) )
+  {
+    v4 = a2 - 2;
+    switch ( a2 )
+    {
+      case 2u:
+        v6 = (LawnApp **)(a1 + 284);
+LABEL_10:
+        IsTrialStageLocked = LawnApp::IsTrialStageLocked(*v6);
+        v2 = 1;
+        if ( !IsTrialStageLocked )
+        {
+          if ( LawnApp::HasFinishedAdventure(*v6)
+            || (Level = PlayerInfo::GetLevel(*((PlayerInfo **)*v6 + 484), 0), v2 = 1, Level >= 35) )
+          {
+            switch ( a2 )
+            {
+              case 3u:
+                goto LABEL_15;
+              case 4u:
+              case 7u:
+              case 8u:
+              case 0x11u:
+                goto LABEL_29;
+              case 5u:
+                goto LABEL_25;
+              case 6u:
+                goto LABEL_22;
+              default:
+                goto LABEL_30;
+            }
+          }
+        }
+        return v2;
+      case 3u:
+        v6 = (LawnApp **)(a1 + 284);
+LABEL_15:
+        v11 = LawnApp::IsTrialStageLocked(*v6);
+        v2 = 1;
+        if ( !v11 )
+        {
+          if ( LawnApp::HasFinishedAdventure(*v6)
+            || (v12 = PlayerInfo::GetLevel(*((PlayerInfo **)*v6 + 484), 0), v2 = 1, v12 >= 35) )
+          {
+            if ( a2 > 0x11 )
+              goto LABEL_30;
+            if ( ((unsigned int)&loc_20190 & (1 << a2)) != 0 )
+              goto LABEL_29;
+            if ( a2 == 5 )
+              goto LABEL_25;
+            if ( a2 != 6 )
+              goto LABEL_30;
+            goto LABEL_22;
+          }
+        }
+        return v2;
+      case 4u:
+      case 7u:
+      case 8u:
+      case 0x11u:
+        goto LABEL_29;
+      case 5u:
+        v6 = (LawnApp **)(a1 + 284);
+LABEL_25:
+        if ( LawnApp::HasFinishedAdventure(*v6) )
+          goto LABEL_30;
+        v13 = PlayerInfo::GetLevel(*((PlayerInfo **)*v6 + 484), 0);
+        v2 = 1;
+        if ( v13 < 41 )
+          return v2;
+        if ( a2 > 0x11 || ((unsigned int)&loc_20190 & (1 << a2)) == 0 )
+          goto LABEL_30;
+LABEL_29:
+        HasFinishedAdventure = LawnApp::HasFinishedAdventure(*(LawnApp **)(a1 + 284));
+        v2 = 1;
+        if ( HasFinishedAdventure )
+LABEL_30:
+          v2 = 0;
+        break;
+      case 6u:
+        v6 = (LawnApp **)(a1 + 284);
+LABEL_22:
+        if ( LawnApp::HasFinishedAdventure(*v6) )
+          goto LABEL_30;
+        return PlayerInfo::GetLevel(*((PlayerInfo **)*v6 + 484), 0) <= 40;
+      case 0xFu:
+        v6 = (LawnApp **)(a1 + 284);
+        v7 = LawnApp::IsTrialStageLocked(*(LawnApp **)(a1 + 284));
+        v2 = 1;
+        if ( v7 )
+          return v2;
+        if ( !LawnApp::HasFinishedAdventure(*v6) )
+        {
+          v8 = PlayerInfo::GetLevel(*((PlayerInfo **)*v6 + 484), 0);
+          v2 = 1;
+          if ( v8 < 42 )
+            return v2;
+        }
+        if ( v4 <= 0xF )
+        {
+          switch ( v4 )
+          {
+            case 0u:
+              goto LABEL_10;
+            case 1u:
+              goto LABEL_15;
+            case 2u:
+            case 5u:
+            case 6u:
+            case 0xFu:
+              goto LABEL_29;
+            case 3u:
+              goto LABEL_25;
+            case 4u:
+              goto LABEL_22;
+            default:
+              goto LABEL_30;
+          }
+        }
+        goto LABEL_30;
+      default:
+        goto LABEL_30;
+    }
+  }
+  return v2;
+}
+
+
+3560. __ZN11StoreScreen18RemovedFromManagerEPN4Sexy13WidgetManagerE  (Address: 0x183fa4)
+伪c代码:
+int __fastcall StoreScreen::RemovedFromManager(StoreScreen *this, WidgetManager *a2)
+{
+  Sexy::WidgetContainer::RemovedFromManager(this, a2);
+  (*(void (__fastcall **)(StoreScreen *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 72));
+  (*(void (__fastcall **)(StoreScreen *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 73));
+  (*(void (__fastcall **)(StoreScreen *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 74));
+  (*(void (__fastcall **)(StoreScreen *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 75));
+  (*(void (__fastcall **)(StoreScreen *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 76));
+  return LawnApp::CrazyDaveDie(*((_DWORD *)this + 71));
+}
+
+
+3561. __ZN11StoreScreen14AddedToManagerEPN4Sexy13WidgetManagerE  (Address: 0x184024)
+伪c代码:
+int __fastcall StoreScreen::AddedToManager(StoreScreen *this, WidgetManager *a2)
+{
+  Sexy::WidgetContainer::AddedToManager(this, a2);
+  (*(void (__fastcall **)(StoreScreen *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 72));
+  (*(void (__fastcall **)(StoreScreen *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 73));
+  (*(void (__fastcall **)(StoreScreen *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 74));
+  (*(void (__fastcall **)(StoreScreen *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 75));
+  return (*(int (__fastcall **)(StoreScreen *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 76));
+}
+
+
+3562. __ZN11StoreScreen12StorePreLoadEv  (Address: 0x18409c)
+伪c代码:
+void __fastcall StoreScreen::StorePreLoad(LawnApp **this)
+{
+  float v2; // r1
+
+  ReanimatorEnsureDefinitionLoaded(98, 1);
+  ReanimatorEnsureDefinitionLoaded(109, 1);
+  LawnApp::CrazyDaveEnter(this[71], v2);
+  Plant::PreloadPlantResources(40);
+  Plant::PreloadPlantResources(41);
+  if ( LawnApp::HasFinishedAdventure(this[71]) )
+  {
+    Plant::PreloadPlantResources(41);
+    Plant::PreloadPlantResources(42);
+    Plant::PreloadPlantResources(43);
+    Plant::PreloadPlantResources(44);
+    Plant::PreloadPlantResources(45);
+    Plant::PreloadPlantResources(46);
+    Plant::PreloadPlantResources(47);
+    Plant::PreloadPlantResources(48);
+  }
+}
+
+
+3563. __ZN11StoreScreen13SetBubbleTextEiib  (Address: 0x18412c)
+伪c代码:
+void __fastcall StoreScreen::SetBubbleText(LawnApp **this, int a2, LawnApp *a3, bool a4)
+{
+  LawnApp::CrazyDaveTalkIndex(this[71], a2);
+  this[79] = a3;
+  *((_BYTE *)this + 320) = a4;
+}
+
+
+3564. __ZN11StoreScreen22AdvanceCrazyDaveDialogEv  (Address: 0x184154)
+伪c代码:
+int __fastcall StoreScreen::AdvanceCrazyDaveDialog(int this)
+{
+  int v1; // r4
+  bool v2; // zf
+  LawnApp *v3; // r0
+  int v4; // r1
+  int v5; // r1
+  int v6; // r5
+  int *v7; // r5
+  char v8; // r6
+  int v9; // r1
+  bool v10; // zf
+  int v11; // r2
+  int v12; // r5
+  int v13; // r5
+
+  v1 = this;
+  v2 = *(_BYTE *)(this + 320) == 0;
+  if ( !*(_BYTE *)(this + 320) )
+  {
+    this = *(unsigned __int8 *)(this + 321);
+    v2 = this == 0;
+  }
+  if ( !v2 )
+  {
+    v3 = *(LawnApp **)(v1 + 284);
+    v4 = *((_DWORD *)v3 + 493);
+    if ( v4 == 310 )
+    {
+      LawnApp::CrazyDaveDoneHanding(v3);
+      v3 = *(LawnApp **)(v1 + 284);
+      v4 = *((_DWORD *)v3 + 493);
+    }
+    if ( v4 == 3100 )
+    {
+      *(_DWORD *)(v1 + 340) = 150;
+      *(_BYTE *)(v1 + 344) = 1;
+      (*(void (__fastcall **)(LawnApp *, int))(*(_DWORD *)v3 + 216))(v3, Sexy::SOUND_HATCHBACK_OPEN);
+      v3 = *(LawnApp **)(v1 + 284);
+    }
+    if ( LawnApp::AdvanceCrazyDaveText(v3) )
+    {
+      v5 = *(_DWORD *)(*(_DWORD *)(v1 + 284) + 1972);
+      v6 = 0;
+      switch ( v5 )
+      {
+        case 4001:
+          v7 = &Sexy::StoreScreen_CrazyDaveMessage1_Time;
+          goto LABEL_18;
+        case 4002:
+          v7 = &Sexy::StoreScreen_CrazyDaveMessage2_Time;
+          goto LABEL_18;
+        case 4003:
+          v7 = &Sexy::StoreScreen_CrazyDaveMessage3_Time;
+          goto LABEL_18;
+        case 4004:
+          v7 = &Sexy::StoreScreen_CrazyDaveMessage4_Time;
+LABEL_18:
+          v6 = *v7;
+          break;
+        default:
+          break;
+      }
+      v8 = *(_BYTE *)(v1 + 320);
+      LawnApp::CrazyDaveTalkIndex(*(LawnApp **)(v1 + 284), v5);
+      *(_DWORD *)(v1 + 316) = v6;
+      *(_BYTE *)(v1 + 320) = v8;
+    }
+    else
+    {
+      LawnApp::CrazyDaveStopTalking(*(LawnApp **)(v1 + 284));
+      *(_BYTE *)(v1 + 320) = 0;
+      *(_BYTE *)(v1 + 321) = 0;
+      *(_DWORD *)(v1 + 324) = 500;
+      if ( !*(_DWORD *)(v1 + 340) )
+      {
+        if ( *(_DWORD *)(v1 + 464) )
+        {
+          *(_BYTE *)(*(_DWORD *)(v1 + 296) + 77) = 1;
+          (*(void (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(v1 + 296) + 176))(*(_DWORD *)(v1 + 296), 0);
+          *(_BYTE *)(*(_DWORD *)(v1 + 292) + 77) = 1;
+          (*(void (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(v1 + 292) + 176))(*(_DWORD *)(v1 + 292), 0);
+          if ( *(_DWORD *)(v1 + 464) )
+          {
+            *(_BYTE *)(*(_DWORD *)(v1 + 288) + 76) = 1;
+            *(_BYTE *)(*(_DWORD *)(v1 + 288) + 77) = 1;
+            (*(void (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(v1 + 288) + 176))(*(_DWORD *)(v1 + 288), 0);
+          }
+        }
+      }
+    }
+    this = *(_DWORD *)(v1 + 284);
+    v9 = *(_DWORD *)(this + 1972);
+    if ( v9 > 2600 )
+    {
+      v11 = 2601;
+    }
+    else
+    {
+      v10 = v9 == 310;
+      if ( v9 != 310 )
+        v10 = v9 == 606;
+      if ( v10 )
+        goto LABEL_27;
+      v11 = 2105;
+    }
+    if ( v9 != v11 )
+    {
+LABEL_28:
+      if ( v9 == 603 )
+      {
+        *(_DWORD *)(*(_DWORD *)(this + 1936) + 1240) = 0;
+        LawnApp::WriteCurrentUserConfig(*(LawnApp **)(v1 + 284));
+        (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)(v1 + 284) + 216))(
+          *(_DWORD *)(v1 + 284),
+          Sexy::SOUND_DIAMOND);
+        v12 = TodLib::DataArray<Coin>::DataArrayAlloc((int *)(v1 + 432));
+        Coin::CoinInitialize((_DWORD *)v12, Sexy::StoreScreen_TacoDiamond_Position, dword_592834, 3, 5);
+        *(_QWORD *)(v12 + 56) = 0xC0A0000000000000LL;
+        this = *(_DWORD *)(v1 + 284);
+        v9 = *(_DWORD *)(this + 1972);
+      }
+      if ( v9 == 2103 )
+      {
+        *(_DWORD *)(*(_DWORD *)(this + 1936) + 15180) = 0;
+        LawnApp::WriteCurrentUserConfig(*(LawnApp **)(v1 + 284));
+        (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)(v1 + 284) + 216))(
+          *(_DWORD *)(v1 + 284),
+          Sexy::SOUND_DIAMOND);
+        v13 = TodLib::DataArray<Coin>::DataArrayAlloc((int *)(v1 + 432));
+        Coin::CoinInitialize((_DWORD *)v13, 80, 520, 3, 5);
+        *(_QWORD *)(v13 + 56) = 0xC0A0000000000000LL;
+        this = *(_DWORD *)(v1 + 284);
+        v9 = *(_DWORD *)(this + 1972);
+      }
+      if ( v9 == 902 )
+      {
+        PlayerInfo::AddCoins(*(PlayerInfo **)(this + 1936), 100, 0);
+        this = *(_DWORD *)(v1 + 284);
+        v9 = *(_DWORD *)(this + 1972);
+      }
+      if ( v9 == 1002 )
+      {
+        PlayerInfo::AddCoins(*(PlayerInfo **)(this + 1936), 100, 0);
+        this = *(_DWORD *)(v1 + 284);
+        v9 = *(_DWORD *)(this + 1972);
+      }
+      if ( v9 == 310 )
+      {
+        PlayerInfo::AddCoins(*(PlayerInfo **)(this + 1936), 1000, 0);
+        LawnApp::PlayFoley(*(_DWORD *)(v1 + 284), 86);
+        *(_DWORD *)(v1 + 468) = 0;
+        this = 1;
+        *(_BYTE *)(v1 + 472) = 1;
+      }
+      return this;
+    }
+LABEL_27:
+    *(_DWORD *)(v1 + 340) = 150;
+    *(_BYTE *)(v1 + 344) = 1;
+    (*(void (__fastcall **)(int, int))(*(_DWORD *)this + 216))(this, Sexy::SOUND_HATCHBACK_OPEN);
+    this = *(_DWORD *)(v1 + 284);
+    v9 = *(_DWORD *)(this + 1972);
+    goto LABEL_28;
+  }
+  return this;
+}
+
+
+3565. __ZN11StoreScreen7KeyCharEw  (Address: 0x184510)
+伪c代码:
+int __fastcall StoreScreen::KeyChar(int this, int a2)
+{
+  int v3; // r5
+
+  v3 = this;
+  if ( !*(_BYTE *)(this + 320) )
+  {
+    if ( a2 <= 47 )
+      goto LABEL_22;
+    if ( a2 <= 66 )
+    {
+LABEL_20:
+      if ( a2 != 48 )
+        return this;
+      PlayerInfo::AddCoins(*(PlayerInfo **)(*(_DWORD *)(v3 + 284) + 1936), 50000, 0);
+      this = (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(v3 + 284) + 216))(
+               *(_DWORD *)(v3 + 284),
+               Sexy::SOUND_BUTTONCLICK);
+LABEL_22:
+      if ( a2 != 36 )
+        return this;
+      goto LABEL_23;
+    }
+    if ( a2 == 108 )
+      goto LABEL_25;
+    if ( a2 == 99 )
+    {
+LABEL_18:
+      *(_BYTE *)(this + 360) = 1;
+      *(_BYTE *)(*(_DWORD *)(this + 296) + 77) = 1;
+      (*(void (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(this + 296) + 176))(*(_DWORD *)(this + 296), 0);
+      *(_BYTE *)(*(_DWORD *)(v3 + 292) + 77) = 1;
+      this = (*(int (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(v3 + 292) + 176))(*(_DWORD *)(v3 + 292), 0);
+      if ( a2 == 36 )
+      {
+LABEL_23:
+        PlayerInfo::AddCoins(*(PlayerInfo **)(*(_DWORD *)(v3 + 284) + 1936), 750, 0);
+        return (*(int (__fastcall **)(_DWORD, int))(**(_DWORD **)(v3 + 284) + 216))(
+                 *(_DWORD *)(v3 + 284),
+                 Sexy::SOUND_BUTTONCLICK);
+      }
+      if ( a2 != 108 )
+        goto LABEL_20;
+LABEL_25:
+      *(_BYTE *)(*(_DWORD *)(v3 + 284) + 2064) = *(_BYTE *)(*(_DWORD *)(v3 + 284) + 2064) == 0;
+      this = *(_DWORD *)(v3 + 284);
+      *(_DWORD *)(this + 2060) = 1;
+      return this;
+    }
+LABEL_17:
+    if ( a2 != 67 )
+      return this;
+    goto LABEL_18;
+  }
+  if ( a2 <= 31 )
+  {
+    if ( a2 != 13 )
+      return this;
+    return StoreScreen::AdvanceCrazyDaveDialog(this);
+  }
+  if ( a2 > 107 )
+  {
+    if ( a2 != 108 )
+      return this;
+    goto LABEL_25;
+  }
+  if ( a2 <= 98 )
+  {
+    if ( a2 <= 66 )
+    {
+      if ( a2 == 32 )
+        return StoreScreen::AdvanceCrazyDaveDialog(this);
+      if ( a2 == 36 )
+        goto LABEL_23;
+      goto LABEL_20;
+    }
+    goto LABEL_17;
+  }
+  if ( a2 == 99 )
+    goto LABEL_18;
+  return this;
+}
+
+
+3566. __ZN11StoreScreen6UpdateEv  (Address: 0x1846ac)
+伪c代码:
+void __fastcall StoreScreen::Update(LawnApp **this)
+{
+  int AdaptiveFrames; // r5
+  int v3; // r6
+  int v4; // r6
+  Coin *v5; // r6
+  LawnApp *v6; // r6
+  LawnApp *v7; // r0
+  int v8; // r0
+  char *v9; // r1
+  LawnApp *v10; // r0
+  int v11; // r6
+  int v12; // r2
+  int *v13; // r0
+  _BOOL4 v14; // r3
+  int v15; // r1
+  int v16; // r2
+  LawnApp *v17; // r3
+  int v18; // r1
+  int v19; // r1
+  bool v20; // zf
+  int v21; // r2
+  int v22; // r1
+  int v23; // r0
+  int v24; // r1
+  LawnApp *v25; // r2
+  int v26; // r2
+  bool v27; // zf
+  int v28; // r0
+  int v29; // r0
+  int v30; // [sp+0h] [bp-30h] BYREF
+  int v31; // [sp+4h] [bp-2Ch]
+  int v32; // [sp+8h] [bp-28h]
+  int v33; // [sp+Ch] [bp-24h]
+  int v34; // [sp+10h] [bp-20h]
+  int v35; // [sp+14h] [bp-1Ch]
+  int v36; // [sp+18h] [bp-18h]
+  int v37; // [sp+1Ch] [bp-14h]
+
+  AdaptiveFrames = LawnApp::GetAdaptiveFrames(this[71], 1);
+  (*(void (__fastcall **)(LawnApp *, bool))(*(_DWORD *)this[72] + 176))(this[72], (int)this[77] <= 119);
+  Music::MakeSureMusicIsPlaying(*((_DWORD *)this[71] + 488), 7);
+  LawnApp::UpdateCrazyDave((int)this[71], 1);
+  if ( !this[116] )
+  {
+    v3 = (int)this[117];
+    if ( v3 >= 0 )
+    {
+      v4 = LawnApp::GetAdaptiveFrames(this[71], 3) + v3;
+      this[117] = (LawnApp *)v4;
+      if ( v4 >= LawnApp::GetAdaptiveFrames(this[71], 508) )
+        this[117] = 0;
+    }
+  }
+  v5 = 0;
+LABEL_7:
+  if ( v5 )
+  {
+    v8 = *((_DWORD *)v5 + 55);
+    v6 = this[108];
+    v7 = (LawnApp *)(v8 + 8);
+  }
+  else
+  {
+    v6 = this[108];
+    v7 = v6;
+  }
+  v9 = (char *)v6 + 8 * (_DWORD)this[109];
+  while ( v9 > (char *)v7 )
+  {
+    if ( *((_DWORD *)v7 + 1) >= 0x10000u )
+    {
+      v5 = *(Coin **)v7;
+      if ( !*(_BYTE *)(*(_DWORD *)v7 + 68) )
+      {
+        Coin::Update(*(Coin **)v7);
+        goto LABEL_7;
+      }
+    }
+    v7 = (LawnApp *)((char *)v7 + 8);
+  }
+  if ( !StoreScreen::IsWaitingForDialog((StoreScreen *)this) )
+  {
+    v10 = this[71];
+    if ( !*((_DWORD *)v10 + 490) )
+    {
+      if ( *((_BYTE *)this + 460) )
+        StoreScreen::StorePreLoad(this);
+      return;
+    }
+    this[77] = (LawnApp *)((char *)this[77] + AdaptiveFrames);
+    v11 = (*(int (__fastcall **)(LawnApp *, int))(*(_DWORD *)v10 + 296))(v10, 64);
+    v12 = (*(int (__fastcall **)(LawnApp *, int))(*(_DWORD *)this[71] + 296))(this[71], 50);
+    v13 = (int *)this[71];
+    v14 = (unsigned int)(v13[493] - 4000) <= 4 && (int)this[79] > 0;
+    if ( (unsigned int)v13[490] < 2 )
+      goto LABEL_59;
+    v15 = (int)this[85];
+    if ( v15 >= 1 )
+    {
+      this[85] = (LawnApp *)(v15 - AdaptiveFrames);
+      *((_DWORD *)this[72] + 10) -= this[87];
+      *((_DWORD *)this[72] + 11) -= this[88];
+      *((_DWORD *)this[73] + 10) -= this[87];
+      *((_DWORD *)this[73] + 11) -= this[88];
+      *((_DWORD *)this[74] + 10) -= this[87];
+      *((_DWORD *)this[74] + 11) -= this[88];
+      v16 = (int)this[85];
+      if ( v16 > 0 )
+      {
+        v17 = 0;
+        this[87] = 0;
+        if ( v16 >= 36 )
+        {
+          this[88] = (LawnApp *)(Sexy::Rand((Sexy *)3, v15) - 1);
+          v17 = this[87];
+          goto LABEL_33;
+        }
+      }
+      else
+      {
+        if ( !*((_BYTE *)this + 320) )
+        {
+          if ( this[116] )
+          {
+            *((_BYTE *)this[74] + 77) = 1;
+            (*(void (__fastcall **)(LawnApp *, _DWORD))(*(_DWORD *)this[74] + 176))(this[74], 0);
+            *((_BYTE *)this[73] + 77) = 1;
+            (*(void (__fastcall **)(LawnApp *, _DWORD))(*(_DWORD *)this[73] + 176))(this[73], 0);
+            if ( this[116] )
+            {
+              *((_BYTE *)this[72] + 76) = 1;
+              *((_BYTE *)this[72] + 77) = 1;
+              (*(void (__fastcall **)(LawnApp *, _DWORD))(*(_DWORD *)this[72] + 176))(this[72], 0);
+            }
+          }
+        }
+        v17 = 0;
+        this[87] = 0;
+      }
+      this[88] = 0;
+LABEL_33:
+      *((_DWORD *)this[72] + 10) += v17;
+      *((_DWORD *)this[72] + 11) += this[88];
+      *((_DWORD *)this[73] + 10) += this[87];
+      *((_DWORD *)this[73] + 11) += this[88];
+      *((_DWORD *)this[74] + 10) += this[87];
+      *((_DWORD *)this[74] + 11) += this[88];
+LABEL_59:
+      if ( (int)this[77] < 120 )
+        goto LABEL_69;
+      v27 = *((_BYTE *)this + 320) == 0;
+      if ( !*((_BYTE *)this + 320) )
+        v27 = *((_BYTE *)this + 321) == 0;
+      if ( !v27
+        || (int)this[85] > 0
+        || StoreScreen::IsWaitingForDialog((StoreScreen *)this)
+        || !*((_BYTE *)this + 463)
+        || LawnApp::IsTrialStageLocked(this[71]) )
+      {
+LABEL_69:
+        Sexy::Widget::Update((Sexy::Widget *)this);
+        (*((void (__fastcall **)(LawnApp **))*this + 17))(this);
+      }
+      else
+      {
+        *((_BYTE *)this + 462) = 1;
+        this[68] = (LawnApp *)1000;
+      }
+      return;
+    }
+    v18 = (int)this[89];
+    if ( v18 != -1 )
+    {
+      LawnApp::CrazyDaveTalkIndex((LawnApp *)v13, v18);
+      this[79] = 0;
+      *((_BYTE *)this + 320) = 1;
+      this[89] = (LawnApp *)-1;
+      goto LABEL_59;
+    }
+    if ( *((_BYTE *)this + 320) && !v14 )
+      goto LABEL_59;
+    v19 = (int)this[79];
+    if ( v19 >= 1 )
+    {
+      this[79] = (LawnApp *)(v19 - AdaptiveFrames);
+      if ( v19 - AdaptiveFrames <= 0 )
+      {
+        if ( TodFoley::IsFoleyPlaying(v13[463], 94)
+          || TodFoley::IsFoleyPlaying(*((_DWORD *)this[71] + 463), 95)
+          || TodFoley::IsFoleyPlaying(*((_DWORD *)this[71] + 463), 96) )
+        {
+          this[79] = (LawnApp *)1;
+        }
+        else if ( *((_BYTE *)this + 321) )
+        {
+          StoreScreen::AdvanceCrazyDaveDialog((int)this);
+        }
+        else
+        {
+          LawnApp::CrazyDaveStopTalking(this[71]);
+        }
+      }
+      goto LABEL_59;
+    }
+    if ( !this[116] )
+    {
+      v20 = v11 == 0;
+      if ( !v11 )
+        v20 = v12 == 0;
+      if ( v20 )
+      {
+        v21 = (int)this[81] - AdaptiveFrames;
+        this[81] = (LawnApp *)v21;
+        if ( v21 > 0 )
+          goto LABEL_59;
+        this[82] = (LawnApp *)315;
+        LawnApp::CrazyDaveTalkIndex((LawnApp *)v13, 315);
+        this[79] = (LawnApp *)800;
+        v22 = 1500;
+        *((_BYTE *)this + 320) = 0;
+        v23 = 1000;
+LABEL_53:
+        this[81] = (LawnApp *)RandRangeInt(v23, v22);
+        goto LABEL_59;
+      }
+    }
+    if ( v11 | v12 )
+      goto LABEL_59;
+    v24 = (int)this[81] - AdaptiveFrames;
+    this[81] = (LawnApp *)v24;
+    if ( v24 > 0 )
+      goto LABEL_59;
+    v30 = 2015;
+    v25 = this[82];
+    if ( v25 == (LawnApp *)2015 )
+    {
+      v31 = 0;
+      v26 = 100;
+      v32 = 2016;
+    }
+    else
+    {
+      v31 = 100;
+      v32 = 2016;
+      if ( v25 != (LawnApp *)2016 )
+      {
+        v33 = 100;
+        v34 = 2017;
+        if ( v25 == (LawnApp *)2017 )
+        {
+          v35 = 0;
+          v36 = 2018;
+        }
+        else
+        {
+          v35 = 100;
+          v36 = 2018;
+          if ( v25 == (LawnApp *)2018 )
+            goto LABEL_79;
+        }
+LABEL_76:
+        if ( LawnApp::HasFinishedAdventure((LawnApp *)v13) )
+        {
+          v28 = 20;
+LABEL_80:
+          v37 = v28;
+          v29 = TodPickFromWeightedArray(&v30, 4);
+          this[82] = (LawnApp *)v29;
+          LawnApp::CrazyDaveTalkIndex(this[71], v29);
+          this[79] = (LawnApp *)800;
+          v23 = 500;
+          *((_BYTE *)this + 320) = 0;
+          v22 = 1000;
+          goto LABEL_53;
+        }
+LABEL_79:
+        v28 = 0;
+        goto LABEL_80;
+      }
+      v26 = 0;
+    }
+    v33 = v26;
+    v34 = 2017;
+    v35 = 100;
+    v36 = 2018;
+    goto LABEL_76;
+  }
+}
+
+
+3567. __ZN11StoreScreen11DrawOverlayEPN4Sexy8GraphicsE  (Address: 0x184cf8)
+伪c代码:
+unsigned int __fastcall StoreScreen::DrawOverlay(StoreScreen *this, Sexy::Graphics *a2)
+{
+  Coin *v2; // r4
+  unsigned int v5; // r4
+  unsigned int result; // r0
+  int v7; // r0
+  unsigned int v8; // r1
+
+  v2 = 0;
+LABEL_3:
+  if ( v2 )
+  {
+    v7 = *((_DWORD *)v2 + 55);
+    v5 = *((_DWORD *)this + 108);
+    result = v7 + 8;
+  }
+  else
+  {
+    v5 = *((_DWORD *)this + 108);
+    result = v5;
+  }
+  v8 = v5 + 8 * *((_DWORD *)this + 109);
+  while ( v8 > result )
+  {
+    if ( *(_DWORD *)(result + 4) >= 0x10000u )
+    {
+      v2 = *(Coin **)result;
+      if ( !*(_BYTE *)(*(_DWORD *)result + 68) )
+      {
+        Coin::Draw(*(Coin **)result, a2);
+        goto LABEL_3;
+      }
+    }
+    result += 8;
+  }
+  return result;
+}
+
+
+3568. __ZN11StoreScreen13IsItemSoldOutE9StoreItem  (Address: 0x184d74)
+伪c代码:
+bool __fastcall StoreScreen::IsItemSoldOut(int a1, int a2)
+{
+  int v2; // r4
+  int CurrentDaysSince2000; // r8
+
+  v2 = 0;
+  if ( a2 != -1 )
+  {
+    if ( a2 == 13 )
+    {
+      return *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 284) + 1936) + 908) > 2;
+    }
+    else if ( (unsigned int)(a2 - 21) > 1 )
+    {
+      if ( a2 == 9 )
+      {
+        return *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 284) + 1936) + 892) > 1;
+      }
+      else if ( (unsigned int)(a2 - 10) < 3 || a2 == 30 || (unsigned int)(a2 - 35) < 2 || a2 == 37 )
+      {
+        CurrentDaysSince2000 = GetCurrentDaysSince2000();
+        v2 = 1;
+        if ( !ZenGarden::IsZenGardenFull(*(ZenGarden **)(*(_DWORD *)(a1 + 284) + 1920), 1) )
+          return *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 284) + 1936) + 4 * a2 + 856) == CurrentDaysSince2000;
+      }
+      else
+      {
+        v2 = 0;
+        if ( a2 != 19 )
+          return *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 284) + 1936) + 4 * a2 + 856) != 0;
+      }
+    }
+    else
+    {
+      return *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 284) + 1936) + 4 * a2 + 856) >= 1016;
+    }
+  }
+  return v2;
+}
+
+
+3569. __ZN11StoreScreen9MouseDownEiii  (Address: 0x184ea8)
+伪c代码:
+void __fastcall StoreScreen::MouseDown(LawnApp **this, int a2, int a3, int a4)
+{
+  int i; // r8
+  int StoreItemType; // r0
+  unsigned int v9; // r11
+  int *v10; // r1
+  char *v11; // r0
+  int v12; // r0
+  int *v13; // r2
+  int *v14; // r1
+  int v15; // t1
+  int v16; // r0
+  int v17; // r0
+  int v18; // r0
+
+  if ( *((_BYTE *)this + 320) )
+  {
+    StoreScreen::AdvanceCrazyDaveDialog((int)this);
+  }
+  else if ( (int)this[77] >= 120
+         && !*((_BYTE *)this + 321)
+         && (int)this[85] <= 0
+         && !StoreScreen::IsWaitingForDialog((StoreScreen *)this) )
+  {
+    for ( i = 0; i < 9; ++i )
+    {
+      StoreItemType = StoreScreen::GetStoreItemType((StoreScreen *)this, i);
+      if ( StoreItemType != -1 )
+      {
+        v9 = StoreItemType;
+        if ( i > 3 )
+        {
+          if ( i > 7 )
+          {
+            v12 = i - 8;
+            v13 = &Sexy::StoreScreen_StorePositionItem2_X;
+            v14 = (int *)&Sexy::StoreScreen_StoreRow0_Position;
+          }
+          else
+          {
+            v12 = i - 4;
+            v13 = &Sexy::StoreScreen_StorePositionItem1_X;
+            v14 = &Sexy::StoreScreen_StoreRow1_Position;
+          }
+          v15 = *v14;
+          v10 = v14 + 1;
+          v11 = (char *)(v15 + *v13 * v12);
+        }
+        else
+        {
+          v10 = &dword_59236C;
+          v11 = (char *)Sexy::StoreScreen_StoreRow0_Position + Sexy::StoreScreen_StorePositionItem0_X * i;
+        }
+        if ( (int)v11 <= a2 && (int)&v11[*(_DWORD *)(Sexy::IMAGE_STORE_PRICETAG + 20) - dword_5923B8] > a2 )
+        {
+          v16 = dword_5923B4 + *v10;
+          if ( v16 <= a3 && dword_5923BC + v16 > a3 )
+          {
+            if ( StoreScreen::IsItemSoldOut((int)this, v9)
+              || StoreScreen::IsItemUnavailable((int)this, v9)
+              || LawnApp::IsTrialStageLocked(this[71])
+              && (v9 == 1 || v9 == 13 && *(int *)(*((_DWORD *)this[71] + 484) + 908) > 1)
+              || (v9 - 10 < 3 || v9 == 30 || v9 - 35 < 2 || v9 == 37) && !LawnApp::HasFinishedAdventure(this[71]) )
+            {
+              return;
+            }
+            if ( v9 - 32 <= 0xB )
+            {
+              v17 = *((_DWORD *)this[71] + 484);
+              if ( v17 )
+              {
+                if ( *(_DWORD *)(v17 + 15172) != 3 )
+                  return;
+              }
+            }
+            if ( v9 == 34 )
+            {
+              v18 = *((_DWORD *)this[71] + 484);
+              if ( v18 )
+              {
+                if ( *(_DWORD *)(v18 + 15172) != 3 )
+                  return;
+              }
+            }
+            StoreScreen::PurchaseItem((int)this, v9);
+          }
+        }
+      }
+    }
+  }
+}
+
+
+3570. __ZN11StoreScreenD0Ev  (Address: 0x185114)
+伪c代码:
+void __fastcall StoreScreen::~StoreScreen(StoreScreen *this)
+{
+  Sexy::Dialog *v1; // r4
+  int v2; // r1
+  _BYTE *v3; // r0
+  char *v4; // r4
+  int v5; // r0
+  int v6; // r0
+  int v7; // r0
+  int v8; // r0
+  int v9; // r0
+  _BYTE v10[8]; // [sp+0h] [bp-C0h] BYREF
+  _BYTE v11[8]; // [sp+8h] [bp-B8h] BYREF
+  _BYTE v12[8]; // [sp+10h] [bp-B0h] BYREF
+  _BYTE v13[8]; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v14[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v15[4]; // [sp+28h] [bp-98h] BYREF
+  Sexy::Dialog *v16; // [sp+2Ch] [bp-94h]
+
+  v16 = this;
+  *(_DWORD *)this = off_540D98;
+  *((_DWORD *)v16 + 38) = &off_540F30;
+  std::allocator<char>::allocator(v11, &off_540F30);
+  std::string::string(v10, "DelayLoad_Store_Normal", v11);
+  TodDeleteResources((const std::string *)v10);
+  std::string::~string((std::string *)v10);
+  std::allocator<char>::~allocator(v11);
+  v1 = v16;
+  if ( LawnApp::IsNight(*((LawnApp **)v16 + 71)) )
+  {
+    std::allocator<char>::allocator(v13, v2);
+    std::string::string(v12, "DelayLoad_StoreNight", v13);
+    TodDeleteResources((const std::string *)v12);
+    std::string::~string((std::string *)v12);
+    v3 = v13;
+  }
+  else
+  {
+    std::allocator<char>::allocator(v15, v2);
+    std::string::string(v14, "DelayLoad_StoreDay", v15);
+    TodDeleteResources((const std::string *)v14);
+    std::string::~string((std::string *)v14);
+    v3 = v15;
+  }
+  std::allocator<char>::~allocator(v3);
+  Sexy::SexyAppBase::CleanSharedImages(*((Sexy::SexyAppBase **)v1 + 71));
+  v4 = (char *)v16 + 432;
+  TodLib::DataArray<Coin>::DataArrayDispose((int)v16 + 432);
+  v5 = *((_DWORD *)v16 + 72);
+  if ( v5 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v5 + 4))(v5);
+  v6 = *((_DWORD *)v16 + 73);
+  if ( v6 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v6 + 4))(v6);
+  v7 = *((_DWORD *)v16 + 74);
+  if ( v7 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v7 + 4))(v7);
+  v8 = *((_DWORD *)v16 + 75);
+  if ( v8 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v8 + 4))(v8);
+  v9 = *((_DWORD *)v16 + 76);
+  if ( v9 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v9 + 4))(v9);
+  TodLib::DataArray<Coin>::DataArrayDispose((int)v4);
+  std::wstring::~wstring((char *)v16 + 312);
+  Sexy::Dialog::~Dialog(v16);
+  operator delete(v16);
+}
+
+
+3571. __ZN11StoreScreenD1Ev  (Address: 0x185590)
+伪c代码:
+void __fastcall StoreScreen::~StoreScreen(StoreScreen *this)
+{
+  StoreScreen::~StoreScreen(this);
+}
+
+
+3572. __ZN11StoreScreen4DrawEPN4Sexy8GraphicsE  (Address: 0x1855a0)
+伪c代码:
+void __fastcall StoreScreen::Draw(StoreScreen *this, Sexy::Graphics *a2)
+{
+  int32x2_t v2; // d0
+  float32x2_t v3; // d1
+  int Resources; // r4
+  int v5; // r1
+  int v6; // r4
+  _BYTE *v7; // r0
+  int v8; // r1
+  Sexy::ResourceManager **v9; // r4
+  _BOOL4 v10; // r6
+  int v11; // r1
+  Sexy::ResourceManager **v12; // r6
+  int IsGroupLoaded; // r0
+  int v14; // r1
+  Sexy::ResourceManager **v15; // r6
+  int v16; // r4
+  unsigned __int32 v17; // r6
+  int *v18; // r8
+  Sexy::Image *v19; // r1
+  int v20; // r2
+  int v21; // r3
+  int32x2_t v22; // d0
+  int32x2_t v23; // d0
+  int32x2_t v24; // d0
+  int StoreItemType; // r0
+  int v26; // r0
+  int v27; // r0
+  int v28; // r0
+  int v29; // r0
+  int v30; // r0
+  int v31; // r0
+  int v32; // r0
+  int v33; // r0
+  int v34; // r5
+  int v35; // r6
+  int Coins; // r0
+  int v37; // r10
+  int v38; // r0
+  _BYTE v41[8]; // [sp+18h] [bp-110h] BYREF
+  _BYTE v42[8]; // [sp+20h] [bp-108h] BYREF
+  _BYTE v43[8]; // [sp+28h] [bp-100h] BYREF
+  _BYTE v44[8]; // [sp+30h] [bp-F8h] BYREF
+  _BYTE v45[8]; // [sp+38h] [bp-F0h] BYREF
+  _BYTE v46[8]; // [sp+40h] [bp-E8h] BYREF
+  _BYTE v47[8]; // [sp+48h] [bp-E0h] BYREF
+  _BYTE v48[8]; // [sp+50h] [bp-D8h] BYREF
+  _BYTE v49[8]; // [sp+58h] [bp-D0h] BYREF
+  _BYTE v50[8]; // [sp+60h] [bp-C8h] BYREF
+  _BYTE v51[8]; // [sp+68h] [bp-C0h] BYREF
+  _BYTE v52[8]; // [sp+70h] [bp-B8h] BYREF
+  _BYTE v53[8]; // [sp+78h] [bp-B0h] BYREF
+  _BYTE v54[23]; // [sp+80h] [bp-A8h] BYREF
+  bool v55; // [sp+97h] [bp-91h]
+
+  std::allocator<char>::allocator(v43, a2);
+  std::string::string(v42, "DelayLoad_Store_Normal", v43);
+  Resources = TodLoadResources((const std::string *)v42, 1);
+  std::string::~string((std::string *)v42);
+  std::allocator<char>::~allocator(v43);
+  if ( Resources )
+  {
+    if ( LawnApp::IsNight(*((LawnApp **)this + 71)) )
+    {
+      std::allocator<char>::allocator(v45, v5);
+      std::string::string(v44, "DelayLoad_StoreNight", v45);
+      v6 = TodLoadResources((const std::string *)v44, 1);
+      std::string::~string((std::string *)v44);
+      v7 = v45;
+    }
+    else
+    {
+      std::allocator<char>::allocator(v47, v5);
+      std::string::string(v46, "DelayLoad_StoreDay", v47);
+      v6 = TodLoadResources((const std::string *)v46, 1);
+      std::string::~string((std::string *)v46);
+      v7 = v47;
+    }
+    std::allocator<char>::~allocator(v7);
+    if ( v6 )
+    {
+      v9 = (Sexy::ResourceManager **)*((_DWORD *)this + 71);
+      std::allocator<char>::allocator(v49, v8);
+      std::string::string(v48, "DelayLoad_Store_Normal", v49);
+      v10 = 1;
+      if ( LawnApp::IsGroupLoaded(v9, (const std::string *)v48) )
+      {
+        LOBYTE(v10) = 0;
+        if ( LawnApp::IsNight(*((LawnApp **)this + 71)) )
+        {
+          v12 = (Sexy::ResourceManager **)*((_DWORD *)this + 71);
+          std::allocator<char>::allocator(v51, v11);
+          std::string::string(v50, "DelayLoad_StoreNight", v51);
+          IsGroupLoaded = LawnApp::IsGroupLoaded(v12, (const std::string *)v50);
+          v10 = 1;
+          if ( !IsGroupLoaded )
+            goto LABEL_12;
+        }
+        v55 = v10;
+        v10 = 0;
+        if ( !LawnApp::IsNight(*((LawnApp **)this + 71)) )
+        {
+          v15 = (Sexy::ResourceManager **)*((_DWORD *)this + 71);
+          std::allocator<char>::allocator(v53, v14);
+          std::string::string(v52, "DelayLoad_StoreDay", v53);
+          v16 = LawnApp::IsGroupLoaded(v15, (const std::string *)v52);
+          std::string::~string((std::string *)v52);
+          std::allocator<char>::~allocator(v53);
+          v10 = v16 == 0;
+        }
+        if ( v55 )
+        {
+LABEL_12:
+          std::string::~string((std::string *)v50);
+          std::allocator<char>::~allocator(v51);
+        }
+      }
+      std::string::~string((std::string *)v48);
+      std::allocator<char>::~allocator(v49);
+      if ( !v10 )
+      {
+        Sexy::Graphics::SetLinearBlend(a2, 1);
+        *((_BYTE *)this + 460) = 1;
+        v17 = TodAnimateCurve(
+                50,
+                110,
+                *((_DWORD *)this + 77),
+                Sexy::StoreScreen_SignOffset_Start_Y,
+                *(float *)&Sexy::StoreScreen_SignOffset_End_Y,
+                4);
+        if ( LawnApp::IsNight(*((LawnApp **)this + 71)) )
+          v18 = &Sexy::IMAGE_STORE_BACKGROUNDNIGHT;
+        else
+          v18 = &Sexy::IMAGE_STORE_BACKGROUND;
+        Sexy::Graphics::DrawImage(a2, (Sexy::Image *)*v18, 0, 0);
+        if ( *((int *)this + 85) <= 0 && *((_BYTE *)this + 344) )
+        {
+          v19 = (Sexy::Image *)Sexy::IMAGE_STORE_HATCHBACKOPEN;
+          v20 = *((_DWORD *)this + 87) + Sexy::StoreScreen_HatchbackOpen_Position;
+          v21 = *((_DWORD *)this + 88) + dword_59239C;
+        }
+        else
+        {
+          Sexy::Graphics::DrawImage(
+            a2,
+            (Sexy::Image *)Sexy::IMAGE_STORE_CARCLOSED,
+            *((_DWORD *)this + 87) + Sexy::StoreScreen_CarClosed_Position,
+            *((_DWORD *)this + 88) + dword_592394);
+          if ( !LawnApp::IsNight(*((LawnApp **)this + 71)) )
+            goto LABEL_23;
+          v19 = (Sexy::Image *)Sexy::IMAGE_STORE_CARCLOSED_NIGHT;
+          v21 = *((_DWORD *)this + 88) + dword_592394;
+          v20 = *((_DWORD *)this + 87) + Sexy::StoreScreen_CarClosed_Position;
+        }
+        Sexy::Graphics::DrawImage(a2, v19, v20, v21);
+LABEL_23:
+        Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_STORE_SIGN, Sexy::StoreScreen_Sign_X, v17);
+        v3.i32[0] = *((_DWORD *)a2 + 2);
+        *(float *)v2.i32 = Sexy::StoreScreen_CrazyDave_Position;
+        v22 = (int32x2_t)vadd_f32(v3, vcvt_f32_s32(v2));
+        *((_DWORD *)a2 + 2) = v22.i32[0];
+        *(float *)v22.i32 = flt_5923A4;
+        v3.i32[0] = *((_DWORD *)a2 + 3);
+        v23 = (int32x2_t)vadd_f32(v3, vcvt_f32_s32(v22));
+        *((_DWORD *)a2 + 3) = v23.i32[0];
+        LawnApp::DrawCrazyDave(*((LawnApp **)this + 71), a2, 0);
+        *(float *)v23.i32 = Sexy::StoreScreen_CrazyDave_Position;
+        v3.i32[0] = *((_DWORD *)a2 + 2);
+        v24 = (int32x2_t)vsub_f32(v3, vcvt_f32_s32(v23));
+        *((_DWORD *)a2 + 2) = v24.i32[0];
+        *(float *)v24.i32 = flt_5923A4;
+        v3.i32[0] = *((_DWORD *)a2 + 3);
+        *((_DWORD *)a2 + 3) = vsub_f32(v3, vcvt_f32_s32(v24)).u32[0];
+        if ( *((int *)this + 85) <= 0 && *((_BYTE *)this + 344) )
+        {
+          StoreItemType = StoreScreen::GetStoreItemType(this, 0);
+          if ( StoreItemType != -1 )
+            StoreScreen::DrawItem(this, a2, 0, StoreItemType);
+          v26 = StoreScreen::GetStoreItemType(this, 1);
+          if ( v26 != -1 )
+            StoreScreen::DrawItem(this, a2, 1, v26);
+          v27 = StoreScreen::GetStoreItemType(this, 2);
+          if ( v27 != -1 )
+            StoreScreen::DrawItem(this, a2, 2, v27);
+          v28 = StoreScreen::GetStoreItemType(this, 3);
+          if ( v28 != -1 )
+            StoreScreen::DrawItem(this, a2, 3, v28);
+          v29 = StoreScreen::GetStoreItemType(this, 4);
+          if ( v29 != -1 )
+            StoreScreen::DrawItem(this, a2, 4, v29);
+          v30 = StoreScreen::GetStoreItemType(this, 5);
+          if ( v30 != -1 )
+            StoreScreen::DrawItem(this, a2, 5, v30);
+          v31 = StoreScreen::GetStoreItemType(this, 6);
+          if ( v31 != -1 )
+            StoreScreen::DrawItem(this, a2, 6, v31);
+          v32 = StoreScreen::GetStoreItemType(this, 7);
+          if ( v32 != -1 )
+            StoreScreen::DrawItem(this, a2, 7, v32);
+          v33 = StoreScreen::GetStoreItemType(this, 8);
+          if ( v33 != -1 )
+            StoreScreen::DrawItem(this, a2, 8, v33);
+        }
+        v34 = dword_5923AC;
+        v35 = Sexy::StoreScreen_CoinBank_Position;
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Sexy::Image *)Sexy::IMAGE_COINBANK,
+          Sexy::StoreScreen_CoinBank_Position,
+          dword_5923AC);
+        Sexy::Color::Color((Sexy::Color *)v54, 180, 255, 90);
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v54);
+        Sexy::Graphics::SetFont(a2, (Sexy::Font *)Sexy::FONT_CONTINUUMBOLD14);
+        Coins = PlayerInfo::GetCoins(*(PlayerInfo **)(*((_DWORD *)this + 71) + 1936), 1, 0);
+        LawnApp::GetMoneyString((LawnApp *)v41, Coins);
+        v37 = Sexy::StoreScreen_Coinbank_TextOffset;
+        v38 = (*(int (__fastcall **)(int, _BYTE *))(*(_DWORD *)Sexy::FONT_CONTINUUMBOLD14 + 36))(
+                Sexy::FONT_CONTINUUMBOLD14,
+                v41);
+        Sexy::Graphics::DrawString(a2, v41, v37 + v35 - v38, dword_592234 + v34);
+        std::wstring::~wstring(v41);
+      }
+    }
+  }
+}
+
+
+3573. __ZN11StoreScreenD2Ev  (Address: 0x1860d8)
+伪c代码:
+void __fastcall StoreScreen::~StoreScreen(StoreScreen *this)
+{
+  Sexy::Dialog *v1; // r4
+  int v2; // r1
+  _BYTE *v3; // r0
+  char *v4; // r4
+  int v5; // r0
+  int v6; // r0
+  int v7; // r0
+  int v8; // r0
+  int v9; // r0
+  _BYTE v10[8]; // [sp+0h] [bp-C0h] BYREF
+  _BYTE v11[8]; // [sp+8h] [bp-B8h] BYREF
+  _BYTE v12[8]; // [sp+10h] [bp-B0h] BYREF
+  _BYTE v13[8]; // [sp+18h] [bp-A8h] BYREF
+  _BYTE v14[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v15[4]; // [sp+28h] [bp-98h] BYREF
+  Sexy::Dialog *v16; // [sp+2Ch] [bp-94h]
+
+  v16 = this;
+  *(_DWORD *)this = off_540D98;
+  *((_DWORD *)v16 + 38) = &off_540F30;
+  std::allocator<char>::allocator(v11, &off_540F30);
+  std::string::string(v10, "DelayLoad_Store_Normal", v11);
+  TodDeleteResources((const std::string *)v10);
+  std::string::~string((std::string *)v10);
+  std::allocator<char>::~allocator(v11);
+  v1 = v16;
+  if ( LawnApp::IsNight(*((LawnApp **)v16 + 71)) )
+  {
+    std::allocator<char>::allocator(v13, v2);
+    std::string::string(v12, "DelayLoad_StoreNight", v13);
+    TodDeleteResources((const std::string *)v12);
+    std::string::~string((std::string *)v12);
+    v3 = v13;
+  }
+  else
+  {
+    std::allocator<char>::allocator(v15, v2);
+    std::string::string(v14, "DelayLoad_StoreDay", v15);
+    TodDeleteResources((const std::string *)v14);
+    std::string::~string((std::string *)v14);
+    v3 = v15;
+  }
+  std::allocator<char>::~allocator(v3);
+  Sexy::SexyAppBase::CleanSharedImages(*((Sexy::SexyAppBase **)v1 + 71));
+  v4 = (char *)v16 + 432;
+  TodLib::DataArray<Coin>::DataArrayDispose((int)v16 + 432);
+  v5 = *((_DWORD *)v16 + 72);
+  if ( v5 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v5 + 4))(v5);
+  v6 = *((_DWORD *)v16 + 73);
+  if ( v6 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v6 + 4))(v6);
+  v7 = *((_DWORD *)v16 + 74);
+  if ( v7 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v7 + 4))(v7);
+  v8 = *((_DWORD *)v16 + 75);
+  if ( v8 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v8 + 4))(v8);
+  v9 = *((_DWORD *)v16 + 76);
+  if ( v9 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v9 + 4))(v9);
+  TodLib::DataArray<Coin>::DataArrayDispose((int)v4);
+  std::wstring::~wstring((char *)v16 + 312);
+  Sexy::Dialog::~Dialog(v16);
+}
+
+
+3574. __ZN11StoreScreenC2EP7LawnAppP13StoreListenerb  (Address: 0x18654c)
+伪c代码:
+void __fastcall StoreScreen::StoreScreen(int a1, int a2, int a3, int a4)
+{
+  int v4; // r1
+  int v5; // r5
+  void *v6; // r0
+  int v7; // r1
+  _BYTE *v8; // r0
+  Sexy::ResourceManager **v9; // r4
+  int v10; // r1
+  int IsGroupLoaded; // r4
+  int v12; // r1
+  NewLawnButton *v13; // r4
+  Sexy::ButtonListener *v14; // r5
+  int *v15; // r1
+  int *v16; // r2
+  _DWORD *v17; // r4
+  int v18; // r1
+  int v19; // r2
+  int v20; // r3
+  _DWORD *v21; // r4
+  int v22; // r1
+  int v23; // r2
+  int v24; // r3
+  NewLawnButton *v25; // r4
+  _DWORD *v26; // r6
+  int v27; // r1
+  int v28; // r2
+  int v29; // r3
+  _DWORD *v30; // r6
+  int v31; // r2
+  int v32; // r3
+  int v33; // r12
+  NewLawnButton *v34; // r6
+  _DWORD *v35; // r6
+  int v36; // r1
+  int v37; // r2
+  int v38; // r3
+  _DWORD *v39; // r6
+  int v40; // r2
+  int v41; // r3
+  int v42; // r12
+  Sexy::ButtonListener *v43; // r6
+  int v44; // r0
+  _DWORD *v45; // r12
+  int v46; // r3
+  Sexy::Widget *v47; // r6
+  Sexy::Widget *v48; // r0
+  int v49; // r8
+  int i; // r10
+  _BOOL4 IsPageShown; // r0
+  _BYTE v56[8]; // [sp+28h] [bp-198h] BYREF
+  _BYTE v57[8]; // [sp+30h] [bp-190h] BYREF
+  _BYTE v58[8]; // [sp+38h] [bp-188h] BYREF
+  _BYTE v59[8]; // [sp+40h] [bp-180h] BYREF
+  _BYTE v60[8]; // [sp+48h] [bp-178h] BYREF
+  _BYTE v61[8]; // [sp+50h] [bp-170h] BYREF
+  _BYTE v62[8]; // [sp+58h] [bp-168h] BYREF
+  _BYTE v63[8]; // [sp+60h] [bp-160h] BYREF
+  _BYTE v64[8]; // [sp+68h] [bp-158h] BYREF
+  _BYTE v65[8]; // [sp+70h] [bp-150h] BYREF
+  _BYTE v66[8]; // [sp+78h] [bp-148h] BYREF
+  _BYTE v67[8]; // [sp+80h] [bp-140h] BYREF
+  _BYTE v68[8]; // [sp+88h] [bp-138h] BYREF
+  _BYTE v69[8]; // [sp+90h] [bp-130h] BYREF
+  _BYTE v70[8]; // [sp+98h] [bp-128h] BYREF
+  _BYTE v71[8]; // [sp+A0h] [bp-120h] BYREF
+  _DWORD v72[4]; // [sp+A8h] [bp-118h] BYREF
+  _DWORD v73[4]; // [sp+B8h] [bp-108h] BYREF
+  _DWORD v74[4]; // [sp+C8h] [bp-F8h] BYREF
+  _DWORD v75[4]; // [sp+D8h] [bp-E8h] BYREF
+  _DWORD v76[4]; // [sp+E8h] [bp-D8h] BYREF
+  _DWORD v77[4]; // [sp+F8h] [bp-C8h] BYREF
+  _BYTE v78[8]; // [sp+108h] [bp-B8h] BYREF
+  _BYTE v79[4]; // [sp+110h] [bp-B0h] BYREF
+  Sexy::Dialog *v80; // [sp+114h] [bp-ACh]
+  int v81; // [sp+118h] [bp-A8h]
+  int v82; // [sp+11Ch] [bp-A4h]
+  NewLawnButton *v83; // [sp+120h] [bp-A0h]
+  NewLawnButton *v84; // [sp+124h] [bp-9Ch]
+  NewLawnButton *v85; // [sp+128h] [bp-98h]
+  Sexy::Widget *v86; // [sp+12Ch] [bp-94h]
+
+  v80 = (Sexy::Dialog *)a1;
+  std::allocator<wchar_t>::allocator(v57);
+  std::wstring::basic_string(v56, &unk_4E2C90, v57);
+  std::allocator<wchar_t>::allocator(v59);
+  std::wstring::basic_string(v58, &unk_4E2774, v59);
+  std::allocator<wchar_t>::allocator(v61);
+  std::wstring::basic_string(v60, &unk_4E2774, v61);
+  Sexy::Dialog::Dialog(v80);
+  std::wstring::~wstring(v60);
+  std::allocator<wchar_t>::~allocator(v61);
+  std::wstring::~wstring(v58);
+  std::allocator<wchar_t>::~allocator(v59);
+  std::wstring::~wstring(v56);
+  std::allocator<wchar_t>::~allocator(v57);
+  *(_DWORD *)a1 = off_540D98;
+  *(_DWORD *)(a1 + 152) = &off_540F30;
+  v81 = a1 + 312;
+  std::wstring::basic_string(a1 + 312);
+  v82 = a1 + 432;
+  v4 = 0;
+  *(_DWORD *)(a1 + 476) = a3;
+  *(_DWORD *)(a1 + 432) = 0;
+  v5 = 0;
+  *(_DWORD *)(a1 + 436) = 0;
+  *(_DWORD *)(a1 + 440) = 0;
+  *(_DWORD *)(a1 + 444) = 0;
+  *(_DWORD *)(a1 + 448) = 0;
+  *(_DWORD *)(a1 + 452) = 1;
+  *(_DWORD *)(a1 + 456) = 0;
+  *(_DWORD *)(a1 + 284) = a2;
+  *(_BYTE *)(a1 + 57) = 0;
+  *(_DWORD *)(a1 + 308) = 0;
+  *(_DWORD *)(a1 + 316) = 0;
+  *(_BYTE *)(a1 + 320) = 0;
+  *(_BYTE *)(a1 + 321) = 0;
+  *(_DWORD *)(a1 + 324) = 200;
+  *(_DWORD *)(a1 + 328) = -1;
+  while ( v5 < 5 )
+  {
+    if ( StoreScreen::IsPageShown(a1, v5) )
+    {
+      v4 = v5;
+      break;
+    }
+    v4 = v5++;
+  }
+  *(_DWORD *)(a1 + 332) = v4;
+  *(_DWORD *)(a1 + 336) = -1;
+  *(_DWORD *)(a1 + 340) = 0;
+  *(_DWORD *)(a1 + 348) = 0;
+  *(_DWORD *)(a1 + 352) = 0;
+  *(_DWORD *)(a1 + 356) = -1;
+  *(_BYTE *)(a1 + 344) = 1;
+  *(_BYTE *)(a1 + 360) = 0;
+  v6 = (void *)operator new[](0x2000u);
+  *(_DWORD *)(a1 + 432) = v6;
+  memset(v6, 0, 0x2000u);
+  *(_DWORD *)(a1 + 440) = 1024;
+  *(_DWORD *)(a1 + 456) = "coins";
+  *(_DWORD *)(a1 + 452) = 57193;
+  *(_DWORD *)(a1 + 464) = 2;
+  *(_DWORD *)(a1 + 468) = -1;
+  *(_BYTE *)(a1 + 472) = 0;
+  std::allocator<char>::allocator(v63, 2);
+  std::string::string(v62, "DelayLoad_Store_Normal", v63);
+  TodLoadResources((const std::string *)v62, 1);
+  std::string::~string((std::string *)v62);
+  std::allocator<char>::~allocator(v63);
+  if ( LawnApp::IsNight(*(LawnApp **)(a1 + 284)) )
+  {
+    std::allocator<char>::allocator(v65, v7);
+    std::string::string(v64, "DelayLoad_StoreNight", v65);
+    TodLoadResources((const std::string *)v64, 1);
+    std::string::~string((std::string *)v64);
+    v8 = v65;
+  }
+  else
+  {
+    std::allocator<char>::allocator(v67, v7);
+    std::string::string(v66, "DelayLoad_StoreDay", v67);
+    TodLoadResources((const std::string *)v66, 1);
+    std::string::~string((std::string *)v66);
+    v8 = v67;
+  }
+  std::allocator<char>::~allocator(v8);
+  v9 = *(Sexy::ResourceManager ***)(a1 + 284);
+  std::allocator<char>::allocator(v69, v10);
+  std::string::string(v68, "SeedPackets", v69);
+  IsGroupLoaded = LawnApp::IsGroupLoaded(v9, (const std::string *)v68);
+  std::string::~string((std::string *)v68);
+  std::allocator<char>::~allocator(v69);
+  if ( !IsGroupLoaded )
+  {
+    std::allocator<char>::allocator(v71, v12);
+    std::string::string(v70, "SeedPackets", v71);
+    TodLoadResources((const std::string *)v70, 1);
+    std::string::~string((std::string *)v70);
+    std::allocator<char>::~allocator(v71);
+  }
+  LawnApp::LoadInGameImages(*(LawnApp **)(a1 + 284), 43, 1);
+  ReanimationFreeDefinition(gReanimatorDefArray + 1728);
+  Sexy::Dialog::Resize(v80, 0, 0, Sexy::Global_Screen_Width, Sexy::Global_Screen_Height);
+  PottedPlant::InitializePottedPlant((_DWORD *)(a1 + 364), 38);
+  *(_DWORD *)(a1 + 388) = RandRangeInt(2, 12);
+  v83 = (NewLawnButton *)operator new(0x174u);
+  v13 = v83;
+  v14 = (Sexy::ButtonListener *)(a1 + 152);
+  NewLawnButton::NewLawnButton(v83, 0, 100, (Sexy::ButtonListener *)(a1 + 152));
+  *(_DWORD *)(a1 + 288) = v13;
+  *((_BYTE *)v83 + 112) = 1;
+  std::wstring::operator=(*(_DWORD *)(a1 + 288) + 156, &unk_4E2774);
+  if ( a4 )
+  {
+    v15 = &Sexy::IMAGE_STORE_MAINMENUBUTTON;
+    v16 = &Sexy::IMAGE_STORE_MAINMENUBUTTONDOWN;
+  }
+  else
+  {
+    v15 = &Sexy::IMAGE_STORE_CONTINUEBUTTON;
+    v16 = &Sexy::IMAGE_STORE_CONTINUEBUTTONDOWN;
+  }
+  *(_DWORD *)(*(_DWORD *)(a1 + 288) + 168) = *v15;
+  *(_DWORD *)(*(_DWORD *)(a1 + 288) + 180) = *v16;
+  v17 = *(_DWORD **)(*(_DWORD *)(a1 + 288) + 84);
+  Sexy::Color::Color((Sexy::Color *)v72, 98, 153, 235);
+  v18 = v72[1];
+  v19 = v72[2];
+  v20 = v72[3];
+  *v17 = v72[0];
+  v17[1] = v18;
+  v17[2] = v19;
+  v17[3] = v20;
+  v21 = *(_DWORD **)(*(_DWORD *)(a1 + 288) + 84);
+  Sexy::Color::Color((Sexy::Color *)v73, 167, 192, 235);
+  v22 = v73[1];
+  v23 = v73[2];
+  v24 = v73[3];
+  v21[4] = v73[0];
+  v21[5] = v22;
+  v21[6] = v23;
+  v21[7] = v24;
+  (*(void (__fastcall **)(_DWORD, int, int, int, int))(**(_DWORD **)(a1 + 288) + 184))(
+    *(_DWORD *)(a1 + 288),
+    Sexy::StoreScreen_BackButton_Position,
+    dword_592364,
+    *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 288) + 168) + 20) + 1,
+    *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 288) + 168) + 24) + 1);
+  *(_DWORD *)(*(_DWORD *)(a1 + 288) + 308) = -7;
+  *(_DWORD *)(*(_DWORD *)(a1 + 288) + 312) = 1;
+  *(_DWORD *)(*(_DWORD *)(a1 + 288) + 320) = 2;
+  *(_DWORD *)(*(_DWORD *)(a1 + 288) + 324) = 1;
+  (*(void (__fastcall **)(_DWORD))(**(_DWORD **)(a1 + 288) + 176))(*(_DWORD *)(a1 + 288));
+  v84 = (NewLawnButton *)operator new(0x174u);
+  v25 = v84;
+  NewLawnButton::NewLawnButton(v84, 0, 101, v14);
+  *(_DWORD *)(a1 + 292) = v25;
+  *((_BYTE *)v84 + 112) = 1;
+  std::wstring::operator=(*(_DWORD *)(a1 + 292) + 156, &unk_4E2774);
+  *(_DWORD *)(*(_DWORD *)(a1 + 292) + 168) = Sexy::IMAGE_STORE_PREVBUTTON;
+  *(_DWORD *)(*(_DWORD *)(a1 + 292) + 176) = Sexy::IMAGE_STORE_PREVBUTTONHIGHLIGHT;
+  *(_DWORD *)(*(_DWORD *)(a1 + 292) + 180) = Sexy::IMAGE_STORE_PREVBUTTONHIGHLIGHT;
+  v26 = *(_DWORD **)(*(_DWORD *)(a1 + 292) + 84);
+  Sexy::Color::Color((Sexy::Color *)v74, 255, 240, 0);
+  v27 = v74[1];
+  v28 = v74[2];
+  v29 = v74[3];
+  *v26 = v74[0];
+  v26[1] = v27;
+  v26[2] = v28;
+  v26[3] = v29;
+  v30 = *(_DWORD **)(*(_DWORD *)(a1 + 292) + 84);
+  Sexy::Color::Color((Sexy::Color *)v75, 200, 200, 255);
+  v31 = v75[1];
+  v32 = v75[2];
+  v33 = v75[3];
+  v30[4] = v75[0];
+  v30[5] = v31;
+  v30[6] = v32;
+  v30[7] = v33;
+  (*(void (__fastcall **)(_DWORD, int, int, _DWORD, _DWORD))(**(_DWORD **)(a1 + 292) + 184))(
+    *(_DWORD *)(a1 + 292),
+    Sexy::StoreScreen_PrevButton_X,
+    Sexy::StoreScreen_PrevButton_Y,
+    *(_DWORD *)(Sexy::IMAGE_STORE_PREVBUTTON + 20),
+    *(_DWORD *)(Sexy::IMAGE_STORE_PREVBUTTON + 24));
+  *(_DWORD *)(*(_DWORD *)(a1 + 292) + 184) = Sexy::IMAGE_STORE_PREVBUTTONDISABLED;
+  v85 = (NewLawnButton *)operator new(0x174u);
+  v34 = v85;
+  NewLawnButton::NewLawnButton(v85, 0, 102, v14);
+  *(_DWORD *)(a1 + 296) = v34;
+  *((_BYTE *)v85 + 112) = 1;
+  std::wstring::operator=(*(_DWORD *)(a1 + 296) + 156, &unk_4E2774);
+  *(_DWORD *)(*(_DWORD *)(a1 + 296) + 168) = Sexy::IMAGE_STORE_NEXTBUTTON;
+  *(_DWORD *)(*(_DWORD *)(a1 + 296) + 176) = Sexy::IMAGE_STORE_NEXTBUTTONHIGHLIGHT;
+  *(_DWORD *)(*(_DWORD *)(a1 + 296) + 180) = Sexy::IMAGE_STORE_NEXTBUTTONHIGHLIGHT;
+  v35 = *(_DWORD **)(*(_DWORD *)(a1 + 296) + 84);
+  Sexy::Color::Color((Sexy::Color *)v76, 255, 240, 0);
+  v36 = v76[1];
+  v37 = v76[2];
+  v38 = v76[3];
+  *v35 = v76[0];
+  v35[1] = v36;
+  v35[2] = v37;
+  v35[3] = v38;
+  v39 = *(_DWORD **)(*(_DWORD *)(a1 + 296) + 84);
+  Sexy::Color::Color((Sexy::Color *)v77, 200, 200, 255);
+  v40 = v77[1];
+  v41 = v77[2];
+  v42 = v77[3];
+  v39[4] = v77[0];
+  v39[5] = v40;
+  v39[6] = v41;
+  v39[7] = v42;
+  (*(void (__fastcall **)(_DWORD, int, int, _DWORD, _DWORD))(**(_DWORD **)(a1 + 296) + 184))(
+    *(_DWORD *)(a1 + 296),
+    Sexy::StoreScreen_NextButton_X,
+    Sexy::StoreScreen_NextButton_Y,
+    *(_DWORD *)(Sexy::IMAGE_STORE_NEXTBUTTON + 20),
+    *(_DWORD *)(Sexy::IMAGE_STORE_NEXTBUTTON + 24));
+  *(_DWORD *)(*(_DWORD *)(a1 + 296) + 184) = Sexy::IMAGE_STORE_NEXTBUTTONDISABLED;
+  v43 = *(Sexy::ButtonListener **)(a1 + 284);
+  std::allocator<wchar_t>::allocator(v79);
+  std::wstring::basic_string(v78, &unk_4E2CB0, v79);
+  *(_DWORD *)(a1 + 300) = MakeButton(65, v43, (int)v78);
+  std::wstring::~wstring(v78);
+  std::allocator<wchar_t>::~allocator(v79);
+  v44 = (*(int (__fastcall **)(int, int))(*(_DWORD *)Sexy::FONT_DWARVENTODCRAFT18 + 36))(
+          Sexy::FONT_DWARVENTODCRAFT18,
+          *(_DWORD *)(a1 + 300) + 156);
+  v45 = *(_DWORD **)(a1 + 300);
+  v46 = v44 + 2 * *(_DWORD *)(Sexy::IMAGE_BUTTON_LEFT + 20);
+  if ( v46 < v45[12] )
+    v46 = v45[12];
+  (*(void (__fastcall **)(_DWORD *, int, int, int, _DWORD))(*v45 + 184))(
+    v45,
+    16,
+    *(_DWORD *)(*(_DWORD *)(a1 + 284) + 112) - 27 - *(_DWORD *)(Sexy::IMAGE_BUTTON_LEFT + 24),
+    v46,
+    *(_DWORD *)(Sexy::IMAGE_BUTTON_LEFT + 24));
+  v86 = (Sexy::Widget *)operator new(0x9Cu);
+  v47 = v86;
+  Sexy::Widget::Widget(v86);
+  v48 = v86;
+  v49 = 0;
+  *(_DWORD *)v86 = off_52C648;
+  *((_DWORD *)v86 + 38) = a1;
+  *((_BYTE *)v86 + 77) = 0;
+  *((_BYTE *)v86 + 56) = 1;
+  *(_DWORD *)(a1 + 304) = v47;
+  (*(void (__fastcall **)(Sexy::Widget *, _DWORD, _DWORD, _DWORD, _DWORD))(*(_DWORD *)v48 + 184))(
+    v47,
+    0,
+    0,
+    *(_DWORD *)(gLawnApp + 108),
+    *(_DWORD *)(gLawnApp + 112));
+  for ( i = 0; i < 5; ++i )
+  {
+    IsPageShown = StoreScreen::IsPageShown(a1, i);
+    v49 += IsPageShown;
+  }
+  if ( v49 <= 1 )
+  {
+    *(_DWORD *)(*(_DWORD *)(a1 + 292) + 184) = Sexy::IMAGE_STORE_PREVBUTTONDISABLED;
+    (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)(a1 + 292) + 176))(*(_DWORD *)(a1 + 292), 1);
+    *(_DWORD *)(*(_DWORD *)(a1 + 296) + 184) = Sexy::IMAGE_STORE_NEXTBUTTONDISABLED;
+    (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)(a1 + 296) + 176))(*(_DWORD *)(a1 + 296), 1);
+  }
+  *(_BYTE *)(a1 + 460) = 0;
+  *(_BYTE *)(a1 + 461) = 0;
+  *(_BYTE *)(a1 + 462) = 0;
+  *(_BYTE *)(a1 + 463) = LawnApp::IsTrialStageLocked(*(LawnApp **)(a1 + 284));
+}
+
+
+3575. __ZN11StoreScreenC1EP7LawnAppP13StoreListenerb  (Address: 0x1875ac)
+伪c代码:
+void __fastcall StoreScreen::StoreScreen(int a1, int a2, int a3, int a4)
+{
+  StoreScreen::StoreScreen(a1, a2, a3, a4);
+}
+
+
+3578. __ZN11StoreScreen8DrawItemEPN4Sexy8GraphicsEi9StoreItem  (Address: 0x188780)
+伪c代码:
+void __fastcall StoreScreen::DrawItem(int a1, Sexy::Graphics *a2, int a3, unsigned int a4)
+{
+  int *v7; // r0
+  int *v8; // r1
+  int v9; // r5
+  int v10; // r8
+  int v11; // r10
+  int v12; // r10
+  int v13; // r0
+  int v14; // r10
+  _BOOL4 IsItemSoldOut; // r11
+  int v16; // r6
+  int ItemCost; // r0
+
+  if ( !StoreScreen::IsItemUnavailable(a1, a4) )
+  {
+    if ( a3 > 3 )
+    {
+      if ( a3 > 7 )
+      {
+        a3 -= 8;
+        v7 = &Sexy::StoreScreen_StorePositionItem2_X;
+        v8 = (int *)&Sexy::StoreScreen_StoreRow0_Position;
+      }
+      else
+      {
+        a3 -= 4;
+        v7 = &Sexy::StoreScreen_StorePositionItem1_X;
+        v8 = &Sexy::StoreScreen_StoreRow1_Position;
+      }
+    }
+    else
+    {
+      v7 = &Sexy::StoreScreen_StorePositionItem0_X;
+      v8 = (int *)&Sexy::StoreScreen_StoreRow0_Position;
+    }
+    v9 = *v8 + *v7 * a3;
+    v10 = v8[1];
+    if ( !LawnApp::IsTrialStageLocked(*(LawnApp **)(a1 + 284))
+      || (v11 = 1, a4 != 1) && (a4 != 13 || (v11 = 1, *(int *)(*(_DWORD *)(*(_DWORD *)(a1 + 284) + 1936) + 908) <= 1)) )
+    {
+      if ( a4 - 10 >= 3 && a4 != 30 && a4 - 35 >= 2 && a4 != 37
+        || (v11 = 1, LawnApp::HasFinishedAdventure(*(LawnApp **)(a1 + 284))) )
+      {
+        if ( a4 - 32 > 0xB
+          || (v12 = *(_DWORD *)(*(_DWORD *)(a1 + 284) + 1936)) == 0
+          || (v13 = *(_DWORD *)(v12 + 15172), v11 = 1, v13 == 3) )
+        {
+          v11 = a4 == 34 && (v14 = *(_DWORD *)(*(_DWORD *)(a1 + 284) + 1936)) != 0 && *(_DWORD *)(v14 + 15172) != 3;
+        }
+      }
+    }
+    IsItemSoldOut = StoreScreen::IsItemSoldOut(a1, a4);
+    v16 = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 284) + 1936) + 908);
+    ItemCost = StoreScreen::GetItemCost(a4);
+    DrawStoreItem(a2, v9, v10, a4, v11, IsItemSoldOut, v16 + 7, ItemCost, 1);
+  }
+}
+

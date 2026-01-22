@@ -1,0 +1,113 @@
+
+2594. __ZN17ReanimationWidget6UpdateEv  (Address: 0x117a24)
+伪c代码:
+int __fastcall ReanimationWidget::Update(int this)
+{
+  int v1; // r4
+
+  if ( *(_DWORD *)(this + 156) )
+  {
+    v1 = this;
+    Reanimation::Update(*(_DWORD *)(this + 156), 1);
+    return (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(v1 + 16) + 68))(*(_DWORD *)(v1 + 16));
+  }
+  return this;
+}
+
+
+2595. __ZN17ReanimationWidget4DrawEPN4Sexy8GraphicsE  (Address: 0x117a5c)
+伪c代码:
+Reanimation *__fastcall ReanimationWidget::Draw(ReanimationWidget *this, Sexy::Graphics *a2, int a3, int a4)
+{
+  Reanimation *result; // r0
+
+  result = (Reanimation *)*((_DWORD *)this + 39);
+  if ( result )
+    return (Reanimation *)Reanimation::Draw(result, a2, a3, a4);
+  return result;
+}
+
+
+2596. __ZN17ReanimationWidget14AddReanimationEff15ReanimationType  (Address: 0x117a78)
+伪c代码:
+int __fastcall ReanimationWidget::AddReanimation(_DWORD *a1, int a2, int a3, int a4)
+{
+  float32x2_t v4; // d0
+  float32x2_t v5; // d1
+  int *v9; // r0
+
+  a1[41] = a2;
+  a1[42] = a3;
+  v9 = ReanimationHolder::AllocReanimation(*(_DWORD *)(*(_DWORD *)(a1[38] + 1924) + 8), a2, a3, 0, a4);
+  a1[39] = v9;
+  v9[4] = 0;
+  *(_BYTE *)(a1[39] + 100) = 1;
+  if ( Reanimation::TrackExists((Reanimation *)a1[39], (const char *)ReanimTrackId_anim_idle) )
+    Reanimation::SetFramesForLayer(a1[39], (const char *)ReanimTrackId_anim_idle);
+  v4.i32[0] = a3;
+  v5.i32[0] = a2;
+  return (*(int (__fastcall **)(_DWORD *, unsigned __int32, unsigned __int32, int, int))(*a1 + 184))(
+           a1,
+           vcvt_s32_f32(v5).u32[0],
+           vcvt_s32_f32(v4).u32[0],
+           Sexy::LawnDialog_ReanimationWidgetResize,
+           dword_591F1C);
+}
+
+
+2599. __ZN17ReanimationWidgetD0Ev  (Address: 0x117c30)
+伪c代码:
+void __fastcall ReanimationWidget::~ReanimationWidget(ReanimationWidget *this)
+{
+  int v1; // r4
+  int v2; // r5
+  int v3; // r2
+  int v5; // [sp+8h] [bp-98h]
+
+  *(_DWORD *)this = off_53F988;
+  v5 = *((_DWORD *)this + 39);
+  if ( v5 )
+  {
+    v1 = *(_DWORD *)(v5 + 160);
+    v2 = *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 38) + 1924) + 8);
+    Reanimation::~Reanimation(*(Reanimation **)v1);
+    free(*(void **)v1);
+    *(_DWORD *)v1 = 0;
+    v3 = *(_DWORD *)(v2 + 12);
+    *(_DWORD *)(v2 + 12) = (unsigned __int16)*(_DWORD *)(v1 + 4);
+    *(_DWORD *)(v1 + 4) = v3;
+    --*(_DWORD *)(v2 + 16);
+    *((_DWORD *)this + 39) = 0;
+  }
+  Sexy::Widget::~Widget(this);
+  operator delete(this);
+}
+
+
+2600. __ZN17ReanimationWidgetD1Ev  (Address: 0x117db8)
+伪c代码:
+void __fastcall ReanimationWidget::~ReanimationWidget(ReanimationWidget *this)
+{
+  int v1; // r4
+  int v2; // r5
+  int v3; // r2
+  int v5; // [sp+8h] [bp-98h]
+
+  *(_DWORD *)this = off_53F988;
+  v5 = *((_DWORD *)this + 39);
+  if ( v5 )
+  {
+    v1 = *(_DWORD *)(v5 + 160);
+    v2 = *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 38) + 1924) + 8);
+    Reanimation::~Reanimation(*(Reanimation **)v1);
+    free(*(void **)v1);
+    *(_DWORD *)v1 = 0;
+    v3 = *(_DWORD *)(v2 + 12);
+    *(_DWORD *)(v2 + 12) = (unsigned __int16)*(_DWORD *)(v1 + 4);
+    *(_DWORD *)(v1 + 4) = v3;
+    --*(_DWORD *)(v2 + 16);
+    *((_DWORD *)this + 39) = 0;
+  }
+  Sexy::Widget::~Widget(this);
+}
+

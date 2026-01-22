@@ -1,0 +1,8 @@
+
+4286. __GLOBAL__I__ZN4Sexy18PvZMoreGamesWidgetC2EPNS_16MoreGamesManagerEPNS_12ScrollWidgetE  (Address: 0x1dcde0)
+伪c代码:
+int __fastcall `global constructor keyed to'Sexy::PvZMoreGamesWidget::PvZMoreGamesWidget(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

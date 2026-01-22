@@ -1,0 +1,966 @@
+
+3586. __ZN11TitleScreenC2EP7LawnApp  (Address: 0x18b258)
+伪c代码:
+void __fastcall TitleScreen::TitleScreen(TitleScreen *this, LawnApp *a2)
+{
+  int32x2_t v2; // d0
+  int v5; // r2
+  int v6; // r3
+  int v7; // r12
+  _DWORD *v8; // r5
+  _DWORD *v9; // r4
+  int v10; // r1
+  int v11; // r2
+  int v12; // r3
+  _DWORD v14[4]; // [sp+8h] [bp-B8h] BYREF
+  _DWORD v15[5]; // [sp+18h] [bp-A8h] BYREF
+  Sexy::HyperlinkWidget *v16; // [sp+2Ch] [bp-94h]
+
+  v15[4] = this;
+  Sexy::Widget::Widget(this);
+  *(_DWORD *)this = off_540F68;
+  *((_DWORD *)this + 38) = &off_5410D8;
+  *((_DWORD *)this + 53) = a2;
+  *((_DWORD *)this + 40) = 0;
+  *(float *)v2.i32 = Sexy::TitleScreen_TotalBarWidth;
+  *((_DWORD *)this + 41) = vcvt_f32_s32(v2).u32[0];
+  *((_DWORD *)this + 42) = 1045220557;
+  *((_DWORD *)this + 43) = 0;
+  *((_DWORD *)this + 48) = 0;
+  *((_DWORD *)this + 45) = 0;
+  *((_BYTE *)this + 188) = 0;
+  *((_BYTE *)this + 176) = 0;
+  *((_BYTE *)this + 189) = 0;
+  *((_BYTE *)this + 177) = 0;
+  *((_BYTE *)this + 190) = 1;
+  *((_DWORD *)this + 46) = 0;
+  *((_DWORD *)this + 49) = 0;
+  *((_DWORD *)this + 51) = 0;
+  *((_DWORD *)this + 50) = 0;
+  *((_BYTE *)this + 208) = 0;
+  *((_BYTE *)this + 209) = 1;
+  v16 = (Sexy::HyperlinkWidget *)operator new(0x150u);
+  Sexy::HyperlinkWidget::HyperlinkWidget(v16, 0, (TitleScreen *)((char *)this + 152));
+  *((_DWORD *)this + 39) = v16;
+  Sexy::Color::Color((Sexy::Color *)v14, 218, 184, 33);
+  v5 = v14[1];
+  v6 = v14[2];
+  v7 = v14[3];
+  v8 = (_DWORD *)((char *)v16 + 296);
+  *((_DWORD *)v16 + 74) = v14[0];
+  v8[1] = v5;
+  v8[2] = v6;
+  v8[3] = v7;
+  v9 = (_DWORD *)*((_DWORD *)this + 39);
+  Sexy::Color::Color((Sexy::Color *)v15, 250, 90, 15);
+  v10 = v15[1];
+  v11 = v15[2];
+  v12 = v15[3];
+  v9[78] = v15[0];
+  v9[79] = v10;
+  v9[80] = v11;
+  v9[81] = v12;
+  *(_DWORD *)(*((_DWORD *)this + 39) + 328) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 39) + 78) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 39) + 76) = 0;
+  *((_DWORD *)this + 54) = 0;
+  *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 53) + 1748) + 12) = 1;
+}
+
+
+3587. __ZThn152_N11TitleScreen11ButtonPressEi  (Address: 0x18b4d4)
+伪c代码:
+int __fastcall `non-virtual thunk to'TitleScreen::ButtonPress(TitleScreen *this, int a2)
+{
+  return (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 15) + 216))(
+           *((_DWORD *)this + 15),
+           Sexy::SOUND_BUTTONCLICK);
+}
+
+
+3588. __ZN11TitleScreen11ButtonPressEi  (Address: 0x18b500)
+伪c代码:
+int __fastcall TitleScreen::ButtonPress(TitleScreen *this, int a2)
+{
+  return (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 53) + 216))(
+           *((_DWORD *)this + 53),
+           Sexy::SOUND_BUTTONCLICK);
+}
+
+
+3589. __ZThn152_N11TitleScreen13ButtonDepressEi  (Address: 0x18b52c)
+伪c代码:
+int __fastcall `non-virtual thunk to'TitleScreen::ButtonDepress(int this, int a2)
+{
+  if ( a2 == 1 )
+  {
+    *(_BYTE *)(this + 24) = 1;
+  }
+  else if ( !a2 )
+  {
+    return (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(this + 60) + 492))(*(_DWORD *)(this + 60));
+  }
+  return this;
+}
+
+
+3590. __ZN11TitleScreen13ButtonDepressEi  (Address: 0x18b564)
+伪c代码:
+int __fastcall TitleScreen::ButtonDepress(int this, int a2)
+{
+  if ( a2 == 1 )
+  {
+    *(_BYTE *)(this + 176) = 1;
+  }
+  else if ( !a2 )
+  {
+    return (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(this + 212) + 492))(*(_DWORD *)(this + 212));
+  }
+  return this;
+}
+
+
+3591. __ZN11TitleScreen9MouseDownEiii  (Address: 0x18b59c)
+伪c代码:
+int __fastcall TitleScreen::MouseDown(int this, int a2, int a3, int a4)
+{
+  int v4; // r4
+
+  if ( *(_BYTE *)(this + 177) )
+  {
+    v4 = this;
+    (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)(this + 212) + 216))(
+      *(_DWORD *)(this + 212),
+      Sexy::SOUND_BUTTONCLICK);
+    return (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(v4 + 212) + 492))(*(_DWORD *)(v4 + 212));
+  }
+  return this;
+}
+
+
+3592. __ZN11TitleScreen7KeyDownEN4Sexy7KeyCodeE  (Address: 0x18b5e8)
+伪c代码:
+int __fastcall TitleScreen::KeyDown(int a1, int a2)
+{
+  int v3; // r2
+  int result; // r0
+
+  v3 = *(_DWORD *)(a1 + 212);
+  if ( *(_BYTE *)(a1 + 177) )
+  {
+    (*(void (__fastcall **)(_DWORD, int))(*(_DWORD *)v3 + 216))(*(_DWORD *)(a1 + 212), Sexy::SOUND_BUTTONCLICK);
+    return (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(a1 + 212) + 492))(*(_DWORD *)(a1 + 212));
+  }
+  else
+  {
+    result = *(unsigned __int8 *)(v3 + 1885);
+    if ( *(_BYTE *)(v3 + 1885) )
+    {
+      result = *(_DWORD *)(v3 + 1936);
+      if ( result )
+        *(_DWORD *)(a1 + 184) = a2;
+    }
+  }
+  return result;
+}
+
+
+3619. __ZN11TitleScreen18RemovedFromManagerEPN4Sexy13WidgetManagerE  (Address: 0x18ba00)
+伪c代码:
+int __fastcall TitleScreen::RemovedFromManager(TitleScreen *this, WidgetManager *a2)
+{
+  Sexy::WidgetContainer::RemovedFromManager(this, a2);
+  return (*(int (__fastcall **)(WidgetManager *, _DWORD))(*(_DWORD *)a2 + 20))(a2, *((_DWORD *)this + 39));
+}
+
+
+3620. __ZN11TitleScreen14AddedToManagerEPN4Sexy13WidgetManagerE  (Address: 0x18ba2c)
+伪c代码:
+int __fastcall TitleScreen::AddedToManager(TitleScreen *this, WidgetManager *a2)
+{
+  Sexy::WidgetContainer::AddedToManager(this, a2);
+  return (*(int (__fastcall **)(WidgetManager *, _DWORD))(*(_DWORD *)a2 + 16))(a2, *((_DWORD *)this + 39));
+}
+
+
+3621. __ZN11TitleScreen6UpdateEv  (Address: 0x18ba58)
+伪c代码:
+void __fastcall TitleScreen::Update(TitleScreen *this)
+{
+  int v1; // r11
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d3
+  float32x2_t v6; // d4
+  float32x2_t v7; // d5
+  float32x2_t v8; // d8
+  float32x2_t v9; // d9
+  float32x2_t v10; // d10
+  float32x2_t v11; // d11
+  int v13; // r0
+  int v14; // r1
+  int v15; // r0
+  int v16; // r4
+  int *v17; // r8
+  int v18; // r6
+  int v19; // r10
+  int v20; // r0
+  float32x2_t v21; // d0
+  float32x2_t v22; // d0
+  float32x2_t v23; // d1
+  int v24; // r2
+  float32x2_t v25; // d0
+  float v26; // s16
+  unsigned __int32 v27; // r0
+  float32x2_t v28; // d0
+  float32x2_t v29; // d0
+  _DWORD *v30; // r0
+  int v31; // r4
+  float32x2_t v32; // d0
+  int v33; // r1
+  unsigned __int32 v34; // r0
+  unsigned __int32 v35; // r8
+  unsigned __int32 v36; // r0
+  float32x2_t v37; // d0
+  __int32 v38; // r10
+  int v39; // r3
+  float32x2_t v40; // d0
+  unsigned __int32 v41; // r0
+  unsigned __int32 v42; // s2
+  float *v43; // r0
+  float v44; // s2
+  TitleScreen *v45; // r0
+  TitleScreen *v46; // r4
+  int v47; // r1
+  int v48; // r0
+  int v49; // r0
+  int v50; // r1
+  int v51; // r2
+  bool v52; // zf
+  int v53; // r4
+  int v54; // r5
+  float32x2_t v55; // d5
+  float32x2_t v56; // d0
+  float *v57; // r0
+  int v58; // r0
+  float32x2_t v59; // d12
+  float32x2_t v60; // d13
+  int *v61; // r0
+  int v62; // kr00_4
+  float *v63; // [sp+Ch] [bp-BCh]
+  float v65[4]; // [sp+18h] [bp-B0h] BYREF
+  _BYTE v66[8]; // [sp+28h] [bp-A0h] BYREF
+  _BYTE v67[8]; // [sp+30h] [bp-98h] BYREF
+
+  Sexy::Widget::Update(this);
+  if ( !*(_BYTE *)(*((_DWORD *)this + 53) + 809) )
+  {
+    (*(void (__fastcall **)(TitleScreen *))(*(_DWORD *)this + 68))(this);
+    v13 = *((_DWORD *)this + 49);
+    if ( !v13 )
+    {
+      Music::MusicTitleScreenInit(*(Music **)(*((_DWORD *)this + 53) + 1952));
+      Sexy::SexyAppBase::StartLoadingThread(*((Sexy::SexyAppBase **)this + 53));
+      v13 = 1;
+      *((_DWORD *)this + 49) = 1;
+      *((_DWORD *)this + 50) = 200;
+      *((_DWORD *)this + 51) = 200;
+    }
+    if ( *((_DWORD *)this + 46) )
+    {
+      v14 = 3;
+      if ( v13 != 3 )
+      {
+        v14 = 3;
+        *((_DWORD *)this + 49) = 3;
+        *((_DWORD *)this + 50) = 100;
+        *((_DWORD *)this + 51) = 0;
+      }
+    }
+    else
+    {
+      v14 = v13;
+    }
+    ++*((_DWORD *)this + 45);
+    v15 = *((_DWORD *)this + 50);
+    if ( v15 >= 1 )
+      *((_DWORD *)this + 50) = --v15;
+    if ( v14 == 1 )
+    {
+      if ( !v15 )
+      {
+        *((_DWORD *)this + 49) = 3;
+        *((_DWORD *)this + 50) = 100;
+        *((_DWORD *)this + 51) = 100;
+      }
+      return;
+    }
+    if ( *((_BYTE *)this + 208) )
+    {
+      if ( *((_BYTE *)this + 209) )
+        *((_BYTE *)this + 209) = 0;
+      v8.f32[0] = ((double (__fastcall *)(_DWORD))*(_DWORD *)(**((_DWORD **)this + 53) + 260))(*((_DWORD *)this + 53));
+      if ( *((_BYTE *)this + 190) )
+      {
+        *((_BYTE *)this + 190) = 0;
+        ReanimatorEnsureDefinitionLoaded(0, 1);
+        ReanimatorEnsureDefinitionLoaded(1, 1);
+        v16 = *((_DWORD *)this + 39);
+        TodStringTranslate((int)v66, unk_4E2F90);
+        std::wstring::operator=(v16 + 156, v66);
+        std::wstring::~wstring(v66);
+        (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 39) + 360))(
+          *((_DWORD *)this + 39),
+          Sexy::FONT_BRIANNETOD16);
+        v17 = (int *)*((_DWORD *)this + 39);
+        v18 = *((_DWORD *)this + 12);
+        v19 = *(_DWORD *)(Sexy::IMAGE_LOADBAR_DIRT + 20);
+        v1 = *(_DWORD *)(*v17 + 184);
+        v20 = Sexy::Scale((Sexy *)0x15B, *v17);
+        v2.i32[0] = *((_DWORD *)this + 41);
+        v21 = (float32x2_t)vcvt_s32_f32(v2);
+        ((void (__fastcall *)(int *, int, int, __int32, int))v1)(
+          v17,
+          v18 / 2 - v19 / 2,
+          v20,
+          v21.i32[0],
+          Sexy::TitleScreen_StartButton_Height);
+        *(_BYTE *)(*((_DWORD *)this + 39) + 76) = 1;
+        if ( v8.f32[0] > 0.000001 )
+        {
+          v21.i32[0] = *((_DWORD *)this + 45);
+          v21 = vcvt_f32_s32((int32x2_t)v21);
+          v21.f32[0] = v21.f32[0] / v8.f32[0];
+        }
+        else
+        {
+          v21.i32[0] = 1161527296;
+        }
+        v3.i32[0] = 1.0;
+        v4.i32[0] = 1120403456;
+        v3 = vsub_f32(v3, v8);
+        v22 = vmul_f32(v3, v21);
+        if ( v22.f32[0] > 100.0 )
+        {
+          v4.i32[0] = 1161527296;
+          v4 = vmin_f32(v22, v4);
+        }
+        v22.i32[0] = 1063675494;
+        v2 = vmin_f32(v22, v8);
+        *((float *)this + 42) = *((float *)this + 41) / v4.f32[0];
+        *((_DWORD *)this + 43) = v2.i32[0];
+      }
+      else
+      {
+        v2.i32[0] = *((_DWORD *)this + 43);
+      }
+      v3.i32[0] = 1.0;
+      v23 = vsub_f32(v3, v2);
+      v24 = *((_DWORD *)this + 50);
+      v25 = vsub_f32(v8, v2);
+      v26 = v25.f32[0] / v23.f32[0];
+      v27 = v24 < 11
+          ? TodAnimateCurve(
+              10,
+              0,
+              v24,
+              Sexy::TitleScreen_BarMinNormal_Y,
+              COERCE_FLOAT(Sexy::TitleScreen_BarMinNormal_Y - Sexy::TitleScreen_BarEndOffset_Phase2_Y),
+              9)
+          : TodAnimateCurve(
+              60,
+              10,
+              v24,
+              Sexy::TitleScreen_BarStart_Phase1_Y,
+              *(float *)&Sexy::TitleScreen_BarMinNormal_Y,
+              2);
+      v25.i32[0] = *((_DWORD *)this + 41);
+      v28 = (float32x2_t)vcvt_s32_f32(v25);
+      (*(void (__fastcall **)(_DWORD, _DWORD, unsigned __int32, __int32, _DWORD))(**((_DWORD **)this + 39) + 184))(
+        *((_DWORD *)this + 39),
+        *(_DWORD *)(*((_DWORD *)this + 39) + 40),
+        Sexy::TitleScreen_StartButton_Offset_Y + v27,
+        v28.i32[0],
+        *(_DWORD *)(*((_DWORD *)this + 39) + 52));
+      if ( *((int *)this + 50) <= 0 )
+      {
+        EffectSystem::Update(*(int ****)(*((_DWORD *)this + 53) + 1924));
+        v9.i32[0] = *((_DWORD *)this + 40);
+        v28.i32[0] = *((_DWORD *)this + 42);
+        v29 = vadd_f32(v9, v28);
+        *((_DWORD *)this + 40) = v29.i32[0];
+        v23.i32[0] = *((_DWORD *)this + 41);
+        if ( *((_BYTE *)this + 177) )
+        {
+          if ( v29.f32[0] > v23.f32[0] )
+          {
+            v30 = (_DWORD *)*((_DWORD *)this + 53);
+            if ( v30[519] == 1 )
+            {
+              (*(void (__fastcall **)(_DWORD *))(*v30 + 492))(v30);
+            }
+            else
+            {
+              v31 = *((_DWORD *)this + 39);
+              TodStringTranslate((int)v67, unk_4E2FB8);
+              std::wstring::operator=(v31 + 156, v67);
+              std::wstring::~wstring(v67);
+              *((_DWORD *)this + 40) = *((_DWORD *)this + 41);
+            }
+          }
+        }
+        else
+        {
+          v4.i32[0] = 1065185444;
+          v23 = vmul_f32(v23, v4);
+          if ( v29.f32[0] > v23.f32[0] )
+            *((_DWORD *)this + 40) = v23.i32[0];
+        }
+        v29.i32[0] = 1008981770;
+        v23.i32[0] = *((_DWORD *)this + 48);
+        v32 = vadd_f32(v23, v29);
+        if ( v32.f32[0] >= v26 && !*((_BYTE *)this + 177) )
+        {
+          v33 = *((_DWORD *)this + 53);
+          goto LABEL_51;
+        }
+        v1 = 1;
+        v34 = TodAnimateCurveFloatTime(0, 1065353216, SLODWORD(v26), 0, *((_DWORD *)this + 41), 2);
+        v10.i32[0] = *((_DWORD *)this + 40);
+        v35 = v34;
+        v36 = TodAnimateCurveFloatTime(0, 1065353216, SLODWORD(v26), 953267991, 925353388, 1);
+        v32.i32[0] = v35;
+        v37 = vsub_f32(v32, v10);
+        v23.i32[0] = 953267991;
+        LOWORD(v38) = -10486;
+        LOWORD(v39) = -13107;
+        if ( !*((_BYTE *)this + 177) )
+          v23.i32[0] = v36;
+        HIWORD(v38) = 15395;
+        v4 = vabs_f32(v37);
+        HIWORD(v39) = 15948;
+        v40 = vmul_f32(v4, v37);
+        v4.i32[0] = *((_DWORD *)this + 42);
+        v32 = vadd_f32(v4, vmul_f32(v40, v23));
+        *((_DWORD *)this + 42) = v32.i32[0];
+        v41 = TodAnimateCurveFloatTime(0, 1065353216, SLODWORD(v26), v39, v38, 1);
+        v33 = *((_DWORD *)this + 53);
+        v32.i32[0] = 0;
+        v42 = v41;
+        v43 = &flt_18C3F0;
+        if ( !*(_BYTE *)(v33 + 1885) )
+          v32.i32[0] = v42;
+        v44 = *((float *)this + 42);
+        if ( *(_BYTE *)(v33 + 1885) )
+          v43 = &flt_18C3EC;
+        if ( v44 >= v32.f32[0] )
+        {
+          v32.f32[0] = *v43;
+          if ( v44 <= *v43 )
+            goto LABEL_50;
+          v45 = this;
+        }
+        else
+        {
+          v45 = this;
+        }
+        *((_DWORD *)v45 + 42) = v32.i32[0];
+LABEL_50:
+        *((float *)this + 48) = v26;
+        if ( *((_BYTE *)this + 177) )
+          goto LABEL_74;
+LABEL_51:
+        if ( !*(_BYTE *)(v33 + 1378) )
+          goto LABEL_74;
+        v46 = this;
+        *((_BYTE *)this + 177) = 1;
+        (*(void (__fastcall **)(_DWORD, _DWORD))(**((_DWORD **)this + 39) + 176))(*((_DWORD *)this + 39), 0);
+        v47 = *((_DWORD *)this + 46);
+        if ( v47 <= 72 )
+        {
+          if ( v47 == 67 )
+          {
+LABEL_65:
+            (*(void (__fastcall **)(_DWORD))(**((_DWORD **)v46 + 53) + 492))(*((_DWORD *)v46 + 53));
+            LawnApp::KillGameSelector(*((_DWORD *)v46 + 53));
+            goto LABEL_74;
+          }
+          goto LABEL_54;
+        }
+        if ( v47 > 89 )
+        {
+          if ( v47 == 90 )
+          {
+            LawnApp::FastLoad(*((_DWORD *)this + 53), 43);
+            goto LABEL_74;
+          }
+        }
+        else
+        {
+          if ( v47 > 76 )
+          {
+            switch ( v47 )
+            {
+              case 'M':
+                (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 53) + 492))(*((_DWORD *)this + 53));
+                break;
+              case 'P':
+              case 'S':
+                v46 = this;
+                goto LABEL_65;
+              case 'U':
+                (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 53) + 492))(*((_DWORD *)this + 53));
+                LawnApp::KillGameSelector(*((_DWORD *)this + 53));
+                v49 = *((_DWORD *)this + 53);
+                v50 = 70;
+                goto LABEL_67;
+              default:
+                goto LABEL_54;
+            }
+LABEL_74:
+            v8.i32[0] = -20.0;
+            v32.i32[0] = 1050924810;
+            v10.i32[0] = -5.0;
+            v23.i32[0] = 1063776158;
+            v11.i32[0] = -10.0;
+            v5.i32[0] = 1060655596;
+            v53 = 4;
+            v6.i32[0] = 1057300152;
+            v54 = 0;
+            v7.i32[0] = 1038174126;
+            v4.i32[0] = *((_DWORD *)this + 41);
+            v55 = vmul_f32(v4, v7);
+            v56 = vmul_f32(v4, v32);
+            v63 = v65;
+            v65[0] = v56.f32[0];
+            LODWORD(v65[1]) = vmul_f32(v4, v6).u32[0];
+            LODWORD(v65[2]) = vmul_f32(v4, v5).u32[0];
+            LODWORD(v65[3]) = vmul_f32(v4, v23).u32[0];
+            while ( 1 )
+            {
+              if ( v55.f32[0] > v9.f32[0] && v55.f32[0] <= *((float *)this + 40) )
+              {
+                v58 = *((_DWORD *)this + 39);
+                v56.i32[0] = *(_DWORD *)(v58 + 40);
+                v56 = vcvt_f32_s32((int32x2_t)v56);
+                v59 = vadd_f32(v56, v55);
+                if ( v54 > 2 )
+                {
+                  if ( v53 == 1 )
+                    v59 = vadd_f32(v59, v11);
+                }
+                else
+                {
+                  v59 = vadd_f32(v59, v8);
+                }
+                v55.i32[0] = *(_DWORD *)(v58 + 44) - dword_5923F4;
+                v60 = vcvt_f32_s32((int32x2_t)v55);
+                v61 = LawnApp::AddReanimation(
+                        *((_DWORD *)this + 53),
+                        (Sexy *)v59.i32[0],
+                        (Sexy *)v60.i32[0],
+                        0,
+                        v53 == 0,
+                        0);
+                v61[4] = 3;
+                v61[2] = 1099956224;
+                v62 = v1;
+                v1 = (int)v61;
+                switch ( v54 )
+                {
+                  case 1:
+                  case 3:
+                    Reanimation::OverrideScale((int)v61, -1.0, 1.0);
+                    break;
+                  case 2:
+                    v55 = vadd_f32(v60, v10);
+                    Reanimation::SetPosition((int)v61, v59.f32[0], v55.f32[0]);
+                    Reanimation::OverrideScale(v1, 1.1, 1.2);
+                    break;
+                  case 4:
+                    v55.f32[0] = Sexy::TitleScreen_ReanimOffset;
+                    v55 = vsub_f32(v59, vcvt_f32_s32((int32x2_t)v55));
+                    Reanimation::SetPosition((int)v61, v55.f32[0], v60.f32[0]);
+                    break;
+                  default:
+                    v1 = v62;
+                    break;
+                }
+                (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 53) + 216))(
+                  *((_DWORD *)this + 53),
+                  Sexy::SOUND_LOADINGBAR_FLOWER);
+                if ( !v53 )
+                  break;
+              }
+              if ( !v53 )
+                return;
+              v57 = v63;
+              ++v54;
+              --v53;
+              ++v63;
+              v55.f32[0] = *v57;
+            }
+            (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 53) + 216))(
+              *((_DWORD *)this + 53),
+              Sexy::SOUND_LOADINGBAR_ZOMBIE);
+            return;
+          }
+          if ( v47 == 73 )
+          {
+            (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 53) + 492))(*((_DWORD *)this + 53));
+            LawnApp::KillGameSelector(*((_DWORD *)this + 53));
+            v49 = *((_DWORD *)this + 53);
+            v50 = 71;
+LABEL_67:
+            LawnApp::PreNewGame(v49, v50, 0);
+            goto LABEL_74;
+          }
+        }
+LABEL_54:
+        v48 = *((_DWORD *)this + 53);
+        if ( v47 == 82 )
+        {
+          (*(void (__fastcall **)(int))(*(_DWORD *)v48 + 492))(v48);
+          LawnApp::KillGameSelector(*((_DWORD *)this + 53));
+          LawnApp::ShowCreditScreen(*((LawnApp **)this + 53));
+        }
+        else
+        {
+          if ( !*(_BYTE *)(v48 + 1885) )
+            goto LABEL_73;
+          v51 = *(_DWORD *)(v48 + 1936);
+          v52 = v51 == 0;
+          if ( v51 )
+            v52 = v47 == 84;
+          if ( v52 )
+LABEL_73:
+            (*(void (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 39) + 152))(*((_DWORD *)this + 39), 1);
+          else
+            LawnApp::FastLoad(v48, 0);
+        }
+        goto LABEL_74;
+      }
+    }
+  }
+}
+
+
+3622. __ZN11TitleScreen4DrawEPN4Sexy8GraphicsE  (Address: 0x18c638)
+伪c代码:
+void __fastcall TitleScreen::Draw(TitleScreen *this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  int32x2_t v5; // d3
+  int32x2_t v6; // d4
+  int32x2_t v7; // d5
+  float32x2_t v8; // d9
+  float32x2_t v9; // d10
+  _BOOL4 v10; // r4
+  int v11; // r1
+  int v12; // r1
+  int Resources; // r5
+  int v14; // r2
+  int v15; // r5
+  int v16; // r3
+  int v17; // r4
+  int v18; // r0
+  int v19; // r1
+  unsigned __int32 v20; // r4
+  Sexy::Image *v21; // r8
+  int v22; // r6
+  int Width; // r0
+  __int64 v24; // r8
+  int v25; // r11
+  int v26; // r2
+  int v27; // r3
+  float32x2_t v28; // d8
+  unsigned __int32 v29; // r4
+  int v30; // r0
+  int v31; // r3
+  Reanimation *v32; // r4
+  unsigned int *v33; // r0
+  unsigned int v34; // r4
+  unsigned int v35; // r0
+  _DWORD v38[4]; // [sp+28h] [bp-188h] BYREF
+  _BYTE v39[40]; // [sp+38h] [bp-178h] BYREF
+  _BYTE v40[144]; // [sp+60h] [bp-150h] BYREF
+  _BYTE v41[8]; // [sp+F0h] [bp-C0h] BYREF
+  _BYTE v42[8]; // [sp+F8h] [bp-B8h] BYREF
+  _BYTE v43[8]; // [sp+100h] [bp-B0h] BYREF
+  _BYTE v44[8]; // [sp+108h] [bp-A8h] BYREF
+  _BYTE v45[8]; // [sp+110h] [bp-A0h] BYREF
+  _BYTE v46[8]; // [sp+118h] [bp-98h] BYREF
+
+  std::allocator<char>::allocator(v42, a2);
+  std::string::string(v41, "LoadingBar", v42);
+  v10 = 1;
+  if ( TodLoadResources((const std::string *)v41, 1) )
+  {
+    std::allocator<char>::allocator(v44, v11);
+    std::string::string(v43, "LoadingBarFonts", v44);
+    v10 = 1;
+    if ( TodLoadResources((const std::string *)v43, 1) )
+    {
+      std::allocator<char>::allocator(v46, v12);
+      std::string::string(v45, "PvZ_Logo", v46);
+      Resources = TodLoadResources((const std::string *)v45, 1);
+      std::string::~string((std::string *)v45);
+      std::allocator<char>::~allocator(v46);
+      v10 = Resources == 0;
+    }
+    std::string::~string((std::string *)v43);
+    std::allocator<char>::~allocator(v44);
+  }
+  std::string::~string((std::string *)v41);
+  std::allocator<char>::~allocator(v42);
+  if ( !v10 )
+  {
+    Sexy::Graphics::SetLinearBlend(a2, 1);
+    Sexy::Widget::Draw(this, a2);
+    if ( *((_DWORD *)this + 49) == 1 )
+    {
+      Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_POPCAP_LOGO, 0, 0);
+    }
+    else if ( *((_BYTE *)this + 208) )
+    {
+      Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_TITLESCREEN, 0, 0);
+      if ( !*((_BYTE *)this + 190) )
+      {
+        v14 = *((_DWORD *)this + 50);
+        if ( v14 < 61 )
+        {
+          v15 = 9;
+          v16 = Sexy::TitleScreen_NameStart_Phase2_Y;
+          v17 = Sexy::TitleScreen_NameEnd_Phase2_Y;
+          v18 = 60;
+          v19 = 50;
+        }
+        else
+        {
+          v15 = 2;
+          v16 = Sexy::TitleScreen_NameStart_Phase1_Y;
+          v17 = Sexy::TitleScreen_NameEnd_Phase1_Y;
+          v18 = 100;
+          v19 = 60;
+        }
+        v20 = TodAnimateCurve(v18, v19, v14, v16, *(float *)&v17, v15);
+        v21 = (Sexy::Image *)Sexy::IMAGE_PVZ_LOGO;
+        v22 = *((_DWORD *)this + 12);
+        Width = Sexy::Image::GetWidth((Sexy::Image *)Sexy::IMAGE_PVZ_LOGO);
+        Sexy::Graphics::DrawImage(a2, v21, v22 / 2 - Width / 2, v20);
+        v24 = *(_QWORD *)(*((_DWORD *)this + 39) + 40);
+        v25 = HIDWORD(v24) - Sexy::TitleScreen_LoadbarOffset_Y;
+        Sexy::Graphics::DrawImage(
+          a2,
+          (Sexy::Image *)Sexy::IMAGE_LOADBAR_DIRT,
+          v24,
+          Sexy::TitleScreen_LoadbarDirtOffset_Y + HIDWORD(v24) - Sexy::TitleScreen_LoadbarOffset_Y);
+        if ( *((float *)this + 40) < *((float *)this + 41) )
+        {
+          Sexy::Graphics::Graphics((Sexy::Graphics *)v40, a2);
+          v2.i32[0] = *((_DWORD *)this + 40);
+          Sexy::Graphics::ClipRect(
+            (Sexy::Graphics *)v40,
+            v24,
+            v25,
+            vcvt_s32_f32(v2).i32[0],
+            *(_DWORD *)(Sexy::IMAGE_LOADBAR_GRASS + 24));
+          Sexy::Graphics::DrawImage((Sexy::Graphics *)v40, (Sexy::Image *)Sexy::IMAGE_LOADBAR_GRASS, v24, v25);
+          v3.i32[0] = 1064346583;
+          v4.i32[0] = *((_DWORD *)this + 40);
+          v28 = vmul_f32(v4, v3);
+          v9.i32[0] = 1086918619;
+          v29 = TodAnimateCurveFloatTime(0, *((_DWORD *)this + 41), v4.i32[0], 1065353216, 1056964608, 1);
+          Sexy::SexyTransform2D::SexyTransform2D((Sexy::SexyTransform2D *)v39);
+          v3.i32[0] = v29;
+          v4.i32[0] = v25;
+          v8.f32[0] = v28.f32[0] / -180.0;
+          *(float *)v5.i32 = Sexy::TitleScreen_SodRoll_Pivot_Scaled_Y;
+          *(float *)v6.i32 = flt_5923EC;
+          v7.i32[0] = Sexy::TitleScreen_SodRoll_Pivot + v24;
+          TodScaleRotateTransformMatrix(
+            (int)v39,
+            vadd_f32(vcvt_f32_s32(v7), v28).i32[0],
+            vadd_f32(vsub_f32(vcvt_f32_s32((int32x2_t)v4), vmul_f32(vcvt_f32_s32(v5), v3)), vcvt_f32_s32(v6)).i32[0],
+            vmul_f32(v8, v9).f32[0],
+            *(float32_t *)&v29,
+            *(float32_t *)&v29);
+          v30 = *(_DWORD *)(Sexy::IMAGE_REANIM_LOAD_SODROLLCAP + 20);
+          v31 = *(_DWORD *)(Sexy::IMAGE_REANIM_LOAD_SODROLLCAP + 24);
+          v38[0] = 0;
+          v38[1] = 0;
+          v38[2] = v30;
+          v38[3] = v31;
+          (*(void (__fastcall **)(_DWORD, int, _DWORD, _DWORD, _BYTE *, char *, int *, _DWORD, _DWORD *, _DWORD))(**((_DWORD **)a2 + 27) + 68))(
+            *((_DWORD *)a2 + 27),
+            Sexy::IMAGE_REANIM_LOAD_SODROLLCAP,
+            0,
+            0,
+            v39,
+            (char *)a2 + 32,
+            &Sexy::Color::White,
+            *((_DWORD *)a2 + 24),
+            v38,
+            *((unsigned __int8 *)a2 + 103));
+          Sexy::Graphics::~Graphics((Sexy::Graphics *)v40);
+        }
+        else
+        {
+          Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_LOADBAR_GRASS, v24, v25);
+          if ( *((_BYTE *)this + 177) )
+            Sexy::PreFlightManager::Draw(*(Sexy::PreFlightManager **)(*((_DWORD *)this + 53) + 1748), a2);
+        }
+        v32 = 0;
+LABEL_20:
+        v33 = *(unsigned int **)(*(_DWORD *)(*((_DWORD *)this + 53) + 1924) + 8);
+        if ( v32 )
+          v34 = *((_DWORD *)v32 + 40) + 8;
+        else
+          v34 = *v33;
+        v35 = *v33 + 8 * v33[1];
+        while ( v35 > v34 )
+        {
+          if ( *(_DWORD *)(v34 + 4) >= 0x10000u )
+          {
+            v32 = *(Reanimation **)v34;
+            Reanimation::Draw(v32, a2, v26, v27);
+            goto LABEL_20;
+          }
+          v34 += 8;
+        }
+      }
+    }
+    else
+    {
+      Sexy::Graphics::SetColor(a2, (const Sexy::Color *)&Sexy::Color::Black);
+      Sexy::Graphics::FillRect(a2, 0, 0, *((_DWORD *)this + 12), *((_DWORD *)this + 13));
+    }
+  }
+}
+
+
+3623. __ZN11TitleScreen6ResizeEiiii  (Address: 0x18ce14)
+伪c代码:
+int __fastcall TitleScreen::Resize(TitleScreen *this, int a2, int a3, int a4, int a5)
+{
+  return Sexy::Widget::Resize(this, a2, a3, a4, a5);
+}
+
+
+3624. __ZN11TitleScreenD0Ev  (Address: 0x18ce34)
+伪c代码:
+void __fastcall TitleScreen::~TitleScreen(TitleScreen *this)
+{
+  int v1; // r1
+  int v2; // r1
+  int v3; // r1
+  int v4; // r0
+  Sexy::Widget *v5; // [sp+4h] [bp-C4h]
+  _BYTE v6[8]; // [sp+8h] [bp-C0h] BYREF
+  _BYTE v7[8]; // [sp+10h] [bp-B8h] BYREF
+  _BYTE v8[8]; // [sp+18h] [bp-B0h] BYREF
+  _BYTE v9[8]; // [sp+20h] [bp-A8h] BYREF
+  _BYTE v10[8]; // [sp+28h] [bp-A0h] BYREF
+  _BYTE v11[4]; // [sp+30h] [bp-98h] BYREF
+  Sexy::Widget *v12; // [sp+34h] [bp-94h]
+
+  v12 = this;
+  *(_DWORD *)this = off_540F68;
+  *((_DWORD *)v12 + 38) = &off_5410D8;
+  v5 = v12;
+  Sexy::PreFlightManager::DisablePreflighting(*(Sexy::PreFlightManager **)(*((_DWORD *)v12 + 53) + 1748));
+  std::allocator<char>::allocator(v7, v1);
+  std::string::string(v6, "Init", v7);
+  TodDeleteResources((const std::string *)v6);
+  std::string::~string((std::string *)v6);
+  std::allocator<char>::~allocator(v7);
+  std::allocator<char>::allocator(v9, v2);
+  std::string::string(v8, "LoadingBar", v9);
+  TodDeleteResources((const std::string *)v8);
+  std::string::~string((std::string *)v8);
+  std::allocator<char>::~allocator(v9);
+  std::allocator<char>::allocator(v11, v3);
+  std::string::string(v10, "PvZ_Logo", v11);
+  TodDeleteResources((const std::string *)v10);
+  std::string::~string((std::string *)v10);
+  std::allocator<char>::~allocator(v11);
+  Sexy::SexyAppBase::CleanSharedImages(*((Sexy::SexyAppBase **)v5 + 53));
+  v4 = *((_DWORD *)v12 + 39);
+  if ( v4 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v4 + 4))(v4);
+  Sexy::Widget::~Widget(v12);
+  operator delete(v12);
+}
+
+
+3625. __ZN11TitleScreenD1Ev  (Address: 0x18d188)
+伪c代码:
+void __fastcall TitleScreen::~TitleScreen(TitleScreen *this)
+{
+  TitleScreen::~TitleScreen(this);
+}
+
+
+3626. __ZN11TitleScreenD2Ev  (Address: 0x18d198)
+伪c代码:
+void __fastcall TitleScreen::~TitleScreen(TitleScreen *this)
+{
+  int v1; // r1
+  int v2; // r1
+  int v3; // r1
+  int v4; // r0
+  Sexy::Widget *v5; // [sp+4h] [bp-C4h]
+  _BYTE v6[8]; // [sp+8h] [bp-C0h] BYREF
+  _BYTE v7[8]; // [sp+10h] [bp-B8h] BYREF
+  _BYTE v8[8]; // [sp+18h] [bp-B0h] BYREF
+  _BYTE v9[8]; // [sp+20h] [bp-A8h] BYREF
+  _BYTE v10[8]; // [sp+28h] [bp-A0h] BYREF
+  _BYTE v11[4]; // [sp+30h] [bp-98h] BYREF
+  Sexy::Widget *v12; // [sp+34h] [bp-94h]
+
+  v12 = this;
+  *(_DWORD *)this = off_540F68;
+  *((_DWORD *)v12 + 38) = &off_5410D8;
+  v5 = v12;
+  Sexy::PreFlightManager::DisablePreflighting(*(Sexy::PreFlightManager **)(*((_DWORD *)v12 + 53) + 1748));
+  std::allocator<char>::allocator(v7, v1);
+  std::string::string(v6, "Init", v7);
+  TodDeleteResources((const std::string *)v6);
+  std::string::~string((std::string *)v6);
+  std::allocator<char>::~allocator(v7);
+  std::allocator<char>::allocator(v9, v2);
+  std::string::string(v8, "LoadingBar", v9);
+  TodDeleteResources((const std::string *)v8);
+  std::string::~string((std::string *)v8);
+  std::allocator<char>::~allocator(v9);
+  std::allocator<char>::allocator(v11, v3);
+  std::string::string(v10, "PvZ_Logo", v11);
+  TodDeleteResources((const std::string *)v10);
+  std::string::~string((std::string *)v10);
+  std::allocator<char>::~allocator(v11);
+  Sexy::SexyAppBase::CleanSharedImages(*((Sexy::SexyAppBase **)v5 + 53));
+  v4 = *((_DWORD *)v12 + 39);
+  if ( v4 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v4 + 4))(v4);
+  Sexy::Widget::~Widget(v12);
+}
+
+
+3627. __ZN11TitleScreenC1EP7LawnApp  (Address: 0x18d4e4)
+伪c代码:
+void __fastcall TitleScreen::TitleScreen(TitleScreen *this, LawnApp *a2)
+{
+  TitleScreen::TitleScreen(this, a2);
+}
+
+
+3628. __GLOBAL__I__ZN11TitleScreenC2EP7LawnApp  (Address: 0x18d4f4)
+伪c代码:
+int __fastcall `global constructor keyed to'TitleScreen::TitleScreen(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

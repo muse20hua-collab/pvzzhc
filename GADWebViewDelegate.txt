@@ -1,0 +1,436 @@
+5391. -[GADWebViewDelegate init]  (Address: 0x24cf94)
+伪c代码:
+GADWebViewDelegate *__cdecl -[GADWebViewDelegate init](GADWebViewDelegate *self, SEL a2)
+{
+  GADWebViewDelegate *v2; // r4
+  GADOpener *v3; // r0
+  objc_super v5; // [sp+0h] [bp-10h] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADWebViewDelegate;
+  v2 = -[GADWebViewDelegate init](&v5, "init");
+  if ( v2 )
+  {
+    v3 = MEMORY[0x621C58](&OBJC_CLASS___GADOpener, "alloc");
+    v2->opener_ = MEMORY[0x621C5C](v3, "init");
+  }
+  return v2;
+}
+
+------------------------------
+
+5392. -[GADWebViewDelegate dealloc]  (Address: 0x24cff8)
+伪c代码:
+void __cdecl -[GADWebViewDelegate dealloc](GADWebViewDelegate *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  MEMORY[0x621CC4](self->opener_, "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___GADWebViewDelegate;
+  -[GADWebViewDelegate dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+5393. -[GADWebViewDelegate intForKey:fromDictionary:]  (Address: 0x24d044)
+伪c代码:
+int __cdecl -[GADWebViewDelegate intForKey:fromDictionary:](GADWebViewDelegate *self, SEL a2, id a3, id a4)
+{
+  id v4; // r0
+  int v5; // r1
+
+  v4 = objc_msgSend(a4, "objectForKey:", a3);
+  v5 = -1;
+  if ( v4 )
+    return (int)objc_msgSend(v4, "intValue");
+  return v5;
+}
+
+------------------------------
+
+5394. -[GADWebViewDelegate processTouchSignals:]  (Address: 0x24d078)
+伪c代码:
+void __cdecl -[GADWebViewDelegate processTouchSignals:](GADWebViewDelegate *self, SEL a2, id a3)
+{
+  id v5; // r8
+  id v6; // r10
+  id v7; // r0
+
+  v5 = -[GADWebViewDelegate intForKey:fromDictionary:](self, "intForKey:fromDictionary:", CFSTR("tx"), a3);
+  v6 = -[GADWebViewDelegate intForKey:fromDictionary:](self, "intForKey:fromDictionary:", CFSTR("ty"), a3);
+  v7 = -[GADWebViewDelegate intForKey:fromDictionary:](self, "intForKey:fromDictionary:", CFSTR("td"), a3);
+  gad_htg(v5, v6, v7);
+}
+
+------------------------------
+
+5395. -[GADWebViewDelegate processCanOpenURLs:webView:]  (Address: 0x24d0e0)
+伪c代码:
+void __cdecl -[GADWebViewDelegate processCanOpenURLs:webView:](GADWebViewDelegate *self, SEL a2, id a3, id a4)
+{
+  GADIdentifierUtilities *v6; // r0
+  id v7; // r5
+  id v8; // r0
+
+  v6 = +[GADIdentifierUtilities sharedInstance](&OBJC_CLASS___GADIdentifierUtilities, "sharedInstance");
+  v7 = -[GADIdentifierUtilities canOpenURLs:](v6, "canOpenURLs:", a3);
+  v8 = MEMORY[0x621CC8](&OBJC_CLASS___GADNotificationCenter, "defaultCenter");
+  objc_msgSend(v8, "postJSNotification:userInfo:webView:", CFSTR("openableURLs"), v7, a4);
+}
+
+------------------------------
+
+5396. -[GADWebViewDelegate webView:shouldStartLoadWithRequest:navigationType:]  (Address: 0x24d158)
+伪c代码:
+char __cdecl -[GADWebViewDelegate webView:shouldStartLoadWithRequest:navigationType:](
+        GADWebViewDelegate *self,
+        SEL a2,
+        id a3,
+        id a4,
+        int a5)
+{
+  char v7; // r6
+  id v8; // r0
+  void *v9; // r11
+  id v10; // r0
+  id v11; // r6
+  id v12; // r0
+  GADOpener *opener; // r4
+  UIViewController *v14; // r0
+  id v15; // r0
+  id v16; // r0
+  id v17; // r0
+  id v18; // r0
+  id v19; // r8
+  id v20; // r0
+  id v21; // r0
+  GADOpener *v22; // r0
+  GADObjectPrivate *v23; // r0
+  GADOpener *v24; // r0
+  id v25; // r2
+  const char *v26; // r1
+  NSNotificationCenter *v27; // r10
+  id v28; // r8
+  id v29; // r0
+  id v30; // r4
+  id v31; // r6
+  GADClickTrackerCollection *v32; // r5
+  id v33; // r0
+  GADClickTrackerCollection *v34; // r5
+  id v35; // r0
+  id v36; // r0
+  id v37; // r0
+  id v38; // r0
+  id v39; // r2
+  id v40; // r0
+  id v41; // r0
+  id v42; // r0
+  id v43; // r0
+  id v44; // r0
+  char **v45; // r1
+  void *v46; // r4
+  unsigned __int8 v47; // r0
+  id v48; // r0
+  id v49; // r4
+  id v50; // r0
+  int v52; // [sp+0h] [bp-38h]
+  int v53; // [sp+0h] [bp-38h]
+  id v54; // [sp+14h] [bp-24h]
+  GADWebViewDelegate *v56; // [sp+1Ch] [bp-1Ch]
+
+  v7 = 0;
+  v8 = objc_msgSend(a4, "URL");
+  v9 = v8;
+  if ( !v8 )
+    return v7;
+  v10 = objc_msgSend(v8, "scheme");
+  v11 = objc_msgSend(v10, "lowercaseString");
+  if ( (unsigned __int8)objc_msgSend(a4, "respondsToSelector:", "valueForHTTPHeaderField:") )
+  {
+    v12 = objc_msgSend(a4, "valueForHTTPHeaderField:", CFSTR("User-Agent"));
+    +[GADNetworkUtilities setUserAgentString:](&OBJC_CLASS___GADNetworkUtilities, "setUserAgentString:", v12);
+  }
+  opener = self->opener_;
+  v14 = -[GADWebViewDelegate viewController](self, "viewController");
+  -[GADOpener setViewController:](opener, "setViewController:", v14);
+  v15 = MEMORY[0x621CCC](&OBJC_CLASS___GADWebView, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v15) )
+    -[GADOpener setWebView:](self->opener_, "setWebView:", a3);
+  if ( !a5 )
+  {
+    v54 = v11;
+    if ( objc_msgSend(v9, "fragment") )
+    {
+      v16 = objc_msgSend(a3, "request");
+      v17 = objc_msgSend(v16, "URL");
+      v18 = objc_msgSend(v17, "absoluteString");
+      v19 = +[GADNetworkUtilities urlStringWithoutHashFragment:](
+              &OBJC_CLASS___GADNetworkUtilities,
+              "urlStringWithoutHashFragment:",
+              v18);
+      v20 = objc_msgSend(v9, "absoluteString");
+      v7 = 0;
+      v21 = +[GADNetworkUtilities urlStringWithoutHashFragment:](
+              &OBJC_CLASS___GADNetworkUtilities,
+              "urlStringWithoutHashFragment:",
+              v20);
+      if ( (unsigned __int8)objc_msgSend(v19, "isEqualToString:", v21) )
+        return v7;
+    }
+    v11 = v54;
+    if ( (unsigned __int8)objc_msgSend(v54, "hasPrefix:", CFSTR("http")) )
+    {
+      v22 = -[GADWebViewDelegate opener](self, "opener");
+      v23 = -[GADOpener adController](v22, "adController");
+      if ( -[GADObjectPrivate isMRAID](v23, "isMRAID") )
+      {
+        v24 = -[GADWebViewDelegate opener](self, "opener");
+        v25 = v9;
+        v26 = "openBrowserToURL:supportedOrientations:";
+LABEL_12:
+        objc_msgSend(v24, v26, v25, 1);
+        return 0;
+      }
+    }
+  }
+  v56 = self;
+  v27 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  v28 = MEMORY[0x6213F4](&OBJC_CLASS___NSMutableDictionary, "dictionary");
+  v29 = objc_msgSend(v9, "absoluteString");
+  objc_msgSend(v28, "setObject:forKey:", v29, CFSTR("u"));
+  if ( +[GADNotification isNotificationURL:](&OBJC_CLASS___GADNotification, "isNotificationURL:", v9) )
+  {
+    v30 = +[GADNotification notificationFromURL:](&OBJC_CLASS___GADNotification, "notificationFromURL:", v9);
+    v31 = objc_msgSend(v30, "name");
+    objc_msgSend(v28, "setObject:forKey:", v31, CFSTR("a"));
+    MEMORY[0x621CD0](v27, "postNotificationName:object:userInfo:", GADWebViewDelegateDidReceiveWebAction[0], a3, v28);
+    if ( (unsigned __int8)objc_msgSend(v31, "isEqualToString:", CFSTR("click")) )
+    {
+      v32 = +[GADClickTrackerCollection sharedInstance](&OBJC_CLASS___GADClickTrackerCollection, "sharedInstance");
+      v33 = objc_msgSend(v30, "parameters");
+      v25 = objc_msgSend(v33, "objectForKey:", CFSTR("u"));
+      v26 = "trackURLString:appendSpamSignals:";
+      v24 = (GADOpener *)v32;
+      goto LABEL_12;
+    }
+    if ( (unsigned __int8)objc_msgSend(v31, "isEqualToString:", CFSTR("close")) )
+    {
+      v7 = 0;
+      if ( (unsigned __int8)MEMORY[0x621CD8](v56->viewController_, "respondsToSelector:", "relinquishScreen") )
+      {
+        v7 = 0;
+        MEMORY[0x621CD4](v56->viewController_, "relinquishScreen");
+      }
+      return v7;
+    }
+    if ( (unsigned __int8)objc_msgSend(v31, "isEqualToString:", CFSTR("httpTrack")) )
+    {
+      v7 = 0;
+      v34 = +[GADClickTrackerCollection sharedInstance](&OBJC_CLASS___GADClickTrackerCollection, "sharedInstance");
+      v35 = objc_msgSend(v30, "parameters");
+      v36 = objc_msgSend(v35, "objectForKey:", CFSTR("u"));
+      -[GADClickTrackerCollection trackURLString:appendSpamSignals:](
+        v34,
+        "trackURLString:appendSpamSignals:",
+        v36,
+        0,
+        v53);
+      return v7;
+    }
+    if ( (unsigned __int8)objc_msgSend(v31, "isEqualToString:", CFSTR("log")) )
+    {
+      v7 = 0;
+      v37 = objc_msgSend(v30, "parameters");
+      v38 = objc_msgSend(v37, "objectForKey:", CFSTR("string"));
+      NSLog(&stru_549450.isa, v38);
+      return v7;
+    }
+    if ( (unsigned __int8)objc_msgSend(v31, "isEqualToString:", CFSTR("open")) )
+    {
+      -[GADOpener openNotification:](v56->opener_, "openNotification:", v30);
+    }
+    else
+    {
+      if ( !(unsigned __int8)objc_msgSend(v31, "isEqualToString:", CFSTR("touch")) )
+      {
+        if ( (unsigned __int8)objc_msgSend(v31, "isEqualToString:", CFSTR("vibrate")) )
+        {
+          v7 = 0;
+          AudioServicesPlaySystemSound(0xFFFu);
+          return v7;
+        }
+        if ( !(unsigned __int8)objc_msgSend(v31, "isEqualToString:", CFSTR("canOpenURLs")) )
+        {
+          v7 = 0;
+          v43 = MEMORY[0x621CC8](&OBJC_CLASS___GADNotificationCenter, "defaultCenter");
+          objc_msgSend(v43, "postNotificationFromURL:object:withDelay:", v9, a3, 0, 0);
+          return v7;
+        }
+        v40 = objc_msgSend(v30, "parameters");
+        v41 = objc_msgSend(v40, "objectForKey:", CFSTR("urls"));
+        v42 = objc_msgSend(v41, "componentsSeparatedByString:", CFSTR(","));
+        -[GADWebViewDelegate processCanOpenURLs:webView:](v56, "processCanOpenURLs:webView:", v42, a3);
+        return 0;
+      }
+      v39 = objc_msgSend(v30, "parameters");
+      -[GADWebViewDelegate processTouchSignals:](v56, "processTouchSignals:", v39);
+    }
+    return 0;
+  }
+  if ( a5 != 5 || (v44 = objc_msgSend(v9, "path"), (unsigned int)objc_msgSend(v44, "length") >= 2) )
+    MEMORY[0x621CD0](v27, "postNotificationName:object:userInfo:", GADWebViewDelegateDidReceiveWebAction[0], a3, v28);
+  if ( (unsigned __int8)objc_msgSend(v11, "isEqualToString:", CFSTR("mailto")) )
+  {
+    v45 = &selRef_openEmailComposer_;
+LABEL_38:
+    objc_msgSend(v56->opener_, *v45, v9);
+    return 0;
+  }
+  if ( (unsigned __int8)objc_msgSend(v11, "isEqualToString:", CFSTR("sms")) )
+  {
+    v45 = &selRef_openSmsComposer_;
+    goto LABEL_38;
+  }
+  if ( (unsigned __int8)objc_msgSend(v11, "isEqualToString:", CFSTR("file")) )
+    return -[GADWebViewDelegate allowFileAccess](v56, "allowFileAccess");
+  v46 = v11;
+  v47 = (unsigned __int8)objc_msgSend(v11, "isEqualToString:", CFSTR("about"));
+  v7 = 1;
+  if ( v47 )
+    return v7;
+  if ( !(unsigned __int8)objc_msgSend(v46, "isEqualToString:", CFSTR("http"))
+    && !(unsigned __int8)objc_msgSend(v46, "isEqualToString:", CFSTR("https")) )
+  {
+    v45 = &selRef_openApp_;
+    goto LABEL_38;
+  }
+  v7 = 1;
+  v48 = MEMORY[0x621CCC](&OBJC_CLASS___GADWebView, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v48) )
+  {
+    v7 = 1;
+    v49 = +[GADPrivateUtilities privateObjectForKey:](&OBJC_CLASS___GADPrivateUtilities, "privateObjectForKey:", a3);
+    v50 = objc_msgSend(v49, "url");
+    if ( !(unsigned __int8)objc_msgSend(v50, "isEqual:", v9) )
+    {
+      v7 = 1;
+      objc_msgSend(v49, "setURL:forView:", v9, a3, v52);
+    }
+  }
+  return v7;
+}
+
+------------------------------
+
+5397. -[GADWebViewDelegate webViewDidStartLoad:]  (Address: 0x24d994)
+伪c代码:
+void __cdecl -[GADWebViewDelegate webViewDidStartLoad:](GADWebViewDelegate *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+5398. -[GADWebViewDelegate webViewDidFinishLoad:]  (Address: 0x24d998)
+伪c代码:
+void __cdecl -[GADWebViewDelegate webViewDidFinishLoad:](GADWebViewDelegate *self, SEL a2, id a3)
+{
+  id v5; // r0
+  UIApplication *v6; // r0
+  id v7; // r0
+  id v8; // r0
+
+  v5 = MEMORY[0x621CCC](&OBJC_CLASS___GADWebView, "class");
+  if ( (unsigned __int8)objc_msgSend(a3, "isKindOfClass:", v5) )
+  {
+    v6 = MEMORY[0x621268](&OBJC_CLASS___UIApplication, "sharedApplication");
+    v7 = MEMORY[0x621660](v6, "statusBarOrientation");
+    objc_msgSend(a3, "didRotateToOrientation:", v7);
+  }
+  if ( !self->hasLoadedAtLeastOnce_ )
+  {
+    self->hasLoadedAtLeastOnce_ = 1;
+    v8 = MEMORY[0x621CC8](&OBJC_CLASS___GADNotificationCenter, "defaultCenter");
+    objc_msgSend(v8, "postNotificationName:object:userInfo:", GADWebViewDelegateWebViewDidFinishLoad[0], a3, 0);
+    -[GADWebViewDelegate loadedFirstPage:](self, "loadedFirstPage:", a3);
+  }
+}
+
+------------------------------
+
+5399. -[GADWebViewDelegate webView:didFailLoadWithError:]  (Address: 0x24da84)
+伪c代码:
+void __cdecl -[GADWebViewDelegate webView:didFailLoadWithError:](GADWebViewDelegate *self, SEL a2, id a3, id a4)
+{
+  id v5; // r0
+
+  v5 = MEMORY[0x621CC8](&OBJC_CLASS___GADNotificationCenter, "defaultCenter", a3, a4);
+  objc_msgSend(v5, "postNotificationName:object:userInfo:", GADWebViewDelegateWebViewDidFailLoad, a3, 0);
+}
+
+------------------------------
+
+5400. -[GADWebViewDelegate loadedFirstPage:]  (Address: 0x24dad0)
+伪c代码:
+void __cdecl -[GADWebViewDelegate loadedFirstPage:](GADWebViewDelegate *self, SEL a2, id a3)
+{
+  ;
+}
+
+------------------------------
+
+5401. -[GADWebViewDelegate viewController]  (Address: 0x24dad4)
+伪c代码:
+UIViewController *__cdecl -[GADWebViewDelegate viewController](GADWebViewDelegate *self, SEL a2)
+{
+  return self->viewController_;
+}
+
+------------------------------
+
+5402. -[GADWebViewDelegate setViewController:]  (Address: 0x24dae4)
+伪c代码:
+void __cdecl -[GADWebViewDelegate setViewController:](GADWebViewDelegate *self, SEL a2, id a3)
+{
+  self->viewController_ = (UIViewController *)a3;
+}
+
+------------------------------
+
+5403. -[GADWebViewDelegate opener]  (Address: 0x24daf4)
+伪c代码:
+GADOpener *__cdecl -[GADWebViewDelegate opener](GADWebViewDelegate *self, SEL a2)
+{
+  return self->opener_;
+}
+
+------------------------------
+
+5404. -[GADWebViewDelegate hasLoadedAtLeastOnce]  (Address: 0x24db04)
+伪c代码:
+char __cdecl -[GADWebViewDelegate hasLoadedAtLeastOnce](GADWebViewDelegate *self, SEL a2)
+{
+  return self->hasLoadedAtLeastOnce_;
+}
+
+------------------------------
+
+5405. -[GADWebViewDelegate allowFileAccess]  (Address: 0x24db14)
+伪c代码:
+char __cdecl -[GADWebViewDelegate allowFileAccess](GADWebViewDelegate *self, SEL a2)
+{
+  return self->allowFileAccess;
+}
+
+------------------------------
+
+5406. -[GADWebViewDelegate setAllowFileAccess:]  (Address: 0x24db24)
+伪c代码:
+void __cdecl -[GADWebViewDelegate setAllowFileAccess:](GADWebViewDelegate *self, SEL a2, char a3)
+{
+  self->allowFileAccess = a3;
+}
+
+------------------------------
+

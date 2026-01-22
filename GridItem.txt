@@ -1,0 +1,1346 @@
+
+1528. __ZN6TodLib9DataArrayI8GridItemE14DataArrayAllocEv  (Address: 0x978a4)
+伪c代码:
+int __fastcall TodLib::DataArray<GridItem>::DataArrayAlloc(int *a1)
+{
+  int v1; // r0
+  int v2; // r4
+  int v3; // r8
+  int v4; // r6
+  int v5; // r0
+  void *v6; // r0
+  GridItem *v7; // r0
+  int v9; // [sp+4h] [bp-9Ch]
+  int v11; // [sp+Ch] [bp-94h]
+
+  v9 = a1[3];
+  v11 = a1[1];
+  if ( v9 == v11 )
+  {
+    v1 = v11 + 1;
+    a1[1] = v11 + 1;
+    v2 = *a1;
+  }
+  else
+  {
+    v11 = a1[3];
+    v2 = *a1;
+    v1 = *(_DWORD *)(*a1 + 8 * v9 + 4);
+  }
+  v3 = 0;
+  a1[3] = v1;
+  v4 = v2 + 8 * v11;
+  *(_DWORD *)(v4 + 4) = v11 | (a1[5] << 16);
+  v5 = a1[5] + 1;
+  if ( a1[5] == 0xFFFF )
+    v5 = 1;
+  a1[5] = v5;
+  ++a1[4];
+  v6 = malloc(0xECu);
+  *(_DWORD *)(v2 + 8 * v11) = v6;
+  memset(v6, 0, 0xECu);
+  v7 = *(GridItem **)(v2 + 8 * v11);
+  if ( v7 )
+  {
+    GridItem::GridItem(v7);
+    v3 = *(_DWORD *)(v2 + 8 * v11);
+  }
+  *(_DWORD *)(v3 + 232) = v4;
+  return *(_DWORD *)(v2 + 8 * v11);
+}
+
+
+2166. __ZN8GridItemC2Ev  (Address: 0xeac04)
+伪c代码:
+void __fastcall GridItem::GridItem(GridItem *this)
+{
+  int v1; // r1
+
+  v1 = Sexy::gSexyAppBase;
+  *(_DWORD *)this = Sexy::gSexyAppBase;
+  *((_DWORD *)this + 1) = *(_DWORD *)(v1 + 1828);
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = 0;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 0;
+  *((_BYTE *)this + 32) = 0;
+  *((_DWORD *)this + 9) = 0;
+  *((_DWORD *)this + 10) = 0;
+  *((_DWORD *)this + 11) = 0;
+  *((_DWORD *)this + 12) = 0;
+  *((_DWORD *)this + 13) = 0;
+  *((_DWORD *)this + 14) = 0;
+  *((_DWORD *)this + 15) = -1;
+  *((_DWORD *)this + 16) = -1;
+  *((_DWORD *)this + 17) = 0;
+  *((_BYTE *)this + 72) = 0;
+  *((_DWORD *)this + 57) = 0;
+  *((_DWORD *)this + 19) = 0;
+  *((_DWORD *)this + 20) = 0;
+}
+
+
+2193. __ZN8GridItem14RakeFindZombieEv  (Address: 0xeb024)
+伪c代码:
+Zombie *__fastcall GridItem::RakeFindZombie(GridItem *this)
+{
+  float32x2_t v1; // d0
+  float32x2_t v2; // d1
+  unsigned __int64 v3; // r4
+  int v5[5]; // [sp+0h] [bp-38h] BYREF
+  Zombie *v6; // [sp+14h] [bp-24h] BYREF
+  int v7[8]; // [sp+18h] [bp-20h] BYREF
+
+  v1.i32[0] = *((_DWORD *)this + 9);
+  v2.i32[0] = *((_DWORD *)this + 10);
+  v3 = __PAIR64__(&v6, (unsigned int)this);
+  v6 = 0;
+  v7[0] = vcvt_s32_f32(v1).u32[0];
+  v7[1] = vcvt_s32_f32(v2).u32[0];
+  v7[2] = 63;
+  v7[3] = 80;
+  while ( Board::IterateZombies(*(_DWORD *)(v3 + 4), SHIDWORD(v3)) )
+  {
+    if ( !Zombie::IsDeadOrDying(v6) && !Zombie::IsBobsledTeamWithSled(v6) && *((_DWORD *)v6 + 7) == *(_DWORD *)(v3 + 20) )
+    {
+      if ( Zombie::EffectedByDamage(v6, 1u) )
+      {
+        Zombie::GetZombieRect((Zombie *)v5);
+        if ( GetRectOverlap(v7, v5) >= 0 )
+          return v6;
+      }
+    }
+  }
+  return 0;
+}
+
+
+2194. __ZN8GridItem12DrawSquirrelEPN4Sexy8GraphicsE  (Address: 0xeb10c)
+伪c代码:
+unsigned __int32 __fastcall GridItem::DrawSquirrel(GridItem *this, Sexy::Graphics *a2)
+{
+  unsigned __int32 result; // r0
+
+  Board::GridToPixelX(*((Board **)this + 1), *((_DWORD *)this + 4), *((_DWORD *)this + 5));
+  Board::GridToPixelY(*((Board **)this + 1), *((_DWORD *)this + 4), *((_DWORD *)this + 5));
+  result = *((_DWORD *)this + 3) - 7;
+  switch ( *((_DWORD *)this + 3) )
+  {
+    case 7:
+      result = TodAnimateCurve(50, 0, *((_DWORD *)this + 6), 0, NAN, 11);
+      break;
+    case 8:
+      result = TodAnimateCurve(50, 0, *((_DWORD *)this + 6), 100, 0.0, 2);
+      break;
+    case 9:
+      result = TodAnimateCurve(50, 0, *((_DWORD *)this + 6), -100, 0.0, 2);
+      break;
+    case 0xA:
+      result = TodAnimateCurve(50, 0, *((_DWORD *)this + 6), 80, 0.0, 2);
+      break;
+    case 0xB:
+      result = TodAnimateCurve(50, 0, *((_DWORD *)this + 6), -80, 0.0, 2);
+      break;
+    default:
+      return result;
+  }
+  return result;
+}
+
+
+2195. __ZN8GridItem14UpdateScaryPotEv  (Address: 0xeb20c)
+伪c代码:
+int __fastcall GridItem::UpdateScaryPot(GridItem *this)
+{
+  int result; // r0
+  int v3; // r0
+  bool v4; // zf
+  __int64 v5; // r2
+  int v6; // r5
+  Plant *v7; // [sp+0h] [bp-Ch] BYREF
+
+  if ( *(_BYTE *)(*(_DWORD *)this + 1885) && *(_BYTE *)(*(_DWORD *)(*(_DWORD *)this + 768) + 248) )
+  {
+    result = *((_DWORD *)this + 19);
+    if ( result > 49 )
+      return result;
+    ++result;
+  }
+  else
+  {
+    if ( *((_DWORD *)this + 17) == 2 )
+    {
+      v3 = *((_DWORD *)this + 15);
+      v4 = v3 == 23;
+      if ( v3 != 23 )
+        v4 = v3 == 32;
+      if ( v4 && *((int *)this + 19) >= 1 )
+        Board::GrantAchievement(*((int **)this + 1), 44, 1);
+    }
+    v7 = 0;
+    while ( Board::IteratePlants(*((_DWORD *)this + 1), (int)&v7) )
+    {
+      if ( *((_DWORD *)v7 + 12) == 25 && !Plant::NotOnGround(v7) )
+      {
+        v5 = *((_QWORD *)this + 2);
+        result = (*((_DWORD *)v7 + 13) - v5 + ((*((_DWORD *)v7 + 13) - (int)v5) >> 31))
+               ^ ((*((_DWORD *)v7 + 13) - (int)v5) >> 31);
+        if ( result < ((*((_DWORD *)v7 + 7) - HIDWORD(v5) + ((*((_DWORD *)v7 + 7) - HIDWORD(v5)) >> 31))
+                     ^ ((*((_DWORD *)v7 + 7) - HIDWORD(v5)) >> 31)) )
+          result = (*((_DWORD *)v7 + 7) - HIDWORD(v5) + ((*((_DWORD *)v7 + 7) - HIDWORD(v5)) >> 31))
+                 ^ ((*((_DWORD *)v7 + 7) - HIDWORD(v5)) >> 31);
+        if ( result <= 1 )
+        {
+          v6 = *((_DWORD *)this + 19);
+          if ( v6 <= 49 )
+            *((_DWORD *)this + 19) = v6 + 1;
+          return result;
+        }
+      }
+    }
+    result = *((_DWORD *)this + 19);
+    if ( result < 1 )
+      return result;
+    --result;
+  }
+  *((_DWORD *)this + 19) = result;
+  return result;
+}
+
+
+2196. __ZN8GridItem22AddGraveStoneParticlesEv  (Address: 0xeb330)
+伪c代码:
+int __fastcall GridItem::AddGraveStoneParticles(GridItem *this)
+{
+  int32x2_t v1; // d0
+  int32x2_t v2; // d8
+  Board *v4; // r0
+  int v5; // r1
+  int v6; // r2
+  int v7; // r3
+  int v8; // r5
+  int v9; // r6
+
+  v4 = (Board *)*((_DWORD *)this + 1);
+  v5 = *((_DWORD *)this + 4);
+  v6 = *((_DWORD *)this + 5);
+  v7 = (int)v4 + 48 * v5 + 8 * v6;
+  v8 = *(_DWORD *)(v7 + 1120);
+  v9 = *(_DWORD *)(v7 + 1124);
+  v2.i32[0] = v8 + Board::GridToPixelX(v4, v5, v6) + 14;
+  v1.i32[0] = v9 + Board::GridToPixelY(*((Board **)this + 1), *((_DWORD *)this + 4), *((_DWORD *)this + 5)) + 78;
+  LawnApp::AddTodParticle(
+    *(_DWORD *)this,
+    vcvt_f32_s32(v2).u32[0],
+    vcvt_f32_s32(v1).u32[0],
+    *((_DWORD *)this + 7) + 1,
+    20);
+  return LawnApp::PlayFoley(*(_DWORD *)this, 79);
+}
+
+
+2197. __ZN8GridItem11ClosePortalEv  (Address: 0xeb3d4)
+伪c代码:
+int __fastcall GridItem::ClosePortal(GridItem *this)
+{
+  Reanimation *v2; // r0
+  TodParticleSystem *v3; // r0
+  int result; // r0
+
+  v2 = (Reanimation *)LawnApp::ReanimationTryToGet(*(_DWORD *)this, *((_DWORD *)this + 13));
+  if ( v2 )
+    Reanimation::PlayReanim(v2, ReanimTrackId_anim_dissapear, 3, 0, 12.0);
+  v3 = (TodParticleSystem *)LawnApp::ParticleTryToGet(*(_DWORD *)this, *((_DWORD *)this + 14));
+  if ( v3 )
+  {
+    TodParticleSystem::ParticleSystemDie(v3);
+    *((_DWORD *)this + 14) = 0;
+  }
+  result = 2;
+  *((_DWORD *)this + 3) = 2;
+  return result;
+}
+
+
+2198. __ZN8GridItem10OpenPortalEv  (Address: 0xeb450)
+伪c代码:
+int __fastcall GridItem::OpenPortal(GridItem *this)
+{
+  int32x2_t v1; // d0
+  float32x2_t v2; // d1
+  int32x2_t v3; // d2
+  float32x2_t v4; // d3
+  float32x2_t v6; // d0
+  float32x2_t v7; // d8
+  float32x2_t v8; // d9
+  int v9; // r0
+  float v10; // r1
+  int v11; // r3
+  Reanimation *v12; // r6
+  float v13; // r5
+  float v14; // r1
+  float v15; // r0
+  TodParticleSystem *v16; // r0
+
+  v1.i32[0] = Board::GridToPixelX(*((Board **)this + 1), *((_DWORD *)this + 4), *((_DWORD *)this + 5));
+  v3.i32[0] = Board::GridToPixelY(*((Board **)this + 1), 0, *((_DWORD *)this + 5));
+  v6 = vcvt_f32_s32(v1);
+  v2.i32[0] = -1036779520;
+  v4.f32[0] = Sexy::Challenge_PortalPosition_OffsetY;
+  v7 = vadd_f32(v6, v2);
+  v8 = vsub_f32(vcvt_f32_s32(v3), v4);
+  v9 = LawnApp::ReanimationTryToGet(*(_DWORD *)this, *((_DWORD *)this + 13));
+  if ( v9 )
+  {
+    v12 = (Reanimation *)v9;
+    v13 = COERCE_FLOAT(Sexy::Scale((Sexy *)v7.i32[0], v10));
+    v15 = COERCE_FLOAT(Sexy::Scale((Sexy *)v8.i32[0], v14));
+    Reanimation::SetPosition((int)v12, v13, v15);
+  }
+  else
+  {
+    v11 = 102;
+    if ( *((_DWORD *)this + 2) == 5 )
+    {
+      v6.i32[0] = -4.0;
+      v11 = 103;
+      v2.i32[0] = 25.0;
+      v7.i32[0] = vadd_f32(v7, v6).u32[0];
+      v8.i32[0] = vadd_f32(v8, v2).u32[0];
+    }
+    v12 = (Reanimation *)LawnApp::AddReanimation(*(_DWORD *)this, v7.i32[0], v8.i32[0], 0, v11, 1);
+    *((_BYTE *)v12 + 100) = 1;
+    *((_DWORD *)this + 13) = LawnApp::ReanimationGetID(*(LawnApp **)this, v12);
+  }
+  v16 = (TodParticleSystem *)LawnApp::ParticleTryToGet(*(_DWORD *)this, *((_DWORD *)this + 14));
+  if ( v16 )
+  {
+    TodParticleSystem::ParticleSystemDie(v16);
+    *((_DWORD *)this + 14) = 0;
+  }
+  Reanimation::PlayReanim(v12, ReanimTrackId_anim_appear, 3, 0, 12.0);
+  return LawnApp::PlayFoley(*(_DWORD *)this, 81);
+}
+
+
+2199. __ZN8GridItem10DrawStinkyEPN4Sexy8GraphicsE  (Address: 0xeb5b8)
+伪c代码:
+int __fastcall GridItem::DrawStinky(GridItem *this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d9
+  float32x2_t v3; // d10
+  float32x2_t v4; // d11
+  float32x2_t v5; // d12
+  int v8; // r0
+  int v9; // r2
+  int v10; // r3
+  int v11; // r6
+  int v12; // s16
+  int v13; // r8
+  float *v14; // r10
+  unsigned __int32 v15; // r0
+  float32x2_t v16; // d0
+  float v17; // r1
+  int v18; // s22
+  __int32 v19; // r0
+  Sexy *v20; // r1
+  float32x2_t v21; // d0
+  int v22; // r2
+  int v23; // r3
+  int v24; // r1
+  int result; // r0
+  _BYTE v26[16]; // [sp+8h] [bp-60h] BYREF
+  _DWORD v27[20]; // [sp+18h] [bp-50h] BYREF
+
+  v8 = LawnApp::ReanimationGet(*(_DWORD *)this, *((_DWORD *)this + 13));
+  v11 = *((_DWORD *)this + 57);
+  v12 = *(_DWORD *)(v8 + 4);
+  v13 = v8;
+  if ( v11 >= 1 )
+  {
+    v14 = (float *)((char *)this + 12 * v11 + 80);
+    do
+    {
+      if ( (--v11 & 1) != 0 )
+      {
+        v2.i32[0] = *((_DWORD *)this + 9);
+        v5.f32[0] = *(v14 - 2);
+        v4.f32[0] = *(v14 - 1);
+        v3.i32[0] = *((_DWORD *)this + 10);
+        v15 = TodAnimateCurve(0, 11, v11, 64, COERCE_FLOAT(16), 1);
+        Sexy::Color::Color((Sexy::Color *)v26, 255, 255, 255, v15);
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v26);
+        Sexy::Graphics::SetColorizeImages(a2, 1);
+        v16 = vsub_f32(v5, v2);
+        v17 = *v14;
+        v2 = vsub_f32(v4, v3);
+        *(float *)(v13 + 4) = *v14;
+        v3.i32[0] = *((_DWORD *)a2 + 2);
+        v18 = *((_DWORD *)a2 + 3);
+        v19 = Sexy::Scale((Sexy *)v16.i32[0], v17);
+        v20 = (Sexy *)v2.i32[0];
+        v16.i32[0] = v19;
+        v21 = vadd_f32(v3, v16);
+        *((_DWORD *)a2 + 2) = v21.i32[0];
+        v2.i32[0] = *((_DWORD *)a2 + 3);
+        v21.i32[0] = Sexy::Scale(v20, *(float *)&v20);
+        *((_DWORD *)a2 + 3) = vadd_f32(v2, v21).u32[0];
+        Reanimation::Draw((Reanimation *)v13, a2, v22, v23);
+        Sexy::Graphics::SetColorizeImages(a2, 0);
+        *((_DWORD *)a2 + 2) = v3.i32[0];
+        *((_DWORD *)a2 + 3) = v18;
+      }
+      v14 -= 3;
+    }
+    while ( v11 );
+  }
+  *(_DWORD *)(v13 + 4) = v12;
+  if ( *((_DWORD *)this + 2) == 10 && *((_BYTE *)this + 72) )
+  {
+    *(_BYTE *)(v13 + 124) = 1;
+    Sexy::Color::Color((Sexy::Color *)v27, 255, 255, 255, 196);
+    v24 = v27[1];
+    v9 = v27[2];
+    v10 = v27[3];
+    *(_DWORD *)(v13 + 108) = v27[0];
+    *(_DWORD *)(v13 + 112) = v24;
+    *(_DWORD *)(v13 + 116) = v9;
+    *(_DWORD *)(v13 + 120) = v10;
+  }
+  Reanimation::Draw((Reanimation *)v13, a2, v9, v10);
+  result = 0;
+  *(_BYTE *)(v13 + 124) = 0;
+  return result;
+}
+
+
+2200. __ZN8GridItem12DrawScaryPotEPN4Sexy8GraphicsE  (Address: 0xeb778)
+伪c代码:
+void __fastcall GridItem::DrawScaryPot(GridItem *this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  int32x2_t v3; // d1
+  float32x2_t v4; // d8
+  float32x2_t v5; // d10
+  int v6; // r1
+  Sexy::Image *v7; // r4
+  int v8; // r6
+  int v9; // r1
+  int v10; // r0
+  int v11; // r0
+  Sexy::Image *v12; // r4
+  int v13; // r5
+  int v14; // r6
+  int v15; // r1
+  int v16; // r1
+  int v17; // r0
+  int v18; // r4
+  int32x2_t v19; // d0
+  int v20; // r5
+  int v21; // r3
+  __int64 v22; // r4
+  float32x2_t v23; // d8
+  float32x2_t v24; // d9
+  float v25; // r11
+  float v26; // r0
+  int v27; // r2
+  int v28; // r3
+  unsigned __int32 v29; // r4
+  Sexy::Image *v30; // r5
+  int v31; // r8
+  int v32; // r1
+  int v33; // r0
+  int v34; // r1
+  Sexy::Image *v35; // r4
+  int v36; // r10
+  int v37; // r1
+  int v38; // r0
+  int v39; // [sp+18h] [bp-1F8h]
+  int v40; // [sp+1Ch] [bp-1F4h]
+  Sexy *v41; // [sp+20h] [bp-1F0h]
+  Sexy *v42; // [sp+20h] [bp-1F0h]
+  Sexy *v43; // [sp+24h] [bp-1ECh]
+  Sexy *v44; // [sp+24h] [bp-1ECh]
+  int v47[40]; // [sp+30h] [bp-1E0h] BYREF
+  _BYTE v48[16]; // [sp+D0h] [bp-140h] BYREF
+  int v49; // [sp+E0h] [bp-130h]
+  int v50; // [sp+E4h] [bp-12Ch]
+  _BYTE v51[16]; // [sp+160h] [bp-B0h] BYREF
+  _BYTE v52[16]; // [sp+170h] [bp-A0h] BYREF
+
+  v43 = (Sexy *)*((_DWORD *)this + 3);
+  v41 = (Sexy *)Board::GridToPixelX(*((Board **)this + 1), *((_DWORD *)this + 4), *((_DWORD *)this + 5));
+  v39 = Board::GridToPixelY(*((Board **)this + 1), *((_DWORD *)this + 4), *((_DWORD *)this + 5));
+  v40 = (int)v43 - 3;
+  v42 = (Sexy *)((char *)v41 - 5);
+  v44 = (Sexy *)(v39 - 15);
+  if ( *((int *)this + 19) >= 1 )
+  {
+    v7 = (Sexy::Image *)Sexy::IMAGE_SCARY_POT;
+    v8 = Sexy::Scale(v42, v6);
+    v10 = Sexy::Scale(v44, v9);
+    Sexy::Graphics::DrawImageCel(a2, v7, v8, v10, v40, 0);
+    Sexy::Graphics::Graphics((Sexy::Graphics *)v48, a2);
+    v11 = *((_DWORD *)this + 17);
+    if ( v11 == 3 )
+    {
+      v22 = (unsigned int)Challenge::ScaryPotterCountSunInPot(*(_DWORD *)(*((_DWORD *)this + 1) + 672), (int)this);
+      Reanimation::Reanimation((Reanimation *)v47);
+      Reanimation::ReanimationInitializeType(v47, 0, 0, 22);
+      Reanimation::OverrideScale((int)v47, 0.5, 0.5);
+      v2.i32[0] = v39 - 15;
+      v3.i32[0] = (__int32)v42;
+      v23 = vcvt_f32_s32((int32x2_t)v2);
+      v24 = vcvt_f32_s32(v3);
+      while ( SHIDWORD(v22) < (int)v22 )
+      {
+        switch ( HIDWORD(v22) )
+        {
+          case 1:
+            v5.i32[0] = 1109917696;
+            v2.i32[0] = 1110704128;
+            break;
+          case 2:
+            v5.i32[0] = 1112539136;
+            v2.i32[0] = 1108344832;
+            break;
+          case 3:
+            v5.i32[0] = 1113849856;
+            v2.i32[0] = 1111490560;
+            break;
+          case 4:
+            v2.i32[0] = 1111228416;
+            v5.i32[0] = 1111228416;
+            break;
+          default:
+            v5.i32[0] = 1115160576;
+            v2.i32[0] = 1109917696;
+            break;
+        }
+        v25 = COERCE_FLOAT(Sexy::Scale((Sexy *)vadd_f32(v24, v2).i32[0], COERCE_FLOAT(11)));
+        v2 = vadd_f32(v23, v5);
+        v26 = COERCE_FLOAT(Sexy::Scale((Sexy *)v2.i32[0], COERCE_FLOAT(12)));
+        Reanimation::SetPosition((int)v47, v25, v26);
+        Reanimation::Draw((Reanimation *)v47, a2, v27, v28);
+        ++HIDWORD(v22);
+      }
+      Reanimation::~Reanimation((Reanimation *)v47);
+      goto LABEL_28;
+    }
+    if ( v11 != 2 )
+    {
+      if ( v11 == 1 )
+      {
+        v12 = (Sexy::Image *)Sexy::IMAGE_SEEDPACKETS;
+        v13 = *((_DWORD *)this + 16);
+        v14 = *(_DWORD *)(Sexy::IMAGE_SEEDPACKETS + 32);
+        if ( v13 == 52 )
+          v13 = 51;
+        v2.i32[0] = Sexy::Challenge_ScaryPotSeedPacketOffset + Sexy::Scale(v42, v15);
+        v3.i32[0] = dword_591D0C + Sexy::Scale(v44, v16);
+        TodDrawImageCelScaledF(
+          (Sexy::Graphics *)v48,
+          v12,
+          vcvt_f32_s32((int32x2_t)v2).f32[0],
+          vcvt_f32_s32(v3).f32[0],
+          v13 % v14,
+          v13 / v14,
+          0.55,
+          0.55);
+      }
+      goto LABEL_28;
+    }
+    v49 = 1053609165;
+    v50 = 1053609165;
+    v17 = *((_DWORD *)this + 15);
+    if ( v17 == 34 )
+    {
+      v2.i32[0] = 28.0;
+      v4.i32[0] = 1109393408;
+    }
+    else
+    {
+      if ( v17 != 23 )
+      {
+        if ( v17 == 7 )
+        {
+          v49 = 1053609165;
+          v4.i32[0] = 16.0;
+          v50 = 1053609165;
+          v2.i32[0] = 1.0;
+        }
+        else
+        {
+          v4.i32[0] = 1107558400;
+          v2.i32[0] = 19.0;
+        }
+        goto LABEL_16;
+      }
+      v4.i32[0] = 26.0;
+      v2.i32[0] = 15.0;
+    }
+    v49 = 1050253722;
+    v50 = 1050253722;
+LABEL_16:
+    v3.i32[0] = (__int32)v42;
+    v18 = *(_DWORD *)(*(_DWORD *)this + 1928);
+    v19 = (int32x2_t)vadd_f32(vcvt_f32_s32(v3), v2);
+    v20 = Sexy::Scale((Sexy *)v19.i32[0], COERCE_FLOAT(4));
+    v19.i32[0] = v39 - 15;
+    v21 = Sexy::Scale((Sexy *)vadd_f32(vcvt_f32_s32(v19), v4).i32[0], COERCE_FLOAT(5));
+    ReanimatorCache::DrawCachedZombie(v18, v48, v20, v21, *((_DWORD *)this + 15));
+LABEL_28:
+    v29 = TodAnimateCurve(0, 50, *((_DWORD *)this + 19), 255, COERCE_FLOAT(58), 1);
+    Sexy::Graphics::SetColorizeImages(a2, 1);
+    Sexy::Color::Color((Sexy::Color *)v51, 255, 255, 255, v29);
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v51);
+    Sexy::Graphics::~Graphics((Sexy::Graphics *)v48);
+  }
+  v30 = (Sexy::Image *)Sexy::IMAGE_SCARY_POT;
+  v31 = Sexy::Scale(v42, v6);
+  v33 = Sexy::Scale(v44, v32);
+  Sexy::Graphics::DrawImageCel(a2, v30, v31, v33, v40, 1);
+  if ( *((_BYTE *)this + 72) )
+  {
+    Sexy::Graphics::SetDrawMode(a2, 1);
+    Sexy::Graphics::SetColorizeImages(a2, 1);
+    if ( !*((_DWORD *)this + 19) )
+    {
+      Sexy::Color::Color((Sexy::Color *)v52, 255, 255, 255, 196);
+      Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v52);
+    }
+    v35 = (Sexy::Image *)Sexy::IMAGE_SCARY_POT;
+    v36 = Sexy::Scale(v42, v34);
+    v38 = Sexy::Scale(v44, v37);
+    Sexy::Graphics::DrawImageCel(a2, v35, v36, v38, v40, 1);
+    Sexy::Graphics::SetDrawMode(a2, 0);
+  }
+  Sexy::Graphics::SetColorizeImages(a2, 0);
+}
+
+
+2201. __ZN8GridItem10DrawCraterEPN4Sexy8GraphicsE  (Address: 0xebedc)
+伪c代码:
+int __fastcall GridItem::DrawCrater(GridItem *this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d3
+  float32x2_t v6; // d4
+  float32x2_t v7; // d8
+  float32x2_t v8; // d10
+  float32x2_t v11; // d9
+  int v12; // r0
+  int v13; // r2
+  float32x2_t v14; // d11
+  unsigned __int32 v15; // r0
+  int v16; // r6
+  float32x2_t v17; // d8
+  float32x2_t v18; // d9
+  Sexy::Image *v19; // r8
+  _BOOL4 v20; // r10
+  _BOOL4 IsNight; // r8
+  int32x2_t v22; // d1
+  float32x2_t v23; // d0
+  int *v24; // r1
+  int *v25; // r5
+  int32x2_t v26; // d0
+  float v27; // r0
+  float v28; // r5
+  float v29; // r1
+  float v30; // r0
+  _BYTE v32[72]; // [sp+8h] [bp-48h] BYREF
+
+  v7.i32[0] = -8.0;
+  v8.i32[0] = 1109393408;
+  v2.i32[0] = Board::GridToPixelX(*((Board **)this + 1), *((_DWORD *)this + 4), *((_DWORD *)this + 5));
+  v11 = vcvt_f32_s32((int32x2_t)v2);
+  v12 = Board::GridToPixelY(*((Board **)this + 1), *((_DWORD *)this + 4), *((_DWORD *)this + 5));
+  v13 = *((_DWORD *)this + 6);
+  v2.i32[0] = v12;
+  v14 = vcvt_f32_s32((int32x2_t)v2);
+  if ( v13 <= 24 )
+  {
+    v15 = TodAnimateCurve(25, 0, v13, 255, 0.0, 1);
+    Sexy::Color::Color((Sexy::Color *)v32, 255, 255, 255, v15);
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v32);
+    Sexy::Graphics::SetColorizeImages(a2, 1);
+    v13 = *((_DWORD *)this + 6);
+  }
+  v16 = v13;
+  v17 = vadd_f32(v11, v7);
+  v18 = vadd_f32(v14, v8);
+  v19 = (Sexy::Image *)Sexy::IMAGE_CRATER;
+  if ( Board::IsPoolSquare(*((Board **)this + 1), *((_DWORD *)this + 4), *((_DWORD *)this + 5)) )
+  {
+    v20 = 0;
+    IsNight = Board::StageIsNight(*((Board **)this + 1));
+    v4.i32[0] = 1086918619;
+    v3.i32[0] = *(_DWORD *)(*((_DWORD *)this + 1) + 22192);
+    v5.i32[0] = 1061752795;
+    v6.i32[0] = 1078530011;
+    v22 = (int32x2_t)vmul_f32(vcvt_f32_s32((int32x2_t)v3), v4);
+    v4.i32[0] = *((_DWORD *)this + 5);
+    v2.f32[0] = *(float *)v22.i32 / 200.0;
+    v22.i32[0] = *((_DWORD *)this + 4);
+    v23 = vadd_f32(vadd_f32(vmul_f32(vcvt_f32_s32((int32x2_t)v4), v6), vmul_f32(vcvt_f32_s32(v22), v5)), v2);
+    v23.i32[0] = sinf(v23.f32[0]);
+    v24 = &Sexy::IMAGE_CRATER_WATER_NIGHT;
+    v2 = vadd_f32(v23, v23);
+    if ( !IsNight )
+      v24 = &Sexy::IMAGE_CRATER_WATER_DAY;
+    v19 = (Sexy::Image *)*v24;
+    v18.i32[0] = vadd_f32(v18, v2).u32[0];
+    if ( v16 < 9000 )
+      v20 = 1;
+  }
+  else if ( Board::StageHasRoof(*((Board **)this + 1)) )
+  {
+    if ( *((int *)this + 4) > 4 )
+    {
+      v2.i32[0] = 18.0;
+      v3.i32[0] = -9.0;
+      v25 = &Sexy::IMAGE_CRATER_ROOF_CENTER;
+    }
+    else
+    {
+      v2.i32[0] = 16.0;
+      v3.i32[0] = -16.0;
+      v25 = &Sexy::IMAGE_CRATER_ROOF_LEFT;
+    }
+    v19 = (Sexy::Image *)*v25;
+    v18.i32[0] = vadd_f32(v18, v3).u32[0];
+    v17.i32[0] = vadd_f32(v17, v2).u32[0];
+    v20 = v16 <= 8999;
+  }
+  else if ( Board::StageIsNight(*((Board **)this + 1)) )
+  {
+    v20 = 1;
+    if ( v16 <= 8999 )
+    {
+      v20 = 1;
+      v19 = (Sexy::Image *)Sexy::IMAGE_CRATER_FADING;
+    }
+  }
+  else
+  {
+    v20 = 0;
+    if ( v16 <= 8999 )
+    {
+      v20 = 0;
+      v19 = (Sexy::Image *)Sexy::IMAGE_CRATER_FADING;
+    }
+  }
+  v2.i32[0] = (int)(v17.f32[0] + 0.5);
+  v26 = (int32x2_t)vcvt_f32_s32((int32x2_t)v2);
+  v27 = COERCE_FLOAT(Sexy::Scale((Sexy *)v26.i32[0], *(float *)&v24));
+  v26.i32[0] = (int)(v18.f32[0] + 0.5);
+  v28 = v27;
+  v30 = COERCE_FLOAT(Sexy::Scale((Sexy *)vcvt_f32_s32(v26).i32[0], v29));
+  TodDrawImageCelF(a2, v19, v28, v30, v20, 0);
+  return Sexy::Graphics::SetColorizeImages(a2, 0);
+}
+
+
+2202. __ZN8GridItem14DrawGraveStoneEPN4Sexy8GraphicsE  (Address: 0xec1b8)
+伪c代码:
+int __fastcall GridItem::DrawGraveStone(int this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  float32x2_t v4; // d2
+  int v5; // r2
+  _DWORD *v6; // r4
+  Sexy *v7; // r6
+  unsigned __int32 v8; // r0
+  int v9; // r1
+  __int64 v10; // r2
+  int v11; // r8
+  int v12; // r12
+  int v13; // r11
+  Sexy *CelWidth; // r0
+  int v15; // r1
+  Sexy *CelHeight; // r0
+  int v17; // r1
+  int v18; // r0
+  int v19; // r10
+  Plant *TopPlantAt; // r0
+  __int32 v21; // r6
+  int v22; // r1
+  int v23; // r5
+  int32x2_t v24; // d0
+  float v25; // r1
+  __int32 v26; // r0
+  float32x2_t v27; // d0
+  Sexy *v28; // r11
+  float32x2_t v29; // d8
+  float32x2_t v30; // d0
+  int v31; // r6
+  float v32; // r1
+  int32x2_t v33; // d0
+  Sexy *v34; // s18
+  int v35; // r4
+  Sexy::Image *v36; // r6
+  float v37; // r1
+  int v38; // r4
+  float32x2_t v39; // d0
+  float32x2_t v40; // d1
+  int32x2_t v41; // d0
+  float32x2_t v42; // d0
+  float v43; // r1
+  int32x2_t v44; // d0
+  int v45; // r1
+  Sexy::Image *v46; // r4
+  float v47; // r1
+  int v48; // [sp+Ch] [bp-6Ch]
+  unsigned __int32 v49; // [sp+10h] [bp-68h]
+  Sexy *v50; // [sp+14h] [bp-64h]
+  float v51; // [sp+18h] [bp-60h]
+  int v52; // [sp+1Ch] [bp-5Ch]
+  Sexy *v53; // [sp+20h] [bp-58h]
+  unsigned __int32 v54; // [sp+24h] [bp-54h]
+  int v56; // [sp+2Ch] [bp-4Ch]
+  _DWORD v57[4]; // [sp+30h] [bp-48h] BYREF
+  _DWORD v58[14]; // [sp+40h] [bp-38h] BYREF
+
+  v5 = *(_DWORD *)(this + 24);
+  if ( v5 >= 1 )
+  {
+    v6 = (_DWORD *)this;
+    v7 = 0;
+    v8 = TodAnimateCurve(0, 100, v5, 1000, 0.0, 4);
+    v9 = v6[1];
+    v10 = *((_QWORD *)v6 + 2);
+    v11 = v8;
+    LODWORD(v10) = 3 * v10;
+    v12 = v9 + 16 * v10 + 8 * HIDWORD(v10);
+    v13 = *(_DWORD *)(v9 + 8 * v10 + 4 * HIDWORD(v10) + 904);
+    v52 = *(_DWORD *)(v12 + 1120);
+    v51 = *(float *)(v12 + 1124);
+    CelWidth = (Sexy *)Sexy::Image::GetCelWidth((Sexy::Image *)Sexy::IMAGE_TOMBSTONES);
+    v50 = (Sexy *)Sexy::Inverse(CelWidth, v15);
+    CelHeight = (Sexy *)Sexy::Image::GetCelHeight((Sexy::Image *)Sexy::IMAGE_TOMBSTONES);
+    v18 = Sexy::Inverse(CelHeight, v17);
+    v56 = 1;
+    if ( v6[5] )
+    {
+      v56 = 0;
+      if ( v6[3] != 1 )
+        v56 = v13 % 2 + 2;
+    }
+    v19 = v18;
+    v54 = TodAnimateCurve(0, 1000, v11, v18, 0.0, 4);
+    v49 = TodAnimateCurve(0, 50, v11, 0, COERCE_FLOAT(14), 4);
+    v53 = (Sexy *)TodAnimateCurve(500, 1000, v11, v19, 0.0, 4);
+    TopPlantAt = Board::GetTopPlantAt(v6[1], v6[4], v6[5], 6);
+    if ( TopPlantAt )
+    {
+      v7 = 0;
+      if ( *((_DWORD *)TopPlantAt + 18) == 9 )
+      {
+        v2.i32[0] = TodAnimateCurveFloat(400, 0, *((_DWORD *)TopPlantAt + 24), 1092616192, 1109393408, 1);
+        v2 = (float32x2_t)vcvt_s32_f32(v2);
+        v7 = (Sexy *)v2.i32[0];
+      }
+    }
+    v48 = v13 % 5;
+    v21 = Sexy::Scale(v7, 5 * (v13 / 5));
+    v23 = Sexy::Scale((Sexy *)(v13 % 5 * (_DWORD)v50), v22);
+    v2.i32[0] = v56 * v19;
+    v24 = (int32x2_t)vcvt_f32_s32((int32x2_t)v2);
+    v26 = Sexy::Scale((Sexy *)v24.i32[0], v25);
+    v24.i32[0] = v54 - v49;
+    v27 = vcvt_f32_s32(v24);
+    v28 = (Sexy *)v27.i32[0];
+    v27.i32[0] = v21;
+    v29 = vcvt_f32_s32((int32x2_t)v27);
+    v27.i32[0] = v26;
+    v30 = vadd_f32(v27, v29);
+    v31 = Sexy::Scale(v50, v54 - v49);
+    v58[0] = v23;
+    v58[1] = vcvt_s32_f32(v30).u32[0];
+    v30.i32[0] = Sexy::Scale(v28, v32);
+    v58[2] = v31;
+    v33 = vcvt_s32_f32(vsub_f32(v30, v29));
+    v58[3] = v33.i32[0];
+    v33.i32[0] = v52 + Board::GridToPixelX((Board *)v6[1], v6[4], v6[5]) - 4;
+    v34 = (Sexy *)vcvt_f32_s32(v33).u32[0];
+    v35 = Board::GridToPixelY((Board *)v6[1], v6[4], v6[5]);
+    v36 = (Sexy::Image *)Sexy::IMAGE_TOMBSTONES;
+    v38 = LODWORD(v51) + v19 + v35 - 12;
+    v33.i32[0] = v38 - v54;
+    v39 = vcvt_f32_s32(v33);
+    v3.i32[0] = Sexy::Scale(v34, v37);
+    v39.i32[0] = Sexy::Scale((Sexy *)v39.i32[0], v51);
+    v40 = (float32x2_t)vcvt_s32_f32(v3);
+    v41 = vcvt_s32_f32(vadd_f32(v39, v29));
+    Sexy::Graphics::DrawImage((int)a2, v36, v40.i32[0], v41.i32[0], (int)v58);
+    v41.i32[0] = (__int32)v53;
+    v42 = vcvt_f32_s32(v41);
+    v42.i32[0] = Sexy::Scale((Sexy *)v42.i32[0], v43);
+    v44 = vcvt_s32_f32(v42);
+    this = v44.i32[0];
+    if ( v44.i32[0] >= Sexy::GridItem_TombstoneMounds_Threshold_Height )
+    {
+      v29.i32[0] = v38 - (_DWORD)v53;
+      v57[0] = Sexy::Image::GetCelWidth((Sexy::Image *)Sexy::IMAGE_TOMBSTONE_MOUNDS) * v48;
+      v57[1] = Sexy::Image::GetCelHeight((Sexy::Image *)Sexy::IMAGE_TOMBSTONE_MOUNDS) * v56;
+      v57[2] = Sexy::Image::GetCelWidth((Sexy::Image *)Sexy::IMAGE_TOMBSTONE_MOUNDS);
+      v57[3] = Sexy::Scale(v53, v45) - Sexy::GridItem_TombstoneMounds_Offset_Height;
+      v46 = (Sexy::Image *)Sexy::IMAGE_TOMBSTONE_MOUNDS;
+      v4.i32[0] = Sexy::Scale(v34, COERCE_FLOAT(v57));
+      v40.i32[0] = Sexy::Scale((Sexy *)vcvt_f32_s32((int32x2_t)v29).i32[0], v47);
+      v44.i32[0] = Sexy::GridItem_TombstoneMounds_Offset_Height;
+      return Sexy::Graphics::DrawImage(
+               (int)a2,
+               v46,
+               vcvt_s32_f32(v4).i32[0],
+               vcvt_s32_f32(vadd_f32(v40, vcvt_f32_s32(v44))).i32[0],
+               (int)v57);
+    }
+  }
+  return this;
+}
+
+
+2203. __ZN8GridItem16DrawIZombieBrainEPN4Sexy8GraphicsE  (Address: 0xec5e4)
+伪c代码:
+int __fastcall GridItem::DrawIZombieBrain(Sexy **this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  float32x2_t v3; // d1
+  Image *v6; // r6
+  float v7; // r0
+  float v8; // r8
+  float v9; // r1
+  float v10; // r0
+  float *v12; // r0
+  float v13; // r1
+  Image *v14; // r8
+  float v15; // r10
+  float v16; // r1
+  float v17; // r0
+  int v18; // r1
+  int v19; // r0
+  Image *v20; // r6
+  float v21; // r1
+  float v22; // r8
+  float v23; // r1
+  float v24; // r0
+  _BYTE v25[16]; // [sp+8h] [bp-38h] BYREF
+  _BYTE v26[40]; // [sp+18h] [bp-28h] BYREF
+
+  if ( this[3] == (Sexy *)29 )
+  {
+    v6 = (Image *)Sexy::IMAGE_BRAIN;
+    v7 = COERCE_FLOAT(Sexy::Scale(this[9], COERCE_FLOAT(&Sexy::IMAGE_BRAIN)));
+    v2.i32[0] = 20.0;
+    v3.i32[0] = (__int32)this[10];
+    v8 = v7;
+    v10 = COERCE_FLOAT(Sexy::Scale((Sexy *)vadd_f32(v3, v2).i32[0], v9));
+    return TodDrawImageScaledF(a2, v6, v8, v10, 1.0, 0.25);
+  }
+  else
+  {
+    v12 = (float *)this[1];
+    v13 = *(float *)(*((_DWORD *)v12 + 84) + 520);
+    if ( SLODWORD(v13) >= 1 )
+    {
+      v13 = v12[5582];
+      if ( LODWORD(v13) == 56 )
+      {
+        GetFlashingColor((Sexy::Color *)v25, *((_DWORD *)v12 + 5548), 75);
+        Sexy::Graphics::SetColorizeImages(a2, 1);
+        Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v25);
+      }
+    }
+    v14 = (Image *)Sexy::IMAGE_BRAIN;
+    v15 = COERCE_FLOAT(Sexy::Scale(this[9], v13));
+    v17 = COERCE_FLOAT(Sexy::Scale(this[10], v16));
+    Sexy::Graphics::DrawImageF(a2, v14, v15, v17);
+    if ( (int)this[19] >= 1 )
+    {
+      Sexy::Graphics::SetDrawMode(a2, 1);
+      Sexy::Graphics::SetColorizeImages(a2, 1);
+      v18 = 0;
+      v19 = 3 * (_DWORD)this[19];
+      if ( v19 >= 1 )
+      {
+        if ( v19 >= 255 )
+          v19 = 255;
+        v18 = v19;
+      }
+      Sexy::Color::Color((Sexy::Color *)v26, 255, 255, 255, v18);
+      Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v26);
+      v20 = (Image *)Sexy::IMAGE_BRAIN;
+      v22 = COERCE_FLOAT(Sexy::Scale(this[9], v21));
+      v24 = COERCE_FLOAT(Sexy::Scale(this[10], v23));
+      Sexy::Graphics::DrawImageF(a2, v20, v22, v24);
+      Sexy::Graphics::SetDrawMode(a2, 0);
+      Sexy::Graphics::SetColorizeImages(a2, 0);
+    }
+    return Sexy::Graphics::SetColorizeImages(a2, 0);
+  }
+}
+
+
+2204. __ZN8GridItem12DrawGridItemEPN4Sexy8GraphicsE  (Address: 0xec7b4)
+伪c代码:
+int __fastcall GridItem::DrawGridItem(GridItem *this, Sexy::Graphics *a2)
+{
+  int32x2_t v2; // d0
+  float32x2_t v3; // d1
+  int32x2_t v6; // d0
+  int v7; // r8
+  Image *v8; // r10
+  float v9; // r1
+  float v10; // r0
+  float v11; // r6
+  float v12; // r1
+  float v13; // r0
+  Image *v14; // r6
+  float v15; // r8
+  float v16; // r1
+  float v17; // r0
+  int result; // r0
+  Reanimation *v19; // r0
+  int v20; // r2
+  int v21; // r3
+
+  switch ( *((_DWORD *)this + 2) )
+  {
+    case 1:
+      GridItem::DrawGraveStone((int)this, a2);
+      goto LABEL_10;
+    case 2:
+      GridItem::DrawCrater(this, a2);
+      goto LABEL_10;
+    case 3:
+      v3.i32[0] = 25.0;
+      v2.i32[0] = Board::GridToPixelX(*((Board **)this + 1), *((_DWORD *)this + 4), *((_DWORD *)this + 5));
+      v6 = (int32x2_t)vadd_f32(vcvt_f32_s32(v2), v3);
+      v7 = Board::GridToPixelY(*((Board **)this + 1), *((_DWORD *)this + 4), *((_DWORD *)this + 5));
+      v8 = (Image *)Sexy::IMAGE_REANIM_ZOMBIE_LADDER_5;
+      v10 = COERCE_FLOAT(Sexy::Scale((Sexy *)v6.i32[0], v9));
+      v3.i32[0] = -4.0;
+      v6.i32[0] = v7;
+      v11 = v10;
+      v13 = COERCE_FLOAT(Sexy::Scale((Sexy *)vadd_f32(vcvt_f32_s32(v6), v3).i32[0], v12));
+      TodDrawImageScaledF(a2, v8, v11, v13, 0.8, 0.8);
+      goto LABEL_10;
+    case 6:
+      v14 = (Image *)Sexy::IMAGE_BRAIN;
+      v15 = COERCE_FLOAT(Sexy::Scale(*((Sexy **)this + 9), COERCE_FLOAT(&Sexy::IMAGE_BRAIN)));
+      v17 = COERCE_FLOAT(Sexy::Scale(*((Sexy **)this + 10), v16));
+      Sexy::Graphics::DrawImageF(a2, v14, v15, v17);
+      goto LABEL_10;
+    case 7:
+      GridItem::DrawScaryPot(this, a2);
+      goto LABEL_10;
+    case 8:
+      GridItem::DrawSquirrel(this, a2);
+      goto LABEL_10;
+    case 0xA:
+      return GridItem::DrawStinky(this, a2);
+    case 0xC:
+      GridItem::DrawIZombieBrain((Sexy **)this, a2);
+      goto LABEL_10;
+    default:
+LABEL_10:
+      v19 = (Reanimation *)LawnApp::ReanimationTryToGet(*(_DWORD *)this, *((_DWORD *)this + 13));
+      if ( v19 )
+        Reanimation::Draw(v19, a2, v20, v21);
+      result = LawnApp::ParticleTryToGet(*(_DWORD *)this, *((_DWORD *)this + 14));
+      if ( result )
+        return TodParticleSystem::Draw(result, a2, 1);
+      return result;
+  }
+}
+
+
+2205. __ZN8GridItem19DrawGridItemOverlayEPN4Sexy8GraphicsE  (Address: 0xec98c)
+伪c代码:
+_DWORD *__fastcall GridItem::DrawGridItemOverlay(_DWORD *this, Sexy::Graphics *a2)
+{
+  int32x2_t v2; // d0
+  int32x2_t v3; // d1
+  float32x2_t v4; // d2
+  float32x2_t v5; // d3
+  _DWORD *v7; // r5
+
+  if ( this[2] == 10 )
+  {
+    v7 = this;
+    this = *(_DWORD **)(this[1] + 652);
+    if ( this )
+    {
+      this = *(_DWORD **)(this[3] + 60);
+      if ( this == (_DWORD *)13 )
+      {
+        this = (_DWORD *)ZenGarden::IsStinkyHighOnChocolate(*(ZenGarden **)(*v7 + 1920));
+        if ( !this )
+        {
+          v4.i32[0] = v7[9];
+          v5.i32[0] = v7[10];
+          *(float *)v2.i32 = Sexy::GridItem_Stinky_Offset_Position;
+          *(float *)v3.i32 = flt_59270C;
+          return (_DWORD *)TodDrawImageScaledF(
+                             a2,
+                             (Image *)Sexy::IMAGE_CHOCOLATE,
+                             vadd_f32(v4, vcvt_f32_s32(v2)).f32[0],
+                             vsub_f32(v5, vcvt_f32_s32(v3)).f32[0],
+                             0.5,
+                             0.5);
+        }
+      }
+    }
+  }
+  return this;
+}
+
+
+2206. __ZN8GridItem11GridItemDieEv  (Address: 0xeca40)
+伪c代码:
+TodParticleSystem *__fastcall GridItem::GridItemDie(GridItem *this)
+{
+  Reanimation *v2; // r0
+  TodParticleSystem *result; // r0
+
+  *((_BYTE *)this + 32) = 1;
+  v2 = (Reanimation *)LawnApp::ReanimationTryToGet(*(_DWORD *)this, *((_DWORD *)this + 13));
+  if ( v2 )
+  {
+    Reanimation::ReanimationDie(v2);
+    *((_DWORD *)this + 13) = 0;
+  }
+  result = (TodParticleSystem *)LawnApp::ParticleTryToGet(*(_DWORD *)this, *((_DWORD *)this + 14));
+  if ( result )
+  {
+    TodParticleSystem::ParticleSystemDie(result);
+    result = 0;
+    *((_DWORD *)this + 14) = 0;
+  }
+  return result;
+}
+
+
+2207. __ZN8GridItem10UpdateRakeEv  (Address: 0xeca98)
+伪c代码:
+TodParticleSystem *__fastcall GridItem::UpdateRake(TodParticleSystem *this)
+{
+  int v1; // r1
+  TodParticleSystem *v2; // r4
+  Reanimation *v3; // r0
+  Zombie *Zombie; // r0
+  int v5; // r5
+  Reanimation *v6; // r0
+
+  v1 = *((_DWORD *)this + 3);
+  v2 = this;
+  if ( (unsigned int)(v1 - 26) > 1 )
+  {
+    if ( v1 == 28 )
+    {
+      v3 = (Reanimation *)LawnApp::ReanimationGet(*(_DWORD *)this, *((_DWORD *)this + 13));
+      if ( Reanimation::ShouldTriggerTimedEvent(v3, 0.8) )
+      {
+        Zombie = GridItem::RakeFindZombie(v2);
+        if ( Zombie )
+        {
+          Zombie::TakeDamage(Zombie, 1800, 0, 0);
+          LawnApp::PlayFoley(*(_DWORD *)v2, 47);
+        }
+      }
+      v5 = *((_DWORD *)v2 + 6);
+      this = (TodParticleSystem *)(v5 - LawnApp::GetAdaptiveFrames(*(LawnApp **)v2, 1));
+      *((_DWORD *)v2 + 6) = this;
+      if ( (int)this <= 0 )
+      {
+        *((_BYTE *)v2 + 32) = 1;
+        v6 = (Reanimation *)LawnApp::ReanimationTryToGet(*(_DWORD *)v2, *((_DWORD *)v2 + 13));
+        if ( v6 )
+        {
+          Reanimation::ReanimationDie(v6);
+          *((_DWORD *)v2 + 13) = 0;
+        }
+        this = (TodParticleSystem *)LawnApp::ParticleTryToGet(*(_DWORD *)v2, *((_DWORD *)v2 + 14));
+        if ( this )
+        {
+          TodParticleSystem::ParticleSystemDie(this);
+          this = 0;
+          *((_DWORD *)v2 + 14) = 0;
+        }
+      }
+    }
+  }
+  else
+  {
+    this = GridItem::RakeFindZombie(this);
+    if ( this )
+    {
+      *(_DWORD *)(LawnApp::ReanimationGet(*(_DWORD *)v2, *((_DWORD *)v2 + 13)) + 8) = 1101004800;
+      *((_DWORD *)v2 + 6) = 200;
+      *((_DWORD *)v2 + 3) = 28;
+      return (TodParticleSystem *)LawnApp::PlayFoley(*(_DWORD *)v2, 46);
+    }
+  }
+  return this;
+}
+
+
+2208. __ZN8GridItem12UpdatePortalEv  (Address: 0xecbbc)
+伪c代码:
+int __fastcall GridItem::UpdatePortal(GridItem *this)
+{
+  int32x2_t v1; // d0
+  float32x2_t v2; // d1
+  float32x2_t v3; // d3
+  float32x2_t v4; // d8
+  int result; // r0
+  Reanimation *v7; // r0
+  float32x2_t v8; // d9
+  int v9; // r0
+  int v10; // r3
+  float32x2_t v11; // d2
+  float32x2_t v12; // d0
+  TodParticleSystem *v13; // r0
+
+  result = LawnApp::ReanimationGet(*(_DWORD *)this, *((_DWORD *)this + 13));
+  if ( *((_DWORD *)this + 3) == 2 )
+  {
+    result = *(_DWORD *)(result + 92);
+    if ( result >= 1 )
+    {
+      *((_BYTE *)this + 32) = 1;
+      v7 = (Reanimation *)LawnApp::ReanimationTryToGet(*(_DWORD *)this, *((_DWORD *)this + 13));
+      if ( v7 )
+      {
+        Reanimation::ReanimationDie(v7);
+        *((_DWORD *)this + 13) = 0;
+      }
+      result = LawnApp::ParticleTryToGet(*(_DWORD *)this, *((_DWORD *)this + 14));
+      if ( result )
+      {
+        TodParticleSystem::ParticleSystemDie((TodParticleSystem *)result);
+        result = 0;
+LABEL_12:
+        *((_DWORD *)this + 14) = result;
+      }
+    }
+  }
+  else if ( *(_DWORD *)(result + 16) == 3 && *(int *)(result + 92) >= 1 )
+  {
+    v4.i32[0] = -23.0;
+    Reanimation::PlayReanim((Reanimation *)result, ReanimTrackId_anim_pulse, 0, 0, 12.0);
+    v1.i32[0] = Board::GridToPixelX(*((Board **)this + 1), *((_DWORD *)this + 4), *((_DWORD *)this + 5));
+    v8 = vcvt_f32_s32(v1);
+    v9 = Board::GridToPixelY(*((Board **)this + 1), *((_DWORD *)this + 4), *((_DWORD *)this + 5));
+    v2.i32[0] = -1038352384;
+    v10 = 83;
+    v1.i32[0] = v9;
+    v11 = vadd_f32(v8, v4);
+    v12 = vadd_f32(vcvt_f32_s32(v1), v2);
+    if ( *((_DWORD *)this + 2) == 5 )
+    {
+      v2.i32[0] = 15.0;
+      v10 = 84;
+      v3.i32[0] = -8.0;
+      v12.i32[0] = vadd_f32(v12, v2).u32[0];
+      v11.i32[0] = vadd_f32(v11, v3).u32[0];
+    }
+    v13 = (TodParticleSystem *)LawnApp::AddTodParticle(*(_DWORD *)this, v11.i32[0], v12.i32[0], 0, v10);
+    result = LawnApp::ParticleGetID(*(LawnApp **)this, v13);
+    goto LABEL_12;
+  }
+  return result;
+}
+
+
+2209. __ZN8GridItem11UpdateBrainEv  (Address: 0xecd18)
+伪c代码:
+int __fastcall GridItem::UpdateBrain(int this)
+{
+  _DWORD *v1; // r4
+  int v2; // r5
+  Reanimation *v3; // r0
+  int v4; // r5
+
+  v1 = (_DWORD *)this;
+  if ( *(_DWORD *)(this + 12) == 29 )
+  {
+    v2 = *(_DWORD *)(this + 24);
+    this = v2 - LawnApp::GetAdaptiveFrames(*(LawnApp **)this, 1);
+    v1[6] = this;
+    if ( this <= 0 )
+    {
+      *((_BYTE *)v1 + 32) = 1;
+      v3 = (Reanimation *)LawnApp::ReanimationTryToGet(*v1, v1[13]);
+      if ( v3 )
+      {
+        Reanimation::ReanimationDie(v3);
+        v1[13] = 0;
+      }
+      this = LawnApp::ParticleTryToGet(*v1, v1[14]);
+      if ( this )
+      {
+        TodParticleSystem::ParticleSystemDie((TodParticleSystem *)this);
+        this = 0;
+        v1[14] = 0;
+      }
+    }
+  }
+  v4 = v1[19];
+  if ( v4 >= 1 )
+  {
+    this = v4 - LawnApp::GetAdaptiveFrames((LawnApp *)*v1, 1);
+    v1[19] = this;
+  }
+  return this;
+}
+
+
+2210. __ZN8GridItem6UpdateEv  (Address: 0xecdbc)
+伪c代码:
+int __fastcall GridItem::Update(GridItem *this)
+{
+  int v2; // r0
+  int v3; // r0
+  int result; // r0
+
+  v2 = LawnApp::ReanimationTryToGet(*(_DWORD *)this, *((_DWORD *)this + 13));
+  if ( v2 )
+    Reanimation::Update(v2, 1);
+  v3 = LawnApp::ParticleTryToGet(*(_DWORD *)this, *((_DWORD *)this + 14));
+  if ( v3 )
+    TodParticleSystem::Update(v3);
+  result = *((_DWORD *)this + 2);
+  if ( (unsigned int)(result - 4) <= 1 )
+  {
+    GridItem::UpdatePortal(this);
+    result = *((_DWORD *)this + 2);
+  }
+  if ( result == 7 )
+  {
+    GridItem::UpdateScaryPot(this);
+    result = *((_DWORD *)this + 2);
+  }
+  if ( result == 11 )
+  {
+    GridItem::UpdateRake(this);
+    result = *((_DWORD *)this + 2);
+  }
+  if ( result == 12 )
+    return GridItem::UpdateBrain((int)this);
+  return result;
+}
+
+
+2211. __GLOBAL__I__ZN8GridItemC2Ev  (Address: 0xece50)
+伪c代码:
+int __fastcall `global constructor keyed to'GridItem::GridItem(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

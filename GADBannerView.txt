@@ -1,0 +1,498 @@
+5550. -[GADBannerView private]  (Address: 0x252b00)
+伪c代码:
+id __cdecl -[GADBannerView private](GADBannerView *self, SEL a2)
+{
+  return +[GADPrivateUtilities privateObjectForKey:](&OBJC_CLASS___GADPrivateUtilities, "privateObjectForKey:", self);
+}
+
+------------------------------
+
+5551. -[GADBannerView commonInitializer]  (Address: 0x252b24)
+伪c代码:
+void __cdecl -[GADBannerView commonInitializer](GADBannerView *self, SEL a2)
+{
+  UIColor *v3; // r0
+  GADObjectPrivate *v4; // r0
+  GADObjectPrivate *v5; // r5
+
+  v3 = MEMORY[0x621688](&OBJC_CLASS___UIColor, "clearColor");
+  MEMORY[0x621DB4](self, "setBackgroundColor:", v3);
+  v4 = MEMORY[0x621D94](&OBJC_CLASS___GADObjectPrivate, "alloc");
+  v5 = -[GADObjectPrivate initWithView:](v4, "initWithView:", self);
+  +[GADPrivateUtilities setPrivateObject:forKey:](
+    &OBJC_CLASS___GADPrivateUtilities,
+    "setPrivateObject:forKey:",
+    v5,
+    self);
+  MEMORY[0x621D98](v5, "release");
+}
+
+------------------------------
+
+5552. -[GADBannerView setFrame:]  (Address: 0x252bc0)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[GADBannerView setFrame:](GADBannerView *self, SEL a2, CGRect a3)
+{
+  _DWORD v4[3]; // [sp+8h] [bp-34h] BYREF
+  double v5; // [sp+14h] [bp-28h] BYREF
+  int v6; // [sp+1Ch] [bp-20h]
+  float v7[2]; // [sp+20h] [bp-1Ch] BYREF
+  objc_super v8; // [sp+28h] [bp-14h] BYREF
+
+  v8.receiver = self;
+  v8.super_class = (Class)&OBJC_CLASS___GADBannerView;
+  -[GADBannerView setFrame:](&v8, "setFrame:", a3.origin.x, a3.origin.y, a3.size.width, a3.size.height);
+  if ( self )
+  {
+    objc_msgSend_stret(&v5, (SEL)self, "adSize");
+  }
+  else
+  {
+    v6 = 0;
+    v5 = 0.0;
+  }
+  CGSizeFromGADAdSize(v7, LODWORD(v5), HIDWORD(v5), v6);
+  if ( a3.size.width != v7[0] || a3.size.height != v7[1] )
+  {
+    GADAdSizeFromCGSize(v4, LODWORD(a3.size.width), LODWORD(a3.size.height));
+    -[GADBannerView setAdSize:](self, "setAdSize:", v4[0], v4[1], v4[2]);
+  }
+}
+
+------------------------------
+
+5553. -[GADBannerView setBounds:]  (Address: 0x252c70)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[GADBannerView setBounds:](GADBannerView *self, SEL a2, CGRect a3)
+{
+  _DWORD v4[3]; // [sp+8h] [bp-20h] BYREF
+  objc_super v5; // [sp+14h] [bp-14h] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADBannerView;
+  -[GADBannerView setBounds:](&v5, "setBounds:", a3.origin.x, a3.origin.y, a3.size.width, a3.size.height);
+  GADAdSizeFromCGSize(v4, LODWORD(a3.size.width), LODWORD(a3.size.height));
+  -[GADBannerView setAdSize:](self, "setAdSize:", v4[0], v4[1], v4[2]);
+}
+
+------------------------------
+
+5554. -[GADBannerView setAdUnitID:]  (Address: 0x252cd8)
+伪c代码:
+void __cdecl -[GADBannerView setAdUnitID:](GADBannerView *self, SEL a2, id a3)
+{
+  id v4; // r0
+
+  v4 = -[GADBannerView private](self, "private");
+  objc_msgSend(v4, "setAdUnitID:", a3);
+}
+
+------------------------------
+
+5555. -[GADBannerView adUnitID]  (Address: 0x252d04)
+伪c代码:
+NSString *__cdecl -[GADBannerView adUnitID](GADBannerView *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADBannerView private](self, "private");
+  return (NSString *)objc_msgSend(v2, "adUnitID");
+}
+
+------------------------------
+
+5556. -[GADBannerView setDelegate:]  (Address: 0x252d2c)
+伪c代码:
+void __cdecl -[GADBannerView setDelegate:](GADBannerView *self, SEL a2, id a3)
+{
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+
+  v5 = -[GADBannerView private](self, "private");
+  v6 = objc_msgSend(v5, "delegateManager");
+  objc_msgSend(v6, "setBannerDelegate:", a3);
+  v7 = -[GADBannerView private](self, "private");
+  v8 = objc_msgSend(v7, "delegateManager");
+  objc_msgSend(v8, "setAdView:", self);
+}
+
+------------------------------
+
+5557. -[GADBannerView delegate]  (Address: 0x252d98)
+伪c代码:
+GADBannerViewDelegate *__cdecl -[GADBannerView delegate](GADBannerView *self, SEL a2)
+{
+  id v2; // r0
+  id v3; // r0
+
+  v2 = -[GADBannerView private](self, "private");
+  v3 = objc_msgSend(v2, "delegateManager");
+  return (GADBannerViewDelegate *)objc_msgSend(v3, "bannerDelegate");
+}
+
+------------------------------
+
+5558. -[GADBannerView setRootViewController:]  (Address: 0x252dd0)
+伪c代码:
+void __cdecl -[GADBannerView setRootViewController:](GADBannerView *self, SEL a2, id a3)
+{
+  id v4; // r0
+
+  v4 = -[GADBannerView private](self, "private");
+  objc_msgSend(v4, "setRootViewController:", a3);
+}
+
+------------------------------
+
+5559. -[GADBannerView rootViewController]  (Address: 0x252dfc)
+伪c代码:
+UIViewController *__cdecl -[GADBannerView rootViewController](GADBannerView *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADBannerView private](self, "private");
+  return (UIViewController *)objc_msgSend(v2, "rootViewController");
+}
+
+------------------------------
+
+5560. -[GADBannerView adSize]  (Address: 0x252e24)
+伪c代码:
+GADAdSize *__cdecl -[GADBannerView adSize](GADAdSize *__return_ptr retstr, GADBannerView *self, SEL a3)
+{
+  id v4; // r0
+  const char *v5; // r1
+  GADAdSize *result; // r0
+
+  v4 = -[GADBannerView private](self, "private");
+  v5 = (const char *)objc_msgSend(v4, "adType");
+  if ( v5 )
+  {
+    objc_msgSend_stret(retstr, v5, "adSize");
+  }
+  else
+  {
+    result = 0;
+    retstr->size.width = 0.0;
+    retstr->size.height = 0.0;
+    retstr->flags = 0;
+  }
+  return result;
+}
+
+------------------------------
+
+5561. -[GADBannerView setAdSize:]  (Address: 0x252e70)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+void __cdecl -[GADBannerView setAdSize:](GADBannerView *self, SEL a2, GADAdSize a3)
+{
+  CGFloat height; // r8
+  CGFloat width; // r4
+  id v6; // r0
+  const char *v7; // r1
+  int v8; // r0
+  NSString *v9; // r2
+  id v10; // r5
+  id v11; // r2
+  objc_super v12; // [sp+8h] [bp-44h] BYREF
+  __int64 v13; // [sp+10h] [bp-3Ch] BYREF
+  __int64 v14; // [sp+18h] [bp-34h] BYREF
+  __int64 v15; // [sp+20h] [bp-2Ch]
+  double v16; // [sp+28h] [bp-24h] BYREF
+  int v17; // [sp+30h] [bp-1Ch]
+
+  height = a3.size.height;
+  width = a3.size.width;
+  if ( -[GADBannerView private](self, "private") )
+  {
+    v6 = -[GADBannerView private](self, "private");
+    v7 = (const char *)objc_msgSend(v6, "adType");
+    if ( v7 )
+    {
+      objc_msgSend_stret(&v16, v7, "adSize");
+    }
+    else
+    {
+      v17 = 0;
+      v16 = 0.0;
+    }
+    if ( !(unsigned __int8)GADAdSizeEqualToSize(
+                             LODWORD(v16),
+                             HIDWORD(v16),
+                             v17,
+                             LODWORD(width),
+                             LODWORD(height),
+                             a3.flags) )
+    {
+      if ( (unsigned __int8)IsGADAdSizeValid(LODWORD(width), LODWORD(height), a3.flags) )
+      {
+        if ( self )
+        {
+          objc_msgSend_stret(&v14, (SEL)self, "frame");
+        }
+        else
+        {
+          v14 = 0;
+          v15 = 0;
+        }
+        CGSizeFromGADAdSize(&v13, LODWORD(width), LODWORD(height), a3.flags);
+        v15 = v13;
+        v12.receiver = self;
+        v12.super_class = (Class)&OBJC_CLASS___GADBannerView;
+        -[GADBannerView setFrame:](&v12, "setFrame:", v14, v13);
+        v10 = -[GADBannerView private](self, "private");
+        v11 = +[GADAdType bannerAdTypeForSize:](
+                &OBJC_CLASS___GADAdType,
+                "bannerAdTypeForSize:",
+                width,
+                height,
+                a3.flags);
+        objc_msgSend(v10, "setAdType:", v11);
+      }
+      else
+      {
+        v8 = NSStringFromGADAdSize(LODWORD(width), LODWORD(height), a3.flags);
+        v9 = MEMORY[0x621344](
+               &OBJC_CLASS___NSString,
+               "stringWithFormat:",
+               CFSTR("Unable to set adSize property with %@. Please use one of the standard ad sizes or create a custom ad size using GADAdSizeFromCGSize."),
+               v8);
+        +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v9);
+      }
+    }
+  }
+}
+
+------------------------------
+
+5562. -[GADBannerView webView]  (Address: 0x253000)
+伪c代码:
+GADWebView *__cdecl -[GADBannerView webView](GADBannerView *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADBannerView private](self, "private");
+  return (GADWebView *)objc_msgSend(v2, "webView");
+}
+
+------------------------------
+
+5563. -[GADBannerView hasAutoRefreshed]  (Address: 0x253028)
+伪c代码:
+char __cdecl -[GADBannerView hasAutoRefreshed](GADBannerView *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADBannerView private](self, "private");
+  return (unsigned __int8)objc_msgSend(v2, "hasAutoRefreshed");
+}
+
+------------------------------
+
+5564. -[GADBannerView mediatedAdView]  (Address: 0x253050)
+伪c代码:
+UIView *__cdecl -[GADBannerView mediatedAdView](GADBannerView *self, SEL a2)
+{
+  id v2; // r0
+
+  v2 = -[GADBannerView private](self, "private");
+  return (UIView *)objc_msgSend(v2, "mediatedAdView");
+}
+
+------------------------------
+
+5565. -[GADBannerView setAlpha:]  (Address: 0x253078)
+伪c代码:
+void __cdecl -[GADBannerView setAlpha:](GADBannerView *self, SEL a2, float a3)
+{
+  float v3; // s0
+  objc_super v4; // [sp+0h] [bp-10h] BYREF
+
+  v3 = a3;
+  if ( a3 != 0.0 )
+    v3 = 1.0;
+  v4.receiver = self;
+  v4.super_class = (Class)&OBJC_CLASS___GADBannerView;
+  -[GADBannerView setAlpha:](&v4, "setAlpha:", v3);
+}
+
+------------------------------
+
+5566. -[GADBannerView init]  (Address: 0x2530c0)
+伪c代码:
+GADBannerView *__cdecl -[GADBannerView init](GADBannerView *self, SEL a2)
+{
+  return -[GADBannerView initWithFrame:](
+           self,
+           "initWithFrame:",
+           CGRectZero.origin.x,
+           CGRectZero.origin.y,
+           CGRectZero.size.width,
+           CGRectZero.size.height);
+}
+
+------------------------------
+
+5567. -[GADBannerView initWithFrame:]  (Address: 0x2530f0)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+GADBannerView *__cdecl -[GADBannerView initWithFrame:](GADBannerView *self, SEL a2, CGRect a3)
+{
+  GADBannerView *v3; // r0
+  GADBannerView *v4; // r4
+  _DWORD v6[3]; // [sp+8h] [bp-20h] BYREF
+  objc_super v7; // [sp+14h] [bp-14h] BYREF
+
+  v7.receiver = self;
+  v7.super_class = (Class)&OBJC_CLASS___GADBannerView;
+  v3 = -[GADBannerView initWithFrame:](&v7, "initWithFrame:", a3.origin.x, a3.origin.y, a3.size.width, a3.size.height);
+  v4 = v3;
+  if ( v3 )
+  {
+    -[GADBannerView commonInitializer](v3, "commonInitializer");
+    GADAdSizeFromCGSize(v6, LODWORD(a3.size.width), LODWORD(a3.size.height));
+    -[GADBannerView setAdSize:](v4, "setAdSize:", v6[0], v6[1], v6[2]);
+  }
+  return v4;
+}
+
+------------------------------
+
+5568. -[GADBannerView initWithAdSize:]  (Address: 0x25316c)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+GADBannerView *__cdecl -[GADBannerView initWithAdSize:](GADBannerView *self, SEL a2, GADAdSize a3)
+{
+  CGFloat height; // r11
+  CGFloat width; // r6
+  GADBannerView *v5; // r4
+  GADBannerView *result; // r0
+  int v7; // r0
+  NSString *v8; // r0
+  objc_super v9; // [sp+8h] [bp-20h] BYREF
+
+  height = a3.size.height;
+  width = a3.size.width;
+  v9.receiver = self;
+  v9.super_class = (Class)&OBJC_CLASS___GADBannerView;
+  v5 = -[GADBannerView initWithFrame:](
+         &v9,
+         "initWithFrame:",
+         CGRectZero.origin.x,
+         CGRectZero.origin.y,
+         CGRectZero.size.width,
+         CGRectZero.size.height);
+  result = 0;
+  if ( v5 )
+  {
+    if ( (unsigned __int8)IsGADAdSizeValid(LODWORD(width), LODWORD(height), a3.flags) )
+    {
+      -[GADBannerView commonInitializer](v5, "commonInitializer");
+      -[GADBannerView setAdSize:](v5, "setAdSize:", width, height, a3.flags);
+      return v5;
+    }
+    else
+    {
+      v7 = NSStringFromGADAdSize(LODWORD(width), LODWORD(height), a3.flags);
+      v8 = MEMORY[0x621344](
+             &OBJC_CLASS___NSString,
+             "stringWithFormat:",
+             CFSTR("Unable to set adSize property with %@. Please use one of the standard ad sizes or create a custom ad size using GADAdSizeFromCGSize."),
+             v7);
+      +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v8);
+      MEMORY[0x621DB8](v5, "release");
+      return 0;
+    }
+  }
+  return result;
+}
+
+------------------------------
+
+5569. -[GADBannerView initWithAdSize:origin:]  (Address: 0x253274)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+GADBannerView *__cdecl -[GADBannerView initWithAdSize:origin:](GADBannerView *self, SEL a2, GADAdSize a3, CGPoint a4)
+{
+  GADBannerView *v4; // r0
+  GADBannerView *v5; // r4
+  _DWORD v7[7]; // [sp+8h] [bp-1Ch] BYREF
+
+  v4 = -[GADBannerView initWithAdSize:](self, "initWithAdSize:", a3.size.width, a3.size.height, a3.flags);
+  v5 = v4;
+  if ( v4 )
+  {
+    objc_msgSend_stret(v7, (SEL)v4, "frame");
+    -[GADBannerView setFrame:](v5, "setFrame:", a4.x, a4.y, v7[2], v7[3], a4.x, a4.y);
+  }
+  return v5;
+}
+
+------------------------------
+
+5570. -[GADBannerView awakeFromNib]  (Address: 0x2532d0)
+伪c代码:
+void __cdecl -[GADBannerView awakeFromNib](GADBannerView *self, SEL a2)
+{
+  -[GADBannerView commonInitializer](self, "commonInitializer");
+}
+
+------------------------------
+
+5571. -[GADBannerView dealloc]  (Address: 0x2532e8)
+伪c代码:
+void __cdecl -[GADBannerView dealloc](GADBannerView *self, SEL a2)
+{
+  id v3; // r0
+  NSNotificationCenter *v4; // r0
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v3 = -[GADBannerView private](self, "private");
+  objc_msgSend(v3, "cancelPendingAndFutureActions");
+  v4 = -[GADMAdNetworkConnector userLongitude](&OBJC_CLASS___NSNotificationCenter, "defaultCenter");
+  MEMORY[0x621AA8](v4, "removeObserver:", self);
+  +[GADPrivateUtilities removePrivateObjectForKey:](
+    &OBJC_CLASS___GADPrivateUtilities,
+    "removePrivateObjectForKey:",
+    self);
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADBannerView;
+  -[GADBannerView dealloc](&v5, "dealloc");
+}
+
+------------------------------
+
+5572. -[GADBannerView loadRequest:]  (Address: 0x253384)
+伪c代码:
+void __cdecl -[GADBannerView loadRequest:](GADBannerView *self, SEL a2, id a3)
+{
+  id v5; // r5
+  NSString *v6; // r0
+  GADRequestError *v7; // r4
+  id v8; // r0
+
+  v5 = -[GADBannerView private](self, "private");
+  if ( -[GADBannerView rootViewController](self, "rootViewController") )
+  {
+    objc_msgSend(v5, "loadRequest:", a3);
+  }
+  else
+  {
+    v6 = MEMORY[0x621344](
+           &OBJC_CLASS___NSString,
+           "stringWithFormat:",
+           CFSTR("Must set the rootViewController property of GADBannerView before calling loadRequest:"));
+    +[GADMacros pubLog:](&OBJC_CLASS___GADMacros, "pubLog:", v6);
+    v7 = +[GADRequestError errorWithCode:request:](&OBJC_CLASS___GADRequestError, "errorWithCode:request:", 0, a3);
+    v8 = objc_msgSend(v5, "delegateManager");
+    objc_msgSend(v8, "didFailToReceiveAdWithError:", v7);
+  }
+}
+
+------------------------------
+

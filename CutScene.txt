@@ -1,0 +1,3347 @@
+
+1938. __ZN8CutSceneC1Ev  (Address: 0xcecec)
+伪c代码:
+void __fastcall CutScene::CutScene(CutScene *this)
+{
+  int v1; // r1
+
+  v1 = Sexy::gSexyAppBase;
+  *(_DWORD *)this = Sexy::gSexyAppBase;
+  *((_DWORD *)this + 1) = *(_DWORD *)(v1 + 1828);
+  *((_DWORD *)this + 9) = 0;
+  *((_DWORD *)this + 8) = 0;
+  *((_DWORD *)this + 7) = 0;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 5) = 0;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 10) = -1;
+  *((_BYTE *)this + 44) = 0;
+  *((_DWORD *)this + 12) = 0;
+  *((_BYTE *)this + 52) = 0;
+  *((_BYTE *)this + 53) = 0;
+  *((_BYTE *)this + 54) = 0;
+  *((_QWORD *)this + 7) = 0xFFFFFFFF00000000LL;
+  *((_BYTE *)this + 64) = 0;
+  *((_BYTE *)this + 65) = 0;
+}
+
+
+1939. __ZN8CutSceneD1Ev  (Address: 0xced58)
+伪c代码:
+void __fastcall CutScene::~CutScene(CutScene *this)
+{
+  *(_BYTE *)(*(_DWORD *)this + 2065) = 0;
+}
+
+
+1940. __ZN8CutScene18IsAfterSeedChooserEv  (Address: 0xced68)
+伪c代码:
+bool __fastcall CutScene::IsAfterSeedChooser(CutScene *this)
+{
+  return *((_DWORD *)this + 2) > dword_5E1A14 + *((_DWORD *)this + 8);
+}
+
+
+1941. __ZN8CutScene18IsBeforePreloadingEv  (Address: 0xced94)
+伪c代码:
+bool __fastcall CutScene::IsBeforePreloading(CutScene *this)
+{
+  int v1; // r2
+
+  v1 = 0;
+  if ( *(_DWORD *)(*(_DWORD *)this + 1892) == 2 )
+    return *((_BYTE *)this + 52) == 0;
+  return v1;
+}
+
+
+1942. __ZN8CutScene18IsInShovelTutorialEv  (Address: 0xcedc0)
+伪c代码:
+bool __fastcall CutScene::IsInShovelTutorial(CutScene *this)
+{
+  return (unsigned int)(*(_DWORD *)(*((_DWORD *)this + 1) + 22220) - 15) < 3;
+}
+
+
+1943. __ZN8CutScene17ShowZombieWalkingEv  (Address: 0xcede0)
+伪c代码:
+int __fastcall CutScene::ShowZombieWalking(CutScene *this)
+{
+  return 1;
+}
+
+
+1944. __ZN8CutScene20ShouldRunUpsellBoardEv  (Address: 0xcede8)
+伪c代码:
+bool __fastcall CutScene::ShouldRunUpsellBoard(CutScene *this)
+{
+  int v1; // r2
+
+  v1 = 0;
+  if ( (unsigned int)(*(_DWORD *)(*(_DWORD *)this + 1888) - 70) <= 1 )
+    return *((_BYTE *)this + 64) == 0;
+  return v1;
+}
+
+
+1945. __ZN8CutScene10DrawUpsellEPN4Sexy8GraphicsE  (Address: 0xcee18)
+伪c代码:
+void CutScene::DrawUpsell()
+{
+  ;
+}
+
+
+1972. __ZN8CutScene9DrawIntroEPN4Sexy8GraphicsE  (Address: 0xcf1c8)
+伪c代码:
+void __fastcall CutScene::DrawIntro(CutScene *this, Sexy::Graphics *a2)
+{
+  float32x2_t v2; // d0
+  int32x2_t v3; // d1
+  int32x2_t v4; // d2
+  int32x2_t v5; // d4
+  int32x2_t v6; // d5
+  float32x2_t v7; // d8
+  float32x2_t v8; // d9
+  unsigned __int32 v9; // r0
+  float32x2_t v10; // d1
+  float32x2_t v11; // d0
+  int v12; // r2
+  float32x2_t v13; // d1
+  float32x2_t v14; // d3
+  int32x2_t v15; // d2
+  int32x2_t v16; // d1
+  int32x2_t v17; // d3
+  int32x2_t v18; // d0
+  __int64 v19; // r8
+  unsigned __int32 v20; // r0
+  int v21; // [sp+18h] [bp-F0h]
+  int v24; // [sp+24h] [bp-E4h]
+  float v25[4]; // [sp+28h] [bp-E0h] BYREF
+  int v26[4]; // [sp+38h] [bp-D0h] BYREF
+  _BYTE v27[8]; // [sp+48h] [bp-C0h] BYREF
+  _BYTE v28[8]; // [sp+50h] [bp-B8h] BYREF
+  _BYTE v29[16]; // [sp+58h] [bp-B0h] BYREF
+  _BYTE v30[16]; // [sp+68h] [bp-A0h] BYREF
+
+  v24 = *((_DWORD *)this + 2);
+  v21 = dword_5E1AE4;
+  if ( v24 <= dword_5E1AE4 )
+  {
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)&Sexy::Color::Black);
+    Sexy::Graphics::FillRect(
+      a2,
+      -*(_DWORD *)(*((_DWORD *)this + 1) + 40),
+      -*(_DWORD *)(*((_DWORD *)this + 1) + 44),
+      Sexy::Global_Screen_Width,
+      Sexy::Global_Screen_Height);
+    v24 = *((_DWORD *)this + 2);
+    v21 = dword_5E1AE4;
+  }
+  if ( v24 > 1000 && v24 <= v21 - 1000 )
+  {
+    if ( v24 >= v21 - 1600 )
+      v9 = TodAnimateCurve(v21 - 1600, v21 - 1300, v24, 255, 0.0, 1);
+    else
+      v9 = TodAnimateCurve(1000, 1300, v24, 0, *(float *)&Sexy::CutScene_LogoEndPos, 1);
+    Sexy::Color::Color((Sexy::Color *)v26, 255, 255, 255, v9);
+    std::allocator<wchar_t>::allocator(v28);
+    std::wstring::basic_string(v27, &unk_4DBCB8, v28);
+    TodDrawString(
+      (int)a2,
+      (int)v27,
+      *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 156) + 108) / 2 - *(_DWORD *)(*((_DWORD *)this + 1) + 40),
+      262 - *(_DWORD *)(*((_DWORD *)this + 1) + 44) + Sexy::BOARD_TOP_OFFSET,
+      Sexy::FONT_BRIANNETOD16,
+      v26[0],
+      v26[1],
+      v26[2],
+      v26[3],
+      2);
+    std::wstring::~wstring(v27);
+    std::allocator<wchar_t>::~allocator(v28);
+    v24 = *((_DWORD *)this + 2);
+  }
+  if ( v24 > dword_5E1ADC && v24 <= dword_5E1AE8 )
+  {
+    v7.i32[0] = -0.5;
+    v2.i32[0] = 1125515264;
+    v8.i32[0] = TodAnimateCurveFloat(dword_5E1ADC, dword_5E1AE0, v24, 1084227584, 1065353216, 3);
+    v3.i32[0] = Sexy::SEED_PACKET_VERT_GAP;
+    v10 = vcvt_f32_s32(v3);
+    *(float *)v4.i32 = Sexy::CutScene_LogoBackRect_Height;
+    v11 = vmul_f32(v10, v2);
+    v12 = *((_DWORD *)this + 1);
+    v10.i32[0] = Sexy::Global_Screen_Width;
+    v13 = vcvt_f32_s32((int32x2_t)v10);
+    v6.i32[0] = Sexy::Global_Screen_Height / 2 - *(_DWORD *)(v12 + 44);
+    v5.i32[0] = Sexy::Global_Screen_Width / 2 - *(_DWORD *)(v12 + 40);
+    v14 = vmul_f32(vmul_f32(v13, v7), v8);
+    v15 = vcvt_s32_f32(vmul_f32(vcvt_f32_s32(v4), v8));
+    v16 = vcvt_s32_f32(vmul_f32(v13, v8));
+    v17 = vcvt_s32_f32(vadd_f32(vcvt_f32_s32(v5), v14));
+    v18 = vcvt_s32_f32(vadd_f32(vcvt_f32_s32(v6), vmul_f32(vmul_f32(v11, v7), v8)));
+    v25[0] = *(float *)v17.i32;
+    v25[1] = *(float *)v18.i32;
+    v25[2] = *(float *)v16.i32;
+    v25[3] = *(float *)v15.i32;
+    Sexy::Color::Color((Sexy::Color *)v29, 0, 0, 0, 128);
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v29);
+    Sexy::Graphics::FillRect(a2, v25);
+    v18.i32[0] = *(_DWORD *)(Sexy::IMAGE_PVZ_LOGO + 20);
+    v16.i32[0] = *(_DWORD *)(Sexy::IMAGE_PVZ_LOGO + 24);
+    v19 = *(_QWORD *)(*((_DWORD *)this + 1) + 40);
+    v17.i32[0] = Sexy::Global_Screen_Height / 2 - HIDWORD(v19);
+    v15.i32[0] = Sexy::Global_Screen_Width / 2 - v19;
+    TodDrawImageScaledF(
+      a2,
+      (Image *)Sexy::IMAGE_PVZ_LOGO,
+      vadd_f32(vcvt_f32_s32(v15), vmul_f32(vmul_f32(vcvt_f32_s32(v18), v7), v8)).f32[0],
+      vadd_f32(vcvt_f32_s32(v17), vmul_f32(vmul_f32(vcvt_f32_s32(v16), v7), v8)).f32[0],
+      v8.f32[0],
+      v8.f32[0]);
+    v24 = *((_DWORD *)this + 2);
+  }
+  if ( v24 > dword_5E1AEC && v24 <= dword_5E1AF0 )
+  {
+    v20 = TodAnimateCurve(dword_5E1AEC, dword_5E1AF0, v24, 0, COERCE_FLOAT(255), 1);
+    Sexy::Color::Color((Sexy::Color *)v30, 0, 0, 0, v20);
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)v30);
+    Sexy::Graphics::FillRect(
+      a2,
+      -*(_DWORD *)(*((_DWORD *)this + 1) + 40),
+      -*(_DWORD *)(*((_DWORD *)this + 1) + 44),
+      Sexy::Global_Screen_Width,
+      Sexy::Global_Screen_Height);
+    v24 = *((_DWORD *)this + 2);
+  }
+  if ( v24 > dword_5E1AF0 )
+  {
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)&Sexy::Color::Black);
+    Sexy::Graphics::FillRect(
+      a2,
+      -*(_DWORD *)(*((_DWORD *)this + 1) + 40),
+      -*(_DWORD *)(*((_DWORD *)this + 1) + 44),
+      Sexy::Global_Screen_Width,
+      Sexy::Global_Screen_Height);
+  }
+}
+
+
+1973. __ZN8CutScene16ClearUpsellBoardEv  (Address: 0xcf868)
+伪c代码:
+int __fastcall CutScene::ClearUpsellBoard(CutScene *this)
+{
+  _DWORD *v2; // r5
+  int v3; // r1
+  _DWORD *v4; // r8
+  _DWORD *v5; // r0
+  int v6; // r10
+  int v7; // r1
+  _DWORD *v8; // r5
+  int v9; // r0
+  _DWORD *v10; // r8
+  _DWORD *v11; // r1
+  int v12; // r10
+  int v13; // r1
+  _DWORD *v14; // r5
+  int v15; // r0
+  _DWORD *v16; // r8
+  _DWORD *v17; // r1
+  int v18; // r10
+  int v19; // r1
+  _DWORD *v20; // r5
+  int v21; // r0
+  _DWORD *v22; // r8
+  _DWORD *v23; // r1
+  int v24; // r10
+  int v25; // r1
+  _DWORD *v26; // r5
+  int v27; // r0
+  _DWORD *v28; // r8
+  _DWORD *v29; // r1
+  int v30; // r10
+  int v31; // r1
+  _DWORD *v32; // r5
+  int v33; // r0
+  _DWORD *v34; // r8
+  _DWORD *v35; // r1
+  int v36; // r10
+  int v37; // r1
+  int result; // r0
+  Reanimation *v39; // [sp+0h] [bp-1Ch] BYREF
+  TodParticleSystem *v40[6]; // [sp+4h] [bp-18h] BYREF
+
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1900) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1876) = Sexy::Global_Screen_Width;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1904) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1880) = Sexy::Global_Screen_Width;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1908) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1884) = Sexy::Global_Screen_Width;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1912) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1888) = Sexy::Global_Screen_Width;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1916) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1892) = Sexy::Global_Screen_Width;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1920) = 0;
+  *(_DWORD *)(*((_DWORD *)this + 1) + 1896) = Sexy::Global_Screen_Width;
+  v2 = (_DWORD *)*((_DWORD *)this + 1);
+  v3 = v2[41];
+  if ( v3 > 0 )
+  {
+    v4 = (_DWORD *)v2[40];
+    v5 = v4;
+    do
+    {
+      if ( v4[1] >= 0x10000u )
+      {
+        v6 = *(_DWORD *)(*v4 + 360);
+        Zombie::~Zombie(*(Zombie **)v6);
+        free(*(void **)v6);
+        *(_DWORD *)v6 = 0;
+        v7 = v2[43];
+        v2[43] = (unsigned __int16)*(_DWORD *)(v6 + 4);
+        *(_DWORD *)(v6 + 4) = v7;
+        --v2[44];
+        v5 = (_DWORD *)v2[40];
+        v3 = v2[41];
+      }
+      v4 += 2;
+    }
+    while ( &v5[2 * v3] > v4 );
+  }
+  v2[41] = 0;
+  v2[43] = 0;
+  v8 = (_DWORD *)*((_DWORD *)this + 1);
+  v9 = v8[48];
+  if ( v9 > 0 )
+  {
+    v10 = (_DWORD *)v8[47];
+    v11 = v10;
+    do
+    {
+      if ( v10[1] >= 0x10000u )
+      {
+        v12 = *(_DWORD *)(*v10 + 352);
+        free(*(void **)v12);
+        *(_DWORD *)v12 = 0;
+        v13 = v8[50];
+        v8[50] = (unsigned __int16)*(_DWORD *)(v12 + 4);
+        *(_DWORD *)(v12 + 4) = v13;
+        --v8[51];
+        v11 = (_DWORD *)v8[47];
+        v9 = v8[48];
+      }
+      v10 += 2;
+    }
+    while ( &v11[2 * v9] > v10 );
+  }
+  v8[48] = 0;
+  v8[50] = 0;
+  v14 = (_DWORD *)*((_DWORD *)this + 1);
+  v15 = v14[62];
+  if ( v15 > 0 )
+  {
+    v16 = (_DWORD *)v14[61];
+    v17 = v16;
+    do
+    {
+      if ( v16[1] >= 0x10000u )
+      {
+        v18 = *(_DWORD *)(*v16 + 220);
+        Coin::~Coin(*(Coin **)v18);
+        free(*(void **)v18);
+        *(_DWORD *)v18 = 0;
+        v19 = v14[64];
+        v14[64] = (unsigned __int16)*(_DWORD *)(v18 + 4);
+        *(_DWORD *)(v18 + 4) = v19;
+        --v14[65];
+        v17 = (_DWORD *)v14[61];
+        v15 = v14[62];
+      }
+      v16 += 2;
+    }
+    while ( &v17[2 * v15] > v16 );
+  }
+  v14[62] = 0;
+  v14[64] = 0;
+  v20 = (_DWORD *)*((_DWORD *)this + 1);
+  v21 = v20[55];
+  if ( v21 > 0 )
+  {
+    v22 = (_DWORD *)v20[54];
+    v23 = v22;
+    do
+    {
+      if ( v22[1] >= 0x10000u )
+      {
+        v24 = *(_DWORD *)(*v22 + 156);
+        Projectile::~Projectile(*(Projectile **)v24);
+        free(*(void **)v24);
+        *(_DWORD *)v24 = 0;
+        v25 = v20[57];
+        v20[57] = (unsigned __int16)*(_DWORD *)(v24 + 4);
+        *(_DWORD *)(v24 + 4) = v25;
+        --v20[58];
+        v23 = (_DWORD *)v20[54];
+        v21 = v20[55];
+      }
+      v22 += 2;
+    }
+    while ( &v23[2 * v21] > v22 );
+  }
+  v20[55] = 0;
+  v20[57] = 0;
+  v26 = (_DWORD *)*((_DWORD *)this + 1);
+  v27 = v26[76];
+  if ( v27 > 0 )
+  {
+    v28 = (_DWORD *)v26[75];
+    v29 = v28;
+    do
+    {
+      if ( v28[1] >= 0x10000u )
+      {
+        v30 = *(_DWORD *)(*v28 + 232);
+        free(*(void **)v30);
+        *(_DWORD *)v30 = 0;
+        v31 = v26[78];
+        v26[78] = (unsigned __int16)*(_DWORD *)(v30 + 4);
+        *(_DWORD *)(v30 + 4) = v31;
+        --v26[79];
+        v29 = (_DWORD *)v26[75];
+        v27 = v26[76];
+      }
+      v28 += 2;
+    }
+    while ( &v29[2 * v27] > v28 );
+  }
+  v26[76] = 0;
+  v26[78] = 0;
+  v32 = (_DWORD *)*((_DWORD *)this + 1);
+  v33 = v32[69];
+  if ( v33 > 0 )
+  {
+    v34 = (_DWORD *)v32[68];
+    v35 = v34;
+    do
+    {
+      if ( v34[1] >= 0x10000u )
+      {
+        v36 = *(_DWORD *)(*v34 + 76);
+        free(*(void **)v36);
+        *(_DWORD *)v36 = 0;
+        v37 = v32[71];
+        v32[71] = (unsigned __int16)*(_DWORD *)(v36 + 4);
+        *(_DWORD *)(v36 + 4) = v37;
+        --v32[72];
+        v35 = (_DWORD *)v32[68];
+        v33 = v32[69];
+      }
+      v34 += 2;
+    }
+    while ( &v35[2 * v33] > v34 );
+  }
+  v32[69] = 0;
+  v32[71] = 0;
+  v40[0] = 0;
+  while ( Board::IterateParticles(*((Board **)this + 1), v40) )
+    TodParticleSystem::ParticleSystemDie(v40[0]);
+  v39 = 0;
+  while ( Board::IterateReanimations(*((Board **)this + 1), &v39) )
+  {
+    if ( *(_DWORD *)v39 != 98 )
+      Reanimation::ReanimationDie(v39);
+  }
+  result = *((_DWORD *)this + 1);
+  *(_DWORD *)(result + 22384) = 0;
+  return result;
+}
+
+
+1974. __ZN8CutScene14LoadIntroBoardEv  (Address: 0xcfc9c)
+伪c代码:
+int __fastcall CutScene::LoadIntroBoard(CutScene *this)
+{
+  int32x2_t v1; // d0
+  float32x2_t v2; // d1
+  float32x2_t v3; // d8
+  float32x2_t v4; // d9
+  float32x2_t v5; // d10
+  Zombie *v7; // r5
+  float32x2_t v8; // d0
+  float32x2_t v9; // d0
+  int32x2_t v10; // d0
+  Zombie *v11; // r5
+  float32x2_t v12; // d0
+  float32x2_t v13; // d0
+  int32x2_t v14; // d0
+  Zombie *v15; // r5
+  float32x2_t v16; // d0
+  float32x2_t v17; // d0
+  int32x2_t v18; // d0
+  Zombie *v19; // r5
+  float32x2_t v20; // d0
+  float32x2_t v21; // d0
+  int32x2_t v22; // d0
+  Zombie *v23; // r5
+  float32x2_t v24; // d0
+  float32x2_t v25; // d0
+  int32x2_t v26; // d0
+  Zombie *v27; // r5
+  float32x2_t v28; // d0
+  float32x2_t v29; // d0
+  int32x2_t v30; // d0
+  Zombie *v31; // r5
+  float32x2_t v32; // d0
+  float32x2_t v33; // d0
+  int32x2_t v34; // d0
+  Zombie *v35; // r5
+  float32x2_t v36; // d0
+  float32x2_t v37; // d0
+  int32x2_t v38; // d0
+  Zombie *v39; // r5
+  float32x2_t v40; // d0
+  float32x2_t v41; // d0
+  int32x2_t v42; // d0
+  Zombie *v43; // r5
+  float32x2_t v44; // d0
+  float32x2_t v45; // d0
+  int32x2_t v46; // d0
+  Zombie *v47; // r5
+  float32x2_t v48; // d0
+  float32x2_t v49; // d0
+  int32x2_t v50; // d0
+  Zombie *v51; // r5
+  float32x2_t v52; // d0
+  float32x2_t v53; // d0
+  int32x2_t v54; // d0
+  Zombie *v55; // r5
+  float32x2_t v56; // d0
+  float32x2_t v57; // d0
+  int32x2_t v58; // d0
+  Zombie *v59; // r5
+  float32x2_t v60; // d0
+  float32x2_t v61; // d0
+  int32x2_t v62; // d0
+  Zombie *v63; // r5
+  float32x2_t v64; // d0
+  float32x2_t v65; // d0
+  int32x2_t v66; // d0
+  Zombie *v67; // r5
+  float32x2_t v68; // d0
+  float32x2_t v69; // d0
+  int v70; // r5
+  int result; // r0
+
+  CutScene::ClearUpsellBoard(this);
+  *(_BYTE *)(*(_DWORD *)this + 2065) = 1;
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  Board::NewPlant(*((_DWORD *)this + 1));
+  v7 = Board::AddZombieInRow(*((_DWORD *)this + 1), 0, 0, 0);
+  v2.i32[0] = 1139146752;
+  *((_DWORD *)v7 + 14) = 1139146752;
+  *(float *)v1.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v3.i32[0] = 1143603200;
+  v4.i32[0] = 1144422400;
+  v5.i32[0] = 1146880000;
+  v8 = vadd_f32(vcvt_f32_s32(v1), v2);
+  *((_DWORD *)v7 + 14) = v8.i32[0];
+  *((_DWORD *)v7 + 15) = Zombie::GetPosYBasedOnRow(v7, 0);
+  Zombie::SetRow(v7, 0);
+  v8.i32[0] = *((_DWORD *)v7 + 14);
+  v9 = (float32x2_t)vcvt_s32_f32(v8);
+  *((_DWORD *)v7 + 2) = v9.i32[0];
+  v9.i32[0] = *((_DWORD *)v7 + 15);
+  v10 = vcvt_s32_f32(v9);
+  *((_DWORD *)v7 + 3) = v10.i32[0];
+  v11 = Board::AddZombieInRow(*((_DWORD *)this + 1), 7, 0, 0);
+  *((_DWORD *)v11 + 14) = 1143603200;
+  *(float *)v10.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v12 = vadd_f32(vcvt_f32_s32(v10), v3);
+  *((_DWORD *)v11 + 14) = v12.i32[0];
+  *((_DWORD *)v11 + 15) = Zombie::GetPosYBasedOnRow(v11, 0);
+  Zombie::SetRow(v11, 0);
+  v12.i32[0] = *((_DWORD *)v11 + 14);
+  v13 = (float32x2_t)vcvt_s32_f32(v12);
+  *((_DWORD *)v11 + 2) = v13.i32[0];
+  v13.i32[0] = *((_DWORD *)v11 + 15);
+  v14 = vcvt_s32_f32(v13);
+  *((_DWORD *)v11 + 3) = v14.i32[0];
+  v15 = Board::AddZombieInRow(*((_DWORD *)this + 1), 2, 0, 0);
+  *((_DWORD *)v15 + 14) = 1144422400;
+  *(float *)v14.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v16 = vadd_f32(vcvt_f32_s32(v14), v4);
+  *((_DWORD *)v15 + 14) = v16.i32[0];
+  *((_DWORD *)v15 + 15) = Zombie::GetPosYBasedOnRow(v15, 0);
+  Zombie::SetRow(v15, 0);
+  v16.i32[0] = *((_DWORD *)v15 + 14);
+  v17 = (float32x2_t)vcvt_s32_f32(v16);
+  *((_DWORD *)v15 + 2) = v17.i32[0];
+  v17.i32[0] = *((_DWORD *)v15 + 15);
+  v18 = vcvt_s32_f32(v17);
+  *((_DWORD *)v15 + 3) = v18.i32[0];
+  v2.i32[0] = 1145733120;
+  v19 = Board::AddZombieInRow(*((_DWORD *)this + 1), 0, 0, 0);
+  *((_DWORD *)v19 + 14) = 1145733120;
+  *(float *)v18.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v20 = vadd_f32(vcvt_f32_s32(v18), v2);
+  *((_DWORD *)v19 + 14) = v20.i32[0];
+  *((_DWORD *)v19 + 15) = Zombie::GetPosYBasedOnRow(v19, 0);
+  Zombie::SetRow(v19, 0);
+  v20.i32[0] = *((_DWORD *)v19 + 14);
+  v21 = (float32x2_t)vcvt_s32_f32(v20);
+  *((_DWORD *)v19 + 2) = v21.i32[0];
+  v21.i32[0] = *((_DWORD *)v19 + 15);
+  v22 = vcvt_s32_f32(v21);
+  *((_DWORD *)v19 + 3) = v22.i32[0];
+  v2.i32[0] = 1143439360;
+  v23 = Board::AddZombieInRow(*((_DWORD *)this + 1), 2, 1, 0);
+  *((_DWORD *)v23 + 14) = 1143439360;
+  *(float *)v22.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v24 = vadd_f32(vcvt_f32_s32(v22), v2);
+  *((_DWORD *)v23 + 14) = v24.i32[0];
+  *((_DWORD *)v23 + 15) = Zombie::GetPosYBasedOnRow(v23, 1);
+  Zombie::SetRow(v23, 1);
+  v24.i32[0] = *((_DWORD *)v23 + 14);
+  v25 = (float32x2_t)vcvt_s32_f32(v24);
+  *((_DWORD *)v23 + 2) = v25.i32[0];
+  v25.i32[0] = *((_DWORD *)v23 + 15);
+  v26 = vcvt_s32_f32(v25);
+  *((_DWORD *)v23 + 3) = v26.i32[0];
+  v2.i32[0] = 1144586240;
+  v27 = Board::AddZombieInRow(*((_DWORD *)this + 1), 0, 1, 0);
+  *((_DWORD *)v27 + 14) = 1144586240;
+  *(float *)v26.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v28 = vadd_f32(vcvt_f32_s32(v26), v2);
+  *((_DWORD *)v27 + 14) = v28.i32[0];
+  *((_DWORD *)v27 + 15) = Zombie::GetPosYBasedOnRow(v27, 1);
+  Zombie::SetRow(v27, 1);
+  v28.i32[0] = *((_DWORD *)v27 + 14);
+  v29 = (float32x2_t)vcvt_s32_f32(v28);
+  *((_DWORD *)v27 + 2) = v29.i32[0];
+  v29.i32[0] = *((_DWORD *)v27 + 15);
+  v30 = vcvt_s32_f32(v29);
+  *((_DWORD *)v27 + 3) = v30.i32[0];
+  v31 = Board::AddZombieInRow(*((_DWORD *)this + 1), 0, 1, 0);
+  *((_DWORD *)v31 + 14) = 1146880000;
+  *(float *)v30.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v32 = vadd_f32(vcvt_f32_s32(v30), v5);
+  *((_DWORD *)v31 + 14) = v32.i32[0];
+  *((_DWORD *)v31 + 15) = Zombie::GetPosYBasedOnRow(v31, 1);
+  Zombie::SetRow(v31, 1);
+  v32.i32[0] = *((_DWORD *)v31 + 14);
+  v33 = (float32x2_t)vcvt_s32_f32(v32);
+  *((_DWORD *)v31 + 2) = v33.i32[0];
+  v33.i32[0] = *((_DWORD *)v31 + 15);
+  v34 = vcvt_s32_f32(v33);
+  *((_DWORD *)v31 + 3) = v34.i32[0];
+  v2.i32[0] = 1140457472;
+  v35 = Board::AddZombieInRow(*((_DWORD *)this + 1), 0, 2, 0);
+  *((_DWORD *)v35 + 14) = 1140457472;
+  *(float *)v34.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v36 = vadd_f32(vcvt_f32_s32(v34), v2);
+  *((_DWORD *)v35 + 14) = v36.i32[0];
+  *((_DWORD *)v35 + 15) = Zombie::GetPosYBasedOnRow(v35, 2);
+  Zombie::SetRow(v35, 2);
+  v36.i32[0] = *((_DWORD *)v35 + 14);
+  v37 = (float32x2_t)vcvt_s32_f32(v36);
+  *((_DWORD *)v35 + 2) = v37.i32[0];
+  v37.i32[0] = *((_DWORD *)v35 + 15);
+  v38 = vcvt_s32_f32(v37);
+  *((_DWORD *)v35 + 3) = v38.i32[0];
+  v39 = Board::AddZombieInRow(*((_DWORD *)this + 1), 2, 2, 0);
+  *((_DWORD *)v39 + 14) = 1143603200;
+  *(float *)v38.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v40 = vadd_f32(vcvt_f32_s32(v38), v3);
+  *((_DWORD *)v39 + 14) = v40.i32[0];
+  *((_DWORD *)v39 + 15) = Zombie::GetPosYBasedOnRow(v39, 2);
+  Zombie::SetRow(v39, 2);
+  v40.i32[0] = *((_DWORD *)v39 + 14);
+  v41 = (float32x2_t)vcvt_s32_f32(v40);
+  *((_DWORD *)v39 + 2) = v41.i32[0];
+  v41.i32[0] = *((_DWORD *)v39 + 15);
+  v42 = vcvt_s32_f32(v41);
+  *((_DWORD *)v39 + 3) = v42.i32[0];
+  v2.i32[0] = 1142358016;
+  v43 = Board::AddZombieInRow(*((_DWORD *)this + 1), 4, 3, 0);
+  *((_DWORD *)v43 + 14) = 1142358016;
+  *(float *)v42.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v44 = vadd_f32(vcvt_f32_s32(v42), v2);
+  *((_DWORD *)v43 + 14) = v44.i32[0];
+  *((_DWORD *)v43 + 15) = Zombie::GetPosYBasedOnRow(v43, 3);
+  Zombie::SetRow(v43, 3);
+  v44.i32[0] = *((_DWORD *)v43 + 14);
+  v45 = (float32x2_t)vcvt_s32_f32(v44);
+  *((_DWORD *)v43 + 2) = v45.i32[0];
+  v45.i32[0] = *((_DWORD *)v43 + 15);
+  v46 = vcvt_s32_f32(v45);
+  *((_DWORD *)v43 + 3) = v46.i32[0];
+  v47 = Board::AddZombieInRow(*((_DWORD *)this + 1), 11, 3, 0);
+  *((_DWORD *)v47 + 14) = 1146880000;
+  *(float *)v46.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v48 = vadd_f32(vcvt_f32_s32(v46), v5);
+  *((_DWORD *)v47 + 14) = v48.i32[0];
+  *((_DWORD *)v47 + 15) = Zombie::GetPosYBasedOnRow(v47, 3);
+  Zombie::SetRow(v47, 3);
+  v48.i32[0] = *((_DWORD *)v47 + 14);
+  v49 = (float32x2_t)vcvt_s32_f32(v48);
+  *((_DWORD *)v47 + 2) = v49.i32[0];
+  v49.i32[0] = *((_DWORD *)v47 + 15);
+  v50 = vcvt_s32_f32(v49);
+  *((_DWORD *)v47 + 3) = v50.i32[0];
+  v2.i32[0] = 1142292480;
+  v51 = Board::AddZombieInRow(*((_DWORD *)this + 1), 0, 4, 0);
+  *((_DWORD *)v51 + 14) = 1142292480;
+  *(float *)v50.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v52 = vadd_f32(vcvt_f32_s32(v50), v2);
+  *((_DWORD *)v51 + 14) = v52.i32[0];
+  *((_DWORD *)v51 + 15) = Zombie::GetPosYBasedOnRow(v51, 4);
+  Zombie::SetRow(v51, 4);
+  v52.i32[0] = *((_DWORD *)v51 + 14);
+  v53 = (float32x2_t)vcvt_s32_f32(v52);
+  *((_DWORD *)v51 + 2) = v53.i32[0];
+  v53.i32[0] = *((_DWORD *)v51 + 15);
+  v54 = vcvt_s32_f32(v53);
+  *((_DWORD *)v51 + 3) = v54.i32[0];
+  v2.i32[0] = 1143767040;
+  v55 = Board::AddZombieInRow(*((_DWORD *)this + 1), 4, 4, 0);
+  *((_DWORD *)v55 + 14) = 1143767040;
+  *(float *)v54.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v56 = vadd_f32(vcvt_f32_s32(v54), v2);
+  *((_DWORD *)v55 + 14) = v56.i32[0];
+  *((_DWORD *)v55 + 15) = Zombie::GetPosYBasedOnRow(v55, 4);
+  Zombie::SetRow(v55, 4);
+  v56.i32[0] = *((_DWORD *)v55 + 14);
+  v57 = (float32x2_t)vcvt_s32_f32(v56);
+  *((_DWORD *)v55 + 2) = v57.i32[0];
+  v57.i32[0] = *((_DWORD *)v55 + 15);
+  v58 = vcvt_s32_f32(v57);
+  *((_DWORD *)v55 + 3) = v58.i32[0];
+  v2.i32[0] = 1145241600;
+  v59 = Board::AddZombieInRow(*((_DWORD *)this + 1), 0, 4, 0);
+  *((_DWORD *)v59 + 14) = 1145241600;
+  *(float *)v58.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v60 = vadd_f32(vcvt_f32_s32(v58), v2);
+  *((_DWORD *)v59 + 14) = v60.i32[0];
+  *((_DWORD *)v59 + 15) = Zombie::GetPosYBasedOnRow(v59, 4);
+  Zombie::SetRow(v59, 4);
+  v60.i32[0] = *((_DWORD *)v59 + 14);
+  v61 = (float32x2_t)vcvt_s32_f32(v60);
+  *((_DWORD *)v59 + 2) = v61.i32[0];
+  v61.i32[0] = *((_DWORD *)v59 + 15);
+  v62 = vcvt_s32_f32(v61);
+  *((_DWORD *)v59 + 3) = v62.i32[0];
+  v63 = Board::AddZombieInRow(*((_DWORD *)this + 1), 22, 5, 0);
+  *((_DWORD *)v63 + 14) = 1144422400;
+  *(float *)v62.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v64 = vadd_f32(vcvt_f32_s32(v62), v4);
+  *((_DWORD *)v63 + 14) = v64.i32[0];
+  *((_DWORD *)v63 + 15) = Zombie::GetPosYBasedOnRow(v63, 5);
+  Zombie::SetRow(v63, 5);
+  v64.i32[0] = *((_DWORD *)v63 + 14);
+  v65 = (float32x2_t)vcvt_s32_f32(v64);
+  *((_DWORD *)v63 + 2) = v65.i32[0];
+  v65.i32[0] = *((_DWORD *)v63 + 15);
+  v66 = vcvt_s32_f32(v65);
+  *((_DWORD *)v63 + 3) = v66.i32[0];
+  v2.i32[0] = 1142128640;
+  v67 = Board::AddZombieInRow(*((_DWORD *)this + 1), 0, 5, 0);
+  *((_DWORD *)v67 + 14) = 1142128640;
+  *(float *)v66.i32 = Sexy::BOARD_EXTRA_ROOM;
+  v68 = vadd_f32(vcvt_f32_s32(v66), v2);
+  *((_DWORD *)v67 + 14) = v68.i32[0];
+  *((_DWORD *)v67 + 15) = Zombie::GetPosYBasedOnRow(v67, 5);
+  Zombie::SetRow(v67, 5);
+  v68.i32[0] = *((_DWORD *)v67 + 14);
+  v69 = (float32x2_t)vcvt_s32_f32(v68);
+  *((_DWORD *)v67 + 2) = v69.i32[0];
+  v69.i32[0] = *((_DWORD *)v67 + 15);
+  *((_DWORD *)v67 + 3) = vcvt_s32_f32(v69).u32[0];
+  v70 = 100;
+  *((_BYTE *)this + 65) = 1;
+  do
+  {
+    (*(void (__fastcall **)(_DWORD))(**((_DWORD **)this + 1) + 92))(*((_DWORD *)this + 1));
+    --v70;
+  }
+  while ( v70 );
+  result = 0;
+  *((_BYTE *)this + 65) = 0;
+  return result;
+}
+
+
+1975. __ZN8CutScene11UpdateIntroEv  (Address: 0xd06c4)
+伪c代码:
+int __fastcall CutScene::UpdateIntro(CutScene *this)
+{
+  unsigned __int32 v2; // r0
+  int *v3; // r6
+  void (__fastcall *v4)(int *, int, _DWORD); // r8
+  int v5; // r0
+  int result; // r0
+
+  v2 = TodAnimateCurve(
+         dword_5E1AE4,
+         dword_5E1AE8,
+         *((_DWORD *)this + 2),
+         Sexy::CutScene_Intro_BoardStart_X,
+         COERCE_FLOAT(100),
+         1);
+  v3 = (int *)*((_DWORD *)this + 1);
+  v4 = *(void (__fastcall **)(int *, int, _DWORD))(*v3 + 192);
+  v5 = Sexy::Scale((Sexy *)-v2, *v3);
+  v4(v3, v5, 0);
+  result = *((_DWORD *)this + 2);
+  if ( result == 10 )
+  {
+    CutScene::LoadIntroBoard(this);
+    result = *((_DWORD *)this + 2);
+  }
+  if ( result == dword_5E1AEC )
+  {
+    Music::FadeOut(*(Music **)(*(_DWORD *)this + 1952), 250);
+    result = *((_DWORD *)this + 2);
+  }
+  if ( result == dword_5E1AE0 )
+  {
+    LawnApp::AddTodParticle(*(_DWORD *)this, 1137180672, 1133903872, &loc_61A80, 81);
+    *(_BYTE *)(*(_DWORD *)this + 2065) = 0;
+    (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)this + 216))(*(_DWORD *)this, Sexy::SOUND_HUGE_WAVE);
+    *(_BYTE *)(*(_DWORD *)this + 2065) = 1;
+    result = *((_DWORD *)this + 2);
+  }
+  if ( result == dword_5E1AEC - 200 )
+  {
+    *(_BYTE *)(*(_DWORD *)this + 2065) = 0;
+    (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)this + 216))(*(_DWORD *)this, Sexy::SOUND_SIREN);
+    *(_BYTE *)(*(_DWORD *)this + 2065) = 1;
+    result = *((_DWORD *)this + 2);
+  }
+  if ( result == dword_5E1AF4 )
+    return LawnApp::PreNewGame(*(_DWORD *)this, 0, 0);
+  return result;
+}
+
+
+1976. __ZN8CutScene14ZombieWonClickEv  (Address: 0xd084c)
+伪c代码:
+int __fastcall CutScene::ZombieWonClick(unsigned __int8 **this)
+{
+  unsigned __int8 *v1; // r2
+  int result; // r0
+
+  v1 = *this;
+  if ( (int)this[2] >= dword_5E1A18 )
+    return LawnApp::EndLevel((LawnApp *)v1);
+  result = v1[1885];
+  if ( v1[1885] )
+    return LawnApp::EndLevel((LawnApp *)v1);
+  return result;
+}
+
+
+1977. __ZN8CutScene16IsSurvivalRepickEv  (Address: 0xd088c)
+伪c代码:
+bool __fastcall CutScene::IsSurvivalRepick(LawnApp **this)
+{
+  return LawnApp::IsSurvivalMode(*this)
+      && *(int *)(*((_DWORD *)this[1] + 168) + 112) >= 1
+      && *((_DWORD *)*this + 473) == 2;
+}
+
+
+1978. __ZN8CutScene27IsZombieFullyInsideTheHouseEv  (Address: 0xd08dc)
+伪c代码:
+bool __fastcall CutScene::IsZombieFullyInsideTheHouse(CutScene *this)
+{
+  int32x2_t v1; // d0
+  float32x2_t v2; // d1
+  _BOOL4 v3; // r2
+  int v5; // r1
+  int *v6; // r2
+  _DWORD v8[8]; // [sp+0h] [bp-38h] BYREF
+  _DWORD v9[6]; // [sp+20h] [bp-18h] BYREF
+
+  v3 = 0;
+  if ( *((_DWORD *)this + 2) >= dword_5E1AC8 )
+  {
+    Zombie::GetZombieRect((Zombie *)v9);
+    Zombie::GetDrawPos(dword_5E1AF8, v8);
+    v1.i32[0] = Sexy::Scale((Sexy *)(v9[2] + v9[0]), v5);
+    v2.i32[0] = v8[4];
+    v3 = 0;
+    v1.i32[0] = vcvt_s32_f32(vadd_f32(vcvt_f32_s32(v1), v2)).u32[0];
+    switch ( *(_DWORD *)(*((_DWORD *)this + 1) + 22164) )
+    {
+      case 0:
+        v6 = &Sexy::BOARD_IMAGE_BACKGROUND1_GAMEOVER_MASK_X;
+        goto LABEL_9;
+      case 1:
+      case 0xA:
+        v6 = &Sexy::BOARD_IMAGE_BACKGROUND2_GAMEOVER_MASK_X;
+        goto LABEL_9;
+      case 2:
+      case 0xB:
+        v6 = &Sexy::BOARD_IMAGE_BACKGROUND3_GAMEOVER_MASK_X;
+        goto LABEL_9;
+      case 3:
+        v6 = &Sexy::BOARD_IMAGE_BACKGROUND4_GAMEOVER_MASK_X;
+        goto LABEL_9;
+      case 4:
+        v6 = &Sexy::BOARD_IMAGE_BACKGROUND5_GAMEOVER_MASK_X;
+        goto LABEL_9;
+      case 5:
+        v6 = &Sexy::BOARD_IMAGE_BACKGROUND6_GAMEOVER_MASK_X;
+LABEL_9:
+        v3 = v1.i32[0] < *v6;
+        break;
+      default:
+        return v3;
+    }
+  }
+  return v3;
+}
+
+
+1979. __ZN8CutScene16UpdateZombiesWonEv  (Address: 0xd0a20)
+伪c代码:
+void __fastcall CutScene::UpdateZombiesWon(CutScene *this)
+{
+  int32x2_t v1; // d0
+  int32x2_t v2; // d1
+  Sexy *v3; // r0
+  int *v4; // r5
+  void (__fastcall *v5)(int *, int, _DWORD); // r6
+  int v6; // r0
+  int v7; // r1
+  int v8; // r0
+  bool v9; // zf
+  Reanimation *v10; // r0
+  Reanimation *v11; // r5
+  _DWORD *TrackInstanceByName; // r0
+  int v13; // r3
+  int v14; // r12
+  int v15; // r1
+  Reanimation *v16; // r6
+  Reanimation *v17; // r6
+  Reanimation *v18; // r6
+  int SurvivalFlagsCompleted; // r4
+  int v20; // [sp+10h] [bp-C8h]
+  _BYTE v22[8]; // [sp+18h] [bp-C0h] BYREF
+  _BYTE v23[8]; // [sp+20h] [bp-B8h] BYREF
+  _BYTE v24[8]; // [sp+28h] [bp-B0h] BYREF
+  _BYTE v25[8]; // [sp+30h] [bp-A8h] BYREF
+  _BYTE v26[8]; // [sp+38h] [bp-A0h] BYREF
+  void *v27; // [sp+40h] [bp-98h]
+  void *v28; // [sp+44h] [bp-94h]
+
+  v20 = *((_DWORD *)this + 2);
+  if ( v20 >= 1501 && v20 <= dword_5E1AC8 )
+  {
+    v3 = (Sexy *)TodAnimateCurve(1500, dword_5E1A1C, v20, 0, *(float *)&Sexy::BOARD_OFFSET, 4);
+    v4 = (int *)*((_DWORD *)this + 1);
+    v5 = *(void (__fastcall **)(int *, int, _DWORD))(*v4 + 192);
+    v6 = Sexy::Scale(v3, *v4);
+    v5(v4, v6, 0);
+  }
+  if ( dword_5E1AF8 && CutScene::IsZombieFullyInsideTheHouse(this) )
+  {
+    if ( !byte_5E1A11 )
+      dword_5E1ACC = *((_DWORD *)this + 2) + 900;
+    byte_5E1A11 = 1;
+  }
+  else if ( !byte_5E1A11 )
+  {
+    dword_5E1ACC = *((_DWORD *)this + 2) + 3500;
+  }
+  v7 = dword_5E1ACC;
+  dword_5E1AD0 = dword_5E1ACC + 1000;
+  dword_5E1AD4 = dword_5E1ACC + 2000;
+  dword_5E1AD8 = dword_5E1ACC + 5000;
+  dword_5E1A18 = dword_5E1ACC + 5000;
+  v8 = *((_DWORD *)this + 2);
+  v9 = v8 == dword_5E1ACC - 400;
+  if ( v8 != dword_5E1ACC - 400 )
+    v9 = v8 == dword_5E1ACC - 900;
+  if ( v9 )
+  {
+    LawnApp::PlayFoley(*(_DWORD *)this, 5);
+    v7 = dword_5E1ACC;
+    v8 = *((_DWORD *)this + 2);
+  }
+  if ( v8 == v7 )
+  {
+    ReanimatorEnsureDefinitionLoaded(72, 1);
+    *(float *)v1.i32 = flt_591DAC;
+    v2.i32[0] = Sexy::CutScene_ZombiesWon_Offset - Sexy::BOARD_OFFSET;
+    v10 = (Reanimation *)LawnApp::AddReanimation(
+                           *(_DWORD *)this,
+                           vcvt_f32_s32(v2).u32[0],
+                           vcvt_f32_s32(v1).u32[0],
+                           &loc_DBBA0,
+                           72,
+                           1);
+    v11 = v10;
+    if ( *(_DWORD *)(*(_DWORD *)this + 1888) == 126 )
+      Reanimation::SetImageOverride(
+        v10,
+        (const char *)ReanimTrackId_zombieswon,
+        (Image *)Sexy::IMAGE_REANIM_ZOMBIESWONATJAMESLEVEL);
+    *((_DWORD *)v11 + 2) = 1094713344;
+    Reanimation::OverrideScale((int)v11, 2.0, 2.0);
+    *((_DWORD *)v11 + 4) = 3;
+    TrackInstanceByName = (_DWORD *)Reanimation::GetTrackInstanceByName(v11, (const char *)ReanimTrackId_fullscreen);
+    v13 = *(_DWORD *)algn_53D4B4;
+    v14 = unk_53D4B8;
+    v15 = dword_53D4BC;
+    TrackInstanceByName[19] = Sexy::Color::Black;
+    TrackInstanceByName[20] = v13;
+    TrackInstanceByName[21] = v14;
+    TrackInstanceByName[22] = v15;
+    *((_DWORD *)this + 12) = LawnApp::ReanimationGetID(*(LawnApp **)this, v11);
+    if ( *(_DWORD *)(*(_DWORD *)this + 1888) == 126 )
+      Reanimation::SetImageOverride(
+        v11,
+        (const char *)ReanimTrackId_zombieswon,
+        (Image *)Sexy::IMAGE_REANIM_ZOMBIESWONATJAMESLEVEL);
+    Reanimation::SetFramesForLayer((int)v11, (const char *)ReanimTrackId_zombieswon);
+    LawnApp::PlayFoley(*(_DWORD *)this, 84);
+    v8 = *((_DWORD *)this + 2);
+  }
+  if ( v8 == dword_5E1AD0 )
+  {
+    v16 = (Reanimation *)LawnApp::ReanimationGet(*(_DWORD *)this, *((_DWORD *)this + 12));
+    Reanimation::SetShakeOverride(v16, (const char *)ReanimTrackId_zombieswon, 1.0);
+    if ( *(_DWORD *)(*(_DWORD *)this + 1888) == 126 )
+      Reanimation::SetImageOverride(
+        v16,
+        (const char *)ReanimTrackId_zombieswon,
+        (Image *)Sexy::IMAGE_REANIM_ZOMBIESWONATJAMESLEVEL);
+  }
+  if ( *((_DWORD *)this + 2) == dword_5E1AD4 )
+  {
+    v17 = (Reanimation *)LawnApp::ReanimationGet(*(_DWORD *)this, *((_DWORD *)this + 12));
+    Reanimation::SetShakeOverride(v17, (const char *)ReanimTrackId_zombieswon, 0.0);
+    if ( *(_DWORD *)(*(_DWORD *)this + 1888) == 126 )
+      Reanimation::SetImageOverride(
+        v17,
+        (const char *)ReanimTrackId_zombieswon,
+        (Image *)Sexy::IMAGE_REANIM_ZOMBIESWONATJAMESLEVEL);
+  }
+  if ( *((_DWORD *)this + 2) == dword_5E1AD8 )
+  {
+    v18 = (Reanimation *)LawnApp::ReanimationGet(*(_DWORD *)this, *((_DWORD *)this + 12));
+    Reanimation::SetFramesForLayer((int)v18, (const char *)ReanimTrackId_anim_screen);
+    if ( *(_DWORD *)(*(_DWORD *)this + 1888) == 126 )
+      Reanimation::SetImageOverride(
+        v18,
+        (const char *)ReanimTrackId_zombieswon,
+        (Image *)Sexy::IMAGE_REANIM_ZOMBIESWONATJAMESLEVEL);
+  }
+  if ( *((_DWORD *)this + 2) == dword_5E1A18 )
+  {
+    if ( LawnApp::IsSurvivalMode(*(LawnApp **)this) )
+    {
+      SurvivalFlagsCompleted = Board::GetSurvivalFlagsCompleted(*((LawnApp ***)this + 1));
+      std::allocator<wchar_t>::allocator(v24);
+      std::wstring::basic_string(v23, &unk_4DBD40, v24);
+      TodReplaceNumberString((int)v22, (int)v23, unk_4DBDA4, SurvivalFlagsCompleted);
+      std::wstring::~wstring(v23);
+      std::allocator<wchar_t>::~allocator(v24);
+      v27 = (void *)operator new(0x13Cu);
+      GameOverDialog::GameOverDialog(v27, v22, 1);
+      (*(void (__fastcall **)(_DWORD, int, void *))(**(_DWORD **)this + 304))(*(_DWORD *)this, 17, v27);
+      LawnApp::EraseCurrentLevelProgress(*(LawnApp **)this);
+      std::wstring::~wstring(v22);
+    }
+    else
+    {
+      std::allocator<wchar_t>::allocator(v26);
+      std::wstring::basic_string(v25, &unk_4DBDC4, v26);
+      v28 = (void *)operator new(0x13Cu);
+      GameOverDialog::GameOverDialog(v28, v25, 0);
+      std::wstring::~wstring(v25);
+      std::allocator<wchar_t>::~allocator(v26);
+      (*(void (__fastcall **)(_DWORD, int, void *))(**(_DWORD **)this + 304))(*(_DWORD *)this, 17, v28);
+      LawnApp::EraseCurrentLevelProgress(*(LawnApp **)this);
+    }
+  }
+}
+
+
+1980. __ZN8CutScene15StartZombiesWonEP6Zombie  (Address: 0xd12cc)
+伪c代码:
+void *__fastcall CutScene::StartZombiesWon(CutScene *this, Zombie *a2)
+{
+  void *result; // r0
+
+  *((_DWORD *)this + 2) = 0;
+  *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 1) + 344) + 225) = 1;
+  *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 1) + 352) + 225) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 22333) = 0;
+  Music::StopAllMusic(*(Music **)(*(_DWORD *)this + 1952));
+  Board::StopAllZombieSounds(*((Board **)this + 1));
+  (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)this + 216))(*(_DWORD *)this, Sexy::SOUND_LOSEMUSIC);
+  result = &_MergedGlobals_48;
+  dword_5E1AF8 = (int)a2;
+  byte_5E1A11 = 0;
+  return result;
+}
+
+
+1981. __ZN8CutScene13AddFlowerPotsEv  (Address: 0xd1358)
+伪c代码:
+int __fastcall CutScene::AddFlowerPots(CutScene *this)
+{
+  Board *v2; // r0
+  unsigned int v3; // r5
+  int v4; // r1
+  bool v5; // zf
+  int result; // r0
+  unsigned int i; // r6
+  int v8; // r0
+  int v9; // r0
+  int v10; // r0
+  int v11; // r0
+  int v12; // r0
+  int v13; // r0
+
+  v2 = (Board *)*((_DWORD *)this + 1);
+  v3 = 5;
+  v4 = *((_DWORD *)v2 + 5542);
+  v5 = v4 == 41;
+  if ( v4 != 41 )
+  {
+    v3 = 4;
+    v5 = v4 == 42;
+  }
+  if ( v5
+    || (v3 = 3, (unsigned int)(v4 - 43) < 8)
+    || (v3 = 8, *(_DWORD *)(*(_DWORD *)this + 1888) == 26)
+    || (v3 = 3, Board::StageHasRoof(v2))
+    || (result = LawnApp::IsChineseLevel(*(LawnApp **)this)) != 0
+    && !*(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 672) + 112)
+    && (result = *(_DWORD *)(*(_DWORD *)this + 1888), v3 = 6, result != 125) )
+  {
+    for ( i = 0; i < v3; ++i )
+    {
+      if ( !Board::CanPlantAt(*((Board **)this + 1), i, 0, 0x21u) )
+      {
+        v8 = TodLib::DataArray<Plant>::DataArrayAlloc((int *)(*((_DWORD *)this + 1) + 188));
+        *(_BYTE *)(v8 + 336) = 1;
+        Plant::PlantInitialize(v8);
+      }
+      if ( !Board::CanPlantAt(*((Board **)this + 1), i, 1, 0x21u) )
+      {
+        v10 = TodLib::DataArray<Plant>::DataArrayAlloc((int *)(*((_DWORD *)this + 1) + 188));
+        *(_BYTE *)(v10 + 336) = 1;
+        Plant::PlantInitialize(v10);
+      }
+      if ( !Board::CanPlantAt(*((Board **)this + 1), i, 2, 0x21u) )
+      {
+        v11 = TodLib::DataArray<Plant>::DataArrayAlloc((int *)(*((_DWORD *)this + 1) + 188));
+        *(_BYTE *)(v11 + 336) = 1;
+        Plant::PlantInitialize(v11);
+      }
+      if ( !Board::CanPlantAt(*((Board **)this + 1), i, 3, 0x21u) )
+      {
+        v12 = TodLib::DataArray<Plant>::DataArrayAlloc((int *)(*((_DWORD *)this + 1) + 188));
+        *(_BYTE *)(v12 + 336) = 1;
+        Plant::PlantInitialize(v12);
+      }
+      if ( !Board::CanPlantAt(*((Board **)this + 1), i, 4, 0x21u) )
+      {
+        v13 = TodLib::DataArray<Plant>::DataArrayAlloc((int *)(*((_DWORD *)this + 1) + 188));
+        *(_BYTE *)(v13 + 336) = 1;
+        Plant::PlantInitialize(v13);
+      }
+      result = Board::CanPlantAt(*((Board **)this + 1), i, 5, 0x21u);
+      if ( !result )
+      {
+        v9 = TodLib::DataArray<Plant>::DataArrayAlloc((int *)(*((_DWORD *)this + 1) + 188));
+        *(_BYTE *)(v9 + 336) = 1;
+        result = Plant::PlantInitialize(v9);
+      }
+    }
+  }
+  return result;
+}
+
+
+1982. __ZN8CutScene14EndSeedChooserEv  (Address: 0xd15b4)
+伪c代码:
+int __fastcall CutScene::EndSeedChooser(CutScene *this)
+{
+  Sexy *v1; // r0
+
+  *(_BYTE *)(*(_DWORD *)(*(_DWORD *)this + 1840) + 77) = 0;
+  *((_BYTE *)this + 44) = 0;
+  *((_DWORD *)this + 2) = *((_DWORD *)this + 8) + dword_5E1A88 + 10;
+  v1 = (Sexy *)(*(int (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(*(_DWORD *)this + 768) + 36))(
+                 *(_DWORD *)(*(_DWORD *)this + 768),
+                 *((_DWORD *)this + 1));
+  return Sexy::SexyAppBridge_EnableMultiTouch(v1);
+}
+
+
+1983. __ZN8CutScene16StartSeedChooserEv  (Address: 0xd160c)
+伪c代码:
+int __fastcall CutScene::StartSeedChooser(CutScene *this)
+{
+  Sexy *v1; // r0
+
+  *(_BYTE *)(*(_DWORD *)(*(_DWORD *)this + 1840) + 77) = 1;
+  *((_BYTE *)this + 44) = 1;
+  v1 = (Sexy *)(*(int (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(*(_DWORD *)this + 768) + 36))(
+                 *(_DWORD *)(*(_DWORD *)this + 768),
+                 *(_DWORD *)(*(_DWORD *)this + 1840));
+  return Sexy::SexyAppBridge_DisableMultiTouch(v1);
+}
+
+
+1984. __ZN8CutScene22IsNonScrollingCutsceneEv  (Address: 0xd1648)
+伪c代码:
+bool __fastcall CutScene::IsNonScrollingCutscene(LawnApp **this)
+{
+  LawnApp *v2; // r0
+  unsigned int v3; // r1
+  int v4; // r2
+  int IsScaryPotterLevel; // r0
+  int IsIZombieLevel; // r0
+  int IsWhackAZombieLevel; // r0
+  int IsShovelLevel; // r0
+  int IsSquirrelLevel; // r0
+
+  v2 = *this;
+  v3 = *((_DWORD *)v2 + 472) - 42;
+  if ( v3 > 0x1C || (v4 = 1, ((1 << v3) & 0x10000007) == 0) )
+  {
+    IsScaryPotterLevel = LawnApp::IsScaryPotterLevel(v2);
+    v4 = 1;
+    if ( !IsScaryPotterLevel )
+    {
+      IsIZombieLevel = LawnApp::IsIZombieLevel(*this);
+      v4 = 1;
+      if ( !IsIZombieLevel )
+      {
+        IsWhackAZombieLevel = LawnApp::IsWhackAZombieLevel(*this);
+        v4 = 1;
+        if ( !IsWhackAZombieLevel )
+        {
+          IsShovelLevel = LawnApp::IsShovelLevel(*this);
+          v4 = 1;
+          if ( !IsShovelLevel )
+          {
+            IsSquirrelLevel = LawnApp::IsSquirrelLevel(*this);
+            v4 = 1;
+            if ( !IsSquirrelLevel )
+              return LawnApp::IsWallnutBowlingLevel(*this) != 0;
+          }
+        }
+      }
+    }
+  }
+  return v4;
+}
+
+
+1985. __ZN8CutScene22AdvanceCrazyDaveDialogEb  (Address: 0xd16f8)
+伪c代码:
+void __fastcall CutScene::AdvanceCrazyDaveDialog(Board **this, int a2)
+{
+  int v2; // r0
+  bool v3; // zf
+  LawnApp **v4; // r4
+  LawnApp *v5; // r0
+  Reanimation *v6; // r0
+  int v7; // r0
+  bool v8; // zf
+  bool v9; // zf
+  bool v10; // zf
+  int ItemCost; // r4
+  int v12; // r5
+  Board *v13; // r4
+  int (__fastcall *v14)(Board *, int); // r6
+  int v15; // r4
+  Board *v16; // [sp+14h] [bp-E4h]
+  _BYTE v19[8]; // [sp+20h] [bp-D8h] BYREF
+  _BYTE v20[8]; // [sp+28h] [bp-D0h] BYREF
+  _BYTE v21[8]; // [sp+30h] [bp-C8h] BYREF
+  _BYTE v22[8]; // [sp+38h] [bp-C0h] BYREF
+  _BYTE v23[8]; // [sp+40h] [bp-B8h] BYREF
+  _BYTE v24[8]; // [sp+48h] [bp-B0h] BYREF
+  _BYTE v25[8]; // [sp+50h] [bp-A8h] BYREF
+  _BYTE v26[8]; // [sp+58h] [bp-A0h] BYREF
+  _BYTE v27[4]; // [sp+60h] [bp-98h] BYREF
+  GridItem *v28; // [sp+64h] [bp-94h] BYREF
+
+  v16 = *this;
+  if ( *((_DWORD *)*this + 472) == 70 )
+    return;
+  v2 = *((_DWORD *)v16 + 493);
+  if ( v2 == -1 )
+    return;
+  v3 = v2 == 2406;
+  if ( v2 == 2406 )
+    v3 = a2 == 0;
+  if ( v3 )
+  {
+    v4 = this;
+    Board::SetTutorialState(this[1], 15);
+LABEL_8:
+    LawnApp::CrazyDaveLeave(*v4);
+    return;
+  }
+  if ( v2 == 4018 )
+  {
+    *(_BYTE *)(*((_DWORD *)v16 + 484) + 15073) = 1;
+    Board::SetTutorialState(this[1], 0);
+    v5 = *this;
+    goto LABEL_14;
+  }
+  v3 = v2 == 4012;
+  v5 = v16;
+  if ( v3 )
+  {
+    v4 = this;
+    Board::SetTutorialState(this[1], 31);
+    *(_BYTE *)(*((_DWORD *)this[1] + 88) + 225) = 0;
+    *(_BYTE *)(*((_DWORD *)this[1] + 88) + 26) = 0;
+    goto LABEL_8;
+  }
+LABEL_14:
+  if ( LawnApp::AdvanceCrazyDaveText(v5) )
+  {
+    v7 = *((_DWORD *)*this + 493);
+    v8 = v7 == 107;
+    if ( v7 != 107 )
+      v8 = v7 == 2407;
+    if ( v8 )
+    {
+      Challenge::ShovelAddWallnuts(*((Challenge **)this[1] + 168));
+      v7 = *((_DWORD *)*this + 493);
+    }
+    v9 = v7 == 405;
+    if ( v7 != 405 )
+      v9 = v7 == 2411;
+    if ( v9 )
+    {
+      *(_BYTE *)(*((_DWORD *)this[1] + 168) + 104) = 1;
+      v7 = *((_DWORD *)*this + 493);
+    }
+    if ( v7 == 406 )
+    {
+      *((_BYTE *)this[1] + 1804) = 1;
+      v28 = 0;
+      while ( Board::IterateGridItems((int)this[1], (int)&v28) )
+      {
+        if ( *((_DWORD *)v28 + 2) == 1 )
+          GridItem::AddGraveStoneParticles(v28);
+      }
+    }
+    else
+    {
+      v10 = v7 == 1503;
+      if ( v7 != 1503 )
+        v10 = v7 == 1553;
+      if ( v10 && !a2 )
+      {
+        ItemCost = StoreScreen::GetItemCost(13);
+        v12 = *(_DWORD *)(*((_DWORD *)*this + 484) + 908);
+        std::allocator<wchar_t>::allocator(v22);
+        std::wstring::basic_string(v21, &unk_4DBDC8, v22);
+        TodReplaceNumberString((int)v20, (int)v21, unk_4DBE20, v12 + 7);
+        std::wstring::~wstring(v21);
+        std::allocator<wchar_t>::~allocator(v22);
+        LawnApp::GetMoneyString((LawnApp *)v24, ItemCost);
+        std::wstring::basic_string(v23, v24);
+        std::wstring::append(v23, &unk_4DBE40);
+        TodStringTranslate((int)v25, unk_4DBE48);
+        std::wstring::basic_string(v19, v23);
+        std::wstring::append(v19, v25);
+        std::wstring::~wstring(v25);
+        std::wstring::~wstring(v23);
+        std::wstring::~wstring(v24);
+        v13 = *this;
+        v14 = *(int (__fastcall **)(Board *, int))(*(_DWORD *)*this + 292);
+        std::allocator<wchar_t>::allocator(v27);
+        std::wstring::basic_string(v26, &unk_4DBDC4, v27);
+        v15 = v14(v13, 52);
+        std::wstring::~wstring(v26);
+        std::allocator<wchar_t>::~allocator(v27);
+        (*(void (__fastcall **)(int, int, int))(*(_DWORD *)v15 + 192))(v15, 480, 340);
+        *((_DWORD *)this[1] + 5584) = 100;
+        std::wstring::~wstring(v19);
+        std::wstring::~wstring(v20);
+      }
+    }
+  }
+  else
+  {
+    LawnApp::CrazyDaveLeave(*this);
+    if ( LawnApp::IsFinalBossLevel(*this) && LawnApp::IsAdventureMode(*this) )
+    {
+      v6 = (Reanimation *)LawnApp::ReanimationGet(*this, *((_DWORD *)*this + 489));
+      Reanimation::PlayReanim(v6, ReanimTrackId_anim_grab, 3, 0, 18.0);
+      Music::FadeOut(*((Music **)*this + 488), 50);
+      if ( !a2 )
+        (*(void (__fastcall **)(Board *, int))(*(_DWORD *)*this + 216))(*this, Sexy::SOUND_BUNGEE_SCREAM);
+    }
+    else if ( Board::ChooseSeedsOnCurrentLevel((LawnApp **)this[1]) )
+    {
+      Music::MakeSureMusicIsPlaying(*((_DWORD *)*this + 488), 6);
+    }
+    else if ( CutScene::IsNonScrollingCutscene(this) )
+    {
+      Music::FadeOut(*((Music **)*this + 488), 50);
+    }
+  }
+}
+
+
+1986. __ZN8CutScene21IsScrolledLeftAtStartEv  (Address: 0xd1f14)
+伪c代码:
+bool __fastcall CutScene::IsScrolledLeftAtStart(LawnApp **this)
+{
+  LawnApp **v1; // r4
+  int v2; // r5
+  bool v3; // zf
+  LawnApp **v4; // r6
+
+  v1 = this;
+  if ( *(int *)(*((_DWORD *)this[1] + 168) + 112) < 1
+    || (v2 = 0, v3 = LawnApp::IsSurvivalMode(*this) == 0, this = v1, v3) )
+  {
+    v4 = this;
+    v2 = 0;
+    if ( !LawnApp::IsShovelLevel(*this) )
+    {
+      v2 = 0;
+      if ( !LawnApp::IsSquirrelLevel(*v4) )
+      {
+        v2 = 0;
+        if ( !LawnApp::IsWallnutBowlingLevel(*v4) )
+        {
+          v2 = 0;
+          if ( !CutScene::IsNonScrollingCutscene(v1) )
+            return PlayerInfo::GetLevel(*((PlayerInfo **)*v4 + 484), 0) != 3;
+        }
+      }
+    }
+  }
+  return v2;
+}
+
+
+1987. __ZN8CutScene14PlaceLawnItemsEv  (Address: 0xd1fc4)
+伪c代码:
+unsigned int __fastcall CutScene::PlaceLawnItems(unsigned int this)
+{
+  Board **v1; // r4
+  int IsSurvivalMode; // r0
+  Board *v3; // r1
+
+  if ( !*(_BYTE *)(this + 54) )
+  {
+    v1 = (Board **)this;
+    *(_BYTE *)(this + 54) = 1;
+    IsSurvivalMode = LawnApp::IsSurvivalMode(*(LawnApp **)this);
+    v3 = v1[1];
+    if ( (!IsSurvivalMode || *(int *)(*((_DWORD *)v3 + 168) + 112) < 1 || *((_DWORD *)*v1 + 473) != 2)
+      && (*((_DWORD *)*v1 + 472) != 122 || !*(_DWORD *)(*((_DWORD *)v3 + 168) + 112)) )
+    {
+      Board::InitLawnMowers(v1[1]);
+      CutScene::AddFlowerPots((CutScene *)v1);
+    }
+    if ( !LawnApp::IsSurvivalMode(*v1) )
+      return Board::PlaceRake(v1[1]);
+    if ( *(int *)(*((_DWORD *)v1[1] + 168) + 112) < 1 )
+      return Board::PlaceRake(v1[1]);
+    this = *((_DWORD *)*v1 + 473);
+    if ( this != 2 )
+      return Board::PlaceRake(v1[1]);
+  }
+  return this;
+}
+
+
+1988. __ZN8CutScene12AnimateBoardEv  (Address: 0xd2088)
+伪c代码:
+int __fastcall CutScene::AnimateBoard(CutScene *this)
+{
+  int32x2_t v1; // d0
+  int32x2_t v2; // d1
+  float32x2_t v3; // d2
+  int v4; // r1
+  int v5; // r4
+  int *v7; // r6
+  int v8; // r8
+  Reanimation *v9; // r10
+  float v10; // r1
+  float v11; // r11
+  float v12; // r1
+  float v13; // r0
+  int v14; // r0
+  int v15; // r1
+  int v16; // r8
+  _BOOL4 IsScrolledLeftAtStart; // r0
+  int v18; // r1
+  int v19; // r2
+  int v20; // r10
+  void (__fastcall *v21)(int, int, _DWORD); // r11
+  int v22; // r0
+  LawnApp ***v23; // r4
+  Sexy *v24; // r0
+  int *v25; // r8
+  void (__fastcall *v26)(int *, int, _DWORD); // r10
+  int v27; // r0
+  int v28; // r1
+  int v29; // r2
+  int v30; // r8
+  int v31; // r10
+  unsigned __int32 v32; // r0
+  int v33; // r0
+  int v34; // r1
+  unsigned __int32 v35; // r0
+  Sexy *v36; // r0
+  LawnApp **v37; // r8
+  int v38; // r1
+  void (__fastcall *v39)(LawnApp **, int, _DWORD); // r10
+  int v40; // r0
+  _BOOL4 v41; // r0
+  int v42; // r1
+  int v43; // r10
+  int v44; // r11
+  int Height; // r0
+  unsigned __int32 v46; // r0
+  int v47; // r1
+  LawnApp *v48; // r8
+  int v49; // r0
+  int v50; // r8
+  int v51; // r0
+  int32x2_t v52; // d0
+  int32x2_t v53; // d1
+  int32x2_t v54; // d0
+  int32x2_t v55; // d1
+  int32x2_t v56; // d0
+  int32x2_t v57; // d1
+  void *v58; // r10
+  int32x2_t v59; // d1
+  int32x2_t v60; // d0
+  int v61; // r0
+  int32x2_t v62; // d0
+  int32x2_t v63; // d1
+  int32x2_t v64; // d0
+  int32x2_t v65; // d1
+  int v66; // r8
+  LawnApp **v67; // r0
+  int v68; // r10
+  int LawnMowerInRow; // r0
+  int v70; // r11
+  int v71; // r1
+  bool v72; // zf
+  int v73; // r1
+  int v74; // r2
+  int v75; // r4
+  int v76; // r8
+  Sexy *v77; // r11
+  int v78; // r1
+  int v79; // r1
+  int v81; // [sp+8h] [bp-30h]
+  int v82; // [sp+Ch] [bp-2Ch]
+  int v83; // [sp+Ch] [bp-2Ch]
+  int v84; // [sp+10h] [bp-28h]
+  int v85; // [sp+14h] [bp-24h]
+  int v86; // [sp+18h] [bp-20h]
+  GridItem *v87[7]; // [sp+1Ch] [bp-1Ch] BYREF
+
+  v4 = *((_DWORD *)this + 8);
+  v5 = v4 + 1500;
+  v86 = dword_5E1A9C + v4;
+  v84 = dword_5E1A98 + v4;
+  v85 = dword_5E1A1C + v4;
+  if ( v4 > 0 )
+  {
+    v8 = dword_5E1A7C;
+    v82 = dword_5E1A80;
+    v7 = (int *)((char *)this + 8);
+    if ( *((_DWORD *)this + 2) == dword_5E1A78 )
+    {
+      LawnApp::CrazyDaveEnter(*(LawnApp **)this);
+      if ( *(_DWORD *)(*(_DWORD *)this + 1888) == 70 )
+      {
+        v9 = (Reanimation *)LawnApp::ReanimationTryToGet(*(_DWORD *)this, *(_DWORD *)(*(_DWORD *)this + 1956));
+        Reanimation::PlayReanim(v9, ReanimTrackId_anim_enterup, 3, 0, 12.0);
+        v11 = COERCE_FLOAT(Sexy::Scale((Sexy *)0x43160000, v10));
+        v13 = COERCE_FLOAT(Sexy::Scale((Sexy *)0x428C0000, v12));
+        Reanimation::SetPosition((int)v9, v11, v13);
+      }
+    }
+    v14 = *v7;
+    if ( *v7 == v8 )
+    {
+      v15 = *((_DWORD *)this + 10);
+      if ( v15 != -1 )
+      {
+        LawnApp::CrazyDaveTalkIndex(*(LawnApp **)this, v15);
+        *((_DWORD *)this + 10) = -1;
+        v14 = *((_DWORD *)this + 2);
+      }
+    }
+    if ( v14 == v82 && CutScene::IsNonScrollingCutscene((LawnApp **)this) )
+      *v7 = v86;
+  }
+  else
+  {
+    v7 = (int *)((char *)this + 8);
+  }
+  v16 = Sexy::BOARD_OFFSET;
+  IsScrolledLeftAtStart = CutScene::IsScrolledLeftAtStart((LawnApp **)this);
+  v19 = *v7;
+  if ( !IsScrolledLeftAtStart )
+    v16 = 0;
+  if ( v19 <= v5 )
+  {
+    v20 = *((_DWORD *)this + 1);
+    v21 = *(void (__fastcall **)(int, int, _DWORD))(*(_DWORD *)v20 + 192);
+    v22 = Sexy::Scale((Sexy *)v16, v18);
+    v21(v20, v22, 0);
+    v19 = *v7;
+  }
+  if ( v19 > v5 && v19 <= v85 )
+  {
+    v24 = (Sexy *)TodAnimateCurve(
+                    v5,
+                    v85,
+                    v19,
+                    -v16,
+                    COERCE_FLOAT(
+                      Sexy::BACKGROUND_IMAGE_WIDTH
+                    - Sexy::Global_GameBoard_Width
+                    - Sexy::BOARD_OFFSET
+                    + Sexy::Board_Cutscene_ExtraScroll),
+                    4);
+    v23 = (LawnApp ***)((char *)this + 4);
+    v25 = (int *)*((_DWORD *)this + 1);
+    v26 = *(void (__fastcall **)(int *, int, _DWORD))(*v25 + 192);
+    v27 = Sexy::Scale(v24, *v25);
+    v26(v25, -v27, 0);
+  }
+  else
+  {
+    v23 = (LawnApp ***)((char *)this + 4);
+  }
+  if ( Board::ChooseSeedsOnCurrentLevel(*v23) )
+  {
+    v28 = *((_DWORD *)this + 8);
+    v29 = *v7;
+    v30 = dword_5E1A84 + v28;
+    if ( *v7 > dword_5E1A84 + v28 )
+    {
+      v31 = dword_5E1A88 + v28;
+      if ( v29 <= dword_5E1A88 + v28 )
+      {
+        v32 = TodAnimateCurve(v30, dword_5E1A88 + v28, v29, Sexy::SEED_CHOOSER_OFFSETSCREEN_OFFSET, 0.0, 4);
+        (*(void (__fastcall **)(_DWORD, _DWORD, unsigned __int32))(**(_DWORD **)(*(_DWORD *)this + 1840) + 192))(
+          *(_DWORD *)(*(_DWORD *)this + 1840),
+          0,
+          v32);
+        *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(*(_DWORD *)this + 1840) + 188) + 12) = TodAnimateCurve(
+                                                                                     v30,
+                                                                                     v31,
+                                                                                     *v7,
+                                                                                     Sexy::CutScene_SeedChooserMenuButton_PositionStart,
+                                                                                     COERCE_FLOAT(2),
+                                                                                     4);
+        *(_BYTE *)(*(_DWORD *)(*(_DWORD *)(*(_DWORD *)this + 1840) + 188) + 225) = 0;
+        v29 = *v7;
+        v28 = *((_DWORD *)this + 8);
+      }
+    }
+    v33 = dword_5E1A14 + v28;
+    if ( v29 > dword_5E1A14 + v28 )
+    {
+      v34 = dword_5E1A8C + v28;
+      if ( v29 <= v34 )
+      {
+        v35 = TodAnimateCurve(v33, v34, v29, 0, *(float *)&Sexy::SEED_CHOOSER_OFFSETSCREEN_OFFSET, 4);
+        (*(void (__fastcall **)(_DWORD, _DWORD, unsigned __int32))(**(_DWORD **)(*(_DWORD *)this + 1840) + 192))(
+          *(_DWORD *)(*(_DWORD *)this + 1840),
+          0,
+          v35);
+        *(_BYTE *)(*(_DWORD *)(*(_DWORD *)(*(_DWORD *)this + 1840) + 188) + 26) = 1;
+      }
+    }
+  }
+  if ( *v7 > v84 )
+  {
+    v36 = (Sexy *)TodAnimateCurve(
+                    v84,
+                    v86,
+                    *v7,
+                    Sexy::BACKGROUND_IMAGE_WIDTH
+                  - Sexy::Global_GameBoard_Width
+                  - Sexy::BOARD_OFFSET
+                  + Sexy::Board_Cutscene_ExtraScroll,
+                    0.0,
+                    4);
+    v37 = *v23;
+    v38 = (int)**v23;
+    v39 = *(void (__fastcall **)(LawnApp **, int, _DWORD))(v38 + 192);
+    v40 = Sexy::Scale(v36, v38);
+    v39(v37, -v40, 0);
+  }
+  v41 = Board::ChooseSeedsOnCurrentLevel(*v23);
+  v42 = 0;
+  if ( !v41 )
+    v42 = dword_5E1A9C
+        - dword_5E1A84
+        + *((_DWORD *)this + 3)
+        + *((_DWORD *)this + 4)
+        + *((_DWORD *)this + 6)
+        + *((_DWORD *)this + 7);
+  v43 = *((_DWORD *)this + 8) + v42;
+  v44 = dword_5E1A94;
+  v83 = v43 + dword_5E1A90;
+  if ( !LawnApp::IsChallengeWithoutSeedBank(*(LawnApp **)this) && *v7 > v83 && *v7 <= v43 + v44 )
+  {
+    Height = Sexy::Image::GetHeight((Sexy::Image *)Sexy::IMAGE_SUNBANK);
+    v46 = TodAnimateCurve(v83, v43 + v44, *v7, -Height, 0.0, 4);
+    SeedBank::Move((*v23)[85], Sexy::AdditionXForBoost + Sexy::CutScene_SeedBank_Offset_X, v46);
+  }
+  v47 = *((_DWORD *)this + 8);
+  if ( *v7 > dword_5E1AA0 + v47 )
+  {
+    v48 = (*v23)[85];
+    *((_DWORD *)v48 + 274) = TodAnimateCurve(dword_5E1AA0 + v47, dword_5E1AA4 + v47, *v7, 255, COERCE_FLOAT(128), 3);
+  }
+  if ( *((int *)this + 3) >= 1 )
+  {
+    v49 = *((_DWORD *)this + 8);
+    v50 = dword_5E1AA8 + v49;
+    v81 = dword_5E1AAC + v49;
+    *(_DWORD *)(*((_DWORD *)this + 1) + 22172) = TodAnimateCurve(
+                                                   dword_5E1AA8 + v49,
+                                                   dword_5E1AAC + v49,
+                                                   *v7,
+                                                   0,
+                                                   COERCE_FLOAT(1000),
+                                                   1);
+    if ( *v7 == v50 )
+    {
+      LawnApp::PlayFoley(*(_DWORD *)this, 32);
+      v51 = *(_DWORD *)(*((_DWORD *)this + 1) + 22168);
+      if ( v51 == 4 )
+      {
+        v1.i32[0] = LODWORD(Sexy::BOARD_EXTRA_ROOM) + Sexy::CutScene_SodRoll_3_Pos;
+        v62 = (int32x2_t)vcvt_f32_s32(v1);
+        v2.i32[0] = Sexy::BOARD_TOP_OFFSET + dword_592824;
+        v63 = (int32x2_t)vcvt_f32_s32(v2);
+        LawnApp::AddReanimation(*(_DWORD *)this, v62.i32[0], v63.i32[0], &loc_61A80, 2, 1);
+        v62.i32[0] = LODWORD(Sexy::BOARD_EXTRA_ROOM) + Sexy::CutScene_SodRoll_4_Pos;
+        v64 = (int32x2_t)vcvt_f32_s32(v62);
+        v63.i32[0] = Sexy::BOARD_TOP_OFFSET + dword_59282C;
+        v65 = (int32x2_t)vcvt_f32_s32(v63);
+        v58 = &loc_61A80;
+        LawnApp::AddReanimation(*(_DWORD *)this, v64.i32[0], v65.i32[0], &loc_61A80, 2, 1);
+        v64.i32[0] = LODWORD(Sexy::BOARD_EXTRA_ROOM) + Sexy::CutScene_ExtraRoom_4_Particle_Pos;
+        v60 = (int32x2_t)vcvt_f32_s32(v64);
+        v65.i32[0] = Sexy::BOARD_TOP_OFFSET + dword_592814;
+        v59 = (int32x2_t)vcvt_f32_s32(v65);
+        LawnApp::AddTodParticle(*(_DWORD *)this, v60.i32[0], v59.i32[0], (char *)&loc_61A80 + 1, 19);
+        v60.i32[0] = LODWORD(Sexy::BOARD_EXTRA_ROOM) + Sexy::CutScene_ExtraRoom_5_Particle_Pos;
+        v61 = Sexy::BOARD_TOP_OFFSET + dword_59281C;
+      }
+      else
+      {
+        if ( v51 != 2 )
+        {
+          if ( v51 == 1 )
+          {
+            *(float *)v1.i32 = Sexy::BOARD_EXTRA_ROOM;
+            v52 = (int32x2_t)vcvt_f32_s32(v1);
+            v2.i32[0] = Sexy::BOARD_TOP_OFFSET;
+            v53 = (int32x2_t)vcvt_f32_s32(v2);
+            LawnApp::AddReanimation(*(_DWORD *)this, v52.i32[0], v53.i32[0], 400000, 2, 1);
+            v52.i32[0] = LODWORD(Sexy::BOARD_EXTRA_ROOM) + Sexy::CutScene_ExtraRoom_1_Particle_Pos;
+            v53.i32[0] = Sexy::BOARD_TOP_OFFSET + dword_5927FC;
+            v1 = (int32x2_t)vcvt_f32_s32(v52);
+            v2 = (int32x2_t)vcvt_f32_s32(v53);
+            LawnApp::AddTodParticle(*(_DWORD *)this, v1.i32[0], v2.i32[0], (char *)&loc_61A80 + 1, 19);
+          }
+          goto LABEL_46;
+        }
+        v3.i32[0] = -1026818048;
+        v1.i32[0] = Sexy::BOARD_TOP_OFFSET;
+        *(float *)v2.i32 = Sexy::BOARD_EXTRA_ROOM;
+        v54 = (int32x2_t)vadd_f32(vcvt_f32_s32(v1), v3);
+        v55 = (int32x2_t)vcvt_f32_s32(v2);
+        LawnApp::AddReanimation(*(_DWORD *)this, v55.i32[0], v54.i32[0], &loc_61A80, 2, 1);
+        v3.i32[0] = 1121845248;
+        v54.i32[0] = Sexy::BOARD_TOP_OFFSET;
+        *(float *)v55.i32 = Sexy::BOARD_EXTRA_ROOM;
+        v56 = (int32x2_t)vadd_f32(vcvt_f32_s32(v54), v3);
+        v57 = (int32x2_t)vcvt_f32_s32(v55);
+        v58 = &loc_61A80 + 1;
+        LawnApp::AddReanimation(*(_DWORD *)this, v57.i32[0], v56.i32[0], &loc_61A80, 2, 1);
+        v56.i32[0] = LODWORD(Sexy::BOARD_EXTRA_ROOM) + Sexy::CutScene_ExtraRoom_2_Particle_Pos;
+        v60 = (int32x2_t)vcvt_f32_s32(v56);
+        v57.i32[0] = Sexy::BOARD_TOP_OFFSET + dword_592804;
+        v59 = (int32x2_t)vcvt_f32_s32(v57);
+        LawnApp::AddTodParticle(*(_DWORD *)this, v60.i32[0], v59.i32[0], 400001, 19);
+        v60.i32[0] = LODWORD(Sexy::BOARD_EXTRA_ROOM) + Sexy::CutScene_ExtraRoom_3_Particle_Pos;
+        v61 = Sexy::BOARD_TOP_OFFSET + dword_59280C;
+      }
+      v59.i32[0] = v61;
+      v1 = (int32x2_t)vcvt_f32_s32(v60);
+      v2 = (int32x2_t)vcvt_f32_s32(v59);
+      LawnApp::AddTodParticle(*(_DWORD *)this, v1.i32[0], v2.i32[0], v58, 19);
+    }
+LABEL_46:
+    if ( *v7 == v81 )
+      TodFoley::StopFoley(*(_DWORD *)(*(_DWORD *)this + 1852), 32);
+  }
+  if ( *((int *)this + 4) >= 1 && *v7 == dword_5E1AB0 + *((_DWORD *)this + 3) + *((_DWORD *)this + 8) )
+  {
+    *((_BYTE *)*v23 + 1804) = 1;
+    v87[0] = 0;
+    while ( Board::IterateGridItems((int)*v23, (int)v87) )
+    {
+      if ( *((_DWORD *)v87[0] + 2) == 1 )
+        GridItem::AddGraveStoneParticles(v87[0]);
+    }
+  }
+  v66 = 0;
+  if ( *v7 == v84 )
+    CutScene::PlaceLawnItems((unsigned int)this);
+  if ( !LawnApp::IsSurvivalMode(*(LawnApp **)this)
+    || (v67 = *v23, v66 = 0, *((int *)(*v23)[168] + 28) < 1)
+    || (v66 = 0, *(_DWORD *)(*(_DWORD *)this + 1892) != 2) )
+  {
+    do
+    {
+      v68 = *((_DWORD *)this + 3)
+          + *((_DWORD *)&_MergedGlobals_48 + v66 + 73)
+          + *((_DWORD *)this + 4)
+          + *((_DWORD *)this + 8);
+      if ( *v7 > v68 )
+      {
+        LawnMowerInRow = Board::FindLawnMowerInRow((Board *)*v23, v66);
+        if ( LawnMowerInRow )
+        {
+          v70 = LawnMowerInRow;
+          *(_BYTE *)(LawnMowerInRow + 49) = 1;
+          v1.i32[0] = LODWORD(Sexy::BOARD_EXTRA_ROOM) + TodAnimateCurve(v68, v68 + 250, *v7, -80, NAN, 4);
+          v1 = (int32x2_t)vcvt_f32_s32(v1);
+          *(_DWORD *)(v70 + 8) = v1.i32[0];
+        }
+      }
+      ++v66;
+    }
+    while ( v66 != 6 );
+    v67 = *v23;
+  }
+  v71 = (int)v67[455];
+  if ( v71 >= 1 && *v7 > *((_DWORD *)this + 3) + dword_5E1AC0 + *((_DWORD *)this + 4) + *((_DWORD *)this + 8) )
+  {
+    if ( v71 >= 201 )
+    {
+      v67[455] = (LawnApp *)200;
+      v67 = *v23;
+      v71 = (int)(*v23)[455];
+    }
+    v67[455] = (LawnApp *)(v71 - 1);
+  }
+  if ( LawnApp::IsStormyNightLevel(*(LawnApp **)this) )
+  {
+    v72 = *v7 == v85 - 1000;
+    if ( *v7 != v85 - 1000 )
+      v72 = *v7 == v86;
+    if ( v72 )
+    {
+      *((_DWORD *)(*v23)[168] + 22) = 6;
+      *((_DWORD *)(*v23)[168] + 23) = 310;
+    }
+  }
+  if ( *((int *)this + 7) >= 1 && *v7 == *((_DWORD *)this + 9) + dword_5E1AB8 + *((_DWORD *)this + 8) )
+    Challenge::PlayBossEnter((*v23)[168]);
+  if ( LawnApp::IsFinalBossLevel(*(LawnApp **)this) && *v7 == v83 )
+    Music::StartGameMusic(*(Music **)(*(_DWORD *)this + 1952));
+  v73 = *((_DWORD *)this + 4);
+  v74 = *((_DWORD *)this + 5);
+  v75 = dword_5E1AB8
+      + *((_DWORD *)this + 9)
+      + *((_DWORD *)this + 3)
+      + v73
+      + *((_DWORD *)this + 8)
+      + *((_DWORD *)this + 6)
+      + *((_DWORD *)this + 7);
+  if ( v74 >= 1 )
+  {
+    if ( *v7 != v75 )
+      goto LABEL_87;
+    v76 = *(_DWORD *)this;
+    v77 = (Sexy *)dword_591D84;
+    v1.i32[0] = Sexy::Inverse((Sexy *)Sexy::CutScene_ReadySetPlant_Pos, v73);
+    v2.i32[0] = Sexy::Inverse(v77, v78);
+    LawnApp::AddReanimation(v76, vcvt_f32_s32(v1).u32[0], vcvt_f32_s32(v2).u32[0], &loc_DBBA0, 9, 1);
+    (*(void (__fastcall **)(_DWORD, int))(**(_DWORD **)this + 216))(*(_DWORD *)this, Sexy::SOUND_READYSETPLANT);
+    LawnApp::IsFinalBossLevel(*(LawnApp **)this);
+    v74 = *((_DWORD *)this + 5);
+  }
+  if ( !v74 && *v7 == v75 - 2000 )
+    LawnApp::IsFinalBossLevel(*(LawnApp **)this);
+LABEL_87:
+  v79 = *(_DWORD *)(*(_DWORD *)this + 1840);
+  if ( v79 )
+    return (*(int (__fastcall **)(_DWORD))(**(_DWORD **)(v79 + 16) + 48))(*(_DWORD *)(v79 + 16));
+  else
+    return LawnApp::ShowSeedChooserScreen(*(LawnApp **)this);
+}
+
+
+1989. __ZN8CutScene21CanZombieGoInGridSpotE10ZombieTypeiiPA5_b  (Address: 0xd2e48)
+伪c代码:
+int __fastcall CutScene::CanZombieGoInGridSpot(int a1, int a2, int a3, int a4, int a5)
+{
+  int v5; // r4
+  unsigned int v7; // r10
+  _BOOL4 v10; // r11
+  bool v11; // zf
+  int v12; // r0
+
+  v5 = 0;
+  if ( *(_BYTE *)(a5 + 5 * a3 + a4) )
+    return v5;
+  v7 = a2 - 23;
+  if ( (unsigned int)(a2 - 23) > 0xB || ((1 << v7) & 0xA01) == 0 )
+  {
+    v10 = a4 == 0;
+LABEL_11:
+    if ( a3 != 4 || (v5 = 0, !v10) )
+    {
+      if ( a3 == 4 || (v5 = 0, a2 != 12) )
+      {
+        if ( a3 || (v5 = 0, !Board::StageHasPool(*(Board **)(a1 + 4))) )
+        {
+          if ( !Board::StageHasRoof(*(Board **)(a1 + 4)) || (v5 = 0, a4 | a3) )
+          {
+            if ( a3 != 4 || !Board::StageHasFog(*(LawnApp ***)(a1 + 4)) || (v5 = 0, a2 != 16) )
+            {
+              if ( v7 <= 0xB && ((1 << v7) & 0xA01) != 0 || (unsigned int)(a2 - 12) < 2 || a2 == 3 )
+              {
+                v5 = 0;
+                if ( a3 )
+                {
+                  if ( a3 != 1 )
+                    return a3 != 1 || !v10;
+                  v5 = 0;
+                  if ( !Board::StageHasPool(*(Board **)(a1 + 4)) )
+                    return a3 != 1 || !v10;
+                }
+              }
+              else
+              {
+                return 1;
+              }
+            }
+          }
+        }
+      }
+    }
+    return v5;
+  }
+  v5 = 0;
+  v10 = a4 == 0;
+  v11 = a3 == 0;
+  if ( a3 )
+    v11 = a4 == 0;
+  if ( !v11 )
+  {
+    v12 = a5 + 5 * (a3 - 1);
+    v5 = 0;
+    if ( !*(_BYTE *)(v12 + a4) )
+    {
+      v5 = 0;
+      if ( !*(_BYTE *)(a5 + 5 * a3 + a4 - 1) )
+      {
+        v5 = 0;
+        if ( !*(_BYTE *)(v12 + a4 - 1) )
+          goto LABEL_11;
+      }
+    }
+  }
+  return v5;
+}
+
+
+1990. __ZN8CutScene25FindPlaceForStreetZombiesE10ZombieTypePA5_bRiS3_  (Address: 0xd302c)
+伪c代码:
+_DWORD *__fastcall CutScene::FindPlaceForStreetZombies(_DWORD *result, int a2, int a3, _DWORD *a4, int *a5)
+{
+  int v5; // r4
+  int v8; // r8
+  int v9; // r11
+  int v10; // r0
+  _DWORD *v11; // r0
+  int v12; // r0
+  int v13; // r0
+  _DWORD *v14; // r0
+  int v15; // r0
+  _DWORD *v16; // r0
+  int v17; // r0
+  _DWORD *v18; // r0
+  int v19; // r4
+  _DWORD v21[82]; // [sp+10h] [bp-148h] BYREF
+
+  if ( a2 == 20 )
+  {
+    v19 = 0;
+    *a4 = 0;
+  }
+  else
+  {
+    v5 = 0;
+    v8 = (int)result;
+    v9 = 0;
+    do
+    {
+      if ( CutScene::CanZombieGoInGridSpot(v8, a2, v5, 0, a3) )
+      {
+        v10 = 3 * v9++;
+        v21[v10] = v5;
+        v11 = &v21[v10];
+        v11[1] = 0;
+        v11[2] = 1;
+      }
+      if ( CutScene::CanZombieGoInGridSpot(v8, a2, v5, 1, a3) )
+      {
+        v13 = 3 * v9++;
+        v21[v13] = v5;
+        v14 = &v21[v13];
+        v14[1] = 1;
+        v14[2] = 1;
+      }
+      if ( CutScene::CanZombieGoInGridSpot(v8, a2, v5, 2, a3) )
+      {
+        v15 = 3 * v9++;
+        v21[v15] = v5;
+        v16 = &v21[v15];
+        v16[1] = 2;
+        v16[2] = 1;
+      }
+      if ( CutScene::CanZombieGoInGridSpot(v8, a2, v5, 3, a3) )
+      {
+        v17 = 3 * v9++;
+        v21[v17] = v5;
+        v18 = &v21[v17];
+        v18[1] = 3;
+        v18[2] = 1;
+      }
+      result = (_DWORD *)CutScene::CanZombieGoInGridSpot(v8, a2, v5, 4, a3);
+      if ( result )
+      {
+        v12 = 3 * v9++;
+        v21[v12] = v5;
+        result = &v21[v12];
+        result[1] = 4;
+        result[2] = 1;
+      }
+      ++v5;
+    }
+    while ( v5 != 5 );
+    if ( v9 )
+    {
+      result = (_DWORD *)TodPickFromWeightedGridArray((int)v21, v9);
+      *a4 = *result;
+      v19 = result[1];
+    }
+    else
+    {
+      v19 = 2;
+      *a4 = 2;
+    }
+  }
+  *a5 = v19;
+  return result;
+}
+
+
+1991. __ZN8CutScene12PlaceAZombieE10ZombieTypeii  (Address: 0xd3210)
+伪c代码:
+int *__fastcall CutScene::PlaceAZombie(int *a1, int a2, __int32 a3, int a4)
+{
+  int32x2_t v4; // d0
+  float32x2_t v5; // d1
+  float32x2_t v6; // d8
+  int v10; // r8
+  int v11; // r10
+  Zombie *v12; // r0
+  int32x2_t v13; // d0
+  float32x2_t v14; // d0
+  Zombie *v15; // r11
+  Reanimation *v16; // r0
+  float32x2_t v17; // d0
+  void *v18; // r0
+  int v19; // r2
+  float32x2_t v20; // d0
+  int v21; // r1
+  int v22; // r1
+  int32x2_t v23; // d0
+  int *result; // r0
+  float32x2_t v25; // d0
+  float32x2_t v26; // d9
+  int32x2_t v27; // d0
+  int32x2_t v28; // d0
+  int v29; // [sp+0h] [bp-2Ch]
+
+  if ( a2 == 10 )
+  {
+    if ( *(_DWORD *)(*a1 + 1888) == 32 )
+    {
+      v10 = 1;
+      a2 = 26;
+    }
+    else
+    {
+      a2 = 10;
+      v10 = 0;
+    }
+  }
+  else
+  {
+    v10 = 0;
+  }
+  v11 = a2;
+  v12 = Board::AddZombieInRow(a1[1], a2, 0, -2);
+  v4.i32[0] = LODWORD(Sexy::BOARD_EXTRA_ROOM) + 56 * a3 + Sexy::CutScene_Zombie_Offset_Position;
+  v13 = (int32x2_t)vcvt_f32_s32(v4);
+  *((_DWORD *)v12 + 14) = v13.i32[0];
+  v13.i32[0] = dword_5927F4 + 90 * a4 + Sexy::BOARD_TOP_OFFSET;
+  v14 = vcvt_f32_s32(v13);
+  v29 = a3 % 2;
+  if ( a3 % 2 == 1 )
+  {
+    v5.i32[0] = 30.0;
+    v14 = vadd_f32(v14, v5);
+  }
+  v15 = v12;
+  *((_DWORD *)v12 + 15) = v14.i32[0];
+  if ( v10 )
+  {
+    v16 = (Reanimation *)LawnApp::ReanimationGet(*a1, *((_DWORD *)v12 + 73));
+    Reanimation::AssignRenderGroupToPrefix(v16, "Zombie_duckytube", 0);
+  }
+  if ( Board::StageHasRoof((Board *)a1[1]) )
+  {
+    v5.i32[0] = *((_DWORD *)v15 + 15);
+    v14.i32[0] = 7 * (5 - a3) + 5 - 2 * (5 - a4);
+    v17 = vsub_f32(v5, vcvt_f32_s32((int32x2_t)v14));
+    v5.i32[0] = -5.0;
+    *((_DWORD *)v15 + 15) = v17.i32[0];
+    v17.i32[0] = *((_DWORD *)v15 + 14);
+    v14 = vadd_f32(v17, v5);
+    *((_DWORD *)v15 + 14) = v14.i32[0];
+  }
+  if ( v11 == 12 )
+  {
+    v14.i32[0] = -10.0;
+    v5.i32[0] = *((_DWORD *)v15 + 15);
+    v18 = &loc_493E0;
+    v19 = 2 * (v29 + 2 * a4);
+    v20 = vadd_f32(v5, v14);
+    v5.i32[0] = -30.0;
+    *((_DWORD *)v15 + 15) = v20.i32[0];
+    v20.i32[0] = *((_DWORD *)v15 + 14);
+    *((_DWORD *)v15 + 14) = vadd_f32(v20, v5).u32[0];
+LABEL_28:
+    result = (int *)Board::MakeRenderOrder((int)v18, 0, v19);
+    *((_DWORD *)v15 + 8) = result;
+    return result;
+  }
+  if ( LawnApp::IsLittleTroubleLevel((LawnApp *)*a1) )
+  {
+    v6.i32[0] = *((_DWORD *)v15 + 15);
+    v14.i32[0] = Sexy::Rand((Sexy *)0x32, v21) - 25;
+    v14 = vadd_f32(v6, vcvt_f32_s32((int32x2_t)v14));
+    *((_DWORD *)v15 + 15) = v14.i32[0];
+    v6.i32[0] = *((_DWORD *)v15 + 14);
+    v14.i32[0] = Sexy::Rand((Sexy *)0x32, v22) - 25;
+  }
+  else if ( (unsigned int)(v11 - 23) <= 0xB && (v21 = 1, ((1 << (v11 - 23)) & 0xA01) != 0) )
+  {
+    v6.i32[0] = *((_DWORD *)v15 + 14);
+    v14.i32[0] = Sexy::Rand((Sexy *)0xF, 1) - 20;
+  }
+  else
+  {
+    if ( a4 != 4 || !LawnApp::CanShowAlmanac((LawnApp *)*a1) && !LawnApp::CanShowStore((LawnApp *)*a1) )
+    {
+      v6.i32[0] = *((_DWORD *)v15 + 15);
+      v14.i32[0] = Sexy::Rand((Sexy *)0xF, v21);
+      v14 = vadd_f32(v6, vcvt_f32_s32((int32x2_t)v14));
+      *((_DWORD *)v15 + 15) = v14.i32[0];
+    }
+    v6.i32[0] = *((_DWORD *)v15 + 14);
+    v14.i32[0] = Sexy::Rand((Sexy *)0xF, v21);
+  }
+  v23 = (int32x2_t)vadd_f32(v6, vcvt_f32_s32((int32x2_t)v14));
+  *((_DWORD *)v15 + 14) = v23.i32[0];
+  result = (int *)Board::MakeRenderOrder(300000, 0, 2 * (v29 + 2 * a4));
+  *((_DWORD *)v15 + 8) = result;
+  if ( v11 == 13 )
+  {
+    v5.i32[0] = 1149902848;
+    v19 = 1000;
+    *((_DWORD *)v15 + 14) = 1149902848;
+    *(float *)v23.i32 = Sexy::BOARD_EXTRA_ROOM;
+    v28 = (int32x2_t)vadd_f32(vcvt_f32_s32(v23), v5);
+    *((_DWORD *)v15 + 14) = v28.i32[0];
+    v28.i32[0] = Sexy::BOARD_TOP_OFFSET + 480;
+    v18 = &loc_493E0;
+    *((_DWORD *)v15 + 15) = vcvt_f32_s32(v28).u32[0];
+    *((_DWORD *)v15 + 7) = 0;
+    goto LABEL_28;
+  }
+  if ( v11 == 20 )
+  {
+    v23.i32[0] = a3;
+    v6.i32[0] = 1112014848;
+    v5.i32[0] = 1148026880;
+    v25 = vmul_f32(vcvt_f32_s32(v23), v6);
+    v26 = vadd_f32(v25, v5);
+    *((_DWORD *)v15 + 8) = Board::MakeRenderOrder(200000, 0, 0);
+    *((_DWORD *)v15 + 14) = v26.i32[0];
+    v25.f32[0] = Sexy::BOARD_EXTRA_ROOM;
+    v27 = (int32x2_t)vadd_f32(v26, vcvt_f32_s32((int32x2_t)v25));
+    *((_DWORD *)v15 + 14) = v27.i32[0];
+    result = &Sexy::BOARD_TOP_OFFSET;
+    v27.i32[0] = Sexy::BOARD_TOP_OFFSET;
+    *((_DWORD *)v15 + 15) = vadd_f32(vcvt_f32_s32(v27), v6).u32[0];
+    *((_DWORD *)v15 + 7) = 0;
+  }
+  return result;
+}
+
+
+1992. __ZN8CutScene18FindAndPlaceZombieE10ZombieTypePA5_b  (Address: 0xd35e4)
+伪c代码:
+int *__fastcall CutScene::FindAndPlaceZombie(int *a1, int a2, int a3)
+{
+  int v6; // r8
+  __int32 v7; // r2
+  int v8; // r12
+  __int32 v9; // r0
+  __int32 v10; // r1
+  int v11; // r3
+  int *v12; // r0
+  int v13; // r1
+  int *result; // r0
+  int v15; // [sp+4h] [bp-18h] BYREF
+  __int32 v16[5]; // [sp+8h] [bp-14h] BYREF
+
+  CutScene::FindPlaceForStreetZombies(a1, a2, a3, v16, &v15);
+  v6 = v15;
+  v7 = v16[0];
+  if ( a2 == 20 )
+  {
+    CutScene::PlaceAZombie(a1, 20, v16[0], v15);
+    result = (int *)LawnApp::IsBungeeBlitzLevel((LawnApp *)*a1);
+    if ( !result )
+      return result;
+    CutScene::PlaceAZombie(a1, 20, 1, v6);
+    v7 = 2;
+    v12 = a1;
+    v13 = 20;
+    v11 = v6;
+  }
+  else
+  {
+    *(_BYTE *)(a3 + 5 * v16[0] + v15) = 1;
+    if ( (unsigned int)(a2 - 23) <= 0xB && ((1 << (a2 - 23)) & 0xA01) != 0 )
+    {
+      v7 = v16[0];
+      v6 = v15;
+      v8 = v15 - 1;
+      v9 = a3 + 5 * v16[0];
+      v10 = v9 - 5;
+      *(_BYTE *)(v10 + v15) = 1;
+      *(_BYTE *)(v9 + v8) = 1;
+      *(_BYTE *)(v10 + v8) = 1;
+    }
+    v11 = v6;
+    v12 = a1;
+    v13 = a2;
+  }
+  return CutScene::PlaceAZombie(v12, v13, v7, v11);
+}
+
+
+1993. __ZN8CutScene18PlaceStreetZombiesEv  (Address: 0xd36d4)
+伪c代码:
+int __fastcall CutScene::PlaceStreetZombies(CutScene *this)
+{
+  int result; // r0
+  int v3; // r5
+  _DWORD *v4; // r0
+  int v5; // r6
+  int v6; // r11
+  _DWORD *v7; // r0
+  int v8; // r8
+  int i; // r10
+  int v10; // r12
+  _BOOL4 HasPool; // r0
+  int v12; // r6
+  _BOOL4 v13; // r0
+  int v14; // r11
+  int v15; // r8
+  bool v16; // zf
+  int v17; // r10
+  int v18; // [sp+0h] [bp-C8h]
+  int v19; // [sp+4h] [bp-C4h]
+  int v20; // [sp+4h] [bp-C4h]
+  _DWORD v21[6]; // [sp+8h] [bp-C0h] BYREF
+  char v22; // [sp+20h] [bp-A8h]
+  _DWORD __b[41]; // [sp+24h] [bp-A4h] BYREF
+
+  result = *((unsigned __int8 *)this + 53);
+  if ( !result )
+  {
+    *((_BYTE *)this + 53) = 1;
+    result = LawnApp::IsFinalBossLevel(*(LawnApp **)this);
+    if ( !result )
+    {
+      v19 = 0;
+      v3 = 0;
+      memset(__b, 0, 0x8Cu);
+      v4 = (_DWORD *)*((_DWORD *)this + 1);
+      if ( (int)v4[5547] > 0 )
+      {
+        v5 = 511;
+        v18 = 0;
+        v3 = 0;
+        do
+        {
+          ++v18;
+          v8 = 0;
+          for ( i = 0; ; ++i )
+          {
+            v4 = (_DWORD *)*((_DWORD *)this + 1);
+            if ( i >= 50 )
+              break;
+            v6 = v4[v8 + v5];
+            if ( v6 == -1 )
+              break;
+            GetZombieDefinition(v4[v8 + v5]);
+            if ( v6 == 1 )
+              goto LABEL_16;
+            if ( v6 == 13 )
+            {
+              if ( *(_DWORD *)(*(_DWORD *)this + 1888) != 27 )
+                goto LABEL_16;
+              ++v3;
+              ++__b[v6];
+              v7 = &__b[v6];
+LABEL_15:
+              *v7 = 1;
+              goto LABEL_16;
+            }
+            if ( v6 != 19
+              || !LawnApp::IsQuickPlayMode(*(LawnApp **)this) && LawnApp::IsStormyNightLevel(*(LawnApp **)this) )
+            {
+              ++v3;
+              ++__b[v6];
+              v7 = &__b[v6];
+              if ( v6 == 20 )
+                goto LABEL_15;
+            }
+LABEL_16:
+            ++v8;
+          }
+          v5 += 50;
+        }
+        while ( v4[5547] > v18 );
+      }
+      if ( *(_DWORD *)(*(_DWORD *)this + 1888) == 30 )
+      {
+        do
+        {
+          while ( v19 == 19 )
+            v19 = 20;
+          if ( *((_BYTE *)v4 + v19 + 22044) )
+          {
+            v10 = __b[v19];
+            if ( v10 < 1 )
+              v10 = 1;
+            __b[v19] = v10;
+          }
+          ++v19;
+        }
+        while ( v19 != 35 );
+      }
+      HasPool = Board::StageHasPool((Board *)v4);
+      v12 = 0;
+      v16 = !HasPool;
+      v22 = 0;
+      v13 = HasPool;
+      memset(&v21[1], 0, 20);
+      if ( !v16 )
+        __b[10] = v13;
+      v21[0] = 0;
+      v20 = 15;
+      if ( !LawnApp::IsLittleTroubleLevel(*(LawnApp **)this) )
+      {
+        if ( !LawnApp::IsStormyNightLevel(*(LawnApp **)this)
+          || (v20 = 18, !LawnApp::IsAdventureMode(*(LawnApp **)this))
+          && (v20 = 18, !LawnApp::IsQuickPlayMode(*(LawnApp **)this)) )
+        {
+          v20 = 10;
+          if ( LawnApp::IsMiniBossLevel(*(LawnApp **)this) )
+            v20 = 18;
+        }
+      }
+      v14 = 0;
+      do
+      {
+        if ( __b[v12]
+          && (unsigned int)(v12 - 12) <= 0x16
+          && ((unsigned int)&aV1204Sexyappba[4588] & (1 << (v12 - 12))) != 0 )
+        {
+          CutScene::FindAndPlaceZombie((int *)this, v12, (int)v21);
+        }
+        ++v12;
+      }
+      while ( v12 != 35 );
+      do
+      {
+        result = (int)__b;
+        v15 = __b[v14];
+        v16 = v15 == 0;
+        if ( v15 )
+          v16 = v14 == 34;
+        if ( !v16 )
+        {
+          result = v14 - 12;
+          if ( (unsigned int)(v14 - 12) > 0x14 || ((unsigned int)&loc_100800 & (1 << result)) == 0 )
+          {
+            if ( LawnApp::IsChineseLevel(*(LawnApp **)this) || (result = v14 - 33, (unsigned int)(v14 - 33) >= 2) )
+            {
+              v17 = 1;
+              result = v15 * v20 / v3;
+              if ( result < 2 )
+                goto LABEL_58;
+              if ( result < v15 )
+                v15 = v15 * v20 / v3;
+              v17 = v15;
+              if ( v15 >= 1 )
+              {
+LABEL_58:
+                do
+                {
+                  result = (int)CutScene::FindAndPlaceZombie((int *)this, v14, (int)v21);
+                  --v17;
+                }
+                while ( v17 );
+              }
+            }
+          }
+        }
+        ++v14;
+      }
+      while ( v14 != 35 );
+    }
+  }
+  return result;
+}
+
+
+1994. __ZN8CutScene16PreloadResourcesEv  (Address: 0xd3a5c)
+伪c代码:
+int __fastcall CutScene::PreloadResources(CutScene *this)
+{
+  int result; // r0
+  int v3; // r6
+  int v4; // r8
+  int v5; // r10
+  int i; // r11
+  int v7; // r1
+  LawnApp *v8; // r0
+  int j; // r5
+  int v10; // r1
+  int AwardSeedForLevel; // r0
+  int v12; // r0
+  int v13; // r0
+  LawnApp *v14; // r0
+  LawnApp *v15; // r0
+  int v16; // r1
+
+  result = *((unsigned __int8 *)this + 52);
+  if ( !result )
+  {
+    *((_BYTE *)this + 52) = 1;
+    if ( *(int *)(*((_DWORD *)this + 1) + 22188) > 0 )
+    {
+      v3 = 0;
+      v4 = 511;
+      do
+      {
+        v5 = 0;
+        ++v3;
+        for ( i = 0; ; ++i )
+        {
+          v7 = *((_DWORD *)this + 1);
+          if ( i >= 50 || *(_DWORD *)(v7 + v5 + 4 * v4) == -1 )
+            break;
+          v5 += 4;
+          ((void (*)(void))Zombie::PreloadZombieResources)();
+        }
+        v4 += 50;
+      }
+      while ( *(_DWORD *)(v7 + 22188) > v3 );
+    }
+    v8 = *(LawnApp **)this;
+    for ( j = 0; j != 53; ++j )
+    {
+      if ( LawnApp::HasSeedType(v8, j) )
+        Plant::PreloadPlantResources(j);
+      v8 = *(LawnApp **)this;
+    }
+    if ( LawnApp::IsFirstTimeAdventureMode(v8) )
+    {
+      v10 = *(_DWORD *)(*((_DWORD *)this + 1) + 22168);
+      if ( v10 <= 50 )
+      {
+        AwardSeedForLevel = LawnApp::GetAwardSeedForLevel(*(LawnApp **)this, v10);
+        Plant::PreloadPlantResources(AwardSeedForLevel);
+      }
+    }
+    if ( *((_DWORD *)this + 10) != -1 )
+      ReanimatorEnsureDefinitionLoaded(98, 1);
+    v12 = *(_DWORD *)this;
+    if ( *(_DWORD *)(*(_DWORD *)(*(_DWORD *)this + 1936) + 920) )
+    {
+      ReanimatorEnsureDefinitionLoaded(112, 1);
+      v12 = *(_DWORD *)this;
+    }
+    if ( *(_DWORD *)(v12 + 1888) == 43 )
+    {
+      Plant::PreloadPlantResources(51);
+      Plant::PreloadPlantResources(38);
+      ReanimatorEnsureDefinitionLoaded(105, 1);
+      ReanimatorEnsureDefinitionLoaded(108, 1);
+      ReanimatorEnsureDefinitionLoaded(106, 1);
+      ReanimatorEnsureDefinitionLoaded(107, 1);
+      ReanimatorEnsureDefinitionLoaded(111, 1);
+      ReanimatorEnsureDefinitionLoaded(70, 1);
+    }
+    if ( Board::StageHasRoof(*((Board **)this + 1)) )
+      v13 = 91;
+    else
+      v13 = 8;
+    ReanimatorEnsureDefinitionLoaded(v13, 1);
+    if ( Board::StageHasPool(*((Board **)this + 1)) )
+    {
+      ReanimatorEnsureDefinitionLoaded(32, 1);
+      ReanimatorEnsureDefinitionLoaded(90, 1);
+    }
+    if ( Board::CanDropLoot(*((CutScene ***)this + 1)) )
+    {
+      ReanimatorEnsureDefinitionLoaded(35, 1);
+      ReanimatorEnsureDefinitionLoaded(116, 1);
+      ReanimatorEnsureDefinitionLoaded(110, 1);
+    }
+    if ( *((int *)this + 3) >= 1 )
+      ReanimatorEnsureDefinitionLoaded(2, 1);
+    v14 = *(LawnApp **)this;
+    if ( *(_DWORD *)(*(_DWORD *)this + 1888) == 25 )
+    {
+      ReanimatorEnsureDefinitionLoaded(102, 1);
+      ReanimatorEnsureDefinitionLoaded(103, 1);
+      v14 = *(LawnApp **)this;
+    }
+    if ( LawnApp::IsWhackAZombieLevel(v14) || LawnApp::IsScaryPotterLevel(*(LawnApp **)this) )
+      ReanimatorEnsureDefinitionLoaded(100, 1);
+    if ( LawnApp::IsStormyNightLevel(*(LawnApp **)this)
+      || (v15 = *(LawnApp **)this, v16 = *(_DWORD *)(*(_DWORD *)this + 1888), v16 == 19) )
+    {
+      ReanimatorEnsureDefinitionLoaded(113, 1);
+      ReanimatorEnsureDefinitionLoaded(114, 1);
+      v15 = *(LawnApp **)this;
+      v16 = *(_DWORD *)(*(_DWORD *)this + 1888);
+    }
+    if ( v16 == 71 )
+    {
+      LawnApp::DelayLoadBackgroundResource(v15, "DelayLoad_Background3");
+      Zombie::PreloadZombieResources(0);
+      Zombie::PreloadZombieResources(2);
+      Zombie::PreloadZombieResources(4);
+      Zombie::PreloadZombieResources(12);
+      Plant::PreloadPlantResources(1);
+      Plant::PreloadPlantResources(0);
+      Plant::PreloadPlantResources(17);
+      Plant::PreloadPlantResources(18);
+      Plant::PreloadPlantResources(16);
+      Plant::PreloadPlantResources(22);
+      Plant::PreloadPlantResources(21);
+      Plant::PreloadPlantResources(19);
+    }
+    CutScene::PlaceStreetZombies(this);
+    result = *((_DWORD *)this + 1);
+    *(_DWORD *)(result + 22748) = 0;
+  }
+  return result;
+}
+
+
+1995. __ZN8CutScene6UpdateEb  (Address: 0xd3da0)
+伪c代码:
+void __fastcall CutScene::Update(CutScene *this, bool a2)
+{
+  LawnApp *v3; // r0
+  int v4; // r2
+  int v5; // r0
+  int v6; // r2
+  _BOOL4 v7; // r1
+  LawnApp *v8; // r0
+  int v9; // r2
+  int v10; // r2
+  _DWORD *v11; // r5
+  _DWORD *v12; // r6
+  int v13; // r1
+  Sexy *v14; // r0
+  int v15; // r0
+  unsigned int v16; // r1
+
+  if ( !*((_BYTE *)this + 65) )
+  {
+    v3 = *(LawnApp **)this;
+    if ( *((_DWORD *)v3 + 473) == 2 )
+    {
+      v4 = *((_DWORD *)this + 8);
+      if ( v4 >= 1
+        && *((_DWORD *)this + 2) < dword_5E1A1C + v4
+        && (!*(_BYTE *)(*((_DWORD *)this + 1) + 684) || *((_DWORD *)v3 + 472) != 70) )
+      {
+        LawnApp::UpdateCrazyDave(v3, a2);
+      }
+    }
+    v5 = *((_DWORD *)this + 1);
+    if ( !*(_BYTE *)(v5 + 684) )
+    {
+      v6 = *(_DWORD *)(*(_DWORD *)this + 1892);
+      if ( v6 == 2 )
+      {
+        if ( *(_DWORD *)(*(_DWORD *)this + 1888) == 26 )
+        {
+          CutScene::PlaceLawnItems((unsigned int)this);
+          v5 = *((_DWORD *)this + 1);
+        }
+        if ( *(_DWORD *)(v5 + 22200) )
+        {
+          if ( !*((_BYTE *)this + 52) )
+            CutScene::PreloadResources(this);
+          if ( !*((_BYTE *)this + 53) )
+            CutScene::PlaceStreetZombies(this);
+          if ( CutScene::IsNonScrollingCutscene((LawnApp **)this)
+            || !Board::ChooseSeedsOnCurrentLevel(*((LawnApp ***)this + 1)) )
+          {
+            CutScene::PlaceLawnItems((unsigned int)this);
+          }
+          v7 = 1;
+          v8 = *(LawnApp **)this;
+          if ( !*((_BYTE *)this + 44) )
+          {
+            v7 = 1;
+            if ( *((_DWORD *)v8 + 493) == -1 )
+            {
+              v9 = *(_DWORD *)(*((_DWORD *)this + 1) + 22220);
+              v7 = 1;
+              if ( (unsigned int)(v9 - 15) >= 3 )
+                v7 = v9 == 31;
+            }
+          }
+          v10 = *((_DWORD *)v8 + 472);
+          if ( v10 == 71 )
+          {
+            *((_DWORD *)this + 2) += 10;
+            CutScene::UpdateIntro(this);
+          }
+          else
+          {
+            if ( v10 == 70 && *((_DWORD *)v8 + 490) > 1u || v7 )
+            {
+              v11 = (_DWORD *)((char *)this + 8);
+              v12 = (_DWORD *)((char *)this + 32);
+            }
+            else
+            {
+              v11 = (_DWORD *)((char *)this + 8);
+              v13 = *((_DWORD *)this + 2) + 10;
+              *((_DWORD *)this + 2) = v13;
+              v12 = (_DWORD *)((char *)this + 32);
+              if ( v13 == dword_5E1A88 + *((_DWORD *)this + 8)
+                && Board::ChooseSeedsOnCurrentLevel(*((LawnApp ***)this + 1)) )
+              {
+                *(_BYTE *)(*(_DWORD *)(*(_DWORD *)this + 1840) + 77) = 1;
+                *((_BYTE *)this + 44) = 1;
+                v14 = (Sexy *)(*(int (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(*(_DWORD *)this + 768) + 36))(
+                                *(_DWORD *)(*(_DWORD *)this + 768),
+                                *(_DWORD *)(*(_DWORD *)this + 1840));
+                Sexy::SexyAppBridge_DisableMultiTouch(v14);
+              }
+            }
+            if ( *v11 < dword_5E1AC4
+                      + *((_DWORD *)this + 9)
+                      + *((_DWORD *)this + 3)
+                      + *((_DWORD *)this + 4)
+                      + *v12
+                      + *((_DWORD *)this + 6)
+                      + *((_DWORD *)this + 7)
+                      + *((_DWORD *)this + 5) )
+            {
+              CutScene::AnimateBoard(this);
+            }
+            else
+            {
+              Board::RemoveCutsceneZombies(*((Board **)this + 1));
+              v15 = *((_DWORD *)this + 1);
+              if ( *(_DWORD *)(v15 + 22220) != 22 )
+                *(_BYTE *)(*(_DWORD *)(v15 + 344) + 225) = 0;
+              if ( !LawnApp::IsWhackAZombieLevel(*(LawnApp **)this)
+                && !LawnApp::IsWallnutBowlingLevel(*(LawnApp **)this) )
+              {
+                v16 = *(_DWORD *)(*(_DWORD *)this + 1888) - 20;
+                if ( (v16 > 0x18 || ((1 << v16) & 0x1800009) == 0)
+                  && !LawnApp::IsIZombieLevel(*(LawnApp **)this)
+                  && (!LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this)
+                   || *(int *)(*((_DWORD *)this + 1) + 22168) >= 5)
+                  && *(_DWORD *)(*(_DWORD *)this + 1888) != 31 )
+                {
+                  *(_BYTE *)(*((_DWORD *)this + 1) + 22333) = 1;
+                }
+              }
+              LawnApp::StartPlaying(*(LawnApp **)this);
+            }
+          }
+        }
+      }
+      else if ( v6 == 4 )
+      {
+        *((_DWORD *)this + 2) += 10;
+        CutScene::UpdateZombiesWon(this);
+      }
+    }
+  }
+}
+
+
+1996. __ZN8CutScene11CancelIntroEv  (Address: 0xd4104)
+伪c代码:
+int __fastcall CutScene::CancelIntro(CutScene *this)
+{
+  int v2; // r1
+  LawnApp **v3; // r6
+  int v4; // r0
+  int v5; // r1
+  LawnApp *v6; // r0
+  int v7; // r0
+  int v8; // r1
+  int result; // r0
+  unsigned int v10; // r1
+  _DWORD *v11; // r0
+  Plant *v12[5]; // [sp+0h] [bp-14h] BYREF
+
+  CutScene::PreloadResources(this);
+  CutScene::PlaceStreetZombies(this);
+  v2 = *((_DWORD *)this + 8);
+  if ( *((_DWORD *)this + 2) < dword_5E1A1C + v2 )
+  {
+    *((_DWORD *)this + 2) = v2 + dword_5E1A88 - 20;
+    if ( !CutScene::IsNonScrollingCutscene((LawnApp **)this) )
+      (*(void (__fastcall **)(_DWORD, int, _DWORD))(**((_DWORD **)this + 1) + 192))(
+        *((_DWORD *)this + 1),
+        Sexy::BOARD_OFFSET - Sexy::BACKGROUND_IMAGE_WIDTH + Sexy::Global_Screen_Width,
+        0);
+    v4 = *((_DWORD *)this + 1);
+    if ( *(_DWORD *)(*(_DWORD *)(v4 + 336) + 524) == 14 )
+      Board::ClearAdvice(v4, -1);
+    v5 = *((_DWORD *)this + 10);
+    v3 = (LawnApp **)this;
+    if ( v5 != -1 )
+    {
+      v6 = *(LawnApp **)this;
+      if ( !*(_DWORD *)(*(_DWORD *)this + 1960) )
+      {
+        LawnApp::CrazyDaveEnter(v6);
+        v6 = *(LawnApp **)this;
+        v5 = *((_DWORD *)this + 10);
+      }
+      *((_DWORD *)v6 + 493) = v5;
+      v3 = (LawnApp **)this;
+    }
+    while ( *(_DWORD *)(*(_DWORD *)this + 1972) != -1 )
+      CutScene::AdvanceCrazyDaveDialog((Board **)this, 1);
+    v7 = *((_DWORD *)this + 1);
+    if ( *(_DWORD *)(v7 + 22168) == 5 )
+    {
+      v12[0] = 0;
+      if ( Board::IteratePlants(v7, (int)v12) )
+      {
+        do
+          Plant::Die(v12[0]);
+        while ( Board::IteratePlants(*((_DWORD *)this + 1), (int)v12) );
+      }
+      *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 1) + 672) + 104) = 1;
+    }
+  }
+  else
+  {
+    v3 = (LawnApp **)this;
+  }
+  LawnApp::CrazyDaveDie(*v3);
+  v8 = *((_DWORD *)this + 8);
+  if ( *((_DWORD *)this + 2) <= dword_5E1A98 + v8 )
+  {
+    result = Board::ChooseSeedsOnCurrentLevel(*((LawnApp ***)this + 1));
+    if ( result )
+      return result;
+    v8 = *((_DWORD *)this + 8);
+  }
+  *((_DWORD *)this + 2) = *((_DWORD *)this + 9)
+                        + dword_5E1AC4
+                        + *((_DWORD *)this + 3)
+                        + *((_DWORD *)this + 4)
+                        + v8
+                        + *((_DWORD *)this + 6)
+                        + *((_DWORD *)this + 7)
+                        + *((_DWORD *)this + 5)
+                        - 20;
+  CutScene::PlaceLawnItems((unsigned int)this);
+  if ( LawnApp::IsStormyNightLevel(*v3) )
+    *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 672) + 92) = 0;
+  if ( LawnApp::IsFinalBossLevel(*v3) )
+    Challenge::PlayBossEnter(*(Challenge **)(*((_DWORD *)this + 1) + 672));
+  if ( !LawnApp::IsChallengeWithoutSeedBank(*v3) )
+    SeedBank::Move(*(SeedBank **)(*((_DWORD *)this + 1) + 340), Sexy::AdditionXForBoost, 0);
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1804) = 1;
+  if ( !LawnApp::IsWhackAZombieLevel(*v3) && !LawnApp::IsWallnutBowlingLevel(*v3) )
+  {
+    v10 = *((_DWORD *)*v3 + 472) - 20;
+    if ( (v10 > 0x18 || ((1 << v10) & 0x1800009) == 0)
+      && !LawnApp::IsIZombieLevel(*v3)
+      && (!LawnApp::IsFirstTimeAdventureMode(*v3) || *(int *)(*((_DWORD *)this + 1) + 22168) >= 5)
+      && *((_DWORD *)*v3 + 472) != 31 )
+    {
+      *(_BYTE *)(*((_DWORD *)this + 1) + 22333) = 1;
+    }
+  }
+  if ( LawnApp::IsFinalBossLevel(*v3) )
+    Music::StartGameMusic(*((Music **)*v3 + 488));
+  v11 = (_DWORD *)*((_DWORD *)this + 1);
+  if ( (int)v11[455] >= 1 )
+  {
+    v11[455] = 0;
+    *(_DWORD *)(*((_DWORD *)this + 1) + 1816) = 0;
+    v11 = (_DWORD *)*((_DWORD *)this + 1);
+  }
+  if ( v11[5555] != 22 )
+    *(_BYTE *)(v11[86] + 225) = 0;
+  return TodFoley::StopFoley(*((_DWORD *)*v3 + 463), 32);
+}
+
+
+1997. __ZN8CutScene9MouseDownEii  (Address: 0xd447c)
+伪c代码:
+void __fastcall CutScene::MouseDown(CutScene *this, int a2, int a3)
+{
+  int v3; // r1
+  int v4; // r1
+
+  v3 = *(_DWORD *)this;
+  if ( *(_BYTE *)(*(_DWORD *)this + 1885) && *(_DWORD *)(v3 + 1888) == 70 )
+  {
+    if ( *((int *)this + 14) >= 2 )
+      *((_DWORD *)this + 14) = 1;
+  }
+  else if ( *(_DWORD *)(v3 + 1892) == 2
+         && (v4 = *((_DWORD *)this + 8), v4 >= 1)
+         && *((_DWORD *)this + 2) < dword_5E1A1C + v4 )
+  {
+    CutScene::AdvanceCrazyDaveDialog((Board **)this, 0);
+  }
+  else if ( *(_BYTE *)(*(_DWORD *)this + 1885) )
+  {
+    CutScene::CancelIntro(this);
+  }
+}
+
+
+1998. __ZN8CutScene15StartLevelIntroEv  (Address: 0xd4504)
+伪c代码:
+void __fastcall CutScene::StartLevelIntro(CutScene *this)
+{
+  SeedBank *v2; // r6
+  int v3; // r8
+  int Height; // r0
+  int v5; // r0
+  int v6; // r1
+  int v7; // r0
+  int v8; // r1
+  bool v9; // zf
+  int v10; // r0
+  int IsSurvivalMode; // r0
+  int v12; // r1
+  LawnApp *v13; // r0
+  int v14; // r4
+  unsigned int v15; // r0
+  int ItemCost; // r0
+  int v17; // r0
+  int v18; // r0
+  int v19; // r4
+  unsigned int v20; // r4
+  LawnApp *v21; // r0
+  int v22; // r1
+  int v23; // r1
+  int v24; // r1
+  int *v25; // r4
+  void (__fastcall *v26)(int *, int, _DWORD); // r6
+  int v27; // r0
+  int v28; // r0
+  LawnApp *v29; // r1
+  int v30; // r1
+  int v31; // r1
+  unsigned int v32; // r0
+  Music **v33; // r0
+  int v34; // r1
+  int IsFinalBossLevel; // r0
+  Music *v36; // r2
+  int IsFirstTimeAdventureMode; // [sp+4h] [bp-DCh]
+  int v38; // [sp+8h] [bp-D8h]
+  _BYTE v40[8]; // [sp+10h] [bp-D0h] BYREF
+  _BYTE v41[8]; // [sp+18h] [bp-C8h] BYREF
+  _BYTE v42[8]; // [sp+20h] [bp-C0h] BYREF
+  _BYTE v43[8]; // [sp+28h] [bp-B8h] BYREF
+  _BYTE v44[8]; // [sp+30h] [bp-B0h] BYREF
+  _BYTE v45[8]; // [sp+38h] [bp-A8h] BYREF
+  _BYTE v46[8]; // [sp+40h] [bp-A0h] BYREF
+  _BYTE v47[8]; // [sp+48h] [bp-98h] BYREF
+
+  *((_DWORD *)this + 2) = 0;
+  v2 = *(SeedBank **)(*((_DWORD *)this + 1) + 340);
+  v3 = Sexy::AdditionXForBoost + Sexy::CutScene_SeedBank_Offset_X;
+  Height = Sexy::Image::GetHeight((Sexy::Image *)Sexy::IMAGE_SUNBANK);
+  SeedBank::Move(v2, v3, -Height);
+  *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 1) + 344) + 225) = 1;
+  *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 1) + 352) + 225) = 1;
+  *(_BYTE *)(*(_DWORD *)(*(_DWORD *)this + 1840) + 77) = 0;
+  (*(void (__fastcall **)(_DWORD, _DWORD, int))(**(_DWORD **)(*(_DWORD *)this + 1840) + 192))(
+    *(_DWORD *)(*(_DWORD *)this + 1840),
+    0,
+    Sexy::SEED_CHOOSER_OFFSETSCREEN_OFFSET);
+  *(_BYTE *)(*(_DWORD *)(*(_DWORD *)(*(_DWORD *)this + 1840) + 188) + 225) = 1;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 22333) = 0;
+  *(_DWORD *)(*(_DWORD *)(*((_DWORD *)this + 1) + 340) + 1096) = 255;
+  *((_BYTE *)this + 53) = 0;
+  *((_BYTE *)this + 52) = 0;
+  *((_BYTE *)this + 54) = 0;
+  (*(void (__fastcall **)(_DWORD, _DWORD))(**(_DWORD **)(*(_DWORD *)this + 768) + 36))(
+    *(_DWORD *)(*(_DWORD *)this + 768),
+    *((_DWORD *)this + 1));
+  IsFirstTimeAdventureMode = LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this);
+  v38 = *((_DWORD *)this + 1);
+  if ( IsFirstTimeAdventureMode && ((v5 = *(_DWORD *)(v38 + 22168), (unsigned int)(v5 - 1) < 2) || v5 == 4) )
+  {
+    v6 = 0;
+    *((_DWORD *)this + 3) = dword_5E1AAC - dword_5E1AA8;
+  }
+  else
+  {
+    *((_DWORD *)this + 3) = 0;
+    v6 = 1000;
+  }
+  *(_DWORD *)(v38 + 22172) = v6;
+  *((_DWORD *)this + 4) = 0;
+  *(_BYTE *)(*((_DWORD *)this + 1) + 1804) = 0;
+  if ( Board::StageHasGraveStones(*((LawnApp ***)this + 1)) )
+  {
+    if ( (LawnApp::IsAdventureMode(*(LawnApp **)this) || LawnApp::IsQuickPlayMode(*(LawnApp **)this))
+      && LawnApp::IsWhackAZombieLevel(*(LawnApp **)this) )
+    {
+      v7 = 0;
+      goto LABEL_14;
+    }
+    if ( !LawnApp::IsSurvivalMode(*(LawnApp **)this)
+      || *(int *)(*(_DWORD *)(*((_DWORD *)this + 1) + 672) + 112) < 1
+      || *(_DWORD *)(*(_DWORD *)this + 1892) != 2 )
+    {
+      v7 = dword_5E1AB4 - dword_5E1AB0;
+LABEL_14:
+      *((_DWORD *)this + 4) = v7;
+    }
+  }
+  if ( LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this) && *(int *)(*((_DWORD *)this + 1) + 22168) < 3 )
+  {
+    *((_DWORD *)this + 5) = 0;
+  }
+  else
+  {
+    if ( LawnApp::IsShovelLevel(*(LawnApp **)this)
+      || LawnApp::IsSquirrelLevel(*(LawnApp **)this)
+      || LawnApp::IsWallnutBowlingLevel(*(LawnApp **)this) )
+    {
+      goto LABEL_28;
+    }
+    v8 = *(_DWORD *)(*(_DWORD *)this + 1888);
+    v9 = v8 == 30;
+    if ( v8 != 30 )
+      v9 = v8 == 44;
+    if ( v9
+      || LawnApp::IsIZombieLevel(*(LawnApp **)this)
+      || LawnApp::IsWhackAZombieLevel(*(LawnApp **)this)
+      || LawnApp::IsScaryPotterLevel(*(LawnApp **)this)
+      || *(_DWORD *)(*(_DWORD *)this + 1888) == 122 && *(int *)(*(_DWORD *)(*((_DWORD *)this + 1) + 672) + 112) >= 1 )
+    {
+LABEL_28:
+      v10 = 0;
+    }
+    else
+    {
+      v10 = dword_5E1ABC - dword_5E1AB8;
+    }
+    *((_DWORD *)this + 5) = v10;
+  }
+  *((_DWORD *)this + 9) = 0;
+  IsSurvivalMode = LawnApp::IsSurvivalMode(*(LawnApp **)this);
+  v12 = *((_DWORD *)this + 1);
+  if ( !IsSurvivalMode
+    || *(int *)(*(_DWORD *)(v12 + 672) + 112) < 1
+    || (v13 = *(LawnApp **)this, *(_DWORD *)(*(_DWORD *)this + 1892) != 2) )
+  {
+    *((_DWORD *)this + 9) = 550;
+    v13 = *(LawnApp **)this;
+  }
+  v14 = *(_DWORD *)(v12 + 22712);
+  if ( LawnApp::IsFirstTimeAdventureMode(v13) && *(_DWORD *)(*((_DWORD *)this + 1) + 22168) == 11 )
+  {
+    v19 = 201;
+    goto LABEL_60;
+  }
+  if ( LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this)
+    && *(_DWORD *)(*((_DWORD *)this + 1) + 22168) == 12
+    && (int)PlayerInfo::GetCoins(*(PlayerInfo **)(*(_DWORD *)this + 1936), 0, 1) < 75 )
+  {
+    v19 = 1401;
+    goto LABEL_60;
+  }
+  if ( LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this) )
+  {
+    v15 = *(_DWORD *)(*((_DWORD *)this + 1) + 22168);
+    if ( v15 - 13 <= 0xB && (v15 > 0x15 || ((1 << v15) & 0x308000) == 0) )
+    {
+      ItemCost = StoreScreen::GetItemCost(13);
+      if ( !*(_DWORD *)(*(_DWORD *)(*(_DWORD *)this + 1936) + 908)
+        && PlayerInfo::GetCoins(*(PlayerInfo **)(*(_DWORD *)this + 1936), 0, 1) >= ItemCost
+        && *(int *)(*(_DWORD *)(*(_DWORD *)this + 1936) + 1192) < 2 )
+      {
+        v19 = 1501;
+        goto LABEL_60;
+      }
+    }
+  }
+  if ( LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this) )
+  {
+    v17 = *(_DWORD *)(*((_DWORD *)this + 1) + 22168);
+    if ( (unsigned int)(v17 - 16) <= 8 && (unsigned int)(v17 - 20) >= 2 )
+    {
+      v18 = StoreScreen::GetItemCost(13);
+      if ( *(_DWORD *)(*(_DWORD *)(*(_DWORD *)this + 1936) + 908) == 1
+        && PlayerInfo::GetCoins(*(PlayerInfo **)(*(_DWORD *)this + 1936), 0, 1) >= v18
+        && *(int *)(*(_DWORD *)(*(_DWORD *)this + 1936) + 1192) < 2 )
+      {
+        v19 = 1551;
+        goto LABEL_60;
+      }
+    }
+  }
+  if ( LawnApp::IsWallnutBowlingLevel(*(LawnApp **)this) && LawnApp::IsAdventureMode(*(LawnApp **)this) )
+  {
+    if ( LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this) )
+    {
+      *((_DWORD *)this + 10) = 2400;
+    }
+    else
+    {
+      *((_DWORD *)this + 10) = 2411;
+      *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 1) + 672) + 104) = 1;
+    }
+    *(_BYTE *)(*((_DWORD *)this + 1) + 22333) = 1;
+    goto LABEL_104;
+  }
+  if ( PlayerInfo::GetLevel(*(PlayerInfo **)(*(_DWORD *)this + 1936), 0) == 3
+    && LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this) )
+  {
+    v19 = 4010;
+    goto LABEL_60;
+  }
+  if ( *(_DWORD *)(*(_DWORD *)this + 1888) == 126 )
+  {
+    v19 = 4020;
+LABEL_60:
+    *((_DWORD *)this + 10) = v19;
+    goto LABEL_104;
+  }
+  if ( LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this) && *(_DWORD *)(*((_DWORD *)this + 1) + 22168) == 21 )
+  {
+    v19 = 501;
+    goto LABEL_60;
+  }
+  if ( LawnApp::IsWhackAZombieLevel(*(LawnApp **)this) && LawnApp::IsAdventureMode(*(LawnApp **)this) )
+  {
+    v19 = 401;
+    goto LABEL_60;
+  }
+  if ( LawnApp::IsLittleTroubleLevel(*(LawnApp **)this) && LawnApp::IsAdventureMode(*(LawnApp **)this) )
+  {
+    v19 = 701;
+    goto LABEL_60;
+  }
+  if ( LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this) && *(_DWORD *)(*((_DWORD *)this + 1) + 22168) == 31 )
+  {
+    v19 = 801;
+    goto LABEL_60;
+  }
+  if ( LawnApp::IsScaryPotterLevel(*(LawnApp **)this) && LawnApp::IsAdventureMode(*(LawnApp **)this) )
+  {
+    v19 = 2500;
+    goto LABEL_60;
+  }
+  if ( LawnApp::IsStormyNightLevel(*(LawnApp **)this) && LawnApp::IsAdventureMode(*(LawnApp **)this) )
+  {
+    v19 = 1101;
+    goto LABEL_60;
+  }
+  if ( LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this) && *(_DWORD *)(*((_DWORD *)this + 1) + 22168) == 41 )
+  {
+    v19 = 1201;
+    goto LABEL_60;
+  }
+  if ( LawnApp::IsBungeeBlitzLevel(*(LawnApp **)this) && LawnApp::IsAdventureMode(*(LawnApp **)this) )
+  {
+    v19 = 1301;
+    goto LABEL_60;
+  }
+  if ( !LawnApp::IsFirstTimeAdventureMode(*(LawnApp **)this)
+    && !LawnApp::IsQuickPlayMode(*(LawnApp **)this)
+    && *(_DWORD *)(*((_DWORD *)this + 1) + 22168) == 1 )
+  {
+    v23 = 1601;
+LABEL_93:
+    *((_DWORD *)this + 10) = v23;
+    goto LABEL_104;
+  }
+  v20 = v14 - 2;
+  v21 = *(LawnApp **)this;
+  v22 = *(_DWORD *)(*(_DWORD *)this + 1888);
+  switch ( v22 )
+  {
+    case '2':
+      if ( !LawnApp::HasBeatenChallenge(v21, 50) )
+      {
+        v19 = 3000;
+        goto LABEL_60;
+      }
+      v21 = *(LawnApp **)this;
+      v22 = *(_DWORD *)(*(_DWORD *)this + 1888);
+      break;
+    case '<':
+      v23 = 2200;
+      goto LABEL_93;
+    case 'F':
+      *((_DWORD *)this + 10) = 3300;
+      *((_BYTE *)this + 64) = 1;
+      *(_BYTE *)(*(_DWORD *)(*((_DWORD *)this + 1) + 344) + 225) = 0;
+      goto LABEL_104;
+  }
+  if ( v22 == 31 )
+  {
+    if ( !LawnApp::HasBeatenChallenge(v21, 31) )
+    {
+      v19 = 3010;
+      goto LABEL_60;
+    }
+    v21 = *(LawnApp **)this;
+  }
+  if ( LawnApp::IsFinalBossLevel(v21) && LawnApp::IsAdventureMode(*(LawnApp **)this) && v20 >= 2 )
+    *((_DWORD *)this + 10) = 2300;
+LABEL_104:
+  if ( *((_DWORD *)this + 10) != -1 )
+  {
+    *((_DWORD *)this + 8) = dword_5E1A80 - 1500;
+    if ( LawnApp::IsFinalBossLevel(*(LawnApp **)this) )
+    {
+      if ( LawnApp::IsAdventureMode(*(LawnApp **)this) )
+        *((_DWORD *)this + 8) += 4000;
+    }
+  }
+  if ( Board::StageHasFog(*((LawnApp ***)this + 1)) )
+    *((_DWORD *)this + 6) = dword_5E1AC0 + 2000 - dword_5E1AB8 - *((_DWORD *)this + 9) - *((_DWORD *)this + 3);
+  else
+    *((_DWORD *)this + 6) = 0;
+  v9 = LawnApp::IsFinalBossLevel(*(LawnApp **)this) == 0;
+  v24 = 4000;
+  if ( v9 )
+    v24 = 0;
+  *((_DWORD *)this + 7) = v24;
+  if ( CutScene::IsScrolledLeftAtStart((LawnApp **)this) )
+  {
+    v25 = (int *)*((_DWORD *)this + 1);
+    v26 = *(void (__fastcall **)(int *, int, _DWORD))(*v25 + 192);
+    v27 = Sexy::Scale((Sexy *)Sexy::BOARD_OFFSET, *v25);
+    v26(v25, v27, 0);
+  }
+  if ( CutScene::IsNonScrollingCutscene((LawnApp **)this) && !*((_DWORD *)this + 8) )
+  {
+    CutScene::CancelIntro(this);
+  }
+  else
+  {
+    if ( LawnApp::IsFinalBossLevel(*(LawnApp **)this)
+      || LawnApp::IsScaryPotterLevel(*(LawnApp **)this)
+      || LawnApp::IsWallnutBowlingLevel(*(LawnApp **)this) )
+    {
+      CutScene::PreloadResources(this);
+      CutScene::PlaceLawnItems((unsigned int)this);
+    }
+    std::wstring::basic_string(v40);
+    if ( *((int *)this + 8) <= 0 && *(_DWORD *)(*(_DWORD *)this + 1888) != 71 )
+    {
+      v28 = LawnApp::IsSurvivalMode(*(LawnApp **)this);
+      v29 = *(LawnApp **)this;
+      if ( v28 )
+      {
+        v30 = *(_DWORD *)(LawnApp::GetCurrentChallengeDef(v29) + 20);
+        std::wstring::operator=(v40, v30);
+      }
+      else if ( !*((_DWORD *)v29 + 472) || LawnApp::IsQuickPlayMode(v29) )
+      {
+        v32 = *(_DWORD *)(*((_DWORD *)this + 1) + 22164);
+        if ( v32 > 1 )
+        {
+          if ( v32 - 2 > 1 )
+          {
+            if ( v32 - 4 > 1 )
+            {
+              if ( v32 - 9 > 1 )
+              {
+                if ( v32 == 11 )
+                {
+                  TodStringTranslate((int)v45, unk_4DBEA8);
+                  std::wstring::operator=(v40, v45);
+                  std::wstring::~wstring(v45);
+                }
+              }
+              else
+              {
+                TodStringTranslate((int)v44, unk_4DBE68);
+                std::wstring::operator=(v40, v44);
+                std::wstring::~wstring(v44);
+              }
+            }
+            else
+            {
+              TodStringTranslate((int)v43, unk_4DBEF4);
+              std::wstring::operator=(v40, v43);
+              std::wstring::~wstring(v43);
+            }
+          }
+          else
+          {
+            TodStringTranslate((int)v42, unk_4DBEA8);
+            std::wstring::operator=(v40, v42);
+            std::wstring::~wstring(v42);
+          }
+        }
+        else
+        {
+          TodStringTranslate((int)v41, unk_4DBE68);
+          std::wstring::operator=(v40, v41);
+          std::wstring::~wstring(v41);
+        }
+      }
+      else
+      {
+        v31 = *(_DWORD *)(LawnApp::GetCurrentChallengeDef(*(LawnApp **)this) + 20);
+        std::wstring::operator=(v40, v31);
+      }
+    }
+    Sexy::StringToWString((Sexy *)v47, (const std::string *)(*(_DWORD *)(*(_DWORD *)this + 1936) + 36));
+    TodReplaceString((int)v46, (int)v40, unk_4DBF30);
+    std::wstring::operator=(v40, v46);
+    std::wstring::~wstring(v46);
+    std::wstring::~wstring(v47);
+    if ( !std::wstring::empty(v40) )
+      Board::DisplayAdvice(*((_DWORD *)this + 1), (int)v40, 14, -1, 0);
+    v33 = *(Music ***)this;
+    v34 = *(_DWORD *)(*(_DWORD *)this + 1888);
+    if ( v34 == 71 )
+    {
+      Music::MakeSureMusicIsPlaying(v33[488], 3);
+    }
+    else if ( v34 == 70 )
+    {
+      Music::StopAllMusic(v33[488]);
+    }
+    else if ( *((int *)this + 8) < 1 )
+    {
+      IsFinalBossLevel = LawnApp::IsFinalBossLevel((LawnApp *)v33);
+      v36 = *(Music **)(*(_DWORD *)this + 1952);
+      if ( IsFinalBossLevel )
+        Music::StopAllMusic(v36);
+      else
+        Music::MakeSureMusicIsPlaying(v36, 6);
+    }
+    else
+    {
+      Music::MakeSureMusicIsPlaying(v33[488], 7);
+    }
+    std::wstring::~wstring(v40);
+  }
+}
+
+
+1999. __GLOBAL__I__ZN8CutSceneC2Ev  (Address: 0xd5758)
+伪c代码:
+int __fastcall `global constructor keyed to'CutScene::CutScene(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

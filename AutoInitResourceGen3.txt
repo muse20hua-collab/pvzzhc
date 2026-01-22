@@ -1,0 +1,58 @@
+
+9364. __ZN4Sexy20AutoInitResourceGen3C2ERKSsRKNS_10ResGenInfoE  (Address: 0x37de10)
+伪c代码:
+void __fastcall Sexy::AutoInitResourceGen3::AutoInitResourceGen3(
+        Sexy::AutoInitResourceGen3 *this,
+        const std::string *a2,
+        const Sexy::ResGenInfo *a3)
+{
+  _DWORD *v3; // r0
+  int v4; // r4
+  int v5; // r5
+  int v6; // r4
+  _BYTE v9[8]; // [sp+10h] [bp-98h] BYREF
+
+  if ( !Sexy::gResourceManagerInfo )
+  {
+    v3 = (_DWORD *)operator new(0x18u);
+    v3[2] = 0;
+    v3[3] = 0;
+    v3[4] = 0;
+    v3[5] = 0;
+    v3[1] = 0;
+    v3[3] = v3 + 1;
+    v3[4] = v3 + 1;
+    Sexy::gResourceManagerInfo = (int)v3;
+  }
+  std::string::string((std::string *)v9, a2);
+  v4 = 0;
+  v5 = std::string::length((std::string *)v9);
+  while ( v4 < v5 )
+  {
+    if ( *(_BYTE *)std::string::operator[](v9, v4) == 92 )
+      *(_BYTE *)std::string::operator[](v9, v4) = 47;
+    ++v4;
+  }
+  v6 = std::map<std::string,Sexy::ResGenInfo>::operator[](Sexy::gResourceManagerInfo, v9);
+  std::string::operator=(v6, a3);
+  *(_DWORD *)(v6 + 4) = *((_DWORD *)a3 + 1);
+  *(_DWORD *)(v6 + 8) = *((_DWORD *)a3 + 2);
+  std::string::operator=(v6 + 12, (char *)a3 + 12);
+  std::string::operator=(v6 + 16, (char *)a3 + 16);
+  std::string::operator=(v6 + 20, (char *)a3 + 20);
+  std::vector<unsigned int>::operator=(v6 + 24, (char *)a3 + 24);
+  std::string::operator=(v6 + 36, (char *)a3 + 36);
+  std::string::~string((std::string *)v9);
+}
+
+
+9365. __ZN4Sexy20AutoInitResourceGen3C1ERKSsRKNS_10ResGenInfoE  (Address: 0x37e098)
+伪c代码:
+void __fastcall Sexy::AutoInitResourceGen3::AutoInitResourceGen3(
+        Sexy::AutoInitResourceGen3 *this,
+        const std::string *a2,
+        const Sexy::ResGenInfo *a3)
+{
+  Sexy::AutoInitResourceGen3::AutoInitResourceGen3(this, a2, a3);
+}
+

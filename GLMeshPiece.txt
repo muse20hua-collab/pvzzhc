@@ -1,0 +1,41 @@
+
+10169. __ZN4Sexy11GLMeshPieceD1Ev  (Address: 0x3feca4)
+伪c代码:
+void __fastcall Sexy::GLMeshPiece::~GLMeshPiece(Sexy::GLMeshPiece *this)
+{
+  void *v2; // r0
+  void *v3; // r0
+
+  *(_DWORD *)this = off_539EE4;
+  v2 = (void *)*((_DWORD *)this + 13);
+  if ( v2 )
+    operator delete[](v2);
+  v3 = (void *)*((_DWORD *)this + 14);
+  if ( v3 )
+    operator delete[](v3);
+  *((_DWORD *)this + 13) = 0;
+  *((_DWORD *)this + 14) = 0;
+  Sexy::MeshPiece::~MeshPiece(this);
+}
+
+
+10170. __ZN4Sexy11GLMeshPieceD0Ev  (Address: 0x3fecfc)
+伪c代码:
+void __fastcall Sexy::GLMeshPiece::~GLMeshPiece(Sexy::GLMeshPiece *this)
+{
+  void *v2; // r0
+  void *v3; // r0
+
+  *(_DWORD *)this = off_539EE4;
+  v2 = (void *)*((_DWORD *)this + 13);
+  if ( v2 )
+    operator delete[](v2);
+  v3 = (void *)*((_DWORD *)this + 14);
+  if ( v3 )
+    operator delete[](v3);
+  *((_DWORD *)this + 13) = 0;
+  *((_DWORD *)this + 14) = 0;
+  Sexy::MeshPiece::~MeshPiece(this);
+  operator delete(this);
+}
+

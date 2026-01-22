@@ -1,0 +1,235 @@
+
+7725. __ZN4Sexy15SexyTransform3DC1Ev  (Address: 0x30ecac)
+伪c代码:
+_DWORD *__fastcall Sexy::SexyTransform3D::SexyTransform3D(_DWORD *this)
+{
+  this[14] = 0;
+  this[13] = 0;
+  this[12] = 0;
+  this[11] = 0;
+  this[9] = 0;
+  this[8] = 0;
+  this[7] = 0;
+  this[6] = 0;
+  this[4] = 0;
+  this[3] = 0;
+  this[2] = 0;
+  this[1] = 0;
+  this[15] = 1065353216;
+  this[10] = 1065353216;
+  this[5] = 1065353216;
+  *this = 1065353216;
+  return this;
+}
+
+
+7727. __ZN4Sexy15SexyTransform3D9TranslateEfff  (Address: 0x30ed54)
+伪c代码:
+float __fastcall Sexy::SexyTransform3D::Translate(Sexy::SexyTransform3D *this, float a2, float a3, float a4)
+{
+  int v4; // s25
+  int v5; // s26
+  int v6; // s27
+  int v7; // s29
+  int v8; // s30
+  int v9; // s31
+  char *v11; // r9
+  float *v12; // r3
+  float v19; // s0
+  float v20; // s1
+  float v21; // s2
+  float v22; // s3
+  float v23; // s4
+  float v24; // s5
+  float v25; // s6
+  float v26; // s7
+  float v27; // s0
+  float v28; // s1
+  float v29; // s2
+  float v30; // s3
+  float result; // r0
+  float v33; // [sp+40h] [bp-88h]
+  float v34; // [sp+70h] [bp-58h]
+
+  v11 = (char *)this + 24;
+  v12 = (float *)this;
+  __asm { VMRS            R0, FPSCR }
+  _R0 = _R0 & 0xFFC8FFFF | 0x40000;
+  __asm { VMSR            FPSCR, R0 }
+  v19 = *v12;
+  v20 = v12[1];
+  v21 = v12[2];
+  v22 = v12[3];
+  v12 += 4;
+  v23 = *v12;
+  v24 = v12[1];
+  v25 = v12[2];
+  v26 = v12[3];
+  v12 += 4;
+  v33 = (float)((float)((float)(1.0 * v19) + (float)(0.0 * v20)) + (float)(0.0 * v21)) + (float)(a2 * v22);
+  v27 = *v12;
+  v28 = v12[1];
+  v29 = v12[2];
+  v30 = v12[3];
+  v34 = (float)((float)((float)(1.0 * v12[4]) + (float)(0.0 * v12[5])) + (float)(0.0 * v12[6])) + (float)(a2 * v12[7]);
+  __asm { VMRS            R0, FPSCR }
+  _R0 &= 0xFFC8FFFF;
+  __asm { VMSR            FPSCR, R0 }
+  *((_DWORD *)this + 5) = v7;
+  *(float *)this = v33;
+  *((_DWORD *)this + 1) = v4;
+  *((_DWORD *)this + 2) = v5;
+  *((_DWORD *)this + 3) = v6;
+  *((float *)this + 4) = (float)((float)((float)(1.0 * v23) + (float)(0.0 * v24)) + (float)(0.0 * v25))
+                       + (float)(a2 * v26);
+  *((_DWORD *)this + 11) = v6;
+  *(_DWORD *)v11 = v8;
+  *((_DWORD *)v11 + 1) = v9;
+  *((float *)v11 + 2) = (float)((float)((float)(1.0 * v27) + (float)(0.0 * v28)) + (float)(0.0 * v29))
+                      + (float)(a2 * v30);
+  *((_DWORD *)v11 + 3) = v4;
+  *((_DWORD *)v11 + 4) = v5;
+  result = v34;
+  *((float *)this + 12) = v34;
+  *((_DWORD *)this + 13) = v7;
+  *((_DWORD *)this + 14) = v8;
+  *((_DWORD *)this + 15) = v9;
+  return result;
+}
+
+
+7728. __ZN4Sexy15SexyTransform3D5ScaleEfff  (Address: 0x30ee8c)
+伪c代码:
+float __fastcall Sexy::SexyTransform3D::Scale(Sexy::SexyTransform3D *this, float a2, float a3, float a4)
+{
+  int v4; // s25
+  int v5; // s26
+  int v6; // s27
+  int v7; // s29
+  int v8; // s30
+  int v9; // s31
+  char *v11; // r9
+  float *v12; // r3
+  float v19; // s0
+  float v20; // s1
+  float v21; // s2
+  float v22; // s3
+  float v23; // s4
+  float v24; // s5
+  float v25; // s6
+  float v26; // s7
+  float v27; // s0
+  float v28; // s1
+  float v29; // s2
+  float v30; // s3
+  float result; // r0
+  float v33; // [sp+40h] [bp-88h]
+  float v34; // [sp+70h] [bp-58h]
+
+  v11 = (char *)this + 24;
+  v12 = (float *)this;
+  __asm { VMRS            R0, FPSCR }
+  _R0 = _R0 & 0xFFC8FFFF | 0x40000;
+  __asm { VMSR            FPSCR, R0 }
+  v19 = *v12;
+  v20 = v12[1];
+  v21 = v12[2];
+  v22 = v12[3];
+  v12 += 4;
+  v23 = *v12;
+  v24 = v12[1];
+  v25 = v12[2];
+  v26 = v12[3];
+  v12 += 4;
+  v33 = (float)((float)((float)(a2 * v19) + (float)(0.0 * v20)) + (float)(0.0 * v21)) + (float)(0.0 * v22);
+  v27 = *v12;
+  v28 = v12[1];
+  v29 = v12[2];
+  v30 = v12[3];
+  v34 = (float)((float)((float)(a2 * v12[4]) + (float)(0.0 * v12[5])) + (float)(0.0 * v12[6])) + (float)(0.0 * v12[7]);
+  __asm { VMRS            R0, FPSCR }
+  _R0 &= 0xFFC8FFFF;
+  __asm { VMSR            FPSCR, R0 }
+  *((_DWORD *)this + 5) = v7;
+  *(float *)this = v33;
+  *((_DWORD *)this + 1) = v4;
+  *((_DWORD *)this + 2) = v5;
+  *((_DWORD *)this + 3) = v6;
+  *((float *)this + 4) = (float)((float)((float)(a2 * v23) + (float)(0.0 * v24)) + (float)(0.0 * v25))
+                       + (float)(0.0 * v26);
+  *((_DWORD *)this + 11) = v6;
+  *(_DWORD *)v11 = v8;
+  *((_DWORD *)v11 + 1) = v9;
+  *((float *)v11 + 2) = (float)((float)((float)(a2 * v27) + (float)(0.0 * v28)) + (float)(0.0 * v29))
+                      + (float)(0.0 * v30);
+  *((_DWORD *)v11 + 3) = v4;
+  *((_DWORD *)v11 + 4) = v5;
+  result = v34;
+  *((float *)this + 12) = v34;
+  *((_DWORD *)this + 13) = v7;
+  *((_DWORD *)this + 14) = v8;
+  *((_DWORD *)this + 15) = v9;
+  return result;
+}
+
+
+7737. __ZN4Sexy15SexyTransform3D10RotateRadZEf  (Address: 0x30f5ec)
+伪c代码:
+float __fastcall Sexy::SexyTransform3D::RotateRadZ(Sexy::SexyTransform3D *this, float a2)
+{
+  int v2; // s25
+  int v3; // s26
+  int v4; // s27
+  int v5; // s29
+  int v6; // s30
+  int v7; // s31
+  float v17; // r12
+  float result; // r0
+  float v19; // [sp+0h] [bp-D0h]
+  float v20; // [sp+4h] [bp-CCh]
+  float v21; // [sp+60h] [bp-70h]
+  float v22; // [sp+70h] [bp-60h]
+
+  v19 = cosf(a2);
+  v20 = sinf(a2);
+  __asm { VMRS            R0, FPSCR }
+  _R0 = _R0 & 0xFFC8FFFF | 0x40000;
+  __asm { VMSR            FPSCR, R0 }
+  v21 = (float)((float)((float)(v19 * *((float *)this + 8))
+                      + (float)(COERCE_FLOAT(LODWORD(v20) ^ 0x80000000) * *((float *)this + 9)))
+              + (float)(0.0 * *((float *)this + 10)))
+      + (float)(0.0 * *((float *)this + 11));
+  v22 = (float)((float)((float)(v19 * *((float *)this + 12))
+                      + (float)(COERCE_FLOAT(LODWORD(v20) ^ 0x80000000) * *((float *)this + 13)))
+              + (float)(0.0 * *((float *)this + 14)))
+      + (float)(0.0 * *((float *)this + 15));
+  __asm { VMRS            R0, FPSCR }
+  _R0 &= 0xFFC8FFFF;
+  __asm { VMSR            FPSCR, R0 }
+  v17 = (float)((float)((float)(v19 * *((float *)this + 4))
+                      + (float)(COERCE_FLOAT(LODWORD(v20) ^ 0x80000000) * *((float *)this + 5)))
+              + (float)(0.0 * *((float *)this + 6)))
+      + (float)(0.0 * *((float *)this + 7));
+  *(float *)this = (float)((float)((float)(v19 * *(float *)this)
+                                 + (float)(COERCE_FLOAT(LODWORD(v20) ^ 0x80000000) * *((float *)this + 1)))
+                         + (float)(0.0 * *((float *)this + 2)))
+                 + (float)(0.0 * *((float *)this + 3));
+  *((_DWORD *)this + 1) = v2;
+  *((_DWORD *)this + 2) = v3;
+  *((_DWORD *)this + 3) = v4;
+  *((float *)this + 4) = v17;
+  *((_DWORD *)this + 5) = v5;
+  *((_DWORD *)this + 6) = v6;
+  *((_DWORD *)this + 7) = v7;
+  *((float *)this + 8) = v21;
+  *((_DWORD *)this + 9) = v2;
+  *((_DWORD *)this + 10) = v3;
+  *((_DWORD *)this + 11) = v4;
+  result = v22;
+  *((float *)this + 12) = v22;
+  *((_DWORD *)this + 13) = v5;
+  *((_DWORD *)this + 14) = v6;
+  *((_DWORD *)this + 15) = v7;
+  return result;
+}
+

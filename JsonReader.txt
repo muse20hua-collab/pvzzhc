@@ -1,0 +1,1334 @@
+
+8923. __ZN4Sexy10JsonReaderC1Ev  (Address: 0x362518)
+伪c代码:
+void __fastcall Sexy::JsonReader::JsonReader(Sexy::JsonReader *this)
+{
+  ;
+}
+
+
+8924. __ZN4Sexy10JsonReader11ScanCommentEv  (Address: 0x36251c)
+伪c代码:
+bool __fastcall Sexy::JsonReader::ScanComment(Sexy::JsonReader *this)
+{
+  _BOOL4 result; // r0
+  __int64 v3; // r2
+  int v4; // r12
+  int v5; // lr
+  unsigned __int8 *v6; // r12
+  unsigned __int8 *v7; // r3
+  int v8; // r0
+  char v9; // r4
+  int v10; // r2
+  int v11; // r3
+  unsigned int v12; // r12
+  char v13; // r5
+  int v14; // r6
+
+  result = 0;
+  v3 = *(_QWORD *)((char *)this + 12);
+  if ( HIDWORD(v3) >= (unsigned int)v3 )
+    return result;
+  v4 = (unsigned __int8)*(_BYTE *)HIDWORD(v3);
+  *((_DWORD *)this + 4) = HIDWORD(v3) + 1;
+  if ( v4 == 13 || v4 == 10 && *((_BYTE *)this + 28) != 13 )
+  {
+    v5 = 1;
+    ++*((_DWORD *)this + 5);
+  }
+  else
+  {
+    v5 = *((_DWORD *)this + 6) + 1;
+  }
+  *((_DWORD *)this + 6) = v5;
+  *((_BYTE *)this + 28) = v4;
+  if ( v4 != 47 )
+  {
+    result = 0;
+    if ( v4 != 42 )
+      return result;
+    v6 = (unsigned __int8 *)(HIDWORD(v3) + 1);
+    v7 = (unsigned __int8 *)(HIDWORD(v3) + 2);
+    LOBYTE(v8) = 42;
+    while ( 1 )
+    {
+      v9 = v8;
+      if ( (unsigned __int8 *)v3 == v6 )
+      {
+LABEL_22:
+        result = 0;
+        if ( (unsigned int)v6 < (unsigned int)v3 )
+        {
+          v10 = *v6;
+          *((_DWORD *)this + 4) = v6 + 1;
+          if ( v10 == 13 || v10 == 10 && v9 != 13 )
+          {
+            ++*((_DWORD *)this + 5);
+            v11 = 1;
+          }
+          else
+          {
+            v11 = v5 + 1;
+          }
+          *((_DWORD *)this + 6) = v11;
+          result = v10 == 47;
+          *((_BYTE *)this + 28) = v10;
+        }
+        return result;
+      }
+      if ( (unsigned int)v6 >= (unsigned int)v3 )
+      {
+        while ( 1 )
+          ;
+      }
+      v8 = *(v7 - 1);
+      *((_DWORD *)this + 4) = v7;
+      if ( v8 == 13 )
+        goto LABEL_18;
+      if ( v8 == 10 )
+        break;
+      *((_DWORD *)this + 6) = ++v5;
+      *((_BYTE *)this + 28) = v8;
+      if ( v8 == 42 )
+      {
+        v9 = 42;
+        if ( *v7 == 47 )
+        {
+          v6 = v7;
+          goto LABEL_22;
+        }
+      }
+LABEL_12:
+      ++v7;
+      ++v6;
+    }
+    if ( v9 == 13 )
+    {
+      ++v5;
+    }
+    else
+    {
+LABEL_18:
+      v5 = 1;
+      ++*((_DWORD *)this + 5);
+    }
+    *((_DWORD *)this + 6) = v5;
+    *((_BYTE *)this + 28) = v8;
+    goto LABEL_12;
+  }
+  v12 = HIDWORD(v3) + 1;
+  HIDWORD(v3) += 2;
+  v13 = 47;
+  do
+  {
+    result = 1;
+    if ( HIDWORD(v3) - (_DWORD)v3 == 1 )
+      break;
+    if ( v12 >= (unsigned int)v3 )
+    {
+      while ( 1 )
+        ;
+    }
+    v14 = *(unsigned __int8 *)(HIDWORD(v3) - 1);
+    *((_DWORD *)this + 4) = HIDWORD(v3);
+    if ( v14 == 13 || v14 == 10 && v13 != 13 )
+    {
+      ++*((_DWORD *)this + 5);
+      v5 = 1;
+    }
+    else
+    {
+      ++v5;
+    }
+    result = 1;
+    *((_DWORD *)this + 6) = v5;
+    *((_BYTE *)this + 28) = v14;
+    if ( v14 == 10 )
+      break;
+    ++v12;
+    ++HIDWORD(v3);
+    v13 = v14;
+  }
+  while ( v14 != 13 );
+  return result;
+}
+
+
+8925. __ZN4Sexy10JsonReader9ScanTokenERNS0_5TokenE  (Address: 0x362730)
+伪c代码:
+int __fastcall Sexy::JsonReader::ScanToken(Sexy::JsonReader *this, int *a2)
+{
+  __int64 v2; // r2
+  int v5; // r2
+  int i; // r3
+  int v7; // r12
+  int v8; // lr
+  unsigned int v9; // r12
+  int v10; // r2
+  unsigned __int8 *v11; // r1
+  int v12; // r0
+  int v13; // r0
+  __int64 v14; // r0
+  __int64 v15; // r0
+  char v16; // r2
+  __int64 v17; // r0
+  int v18; // r12
+  int v19; // lr
+  int v20; // r2
+  int v21; // r2
+  int v22; // r2
+  unsigned __int8 *v23; // r3
+  _BOOL4 v24; // r0
+  __int64 v25; // r0
+  int v26; // r1
+  int v27; // r0
+  char v28; // r12
+  unsigned int v29; // r12
+  char *v30; // r12
+  unsigned __int8 *v31; // r3
+  char *v32; // r12
+  unsigned __int8 *v33; // r3
+  char *v34; // r12
+  unsigned __int8 *v35; // r3
+  int result; // r0
+
+  v2 = *(_QWORD *)((char *)this + 12);
+  v5 = -(int)v2;
+  for ( i = HIDWORD(v2) + 1; i + v5 != 1; ++i )
+  {
+    v7 = *(unsigned __int8 *)(i - 1);
+    if ( v7 == 13 || v7 == 10 && *((_BYTE *)this + 28) != 13 )
+    {
+      ++*((_DWORD *)this + 5);
+      v8 = 1;
+    }
+    else
+    {
+      v8 = *((_DWORD *)this + 6) + 1;
+    }
+    *((_DWORD *)this + 6) = v8;
+    *((_BYTE *)this + 28) = v7;
+    v9 = (unsigned __int8)(v7 - 9);
+    if ( v9 > 0x17 || ((1 << v9) & 0x800013) == 0 )
+      break;
+    *((_DWORD *)this + 4) = i;
+  }
+  a2[1] = i - 1;
+  v10 = 0;
+  a2[3] = *((_DWORD *)this + 5);
+  a2[4] = *((_DWORD *)this + 6);
+  v11 = (unsigned __int8 *)*((_DWORD *)this + 4);
+  if ( (unsigned int)v11 < *((_DWORD *)this + 3) )
+  {
+    v10 = *v11;
+    *((_DWORD *)this + 4) = v11 + 1;
+    if ( v10 == 13 || v10 == 10 && *((_BYTE *)this + 28) != 13 )
+    {
+      ++*((_DWORD *)this + 5);
+      v12 = 1;
+    }
+    else
+    {
+      v12 = *((_DWORD *)this + 6) + 1;
+    }
+    *((_DWORD *)this + 6) = v12;
+    *((_BYTE *)this + 28) = v10;
+  }
+  if ( v10 <= 33 )
+  {
+    if ( !v10 )
+    {
+      v13 = 0;
+LABEL_83:
+      *a2 = v13;
+      goto LABEL_84;
+    }
+    goto LABEL_82;
+  }
+  if ( v10 > 90 )
+  {
+    if ( v10 <= 101 )
+    {
+      if ( v10 == 91 )
+      {
+        v13 = 3;
+        goto LABEL_83;
+      }
+      if ( v10 == 93 )
+      {
+        v13 = 4;
+        goto LABEL_83;
+      }
+LABEL_82:
+      v13 = 13;
+      goto LABEL_83;
+    }
+    if ( v10 > 109 )
+    {
+      if ( v10 > 122 )
+      {
+        if ( v10 == 125 )
+        {
+          v13 = 2;
+          goto LABEL_83;
+        }
+        if ( v10 == 123 )
+        {
+          v13 = 1;
+          goto LABEL_83;
+        }
+        goto LABEL_82;
+      }
+      if ( v10 == 110 )
+      {
+        *a2 = 9;
+        v15 = *(_QWORD *)((char *)this + 12);
+        if ( (int)v15 - HIDWORD(v15) < 3 )
+          goto LABEL_82;
+        LODWORD(v15) = 3;
+        while ( (_DWORD)v15 )
+        {
+          v34 = &aUll[v15];
+          v35 = (unsigned __int8 *)(HIDWORD(v15) + v15 - 1);
+          LODWORD(v15) = v15 - 1;
+          if ( *v35 != *(v34 - 1) )
+            goto LABEL_82;
+        }
+      }
+      else
+      {
+        if ( v10 != 116 )
+          goto LABEL_82;
+        *a2 = 7;
+        v15 = *(_QWORD *)((char *)this + 12);
+        if ( (int)v15 - HIDWORD(v15) < 3 )
+          goto LABEL_82;
+        LODWORD(v15) = 3;
+        while ( (_DWORD)v15 )
+        {
+          v30 = &aRue[v15];
+          v31 = (unsigned __int8 *)(HIDWORD(v15) + v15 - 1);
+          LODWORD(v15) = v15 - 1;
+          if ( *v31 != *(v30 - 1) )
+            goto LABEL_82;
+        }
+      }
+      *((_DWORD *)this + 4) = HIDWORD(v15) + 3;
+    }
+    else
+    {
+      if ( v10 != 102 )
+        goto LABEL_82;
+      *a2 = 8;
+      v14 = *(_QWORD *)((char *)this + 12);
+      if ( (int)v14 - HIDWORD(v14) < 4 )
+        goto LABEL_82;
+      LODWORD(v14) = 4;
+      while ( (_DWORD)v14 )
+      {
+        v32 = &aAlse[v14];
+        v33 = (unsigned __int8 *)(HIDWORD(v14) + v14 - 1);
+        LODWORD(v14) = v14 - 1;
+        if ( *v33 != *(v32 - 1) )
+          goto LABEL_82;
+      }
+      *((_DWORD *)this + 4) = HIDWORD(v14) + 4;
+    }
+  }
+  else
+  {
+    switch ( v10 )
+    {
+      case '"':
+        v16 = 0;
+        *a2 = 5;
+        v17 = *(_QWORD *)((char *)this + 12);
+        while ( 1 )
+        {
+          v23 = (unsigned __int8 *)HIDWORD(v17);
+          if ( HIDWORD(v17) == (_DWORD)v17 )
+            break;
+          if ( HIDWORD(v17) >= (unsigned int)v17 )
+          {
+            while ( 1 )
+              ;
+          }
+          ++HIDWORD(v17);
+          v18 = *v23;
+          *((_DWORD *)this + 4) = v23 + 1;
+          if ( v18 == 13 || v18 == 10 && *((_BYTE *)this + 28) != 13 )
+          {
+            v19 = 2;
+            ++*((_DWORD *)this + 5);
+            v20 = 1;
+          }
+          else
+          {
+            v21 = *((_DWORD *)this + 6);
+            v19 = v21 + 2;
+            v20 = v21 + 1;
+          }
+          *((_DWORD *)this + 6) = v20;
+          v16 = 34;
+          *((_BYTE *)this + 28) = v18;
+          if ( v18 == 34 )
+            break;
+          v16 = v18;
+          if ( v18 == 92 )
+          {
+            v16 = 92;
+            if ( HIDWORD(v17) < (unsigned int)v17 )
+            {
+              v22 = v23[1];
+              HIDWORD(v17) = v23 + 2;
+              *((_DWORD *)this + 4) = v23 + 2;
+              if ( v22 == 13 || v22 == 10 )
+              {
+                v19 = 1;
+                ++*((_DWORD *)this + 5);
+              }
+              *((_DWORD *)this + 6) = v19;
+              *((_BYTE *)this + 28) = v22;
+              v16 = 92;
+            }
+          }
+        }
+        v24 = v16 == 34;
+        goto LABEL_81;
+      case ',':
+        v13 = 10;
+        goto LABEL_83;
+      case '-':
+      case '0':
+      case '1':
+      case '2':
+      case '3':
+      case '4':
+      case '5':
+      case '6':
+      case '7':
+      case '8':
+      case '9':
+        *a2 = 6;
+        v25 = *(_QWORD *)((char *)this + 12);
+        v26 = HIDWORD(v25) + 1;
+        v27 = -(int)v25;
+        break;
+      case '/':
+        *a2 = 12;
+        v24 = Sexy::JsonReader::ScanComment(this);
+LABEL_81:
+        if ( !v24 )
+          goto LABEL_82;
+        goto LABEL_84;
+      case ':':
+        v13 = 11;
+        goto LABEL_83;
+      default:
+        goto LABEL_82;
+    }
+    while ( v26 + v27 != 1 )
+    {
+      v28 = *(_BYTE *)(v26 - 1);
+      if ( (unsigned __int8)(v28 - 48) >= 0xAu )
+      {
+        if ( v28 > 100 )
+        {
+          if ( v28 != 101 )
+            break;
+        }
+        else
+        {
+          v29 = (unsigned __int8)(v28 - 43);
+          if ( v29 > 0x1A || ((1 << v29) & 0x400000D) == 0 )
+            break;
+        }
+      }
+      *((_DWORD *)this + 4) = v26++;
+    }
+  }
+LABEL_84:
+  result = *((_DWORD *)this + 4);
+  a2[2] = result;
+  return result;
+}
+
+
+8926. __ZN4Sexy10JsonReader7InspectEPhS1_  (Address: 0x362c24)
+伪c代码:
+int __fastcall Sexy::JsonReader::Inspect(Sexy::JsonReader *this, unsigned __int8 *a2, unsigned __int8 *a3)
+{
+  int v5[8]; // [sp+0h] [bp-20h] BYREF
+
+  *(_DWORD *)this = 0;
+  *((_DWORD *)this + 1) = 0;
+  *((_DWORD *)this + 2) = a2;
+  *((_DWORD *)this + 3) = a3;
+  *((_DWORD *)this + 4) = a2;
+  *((_DWORD *)this + 5) = 1;
+  *((_DWORD *)this + 6) = 1;
+  *((_BYTE *)this + 28) = 0;
+  while ( 1 )
+  {
+    Sexy::JsonReader::ScanToken(this, v5);
+    if ( v5[0] == 1 )
+      return 1;
+    if ( v5[0] == 3 )
+      break;
+    if ( v5[0] != 12 )
+      return 0;
+  }
+  return 1;
+}
+
+
+8927. __ZN4Sexy10JsonReader8AddErrorERKSsRNS0_5TokenEPh  (Address: 0x362cb4)
+伪c代码:
+int __fastcall Sexy::JsonReader::AddError(int a1, std::string *a2, unsigned int *a3, int a4)
+{
+  Sexy::StructuredData *v8; // r10
+  const char *v9; // r0
+
+  if ( *(_DWORD *)(a1 + 4) )
+  {
+    Sexy::StructuredData::BeginObject(*(Sexy::StructuredData **)(a1 + 4), (char *)Sexy::StructuredData::noName);
+    v8 = *(Sexy::StructuredData **)(a1 + 4);
+    v9 = (const char *)std::string::c_str(a2);
+    Sexy::StructuredData::AddString(v8, "message", v9);
+    Sexy::StructuredData::BeginObject(*(Sexy::StructuredData **)(a1 + 4), "token");
+    Sexy::StructuredData::AddInteger(*(Sexy::StructuredData **)(a1 + 4), "type", *a3);
+    Sexy::StructuredData::AddInteger(*(Sexy::StructuredData **)(a1 + 4), "line", (int)a3[3]);
+    Sexy::StructuredData::AddInteger(*(Sexy::StructuredData **)(a1 + 4), "column", (int)a3[4]);
+    Sexy::StructuredData::EndObject(*(Sexy::StructuredData **)(a1 + 4));
+    if ( a4 )
+      Sexy::StructuredData::AddInteger(*(Sexy::StructuredData **)(a1 + 4), "extra", (int)(a4 - a3[1]));
+    Sexy::StructuredData::EndObject(*(Sexy::StructuredData **)(a1 + 4));
+  }
+  return 0;
+}
+
+
+8928. __ZN4Sexy10JsonReader27DecodeUnicodeEscapeSequenceERNS0_5TokenERPhS3_Rj  (Address: 0x362dc4)
+伪c代码:
+int __fastcall Sexy::JsonReader::DecodeUnicodeEscapeSequence(int a1, unsigned int *a2, int *a3, int a4, int *a5)
+{
+  _BYTE *v5; // r0
+  int v6; // r4
+  int v7; // r4
+  int v8; // r1
+  int v9; // r3
+  int v10; // r4
+  _BYTE v15[8]; // [sp+18h] [bp-B0h] BYREF
+  _BYTE v16[8]; // [sp+20h] [bp-A8h] BYREF
+  _BYTE v17[8]; // [sp+28h] [bp-A0h] BYREF
+  _BYTE v18[8]; // [sp+30h] [bp-98h] BYREF
+
+  if ( a4 - *a3 > 3 )
+  {
+    v7 = 0;
+    v8 = -1;
+    while ( 1 )
+    {
+      *a5 = v7;
+      ++v8;
+      v6 = 1;
+      if ( v8 >= 4 )
+        break;
+      v9 = *(unsigned __int8 *)(*a3)++;
+      v10 = 16 * *a5;
+      *a5 = v10;
+      if ( (unsigned __int8)(v9 - 48) > 9u )
+      {
+        if ( (unsigned __int8)(v9 - 97) > 5u )
+        {
+          if ( (unsigned __int8)(v9 - 65) > 5u )
+          {
+            std::allocator<char>::allocator(v18, v8);
+            std::string::string(v17, "Bad unicode escape sequence in string: hexadecimal digit expected.", v18);
+            Sexy::JsonReader::AddError(a1, (std::string *)v17, a2, *a3);
+            std::string::~string((std::string *)v17);
+            v5 = v18;
+            goto LABEL_3;
+          }
+          v7 = v9 + v10 - 55;
+        }
+        else
+        {
+          v7 = v9 + v10 - 87;
+        }
+      }
+      else
+      {
+        v7 = v9 + v10 - 48;
+      }
+    }
+  }
+  else
+  {
+    std::allocator<char>::allocator(v16, a2);
+    std::string::string(v15, "Bad unicode escape sequence in string: four digits expected.", v16);
+    Sexy::JsonReader::AddError(a1, (std::string *)v15, a2, *a3);
+    std::string::~string((std::string *)v15);
+    v5 = v16;
+LABEL_3:
+    std::allocator<char>::~allocator(v5);
+    return 0;
+  }
+  return v6;
+}
+
+
+8929. __ZN4Sexy10JsonReader22DecodeUnicodeCodePointERNS0_5TokenERPhS3_Rj  (Address: 0x363090)
+伪c代码:
+int __fastcall Sexy::JsonReader::DecodeUnicodeCodePoint(int a1, unsigned int *a2, int *a3, int a4, int *a5)
+{
+  unsigned __int8 *v5; // r0
+  int v6; // r1
+  _BYTE *v7; // r0
+  unsigned __int8 *v8; // r1
+  int v9; // r2
+  int v16; // [sp+18h] [bp-B8h]
+  int v17; // [sp+1Ch] [bp-B4h] BYREF
+  _BYTE v18[8]; // [sp+20h] [bp-B0h] BYREF
+  _BYTE v19[8]; // [sp+28h] [bp-A8h] BYREF
+  _BYTE v20[8]; // [sp+30h] [bp-A0h] BYREF
+  _BYTE v21[8]; // [sp+38h] [bp-98h] BYREF
+
+  v16 = 0;
+  if ( Sexy::JsonReader::DecodeUnicodeEscapeSequence(a1, a2, a3, a4, a5) )
+  {
+    v16 = 1;
+    if ( (unsigned int)(*a5 - 55296) < 0x400 )
+    {
+      v5 = (unsigned __int8 *)*a3;
+      v6 = a4 - *a3;
+      if ( v6 <= 5 )
+      {
+        std::allocator<char>::allocator(v19, v6);
+        std::string::string(v18, "additional six characters expected to parse unicode surrogate pair.", v19);
+        Sexy::JsonReader::AddError(a1, (std::string *)v18, a2, *a3);
+        std::string::~string((std::string *)v18);
+        v7 = v19;
+LABEL_8:
+        std::allocator<char>::~allocator(v7);
+        return 0;
+      }
+      v8 = v5 + 1;
+      v9 = *v5;
+      *a3 = (int)(v5 + 1);
+      if ( v9 != 92 || (v8 = (unsigned __int8 *)v5[1], *a3 = (int)(v5 + 2), v8 != (unsigned __int8 *)117) )
+      {
+        std::allocator<char>::allocator(v21, v8);
+        std::string::string(
+          v20,
+          "expecting another \\u token to begin the second half of a unicode surrogate pair",
+          v21);
+        Sexy::JsonReader::AddError(a1, (std::string *)v20, a2, *a3);
+        std::string::~string((std::string *)v20);
+        v7 = v21;
+        goto LABEL_8;
+      }
+      v16 = 0;
+      if ( Sexy::JsonReader::DecodeUnicodeEscapeSequence(a1, a2, a3, a4, &v17) )
+      {
+        *a5 = (v17 & 0x3FF | ((*a5 & 0x3FF) << 10)) + 0x10000;
+        return 1;
+      }
+    }
+  }
+  return v16;
+}
+
+
+8930. __ZN4Sexy10JsonReader12DecodeStringERNS0_5TokenERPKc  (Address: 0x36338c)
+伪c代码:
+int __fastcall Sexy::JsonReader::DecodeString(int a1, unsigned int a2, _DWORD *a3)
+{
+  unsigned int v3; // r4
+  int v4; // r0
+  int v5; // r0
+  _BYTE *v6; // r11
+  int v7; // r11
+  _BYTE *v8; // r0
+  int v9; // r11
+  int v10; // r0
+  unsigned int v11; // r11
+  __int16 v12; // r0
+  int v14; // [sp+4h] [bp-CCh]
+  unsigned int *v16; // [sp+Ch] [bp-C4h]
+  unsigned __int8 *v17; // [sp+10h] [bp-C0h]
+  _BYTE *v18; // [sp+14h] [bp-BCh]
+  unsigned int v19; // [sp+18h] [bp-B8h] BYREF
+  unsigned __int8 *v20; // [sp+1Ch] [bp-B4h] BYREF
+  _BYTE v21[8]; // [sp+20h] [bp-B0h] BYREF
+  _BYTE v22[8]; // [sp+28h] [bp-A8h] BYREF
+  _BYTE v23[8]; // [sp+30h] [bp-A0h] BYREF
+  _BYTE v24[8]; // [sp+38h] [bp-98h] BYREF
+
+  v16 = (unsigned int *)a2;
+  v18 = *(_BYTE **)(a2 + 4);
+  v20 = v18 + 1;
+  v14 = *(_DWORD *)(a2 + 8);
+  v17 = v18 + 1;
+  *a3 = v18;
+  v3 = v14 - 1;
+  while ( (unsigned int)v17 < v3 )
+  {
+    v7 = (int)(v17 + 1);
+    v5 = *v17;
+    v20 = v17 + 1;
+    if ( v5 == 34 )
+      break;
+    if ( v5 != 92 )
+      goto LABEL_16;
+    if ( v7 == v3 )
+    {
+      std::allocator<char>::allocator(v22, a2);
+      std::string::string(v21, "Empty escape sequence in string", v22);
+      Sexy::JsonReader::AddError(a1, (std::string *)v21, v16, v7);
+      std::string::~string((std::string *)v21);
+      v8 = v22;
+LABEL_23:
+      std::allocator<char>::~allocator(v8);
+      return 0;
+    }
+    v4 = v17[1];
+    v20 = v17 + 2;
+    if ( v4 <= 46 )
+    {
+      if ( v4 != 34 )
+      {
+LABEL_39:
+        std::allocator<char>::allocator(v24, a2);
+        std::string::string(v23, "Bad escape sequence in string", v24);
+        Sexy::JsonReader::AddError(a1, (std::string *)v23, v16, (int)(v17 + 2));
+        std::string::~string((std::string *)v23);
+        v8 = v24;
+        goto LABEL_23;
+      }
+      LOBYTE(v5) = 34;
+      goto LABEL_16;
+    }
+    if ( v4 <= 91 )
+    {
+      if ( v4 != 47 )
+        goto LABEL_39;
+      LOBYTE(v5) = 47;
+LABEL_16:
+      *v18 = v5;
+      v6 = v18 + 1;
+      goto LABEL_17;
+    }
+    if ( v4 <= 97 )
+    {
+      if ( v4 != 92 )
+        goto LABEL_39;
+      LOBYTE(v5) = 92;
+      goto LABEL_16;
+    }
+    if ( v4 <= 109 )
+    {
+      if ( v4 == 98 )
+      {
+        LOBYTE(v5) = 8;
+      }
+      else
+      {
+        if ( v4 != 102 )
+          goto LABEL_39;
+        LOBYTE(v5) = 12;
+      }
+      goto LABEL_16;
+    }
+    switch ( v4 )
+    {
+      case 'n':
+        LOBYTE(v5) = 10;
+        goto LABEL_16;
+      case 'r':
+        LOBYTE(v5) = 13;
+        goto LABEL_16;
+      case 't':
+        LOBYTE(v5) = 9;
+        goto LABEL_16;
+      case 'u':
+        v9 = 0;
+        v10 = Sexy::JsonReader::DecodeUnicodeCodePoint(a1, v16, (int *)&v20, v3, (int *)&v19);
+        if ( !v10 )
+          return v9;
+        v11 = v19;
+        if ( v19 > 0x7F )
+        {
+          if ( v19 >= 0x800 )
+          {
+            if ( v19 >= 0x10000 )
+            {
+              if ( v19 < 0x110000 )
+              {
+                v18[3] = v19 & 0x3F | 0x80;
+                v18[2] = (v11 >> 6) & 0x3F | 0x80;
+                v18[1] = (v11 >> 12) & 0x3F | 0x80;
+                v10 = 4;
+                a2 = (v11 >> 18) & 7 | 0xF0;
+                *v18 = a2;
+              }
+            }
+            else
+            {
+              v12 = ((unsigned __int16)v19 >> 12) | 0xE0;
+              a2 = (v19 >> 6) & 0x3F | 0x80;
+              v18[2] = v19 & 0x3F | 0x80;
+              v18[1] = a2;
+              *v18 = v12;
+              v10 = 3;
+            }
+          }
+          else
+          {
+            v10 = 2;
+            a2 = (v19 >> 6) & 0x1F | 0xC0;
+            v18[1] = v19 & 0x3F | 0x80;
+            *v18 = a2;
+          }
+        }
+        else
+        {
+          *v18 = v19;
+          v10 = 1;
+        }
+        v6 = &v18[v10];
+        break;
+      default:
+        goto LABEL_39;
+    }
+LABEL_17:
+    v18 = v6;
+    v17 = v20;
+  }
+  *v18 = 0;
+  return 1;
+}
+
+
+8931. __ZN4Sexy10JsonReader12DecodeDoubleERNS0_5TokenEPKc  (Address: 0x3637fc)
+伪c代码:
+int __fastcall Sexy::JsonReader::DecodeDouble(Sexy::StructuredData **a1, unsigned int *a2, char *a3)
+{
+  size_t v3; // r4
+  int v4; // r0
+  int v5; // r0
+  const char *v6; // r0
+  int v7; // r4
+  __int64 v8; // r4
+  int v9; // r0
+  int v10; // r4
+  unsigned int v13; // [sp+8h] [bp-F8h]
+  void *__src; // [sp+14h] [bp-ECh]
+  _BYTE v17[8]; // [sp+18h] [bp-E8h] BYREF
+  char __dst[32]; // [sp+20h] [bp-E0h] BYREF
+  double v19; // [sp+40h] [bp-C0h] BYREF
+  _BYTE v20[8]; // [sp+48h] [bp-B8h] BYREF
+  _BYTE v21[8]; // [sp+50h] [bp-B0h] BYREF
+  _BYTE v22[8]; // [sp+58h] [bp-A8h] BYREF
+  _BYTE v23[8]; // [sp+60h] [bp-A0h] BYREF
+  _BYTE v24[8]; // [sp+68h] [bp-98h] BYREF
+
+  v19 = 0.0;
+  v13 = a2[2];
+  __src = (void *)a2[1];
+  v3 = v13 - (_DWORD)__src;
+  if ( (int)(v13 - (_DWORD)__src) > 32 )
+  {
+    std::allocator<char>::allocator(v20, a2);
+    v5 = std::string::_S_construct<unsigned char *>(__src, v13, v20);
+    std::string::_Alloc_hider::_Alloc_hider(v17, v5, v20);
+    std::allocator<char>::~allocator(v20);
+    v6 = (const char *)std::string::c_str((std::string *)v17);
+    v7 = sscanf(v6, "%lf", &v19);
+    std::string::~string((std::string *)v17);
+    v4 = v7;
+  }
+  else
+  {
+    memcpy(__dst, __src, v3);
+    __dst[v3] = 0;
+    v4 = sscanf(__dst, "%lf", &v19);
+  }
+  if ( v4 == 1 )
+  {
+    v10 = 1;
+    Sexy::StructuredData::AddNumber(*a1, a3, v19);
+  }
+  else
+  {
+    v8 = *(_QWORD *)(a2 + 1);
+    std::allocator<char>::allocator(v24, a2);
+    v9 = std::string::_S_construct<unsigned char *>(v8, HIDWORD(v8), v24);
+    std::string::_Alloc_hider::_Alloc_hider(v23, v9, v24);
+    std::operator+<char>((std::string *)v22, "'", (std::string *)v23);
+    std::string::string((std::string *)v21, (const std::string *)v22);
+    std::string::append((std::string *)v21, "' is not a number.");
+    Sexy::JsonReader::AddError((int)a1, (std::string *)v21, a2, 0);
+    std::string::~string((std::string *)v21);
+    std::string::~string((std::string *)v22);
+    std::string::~string((std::string *)v23);
+    v10 = 0;
+    std::allocator<char>::~allocator(v24);
+  }
+  return v10;
+}
+
+
+8932. __ZN4Sexy10JsonReader12DecodeNumberERNS0_5TokenEPKc  (Address: 0x363bf0)
+伪c代码:
+int __fastcall Sexy::JsonReader::DecodeNumber(Sexy::StructuredData **a1, unsigned int *a2, char *a3)
+{
+  unsigned __int8 *v3; // r1
+  _BOOL4 v4; // r2
+  bool v5; // zf
+  int v6; // r3
+  int v7; // r4
+  unsigned __int8 *v8; // r4
+  int v9; // r1
+  __int64 v10; // r2
+  int v11; // r0
+  _BOOL4 v12; // r9
+  int v13; // r6
+  unsigned int v18; // [sp+10h] [bp-B8h]
+  unsigned __int8 *v19; // [sp+14h] [bp-B4h]
+  _BYTE v20[8]; // [sp+18h] [bp-B0h] BYREF
+  _BYTE v21[8]; // [sp+20h] [bp-A8h] BYREF
+  _BYTE v22[8]; // [sp+28h] [bp-A0h] BYREF
+  _BYTE v23[8]; // [sp+30h] [bp-98h] BYREF
+
+  v18 = a2[2];
+  v19 = (unsigned __int8 *)a2[1];
+  if ( (unsigned __int8 *)v18 == v19 )
+    goto LABEL_19;
+  v3 = 0;
+  v4 = 0;
+  do
+  {
+    v5 = !v4;
+    v4 = 1;
+    if ( v5 )
+    {
+      v6 = *(char *)(v19 - v3);
+      v4 = 1;
+      if ( v6 > 100 )
+      {
+        v4 = (unsigned __int8)v6 == 101;
+        goto LABEL_16;
+      }
+      if ( v6 > 68 )
+      {
+        if ( (unsigned __int8)v6 != 69 )
+          goto LABEL_15;
+      }
+      else
+      {
+        if ( (unsigned __int8)v6 == 43 )
+          goto LABEL_16;
+        if ( (unsigned __int8)v6 == 45 )
+        {
+          v4 = 1;
+          if ( v3 )
+            goto LABEL_16;
+LABEL_15:
+          v4 = 0;
+          goto LABEL_16;
+        }
+        if ( (unsigned __int8)v6 != 46 )
+          goto LABEL_15;
+      }
+    }
+LABEL_16:
+    --v3;
+  }
+  while ( &v19[-v18] != v3 );
+  if ( v4 )
+    return Sexy::JsonReader::DecodeDouble(a1, a2, a3);
+LABEL_19:
+  v8 = v19;
+  v9 = *v19;
+  if ( v9 == 45 )
+    v8 = v19 + 1;
+  v10 = 0;
+  while ( v18 > (unsigned int)v8 )
+  {
+    v13 = *v8 - 48;
+    if ( (unsigned __int8)v13 >= 0xAu )
+    {
+      std::allocator<char>::allocator(v23, v9);
+      v11 = std::string::_S_construct<unsigned char *>(v19, v18, v23);
+      std::string::_Alloc_hider::_Alloc_hider(v22, v11, v23);
+      std::operator+<char>((std::string *)v21, "'", (std::string *)v22);
+      std::string::string((std::string *)v20, (const std::string *)v21);
+      std::string::append((std::string *)v20, "' is not a number.");
+      Sexy::JsonReader::AddError((int)a1, (std::string *)v20, a2, 0);
+      std::string::~string((std::string *)v20);
+      std::string::~string((std::string *)v21);
+      std::string::~string((std::string *)v22);
+      v7 = 0;
+      std::allocator<char>::~allocator(v23);
+      return v7;
+    }
+    v12 = HIDWORD(v10) < 0xCCCCCCC;
+    if ( HIDWORD(v10) == 214748364 )
+      v12 = (unsigned int)v10 < 0xCCCCCCCC;
+    if ( !v12 )
+      return Sexy::JsonReader::DecodeDouble(a1, a2, a3);
+    ++v8;
+    v10 = v13 + __PAIR64__(((10 * (unsigned __int64)(unsigned int)v10) >> 32) + 10 * HIDWORD(v10), 10 * (int)v10);
+  }
+  if ( v9 == 45 )
+    v10 = -v10;
+  v7 = 1;
+  Sexy::StructuredData::AddInteger(*a1, a3, v10);
+  return v7;
+}
+
+
+8933. __ZN4Sexy10JsonReader9ReadValueEPKc  (Address: 0x364040)
+伪c代码:
+int __fastcall Sexy::JsonReader::ReadValue(Sexy::JsonReader *this, char *a2)
+{
+  int v2; // r1
+  int Object; // r6
+  Sexy::StructuredData **v4; // r0
+  bool v5; // r2
+  int v9[6]; // [sp+8h] [bp-B8h] BYREF
+  _BYTE v10[8]; // [sp+20h] [bp-A0h] BYREF
+  _BYTE v11[4]; // [sp+28h] [bp-98h] BYREF
+  char *v12; // [sp+2Ch] [bp-94h] BYREF
+
+  while ( 2 )
+  {
+    Sexy::JsonReader::ScanToken(this, v9);
+    switch ( v9[0] )
+    {
+      case 1:
+        Sexy::StructuredData::BeginObject(*(Sexy::StructuredData **)this, a2);
+        Object = Sexy::JsonReader::ReadObject(this);
+        Sexy::StructuredData::EndObject(*(Sexy::StructuredData **)this);
+        return Object;
+      case 3:
+        Sexy::StructuredData::BeginArray(*(Sexy::StructuredData **)this, a2);
+        Object = Sexy::JsonReader::ReadArray(this);
+        Sexy::StructuredData::EndArray(*(Sexy::StructuredData **)this);
+        return Object;
+      case 5:
+        Object = 0;
+        if ( Sexy::JsonReader::DecodeString((int)this, (unsigned int)v9, &v12) )
+        {
+          Object = 1;
+          Sexy::StructuredData::AddString(*(Sexy::StructuredData **)this, a2, v12);
+        }
+        return Object;
+      case 6:
+        return Sexy::JsonReader::DecodeNumber((Sexy::StructuredData **)this, (unsigned int *)v9, a2);
+      case 7:
+        v4 = (Sexy::StructuredData **)this;
+        v5 = 1;
+        goto LABEL_8;
+      case 8:
+        v4 = (Sexy::StructuredData **)this;
+        v5 = 0;
+LABEL_8:
+        Object = 1;
+        Sexy::StructuredData::AddBoolean(*v4, a2, v5);
+        break;
+      case 9:
+        Object = 1;
+        Sexy::StructuredData::AddNull(*(Sexy::StructuredData **)this, a2);
+        break;
+      case 0xC:
+        continue;
+      default:
+        std::allocator<char>::allocator(v11, v2);
+        std::string::string(v10, "Syntax error: value, object or array expected.", v11);
+        Sexy::JsonReader::AddError((int)this, (std::string *)v10, (unsigned int *)v9, 0);
+        std::string::~string((std::string *)v10);
+        Object = 0;
+        std::allocator<char>::~allocator(v11);
+        break;
+    }
+    return Object;
+  }
+}
+
+
+8934. __ZN4Sexy10JsonReader10ReadObjectERNS0_5TokenE  (Address: 0x36433c)
+伪c代码:
+int __fastcall Sexy::JsonReader::ReadObject(Sexy::JsonReader *a1)
+{
+  int *v1; // r4
+  int v2; // r1
+  int v3; // r0
+  int v4; // r1
+  int v5; // r11
+  char *v6; // r1
+  Sexy::StructuredData *v7; // r0
+  unsigned int v8; // r0
+  Sexy::StructuredData *v9; // r0
+  unsigned int v10; // r4
+  unsigned int v11; // r0
+  _BYTE *v12; // r0
+  Sexy::StructuredData *v13; // r0
+  Sexy::StructuredData *v14; // r0
+  unsigned int v15; // r4
+  unsigned int v16; // r0
+  Sexy::StructuredData *v17; // r0
+  unsigned int v18; // r11
+  unsigned int v19; // r0
+  char *v21; // [sp+8h] [bp-188h]
+  int v23[6]; // [sp+10h] [bp-180h] BYREF
+  int v24[5]; // [sp+28h] [bp-168h] BYREF
+  char *v25; // [sp+3Ch] [bp-154h] BYREF
+  int v26[6]; // [sp+40h] [bp-150h] BYREF
+  _BYTE v27[8]; // [sp+58h] [bp-138h] BYREF
+  _BYTE v28[8]; // [sp+60h] [bp-130h] BYREF
+  _BYTE v29[8]; // [sp+68h] [bp-128h] BYREF
+  _BYTE v30[8]; // [sp+70h] [bp-120h] BYREF
+  _BYTE v31[8]; // [sp+78h] [bp-118h] BYREF
+  _BYTE v32[8]; // [sp+80h] [bp-110h] BYREF
+  int v33[6]; // [sp+88h] [bp-108h] BYREF
+  int v34[6]; // [sp+A0h] [bp-F0h] BYREF
+  int v35[6]; // [sp+B8h] [bp-D8h] BYREF
+  int v36[6]; // [sp+D0h] [bp-C0h] BYREF
+  int v37[6]; // [sp+E8h] [bp-A8h] BYREF
+
+  v21 = 0;
+  v25 = 0;
+  v1 = v26;
+  do
+LABEL_12:
+    Sexy::JsonReader::ScanToken(a1, v26);
+  while ( v26[0] == 12 );
+  if ( v26[0] == 2 )
+  {
+    v6 = v21;
+    v5 = 1;
+    if ( !v21 )
+      return v5;
+  }
+  if ( v26[0] != 5 )
+  {
+    std::allocator<char>::allocator(v32, v6);
+    std::string::string(v31, "Missing '}' or object member name", v32);
+    Sexy::JsonReader::AddError((int)a1, (std::string *)v31, (unsigned int *)v26, 0);
+    v17 = (Sexy::StructuredData *)*((_DWORD *)a1 + 1);
+    if ( v17 )
+      v17 = (Sexy::StructuredData *)Sexy::StructuredData::Mark(v17);
+    v18 = (unsigned int)v17;
+    do
+      Sexy::JsonReader::ScanToken(a1, v37);
+    while ( (v37[0] | 2) != 2 );
+    v19 = *((_DWORD *)a1 + 1);
+    if ( v19 )
+      Sexy::StructuredData::Rewind(v19, v18);
+    std::string::~string((std::string *)v31);
+    v12 = v32;
+    goto LABEL_47;
+  }
+  if ( !Sexy::JsonReader::DecodeString((int)a1, (unsigned int)v26, &v25) )
+  {
+    v7 = (Sexy::StructuredData *)*((_DWORD *)a1 + 1);
+    if ( v7 )
+      v1 = (int *)Sexy::StructuredData::Mark(v7);
+    do
+      Sexy::JsonReader::ScanToken(a1, v33);
+    while ( (v33[0] | 2) != 2 );
+    goto LABEL_20;
+  }
+  Sexy::JsonReader::ScanToken(a1, v24);
+  if ( v24[0] != 11 )
+  {
+    std::allocator<char>::allocator(v28, v4);
+    std::string::string(v27, "Missing ':' after object member name", v28);
+    Sexy::JsonReader::AddError((int)a1, (std::string *)v27, (unsigned int *)v24, 0);
+    v9 = (Sexy::StructuredData *)*((_DWORD *)a1 + 1);
+    if ( v9 )
+      v9 = (Sexy::StructuredData *)Sexy::StructuredData::Mark(v9);
+    v10 = (unsigned int)v9;
+    do
+      Sexy::JsonReader::ScanToken(a1, v34);
+    while ( (v34[0] | 2) != 2 );
+    v11 = *((_DWORD *)a1 + 1);
+    if ( v11 )
+      Sexy::StructuredData::Rewind(v11, v10);
+    std::string::~string((std::string *)v27);
+    v12 = v28;
+    goto LABEL_47;
+  }
+  v21 = v25;
+  if ( Sexy::JsonReader::ReadValue(a1, v25) )
+  {
+    Sexy::JsonReader::ScanToken(a1, v23);
+    v3 = v23[0];
+    if ( v23[0] <= 0xCu && ((1 << SLOBYTE(v23[0])) & 0x1404) != 0 )
+    {
+      while ( 1 )
+      {
+        v5 = 1;
+        if ( v3 == 2 )
+          return v5;
+        if ( v3 != 12 )
+          goto LABEL_12;
+        Sexy::JsonReader::ScanToken(a1, v23);
+        v3 = v23[0];
+      }
+    }
+    std::allocator<char>::allocator(v30, v2);
+    std::string::string(v29, "Missing ',' or '}' in object declaration", v30);
+    Sexy::JsonReader::AddError((int)a1, (std::string *)v29, (unsigned int *)v23, 0);
+    v14 = (Sexy::StructuredData *)*((_DWORD *)a1 + 1);
+    if ( v14 )
+      v14 = (Sexy::StructuredData *)Sexy::StructuredData::Mark(v14);
+    v15 = (unsigned int)v14;
+    do
+      Sexy::JsonReader::ScanToken(a1, v36);
+    while ( (v36[0] | 2) != 2 );
+    v16 = *((_DWORD *)a1 + 1);
+    if ( v16 )
+      Sexy::StructuredData::Rewind(v16, v15);
+    std::string::~string((std::string *)v29);
+    v12 = v30;
+LABEL_47:
+    std::allocator<char>::~allocator(v12);
+    return 0;
+  }
+  v13 = (Sexy::StructuredData *)*((_DWORD *)a1 + 1);
+  if ( v13 )
+    v1 = (int *)Sexy::StructuredData::Mark(v13);
+  do
+    Sexy::JsonReader::ScanToken(a1, v35);
+  while ( (v35[0] | 2) != 2 );
+LABEL_20:
+  v5 = 0;
+  v8 = *((_DWORD *)a1 + 1);
+  if ( v8 )
+  {
+    Sexy::StructuredData::Rewind(v8, (unsigned int)v1);
+    return 0;
+  }
+  return v5;
+}
+
+
+8935. __ZN4Sexy10JsonReader9ReadArrayERNS0_5TokenE  (Address: 0x3648cc)
+伪c代码:
+int __fastcall Sexy::JsonReader::ReadArray(Sexy::JsonReader *this)
+{
+  __int64 v1; // r2
+  int v3; // r1
+  int i; // r2
+  int v5; // r12
+  int v6; // lr
+  unsigned int v7; // r12
+  int *v8; // r5
+  int result; // r0
+  Sexy::StructuredData *v10; // r0
+  unsigned int v11; // r4
+  int v12[6]; // [sp+0h] [bp-50h] BYREF
+  int v13[6]; // [sp+18h] [bp-38h] BYREF
+  int v14[8]; // [sp+30h] [bp-20h] BYREF
+
+  v1 = *(_QWORD *)((char *)this + 12);
+  v3 = -(int)v1;
+  for ( i = HIDWORD(v1) + 1; i + v3 != 1; ++i )
+  {
+    v5 = *(unsigned __int8 *)(i - 1);
+    if ( v5 == 13 || v5 == 10 && *((_BYTE *)this + 28) != 13 )
+    {
+      ++*((_DWORD *)this + 5);
+      v6 = 1;
+    }
+    else
+    {
+      v6 = *((_DWORD *)this + 6) + 1;
+    }
+    *((_DWORD *)this + 6) = v6;
+    *((_BYTE *)this + 28) = v5;
+    v7 = (unsigned __int8)(v5 - 9);
+    if ( v7 > 0x17 || ((1 << v7) & 0x800013) == 0 )
+      break;
+    *((_DWORD *)this + 4) = i;
+  }
+  if ( *(_BYTE *)(i - 1) == 93 )
+  {
+    Sexy::JsonReader::ScanToken(this, v13);
+    return 1;
+  }
+  else
+  {
+    v8 = v12;
+    while ( Sexy::JsonReader::ReadValue(this, 0) )
+    {
+      do
+        Sexy::JsonReader::ScanToken(this, v12);
+      while ( v12[0] == 12 );
+      result = 1;
+      if ( v12[0] == 4 )
+        return result;
+    }
+    v10 = (Sexy::StructuredData *)*((_DWORD *)this + 1);
+    if ( v10 )
+      v8 = (int *)Sexy::StructuredData::Mark(v10);
+    do
+      Sexy::JsonReader::ScanToken(this, v14);
+    while ( (v14[0] | 4) != 4 );
+    v11 = *((_DWORD *)this + 1);
+    result = 0;
+    if ( v11 )
+    {
+      Sexy::StructuredData::Rewind(v11, (unsigned int)v8);
+      return 0;
+    }
+  }
+  return result;
+}
+
+
+8936. __ZN4Sexy10JsonReader4ReadEPhS1_PNS_14StructuredDataES3_  (Address: 0x364a38)
+伪c代码:
+int __fastcall Sexy::JsonReader::Read(
+        Sexy::JsonReader *this,
+        unsigned __int8 *a2,
+        unsigned __int8 *a3,
+        Sexy::StructuredData *a4,
+        Sexy::StructuredData *a5)
+{
+  unsigned int v5; // r5
+  int Value; // r6
+  Sexy::StructuredData *v8; // r0
+  int v10[10]; // [sp+0h] [bp-28h] BYREF
+
+  *(_DWORD *)this = a4;
+  *((_DWORD *)this + 1) = a5;
+  *((_DWORD *)this + 2) = a2;
+  *((_DWORD *)this + 3) = a3;
+  *((_DWORD *)this + 4) = a2;
+  *((_DWORD *)this + 5) = 1;
+  *((_DWORD *)this + 6) = 1;
+  *((_BYTE *)this + 28) = 0;
+  if ( a5 )
+  {
+    v5 = Sexy::StructuredData::Mark(a5);
+    Sexy::StructuredData::BeginArray(*((Sexy::StructuredData **)this + 1), "jsonParseErrors");
+  }
+  Value = Sexy::JsonReader::ReadValue(this, 0);
+  do
+    Sexy::JsonReader::ScanToken(this, v10);
+  while ( v10[0] == 12 );
+  v8 = (Sexy::StructuredData *)*((_DWORD *)this + 1);
+  if ( v8 )
+  {
+    if ( Value )
+      Sexy::StructuredData::Rewind((unsigned int)v8, v5);
+    else
+      Sexy::StructuredData::EndArray(v8);
+  }
+  return Value;
+}
+

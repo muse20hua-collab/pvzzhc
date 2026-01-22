@@ -1,0 +1,518 @@
+
+9590. __ZN4Sexy23FilesystemProfileDriver6UpdateEv  (Address: 0x39c508)
+伪c代码:
+void __fastcall Sexy::FilesystemProfileDriver::Update(Sexy::FilesystemProfileDriver *this)
+{
+  ;
+}
+
+
+9591. __ZN4Sexy23FilesystemProfileDriver14GetNumProfilesEv  (Address: 0x39c50c)
+伪c代码:
+int __fastcall Sexy::FilesystemProfileDriver::GetNumProfiles(Sexy::FilesystemProfileDriver *this)
+{
+  return *((_DWORD *)this + 6);
+}
+
+
+9592. __ZN4Sexy23FilesystemProfileDriver13GetAnyProfileEv  (Address: 0x39c514)
+伪c代码:
+_DWORD *__fastcall Sexy::FilesystemProfileDriver::GetAnyProfile(Sexy::FilesystemProfileDriver *this)
+{
+  _DWORD *v1; // r4
+  int v3; // r11
+  int v4; // r0
+
+  v1 = 0;
+  if ( *((_DWORD *)this + 6) )
+  {
+    v1 = *(_DWORD **)(*((_DWORD *)this + 4) + 20);
+    v3 = v1[1];
+    (*(void (__fastcall **)(_DWORD *))(*v1 + 32))(v1);
+    v4 = *((_DWORD *)this + 8);
+    *(_DWORD *)(v3 + 12) = v4;
+    *((_DWORD *)this + 8) = v4 + 1;
+  }
+  return v1;
+}
+
+
+9593. __ZN4Sexy23FilesystemProfileDriver4InitEv  (Address: 0x39c568)
+伪c代码:
+int __fastcall Sexy::FilesystemProfileDriver::Init(Sexy::FilesystemProfileDriver *this)
+{
+  int v1; // r2
+
+  v1 = 0;
+  if ( *(_DWORD *)(Sexy::gSexyAppBase + 1756) )
+  {
+    Sexy::FilesystemProfileDriver::Load(this);
+    return 1;
+  }
+  return v1;
+}
+
+
+9594. __ZN4Sexy23FilesystemProfileDriver10GetProfileEi  (Address: 0x39c5a0)
+伪c代码:
+_Rb_tree_node_base *__fastcall Sexy::FilesystemProfileDriver::GetProfile(Sexy::FilesystemProfileDriver *this, int a2)
+{
+  _Rb_tree_node_base *v3; // r5
+  _Rb_tree_node_base *v4; // r0
+  int v5; // r6
+  _Rb_tree_node_base *M_parent; // r6
+  _Rb_tree_node_base *v8; // r5
+  _Rb_tree_node_base *v9; // r0
+
+  v3 = (_Rb_tree_node_base *)((char *)this + 8);
+  v4 = (_Rb_tree_node_base *)*((_DWORD *)this + 4);
+  if ( a2 >= 1 && v4 != v3 )
+  {
+    v5 = 1;
+    do
+    {
+      v4 = (_Rb_tree_node_base *)std::_Rb_tree_increment(v4);
+      if ( v5 >= a2 )
+        break;
+      ++v5;
+    }
+    while ( v4 != v3 );
+  }
+  M_parent = 0;
+  if ( v4 != v3 )
+  {
+    M_parent = v4[1]._M_parent;
+    v8 = M_parent->_M_parent;
+    (*(void (__fastcall **)(_Rb_tree_node_base *))(M_parent->_M_color + 32))(M_parent);
+    v9 = (_Rb_tree_node_base *)*((_DWORD *)this + 8);
+    *((_DWORD *)this + 8) = (char *)&v9->_M_color + 1;
+    v8->_M_right = v9;
+  }
+  return M_parent;
+}
+
+
+9595. __ZN4Sexy23FilesystemProfileDriver10GetProfileERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x39c624)
+伪c代码:
+_DWORD *__fastcall Sexy::FilesystemProfileDriver::GetProfile(int a1)
+{
+  int v2; // r0
+  _DWORD *v3; // r5
+  int v4; // r11
+  int v5; // r0
+
+  v2 = std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::find(a1 + 4);
+  v3 = 0;
+  if ( v2 != a1 + 8 )
+  {
+    v3 = *(_DWORD **)(v2 + 20);
+    v4 = v3[1];
+    (*(void (__fastcall **)(_DWORD *))(*v3 + 32))(v3);
+    v5 = *(_DWORD *)(a1 + 32);
+    *(_DWORD *)(a1 + 32) = v5 + 1;
+    *(_DWORD *)(v4 + 12) = v5;
+  }
+  return v3;
+}
+
+
+9596. __ZN4Sexy23FilesystemProfileDriver10AddProfileERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x39c67c)
+伪c代码:
+int __fastcall Sexy::FilesystemProfileDriver::AddProfile(Sexy::FilesystemProfileDriver *a1, int a2)
+{
+  int UserProfile; // r0
+  int v4; // r6
+  int v5; // r5
+  int v6; // r6
+  int v7; // r4
+  int v8; // r4
+  int v12; // [sp+8h] [bp-B0h]
+  char v13; // [sp+Ch] [bp-ACh]
+  int v14; // [sp+10h] [bp-A8h] BYREF
+  char v15; // [sp+14h] [bp-A4h]
+  char v16[4]; // [sp+18h] [bp-A0h] BYREF
+  int v17; // [sp+1Ch] [bp-9Ch]
+  char *v18; // [sp+24h] [bp-94h]
+
+  UserProfile = Sexy::ProfileManager::CreateUserProfile(*(Sexy::ProfileManager **)(Sexy::gSexyAppBase + 1756));
+  v18 = v16;
+  v4 = UserProfile;
+  std::wstring::basic_string(v16, a2);
+  v17 = v4;
+  std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_insert_unique(
+    &v14,
+    (char *)a1 + 4,
+    v16);
+  v5 = 0;
+  v12 = v14;
+  v13 = v15;
+  std::wstring::~wstring(v18);
+  if ( v13 )
+  {
+    v5 = *(_DWORD *)(v12 + 20);
+    v6 = *(_DWORD *)(v5 + 4);
+    std::wstring::operator=(v6 + 16, a2);
+    v7 = *((_DWORD *)a1 + 7);
+    *((_DWORD *)a1 + 7) = v7 + 1;
+    *(_DWORD *)(v6 + 8) = v7;
+    v8 = *((_DWORD *)a1 + 8);
+    *((_DWORD *)a1 + 8) = v8 + 1;
+    *(_DWORD *)(v6 + 12) = v8;
+    if ( *((_DWORD *)a1 + 6) >= 0xC9u )
+    {
+      do
+        Sexy::FilesystemProfileDriver::DeleteOldestProfile(a1);
+      while ( *((_DWORD *)a1 + 6) > 0xC8u );
+    }
+    Sexy::FilesystemProfileDriver::Save(a1);
+    Sexy::FilesystemProfileDriver::Save(a1);
+  }
+  return v5;
+}
+
+
+9597. __ZN4Sexy23FilesystemProfileDriver13DeleteProfileERKSbIwSt11char_traitsIwESaIwEE  (Address: 0x39c87c)
+伪c代码:
+int __fastcall Sexy::FilesystemProfileDriver::DeleteProfile(int a1)
+{
+  char *v1; // r4
+  _Rb_tree_node_base *v3; // [sp+4h] [bp-9Ch]
+  int v4; // [sp+8h] [bp-98h]
+
+  v3 = (_Rb_tree_node_base *)std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::find(a1 + 4);
+  v4 = 0;
+  if ( v3 != (_Rb_tree_node_base *)(a1 + 8) )
+  {
+    (*(void (__fastcall **)(_Rb_tree_node_base *))(v3[1]._M_parent->_M_color + 28))(v3[1]._M_parent);
+    v4 = 1;
+    v1 = (char *)std::_Rb_tree_rebalance_for_erase(v3, (_Rb_tree_node_base *)(a1 + 8));
+    std::wstring::~wstring(v1 + 16);
+    operator delete(v1);
+    --*(_DWORD *)(a1 + 24);
+    Sexy::FilesystemProfileDriver::Save((Sexy::FilesystemProfileDriver *)a1);
+  }
+  return v4;
+}
+
+
+9598. __ZN4Sexy23FilesystemProfileDriver13RenameProfileERKSbIwSt11char_traitsIwESaIwEES6_  (Address: 0x39c9bc)
+伪c代码:
+int __fastcall Sexy::FilesystemProfileDriver::RenameProfile(int a1, int a2, int a3)
+{
+  __darwin_ct_rune_t *v3; // r6
+  __darwin_ct_rune_t *i; // r8
+  __darwin_ct_rune_t v5; // r10
+  char *v6; // r4
+  int v8; // [sp+0h] [bp-C8h]
+  int v11; // [sp+Ch] [bp-BCh]
+  _Rb_tree_node_base *v12; // [sp+10h] [bp-B8h]
+  int v14; // [sp+18h] [bp-B0h]
+  char v15; // [sp+1Ch] [bp-ACh]
+  int v16; // [sp+20h] [bp-A8h] BYREF
+  char v17; // [sp+24h] [bp-A4h]
+  _BYTE v18[4]; // [sp+28h] [bp-A0h] BYREF
+  _Rb_tree_node_base *M_parent; // [sp+2Ch] [bp-9Ch]
+  _BYTE *v20; // [sp+34h] [bp-94h]
+
+  v8 = a1 + 4;
+  v12 = (_Rb_tree_node_base *)std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::find(a1 + 4);
+  v11 = 0;
+  if ( v12 != (_Rb_tree_node_base *)(a1 + 8) )
+  {
+    v3 = (__darwin_ct_rune_t *)std::wstring::c_str(a2);
+    for ( i = (__darwin_ct_rune_t *)std::wstring::c_str(a3); ; ++i )
+    {
+      v5 = __tolower(*v3);
+      if ( v5 != __tolower(*i) )
+        break;
+      if ( !v5 )
+      {
+        std::wstring::operator=(&v12[1]._M_parent->_M_parent[1], a3);
+        return 1;
+      }
+      ++v3;
+    }
+    v11 = 0;
+    v20 = v18;
+    std::wstring::basic_string(v18, a3);
+    M_parent = v12[1]._M_parent;
+    std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_insert_unique(
+      &v16,
+      v8,
+      v18);
+    v14 = v16;
+    v15 = v17;
+    std::wstring::~wstring(v20);
+    if ( !v15 )
+      return v11;
+    v6 = (char *)std::_Rb_tree_rebalance_for_erase(v12, (_Rb_tree_node_base *)(a1 + 8));
+    std::wstring::~wstring(v6 + 16);
+    operator delete(v6);
+    --*(_DWORD *)(a1 + 24);
+    std::wstring::operator=(*(_DWORD *)(*(_DWORD *)(v14 + 20) + 4) + 16, a3);
+    Sexy::FilesystemProfileDriver::Save((Sexy::FilesystemProfileDriver *)a1);
+    return 1;
+  }
+  return v11;
+}
+
+
+9599. __ZN4Sexy23FilesystemProfileDriver13ClearProfilesEv  (Address: 0x39cc50)
+伪c代码:
+char *__fastcall Sexy::FilesystemProfileDriver::ClearProfiles(Sexy::FilesystemProfileDriver *this)
+{
+  char *result; // r0
+
+  std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_erase(
+    (char *)this + 4,
+    *((_DWORD *)this + 3));
+  result = (char *)this + 8;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 4) = (char *)this + 8;
+  *((_DWORD *)this + 5) = (char *)this + 8;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 1;
+  *((_DWORD *)this + 8) = 1;
+  return result;
+}
+
+
+9600. __ZN4Sexy23FilesystemProfileDriverC1Ev  (Address: 0x39cc8c)
+伪c代码:
+void __fastcall Sexy::FilesystemProfileDriver::FilesystemProfileDriver(Sexy::FilesystemProfileDriver *this)
+{
+  char *v1; // [sp+4h] [bp-A4h]
+  _DWORD *v3; // [sp+14h] [bp-94h]
+
+  *(_DWORD *)this = off_546AC8;
+  *((_DWORD *)this + 4) = 0;
+  *((_DWORD *)this + 5) = 0;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 3) = 0;
+  *((_DWORD *)this + 2) = 0;
+  *((_DWORD *)this + 4) = (char *)this + 8;
+  *((_DWORD *)this + 5) = (char *)this + 8;
+  v3 = (_DWORD *)((char *)this + 12);
+  v1 = (char *)this + 8;
+  std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_erase(
+    (char *)this + 4,
+    0);
+  *((_DWORD *)this + 4) = v1;
+  *v3 = 0;
+  *((_DWORD *)this + 5) = v1;
+  *((_DWORD *)this + 6) = 0;
+  *((_DWORD *)this + 7) = 1;
+  *((_DWORD *)this + 8) = 1;
+}
+
+
+9602. __ZN4Sexy23FilesystemProfileDriver19DeleteOldestProfileEv  (Address: 0x39cf78)
+伪c代码:
+void __fastcall Sexy::FilesystemProfileDriver::DeleteOldestProfile(Sexy::FilesystemProfileDriver *this)
+{
+  _Rb_tree_node_base *v1; // r4
+  _Rb_tree_node_base *v2; // r0
+  _Rb_tree_node_base *v3; // r5
+  char *v4; // r4
+  _Rb_tree_node_base *M_parent; // r1
+  _Rb_tree_node_base *v6; // r8
+
+  if ( *((_DWORD *)this + 6) )
+  {
+    v1 = (_Rb_tree_node_base *)((char *)this + 8);
+    v2 = (_Rb_tree_node_base *)*((_DWORD *)this + 4);
+    if ( v2 == (_Rb_tree_node_base *)((char *)this + 8) )
+    {
+      v3 = (_Rb_tree_node_base *)*((_DWORD *)this + 4);
+    }
+    else
+    {
+      M_parent = v2[1]._M_parent->_M_parent;
+      v3 = (_Rb_tree_node_base *)*((_DWORD *)this + 4);
+      v6 = M_parent;
+      while ( 1 )
+      {
+        if ( M_parent->_M_right < v6->_M_right )
+        {
+          v3 = v2;
+          v6 = M_parent;
+        }
+        v2 = (_Rb_tree_node_base *)std::_Rb_tree_increment(v2);
+        if ( v2 == v1 )
+          break;
+        M_parent = v2[1]._M_parent->_M_parent;
+      }
+    }
+    (*(void (__fastcall **)(_Rb_tree_node_base *))(v3[1]._M_parent->_M_color + 28))(v3[1]._M_parent);
+    v4 = (char *)std::_Rb_tree_rebalance_for_erase(v3, v1);
+    std::wstring::~wstring(v4 + 16);
+    operator delete(v4);
+    --*((_DWORD *)this + 6);
+  }
+}
+
+
+9603. __ZN4Sexy23FilesystemProfileDriver10WriteStateERNS_6BufferE  (Address: 0x39d0f0)
+伪c代码:
+int __fastcall Sexy::FilesystemProfileDriver::WriteState(Sexy::FilesystemProfileDriver *this, Sexy::Buffer *a2)
+{
+  unsigned int ProfileVersion; // r0
+  _Rb_tree_node_base *v5; // r6
+  _Rb_tree_node_base *i; // r5
+  _Rb_tree_node_base *M_parent; // r8
+
+  ProfileVersion = Sexy::ProfileManager::GetProfileVersion(*(Sexy::ProfileManager **)(Sexy::gSexyAppBase + 1756));
+  Sexy::Buffer::WriteLong(a2, ProfileVersion);
+  Sexy::Buffer::WriteShort(a2, *((_WORD *)this + 12));
+  v5 = (_Rb_tree_node_base *)*((_DWORD *)this + 4);
+  for ( i = (_Rb_tree_node_base *)((char *)this + 8); v5 != i; v5 = (_Rb_tree_node_base *)std::_Rb_tree_increment(v5) )
+  {
+    M_parent = v5[1]._M_parent->_M_parent;
+    Sexy::Buffer::WriteSexyString(a2, (int)&M_parent[1]);
+    Sexy::Buffer::WriteLong(a2, (unsigned int)M_parent->_M_left);
+    Sexy::Buffer::WriteLong(a2, (unsigned int)M_parent->_M_right);
+  }
+  return 1;
+}
+
+
+9604. __ZN4Sexy23FilesystemProfileDriver4SaveEv  (Address: 0x39d190)
+伪c代码:
+void __fastcall Sexy::FilesystemProfileDriver::Save(Sexy::FilesystemProfileDriver *this)
+{
+  int v1; // r4
+  _BYTE v3[8]; // [sp+8h] [bp-D0h] BYREF
+  _DWORD v4[8]; // [sp+10h] [bp-C8h] BYREF
+  _BYTE v5[8]; // [sp+30h] [bp-A8h] BYREF
+  _BYTE v6[8]; // [sp+38h] [bp-A0h] BYREF
+  _BYTE v7[8]; // [sp+40h] [bp-98h] BYREF
+
+  Sexy::Buffer::Buffer(v4);
+  Sexy::FilesystemProfileDriver::WriteState(this, (Sexy::Buffer *)v4);
+  Sexy::GetAppDataFolder((Sexy *)v6);
+  std::string::string((std::string *)v5, (const std::string *)v6);
+  std::string::append((std::string *)v5, "userdata");
+  Sexy::MkDir((int)v5);
+  std::string::~string((std::string *)v5);
+  std::string::~string((std::string *)v6);
+  Sexy::GetAppDataFolder((Sexy *)v7);
+  std::string::string((std::string *)v3, (const std::string *)v7);
+  std::string::append((std::string *)v3, "userdata/users.dat");
+  std::string::~string((std::string *)v7);
+  v1 = Sexy::gSexyAppBase;
+  Sexy::Buffer::GetDataPtr((Sexy::Buffer *)v4);
+  Sexy::Buffer::GetDataLen((Sexy::Buffer *)v4);
+  Sexy::SexyAppBase::WriteBytesToFile(v1);
+  std::string::~string((std::string *)v3);
+  Sexy::Buffer::~Buffer((Sexy::Buffer *)v4);
+}
+
+
+9605. __ZN4Sexy23FilesystemProfileDriver9ReadStateERKNS_6BufferE  (Address: 0x39d508)
+伪c代码:
+int __fastcall Sexy::FilesystemProfileDriver::ReadState(Sexy::FilesystemProfileDriver *this, const Sexy::Buffer *a2)
+{
+  int Long; // r4
+  unsigned int v3; // r6
+  __int64 v4; // r0
+  int v5; // r4
+  unsigned int v6; // r8
+  _DWORD *UserProfile; // r10
+  Sexy::FilesystemProfileData *v8; // r11
+  int v9; // r0
+  int v12; // [sp+4h] [bp-20h]
+
+  Long = Sexy::Buffer::ReadLong(a2);
+  v12 = 0;
+  if ( Long == Sexy::ProfileManager::GetProfileVersion(*(Sexy::ProfileManager **)(Sexy::gSexyAppBase + 1756)) )
+  {
+    v3 = 0;
+    std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_erase(
+      (char *)this + 4,
+      *((_DWORD *)this + 3));
+    *((_DWORD *)this + 3) = 0;
+    *((_DWORD *)this + 4) = (char *)this + 8;
+    *((_DWORD *)this + 5) = (char *)this + 8;
+    *((_DWORD *)this + 6) = 0;
+    v4 = (unsigned int)Sexy::Buffer::ReadShort(a2) | 0x100000000LL;
+    v12 = 1;
+    if ( (int)v4 >= 1 )
+    {
+      v3 = 0;
+      v5 = v4;
+      v6 = 0;
+      do
+      {
+        UserProfile = (_DWORD *)Sexy::ProfileManager::CreateUserProfile(*(Sexy::ProfileManager **)(Sexy::gSexyAppBase
+                                                                                                 + 1756));
+        v8 = (Sexy::FilesystemProfileData *)UserProfile[1];
+        Sexy::FilesystemProfileData::ReadSummary(v8, a2);
+        if ( *((_DWORD *)v8 + 3) > v6 )
+          v6 = *((_DWORD *)v8 + 3);
+        if ( (*(int (__fastcall **)(_DWORD *))(*UserProfile + 8))(UserProfile) > v3 )
+          v3 = (*(int (__fastcall **)(_DWORD *))(*UserProfile + 8))(UserProfile);
+        v9 = (*(int (__fastcall **)(_DWORD *))(*UserProfile + 12))(UserProfile);
+        --v5;
+        *(_DWORD *)std::map<std::wstring,Sexy::UserProfile *,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::operator[](
+                     (char *)this + 4,
+                     v9) = UserProfile;
+      }
+      while ( v5 );
+      HIDWORD(v4) = v6 + 1;
+    }
+    LODWORD(v4) = v3 + 1;
+    *(_QWORD *)((char *)this + 28) = v4;
+  }
+  return v12;
+}
+
+
+9606. __ZN4Sexy23FilesystemProfileDriver4LoadEv  (Address: 0x39d654)
+伪c代码:
+void __fastcall Sexy::FilesystemProfileDriver::Load(Sexy::FilesystemProfileDriver *this)
+{
+  _BYTE v2[8]; // [sp+8h] [bp-C0h] BYREF
+  _DWORD v3[8]; // [sp+10h] [bp-B8h] BYREF
+  _BYTE v4[8]; // [sp+30h] [bp-98h] BYREF
+
+  Sexy::Buffer::Buffer(v3);
+  Sexy::GetAppDataFolder((Sexy *)v4);
+  std::string::string((std::string *)v2, (const std::string *)v4);
+  std::string::append((std::string *)v2, "userdata/users.dat");
+  std::string::~string((std::string *)v4);
+  if ( Sexy::SexyAppBase::ReadBufferFromFile(
+         (Sexy::SexyAppBase *)Sexy::gSexyAppBase,
+         (const std::string *)v2,
+         (Sexy::Buffer *)v3,
+         0)
+    && !Sexy::FilesystemProfileDriver::ReadState(this, (const Sexy::Buffer *)v3) )
+  {
+    (*(void (__fastcall **)(Sexy::FilesystemProfileDriver *))(*(_DWORD *)this + 44))(this);
+  }
+  std::string::~string((std::string *)v2);
+  Sexy::Buffer::~Buffer((Sexy::Buffer *)v3);
+}
+
+
+9610. __ZN4Sexy23FilesystemProfileDriverD0Ev  (Address: 0x39d9f8)
+伪c代码:
+void __fastcall Sexy::FilesystemProfileDriver::~FilesystemProfileDriver(Sexy::FilesystemProfileDriver *this)
+{
+  *(_DWORD *)this = off_546AC8;
+  std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_erase(
+    (int)this + 4,
+    *((_DWORD **)this + 3));
+  operator delete(this);
+}
+
+
+9611. __ZN4Sexy23FilesystemProfileDriverD1Ev  (Address: 0x39daec)
+伪c代码:
+void __fastcall Sexy::FilesystemProfileDriver::~FilesystemProfileDriver(Sexy::FilesystemProfileDriver *this)
+{
+  *(_DWORD *)this = off_546AC8;
+  std::_Rb_tree<std::wstring,std::pair<std::wstring const,Sexy::UserProfile *>,std::_Select1st<std::pair<std::wstring const,Sexy::UserProfile *>>,Sexy::WStringLessNoCase,std::allocator<std::pair<std::wstring const,Sexy::UserProfile *>>>::_M_erase(
+    (int)this + 4,
+    *((_DWORD **)this + 3));
+}
+

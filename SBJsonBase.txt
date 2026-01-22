@@ -1,0 +1,107 @@
+8639. -[SBJsonBase maxDepth]  (Address: 0x355354)
+伪c代码:
+unsigned int __cdecl -[SBJsonBase maxDepth](SBJsonBase *self, SEL a2)
+{
+  return *(unsigned int *)((char *)&self->super.isa + OBJC_IVAR___SBJsonBase_maxDepth);
+}
+
+------------------------------
+
+8640. -[SBJsonBase setMaxDepth:]  (Address: 0x355364)
+伪c代码:
+void __cdecl -[SBJsonBase setMaxDepth:](SBJsonBase *self, SEL a2, unsigned int a3)
+{
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___SBJsonBase_maxDepth) = (Class)a3;
+}
+
+------------------------------
+
+8641. -[SBJsonBase clearErrorTrace]  (Address: 0x355374)
+伪c代码:
+void __cdecl -[SBJsonBase clearErrorTrace](SBJsonBase *self, SEL a2)
+{
+  MEMORY[0x622508](self, "willChangeValueForKey:", CFSTR("errorTrace"));
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___SBJsonBase_errorTrace), "release");
+  *(Class *)((char *)&self->super.isa + OBJC_IVAR___SBJsonBase_errorTrace) = 0;
+  MEMORY[0x62250C](self, "didChangeValueForKey:", CFSTR("errorTrace"));
+}
+
+------------------------------
+
+8642. -[SBJsonBase addErrorWithCode:description:]  (Address: 0x3553c8)
+伪c代码:
+void __cdecl -[SBJsonBase addErrorWithCode:description:](SBJsonBase *self, SEL a2, unsigned int a3, id a4)
+{
+  int v7; // r4
+  NSDictionary *v8; // r0
+  id v9; // r0
+  NSError *v10; // r5
+
+  v7 = OBJC_IVAR___SBJsonBase_errorTrace;
+  if ( *(Class *)((char *)&self->super.isa + OBJC_IVAR___SBJsonBase_errorTrace) )
+  {
+    v9 = objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___SBJsonBase_errorTrace), "lastObject");
+    v8 = MEMORY[0x621390](
+           &OBJC_CLASS___NSDictionary,
+           "dictionaryWithObjectsAndKeys:",
+           a4,
+           NSLocalizedDescriptionKey,
+           v9,
+           NSUnderlyingErrorKey,
+           0);
+  }
+  else
+  {
+    *(Class *)((char *)&self->super.isa + v7) = (Class)MEMORY[0x622510](&OBJC_CLASS___NSMutableArray, "new");
+    v8 = MEMORY[0x621ABC](&OBJC_CLASS___NSDictionary, "dictionaryWithObject:forKey:", a4, NSLocalizedDescriptionKey);
+  }
+  v10 = MEMORY[0x621600](&OBJC_CLASS___NSError, "errorWithDomain:code:userInfo:", SBJSONErrorDomain, a3, v8);
+  MEMORY[0x622508](self, "willChangeValueForKey:", CFSTR("errorTrace"));
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___SBJsonBase_errorTrace), "addObject:", v10);
+  MEMORY[0x62250C](self, "didChangeValueForKey:", CFSTR("errorTrace"));
+}
+
+------------------------------
+
+8643. -[SBJsonBase dealloc]  (Address: 0x3554f8)
+伪c代码:
+void __cdecl -[SBJsonBase dealloc](SBJsonBase *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-Ch] BYREF
+
+  objc_msgSend(*(id *)((char *)&self->super.isa + OBJC_IVAR___SBJsonBase_errorTrace), "release");
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___SBJsonBase;
+  -[SBJsonBase dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+8644. -[SBJsonBase init]  (Address: 0x355540)
+伪c代码:
+SBJsonBase *__cdecl -[SBJsonBase init](SBJsonBase *self, SEL a2)
+{
+  SBJsonBase *v2; // r0
+  SBJsonBase *v3; // r4
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___SBJsonBase;
+  v2 = -[SBJsonBase init](&v5, "init");
+  v3 = v2;
+  if ( v2 )
+    -[SBJsonBase setMaxDepth:](v2, "setMaxDepth:", 512);
+  return v3;
+}
+
+------------------------------
+
+8645. -[SBJsonBase errorTrace]  (Address: 0x355584)
+伪c代码:
+NSArray *__cdecl -[SBJsonBase errorTrace](SBJsonBase *self, SEL a2)
+{
+  return (NSArray *)objc_getProperty(self, a2, OBJC_IVAR___SBJsonBase_errorTrace, 1);
+}
+
+------------------------------
+

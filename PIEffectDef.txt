@@ -1,0 +1,66 @@
+
+9830. __ZN4Sexy11PIEffectDefD2Ev  (Address: 0x3df3c0)
+伪c代码:
+void __fastcall Sexy::PIEffectDef::~PIEffectDef(Sexy::PIEffectDef *this)
+{
+  Sexy::PIEmitter *v1; // r5
+  int j; // r6
+  Sexy::PITexture *v3; // r10
+  int v4; // r0
+  Sexy::PILayerDef *v5; // r4
+  Sexy::PILayerDef *v6; // r6
+  void *v7; // r0
+  void *v8; // r0
+  int i; // [sp+4h] [bp-A4h]
+  void **v12; // [sp+Ch] [bp-9Ch]
+
+  v12 = (void **)((char *)this + 8);
+  for ( i = 0; (*((_DWORD *)this + 3) - (int)*v12) >> 2 > i; ++i )
+  {
+    v1 = (Sexy::PIEmitter *)*((_DWORD *)*v12 + i);
+    if ( v1 )
+    {
+      Sexy::PIEmitter::~PIEmitter(v1);
+      operator delete(v1);
+    }
+  }
+  for ( j = 0; ; ++j )
+  {
+    v4 = *((_DWORD *)this + 5);
+    if ( (*((_DWORD *)this + 6) - v4) >> 2 <= j )
+      break;
+    v3 = *(Sexy::PITexture **)(v4 + 4 * j);
+    if ( v3 )
+    {
+      Sexy::PITexture::~PITexture(v3);
+      operator delete(v3);
+    }
+  }
+  std::_Rb_tree<int,std::pair<int const,int>,std::_Select1st<std::pair<int const,int>>,std::less<int>,std::allocator<std::pair<int const,int>>>::_M_erase(
+    (int)this + 44,
+    *((_DWORD **)this + 13));
+  v5 = (Sexy::PILayerDef *)*((_DWORD *)this + 8);
+  v6 = (Sexy::PILayerDef *)*((_DWORD *)this + 9);
+  if ( v5 == v6 )
+  {
+    v7 = (void *)*((_DWORD *)this + 8);
+  }
+  else
+  {
+    do
+    {
+      Sexy::PILayerDef::~PILayerDef(v5);
+      v5 = (Sexy::PILayerDef *)((char *)v5 + 192);
+    }
+    while ( v6 != v5 );
+    v7 = (void *)*((_DWORD *)this + 8);
+  }
+  if ( v7 )
+    operator delete(v7);
+  v8 = (void *)*((_DWORD *)this + 5);
+  if ( v8 )
+    operator delete(v8);
+  if ( *v12 )
+    operator delete(*v12);
+}
+

@@ -1,0 +1,386 @@
+4603. -[FlurryEvent initWithName:]  (Address: 0x232960)
+伪c代码:
+FlurryEvent *__cdecl -[FlurryEvent initWithName:](FlurryEvent *self, SEL a2, id a3)
+{
+  return -[FlurryEvent initWithName:timed:parameters:](self, "initWithName:timed:parameters:", a3, 0, 0);
+}
+
+------------------------------
+
+4604. -[FlurryEvent initWithName:timed:]  (Address: 0x232980)
+伪c代码:
+FlurryEvent *__cdecl -[FlurryEvent initWithName:timed:](FlurryEvent *self, SEL a2, id a3, char a4)
+{
+  return -[FlurryEvent initWithName:timed:parameters:](self, "initWithName:timed:parameters:", a3, a4, 0);
+}
+
+------------------------------
+
+4605. -[FlurryEvent initWithName:timed:parameters:]  (Address: 0x2329a4)
+伪c代码:
+FlurryEvent *__cdecl -[FlurryEvent initWithName:timed:parameters:](FlurryEvent *self, SEL a2, id a3, char a4, id a5)
+{
+  int v6; // r8
+  FlurryEvent *v7; // r0
+  FlurryEvent *v8; // r4
+  NSDate *v9; // r0
+  NSNumber *v10; // r5
+  id v11; // r0
+  id v12; // r0
+  NSNumber *v13; // r5
+  objc_super v15; // [sp+0h] [bp-1Ch] BYREF
+
+  v15.receiver = self;
+  v6 = a4;
+  v15.super_class = (Class)&OBJC_CLASS___FlurryEvent;
+  v7 = MEMORY[0x6217D4](&v15, "init");
+  v8 = v7;
+  if ( v7 )
+  {
+    -[FlurryEvent setName:](v7, "setName:", a3);
+    -[FlurryEvent setTimed:](v8, "setTimed:", v6);
+    -[FlurryEvent setParameters:](v8, "setParameters:", a5);
+    v9 = MEMORY[0x621328](&OBJC_CLASS___NSDate, "alloc");
+    v8->_started = MEMORY[0x6217C0](v9, "init");
+    v8->_automaticallyEnded = 0;
+    v10 = MEMORY[0x6217D8](&OBJC_CLASS___NSNumber, "alloc");
+    v11 = +[FlurryAutoIncrement instance](&OBJC_CLASS___FlurryAutoIncrement, "instance");
+    v12 = objc_msgSend(v11, "nextCountFor:", 2);
+    v13 = MEMORY[0x6217DC](v10, "initWithInt:", v12);
+    -[FlurryEvent setEventLogId:](v8, "setEventLogId:", v13);
+    MEMORY[0x6217E0](v13, "release");
+  }
+  return v8;
+}
+
+------------------------------
+
+4606. -[FlurryEvent initWithCoder:]  (Address: 0x232ae8)
+伪c代码:
+FlurryEvent *__cdecl -[FlurryEvent initWithCoder:](FlurryEvent *self, SEL a2, id a3)
+{
+  FlurryEvent *v4; // r4
+  id v5; // r0
+  id v6; // r0
+  id v7; // r0
+  id v8; // r0
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  objc_super v13; // [sp+0h] [bp-18h] BYREF
+
+  v13.receiver = self;
+  v13.super_class = (Class)&OBJC_CLASS___FlurryEvent;
+  v4 = MEMORY[0x6217D4](&v13, "init");
+  if ( v4 )
+  {
+    v5 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("name"));
+    -[FlurryEvent setName:](v4, "setName:", v5);
+    v6 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("started"));
+    -[FlurryEvent setStarted:](v4, "setStarted:", v6);
+    v7 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("ended"));
+    -[FlurryEvent setEnded:](v4, "setEnded:", v7);
+    v8 = objc_msgSend(a3, "decodeBoolForKey:", CFSTR("timed"));
+    -[FlurryEvent setTimed:](v4, "setTimed:", v8);
+    v9 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("parameters"));
+    -[FlurryEvent setParameters:](v4, "setParameters:", v9);
+    v10 = objc_msgSend(a3, "decodeBoolForKey:", CFSTR("automaticallyEnded"));
+    -[FlurryEvent setAutomaticallyEnded:](v4, "setAutomaticallyEnded:", v10);
+    v11 = objc_msgSend(a3, "decodeObjectForKey:", CFSTR("eventLogId"));
+    -[FlurryEvent setEventLogId:](v4, "setEventLogId:", v11);
+  }
+  return v4;
+}
+
+------------------------------
+
+4607. -[FlurryEvent encodeWithCoder:]  (Address: 0x232c4c)
+伪c代码:
+void __cdecl -[FlurryEvent encodeWithCoder:](FlurryEvent *self, SEL a2, id a3)
+{
+  NSNumber *v5; // r0
+
+  objc_msgSend(a3, "encodeObject:forKey:", self->_name, CFSTR("name"));
+  objc_msgSend(a3, "encodeObject:forKey:", self->_started, CFSTR("started"));
+  objc_msgSend(a3, "encodeObject:forKey:", self->_ended, CFSTR("ended"));
+  objc_msgSend(a3, "encodeBool:forKey:", self->_timed, CFSTR("timed"));
+  objc_msgSend(a3, "encodeObject:forKey:", self->_parameters, CFSTR("parameters"));
+  objc_msgSend(a3, "encodeBool:forKey:", self->_automaticallyEnded, CFSTR("automaticallyEnded"));
+  v5 = -[FlurryEvent eventLogId](self, "eventLogId");
+  objc_msgSend(a3, "encodeObject:forKey:", v5, CFSTR("eventLogId"));
+}
+
+------------------------------
+
+4608. -[FlurryEvent isUnterminated]  (Address: 0x232d60)
+伪c代码:
+char __cdecl -[FlurryEvent isUnterminated](FlurryEvent *self, SEL a2)
+{
+  int timed; // r2
+  char result; // r0
+
+  timed = (unsigned __int8)self->_timed;
+  result = 0;
+  if ( timed )
+    return self->_ended == 0;
+  return result;
+}
+
+------------------------------
+
+4609. -[FlurryEvent startOffsetFromSessionStart:]  (Address: 0x232d90)
+伪c代码:
+int __cdecl -[FlurryEvent startOffsetFromSessionStart:](FlurryEvent *self, SEL a2, id a3)
+{
+  return (int)+[FlurryProtocolData timeIntervalFrom:to:](
+                &OBJC_CLASS___FlurryProtocolData,
+                "timeIntervalFrom:to:",
+                a3,
+                self->_started);
+}
+
+------------------------------
+
+4610. -[FlurryEvent duration]  (Address: 0x232dc4)
+伪c代码:
+int __cdecl -[FlurryEvent duration](FlurryEvent *self, SEL a2)
+{
+  int v2; // r1
+
+  v2 = 0;
+  if ( self->_timed )
+  {
+    v2 = 0;
+    if ( self->_ended )
+      return (int)+[FlurryProtocolData timeIntervalFrom:to:](
+                    &OBJC_CLASS___FlurryProtocolData,
+                    "timeIntervalFrom:to:",
+                    self->_started);
+  }
+  return v2;
+}
+
+------------------------------
+
+4611. -[FlurryEvent dataRelativeToSessionStart:]  (Address: 0x232e20)
+伪c代码:
+id __cdecl -[FlurryEvent dataRelativeToSessionStart:](FlurryEvent *self, SEL a2, id a3)
+{
+  id v4; // r5
+  NSNumber *v5; // r0
+  id v6; // r0
+  int v7; // r2
+  unsigned int i; // r8
+  id v9; // r0
+  id v10; // r0
+  id v11; // r0
+  id v12; // r0
+  id v13; // r0
+  int v16; // [sp+10h] [bp-9Ch]
+  id v18; // [sp+24h] [bp-88h]
+  NSDictionary *obj; // [sp+28h] [bp-84h]
+  void *v20; // [sp+2Ch] [bp-80h]
+  _BYTE v21[64]; // [sp+30h] [bp-7Ch] BYREF
+  __int64 v22; // [sp+70h] [bp-3Ch] BYREF
+  __int64 v23; // [sp+78h] [bp-34h]
+  __int64 v24; // [sp+80h] [bp-2Ch]
+  __int64 v25; // [sp+88h] [bp-24h]
+
+  v4 = MEMORY[0x6217A0](&OBJC_CLASS___NSMutableData, "data");
+  v5 = -[FlurryEvent eventLogId](self, "eventLogId");
+  v6 = (id)MEMORY[0x6217E4](v5, "unsignedShortValue");
+  +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", v6, v4);
+  +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", self->_name, v4);
+  v7 = (unsigned __int16)MEMORY[0x621458](self->_parameters, "count");
+  +[FlurryProtocolData appendUshort:toData:](&OBJC_CLASS___FlurryProtocolData, "appendUshort:toData:", v7, v4);
+  v24 = 0;
+  v25 = 0;
+  v22 = 0;
+  v23 = 0;
+  obj = self->_parameters;
+  v18 = MEMORY[0x6214D0](obj, "countByEnumeratingWithState:objects:count:", &v22, v21, 16);
+  if ( v18 )
+  {
+    v16 = *(_DWORD *)v23;
+    do
+    {
+      for ( i = 0; i < (unsigned int)v18; ++i )
+      {
+        if ( *(_DWORD *)v23 != v16 )
+          objc_enumerationMutation(obj);
+        v20 = *(void **)(HIDWORD(v22) + 4 * i);
+        v9 = objc_msgSend(v20, "description");
+        +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", v9, v4);
+        v10 = MEMORY[0x621280](self->_parameters, "objectForKey:", v20);
+        v11 = objc_msgSend(v10, "description");
+        +[FlurryProtocolData appendString:toData:](&OBJC_CLASS___FlurryProtocolData, "appendString:toData:", v11, v4);
+      }
+      v18 = MEMORY[0x6214D0](obj, "countByEnumeratingWithState:objects:count:", &v22, v21, 16);
+    }
+    while ( v18 );
+  }
+  v12 = -[FlurryEvent startOffsetFromSessionStart:](self, "startOffsetFromSessionStart:", a3);
+  +[FlurryProtocolData appendLong:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendLong:toData:",
+    (__int64)(int)v12,
+    v4);
+  v13 = -[FlurryEvent duration](self, "duration");
+  +[FlurryProtocolData appendLong:toData:](
+    &OBJC_CLASS___FlurryProtocolData,
+    "appendLong:toData:",
+    (__int64)(int)v13,
+    v4);
+  return v4;
+}
+
+------------------------------
+
+4612. -[FlurryEvent dealloc]  (Address: 0x233048)
+伪c代码:
+void __cdecl -[FlurryEvent dealloc](FlurryEvent *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-18h] BYREF
+
+  MEMORY[0x621264](self->_name, "release");
+  self->_name = 0;
+  MEMORY[0x621654](self->_started, "release");
+  self->_started = 0;
+  MEMORY[0x621654](self->_ended, "release");
+  self->_ended = 0;
+  MEMORY[0x621460](self->_parameters, "release");
+  self->_parameters = 0;
+  -[FlurryEvent setEventLogId:](self, "setEventLogId:", 0);
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___FlurryEvent;
+  -[FlurryEvent dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+4613. -[FlurryEvent name]  (Address: 0x233104)
+伪c代码:
+NSString *__cdecl -[FlurryEvent name](FlurryEvent *self, SEL a2)
+{
+  return (NSString *)objc_getProperty(self, a2, 4, 0);
+}
+
+------------------------------
+
+4614. -[FlurryEvent setName:]  (Address: 0x23311c)
+伪c代码:
+void __cdecl -[FlurryEvent setName:](FlurryEvent *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 4, a3, 0, 1);
+}
+
+------------------------------
+
+4615. -[FlurryEvent started]  (Address: 0x233140)
+伪c代码:
+NSDate *__cdecl -[FlurryEvent started](FlurryEvent *self, SEL a2)
+{
+  return self->_started;
+}
+
+------------------------------
+
+4616. -[FlurryEvent setStarted:]  (Address: 0x233150)
+伪c代码:
+void __cdecl -[FlurryEvent setStarted:](FlurryEvent *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 8, a3, 0, 0);
+}
+
+------------------------------
+
+4617. -[FlurryEvent ended]  (Address: 0x233174)
+伪c代码:
+NSDate *__cdecl -[FlurryEvent ended](FlurryEvent *self, SEL a2)
+{
+  return self->_ended;
+}
+
+------------------------------
+
+4618. -[FlurryEvent setEnded:]  (Address: 0x233184)
+伪c代码:
+void __cdecl -[FlurryEvent setEnded:](FlurryEvent *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 12, a3, 0, 0);
+}
+
+------------------------------
+
+4619. -[FlurryEvent timed]  (Address: 0x2331a8)
+伪c代码:
+char __cdecl -[FlurryEvent timed](FlurryEvent *self, SEL a2)
+{
+  return self->_timed;
+}
+
+------------------------------
+
+4620. -[FlurryEvent setTimed:]  (Address: 0x2331b8)
+伪c代码:
+void __cdecl -[FlurryEvent setTimed:](FlurryEvent *self, SEL a2, char a3)
+{
+  self->_timed = a3;
+}
+
+------------------------------
+
+4621. -[FlurryEvent parameters]  (Address: 0x2331c8)
+伪c代码:
+NSDictionary *__cdecl -[FlurryEvent parameters](FlurryEvent *self, SEL a2)
+{
+  return self->_parameters;
+}
+
+------------------------------
+
+4622. -[FlurryEvent setParameters:]  (Address: 0x2331d8)
+伪c代码:
+void __cdecl -[FlurryEvent setParameters:](FlurryEvent *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 20, a3, 0, 0);
+}
+
+------------------------------
+
+4623. -[FlurryEvent automaticallyEnded]  (Address: 0x2331fc)
+伪c代码:
+char __cdecl -[FlurryEvent automaticallyEnded](FlurryEvent *self, SEL a2)
+{
+  return self->_automaticallyEnded;
+}
+
+------------------------------
+
+4624. -[FlurryEvent setAutomaticallyEnded:]  (Address: 0x23320c)
+伪c代码:
+void __cdecl -[FlurryEvent setAutomaticallyEnded:](FlurryEvent *self, SEL a2, char a3)
+{
+  self->_automaticallyEnded = a3;
+}
+
+------------------------------
+
+4625. -[FlurryEvent eventLogId]  (Address: 0x23321c)
+伪c代码:
+NSNumber *__cdecl -[FlurryEvent eventLogId](FlurryEvent *self, SEL a2)
+{
+  return self->_eventLogId;
+}
+
+------------------------------
+
+4626. -[FlurryEvent setEventLogId:]  (Address: 0x23322c)
+伪c代码:
+void __cdecl -[FlurryEvent setEventLogId:](FlurryEvent *self, SEL a2, id a3)
+{
+  objc_setProperty(self, a2, 24, a3, 0, 0);
+}
+
+------------------------------
+

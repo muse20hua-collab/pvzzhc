@@ -1,0 +1,70 @@
+6169. -[GADImpressionTicketGestureRecognizerPrivate init]  (Address: 0x264bc4)
+伪c代码:
+GADImpressionTicketGestureRecognizerPrivate *__cdecl -[GADImpressionTicketGestureRecognizerPrivate init](
+        GADImpressionTicketGestureRecognizerPrivate *self,
+        SEL a2)
+{
+  GADImpressionTicketGestureRecognizerPrivate *v2; // r0
+  GADImpressionTicketGestureRecognizerPrivate *v3; // r4
+  objc_super v5; // [sp+0h] [bp-Ch] BYREF
+
+  v5.receiver = self;
+  v5.super_class = (Class)&OBJC_CLASS___GADImpressionTicketGestureRecognizerPrivate;
+  v2 = -[GADImpressionTicketGestureRecognizerPrivate init](&v5, "init");
+  v3 = v2;
+  if ( v2 )
+  {
+    -[GADImpressionTicketGestureRecognizerPrivate setGestureState:](v2, "setGestureState:", 0);
+    -[GADImpressionTicketGestureRecognizerPrivate setDistanceMoved:](v3, "setDistanceMoved:", 0);
+  }
+  return v3;
+}
+
+------------------------------
+
+6170. -[GADImpressionTicketGestureRecognizerPrivate gestureState]  (Address: 0x264c20)
+伪c代码:
+int __cdecl -[GADImpressionTicketGestureRecognizerPrivate gestureState](
+        GADImpressionTicketGestureRecognizerPrivate *self,
+        SEL a2)
+{
+  return self->gestureState_;
+}
+
+------------------------------
+
+6171. -[GADImpressionTicketGestureRecognizerPrivate setGestureState:]  (Address: 0x264c30)
+伪c代码:
+void __cdecl -[GADImpressionTicketGestureRecognizerPrivate setGestureState:](
+        GADImpressionTicketGestureRecognizerPrivate *self,
+        SEL a2,
+        int a3)
+{
+  self->gestureState_ = a3;
+}
+
+------------------------------
+
+6172. -[GADImpressionTicketGestureRecognizerPrivate distanceMoved]  (Address: 0x264c40)
+伪c代码:
+unsigned int __cdecl -[GADImpressionTicketGestureRecognizerPrivate distanceMoved](
+        GADImpressionTicketGestureRecognizerPrivate *self,
+        SEL a2)
+{
+  return self->distanceMoved_;
+}
+
+------------------------------
+
+6173. -[GADImpressionTicketGestureRecognizerPrivate setDistanceMoved:]  (Address: 0x264c50)
+伪c代码:
+void __cdecl -[GADImpressionTicketGestureRecognizerPrivate setDistanceMoved:](
+        GADImpressionTicketGestureRecognizerPrivate *self,
+        SEL a2,
+        unsigned int a3)
+{
+  self->distanceMoved_ = a3;
+}
+
+------------------------------
+

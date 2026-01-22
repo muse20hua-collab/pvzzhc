@@ -1,0 +1,896 @@
+
+2553. __ZN10LawnDialogC2EP7LawnAppPN4Sexy5ImageEibRKSbIwSt11char_traitsIwESaIwEESA_SA_i  (Address: 0x116a6c)
+伪c代码:
+void __fastcall LawnDialog::LawnDialog(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
+{
+  Sexy::Widget *v9; // r1
+  Sexy::Widget *v10; // r0
+  int v11; // r2
+  int v12; // r3
+  int v13; // r0
+  _BYTE v16[8]; // [sp+28h] [bp-118h] BYREF
+  _BYTE v17[8]; // [sp+30h] [bp-110h] BYREF
+  _BYTE v18[8]; // [sp+38h] [bp-108h] BYREF
+  _BYTE v19[8]; // [sp+40h] [bp-100h] BYREF
+  _BYTE v20[16]; // [sp+48h] [bp-F8h] BYREF
+  _BYTE v21[16]; // [sp+58h] [bp-E8h] BYREF
+  _BYTE v22[8]; // [sp+68h] [bp-D8h] BYREF
+  _BYTE v23[8]; // [sp+70h] [bp-D0h] BYREF
+  _BYTE v24[8]; // [sp+78h] [bp-C8h] BYREF
+  _BYTE v25[8]; // [sp+80h] [bp-C0h] BYREF
+  _BYTE v26[8]; // [sp+88h] [bp-B8h] BYREF
+  _BYTE v27[8]; // [sp+90h] [bp-B0h] BYREF
+  _BYTE v28[8]; // [sp+98h] [bp-A8h] BYREF
+  _BYTE v29[8]; // [sp+A0h] [bp-A0h] BYREF
+  Sexy::Dialog *v30; // [sp+A8h] [bp-98h]
+  Sexy::Widget *v31; // [sp+ACh] [bp-94h]
+
+  std::allocator<wchar_t>::allocator(v17);
+  std::wstring::basic_string(v16, &unk_4DFEC8, v17);
+  v30 = (Sexy::Dialog *)a1;
+  Sexy::Dialog::Dialog(a1);
+  std::wstring::~wstring(v16);
+  std::allocator<wchar_t>::~allocator(v17);
+  *(_DWORD *)a1 = off_53FB08;
+  *(_DWORD *)(a1 + 152) = &off_53FCA8;
+  *(_DWORD *)(a1 + 284) = a2;
+  *(_DWORD *)(a1 + 288) = -1;
+  v31 = (Sexy::Widget *)operator new(0xACu);
+  Sexy::Widget::Widget(v31);
+  v9 = v31;
+  *(_DWORD *)v31 = off_53F988;
+  *((_DWORD *)v31 + 38) = Sexy::gSexyAppBase;
+  *((_DWORD *)v31 + 39) = 0;
+  *((_BYTE *)v31 + 77) = 0;
+  *((_BYTE *)v31 + 57) = 0;
+  *((_BYTE *)v31 + 56) = 1;
+  v10 = v31;
+  *((_DWORD *)v31 + 41) = 0;
+  *((_DWORD *)v31 + 42) = 0;
+  *(_DWORD *)(a1 + 292) = v9;
+  *((_DWORD *)v10 + 40) = a1;
+  *(_BYTE *)(a1 + 296) = 1;
+  *(_BYTE *)(a1 + 308) = 0;
+  *(_BYTE *)(a1 + 309) = 1;
+  TodStringTranslate((int)v18, a6);
+  std::wstring::operator=(a1 + 180, v18);
+  std::wstring::~wstring(v18);
+  TodStringTranslate((int)v19, a7);
+  std::wstring::operator=(a1 + 188, v19);
+  std::wstring::~wstring(v19);
+  Sexy::Widget::SetColors((Sexy::Widget *)a1, gLawnDialogColors, 7);
+  Sexy::Dialog::SetHeaderFont(v30, (Sexy::Font *)Sexy::FONT_DWARVENTODCRAFT18);
+  Sexy::Dialog::SetLinesFont(v30, (Sexy::Font *)Sexy::FONT_DWARVENTODCRAFT15);
+  v11 = dword_591F0C;
+  v12 = dword_591F10;
+  v13 = dword_591F14;
+  *(_DWORD *)(a1 + 232) = Sexy::LawnDialog_Insets;
+  *(_DWORD *)(a1 + 236) = v11;
+  *(_DWORD *)(a1 + 240) = v12;
+  *(_DWORD *)(a1 + 244) = v13;
+  Sexy::Color::Color((Sexy::Color *)v20, 224, 187, 98);
+  Sexy::Dialog::SetColor(v30, 0, (const Sexy::Color *)v20);
+  Sexy::Color::Color((Sexy::Color *)v21, 224, 187, 98);
+  Sexy::Dialog::SetColor(v30, 1, (const Sexy::Color *)v21);
+  *(_DWORD *)(a1 + 248) = Sexy::LawnDialog_SpaceAfterHeading;
+  switch ( a9 )
+  {
+    case 3:
+      *(_DWORD *)(a1 + 300) = MakeButton(1000, (Sexy::ButtonListener *)(a1 + 152), a8);
+      *(_DWORD *)(a1 + 304) = 0;
+      break;
+    case 2:
+      std::allocator<wchar_t>::allocator(v27);
+      std::wstring::basic_string(v26, &unk_4DFF30, v27);
+      *(_DWORD *)(a1 + 300) = MakeButton(1000, (Sexy::ButtonListener *)(a1 + 152), (int)v26);
+      std::wstring::~wstring(v26);
+      std::allocator<wchar_t>::~allocator(v27);
+      std::allocator<wchar_t>::allocator(v29);
+      std::wstring::basic_string(v28, &unk_4DFF60, v29);
+      *(_DWORD *)(a1 + 304) = MakeButton(1001, (Sexy::ButtonListener *)(a1 + 152), (int)v28);
+      std::wstring::~wstring(v28);
+      std::allocator<wchar_t>::~allocator(v29);
+      break;
+    case 1:
+      std::allocator<wchar_t>::allocator(v23);
+      std::wstring::basic_string(v22, &unk_4DFECC, v23);
+      *(_DWORD *)(a1 + 300) = MakeButton(1000, (Sexy::ButtonListener *)(a1 + 152), (int)v22);
+      std::wstring::~wstring(v22);
+      std::allocator<wchar_t>::~allocator(v23);
+      std::allocator<wchar_t>::allocator(v25);
+      std::wstring::basic_string(v24, &unk_4DFF00, v25);
+      *(_DWORD *)(a1 + 304) = MakeButton(1001, (Sexy::ButtonListener *)(a1 + 152), (int)v24);
+      std::wstring::~wstring(v24);
+      std::allocator<wchar_t>::~allocator(v25);
+      break;
+    default:
+      *(_DWORD *)(a1 + 300) = 0;
+      *(_DWORD *)(a1 + 304) = 0;
+      break;
+  }
+  LawnDialog::CalcSize((LawnDialog *)a1, 0, 0, 0);
+}
+
+
+2554. __ZN10LawnDialog7GetLeftEv  (Address: 0x117250)
+伪c代码:
+int __fastcall LawnDialog::GetLeft(LawnDialog *this)
+{
+  return *((_DWORD *)this + 54) + *((_DWORD *)this + 58);
+}
+
+
+2555. __ZN10LawnDialog8GetWidthEv  (Address: 0x117260)
+伪c代码:
+int __fastcall LawnDialog::GetWidth(LawnDialog *this)
+{
+  return *((_DWORD *)this + 12)
+       - *((_DWORD *)this + 58)
+       - *((_DWORD *)this + 60)
+       - *((_DWORD *)this + 54)
+       - *((_DWORD *)this + 56);
+}
+
+
+2556. __ZN10LawnDialog6GetTopEv  (Address: 0x117288)
+伪c代码:
+int __fastcall LawnDialog::GetTop(LawnDialog *this)
+{
+  return *((_DWORD *)this + 55) + *((_DWORD *)this + 59) + Sexy::LawnDialog_Top_Offset + Sexy::DIALOG_HEADER_OFFSET;
+}
+
+
+2557. __ZN10LawnDialog14SetButtonDelayEi  (Address: 0x1172c0)
+伪c代码:
+int __fastcall LawnDialog::SetButtonDelay(LawnDialog *this, int a2)
+{
+  int v3; // r0
+  int result; // r0
+
+  *((_DWORD *)this + 72) = a2;
+  v3 = *((_DWORD *)this + 75);
+  if ( v3 )
+    (*(void (__fastcall **)(int, int))(*(_DWORD *)v3 + 176))(v3, 1);
+  result = *((_DWORD *)this + 76);
+  if ( result )
+    return (*(int (__fastcall **)(int, int))(*(_DWORD *)result + 176))(result, 1);
+  return result;
+}
+
+
+2558. __ZThn152_N10LawnDialog11ButtonPressEi  (Address: 0x11730c)
+伪c代码:
+int __fastcall `non-virtual thunk to'LawnDialog::ButtonPress(LawnDialog *this, int a2)
+{
+  return (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 33) + 216))(
+           *((_DWORD *)this + 33),
+           Sexy::SOUND_GRAVEBUTTON);
+}
+
+
+2559. __ZN10LawnDialog11ButtonPressEi  (Address: 0x117338)
+伪c代码:
+int __fastcall LawnDialog::ButtonPress(LawnDialog *this, int a2)
+{
+  return (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 216))(
+           *((_DWORD *)this + 71),
+           Sexy::SOUND_GRAVEBUTTON);
+}
+
+
+2560. __ZN10LawnDialog15CheckboxCheckedEib  (Address: 0x117364)
+伪c代码:
+int __fastcall LawnDialog::CheckboxChecked(LawnDialog *this, int a2, bool a3)
+{
+  return (*(int (__fastcall **)(_DWORD, int))(**((_DWORD **)this + 71) + 216))(
+           *((_DWORD *)this + 71),
+           Sexy::SOUND_BUTTONCLICK);
+}
+
+
+2561. __ZN10LawnDialog9MouseDragEii  (Address: 0x117390)
+伪c代码:
+void __fastcall LawnDialog::MouseDrag(LawnDialog *this, int a2, int a3)
+{
+  ;
+}
+
+
+2562. __ZN10LawnDialog11GetContentYEv  (Address: 0x117394)
+伪c代码:
+int __fastcall LawnDialog::GetContentY(LawnDialog *this)
+{
+  int v2; // r5
+  int v3; // r6
+
+  v2 = Sexy::DIALOG_HEADER_OFFSET + *((_DWORD *)this + 59) + *((_DWORD *)this + 55);
+  if ( std::wstring::length((char *)this + 180) )
+  {
+    v3 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 49) + 24))(*((_DWORD *)this + 49));
+    return v2
+         + 2 * v3
+         - (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 49) + 12))(*((_DWORD *)this + 49))
+         + *((_DWORD *)this + 62);
+  }
+  return v2;
+}
+
+
+2563. __ZN10LawnDialog19GetMaxContentHeightEv  (Address: 0x11740c)
+伪c代码:
+int __fastcall LawnDialog::GetMaxContentHeight(LawnDialog *this)
+{
+  int v2; // r5
+  int v3; // r6
+  int result; // r0
+
+  v2 = Sexy::DIALOG_HEADER_OFFSET + *((_DWORD *)this + 59) + *((_DWORD *)this + 55);
+  if ( std::wstring::length((char *)this + 180) )
+  {
+    v3 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 49) + 24))(*((_DWORD *)this + 49));
+    v2 = v2
+       + 2 * v3
+       - (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 49) + 12))(*((_DWORD *)this + 49))
+       + *((_DWORD *)this + 62);
+  }
+  result = *((_DWORD *)this + 13)
+         - v2
+         - *((_DWORD *)this + 61)
+         - *((_DWORD *)this + 57)
+         - *((_DWORD *)this + 53)
+         - Sexy::LawnDialog_TextMax_Offset_Height;
+  if ( *((_BYTE *)this + 308) )
+    result -= Sexy::LawnDialog_TallTextMax_Offset_Height;
+  return result;
+}
+
+
+2589. __ZN10LawnDialog14AddedToManagerEPN4Sexy13WidgetManagerE  (Address: 0x117864)
+伪c代码:
+int __fastcall LawnDialog::AddedToManager(LawnDialog *this, WidgetManager *a2)
+{
+  int result; // r0
+
+  Sexy::WidgetContainer::AddedToManager(this, a2);
+  result = (*(int (__fastcall **)(LawnDialog *, _DWORD))(*(_DWORD *)this + 16))(this, *((_DWORD *)this + 73));
+  if ( *((_DWORD *)this + 75) )
+    result = (*(int (__fastcall **)(LawnDialog *))(*(_DWORD *)this + 16))(this);
+  if ( *((_DWORD *)this + 76) )
+    return (*(int (__fastcall **)(LawnDialog *))(*(_DWORD *)this + 16))(this);
+  return result;
+}
+
+
+2597. __ZN10LawnDialog18RemovedFromManagerEPN4Sexy13WidgetManagerE  (Address: 0x117b44)
+伪c代码:
+int __fastcall LawnDialog::RemovedFromManager(LawnDialog *this, WidgetManager *a2)
+{
+  int v3; // r4
+  int result; // r0
+  int v5; // r5
+  int v6; // r6
+  int v7; // r2
+
+  Sexy::WidgetContainer::RemovedFromManager(this, a2);
+  if ( *((_DWORD *)this + 75) )
+    (*(void (__fastcall **)(LawnDialog *))(*(_DWORD *)this + 20))(this);
+  if ( *((_DWORD *)this + 76) )
+    (*(void (__fastcall **)(LawnDialog *))(*(_DWORD *)this + 20))(this);
+  (*(void (__fastcall **)(LawnDialog *, _DWORD))(*(_DWORD *)this + 20))(this, *((_DWORD *)this + 73));
+  v3 = *((_DWORD *)this + 73);
+  result = *(_DWORD *)(v3 + 156);
+  if ( result )
+  {
+    v5 = *(_DWORD *)(result + 160);
+    v6 = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(v3 + 152) + 1924) + 8);
+    Reanimation::~Reanimation(*(Reanimation **)v5);
+    free(*(void **)v5);
+    result = 0;
+    *(_DWORD *)v5 = 0;
+    v7 = *(_DWORD *)(v6 + 12);
+    *(_DWORD *)(v6 + 12) = (unsigned __int16)*(_DWORD *)(v5 + 4);
+    *(_DWORD *)(v5 + 4) = v7;
+    --*(_DWORD *)(v6 + 16);
+    *(_DWORD *)(v3 + 156) = 0;
+  }
+  return result;
+}
+
+
+2601. __ZN10LawnDialog4DrawEPN4Sexy8GraphicsE  (Address: 0x117f38)
+伪c代码:
+void __fastcall LawnDialog::Draw(LawnDialog *this, Sexy::Graphics *a2)
+{
+  int *v2; // r0
+  int *v3; // r1
+  int *v4; // lr
+  int v5; // r5
+  Sexy::Image *v6; // r1
+  int v7; // r6
+  int v8; // r8
+  int v9; // r10
+  int v10; // r8
+  int v11; // r10
+  int v12; // r11
+  int v13; // r4
+  int v14; // r5
+  int v15; // r0
+  int v16; // r1
+  Sexy::Image *v17; // r1
+  int i; // r11
+  __int64 v19; // r4
+  int v20; // r6
+  int v21; // r8
+  int v22; // r4
+  int v23; // r5
+  int v24; // r4
+  int v25; // r5
+  int v26; // r12
+  int v27; // r5
+  int v28; // r3
+  int v29; // r6
+  int v30; // lr
+  int v31; // r5
+  int (__fastcall *v32)(LawnDialog *, Sexy::Graphics *, int, char *, int); // r6
+  int v33; // r0
+  int v34; // r0
+  int v35; // r1
+  void (__fastcall *v36)(LawnDialog *, Sexy::Graphics *, int *, char *, int, _DWORD); // r4
+  int v37; // r0
+  int v38; // [sp+Ch] [bp-164h]
+  int v39; // [sp+10h] [bp-160h]
+  int v40; // [sp+14h] [bp-15Ch]
+  int *v41; // [sp+18h] [bp-158h]
+  Sexy::Image *v42; // [sp+1Ch] [bp-154h]
+  int v43; // [sp+20h] [bp-150h]
+  Image *v44; // [sp+24h] [bp-14Ch]
+  _BYTE v47[16]; // [sp+30h] [bp-140h] BYREF
+  int v48; // [sp+40h] [bp-130h] BYREF
+  int v49; // [sp+44h] [bp-12Ch]
+  int v50; // [sp+48h] [bp-128h]
+  int v51; // [sp+4Ch] [bp-124h]
+  _BYTE v52[144]; // [sp+50h] [bp-120h] BYREF
+
+  if ( *((_BYTE *)this + 296) )
+  {
+    v2 = &Sexy::IMAGE_DIALOG_BIGBOTTOMLEFT;
+    v3 = &Sexy::IMAGE_DIALOG_BIGBOTTOMRIGHT;
+    v4 = &Sexy::IMAGE_DIALOG_BIGBOTTOMMIDDLE;
+    if ( !*((_BYTE *)this + 308) )
+    {
+      v2 = &Sexy::IMAGE_DIALOG_BOTTOMLEFT;
+      v3 = &Sexy::IMAGE_DIALOG_BOTTOMRIGHT;
+    }
+    v5 = Sexy::DIALOG_HEADER_OFFSET;
+    v6 = (Sexy::Image *)*v3;
+    if ( !*((_BYTE *)this + 308) )
+      v4 = &Sexy::IMAGE_DIALOG_BOTTOMMIDDLE;
+    v42 = v6;
+    v41 = (int *)*v2;
+    v44 = (Image *)*v4;
+    v7 = *(_DWORD *)(Sexy::IMAGE_DIALOG_TOPRIGHT + 20);
+    v8 = *((_DWORD *)this + 12);
+    v9 = *(_DWORD *)(Sexy::IMAGE_DIALOG_TOPLEFT + 20);
+    Sexy::Graphics::DrawImage(a2, (Sexy::Image *)Sexy::IMAGE_DIALOG_TOPLEFT, 0, Sexy::DIALOG_HEADER_OFFSET);
+    TileImageHorizontally(
+      (int)a2,
+      (Image *)Sexy::IMAGE_DIALOG_TOPMIDDLE,
+      *(_DWORD *)(Sexy::IMAGE_DIALOG_TOPLEFT + 20),
+      v5,
+      v8 - v9 - v7,
+      *(_DWORD *)(Sexy::IMAGE_DIALOG_TOPMIDDLE + 24));
+    Sexy::Graphics::DrawImage(
+      a2,
+      (Sexy::Image *)Sexy::IMAGE_DIALOG_TOPRIGHT,
+      *((_DWORD *)this + 12) - *(_DWORD *)(Sexy::IMAGE_DIALOG_TOPRIGHT + 20),
+      v5);
+    v40 = *(_DWORD *)(Sexy::IMAGE_DIALOG_CENTERRIGHT + 20);
+    v39 = *(_DWORD *)(Sexy::IMAGE_DIALOG_CENTERLEFT + 20);
+    v10 = *(_DWORD *)(Sexy::IMAGE_DIALOG_TOPRIGHT + 24);
+    v11 = *((_DWORD *)this + 13);
+    v38 = *((_DWORD *)this + 12);
+    v12 = *((_DWORD *)v44 + 6);
+    Sexy::Graphics::Graphics((Sexy::Graphics *)v52, a2);
+    v13 = v10 + v5;
+    v14 = v11 - (v10 + v5) - v12;
+    Sexy::Graphics::SetClipRect((Sexy::Graphics *)v52, 0, v13, *((_DWORD *)this + 12), v14);
+    v15 = (v14 + *(_DWORD *)(Sexy::IMAGE_DIALOG_CENTERLEFT + 24) - 1) / *(_DWORD *)(Sexy::IMAGE_DIALOG_CENTERLEFT + 24);
+    v16 = 0;
+    if ( !v15 )
+    {
+      v15 = 0;
+      v16 = 2;
+    }
+    v43 = v16;
+    v17 = (Sexy::Image *)Sexy::IMAGE_DIALOG_CENTERLEFT;
+    for ( i = v15; i > 0; --i )
+    {
+      Sexy::Graphics::DrawImage((Sexy::Graphics *)v52, v17, 0, v13);
+      TileImageHorizontally(
+        (int)v52,
+        (Image *)Sexy::IMAGE_DIALOG_CENTERMIDDLE,
+        *(_DWORD *)(Sexy::IMAGE_DIALOG_CENTERLEFT + 20),
+        v13,
+        v38 - v39 - v40,
+        *(_DWORD *)(Sexy::IMAGE_DIALOG_CENTERMIDDLE + 24));
+      Sexy::Graphics::DrawImage(
+        (Sexy::Graphics *)v52,
+        (Sexy::Image *)Sexy::IMAGE_DIALOG_CENTERRIGHT,
+        *((_DWORD *)this + 12) - *(_DWORD *)(Sexy::IMAGE_DIALOG_CENTERRIGHT + 20),
+        v13);
+      v17 = (Sexy::Image *)Sexy::IMAGE_DIALOG_CENTERLEFT;
+      v13 += *(_DWORD *)(Sexy::IMAGE_DIALOG_CENTERLEFT + 24);
+    }
+    v19 = *((_QWORD *)this + 6);
+    v20 = *((_DWORD *)v42 + 5);
+    v21 = v41[5];
+    HIDWORD(v19) = HIDWORD(v19) - *((_DWORD *)v44 + 6) + v43;
+    Sexy::Graphics::DrawImage(a2, (Sexy::Image *)v41, 0, SHIDWORD(v19));
+    TileImageHorizontally((int)a2, v44, v41[5], SHIDWORD(v19), v19 - v21 - v20, *((_DWORD *)v44 + 6));
+    Sexy::Graphics::DrawImage(a2, v42, *((_DWORD *)this + 12) - *((_DWORD *)v42 + 5), SHIDWORD(v19));
+    Sexy::Graphics::DrawImage(
+      a2,
+      (Sexy::Image *)Sexy::IMAGE_DIALOG_HEADER,
+      (*((_DWORD *)this + 12) - *(_DWORD *)(Sexy::IMAGE_DIALOG_HEADER + 20)) / 2,
+      0);
+    v22 = Sexy::DIALOG_HEADER_OFFSET + *((_DWORD *)this + 59) + *((_DWORD *)this + 55);
+    if ( std::wstring::length((char *)this + 180) )
+    {
+      v23 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 49) + 24))(*((_DWORD *)this + 49));
+      Sexy::Graphics::SetFont(a2, *((Sexy::Font **)this + 49));
+      Sexy::Graphics::SetColor(a2, *((const Sexy::Color **)this + 21));
+      v24 = v23 + v22;
+      (*(void (__fastcall **)(_BYTE *, LawnDialog *, Sexy::Graphics *, int, char *))(*(_DWORD *)this + 316))(
+        v47,
+        this,
+        a2,
+        v24,
+        (char *)this + 180);
+      v25 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 49) + 24))(*((_DWORD *)this + 49));
+      v22 = v25
+          + v24
+          - (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 49) + 12))(*((_DWORD *)this + 49))
+          + *((_DWORD *)this + 62);
+    }
+    Sexy::Graphics::SetFont(a2, *((Sexy::Font **)this + 50));
+    Sexy::Graphics::SetColor(a2, (const Sexy::Color *)(*((_DWORD *)this + 21) + 16));
+    v26 = *((_DWORD *)this + 54);
+    v27 = *((_DWORD *)this + 58);
+    v28 = *((_DWORD *)this + 12);
+    v29 = *((_DWORD *)this + 60);
+    v30 = *((_DWORD *)this + 56);
+    v48 = v26 + v27 + Sexy::LawnDialog_TextRect_Offset_Width;
+    v49 = v22;
+    v31 = v28 - v27 - v29 - v26 - v30 - Sexy::LawnDialog_Text_Offset_Width;
+    v50 = v31;
+    v51 = 0;
+    if ( *((_BYTE *)this + 309) )
+    {
+      v32 = *(int (__fastcall **)(LawnDialog *, Sexy::Graphics *, int, char *, int))(*(_DWORD *)this + 332);
+      v33 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 50) + 32))(*((_DWORD *)this + 50));
+      v34 = v32(this, a2, v31, (char *)this + 188, *((_DWORD *)this + 52) + v33);
+      v35 = *((_DWORD *)this + 13)
+          - v22
+          - *((_DWORD *)this + 61)
+          - *((_DWORD *)this + 57)
+          - *((_DWORD *)this + 53)
+          - Sexy::LawnDialog_TextMax_Offset_Height;
+      if ( *((_BYTE *)this + 308) )
+        v35 -= Sexy::LawnDialog_TallTextMax_Offset_Height;
+      v49 += (v35 - v34) / 2;
+    }
+    v36 = *(void (__fastcall **)(LawnDialog *, Sexy::Graphics *, int *, char *, int, _DWORD))(*(_DWORD *)this + 328);
+    v37 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 50) + 32))(*((_DWORD *)this + 50));
+    v36(this, a2, &v48, (char *)this + 188, *((_DWORD *)this + 52) + v37, *((_DWORD *)this + 51));
+    Sexy::Graphics::~Graphics((Sexy::Graphics *)v52);
+  }
+}
+
+
+2602. __ZN10LawnDialog6ResizeEiiii  (Address: 0x1186ac)
+伪c代码:
+_DWORD *__fastcall LawnDialog::Resize(LawnDialog *this, int a2, int a3, int a4, int a5)
+{
+  int32x2_t v5; // d0
+  float32x2_t v6; // d1
+  float32x2_t v7; // d2
+  int v9; // r12
+  int v10; // r9
+  int v11; // r5
+  int v12; // r6
+  int v13; // r8
+  int v14; // r1
+  int v15; // r6
+  int v16; // r10
+  int v17; // r11
+  int v18; // r0
+  bool v19; // cc
+  _DWORD *result; // r0
+  int v21; // [sp+10h] [bp-28h]
+  int v22; // [sp+14h] [bp-24h]
+  int v23; // [sp+18h] [bp-20h]
+  int v24; // [sp+1Ch] [bp-1Ch]
+
+  Sexy::Dialog::Resize(this, a2, a3, a4, a5);
+  v9 = *((_DWORD *)this + 54) + *((_DWORD *)this + 58);
+  v10 = *((_DWORD *)this + 12) - v9 - *((_DWORD *)this + 60) - *((_DWORD *)this + 56);
+  v11 = *(_DWORD *)(Sexy::IMAGE_BUTTON_MIDDLE + 20);
+  v21 = v9 - 5;
+  v23 = *(_DWORD *)(Sexy::IMAGE_BUTTON_LEFT + 24);
+  v22 = *(_DWORD *)(Sexy::IMAGE_BUTTON_RIGHT + 20) + *(_DWORD *)(Sexy::IMAGE_BUTTON_LEFT + 20);
+  v12 = (v10 - 2) / 2 - v22;
+  v24 = v10 + 8;
+  if ( v12 - v11 >= 0 )
+  {
+    v13 = v12 - v11 + 1;
+    if ( v11 >= 1 && v13 % v11 )
+      v13 = v12 + 1 - v13 % v11;
+  }
+  else
+  {
+    v13 = 0;
+  }
+  v14 = -3;
+  v15 = *((_DWORD *)this + 75);
+  if ( !*((_BYTE *)this + 308) )
+    v14 = -8;
+  if ( v15 )
+  {
+    v16 = *((_DWORD *)this + 13) + 10 - *((_DWORD *)this + 61) - *((_DWORD *)this + 57) - v23 + v14;
+    if ( *((_DWORD *)this + 76) )
+    {
+      (*(void (__fastcall **)(_DWORD, int, int, int, int))(*(_DWORD *)v15 + 184))(
+        *((_DWORD *)this + 75),
+        v21,
+        v16,
+        v13 + v22,
+        v23);
+      (*(void (__fastcall **)(_DWORD, int, int, int, int))(**((_DWORD **)this + 76) + 184))(
+        *((_DWORD *)this + 76),
+        v24 + v21 - (v13 + v22),
+        v16,
+        v13 + v22,
+        v23);
+    }
+    else
+    {
+      v17 = 0;
+      v18 = v24 - v22 - v11;
+      v19 = v18 < 0;
+      if ( v18 >= 0 )
+      {
+        v17 = v18 + 1;
+        v19 = v11 < 1;
+      }
+      if ( !v19 && v17 % v11 )
+        v17 = v24 - v22 + 1 - v17 % v11;
+      (*(void (__fastcall **)(int, int, int, int, int))(*(_DWORD *)v15 + 184))(
+        v15,
+        v21 + (v24 - (v17 + v22)) / 2,
+        v16,
+        v17 + v22,
+        v23);
+    }
+  }
+  result = (_DWORD *)*((_DWORD *)this + 73);
+  if ( result[39] )
+  {
+    v7.i32[0] = result[42];
+    v6.i32[0] = result[41];
+    v5.i32[0] = Sexy::DIALOG_HEADER_OFFSET;
+    return (_DWORD *)(*(int (__fastcall **)(_DWORD *, unsigned __int32, unsigned __int32, _DWORD, _DWORD))(*result + 184))(
+                       result,
+                       vcvt_s32_f32(v6).u32[0],
+                       vcvt_s32_f32(vadd_f32(vcvt_f32_s32(v5), v7)).u32[0],
+                       result[12],
+                       result[13]);
+  }
+  return result;
+}
+
+
+2603. __ZN10LawnDialog7KeyDownEN4Sexy7KeyCodeE  (Address: 0x118924)
+伪c代码:
+void __fastcall LawnDialog::KeyDown(Sexy::Dialog *this, int a2)
+{
+  int v2; // r2
+  int v5; // r0
+  int v6; // r1
+
+  v2 = *((_DWORD *)this + 66);
+  if ( v2 == 19 )
+  {
+    v5 = *(_DWORD *)(*((_DWORD *)this + 71) + 1828);
+    if ( !v5 )
+      goto LABEL_5;
+    Board::DoTypingCheck(v5);
+    v2 = *((_DWORD *)this + 66);
+  }
+  if ( v2 == 3 )
+    return;
+LABEL_5:
+  if ( a2 <= 26 )
+  {
+    if ( a2 != 13 )
+      return;
+    goto LABEL_18;
+  }
+  if ( a2 > 120 )
+  {
+    if ( a2 != 121 )
+      return;
+    goto LABEL_18;
+  }
+  if ( a2 > 109 )
+  {
+    if ( a2 != 110 )
+      return;
+    goto LABEL_20;
+  }
+  if ( a2 <= 88 )
+  {
+    if ( a2 == 27 )
+      goto LABEL_20;
+    if ( a2 != 32 )
+    {
+      if ( a2 != 78 )
+        return;
+LABEL_20:
+      if ( !*((_DWORD *)this + 76) )
+        return;
+      v6 = 1001;
+      goto LABEL_22;
+    }
+LABEL_18:
+    v6 = 1000;
+LABEL_22:
+    Sexy::Dialog::ButtonDepress(this, v6);
+    return;
+  }
+  if ( a2 == 89 )
+    goto LABEL_18;
+}
+
+
+2604. __ZThn152_N10LawnDialog13ButtonDepressEi  (Address: 0x1189ec)
+伪c代码:
+int __fastcall `non-virtual thunk to'LawnDialog::ButtonDepress(int this, int a2)
+{
+  if ( *(_DWORD *)(this - 120) > *(_DWORD *)(this + 136) )
+    return Sexy::Dialog::ButtonDepress((Sexy::Dialog *)(this - 152), a2);
+  return this;
+}
+
+
+2605. __ZN10LawnDialog13ButtonDepressEi  (Address: 0x118a14)
+伪c代码:
+Sexy::Dialog *__fastcall LawnDialog::ButtonDepress(Sexy::Dialog *this, int a2)
+{
+  if ( *((_DWORD *)this + 8) > *((_DWORD *)this + 72) )
+    return (Sexy::Dialog *)Sexy::Dialog::ButtonDepress(this, a2);
+  return this;
+}
+
+
+2606. __ZN10LawnDialog6UpdateEv  (Address: 0x118a34)
+伪c代码:
+int __fastcall LawnDialog::Update(LawnDialog *this)
+{
+  int v2; // r0
+  int v3; // r0
+
+  Sexy::Dialog::Update(this);
+  if ( *((_DWORD *)this + 8) == *((_DWORD *)this + 72) )
+  {
+    v2 = *((_DWORD *)this + 75);
+    if ( v2 )
+      (*(void (__fastcall **)(int, _DWORD))(*(_DWORD *)v2 + 176))(v2, 0);
+    v3 = *((_DWORD *)this + 76);
+    if ( v3 )
+      (*(void (__fastcall **)(int, _DWORD))(*(_DWORD *)v3 + 176))(v3, 0);
+  }
+  return (*(int (__fastcall **)(LawnDialog *))(*(_DWORD *)this + 68))(this);
+}
+
+
+2607. __ZN10LawnDialog8CalcSizeEiii  (Address: 0x118aa0)
+伪c代码:
+void __fastcall LawnDialog::CalcSize(LawnDialog *this, int a2, int a3, int a4)
+{
+  int v4; // r4
+  int v5; // r6
+  int v6; // r8
+  int v7; // r4
+  int v8; // r0
+  int v9; // r10
+  int v10; // r4
+  int v11; // r5
+  int v12; // r6
+  int v13; // r11
+  int v14; // r10
+  int v15; // r0
+  int v16; // r4
+  int v17; // r5
+  int *v18; // r0
+  int v19; // r4
+  int v20; // r0
+  int v21; // r5
+  int v22; // r0
+  int v23; // r6
+  int v24; // r3
+  int (__fastcall *v25)(LawnDialog *, _BYTE *, int, char *, int); // [sp+18h] [bp-138h]
+  char *v26; // [sp+20h] [bp-130h]
+  int v27; // [sp+20h] [bp-130h]
+  int v30; // [sp+28h] [bp-128h]
+  _BYTE v32[144]; // [sp+30h] [bp-120h] BYREF
+
+  v26 = (char *)this + 180;
+  v4 = *((_DWORD *)this + 58) + a2 + *((_DWORD *)this + 60) + *((_DWORD *)this + 54) + *((_DWORD *)this + 56);
+  if ( std::wstring::length((char *)this + 180) )
+  {
+    v4 += (*(int (__fastcall **)(_DWORD, char *))(**((_DWORD **)this + 49) + 36))(*((_DWORD *)this + 49), v26);
+    if ( v4 < a4 )
+      v4 = a4;
+  }
+  v5 = *(_DWORD *)(Sexy::IMAGE_DIALOG_TOPMIDDLE + 20);
+  v6 = *(_DWORD *)(Sexy::IMAGE_DIALOG_TOPRIGHT + 20) + *(_DWORD *)(Sexy::IMAGE_DIALOG_TOPLEFT + 20) + v5;
+  if ( v4 >= v6 )
+  {
+    v7 = v4 - v6;
+    v8 = 0;
+    if ( v7 >= 1 )
+    {
+      if ( v5 >= 1 )
+      {
+        if ( v7 % v5 )
+          v8 = v7 + v5 - v7 % v5;
+        else
+          v8 = v7;
+      }
+      else
+      {
+        v8 = v7;
+      }
+    }
+    v6 += v8;
+  }
+  v30 = *((_DWORD *)this + 59)
+      + a3
+      + Sexy::DIALOG_HEADER_OFFSET
+      + *((_DWORD *)this + 61)
+      + *((_DWORD *)this + 55)
+      + *((_DWORD *)this + 57);
+  if ( std::wstring::length(v26) )
+  {
+    v9 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 49) + 24))(*((_DWORD *)this + 49));
+    v30 = v9
+        + v30
+        - (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 49) + 16))(*((_DWORD *)this + 49))
+        + *((_DWORD *)this + 62);
+  }
+  if ( std::wstring::length((char *)this + 188) )
+  {
+    v27 = *(_DWORD *)(Sexy::IMAGE_DIALOG_TOPMIDDLE + 20);
+    Sexy::Graphics::Graphics((Sexy::Graphics *)v32, 0);
+    Sexy::Graphics::SetFont((Sexy::Graphics *)v32, *((Sexy::Font **)this + 50));
+    v10 = *((_DWORD *)this + 54);
+    v11 = *((_DWORD *)this + 56);
+    v12 = *((_DWORD *)this + 60);
+    v13 = *((_DWORD *)this + 58);
+    v14 = Sexy::LawnDialog_DialogLines_Offset_Width;
+    v25 = *(int (__fastcall **)(LawnDialog *, _BYTE *, int, char *, int))(*(_DWORD *)this + 332);
+    v15 = (*(int (__fastcall **)(_DWORD))(**((_DWORD **)this + 50) + 32))(*((_DWORD *)this + 50));
+    v6 += v27;
+    v16 = v25(this, v32, v6 - v13 - v12 - v10 - v11 - v14, (char *)this + 188, *((_DWORD *)this + 52) + v15);
+    v17 = Sexy::LawnDialog_DialogLines_LineSpacing;
+    Sexy::Graphics::~Graphics((Sexy::Graphics *)v32);
+    v30 += v16 + v17;
+  }
+  v18 = &Sexy::IMAGE_DIALOG_BIGBOTTOMLEFT;
+  if ( !*((_BYTE *)this + 308) )
+    v18 = &Sexy::IMAGE_DIALOG_BOTTOMLEFT;
+  v19 = Sexy::DIALOG_HEADER_OFFSET + *(_DWORD *)(Sexy::IMAGE_DIALOG_TOPLEFT + 24) + *(_DWORD *)(*v18 + 24);
+  v20 = v30 + *((_DWORD *)this + 53) + 8;
+  if ( v20 >= v19 )
+  {
+    v21 = v20 - v19;
+    v22 = 0;
+    if ( v21 >= 1 )
+    {
+      v23 = *(_DWORD *)(Sexy::IMAGE_DIALOG_CENTERLEFT + 24);
+      if ( v23 >= 1 )
+      {
+        if ( v21 % v23 )
+          v22 = v23 + v21 - v21 % v23;
+        else
+          v22 = v21;
+      }
+      else
+      {
+        v22 = v21;
+      }
+    }
+    v19 += v22;
+  }
+  v24 = v6;
+  if ( v6 < a4 )
+    v24 = a4;
+  (*(void (__fastcall **)(LawnDialog *, _DWORD, _DWORD, int, int))(*(_DWORD *)this + 184))(
+    this,
+    *((_DWORD *)this + 10),
+    *((_DWORD *)this + 11),
+    v24,
+    v19);
+}
+
+
+2608. __ZN10LawnDialogD0Ev  (Address: 0x118f5c)
+伪c代码:
+void __fastcall LawnDialog::~LawnDialog(LawnDialog *this)
+{
+  int v1; // r0
+  int v2; // r0
+  int v3; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_53FB08;
+  *((_DWORD *)this + 38) = &off_53FCA8;
+  v3 = *((_DWORD *)this + 73);
+  if ( v3 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v3 + 4))(v3);
+  v1 = *((_DWORD *)this + 75);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  v2 = *((_DWORD *)this + 76);
+  if ( v2 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v2 + 4))(v2);
+  Sexy::Dialog::~Dialog(this);
+  operator delete(this);
+}
+
+
+2609. __ZN10LawnDialogD1Ev  (Address: 0x1190e8)
+伪c代码:
+void __fastcall LawnDialog::~LawnDialog(LawnDialog *this)
+{
+  LawnDialog::~LawnDialog(this);
+}
+
+
+2610. __ZN10LawnDialogD2Ev  (Address: 0x1190f8)
+伪c代码:
+void __fastcall LawnDialog::~LawnDialog(LawnDialog *this)
+{
+  int v1; // r0
+  int v2; // r0
+  int v3; // [sp+0h] [bp-98h]
+
+  *(_DWORD *)this = off_53FB08;
+  *((_DWORD *)this + 38) = &off_53FCA8;
+  v3 = *((_DWORD *)this + 73);
+  if ( v3 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v3 + 4))(v3);
+  v1 = *((_DWORD *)this + 75);
+  if ( v1 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v1 + 4))(v1);
+  v2 = *((_DWORD *)this + 76);
+  if ( v2 )
+    (*(void (__fastcall **)(int))(*(_DWORD *)v2 + 4))(v2);
+  Sexy::Dialog::~Dialog(this);
+}
+
+
+2613. __ZN10LawnDialogC1EP7LawnAppPN4Sexy5ImageEibRKSbIwSt11char_traitsIwESaIwEESA_SA_i  (Address: 0x1197fc)
+伪c代码:
+void __fastcall LawnDialog::LawnDialog(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
+{
+  LawnDialog::LawnDialog(a1, a2, a3, a4, a5, a6, a7, a8, a9);
+}
+
+
+2616. __GLOBAL__I__ZN10LawnDialogC2EP7LawnAppPN4Sexy5ImageEibRKSbIwSt11char_traitsIwESaIwEESA_SA_i  (Address: 0x11989c)
+伪c代码:
+int __fastcall `global constructor keyed to'LawnDialog::LawnDialog(int a1, int a2)
+{
+  return __static_initialization_and_destruction_0(a1, a2);
+}
+

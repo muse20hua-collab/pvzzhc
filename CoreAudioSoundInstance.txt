@@ -1,0 +1,505 @@
+
+8943. __ZN4Sexy22CoreAudioSoundInstanceC2EPNS_21CoreAudioSoundManagerEPNS_20CoreAudioSoundBufferEP27AudioStreamBasicDescriptionPij  (Address: 0x365538)
+伪c代码:
+void __fastcall Sexy::CoreAudioSoundInstance::CoreAudioSoundInstance(int a1, int a2, int a3, int *a4, int a5, int a6)
+{
+  int v6; // r1
+  int v7; // r12
+  int v8; // lr
+  int v9; // r5
+  int v10; // r6
+  int v11; // r1
+  int v12; // r12
+  AudioConverterRef *outAudioConverter; // [sp+0h] [bp-A0h]
+  uint32_t *__theValue; // [sp+4h] [bp-9Ch]
+
+  *(_DWORD *)a1 = off_546348;
+  *(_DWORD *)(a1 + 4) = a2;
+  *(_DWORD *)(a1 + 8) = a3;
+  v6 = *a4;
+  v7 = a4[1];
+  v8 = a4[2];
+  v9 = a4[4];
+  v10 = a4[5];
+  *(_DWORD *)(a1 + 24) = a4[3];
+  *(_DWORD *)(a1 + 28) = v9;
+  *(_DWORD *)(a1 + 32) = v10;
+  *(_DWORD *)(a1 + 12) = v6;
+  *(_DWORD *)(a1 + 16) = v7;
+  *(_DWORD *)(a1 + 20) = v8;
+  v11 = a4[6];
+  v12 = a4[7];
+  *(_QWORD *)(a1 + 44) = *((_QWORD *)a4 + 4);
+  *(_DWORD *)(a1 + 40) = v12;
+  *(_DWORD *)(a1 + 36) = v11;
+  *(_DWORD *)(a1 + 56) = 0;
+  *(_DWORD *)(a1 + 60) = 0;
+  *(_DWORD *)(a1 + 52) = 0;
+  outAudioConverter = (AudioConverterRef *)(a1 + 52);
+  *(_DWORD *)(a1 + 64) = *(_DWORD *)(a3 + 56);
+  *(_DWORD *)(a1 + 68) = 0;
+  *(_DWORD *)(a1 + 72) = 0;
+  *(_QWORD *)(a1 + 76) = *(_QWORD *)(a3 + 48);
+  *(_DWORD *)(a1 + 84) = 0;
+  *(_DWORD *)(a1 + 88) = 1072693248;
+  *(_DWORD *)(a1 + 92) = 0;
+  *(_DWORD *)(a1 + 96) = 1072693248;
+  *(_DWORD *)(a1 + 100) = 0;
+  *(_DWORD *)(a1 + 104) = 0;
+  __theValue = (uint32_t *)(a1 + 104);
+  *(_DWORD *)(a1 + 108) = -1;
+  *(_DWORD *)(a1 + 112) = a5;
+  *(_DWORD *)(a1 + 116) = a6;
+  OSAtomicOr32Barrier(8u, (uint32_t *)(a1 + 104));
+  OSAtomicOr32Barrier(*(_DWORD *)(a1 + 108) & 0x10, __theValue);
+  OSAtomicOr32Barrier(*(_DWORD *)(a1 + 108) & 4, __theValue);
+  AudioConverterNew(
+    (const AudioStreamBasicDescription *)(*(_DWORD *)(a1 + 8) + 4),
+    (const AudioStreamBasicDescription *)(a1 + 12),
+    outAudioConverter);
+}
+
+
+8944. __ZN4Sexy22CoreAudioSoundInstance13IsAutoReleaseEv  (Address: 0x36573c)
+伪c代码:
+bool __fastcall Sexy::CoreAudioSoundInstance::IsAutoRelease(Sexy::CoreAudioSoundInstance *this)
+{
+  return *((_BYTE *)this + 61) && *((_BYTE *)this + 63) != 0;
+}
+
+
+8945. __ZN4Sexy22CoreAudioSoundInstance9IsDormantEv  (Address: 0x365764)
+伪c代码:
+bool __fastcall Sexy::CoreAudioSoundInstance::IsDormant(Sexy::CoreAudioSoundInstance *this)
+{
+  return *((_DWORD *)this + 25) == 0;
+}
+
+
+8946. __ZN4Sexy22CoreAudioSoundInstance10IsReleasedEv  (Address: 0x365778)
+伪c代码:
+bool __fastcall Sexy::CoreAudioSoundInstance::IsReleased(Sexy::CoreAudioSoundInstance *this)
+{
+  return *((_DWORD *)this + 25) == 0;
+}
+
+
+8947. __ZN4Sexy22CoreAudioSoundInstance6IsFreeEv  (Address: 0x36578c)
+伪c代码:
+bool __fastcall Sexy::CoreAudioSoundInstance::IsFree(Sexy::CoreAudioSoundInstance *this)
+{
+  return *((_BYTE *)this + 61) && *((_DWORD *)this + 25) == 0;
+}
+
+
+8948. __ZN4Sexy22CoreAudioSoundInstance9GetVolumeEv  (Address: 0x3657b4)
+伪c代码:
+__int64 __fastcall Sexy::CoreAudioSoundInstance::GetVolume(Sexy::CoreAudioSoundInstance *this)
+{
+  return *(_QWORD *)((char *)this + 84);
+}
+
+
+8949. __ZN4Sexy22CoreAudioSoundInstance9IsPlayingEv  (Address: 0x3657c0)
+伪c代码:
+bool __fastcall Sexy::CoreAudioSoundInstance::IsPlaying(OSSpinLock **this)
+{
+  _BOOL4 v1; // r4
+
+  v1 = 0;
+  if ( this[28] )
+  {
+    OSSpinLockLock(this[28]);
+    v1 = 1;
+    if ( this[25] != (OSSpinLock *)2 )
+      v1 = ((_BYTE)this[26] & 0x80) != 0;
+    OSSpinLockUnlock(this[28]);
+  }
+  return v1;
+}
+
+
+8950. __ZN4Sexy22CoreAudioSoundInstance4StopEv  (Address: 0x365814)
+伪c代码:
+_DWORD *__fastcall Sexy::CoreAudioSoundInstance::Stop(_DWORD *this)
+{
+  if ( this[25] )
+    return (_DWORD *)OSAtomicOr32Barrier(this[27] & 0x40, this + 26);
+  return this;
+}
+
+
+8951. __ZN4Sexy22CoreAudioSoundInstance4PlayEbb  (Address: 0x36583c)
+伪c代码:
+int __fastcall Sexy::CoreAudioSoundInstance::Play(Sexy::CoreAudioSoundInstance *this, bool a2, bool a3)
+{
+  if ( !*((_DWORD *)this + 25) )
+    *((_DWORD *)this + 25) = 1;
+  *((_BYTE *)this + 62) = a2;
+  *((_BYTE *)this + 63) = a3;
+  OSAtomicOr32Barrier(*((_DWORD *)this + 27) & 0x80, (uint32_t *)this + 26);
+  return 1;
+}
+
+
+8952. __ZN4Sexy22CoreAudioSoundInstance7ReleaseEv  (Address: 0x365874)
+伪c代码:
+int32_t __fastcall Sexy::CoreAudioSoundInstance::Release(int32_t this)
+{
+  if ( *(_DWORD *)(this + 100) )
+    return OSAtomicOr32Barrier(*(_DWORD *)(this + 108) & 0x20, (uint32_t *)(this + 104));
+  if ( *(_DWORD *)(this + 8) )
+  {
+    *(_BYTE *)(this + 61) = 1;
+  }
+  else if ( this )
+  {
+    return (*(int (__fastcall **)(int32_t))(*(_DWORD *)this + 4))(this);
+  }
+  return this;
+}
+
+
+8953. __ZN4Sexy22CoreAudioSoundInstance11AdjustPitchEd  (Address: 0x3658cc)
+伪c代码:
+int32_t __fastcall Sexy::CoreAudioSoundInstance::AdjustPitch(Sexy::CoreAudioSoundInstance *this, double a2)
+{
+  *(double *)((char *)this + 92) = pow(1.05946309, a2);
+  return OSAtomicOr32Barrier(*((_DWORD *)this + 27) & 4, (uint32_t *)this + 26);
+}
+
+
+8954. __ZN4Sexy22CoreAudioSoundInstance11SetBaseRateEd  (Address: 0x365914)
+伪c代码:
+int32_t __fastcall Sexy::CoreAudioSoundInstance::SetBaseRate(Sexy::CoreAudioSoundInstance *this, double a2)
+{
+  return OSAtomicOr32Barrier(*((_DWORD *)this + 27) & 4, (uint32_t *)this + 26);
+}
+
+
+8955. __ZN4Sexy22CoreAudioSoundInstance10SetBasePanEi  (Address: 0x365930)
+伪c代码:
+int32_t __fastcall Sexy::CoreAudioSoundInstance::SetBasePan(Sexy::CoreAudioSoundInstance *this, int a2)
+{
+  *((_DWORD *)this + 16) = a2;
+  return OSAtomicOr32Barrier(*((_DWORD *)this + 27) & 0x10, (uint32_t *)this + 26);
+}
+
+
+8956. __ZN4Sexy22CoreAudioSoundInstance6SetPanEi  (Address: 0x365950)
+伪c代码:
+int32_t __fastcall Sexy::CoreAudioSoundInstance::SetPan(Sexy::CoreAudioSoundInstance *this, int a2)
+{
+  *((_DWORD *)this + 17) = a2;
+  return OSAtomicOr32Barrier(*((_DWORD *)this + 27) & 0x10, (uint32_t *)this + 26);
+}
+
+
+8957. __ZN4Sexy22CoreAudioSoundInstance11RehupVolumeEv  (Address: 0x365970)
+伪c代码:
+int32_t __fastcall Sexy::CoreAudioSoundInstance::RehupVolume(Sexy::CoreAudioSoundInstance *this)
+{
+  return OSAtomicOr32Barrier(*((_DWORD *)this + 27) & 8, (uint32_t *)this + 26);
+}
+
+
+8958. __ZN4Sexy22CoreAudioSoundInstance13SetBaseVolumeEd  (Address: 0x36598c)
+伪c代码:
+int32_t __fastcall Sexy::CoreAudioSoundInstance::SetBaseVolume(Sexy::CoreAudioSoundInstance *this, double a2)
+{
+  *(double *)((char *)this + 76) = a2;
+  return OSAtomicOr32Barrier(*((_DWORD *)this + 27) & 8, (uint32_t *)this + 26);
+}
+
+
+8959. __ZN4Sexy22CoreAudioSoundInstance18SetMasterVolumeIdxEi  (Address: 0x3659b4)
+伪c代码:
+int32_t __fastcall Sexy::CoreAudioSoundInstance::SetMasterVolumeIdx(Sexy::CoreAudioSoundInstance *this, int a2)
+{
+  *((_DWORD *)this + 18) = a2;
+  return OSAtomicOr32Barrier(*((_DWORD *)this + 27) & 8, (uint32_t *)this + 26);
+}
+
+
+8960. __ZN4Sexy22CoreAudioSoundInstance9SetVolumeEd  (Address: 0x3659d4)
+伪c代码:
+int32_t __fastcall Sexy::CoreAudioSoundInstance::SetVolume(Sexy::CoreAudioSoundInstance *this, double a2)
+{
+  *(double *)((char *)this + 84) = a2;
+  return OSAtomicOr32Barrier(*((_DWORD *)this + 27) & 8, (uint32_t *)this + 26);
+}
+
+
+8961. __ZN4Sexy22CoreAudioSoundInstance23DoPostRenderMaintenanceEP28OpaqueAudioComponentInstancemd  (Address: 0x3659fc)
+伪c代码:
+// local variable allocation has failed, the output may be wrong!
+int __fastcall Sexy::CoreAudioSoundInstance::DoPostRenderMaintenance(
+        Sexy::CoreAudioSoundInstance *this,
+        OpaqueAudioComponentInstance *a2,
+        AudioUnitElement a3,
+        double a4)
+{
+  char *v5; // r11
+  unsigned int v7; // r4
+  unsigned int v9; // r10
+  _BOOL4 v10; // r0
+  bool v11; // zf
+  double v12; // d17
+  AudioUnitParameterValue v13; // s2
+  AudioUnitParameterValue v14; // s0
+  _BOOL4 v15; // r0
+  bool v16; // zf
+  AudioUnitParameterValue v17; // s0
+  _BOOL4 v18; // r0
+  bool v19; // zf
+  double v20; // d16
+  AudioUnitParameterValue v21; // s4
+  float v22; // s2
+  float v23; // s0
+  void *v25; // [sp+0h] [bp-28h]
+
+  v5 = (char *)this + 104;
+  v7 = LODWORD(a4);
+  v9 = *((_DWORD *)this + 25);
+  if ( OSAtomicTestAndClearBarrier(0, (char *)this + 104) && v9 == 1 )
+  {
+    *((_BYTE *)this + 60) = *((_BYTE *)this + 62);
+    *((_BYTE *)this + 61) = *((_BYTE *)this + 63);
+    v9 = 2;
+    *((_DWORD *)this + 14) = 0;
+    Sexy::ConnectRender(
+      a2,
+      a3,
+      (unsigned int)Sexy::CoreAudioSoundInstance::RenderProc,
+      (int (__fastcall *)(void *, unsigned int *, const AudioTimeStamp *, unsigned int, unsigned int, AudioBufferList *))this,
+      v25);
+  }
+  if ( OSAtomicTestAndClearBarrier(1u, v5) && v9 == 2 )
+  {
+    v9 = 0;
+    Sexy::ConnectRender(a2, a3, 0, 0, v25);
+    *((_BYTE *)this + 61) = 0;
+  }
+  else if ( v9 == 3 )
+  {
+    v9 = 0;
+    Sexy::ConnectRender(a2, a3, 0, 0, v25);
+  }
+  if ( OSAtomicTestAndClearBarrier(2u, v5) )
+  {
+    if ( v9 >= 2 )
+      Sexy::ConnectRender(a2, a3, 0, 0, v25);
+    *((_BYTE *)this + 61) = 1;
+    v9 = 0;
+  }
+  v10 = OSAtomicTestAndClearBarrier(4u, v5);
+  v11 = !v10;
+  if ( v10 )
+    v11 = v9 == 0;
+  if ( !v11 )
+  {
+    v12 = log10(*(double *)((char *)this + 76) * COERCE_DOUBLE(__PAIR64__(HIDWORD(a4), v7)) * *(double *)((char *)this + 84));
+    v13 = -120.0;
+    if ( v12 * 20.0 > -120.0 )
+    {
+      v14 = v12 * 20.0;
+      v13 = v14;
+    }
+    AudioUnitSetParameter(a2, 3u, 1u, a3, v13, 0);
+  }
+  v15 = OSAtomicTestAndClearBarrier(3u, v5);
+  v16 = !v15;
+  if ( v15 )
+    v16 = v9 == 0;
+  if ( !v16 )
+  {
+    v17 = (double)(*((_DWORD *)this + 17) + *((_DWORD *)this + 16)) / 10000.0 * 180.0;
+    AudioUnitSetParameter(a2, 0, 1u, a3, v17, 0);
+  }
+  v18 = OSAtomicTestAndClearBarrier(5u, v5);
+  v19 = !v18;
+  if ( v18 )
+    v19 = v9 == 0;
+  if ( !v19 )
+  {
+    v20 = *(double *)((char *)this + 92);
+    v21 = 0.5;
+    v22 = 1.1;
+    v23 = v20;
+    if ( v23 < 1.1 )
+      v22 = v20;
+    if ( v22 > 0.5 )
+      v21 = v22;
+    AudioUnitSetParameter(a2, 4u, 1u, a3, v21, 0);
+  }
+  *((_DWORD *)this + 25) = v9;
+  return 0;
+}
+
+
+8962. __ZN4Sexy22CoreAudioSoundInstance10RenderProcEPvPmPK14AudioTimeStampmmP15AudioBufferList  (Address: 0x365c80)
+伪c代码:
+OSStatus __fastcall Sexy::CoreAudioSoundInstance::RenderProc(
+        AudioConverterRef *this,
+        _DWORD *a2,
+        unsigned int *a3,
+        const AudioTimeStamp *a4,
+        UInt32 a5,
+        AudioBufferList *a6,
+        AudioBufferList *a7)
+{
+  UInt32 v8; // r8
+  unsigned int v9; // r3
+  AudioBufferList *v10; // r1
+  unsigned int v11; // r4
+  void **p_mData; // r11
+  size_t v13; // r10
+  UInt32 v14; // r5
+  unsigned int *v15; // r0
+  unsigned int v17; // [sp+0h] [bp-38h]
+  OSStatus v20; // [sp+10h] [bp-28h]
+  unsigned int v21; // [sp+14h] [bp-24h]
+  UInt32 v22; // [sp+18h] [bp-20h]
+  UInt32 ioOutputDataPacketSize[7]; // [sp+1Ch] [bp-1Ch] BYREF
+
+  ioOutputDataPacketSize[0] = a5;
+  v8 = 0;
+  v20 = AudioConverterFillComplexBuffer(
+          this[13],
+          (AudioConverterComplexInputDataProc)Sexy::CoreAudioSoundInstance::ConverterProc,
+          this,
+          ioOutputDataPacketSize,
+          a6,
+          0);
+  v22 = ioOutputDataPacketSize[0];
+  v9 = (unsigned int)this[7];
+  v21 = a5 - ioOutputDataPacketSize[0];
+  if ( a6->mNumberBuffers )
+  {
+    v11 = v9 * a5;
+    p_mData = &a6->mBuffers[0].mData;
+    v13 = v9 * v21;
+    v14 = v9 * ioOutputDataPacketSize[0];
+    do
+    {
+      ++v8;
+      memset((char *)*p_mData + v14, 0, v13);
+      v15 = (unsigned int *)(p_mData - 1);
+      p_mData += 3;
+      *v15 = v11;
+    }
+    while ( a6->mNumberBuffers > v8 );
+    v10 = (AudioBufferList *)ioOutputDataPacketSize[0];
+    v9 = (unsigned int)this[7];
+  }
+  else
+  {
+    v10 = (AudioBufferList *)ioOutputDataPacketSize[0];
+  }
+  Sexy::ClearAudioPackets((Sexy *)a6, v10, v21, v9, v17);
+  if ( !v22 )
+    *a2 &= 0x10u;
+  return v20;
+}
+
+
+8963. __ZN4Sexy22CoreAudioSoundInstance13ConverterProcEP20OpaqueAudioConverterPmP15AudioBufferListPP28AudioStreamPacketDescriptionPv  (Address: 0x365d80)
+伪c代码:
+int __fastcall Sexy::CoreAudioSoundInstance::ConverterProc(
+        Sexy::CoreAudioSoundInstance *this,
+        OpaqueAudioConverter *a2,
+        Sexy *a3,
+        AudioBufferList *a4,
+        AudioStreamPacketDescription **a5,
+        void *a6)
+{
+  AudioStreamPacketDescription *PacketCount; // r8
+  unsigned int v9; // r3
+  AudioStreamPacketDescription *v10; // r5
+  unsigned int v12; // [sp+4h] [bp-10h]
+
+  if ( a5[25] == (AudioStreamPacketDescription *)2 )
+  {
+    PacketCount = (AudioStreamPacketDescription *)Sexy::CoreAudioSoundBuffer::GetPacketCount((Sexy::CoreAudioSoundBuffer *)a5[2]);
+    v9 = (char *)PacketCount - (char *)a5[14];
+    if ( *(_DWORD *)a2 < v9 )
+      v9 = *(_DWORD *)a2;
+    *(_DWORD *)a2 = v9;
+    Sexy::ReferenceAudioPackets(
+      a3,
+      (AudioBufferList *)a5[2][2].mDataByteSize,
+      (AudioBufferList *)a5[14],
+      v9,
+      HIDWORD(a5[2][1].mStartOffset),
+      v12);
+    v10 = (AudioStreamPacketDescription *)((char *)a5[14] + *(_DWORD *)a2);
+    a5[14] = v10;
+    if ( v10 == PacketCount )
+    {
+      if ( *((_BYTE *)a5 + 60) )
+        a5[14] = 0;
+      else
+        a5[25] = (AudioStreamPacketDescription *)3;
+    }
+  }
+  else
+  {
+    *(_DWORD *)a2 = 0;
+  }
+  return 0;
+}
+
+
+8964. __ZN4Sexy22CoreAudioSoundInstance7ZombifyEv  (Address: 0x365e3c)
+伪c代码:
+OSStatus __fastcall Sexy::CoreAudioSoundInstance::Zombify(OSStatus this)
+{
+  OSStatus v1; // r5
+
+  *(_DWORD *)(this + 100) = 0;
+  *(_DWORD *)(this + 8) = 0;
+  *(_DWORD *)(this + 112) = 0;
+  if ( *(_DWORD *)(this + 52) )
+  {
+    v1 = this;
+    this = AudioConverterDispose(*(AudioConverterRef *)(this + 52));
+    *(_DWORD *)(v1 + 52) = 0;
+  }
+  return this;
+}
+
+
+8965. __ZN4Sexy22CoreAudioSoundInstanceD0Ev  (Address: 0x365e74)
+伪c代码:
+void __fastcall Sexy::CoreAudioSoundInstance::~CoreAudioSoundInstance(AudioConverterRef *this)
+{
+  *this = (AudioConverterRef)off_546348;
+  if ( this[13] )
+  {
+    AudioConverterDispose(this[13]);
+    this[13] = 0;
+  }
+  operator delete(this);
+}
+
+
+8966. __ZN4Sexy22CoreAudioSoundInstanceD1Ev  (Address: 0x365ebc)
+伪c代码:
+void __fastcall Sexy::CoreAudioSoundInstance::~CoreAudioSoundInstance(AudioConverterRef *this)
+{
+  *this = (AudioConverterRef)off_546348;
+  if ( this[13] )
+  {
+    AudioConverterDispose(this[13]);
+    this[13] = 0;
+  }
+}
+
+
+8967. __ZN4Sexy22CoreAudioSoundInstanceC1EPNS_21CoreAudioSoundManagerEPNS_20CoreAudioSoundBufferEP27AudioStreamBasicDescriptionPij  (Address: 0x365efc)
+伪c代码:
+void __fastcall Sexy::CoreAudioSoundInstance::CoreAudioSoundInstance(int a1, int a2, int a3, int *a4, int a5, int a6)
+{
+  Sexy::CoreAudioSoundInstance::CoreAudioSoundInstance(a1, a2, a3, a4, a5, a6);
+}
+

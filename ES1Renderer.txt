@@ -1,0 +1,143 @@
+7963. -[ES1Renderer render]  (Address: 0x32984c)
+伪c代码:
+void __cdecl -[ES1Renderer render](ES1Renderer *self, SEL a2)
+{
+  ;
+}
+
+------------------------------
+
+7964. -[ES1Renderer getSysFBO]  (Address: 0x329850)
+伪c代码:
+unsigned int __cdecl -[ES1Renderer getSysFBO](ES1Renderer *self, SEL a2)
+{
+  return self->defaultFramebuffer;
+}
+
+------------------------------
+
+7965. -[ES1Renderer setLoadingContext]  (Address: 0x329864)
+伪c代码:
+void __cdecl -[ES1Renderer setLoadingContext](ES1Renderer *self, SEL a2)
+{
+  MEMORY[0x622300](&OBJC_CLASS___EAGLContext, "setCurrentContext:", self->loadingContext);
+}
+
+------------------------------
+
+7966. -[ES1Renderer setCurrentContext]  (Address: 0x3298a0)
+伪c代码:
+void __cdecl -[ES1Renderer setCurrentContext](ES1Renderer *self, SEL a2)
+{
+  MEMORY[0x622300](&OBJC_CLASS___EAGLContext, "setCurrentContext:", self->context);
+  glBindFramebufferOES(36160, self->defaultFramebuffer);
+}
+
+------------------------------
+
+7967. -[ES1Renderer swapBuffers]  (Address: 0x3298f4)
+伪c代码:
+void __cdecl -[ES1Renderer swapBuffers](ES1Renderer *self, SEL a2)
+{
+  glBindRenderbufferOES(36161, self->colorRenderbuffer);
+  MEMORY[0x622304](self->context, "presentRenderbuffer:", 36161);
+}
+
+------------------------------
+
+7968. -[ES1Renderer init]  (Address: 0x329940)
+伪c代码:
+ES1Renderer *__cdecl -[ES1Renderer init](ES1Renderer *self, SEL a2)
+{
+  ES1Renderer *v2; // r4
+  EAGLContext *v3; // r0
+  EAGLContext *v4; // r6
+  EAGLSharegroup *v5; // r0
+  ES1Renderer *v6; // r0
+  objc_super v8; // [sp+0h] [bp-18h] BYREF
+
+  v8.receiver = self;
+  v8.super_class = (Class)&OBJC_CLASS___ES1Renderer;
+  v2 = -[ES1Renderer init](&v8, "init");
+  if ( !v2 )
+    goto LABEL_6;
+  v3 = MEMORY[0x622308](&OBJC_CLASS___EAGLContext, "alloc");
+  v2->context = MEMORY[0x62230C](v3, "initWithAPI:", 1);
+  v4 = MEMORY[0x622308](&OBJC_CLASS___EAGLContext, "alloc");
+  v5 = MEMORY[0x622310](v2->context, "sharegroup");
+  v2->loadingContext = MEMORY[0x622314](v4, "initWithAPI:sharegroup:", 1, v5);
+  if ( v2->context && MEMORY[0x622300](&OBJC_CLASS___EAGLContext, "setCurrentContext:") )
+  {
+    glGenFramebuffersOES(1, &v2->defaultFramebuffer);
+    glGenRenderbuffersOES(1, &v2->colorRenderbuffer);
+    glBindFramebufferOES(36160, v2->defaultFramebuffer);
+    glBindRenderbufferOES(36161, v2->colorRenderbuffer);
+    glFramebufferRenderbufferOES(36160, 36064, 36161, v2->colorRenderbuffer);
+LABEL_6:
+    v2->backingWidth = 0;
+    v2->backingHeight = 0;
+    return v2;
+  }
+  v6 = v2;
+  v2 = 0;
+  MEMORY[0x622318](v6, "release");
+  return v2;
+}
+
+------------------------------
+
+7969. -[ES1Renderer dealloc]  (Address: 0x329b48)
+伪c代码:
+void __cdecl -[ES1Renderer dealloc](ES1Renderer *self, SEL a2)
+{
+  objc_super v3; // [sp+0h] [bp-10h] BYREF
+
+  if ( self->defaultFramebuffer )
+  {
+    glDeleteFramebuffersOES(1, &self->defaultFramebuffer);
+    self->defaultFramebuffer = 0;
+  }
+  if ( self->colorRenderbuffer )
+  {
+    glDeleteRenderbuffersOES(1);
+    self->colorRenderbuffer = 0;
+  }
+  if ( MEMORY[0x62231C](&OBJC_CLASS___EAGLContext, "currentContext") == self->context )
+    MEMORY[0x622300](&OBJC_CLASS___EAGLContext, "setCurrentContext:", 0);
+  MEMORY[0x622320](self->context, "release");
+  self->context = 0;
+  v3.receiver = self;
+  v3.super_class = (Class)&OBJC_CLASS___ES1Renderer;
+  -[ES1Renderer dealloc](&v3, "dealloc");
+}
+
+------------------------------
+
+7970. -[ES1Renderer resizeFromLayer:]  (Address: 0x329c7c)
+伪c代码:
+char __cdecl -[ES1Renderer resizeFromLayer:](ES1Renderer *self, SEL a2, id a3)
+{
+  char v4; // r1
+  int v6; // r0
+  int v7; // r0
+
+  if ( self->backingWidth < 1 || (v4 = 1, self->backingHeight <= 0) )
+  {
+    glBindRenderbufferOES(36161, self->colorRenderbuffer);
+    MEMORY[0x622324](self->context, "renderbufferStorage:fromDrawable:", 36161, a3);
+    glGetRenderbufferParameterivOES(36161, 36162, &self->backingWidth);
+    glGetRenderbufferParameterivOES(36161, 36163, &self->backingHeight);
+    v6 = glCheckFramebufferStatusOES(36160);
+    v4 = 1;
+    if ( v6 != 36053 )
+    {
+      v7 = glCheckFramebufferStatusOES(36160);
+      NSLog(&cfstr_FailedToMakeCo.isa, v7);
+      return 0;
+    }
+  }
+  return v4;
+}
+
+------------------------------
+
